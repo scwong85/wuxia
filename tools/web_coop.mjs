@@ -49,7 +49,9 @@ if (args('picture')) await second.page.screenshot({ path: args('picture') });
 function args(name) { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : ''; }
 const [a, b] = [first.result, second.result];
 console.log(a, b);
-const agree = a && b && ['lives', 'alive', 'deaths', 'term'].every((field) => JSON.stringify(a[field]) === JSON.stringify(b[field]));
+// The first game fought alone until the second came, so it may know of more deaths.
+const agree = a && b && ['lives', 'alive', 'term'].every((field) => JSON.stringify(a[field]) === JSON.stringify(b[field]))
+	&& b.deaths.length > 0 && b.deaths.every((death) => a.deaths.includes(death));
 const good = agree && a.direct === 1 && b.direct === 1 && !errors.length;
 if (errors.length) console.log(errors.slice(0, 8).join('\n'));
 console.log(good ? 'PASS' : 'FAIL');

@@ -5,6 +5,7 @@ class_name DataCheck
 const NUMBERS: PackedStringArray = ["clipFromMs", "clipSpeed", "lengthMs", "dodgeFromMs", "cancelFromMs", "damage", "posture", "qi", "knockback"]
 const SHAPES: Dictionary[String, PackedStringArray] = {
 	"arc": ["radius", "degrees"], "capsule": ["length", "radius"], "circle": ["radius"], "line": ["length", "width"],
+	"throw": ["count", "spread", "range", "speed", "radius"],
 }
 const POINTS: PackedStringArray = ["weapon", "hand.R", "hand.L"]
 

@@ -284,3 +284,64 @@ def sabre(shape):
     blade(shape, [(0.045, 0.05, 0.03, 0), (0.07, 0.05, 0.03, 0)], DARK)
     blade(shape, [(0.07, 0.022, 0.008, 0), (0.45, 0.034, 0.008, 0.02), (0.70, 0.045, 0.007, 0.055), (0.84, 0.003, 0.002, 0.11)],
           STEEL)
+
+
+def rod(shape, start, end, radius, tone, sides=7, accent=0.0, line=0.8):
+    shape.tube([((0, d, 0), r, r) for d, r in ((start, radius * 0.8), (start + 0.02, radius), (end - 0.02, radius), (end, radius * 0.8))],
+               sides, WEAPON, tone, accent, line, axis="y")
+
+
+def great_sabre(shape):
+    """刀: a long, broad single edge with a ring at the end of the grip."""
+    rod(shape, -0.24, 0.07, 0.017, INK)
+    shape.tube([((0, d, 0), r, r * 0.4) for d, r in ((-0.31, 0.02), (-0.28, 0.042), (-0.245, 0.02))], 8, WEAPON, GOLD, axis="y")
+    blade(shape, [(0.06, 0.06, 0.03, 0), (0.09, 0.06, 0.03, 0)], GOLD)
+    blade(shape, [(0.09, 0.030, 0.010, 0), (0.45, 0.044, 0.010, 0.012), (0.80, 0.066, 0.009, 0.035), (0.95, 0.050, 0.007, 0.060), (1.06, 0.003, 0.002, 0.10)], STEEL)
+    shape.tube([((0, -0.28, z), r, r) for z, r in ((-0.02, 0.010), (-0.14, 0.026), (-0.30, 0.012))], 5, WEAPON, RUST, 1.0)
+
+
+def spear(shape):
+    """枪: held at a third, with a red tassel below the head."""
+    rod(shape, -0.62, 1.38, 0.017, UMBER)
+    shape.tube([((0, d, 0), r, r) for d, r in ((1.36, 0.022), (1.28, 0.062), (1.17, 0.050), (1.12, 0.018))], 8, WEAPON, RUST, 1.0, 0.7, axis="y")
+    blade(shape, [(1.36, 0.016, 0.012, 0), (1.45, 0.042, 0.012, 0), (1.56, 0.026, 0.009, 0), (1.70, 0.002, 0.002, 0)], STEEL)
+
+
+def staff(shape):
+    """棍"""
+    rod(shape, -0.72, 1.18, 0.022, OCHRE, 8)
+    for d in (-0.70, 1.10):
+        shape.tube([((0, d + x, 0), 0.027, 0.027) for x in (0, 0.07)], 8, WEAPON, DARK, 0.0, 0.7, axis="y")
+
+
+def dagger(shape):
+    """匕首"""
+    rod(shape, -0.11, 0.04, 0.013, INK, 6)
+    blade(shape, [(0.03, 0.036, 0.018, 0), (0.05, 0.036, 0.018, 0)], GOLD)
+    blade(shape, [(0.05, 0.020, 0.008, 0), (0.24, 0.022, 0.007, 0), (0.40, 0.002, 0.002, 0)], STEEL)
+
+
+def knife(shape):
+    """飞刀: small enough for a sleeve."""
+    rod(shape, -0.09, 0.02, 0.009, RUST, 5)
+    blade(shape, [(0.02, 0.012, 0.007, 0), (0.10, 0.022, 0.006, 0), (0.24, 0.002, 0.002, 0)], STEEL, line=1.0)
+
+
+def needle(shape):
+    """针, with a thread behind it."""
+    blade(shape, [(-0.04, 0.004, 0.004, 0), (0.05, 0.007, 0.007, 0), (0.30, 0.001, 0.001, 0)], STEEL, line=1.0)
+    shape.tube([((0, d, 0), 0.004, 0.004) for d in (-0.5, -0.04)], 4, WEAPON, RUST, 1.0, 0.5, axis="y")
+
+
+def fan(shape):
+    """铁扇, open: ribs, paper and an iron edge."""
+    rod(shape, -0.02, 0.05, 0.016, INK, 6)
+    rows = []
+    for i in range(9):
+        a = math.radians(-62 + i * 15.5)
+        fold = 0.012 if i % 2 else -0.012
+        x, y = math.sin(a), math.cos(a)
+        rows.append([shape.add((x * r, 0.02 + y * r, z + fold * r * 2), WEAPON, tone, acc, 0.6) for r, tone, acc, z in
+                     ((0.06, UMBER, 0.0, 0.004), (0.17, PAPER, 0.0, 0.004), (0.36, PAPER, 0.7, 0.004), (0.42, DARK, 0.0, 0.004),
+                      (0.42, DARK, 0.0, -0.004), (0.06, UMBER, 0.0, -0.004))])
+    shape.loft(rows)

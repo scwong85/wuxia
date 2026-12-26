@@ -5,6 +5,7 @@ extends Node
 
 signal hit_landed(hit: Dictionary)
 signal parried(hit: Dictionary)
+signal deflected(who: Fighter, at: Vector3)  ## a missile was parried
 signal posture_broken(who: Fighter)
 signal finished(hit: Dictionary)
 signal felled(who: Fighter)

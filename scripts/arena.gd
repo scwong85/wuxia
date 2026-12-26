@@ -20,6 +20,7 @@ var dummies: Array[Dummy] = []
 var everyone: Array[Fighter] = []
 var marks: InkMarks
 var camera: FightCamera
+var missiles: Missiles
 var impact: Impact
 var hud: FightHud
 var shared: SharedFight
@@ -52,6 +53,8 @@ func _ready() -> void:
 	camera.jump_to(Vector3.ZERO)
 	marks = InkMarks.new()
 	add_child(marks)
+	missiles = Missiles.new()
+	add_child(missiles)
 	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
 	hero.endless_qi = false
 	add_child(hero)
@@ -67,7 +70,7 @@ func _ready() -> void:
 		# Every game settles only what its own hero does and suffers.
 		who.struck.connect(func(from: Fighter, window: Dictionary) -> void:
 			var targets: Array[Fighter] = [hero]
-			HitResolver.resolve(from, window, from.foes if from == hero else targets))
+			missiles.handle(from, window, from.foes if from == hero else targets))
 	shared = SharedFight.new(self)
 	add_child(shared)
 	for who: Fighter in everyone:
@@ -99,6 +102,7 @@ func _ready() -> void:
 		if StyleData.player_styles().has(wanted):
 			hero.arm(i, wanted)
 	present()
+	practice.visible = options.get("panel", "0") == "1"
 	auto_play = options.get("auto", "0") == "1"
 	_seconds = float(options.get("seconds", "-1"))
 	_players = int(options.get("players", "1"))
@@ -142,6 +146,7 @@ func _meet(options: Dictionary[String, String]) -> void:
 func welcome(ally: Ally) -> void:
 	add_child(ally)
 	everyone.append(ally)
+	ally.struck.connect(missiles.show_only)
 	for dummy: Dummy in dummies:
 		dummy.foes.append(ally)
 
@@ -212,6 +217,7 @@ func _process(delta: float) -> void:
 	for ally: Ally in shared.allies.values():
 		ally.advance(delta, now, camera.basis.z)
 	_move_dummies(delta)
+	missiles.tick(delta, now, camera.basis.z)
 	_keep_apart()
 	shared.tick(delta)
 	var places: PackedVector3Array = []

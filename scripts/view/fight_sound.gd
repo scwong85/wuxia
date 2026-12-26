@@ -2,7 +2,7 @@ class_name FightSound
 extends Node
 ## Plays the sounds from assets/sounds. Several can overlap, and the same one is never repeated exactly.
 
-const NAMES: PackedStringArray = ["swing_blade", "swing_blade_heavy", "swing_fist", "swing_fist_heavy", "contact_blade", "contact_fist",
+const NAMES: PackedStringArray = ["swing_blade", "swing_blade_heavy", "swing_fist", "swing_fist_heavy", "contact_blade", "contact_fist", "swing_pole", "swing_pole_heavy", "contact_pole", "swing_needle", "swing_needle_heavy", "contact_needle",
 	"body", "body_heavy", "parry", "break", "finisher", "dodge", "swap", "burst", "shatter", "charge", "dry"]
 const VOICES: int = 16
 const APART: float = 0.03  ## seconds before the same sound may start again, so a crowd is not deafening

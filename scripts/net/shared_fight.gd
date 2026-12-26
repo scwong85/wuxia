@@ -297,7 +297,7 @@ func _settle(from: int, number: int, claim: Dictionary, attacker: Fighter) -> vo
 		return
 	var what: String = "hit"
 	if str(claim["id"]).begins_with("parry:"):
-		if HitResolver.parry(foe, attacker):
+		if HitResolver.parry(foe, attacker, {}, str(claim["id"]).trim_prefix("parry:")):
 			what = "break"
 	else:
 		var move: Dictionary = StyleData.find_move(claim["id"])

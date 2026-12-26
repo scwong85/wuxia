@@ -124,7 +124,8 @@
 					"reach": 0.3
 				}
 			],
-			"heavy": true
+			"heavy": true,
+			"hint": "Push the gate open: throws back whoever stands in front."
 		},
 		"hanyue.2": {
 			"name": "撞钟",
@@ -151,7 +152,8 @@
 					"reach": 0.3
 				}
 			],
-			"heavy": true
+			"heavy": true,
+			"hint": "Ram ahead with the shoulder."
 		},
 		"hanyue.3": {
 			"name": "崩石",
@@ -187,7 +189,8 @@
 				}
 			],
 			"heavy": true,
-			"shock": 1.5
+			"shock": 1.5,
+			"hint": "Strike the ground and shake everybody near."
 		},
 		"hanyue.4": {
 			"name": "连岳",
@@ -246,7 +249,8 @@
 					"reach": 0.3
 				}
 			],
-			"final": { "damage": 1.6, "posture": 28, "knockback": 3, "heavy": true }
+			"final": { "damage": 1.6, "posture": 28, "knockback": 3, "heavy": true },
+			"hint": "Four punches and a hammer."
 		},
 		"hanyue.5": {
 			"name": "山河倾",
@@ -275,7 +279,8 @@
 			],
 			"heavy": true,
 			"hitStopMs": 160,
-			"shock": 4.2
+			"shock": 4.2,
+			"hint": "Leap and bring the mountain down."
 		},
 		"hanyue.counter": {
 			"name": "顺水推山",

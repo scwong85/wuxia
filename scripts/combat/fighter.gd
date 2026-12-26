@@ -23,6 +23,8 @@ const QI_PARRY: float = 12.0
 const CHILL_LASTS: float = 4.0
 const CHILL_SLOWS: float = 0.06  ## per layer
 const BLEED_TIME: float = 3.0
+const SWAP_TIME: float = 1.6
+const SWAP_BONUS: float = 1.3
 const TOUCH: float = 1.05  ## a dash stops this far from the target it aims at
 
 var styles: Array[Dictionary] = []
@@ -60,13 +62,16 @@ var _heading: Vector3 = Vector3(0, 0, 1)
 var _drawing: Dictionary[int, RibbonStroke] = {}
 var _since_chain: float = INF
 var _hurt_ms: float = 0.0
+var _own_weapon: String  ## for a style that names none
+var _fresh: float = 0.0  ## seconds in which the first hit after a swap is stronger
 var _hold_ms: float = 0.0
 var _chill_left: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
 
 
 func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 8) -> void:
-	super(kind, weapon)
+	super(kind)
+	_own_weapon = weapon
 	most_health = life
 	health = life
 	for id: String in style_ids:
@@ -116,7 +121,18 @@ func place_of(id: String) -> int:
 
 
 func power() -> Power:
-	return build.power(style()["id"], place_of(form.id) if form != null else 0)
+	var made: Power = build.power(style()["id"], place_of(form.id) if form != null else 0)
+	if _fresh > 0.0:
+		made.damage *= SWAP_BONUS
+		made.posture *= SWAP_BONUS
+	return made
+
+
+## The first hit after a swap has landed. True when it got the bonus.
+func spend_swap() -> bool:
+	var was: bool = _fresh > 0.0
+	_fresh = 0.0
+	return was
 
 
 func show_art(what: String, at: Vector3, direction: Vector3, size: float) -> void:
@@ -219,6 +235,7 @@ func swap() -> void:
 		return
 	_leave()
 	slot = (slot + 1) % styles.size()
+	_fresh = SWAP_TIME * (1.0 + build.plus("swapLonger"))
 	acted.emit("swap", "", 0.0)
 	_show_weapon()
 	_enter(Kind.FREE)
@@ -227,8 +244,8 @@ func swap() -> void:
 
 
 func _show_weapon() -> void:
-	if held != null:
-		held.visible = family() == "sword"
+	var weapon: Dictionary = style().get("weapon", {})
+	wield(str(weapon.get("model", _own_weapon if family() != "fist" else "")), float(weapon.get("tip", 0.98)))
 
 
 # --- Moves
@@ -249,7 +266,7 @@ func _begin(id: String, direction: Vector3) -> void:
 			spots.append(flat(foe.position))
 	if direction.length_squared() < 0.0001:
 		direction = facing()
-	var choice: Dictionary = SoftAim.pick(flat(position), flat(direction), spots)
+	var choice: Dictionary = SoftAim.pick(flat(position), flat(direction), spots, maxf(float(move["shape"].get("range", 0.0)), SoftAim.REACH))
 	var dash: float = float(move["dash"]["metres"])
 	if not move.get("through", false):
 		dash = minf(dash, maxf(float(choice["distance"]) - TOUCH, 0.0))
@@ -296,6 +313,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	if art != null:
 		art.tick(delta)
 	_safe = maxf(_safe - own, 0.0)
+	_fresh = maxf(_fresh - own, 0.0)
 	if form == null:
 		_since_chain += own
 	gain_qi(own * QI_BACK)
@@ -329,6 +347,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 		Kind.HELD:
 			if state_ms >= _hold_ms:
 				_rest()
+			fade_flash(own)
 			return  # nothing about it moves
 		Kind.DOWN:
 			if rises and state_ms >= RISE_AFTER_MS:
@@ -394,6 +413,9 @@ func _step(delta: float, time: float) -> void:
 	state_ms = running.ms
 	tick(delta)
 	position += _heading * running.dash_between(before, running.ms)
+	var turn_at: float = running.move.get("turnMs", INF)
+	if before < turn_at and running.ms >= turn_at:
+		face(-_heading)  # past the enemy, and round to its back
 	for window: Dictionary in running.windows:
 		if not window["swung"] and running.ms >= window["from"] - 45.0:
 			window["swung"] = true
@@ -434,6 +456,8 @@ func tick_strokes(now: float) -> void:
 func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power = Power.new()) -> String:
 	if state == Kind.DOWN or _safe > 0.0:
 		return "miss"
+	if _slips_away():
+		return "dodge"
 	if FightState.evades(state, state_ms, build.plus("dodgeWindowMs")):
 		_turned_away("dodge")
 		return "dodge"
@@ -475,9 +499,27 @@ func _turned_away(what: String) -> void:
 		art.turned_away(what)
 
 
+## Some forms carry their own dodge.
+func _slips_away() -> bool:
+	if form == null or not form.move.has("safeMs"):
+		return false
+	return form.ms >= float(form.move["safeMs"][0]) and form.ms <= float(form.move["safeMs"][1])
+
+
+## A missile arrives. True when it is parried out of the air.
+func deflects(at: Vector3) -> bool:
+	if not FightState.parries(state, state_ms, build.plus("parryWindowMs")):
+		return false
+	gain_qi(QI_PARRY)
+	_turned_away("parry")
+	_safe = 0.2
+	Events.deflected.emit(self, at)
+	return true
+
+
 ## True while small hits do not interrupt this fighter.
 func steady() -> bool:
-	return state == Kind.ATTACK and art != null and art.steady()
+	return state == Kind.ATTACK and (art != null and art.steady() or form != null and form.move.get("steady", false))
 
 
 ## Knockback, frost, wounds and the white flash: everything a blow does besides health and posture.
@@ -526,19 +568,30 @@ func break_open() -> void:
 
 func _counter(attacker: Fighter) -> void:
 	_safe = 0.35
+	if StyleData.family(family())["parry"]["effect"] == "behind":
+		var way: Vector3 = attacker.position - position
+		way.y = 0.0
+		position = attacker.position + way.normalized() * 1.25
+		show_art("slip", position, way.normalized(), 0.8)
 	if style().has("counter"):
 		_enter(Kind.FREE)
 		_begin(style()["counter"], attacker.position - position)
 
 
 ## This fighter's attack was parried: it reels and loses posture. True when that breaks it.
-func was_parried(by: Fighter) -> bool:
-	var breaks: bool = posture.add(float(StyleData.family(by.family())["parry"]["posture"]))
+func was_parried(by: Fighter, amount: float) -> bool:
+	var breaks: bool = posture.add(amount * by.build.factor("parryPosture"))
 	stagger(true, by.position - position)
 	_hurt_ms = 700.0
 	if breaks:
 		break_open()
 	return breaks
+
+
+## Stays off balance for this long.
+func reel(ms: float) -> void:
+	if state == Kind.HURT:
+		_hurt_ms = ms
 
 
 func fall() -> void:

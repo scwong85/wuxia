@@ -246,13 +246,21 @@ Decided while building:
 
 ### Milestone 4: all six weapon families
 
-- [ ] 断江刀法, 破阵枪法 and 藏锋匕法
-- [ ] 流萤飞刀, with pooled projectiles that return
-- [ ] A parry animation and counter for each family
-- [ ] Swap attacks: the first hit after a swap gets a small bonus
-- [ ] Training screen listing every form and its controls
+- [x] 断江刀法, 破阵枪法 and 藏锋匕法
+- [x] 流萤飞刀, with pooled projectiles that return
+- [x] A parry animation and counter for each family
+- [x] Swap attacks: the first hit after a swap gets a small bonus
+- [x] Training screen listing every form and its controls
 
 **Done when:** each family has a situation where you would choose it, and swapping between any two feels smooth.
+
+Decided while building:
+
+- A style names the weapon it holds, so two styles of a family can differ. The parry reward belongs to the family (`data/weapons.json`).
+- Moves can carry more than a hit: `steady` (small hits do not stop it), `safeMs` (its own dodge), `turnMs` (ends behind the enemy), `pull`, `bleed` and `hold`.
+- A swarm of knives spreads over a crowd: one target takes at most two on the way out and two on the way back.
+- The first hit within 1.6 seconds of a swap does 30% more.
+- `?scene=poses&clips=spear_sweep&weapon=Spear` shows any animation as a sheet of poses.
 
 ### Milestone 5: enemies and first boss
 

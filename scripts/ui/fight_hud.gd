@@ -115,7 +115,7 @@ func _process(delta: float) -> void:
 	_lack = maxf(_lack - delta, 0.0)
 	_bars.queue_redraw()
 	_attacks.set_pressed_no_signal(_arena.attacks)
-	_side.visible = not _arena.tuning.visible
+	_side.visible = not _arena.tuning.visible and not _arena.practice.visible
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()

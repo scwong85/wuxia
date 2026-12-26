@@ -1,18 +1,62 @@
 {
 	"sword": {
 		"name": "剑",
+		"english": "Sword",
 		"hitStopMs": { "light": 40, "heavy": 85 },
 		"splashDelayMs": 35,
 		"parryClip": "sword_parry",
-		"parry": { "posture": 26 },
+		"parry": { "posture": 26, "effect": "none" },
+		"parryText": "Answers with an instant thrust",
 		"sound": "blade"
 	},
 	"fist": {
 		"name": "拳脚",
+		"english": "Fists",
 		"hitStopMs": { "light": 30, "heavy": 80 },
 		"splashDelayMs": 0,
 		"parryClip": "fist_parry",
-		"parry": { "posture": 26 },
+		"parry": { "posture": 26, "effect": "redirect" },
+		"parryText": "Redirects the attacker past you and opens a throw",
 		"sound": "fist"
+	},
+	"sabre": {
+		"name": "刀",
+		"english": "Sabre",
+		"hitStopMs": { "light": 65, "heavy": 120 },
+		"splashDelayMs": 45,
+		"parryClip": "sabre_parry",
+		"parry": { "posture": 58, "effect": "none" },
+		"parryText": "Heavy posture damage",
+		"sound": "blade"
+	},
+	"long": {
+		"name": "长兵器",
+		"english": "Long weapon",
+		"hitStopMs": { "light": 70, "heavy": 130 },
+		"splashDelayMs": 20,
+		"parryClip": "spear_parry",
+		"parry": { "posture": 26, "effect": "none" },
+		"parryText": "Pushes back everyone in front",
+		"sound": "pole"
+	},
+	"short": {
+		"name": "短兵器",
+		"english": "Short weapon",
+		"hitStopMs": { "light": 30, "heavy": 80 },
+		"splashDelayMs": 20,
+		"parryClip": "dagger_parry",
+		"parry": { "posture": 26, "effect": "behind" },
+		"parryText": "Slips behind the attacker",
+		"sound": "blade"
+	},
+	"hidden": {
+		"name": "暗器",
+		"english": "Hidden weapon",
+		"hitStopMs": { "light": 15, "heavy": 60 },
+		"splashDelayMs": 0,
+		"parryClip": "knife_parry",
+		"parry": { "posture": 22, "effect": "pin" },
+		"parryText": "Pins the attacker, and sends missiles back",
+		"sound": "needle"
 	}
 }

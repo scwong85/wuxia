@@ -4,13 +4,14 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
-const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "run"]
-const TIP: float = 0.98  ## metres from the grip
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "run"]
 
+static var _weapons: Dictionary[String, Mesh] = {}
 static var _clips: PackedStringArray = []
 
 var body: MeshInstance3D
-var held: MeshInstance3D  ## the weapon in the hand, if it is not part of the body
+var held: MeshInstance3D  ## the weapon in the hand; hidden when there is none, or when it is part of the body
+var tip: float = 0.98  ## metres from the grip to its point
 var skeleton: Skeleton3D
 var player: AnimationPlayer
 var step: float = 0.0  ## seconds between animation updates; 0 updates every frame
@@ -20,7 +21,7 @@ var _waiting: float = 0.0
 var _grip: int
 
 
-## `kind` is a mesh in people.glb. `weapon` is another one to hold, or "" when it is part of the body.
+## `kind` is a mesh in people.glb.
 func _init(kind: String, weapon: String = "") -> void:
 	var model: Node = MODEL.instantiate()
 	add_child(model)
@@ -35,17 +36,31 @@ func _init(kind: String, weapon: String = "") -> void:
 		if piece.name == kind:
 			body = piece
 			_paint(piece)
-		elif piece.name == weapon:
-			var hand: BoneAttachment3D = BoneAttachment3D.new()
-			skeleton.add_child(hand)
-			hand.bone_idx = _grip
-			piece.owner = null
-			piece.reparent(hand, false)
-			piece.transform = Transform3D.IDENTITY
-			_paint(piece)
-			held = piece
 		else:
 			piece.free()
+	var hand: BoneAttachment3D = BoneAttachment3D.new()
+	skeleton.add_child(hand)
+	hand.bone_idx = _grip
+	held = MeshInstance3D.new()
+	hand.add_child(held)
+	_paint(held)
+	wield(weapon)
+
+
+## Takes a weapon from people.glb into the hand; "" empties it.
+func wield(weapon: String, length: float = 0.98) -> void:
+	held.visible = weapon != ""
+	tip = length
+	if weapon != "":
+		held.mesh = weapon_mesh(weapon)
+
+
+static func weapon_mesh(kind: String) -> Mesh:
+	if not _weapons.has(kind):
+		var model: Node = MODEL.instantiate()
+		_weapons[kind] = (model.find_child(kind) as MeshInstance3D).mesh
+		model.free()
+	return _weapons[kind]
 
 
 func _paint(piece: MeshInstance3D) -> void:
@@ -60,9 +75,7 @@ func play(clip: String, blend: float = 0.12, speed: float = 1.0, from: float = 0
 
 
 func tick(delta: float) -> void:
-	if flash > 0.0:
-		flash = maxf(flash - delta * 9.0, 0.0)
-		body.set_instance_shader_parameter("flash", minf(flash, 1.0))
+	fade_flash(delta)
 	_waiting += delta
 	if _waiting >= step:
 		player.advance(_waiting)
@@ -76,6 +89,12 @@ func glaze(strength: float) -> void:
 		body.set_instance_shader_parameter("glaze", strength)
 
 
+func fade_flash(delta: float) -> void:
+	if flash > 0.0:
+		flash = maxf(flash - delta * 9.0, 0.0)
+		body.set_instance_shader_parameter("flash", minf(flash, 1.0))
+
+
 func flash_white() -> void:
 	flash = 1.35
 	body.set_instance_shader_parameter("flash", 1.0)
@@ -86,7 +105,7 @@ func flash_white() -> void:
 func line_of(point: String) -> PackedVector3Array:
 	if point == "weapon":
 		var place: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(_grip)
-		return [place * Vector3(0, TIP, 0), place.origin]
+		return [place * Vector3(0, tip, 0), place.origin]
 	var fist: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("DEF-" + point)).origin
 	var elbow: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("DEF-forearm" + point.right(2))).origin
 	return [fist + (fist - elbow).normalized() * 0.12, elbow]

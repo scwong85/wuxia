@@ -1,9 +1,11 @@
 class_name PracticePanel
 extends PanelContainer
-## For the training ground: choose 内功, mastery and both styles freely.
+## For the training ground: choose 内功, mastery and both styles freely, and read what every form does and how to do it.
 
 var _arena: Arena
 var _pages: VBoxContainer
+var _list: VBoxContainer
+var _shown: int = 0  ## the weapon whose forms are listed
 var _about: Label
 
 
@@ -14,10 +16,19 @@ func _init(arena: Arena) -> void:
 
 func _ready() -> void:
 	theme = PaperTheme.make(17)
+	add_theme_stylebox_override("panel", PaperTheme.card(0.95))
 	position = Vector2(16, 90)
+	var both: HBoxContainer = HBoxContainer.new()
+	both.add_theme_constant_override("separation", 26)
+	add_child(both)
 	_pages = VBoxContainer.new()
-	_pages.custom_minimum_size.x = 380
-	add_child(_pages)
+	_pages.custom_minimum_size.x = 340
+	both.add_child(_pages)
+	_list = VBoxContainer.new()
+	_list.custom_minimum_size.x = 620
+	_list.add_theme_constant_override("separation", 3)
+	both.add_child(_list)
+	Settings.device_changed.connect(_refresh)
 	visibility_changed.connect(_refresh)
 	_refresh()
 
@@ -41,7 +52,7 @@ func _refresh() -> void:
 				_refresh())
 	_about = Label.new()
 	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_about.custom_minimum_size.x = 380
+	_about.custom_minimum_size.x = 340
 	var lines: PackedStringArray = []
 	if hero.build.inner != "":
 		lines.append(hero.build.about()["about"])
@@ -50,6 +61,7 @@ func _refresh() -> void:
 		lines.append("%s: %s" % [style["name"], style["about"]])
 	_about.text = "\n".join(lines)
 	_pages.add_child(_about)
+	_list_forms()
 
 
 func change(inner: String, tier: int) -> void:
@@ -81,3 +93,61 @@ func _choice(text: String, options: Array, chosen: int, pick: Callable) -> void:
 	list.item_selected.connect(pick, CONNECT_DEFERRED)
 	row.add_child(list)
 	_pages.add_child(row)
+
+
+func _list_forms() -> void:
+	for old: Node in _list.get_children():
+		_list.remove_child(old)
+		old.queue_free()
+	var tabs: HBoxContainer = HBoxContainer.new()
+	_list.add_child(tabs)
+	for place: int in 2:
+		var tab: Button = Button.new()
+		tab.text = _arena.hero.styles[place]["name"]
+		tab.focus_mode = Control.FOCUS_NONE
+		tab.modulate.a = 1.0 if place == _shown else 0.55
+		tab.pressed.connect(func() -> void:
+			_shown = place
+			_list_forms(), CONNECT_DEFERRED)
+		tabs.add_child(tab)
+	var style: Dictionary = _arena.hero.styles[_shown]
+	_entry("Light chain", Settings.label("light"), "Three quick hits. The chain goes on through a swap, and every hit returns 真气.", style["chain"][0])
+	for i: int in style["forms"].size():
+		var move: Dictionary = style["moves"][style["forms"][i]]
+		_entry("%s   %d 真气" % [move["name"], roundi(move["qi"])], Settings.label("form_%d" % (i + 1)), move.get("hint", ""), style["forms"][i])
+	_entry("Parry", Settings.label("parry"), "Press as the ring closes. %s." % StyleData.family(style["family"])["parryText"])
+	_entry("Dodge", Settings.label("dodge"), "Cuts short most recoveries. Nothing touches you at its start.")
+	_entry("Swap weapon", Settings.label("swap"), "Your first hit after a swap is 30% stronger.")
+	_entry("Finisher", Settings.label("light"), "When an enemy shows 破, strike it from close by.", style.get("finisher", ""))
+
+
+func _entry(name_of_it: String, button: String, hint: String, move: String = "") -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	for part: Array in [[name_of_it, 170, 1.0], [button, 84, 0.65]]:
+		var words: Label = Label.new()
+		words.text = part[0]
+		words.custom_minimum_size.x = part[1]
+		words.modulate.a = part[2]
+		row.add_child(words)
+	var about: Label = Label.new()
+	about.text = hint
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(about)
+	if move != "":
+		var show_it: Button = Button.new()
+		show_it.text = "Show"
+		show_it.focus_mode = Control.FOCUS_NONE
+		show_it.pressed.connect(func() -> void: perform(_shown, move))
+		row.add_child(show_it)
+	_list.add_child(row)
+
+
+## Lets the hero demonstrate a move, free of charge.
+func perform(place: int, move: String) -> void:
+	var hero: Fighter = _arena.hero
+	if hero.busy():
+		return
+	if hero.slot != place:
+		hero.swap()
+	hero.begin(move, Vector3(1, 0, 0.3))

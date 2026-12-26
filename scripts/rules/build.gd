@@ -65,7 +65,7 @@ func power(style: String, place: int = 0) -> Power:
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.
 func tune(move: Dictionary, style: String, place: int = 0) -> Dictionary:
 	var made: Dictionary = move.duplicate()
-	var early: float = plus("cancelEarlyMs")
+	var early: float = minf(plus("cancelEarlyMs"), float(move["cancelFromMs"]) * 0.2)  # quick moves gain less
 	if early > 0.0:
 		var last: float = float(move["hitWindowsMs"][-1][1])
 		made["cancelFromMs"] = maxf(float(move["cancelFromMs"]) - early, last)

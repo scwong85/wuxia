@@ -17,7 +17,7 @@ Now: **milestone 1**, an arena for hitting dummies until it feels good. [Play it
 | Swap weapon | Tab | Y |
 | Tuning panel | T | – |
 | Play together | P | – |
-| 内功 and styles | G | – |
+| Training screen: 内功, styles and every form | G | – |
 
 The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
 

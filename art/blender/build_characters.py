@@ -72,7 +72,7 @@ def person(name, rig, parts, material):
     bpy.ops.object.join()
     obj = parts[0]
     obj.name = obj.data.name = name
-    if name != "Sword":
+    if name not in WEAPONS:
         obj.parent = rig
         obj.modifiers.new("Rig", "ARMATURE").object = rig
         bpy.ops.object.vertex_group_limit_total(limit=4)
@@ -156,6 +156,11 @@ PEOPLE = {
 }
 
 
+# Held in the right hand. The game picks one by the style's "weapon".
+WEAPONS = {"Sword": c.sword, "Sabre": c.great_sabre, "Spear": c.spear, "Staff": c.staff, "Dagger": c.dagger, "Fan": c.fan, "Knife": c.knife,
+           "Needle": c.needle}
+
+
 def main():
     rig, body = r.load(SOURCE)
     clip = bpy.data.actions
@@ -169,12 +174,13 @@ def main():
     ink = bpy.data.materials.new("Ink")
     for name, (triangles, paint, hem, clothes, weapon) in PEOPLE.items():
         person(name, rig, [body_part(body, triangles, paint, hem), costume(clothes, rig, weapon)], ink)
-    held = c.Shape()
-    c.sword(held)
-    weapon = person("Sword", rig, [held.build("part")], ink)
-    # glTF turns Blender's Z-up into Y-up; undo that here so the blade stays on +Y in the game.
-    weapon.data.transform(Matrix.Rotation(1.5707963, 4, "X"))
-    weapon.vertex_groups.clear()
+    for name, build in WEAPONS.items():
+        held = c.Shape()
+        build(held)
+        weapon = person(name, rig, [held.build("part")], ink)
+        # glTF turns Blender's Z-up into Y-up; undo that here so the blade stays on +Y in the game.
+        weapon.data.transform(Matrix.Rotation(1.5707963, 4, "X"))
+        weapon.vertex_groups.clear()
     bpy.data.objects.remove(body)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

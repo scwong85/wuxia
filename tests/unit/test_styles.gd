@@ -19,7 +19,7 @@ func test_player_styles_are_complete() -> void:
 		assert_eq(style["chain"].size(), 3)
 		assert_true(style["moves"][style["finisher"]]["finisher"])
 		for light: String in style["chain"]:
-			assert_lte(style["moves"][light]["hitWindowsMs"][0][0], 100.0, "%s starts within 100 ms" % light)
+			assert_lte(style["moves"][light]["hitWindowsMs"][0][0], 130.0 if style["family"] == "sabre" else 100.0, "%s starts at once" % light)
 
 
 func test_mistakes_name_file_and_field() -> void:

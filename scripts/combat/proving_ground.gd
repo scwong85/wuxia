@@ -8,13 +8,15 @@ const PLACES: Array[Vector3] = [Vector3(0, 0, 1.5), Vector3(-1.1, 0, 1.7), Vecto
 
 var hero: Fighter
 var targets: Array[Dummy] = []
+var missiles: Missiles = Missiles.new()
 var now: float = 0.0
 
 
 func _ready() -> void:
 	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
 	add_child(hero)
-	hero.struck.connect(func(who: Fighter, window: Dictionary) -> void: HitResolver.resolve(who, window, who.foes))
+	add_child(missiles)
+	hero.struck.connect(func(who: Fighter, window: Dictionary) -> void: missiles.handle(who, window, who.foes))
 	for i: int in PLACES.size():
 		var target: Dummy = Dummy.new("Bandit", "dummy_sabre", "", PLACES[i])
 		add_child(target)
@@ -34,6 +36,7 @@ func measure(style: String, inner: String, tier: int, move: String) -> Dictionar
 	hero.position = Vector3.ZERO
 	hero.push = Vector3.ZERO
 	hero.clock = FightClock.new()
+	missiles.clear()
 	for target: Dummy in targets:
 		target.most_health = 100000.0
 		target.rise()
@@ -45,11 +48,12 @@ func measure(style: String, inner: String, tier: int, move: String) -> Dictionar
 	for i: int in 260:
 		now += STEP
 		hero.advance(STEP, now, Vector3.UP)
+		missiles.tick(STEP, now, Vector3.UP)
 		for target: Dummy in targets:
 			target.advance(STEP, now, Vector3.UP)
 		if hero.busy():
 			busy = (i + 1) * STEP
-		elif i * STEP > busy + 0.5:
+		elif i * STEP > busy + 0.9:
 			break
 	var sum: Dictionary = {"damage": 0.0, "posture": 0.0, "seconds": busy}
 	for i: int in targets.size():

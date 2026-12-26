@@ -95,9 +95,9 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 	return "hit"
 
 
-func was_parried(by: Fighter) -> bool:
+func was_parried(by: Fighter, amount: float) -> bool:
 	if mine:
-		return super(by)
+		return super(by, amount)
 	guide.calm = 0.35
 	stagger(true, by.position - position)
 	return false

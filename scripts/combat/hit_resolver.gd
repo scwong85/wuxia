@@ -37,6 +37,8 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	if attacker.art != null:
 		attacker.art.hit_landing(target, move, power)
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)
+	if not hit["result"] in ["miss", "dodge", "parry"] and attacker.spend_swap():
+		attacker.show_art("fresh", target.position, away, 0.9)
 	_tell(attacker, target, hit, id, window)
 	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.art.hit_landed(hit)
@@ -103,12 +105,21 @@ static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: V
 
 
 ## `target` turned the blow of `attacker` away. True when that broke the attacker's posture.
-static func parry(attacker: Fighter, target: Fighter, hit: Dictionary = {}) -> bool:
+## `family` is the weapon it was parried with; each has its own reward.
+static func parry(attacker: Fighter, target: Fighter, hit: Dictionary = {}, family: String = target.family()) -> bool:
+	var reward: Dictionary = StyleData.family(family)["parry"]
 	hit.merge({"attacker": attacker, "target": target, "direction": (target.position - attacker.position).normalized(), "result": "parry"})
 	hit["at"] = (attacker.position + target.position) * 0.5 + Vector3(0, 1.3, 0)
 	attacker.clock.stop(110.0)
 	target.clock.stop(70.0)
-	hit["broke"] = attacker.was_parried(target)
+	hit["broke"] = attacker.was_parried(target, float(reward["posture"]))
+	if not hit["broke"]:
+		match str(reward["effect"]):
+			"redirect":  # it stumbles past, with its back open
+				attacker.push = (target.position - attacker.position).normalized() * 9.0
+				attacker.reel(1000.0)
+			"pin":
+				attacker.be_held(Power.Hold.POINT, 900.0 * (1.0 - attacker.resist))
 	Events.parried.emit(hit)
 	if hit["broke"]:
 		Events.posture_broken.emit(attacker)

@@ -6,6 +6,7 @@
 	"family": "sword",
 	"school": "qingyan",
 	"stance": "sword_idle",
+	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
 	"chain": ["tingyu.light1", "tingyu.light2", "tingyu.light3"],
 	"forms": ["tingyu.1", "tingyu.2", "tingyu.3", "tingyu.4", "tingyu.5"],
@@ -79,7 +80,8 @@
 			"knockback": 0.5,
 			"dash": { "metres": 1.2, "fromMs": 60, "toMs": 165 },
 			"strokes": [{ "ms": [112, 190], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.5 }],
-			"heavy": true
+			"heavy": true,
+			"hint": "A falling cut on one enemy, good against posture."
 		},
 		"tingyu.2": {
 			"name": "疏雨敲竹",
@@ -107,7 +109,8 @@
 				},
 				{ "ms": [246, 300], "kind": "thrust", "from": "weapon", "width": 0.34, "life": 0.5 }
 			],
-			"final": { "damage": 1, "posture": 12, "knockback": 1.8 }
+			"final": { "damage": 1, "posture": 12, "knockback": 1.8 },
+			"hint": "Three quick thrusts."
 		},
 		"tingyu.3": {
 			"name": "斜风入帘",
@@ -125,7 +128,8 @@
 			"knockback": 1,
 			"dash": { "metres": 2.8, "fromMs": 75, "toMs": 195 },
 			"strokes": [{ "ms": [90, 200], "kind": "thrust", "from": "weapon", "width": 0.34, "life": 0.55 }],
-			"through": true
+			"through": true,
+			"hint": "Dash straight through the enemy."
 		},
 		"tingyu.4": {
 			"name": "骤雨打荷",
@@ -146,7 +150,8 @@
 				{ "ms": [90, 490], "kind": "cut", "from": "weapon", "width": 0.75, "life": 0.45 },
 				{ "ms": [500, 600], "kind": "cut", "from": "weapon", "width": 0.9, "life": 0.5 }
 			],
-			"final": { "damage": 1.2, "posture": 16, "knockback": 2.6, "heavy": true }
+			"final": { "damage": 1.2, "posture": 16, "knockback": 2.6, "heavy": true },
+			"hint": "Spin through the crowd with six cuts."
 		},
 		"tingyu.5": {
 			"name": "雨歇天青",
@@ -175,7 +180,8 @@
 			],
 			"heavy": true,
 			"hitStopMs": 140,
-			"shock": 1.6
+			"shock": 1.6,
+			"hint": "Stillness, then one enormous cut."
 		},
 		"tingyu.counter": {
 			"name": "听雨还剑",

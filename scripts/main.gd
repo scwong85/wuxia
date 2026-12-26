@@ -1,7 +1,8 @@
 extends Node
 ## Opens the scene named by ?scene=, or the arena.
 
-const SCENES: Dictionary[String, String] = {"arena": "res://scenes/arena.tscn", "proof": "res://scenes/proof.tscn"}
+const SCENES: Dictionary[String, String] = {"arena": "res://scenes/arena.tscn", "proof": "res://scenes/proof.tscn",
+	"poses": "res://scenes/poses.tscn"}
 
 
 func _ready() -> void:

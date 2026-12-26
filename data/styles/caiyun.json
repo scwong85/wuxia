@@ -6,6 +6,7 @@
 	"family": "sword",
 	"school": "qingyan",
 	"stance": "cloud_idle",
+	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0, "wash": 0.75, "bump": 0.8 },
 	"chain": ["caiyun.light1", "caiyun.light2", "caiyun.light3"],
 	"forms": ["caiyun.1", "caiyun.2", "caiyun.3", "caiyun.4", "caiyun.5"],
@@ -88,7 +89,8 @@
 					"reach": 0.9
 				}
 			],
-			"heavy": true
+			"heavy": true,
+			"hint": "A dashing cut across a wide front."
 		},
 		"caiyun.2": {
 			"name": "云开半山",
@@ -123,7 +125,8 @@
 					"reach": 0.4
 				}
 			],
-			"final": { "damage": 1.3, "posture": 22, "knockback": 2.8, "heavy": true }
+			"final": { "damage": 1.3, "posture": 22, "knockback": 2.8, "heavy": true },
+			"hint": "Open the clouds: one cut up, one down."
 		},
 		"caiyun.3": {
 			"name": "卷云归岫",
@@ -159,7 +162,8 @@
 				}
 			],
 			"pull": 1.3,
-			"final": { "damage": 1.1, "posture": 16, "knockback": 0.6, "heavy": true }
+			"final": { "damage": 1.1, "posture": 16, "knockback": 0.6, "heavy": true },
+			"hint": "Turn and draw the whole crowd towards you."
 		},
 		"caiyun.4": {
 			"name": "叠云千重",
@@ -190,7 +194,8 @@
 					"reach": 0.4
 				}
 			],
-			"final": { "damage": 1.4, "posture": 20, "knockback": 3, "heavy": true }
+			"final": { "damage": 1.4, "posture": 20, "knockback": 3, "heavy": true },
+			"hint": "Five cuts, each layer wider than the last."
 		},
 		"caiyun.5": {
 			"name": "云散月明",
@@ -227,7 +232,8 @@
 			],
 			"hitStopMs": 130,
 			"shock": 2.4,
-			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true }
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"hint": "A full moon around you, twice."
 		},
 		"caiyun.counter": {
 			"name": "送客",
