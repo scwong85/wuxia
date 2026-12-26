@@ -264,14 +264,24 @@ Decided while building:
 
 ### Milestone 5: enemies and first boss
 
-- [ ] Three fodder types, with attack turns so only a few strike at once
-- [ ] Two elites with posture and one parryable special attack
-- [ ] Ink warnings for enemy attacks, always drawn on top
-- [ ] First boss, a master of 孤灯剑法, with two phases
-- [ ] Enemy numbers and boss posture that scale from one to four players
-- [ ] A bot that fights each encounter and records its length
+- [x] Three fodder types, with attack turns so only a few strike at once
+- [x] Two elites with posture and one parryable special attack
+- [x] Ink warnings for enemy attacks, always drawn on top
+- [x] First boss, a master of 孤灯剑法, with two phases
+- [x] Enemy numbers and boss posture that scale from one to four players
+- [x] A bot that fights each encounter and records its length
 
 **Done when:** you lose to the boss, know why and want to retry.
+
+Decided while building:
+
+- Every place with fighting builds on `scripts/stage.gd`. Enemies are entries in `data/enemies.json`; `scripts/combat/mind.gd` decides what one does and `encounter.gd` lets waves in and hands out attack turns (two at once, one more for each friend).
+- Warnings are painted on the ground in the exact shape of the attack. Amber can be parried; crimson with the seal 危 cannot.
+- Small hits do not stop elites, and nothing but broken posture stops a boss. A finisher ends a phase of the boss, not the whole fight.
+- The master raises his lamp (挑灯): hitting him then is answered. The player will learn the same form in 孤灯剑法.
+- With four players there are 2.5 times as many small enemies; elites and bosses have 3.1 times the health and 2.35 times the posture.
+- After a defeat the game names the attack that ended it and what helps against it.
+- `tools/trials.sh` lets the bot fight each encounter: 13 to 26 seconds for the small ones and 31 for the boss, attacking without a pause. Expect two or three times that by hand.
 
 ### Milestone 6: 轻功
 

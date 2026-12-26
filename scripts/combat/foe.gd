@@ -1,0 +1,261 @@
+class_name Foe
+extends Fighter
+## An enemy. In a party one game keeps the enemies. In the others `mine` is false: they show at once what they hit,
+## and take health, broken posture and death from the keeper.
+
+const LATE_FINISHER: float = 0.4  ## a friend's finisher still counts this long after the posture has recovered
+const GONE_AFTER_MS: float = 1900.0
+const PLACE: int = 1000  ## lives of the enemies in place n start at n * PLACE, so news about another place is recognised
+const WAITING: int = 8  ## how SharedFight writes that an enemy has not come yet; one more than the last state
+
+var about: Dictionary = {}  ## its entry in data/enemies.json
+var wave: int = 0
+var waiting: bool = false  ## has not entered yet
+var home: Vector3
+var life: int = 0  ## counts how often it got up, so late news about an earlier life is recognised
+var phase: int = 1
+var guide: Guide = Guide.new()
+var mind: Mind
+var _since_broken: float = INF
+var _wrong: float = 0.0
+
+
+## `about` as in data/enemies.json.
+static func make(kind: String, players: int = 1, level: int = 0) -> Foe:
+	var data: Dictionary = StyleData.enemies()[kind]
+	var made: Foe = Foe.new(data["body"], data["style"], "", float(data["health"]), 3 if data["rank"] == "fodder" else 8)
+	made.about = data
+	made.name = kind.capitalize()
+	made.scale = Vector3.ONE * float(data.get("size", 1.0))
+	made.resist = float(data.get("resist", 0.0))
+	made.mind = Mind.new(made)
+	var next: Build = Build.new()
+	next.extra["pushed"] = -float(data.get("weight", 0.0))
+	next.extra["damage"] = 0.14 * level
+	var big: bool = data["rank"] != "fodder"
+	made.learn(next)
+	made.most_health = float(data["health"]) * (1.0 + 0.12 * level) * (1.0 + (0.7 if big else 0.15) * (players - 1))
+	made.health = made.most_health
+	made.posture.most = float(data["posture"]) * (1.0 + 0.05 * level) * (1.0 + (0.45 if big else 0.0) * (players - 1))
+	return made
+
+
+func _init(kind: String, style_id: String, weapon: String, health_most: float, brushes: int = 4) -> void:
+	super(kind, [style_id], weapon, health_most, brushes)
+	own_tint = Color(0.55, 0.20, 0.15)
+	tint = own_tint
+	rises = false
+
+
+func rank() -> String:
+	return about.get("rank", "fodder")
+
+
+func title() -> String:
+	return about.get("name", "")
+
+
+## Says whether this game keeps it.
+func hand_to(us: bool) -> void:
+	if mine == us:
+		return
+	mine = us
+	guide.hear(position, facing(), Vector3.ZERO)
+	wish = Vector3.ZERO
+	look = Vector3.ZERO
+
+
+# --- Coming and going
+
+## Out of sight until its wave comes.
+func wait() -> void:
+	waiting = true
+	visible = false
+	state = Kind.DOWN
+
+
+func enter() -> void:
+	waiting = false
+	visible = true
+	position = home
+	_safe = 0.4
+	guide.hear(home, facing(), Vector3.ZERO)
+	_rest()
+	show_art("enter", position, facing(), 1.0 if rank() == "fodder" else 1.7)
+
+
+func alive() -> bool:
+	return not waiting and super()
+
+
+func advance(delta: float, now: float, view: Vector3) -> void:
+	if waiting:
+		return
+	_since_broken = 0.0 if state == Kind.BROKEN else _since_broken + delta
+	_wrong += delta
+	if not mine:
+		guide.steer(self, delta)
+	_track()
+	super(delta, now, view)
+	if state == Kind.DOWN and not rises and state_ms > GONE_AFTER_MS and visible:
+		visible = false
+		show_art("gone", position, facing(), 0.8)
+
+
+## While it winds up, an attack still turns towards its target.
+func _track() -> void:
+	if form == null or form.ms > float(form.move.get("trackMs", 0.0)):
+		return
+	if not mine:
+		_heading = guide.heading
+	elif mind != null and is_instance_valid(mind.target):
+		var way: Vector3 = mind.target.position - position
+		way.y = 0.0
+		if way.length() > 0.2:
+			_heading = _heading.slerp(way.normalized(), 0.16).normalized() if _heading.dot(way.normalized()) > -0.95 else way.normalized()
+	face(_heading)
+
+
+## True while its attack is on the way but has not landed, for the warning.
+func winding_up() -> bool:
+	return form != null and not form.windows.is_empty() and form.ms < float(form.windows[0]["from"]) and float(form.move["damage"]) > 0.0
+
+
+# --- Being hit
+
+func steady() -> bool:
+	return super() or about.has("poise")
+
+
+func _gives_way(heavy: bool) -> bool:
+	match str(about.get("poise", "")):
+		"light":
+			return heavy and state != Kind.ATTACK
+		"heavy":
+			return false
+	return super(heavy)
+
+
+## The health at which the next phase begins, or 0.
+func _floor() -> float:
+	var phases: Array = about.get("phases", [])
+	return float(phases[phase - 1]["below"]) * most_health if phase <= phases.size() else 0.0
+
+
+func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power = Power.new()) -> String:
+	if waiting:
+		return "miss"
+	var finishes: bool = move.get("finisher", false)
+	if mine:
+		if finishes and alive() and state != Kind.BROKEN and _since_broken < LATE_FINISHER:
+			break_open()
+		if _floor() > 0.0 and alive() and _safe <= 0.0 and not _slips_away() and not _answers(move):
+			var lost: float = Damage.health(move, state == Kind.BROKEN, power)
+			if finishes and state == Kind.BROKEN or health - lost <= _floor():
+				_feel(attacker, move, direction, power)
+				_next_phase()
+				return "hit"
+		return super(attacker, move, direction, power)
+	if not alive() or _slips_away():
+		return "miss"
+	if _answers(move):
+		return "parry"
+	guide.calm = 0.35
+	_feel(attacker, move, direction, power)
+	if state == Kind.BROKEN:
+		if finishes and _floor() <= 0.0:
+			fall()
+			return "finish"
+	elif power.hold != Power.Hold.NONE:
+		be_held(power.hold, power.hold_ms * (1.0 - resist))
+	elif state != Kind.HELD and _gives_way(bool(move.get("heavy", false))):
+		stagger(bool(move.get("heavy", false)), -direction)
+	return "hit"
+
+
+func _next_phase() -> void:
+	health = _floor()
+	posture = Posture.new(posture.most)
+	var next: Dictionary = about["phases"][phase - 1]
+	phase += 1
+	_begin_phase(next)
+	start(next["enter"], facing(), 0.0)
+	acted.emit("move", next["enter"], 0.0)
+
+
+func _begin_phase(next: Dictionary) -> void:
+	build.extra["speed"] = float(next.get("speed", 0.0))
+	Events.phase_begun.emit(self, next)
+
+
+func _feel(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power) -> void:
+	power.chill *= 1.0 - resist
+	super(attacker, move, direction, power)
+
+
+## Reels longer than a hero does, because this is the reward for the parry.
+func was_parried(by: Fighter, amount: float) -> bool:
+	if not mine:
+		guide.calm = 0.35
+		stagger(true, by.position - position)
+		return false
+	var breaks: bool = posture.add(amount * by.build.factor("parryPosture"))
+	stagger(true, by.position - position)
+	_hurt_ms = 700.0
+	if mind != null:
+		mind.forget()
+	if breaks:
+		break_open()
+	return breaks
+
+
+func fall() -> void:
+	if mind != null:
+		mind.forget()
+	super()
+
+
+func rise(share: float = 1.0) -> void:
+	super(share)
+	life += 1
+	position = home
+	_since_broken = INF
+
+
+# --- News from the keeper
+
+## What the keeper says about it. Small differences are only timing; one that lasts is put right.
+func hear(place: Vector3, heading: Vector3, pace: Vector3, their_state: Kind, their_life: int) -> void:
+	guide.hear(place, heading, pace)
+	if waiting:
+		return
+	if their_life != life:
+		rise()
+		life = their_life
+		position = place
+		if their_state == Kind.DOWN:
+			fall()
+		return
+	if their_state == state or not _lasting(their_state) and not _lasting(state):
+		_wrong = 0.0
+	elif _wrong > 0.6:
+		match their_state:
+			Kind.DOWN:
+				fall()
+			Kind.BROKEN:
+				break_open()
+			Kind.HELD:
+				be_held(Power.Hold.THREAD, 400.0)
+			_:
+				_rest()
+
+
+## A guest notices the next phase by the health.
+func hear_health(now_health: float) -> void:
+	while _floor() > 0.0 and now_health <= _floor() + 0.5:
+		phase += 1
+		_begin_phase(about["phases"][phase - 2])
+
+
+static func _lasting(kind: Kind) -> bool:
+	return kind in [Kind.DOWN, Kind.BROKEN, Kind.HELD]

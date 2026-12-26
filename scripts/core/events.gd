@@ -7,6 +7,7 @@ signal hit_landed(hit: Dictionary)
 signal parried(hit: Dictionary)
 signal deflected(who: Fighter, at: Vector3)  ## a missile was parried
 signal posture_broken(who: Fighter)
+signal phase_begun(who: Foe, phase: Dictionary)  ## a boss changes; the entry in data/enemies.json
 signal finished(hit: Dictionary)
 signal felled(who: Fighter)
 signal swung(who: Fighter, move: Dictionary)

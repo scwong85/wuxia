@@ -25,6 +25,11 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	super(delta, now, view)
 
 
+## Their own game decides about that.
+func was_parried(_by: Fighter, _amount: float) -> bool:
+	return false
+
+
 func hear_move(place: Vector3, heading: Vector3, pace: Vector3, life: float, is_down: bool, weapon: int) -> void:
 	guide.hear(place, heading, pace)
 	health = clampf(life, 0.0, most_health)

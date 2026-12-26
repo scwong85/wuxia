@@ -146,19 +146,79 @@ def brute(s):
     c.face(s)
 
 
+def soldier(s):
+    c.robe(s, c.RUST, 0.60, 0.8, 10)
+    c.sleeves(s, c.RUST, 0.7, 7)
+    c.armour(s, c.DARK, c.MID)
+    c.sash(s, c.UMBER, 0.0, 10)
+    c.neckband(s, c.UMBER)
+    c.helmet(s, c.DARK, c.RUST)
+
+
+def archer(s):
+    c.neckband(s, c.MOSS)
+    c.robe(s, c.MOSS, 0.60, 0.75, 10)
+    c.sleeves(s, c.TAN, 0.7, 7)
+    c.sash(s, c.UMBER, 0.0, 10)
+    c.mantle(s, c.STRAW, 0.10, 0.85)
+    c.head_scarf(s, c.UMBER)
+    s.tube([((-0.05 + d * 0.16, 0.19, 1.12 + d * 0.5), 0.055, 0.045) for d in (0, 1)], 7, "DEF-spine.003", c.UMBER)  # the quiver
+    for i in range(3):
+        s.tube([((0.10 + i * 0.03, 0.18 + i * 0.012, z), 0.012, 0.012) for z in (1.6, 1.78 - i * 0.03)], 4, "DEF-spine.003", c.PAPER, 0.0, 0.5)
+
+
+def assassin(s):
+    c.neckband(s, c.INK)
+    c.robe(s, c.DARK, 0.68, 0.7, 14)
+    c.sleeves(s, c.DARK, 0.62, 9)
+    c.collar(s, c.MAUVE)
+    c.sash(s, c.MAUVE, 0.0, 14)
+    c.hood(s, c.DARK, c.MAUVE)
+
+
+def lamp_keeper(s):
+    """守灯人, master of 孤灯剑法."""
+    c.neckband(s, c.PAPER)
+    c.robe(s, c.DARK, 0.20, 1.2, 20, hem=(c.GOLD, 0.0))
+    c.robe(s, c.INK, 0.72, 0.95, 18)
+    c.sleeves(s, c.DARK, 1.6, 12, trim=(c.GOLD, 0.0))
+    c.mantle(s, c.INK, 0.14, 1.12)
+    c.collar(s, c.PAPER)
+    c.sash(s, c.GOLD, 0.0, 16)
+    c.old_hair(s, c.PAPER)
+    c.face(s)
+
+
+def abbot(s):
+    """The master of the cliff monastery."""
+    c.neckband(s, c.RUST)
+    c.robe(s, c.RUST, 0.30, 1.05, 18, hem=(c.GOLD, 0.0))
+    c.sleeves(s, c.RUST, 1.3, 12, trim=(c.GOLD, 0.0))
+    c.shoulder_cloth(s, c.GOLD)
+    c.sash(s, c.GOLD, 0.0, 14)
+    c.beads(s, c.INK)
+    c.beard(s, c.PAPER)
+    c.face(s)
+
+
 # name: (body triangles, body paint, robe hem, clothes, weapon worn as part of the body)
 PEOPLE = {
     "Hero": (3600, dressed(c.MOON, c.SLATE), 0.42, hero, None),
     "Bandit": (1300, dressed(c.UMBER, c.INK, c.TAN), 0.62, bandit, c.sabre),
     "Monk": (2400, dressed(c.OCHRE, c.UMBER, c.TAN, c.UMBER), 0.40, monk, None),
     "Lady": (2400, dressed(c.MAUVE, c.INDIGO, boots=c.INDIGO), 0.42, lady, None),
-    "Brute": (2200, dressed(c.MOSS, c.INK, c.TAN, arms=c.TAN), 0.66, brute, c.sabre),
+    "Brute": (2200, dressed(c.MOSS, c.INK, c.TAN, arms=c.TAN), 0.66, brute, None),
+    "Soldier": (1300, dressed(c.RUST, c.INK, c.TAN), 0.60, soldier, None),
+    "Archer": (1300, dressed(c.MOSS, c.UMBER, c.TAN), 0.60, archer, None),
+    "Assassin": (2000, dressed(c.DARK, c.INK, boots=c.INK), 0.68, assassin, None),
+    "Keeper": (2400, dressed(c.DARK, c.INK), 0.42, lamp_keeper, None),
+    "Abbot": (2400, dressed(c.RUST, c.UMBER, c.TAN), 0.40, abbot, None),
 }
 
 
 # Held in the right hand. The game picks one by the style's "weapon".
 WEAPONS = {"Sword": c.sword, "Sabre": c.great_sabre, "Spear": c.spear, "Staff": c.staff, "Dagger": c.dagger, "Fan": c.fan, "Knife": c.knife,
-           "Needle": c.needle}
+           "Needle": c.needle, "Bow": c.bow, "Arrow": c.arrow}
 
 
 def main():

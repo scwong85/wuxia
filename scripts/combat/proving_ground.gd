@@ -43,6 +43,10 @@ func measure(style: String, inner: String, tier: int, move: String) -> Dictionar
 		target.posture = Posture.new(100000.0)
 		target.chill = 0.0
 		target.clock = FightClock.new()
+	# A form that waits for a blow is worth what it answers with.
+	var answer: Dictionary = StyleData.find_move(move).get("answer", {})
+	if not answer.is_empty() and float(StyleData.find_move(move)["damage"]) < 0.5:
+		move = answer["move"]
 	hero.start(move, Vector3(0, 0, 1), minf(float(StyleData.find_move(move)["dash"]["metres"]), 0.6))
 	var busy: float = 0.0
 	for i: int in 260:

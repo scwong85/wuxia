@@ -1,0 +1,67 @@
+{
+	"id": "foe_bow",
+	"name": "弓手",
+	"english": "Archer",
+	"about": "",
+	"family": "hidden",
+	"school": "",
+	"stance": "bow_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"forms": [],
+	"weapon": { "model": "Bow", "tip": 0.2 },
+	"moves": {
+		"foe_bow.shoot": {
+			"name": "射",
+			"clip": "bow_shoot",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1400,
+			"hitWindowsMs": [[890, 925]],
+			"dodgeFromMs": 1000,
+			"cancelFromMs": 1250,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 15,
+				"speed": 17,
+				"radius": 0.35,
+				"model": "Arrow"
+			},
+			"damage": 0.55,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 760
+		},
+		"foe_bow.volley": {
+			"name": "三连珠",
+			"clip": "bow_shoot",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1400,
+			"hitWindowsMs": [[890, 925]],
+			"dodgeFromMs": 1000,
+			"cancelFromMs": 1250,
+			"shape": {
+				"type": "throw",
+				"count": 3,
+				"spread": 36,
+				"range": 13,
+				"speed": 15,
+				"radius": 0.35,
+				"model": "Arrow"
+			},
+			"damage": 0.5,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 760
+		}
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"bandits": {
+		"name": "山贼",
+		"english": "Bandits",
+		"waves": [{ "cutter": 4 }, { "cutter": 3, "spearman": 2 }]
+	},
+	"patrol": {
+		"name": "巡卒",
+		"english": "Patrol",
+		"waves": [{ "spearman": 3, "archer": 2 }, { "cutter": 4, "archer": 2 }]
+	},
+	"tower": { "name": "铁塔", "english": "Iron Tower", "waves": [{ "brute": 1, "cutter": 2 }] },
+	"nightwalker": { "name": "夜行人", "english": "Night Walker", "waves": [{ "cutter": 3 }, { "nightwalker": 1 }] },
+	"keeper": { "name": "守灯人", "english": "Keeper of the Lamp", "waves": [{ "keeper": 1 }] }
+}

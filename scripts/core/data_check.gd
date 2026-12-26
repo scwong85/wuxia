@@ -39,6 +39,38 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	return found
 
 
+const RANKS: PackedStringArray = ["fodder", "elite", "boss"]
+
+
+static func foes(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for id: String in data:
+		var one: Dictionary = _object(data[id])
+		for field: String in ["name", "english", "body", "style"]:
+			if not one.get(field) is String:
+				say.call("%s.%s" % [id, field], "must be a text")
+		_numbers(id + ".", one, ["health", "posture", "speed", "xp"], say)
+		if not RANKS.has(str(one.get("rank"))):
+			say.call(id + ".rank", "must be one of %s" % ", ".join(RANKS))
+		if not _is_span(one.get("keep")):
+			say.call(id + ".keep", "must be [near, far]")
+		if not one.get("attacks") is Array or one["attacks"].is_empty():
+			say.call(id + ".attacks", "needs at least one")
+			continue
+		for i: int in one["attacks"].size():
+			var attack: Dictionary = _object(one["attacks"][i])
+			var here: String = "%s.attacks[%d]." % [id, i]
+			_numbers(here, attack, ["weight"], say)
+			for span: String in ["reach", "rest"]:
+				if not _is_span(attack.get(span)):
+					say.call(here + span, "must be [from, to]")
+			for move: Variant in attack.get("moves", []):
+				if StyleData.find_move(str(move)).is_empty():
+					say.call(here + "moves", "names %s, which does not exist" % move)
+	return found
+
+
 const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void"]
 
 
@@ -112,7 +144,7 @@ static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: C
 	if before == 0:
 		if move["dodgeFromMs"] > move["cancelFromMs"] or move["cancelFromMs"] > move["lengthMs"]:
 			say.call(at + "cancelFromMs", "must lie between dodgeFromMs and lengthMs")
-		if last > move["cancelFromMs"]:
+		if last > move["cancelFromMs"] and not move.has("answer"):  # waiting may end early
 			say.call(at + "cancelFromMs", "comes before the last hit window ends")
 
 

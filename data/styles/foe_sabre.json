@@ -1,0 +1,52 @@
+{
+	"id": "foe_sabre",
+	"name": "刀手",
+	"english": "Bladesman",
+	"about": "",
+	"family": "sabre",
+	"school": "",
+	"stance": "sword_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"forms": [],
+	"moves": {
+		"foe_sabre.cut": {
+			"name": "劈",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1190,
+			"hitWindowsMs": [[602, 660]],
+			"dodgeFromMs": 870,
+			"cancelFromMs": 1030,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 120 },
+			"damage": 0.6,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 1.3, "fromMs": 60, "toMs": 650 },
+			"strokes": [{ "ms": [588, 670], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.45 }],
+			"wait": [100, 570],
+			"trackMs": 452.5
+		},
+		"foe_sabre.slash": {
+			"name": "撩",
+			"clip": "sabre_back",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1100,
+			"hitWindowsMs": [[530, 600]],
+			"dodgeFromMs": 800,
+			"cancelFromMs": 940,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 170 },
+			"damage": 0.55,
+			"posture": 14,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.9, "fromMs": 50, "toMs": 580 },
+			"strokes": [{ "ms": [520, 610], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.45 }],
+			"wait": [90, 510],
+			"trackMs": 405
+		}
+	}
+}

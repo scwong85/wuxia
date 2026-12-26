@@ -1,0 +1,170 @@
+{
+	"cutter": {
+		"name": "刀手",
+		"english": "Bladesman",
+		"body": "Bandit",
+		"style": "foe_sabre",
+		"rank": "fodder",
+		"health": 52,
+		"posture": 45,
+		"speed": 0.62,
+		"keep": [2.6, 4.2],
+		"attacks": [
+			{ "moves": ["foe_sabre.cut"], "reach": [0, 3], "weight": 3, "rest": [1.6, 2.8] },
+			{
+				"moves": ["foe_sabre.slash", "foe_sabre.cut"],
+				"reach": [0, 2.4],
+				"weight": 1,
+				"rest": [2.2, 3.4]
+			}
+		],
+		"xp": 6
+	},
+	"spearman": {
+		"name": "枪卒",
+		"english": "Spearman",
+		"body": "Soldier",
+		"style": "foe_spear",
+		"rank": "fodder",
+		"health": 66,
+		"posture": 60,
+		"speed": 0.55,
+		"keep": [3.4, 5],
+		"attacks": [
+			{ "moves": ["foe_spear.thrust"], "reach": [1.4, 4.6], "weight": 3, "rest": [1.8, 3] },
+			{ "moves": ["foe_spear.sweep"], "reach": [0, 2.6], "weight": 2, "rest": [2, 3.2] }
+		],
+		"xp": 8
+	},
+	"archer": {
+		"name": "弓手",
+		"english": "Archer",
+		"body": "Archer",
+		"style": "foe_bow",
+		"rank": "fodder",
+		"health": 40,
+		"posture": 40,
+		"speed": 0.6,
+		"keep": [6, 9.5],
+		"attacks": [
+			{ "moves": ["foe_bow.shoot"], "reach": [3, 13], "weight": 3, "rest": [2, 3.4] },
+			{ "moves": ["foe_bow.volley"], "reach": [3, 9], "weight": 1, "rest": [3, 4.2] }
+		],
+		"xp": 8
+	},
+	"brute": {
+		"name": "铁塔",
+		"english": "Iron Tower",
+		"body": "Brute",
+		"style": "foe_brute",
+		"rank": "elite",
+		"health": 900,
+		"posture": 300,
+		"speed": 0.55,
+		"keep": [3, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_brute.cut", "foe_brute.side"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.3, 2]
+			},
+			{ "moves": ["foe_brute.split"], "reach": [3, 7], "weight": 3, "rest": [1.6, 2.2] },
+			{ "moves": ["foe_brute.quake"], "reach": [0, 3.2], "weight": 2, "rest": [1.8, 2.4] }
+		],
+		"size": 1.18,
+		"poise": "light",
+		"resist": 0.5,
+		"weight": 0.6,
+		"xp": 45
+	},
+	"nightwalker": {
+		"name": "夜行人",
+		"english": "Night Walker",
+		"body": "Assassin",
+		"style": "foe_night",
+		"rank": "elite",
+		"health": 760,
+		"posture": 260,
+		"speed": 0.85,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_night.stab", "foe_night.slash", "foe_night.cross"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_night.shadow"], "reach": [2.6, 7], "weight": 3, "rest": [1.5, 2.2] },
+			{ "moves": ["foe_night.knives"], "reach": [3, 9], "weight": 2, "rest": [1.4, 2] }
+		],
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.35,
+		"xp": 45
+	},
+	"keeper": {
+		"name": "守灯人",
+		"english": "Keeper of the Lamp",
+		"body": "Keeper",
+		"style": "keeper",
+		"rank": "boss",
+		"health": 3400,
+		"posture": 560,
+		"speed": 0.6,
+		"keep": [3, 4.6],
+		"attacks": [
+			{
+				"moves": ["keeper.rise", "keeper.fall", "keeper.point"],
+				"reach": [0, 3.4],
+				"weight": 4,
+				"rest": [1, 1.5]
+			},
+			{
+				"moves": ["keeper.rise", "keeper.fall2"],
+				"reach": [0, 3.4],
+				"weight": 2,
+				"rest": [1.1, 1.6]
+			},
+			{ "moves": ["keeper.guard"], "reach": [1.6, 5], "weight": 2, "rest": [0.6, 1] },
+			{ "moves": ["keeper.snip"], "reach": [0, 3.8], "weight": 2, "rest": [1.1, 1.6] },
+			{ "moves": ["keeper.cover"], "reach": [0, 2.6], "weight": 2, "rest": [0.9, 1.4] },
+			{ "moves": ["keeper.drop"], "reach": [3.6, 8.5], "weight": 4, "rest": [1.2, 1.7] },
+			{
+				"moves": ["keeper.night"],
+				"reach": [3, 8],
+				"weight": 3,
+				"rest": [1.8, 2.4],
+				"phase": 2
+			},
+			{
+				"moves": ["keeper.snuff"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.5, 2.1],
+				"phase": 2
+			},
+			{
+				"moves": ["keeper.rise", "keeper.fall", "keeper.snip"],
+				"reach": [0, 3.4],
+				"weight": 3,
+				"rest": [1.1, 1.6],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.5,
+				"enter": "keeper.dusk",
+				"says": "长夜将至",
+				"rest": 0.75,
+				"speed": 0.1,
+				"gloom": 0.8
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.8,
+		"weight": 0.85,
+		"xp": 220
+	}
+}

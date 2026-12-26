@@ -1,0 +1,129 @@
+class_name Trial
+extends Stage
+## Single fights from data/encounters.json, one after another as chosen. fight=keeper starts one at once, and with
+## auto=1 it ends by printing TRIAL_RESULT. skill=0.7 is how often the bot answers an attack.
+
+var fight: Encounter
+var spent: float = 0.0  ## seconds in the present fight
+var _banner: BannerPanel
+var _wanted: String = ""
+var _told: bool = false
+
+
+func _furnish() -> void:
+	add_child(Grove.new())
+	hero.rises = false
+
+
+func _begin_play(options: Dictionary[String, String]) -> void:
+	bot.skill = float(options.get("skill", "1"))
+	_banner = BannerPanel.new()
+	hud.add_child(_banner)
+	var wanted: String = options.get("fight", "")
+	if _players > 1:
+		_wanted = wanted  # when all are here
+	elif StyleData.encounters().has(wanted):
+		start(wanted, int(options.get("scale", "0")))
+	else:
+		_choose()
+
+
+## Everybody in the party gets this fight.
+func start(id: String, as_if: int = 0) -> void:
+	shared.travel({"fight": id, "players": as_if if as_if > 0 else maxi(Party.members.size(), 1), "seed": randi() % 1000000})
+
+
+func go(new_place: int, new_plan: Dictionary) -> void:
+	if not StyleData.encounters().has(new_plan.get("fight")):
+		return
+	super(new_place, new_plan)
+	clear_foes()
+	tide = 0
+	spent = 0.0
+	_told = false
+	_banner.hide()
+	var about: Dictionary = StyleData.encounters()[plan["fight"]]
+	fight = Encounter.plan(about["waves"], int(plan.get("seed", 0)), clampi(int(plan.get("players", 1)), 1, Party.PLAYERS))
+	put_foes(fight.foes)
+	hero.position = SharedFight.STARTS[maxi(Party.me - 1, 0) % SharedFight.STARTS.size()]
+	hero.rise()
+	hero.qi = Fighter.QI
+	hud.announce(about["name"], about["english"])
+
+
+func set_tide(level: int) -> void:
+	if level == tide or fight == null:
+		return
+	super(level)
+	fight.let_in(level)
+	if level > fight.waves:
+		_end(true)
+	elif level < 0:
+		_end(false)
+
+
+func _move_foes(delta: float) -> void:
+	if _wanted != "" and shared.keeps() and Party.members.size() >= _players:
+		start(_wanted)
+		_wanted = ""
+	if fight == null:
+		return
+	if shared.keeps():
+		set_tide(fight.watch(delta, tide))
+		fight.think(delta, nearest)
+		if not Party.together() and tide > 0 and not hero.alive() and hero.state_ms > 1500.0:
+			all_down()
+	if tide in range(1, fight.waves + 1):
+		spent += delta
+	for foe: Foe in foes:
+		foe.advance(delta, now, camera.basis.z)
+
+
+func all_down() -> void:
+	set_tide(-1)
+
+
+func _end(won: bool) -> void:
+	if _told:
+		return
+	_told = true
+	var about: Dictionary = StyleData.encounters()[plan["fight"]]
+	if auto_play and not Party.together():
+		print("TRIAL_RESULT ", JSON.stringify({"fight": plan["fight"], "players": plan["players"], "won": won, "seconds": snappedf(spent, 0.1), "health": roundi(hero.health),
+			"left": foes.filter(func(foe: Foe) -> bool: return foe.alive() or foe.waiting).size(), "parries": counts["parries"], "breaks": counts["breaks"]}))
+	if won and not hero.alive():
+		hero.rise(0.3)
+	var choices: Dictionary[String, Callable] = {}
+	if shared.keeps():
+		choices["Again" if won else "Try again"] = start.bind(plan["fight"])
+		choices["Another fight"] = _choose
+		choices["Training ground"] = func() -> void: Main.open("arena")
+	_banner.open("胜" if won else "败", "%s · %d seconds" % [about["english"], roundi(spent)] if won else _advice(), choices)
+
+
+## Names the attack that hurt last, so a defeat teaches something.
+func _advice() -> String:
+	if last_blow.is_empty():
+		return ""
+	if last_blow.get("unparryable", false):
+		return "%s ended it. Crimson cannot be parried: dodge through it or stand elsewhere." % last_blow["name"]
+	return "%s ended it. Amber can be parried: press as the ring closes." % last_blow["name"]
+
+
+func _choose() -> void:
+	var choices: Dictionary[String, Callable] = {}
+	for id: String in StyleData.encounters():
+		var about: Dictionary = StyleData.encounters()[id]
+		choices["%s  %s" % [about["name"], about["english"]]] = start.bind(id)
+	choices["Training ground"] = func() -> void: Main.open("arena")
+	_banner.open("比武", "Choose a fight", choices)
+
+
+func fill_menu(to: FightHud, rows: Node) -> void:
+	to.button(rows, "Fights", _choose)
+	to.button(rows, "内功 and styles (G)", func() -> void: practice.visible = not practice.visible)
+	to.button(rows, "Training ground", func() -> void: Main.open("arena"))
+
+
+func can_practise() -> bool:
+	return tide <= 0 or fight == null or tide > fight.waves

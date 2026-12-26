@@ -22,7 +22,7 @@ var keeper: int = 0
 var term: int = 0
 var help: float = 0.0  ## how far a friend has helped this hero up, 0 to 1
 var deaths: Dictionary[String, bool] = {}  ## "enemy:life" of every enemy that is known to be dead
-var _arena: Arena
+var _stage: Stage
 var _claims: Dictionary[int, Dictionary] = {}  ## what this game hit and the keeper has not settled yet
 var _claim: int = 0
 var _settled: Dictionary[String, bool] = {}
@@ -33,10 +33,11 @@ var _next_snap: float = 0.0
 var _sent: int = 0
 var _heard: Dictionary[int, int] = {}  ## last number of each friend's move, and of the keeper's snap under 0
 var _all_down: float = 0.0
+var _was_rising: bool = true
 
 
-func _init(arena: Arena) -> void:
-	_arena = arena
+func _init(stage: Stage) -> void:
+	_stage = stage
 
 
 func _ready() -> void:
@@ -45,20 +46,46 @@ func _ready() -> void:
 	Party.came.connect(_on_came)
 	Party.left.connect(_on_left)
 	Party.heard.connect(_on_heard)
-	_arena.hero.acted.connect(_on_hero_acted)
-	_arena.hero.showed.connect(func(what: String, at: Vector3, direction: Vector3, size: float) -> void:
+	_stage.hero.acted.connect(_on_hero_acted)
+	_stage.hero.showed.connect(func(what: String, at: Vector3, direction: Vector3, size: float) -> void:
 		Party.send("art", [what, Fighter.flat(at), Fighter.flat(direction), size]))
-	for i: int in _arena.dummies.size():
-		_health.append(0.0)
-		_arena.dummies[i].acted.connect(_on_foe_acted.bind(i))
 	Events.felled.connect(func(who: Fighter) -> void:
-		if keeps() and who is Dummy:
-			_note_death(_arena.dummies.find(who), (who as Dummy).life))
+		if keeps() and who is Foe:
+			_note_death(_stage.foes.find(who), (who as Foe).life))
 
 
 ## True when this game decides about the enemies, as it always does alone.
 func keeps() -> bool:
 	return not Party.together() or keeper == Party.me
+
+
+## Hears what this enemy does.
+func watch(foe: Foe) -> void:
+	foe.acted.connect(func(what: String, id: String, dash: float) -> void: _on_foe_acted(what, id, dash, _stage.foes.find(foe)))
+
+
+## The enemies are others now. What was said about the old ones is void.
+func new_place() -> void:
+	_health.resize(_stage.foes.size())
+	_health.fill(0.0)
+	for i: int in _stage.foes.size():
+		_health[i] = _stage.foes[i].health
+	_claims.clear()
+	_all_down = 0.0
+
+
+## The keeper leads everybody to a new place that every game builds from `plan`.
+func travel(plan: Dictionary) -> void:
+	if not keeps():
+		return
+	_stage.go(_stage.place + 1, plan)
+	Party.send("place", [term, _stage.place, plan])
+
+
+## Everybody was down, and it starts again.
+func reset() -> void:
+	Party.send("reset", [term])
+	_stage.start_again()
 
 
 # --- Coming and going
@@ -72,11 +99,14 @@ func _on_began() -> void:
 	_settled.clear()
 	_heard.clear()
 	deaths.clear()
-	_arena.hero.rises = false
-	_arena.hero.own_tint = Ally.TINTS[(Party.me - 1) % Ally.TINTS.size()]
-	_arena.hero.learn(_arena.hero.build)
-	if not first:
-		_arena.hero.position = STARTS[(Party.me - 1) % STARTS.size()]
+	_was_rising = _stage.hero.rises
+	_stage.hero.rises = false
+	_stage.hero.own_tint = Ally.TINTS[(Party.me - 1) % Ally.TINTS.size()]
+	_stage.hero.learn(_stage.hero.build)
+	if first:
+		keeper = Party.me
+	else:
+		_stage.hero.position = STARTS[(Party.me - 1) % STARTS.size()]
 	for id: int in Party.friends():
 		_on_came(id)
 	_hand_over()
@@ -87,9 +117,9 @@ func _on_ended() -> void:
 		_on_left(id)
 	keeper = 0
 	_claims.clear()
-	_arena.hero.rises = true
-	_arena.hero.own_tint = Ally.TINTS[0]
-	_arena.hero.learn(_arena.hero.build)
+	_stage.hero.rises = _was_rising
+	_stage.hero.own_tint = Ally.TINTS[0]
+	_stage.hero.learn(_stage.hero.build)
 	_hand_over()
 
 
@@ -101,13 +131,15 @@ func _on_came(id: int) -> void:
 	ally.guide.hear(ally.position, Vector3(0, 0, 1), Vector3.ZERO)
 	allies[id] = ally
 	_dress(id)
-	_arena.welcome(ally)
+	_stage.welcome(ally)
+	if keeps() and _stage.place > 0:
+		Party.send("place", [term, _stage.place, _stage.plan], id)
 	_next_snap = 0.0
 
 
 func _on_left(id: int) -> void:
 	if allies.has(id):
-		_arena.farewell(allies[id])
+		_stage.farewell(allies[id])
 		allies[id].queue_free()
 		allies.erase(id)
 	_heard.erase(id)
@@ -120,12 +152,12 @@ func _dress(id: int) -> void:
 	for i: int in styles.size():
 		if allies[id].styles[i]["id"] != styles[i]:
 			allies[id].arm(i, styles[i])
-	allies[id].wear(Arena.LOOKS[Party.members[id]["look"] % Arena.LOOKS.size()])
+	allies[id].wear(Stage.LOOKS[Party.members[id]["look"] % Stage.LOOKS.size()])
 
 
 func _hand_over() -> void:
-	for dummy: Dummy in _arena.dummies:
-		dummy.hand_to(keeps())
+	for foe: Foe in _stage.foes:
+		foe.hand_to(keeps())
 
 
 func _take_over() -> void:
@@ -137,7 +169,7 @@ func _take_over() -> void:
 	var open: Dictionary[int, Dictionary] = _claims.duplicate()
 	_claims.clear()
 	for number: int in open:
-		_settle(Party.me, number, open[number], _arena.hero)
+		_settle(Party.me, number, open[number], _stage.hero)
 
 
 ## Follows `from` if their claim to the enemies is newer than what this game knows. False if it is outdated.
@@ -188,7 +220,7 @@ func tick(delta: float) -> void:
 
 
 func _send_move() -> void:
-	var hero: Fighter = _arena.hero
+	var hero: Fighter = _stage.hero
 	var pace: Vector3 = hero.wish.limit_length(1.0) * Fighter.SPEED if hero.state == Fighter.Kind.FREE else Vector3.ZERO
 	var way: Vector3 = hero.facing()
 	_sent += 1
@@ -198,53 +230,48 @@ func _send_move() -> void:
 
 func _send_snap() -> void:
 	var all: PackedFloat32Array = []
-	for foe: Dummy in _arena.dummies:
+	for foe: Foe in _stage.foes:
+		if foe.waiting:
+			all.append_array([foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0])
+			continue
 		var pace: Vector3 = foe.wish.limit_length(1.0) * Fighter.SPEED if foe.state == Fighter.Kind.FREE else Vector3.ZERO
 		var way: Vector3 = foe.facing()
 		all.append_array([foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill])
 	_sent += 1
-	Party.send("snap", [term, _sent, _arena.attacks, all])
+	Party.send("snap", [term, _sent, _stage.place, _stage.tide, all])
 
 
 ## A friend who stands close helps this hero up.
 func _help(delta: float) -> void:
-	if _arena.hero.alive():
+	if _stage.hero.alive():
 		help = 0.0
 		return
 	var near: bool = allies.values().any(func(ally: Ally) -> bool:
-		return ally.alive() and ally.position.distance_to(_arena.hero.position) < HELP_REACH)
+		return ally.alive() and ally.position.distance_to(_stage.hero.position) < HELP_REACH)
 	help = maxf(help + (delta if near else -delta) / HELP_TIME, 0.0)
 	if help >= 1.0:
 		help = 0.0
-		_arena.hero.rise(0.5)
+		_stage.hero.rise(0.5)
 
 
 func _watch_for_the_end(delta: float) -> void:
-	var stands: bool = _arena.hero.alive() or allies.values().any(func(ally: Ally) -> bool: return ally.alive())
+	var stands: bool = _stage.hero.alive() or allies.values().any(func(ally: Ally) -> bool: return ally.alive())
 	_all_down = 0.0 if stands else _all_down + delta
 	if _all_down > RESET_AFTER:
 		_all_down = 0.0
-		Party.send("reset", [term])
-		for foe: Dummy in _arena.dummies:
-			foe.rise()
-		_start_again()
-
-
-func _start_again() -> void:
-	_arena.hero.position = STARTS[(Party.me - 1) % STARTS.size()]
-	_arena.hero.rise()
+		_stage.all_down()
 
 
 # --- Saying what happens here
 
 func _on_hero_acted(what: String, id: String, dash: float) -> void:
-	var hero: Fighter = _arena.hero
+	var hero: Fighter = _stage.hero
 	Party.send("act", [what, id, Fighter.flat(hero.position), Fighter.flat(hero.facing()), hero.slot, dash])
 
 
 func _on_foe_acted(what: String, id: String, dash: float, foe: int) -> void:
 	if what == "move" and keeps() and Party.together():
-		var who: Dummy = _arena.dummies[foe]
+		var who: Foe = _stage.foes[foe]
 		Party.send("foe", [term, foe, who.life, id, Fighter.flat(who.position), Fighter.flat(who.facing()), dash])
 
 
@@ -257,14 +284,14 @@ func report(hit: Dictionary) -> void:
 	if not Party.together():
 		return
 	var claim: Dictionary = {"age": 0.0, "direction": Fighter.flat(hit["direction"])}
-	if hit["attacker"] == _arena.hero:
-		claim.merge({"foe": _arena.dummies.find(hit["target"]), "id": hit["id"], "window": hit["window"], "damage": hit["damage"], "power": (hit["power"] as Power).pack()})
+	if hit["attacker"] == _stage.hero:
+		claim.merge({"foe": _stage.foes.find(hit["target"]), "id": hit["id"], "window": hit["window"], "damage": 0.0 if hit["result"] == "parry" else hit["damage"], "power": (hit["power"] as Power).pack()})
 	elif hit["result"] == "parry":
-		claim.merge({"foe": _arena.dummies.find(hit["attacker"]), "id": "parry:" + _arena.hero.family(), "window": 0, "damage": 0.0, "power": PackedFloat32Array()})
+		claim.merge({"foe": _stage.foes.find(hit["attacker"]), "id": "parry:" + _stage.hero.family(), "window": 0, "damage": 0.0, "power": PackedFloat32Array()})
 	else:
 		return
 	_claim += 1
-	claim["life"] = _arena.dummies[claim["foe"]].life
+	claim["life"] = _stage.foes[claim["foe"]].life
 	_send_claim(_claim, claim)
 	if keeps():
 		var broke: bool = hit.get("broke", false)
@@ -279,7 +306,7 @@ func _send_claim(number: int, claim: Dictionary) -> void:
 
 
 func _answer(from: int, number: int, foe: int, what: String) -> void:
-	var who: Dummy = _arena.dummies[foe]
+	var who: Foe = _stage.foes[foe]
 	_settled["%d:%d" % [from, number]] = true
 	if what in ["fell", "finish"]:
 		_note_death(foe, who.life)
@@ -290,7 +317,7 @@ func _answer(from: int, number: int, foe: int, what: String) -> void:
 func _settle(from: int, number: int, claim: Dictionary, attacker: Fighter) -> void:
 	if _settled.has("%d:%d" % [from, number]):
 		return
-	var foe: Dummy = _arena.dummies[claim["foe"]]
+	var foe: Foe = _stage.foes[claim["foe"]]
 	if foe.life != claim["life"] or not foe.alive():
 		if keeps():
 			_answer(from, number, claim["foe"], "late")
@@ -315,9 +342,9 @@ func _settle(from: int, number: int, claim: Dictionary, attacker: Fighter) -> vo
 func _show_health(foe: int) -> void:
 	var left: float = _health[foe]
 	for number: int in _claims:
-		if _claims[number]["foe"] == foe and _claims[number]["life"] == _arena.dummies[foe].life:
+		if _claims[number]["foe"] == foe and _claims[number]["life"] == _stage.foes[foe].life:
 			left -= _claims[number]["damage"]
-	_arena.dummies[foe].health = maxf(left, 1.0 if _health[foe] > 0.0 else 0.0)
+	_stage.foes[foe].health = maxf(left, 1.0 if _health[foe] > 0.0 else 0.0)
 
 
 func _note_death(foe: int, life: int) -> void:
@@ -354,7 +381,7 @@ func _on_heard(from: int, message: Array) -> void:
 		"art":
 			Events.art_shown.emit(ally, message[1], _deep(message[2]), _deep(message[3]), clampf(message[4], 0.0, 4.0))
 		"hit":
-			if message[2] in range(_arena.dummies.size()) and _knows(message[4], message[5]):
+			if message[2] in range(_stage.foes.size()) and _knows(message[4], message[5]):
 				_settle(from, message[1], {"foe": message[2], "life": message[3], "id": message[4], "window": message[5], "direction": message[6], "power": message[7]}, ally)
 		"result":
 			_hear_result(from, message)
@@ -365,10 +392,14 @@ func _on_heard(from: int, message: Array) -> void:
 		"keep":
 			_follow(from, message[1])
 		"attacks":
-			_arena.show_attacks(message[1])
+			_stage.set_tide(int(message[1]))
 		"reset":
 			if _follow(from, message[1]):
-				_start_again()
+				_stage.start_again()
+		"place":
+			if _follow(from, message[1]) and message[2] > _stage.place and message[2] < 100000:
+				_heard.erase(-1)
+				_stage.go(message[2], message[3])
 
 
 static func _deep(flat: Vector2) -> Vector3:
@@ -380,14 +411,14 @@ func _hear_result(from: int, message: Array) -> void:
 	_settled["%d:%d" % [message[2], message[3]]] = true
 	if message[2] == Party.me:
 		_claims.erase(message[3])
-	if not foe in range(_arena.dummies.size()):
+	if not foe in range(_stage.foes.size()):
 		return
 	var what: String = message[6]
 	if what in ["fell", "finish"]:
 		_note_death(foe, message[5])
 	if not _follow(from, message[1]):
 		return
-	var who: Dummy = _arena.dummies[foe]
+	var who: Foe = _stage.foes[foe]
 	if who.life != message[5]:
 		return
 	_health[foe] = message[7]
@@ -406,9 +437,9 @@ func _hear_result(from: int, message: Array) -> void:
 
 
 func _hear_foe(from: int, message: Array) -> void:
-	if not _follow(from, message[1]) or not message[2] in range(_arena.dummies.size()):
+	if not _follow(from, message[1]) or not message[2] in range(_stage.foes.size()):
 		return
-	var who: Dummy = _arena.dummies[message[2]]
+	var who: Foe = _stage.foes[message[2]]
 	if who.life != message[3] or not who.alive() or not who.style()["moves"].has(message[4]):
 		return
 	# This game has just hit it. The keeper will hear of that and stop the attack too.
@@ -419,21 +450,24 @@ func _hear_foe(from: int, message: Array) -> void:
 
 
 func _hear_snap(from: int, message: Array) -> void:
-	var all: PackedFloat32Array = message[4]
-	if not _follow(from, message[1]) or message[2] <= _heard.get(0, 0) or all.size() != _arena.dummies.size() * Wire.FOE:
+	var all: PackedFloat32Array = message[5]
+	if not _follow(from, message[1]) or message[2] <= _heard.get(0, 0) or message[3] != _stage.place or all.size() != _stage.foes.size() * Wire.FOE:
 		return
 	_heard[0] = message[2]
-	_arena.show_attacks(message[3])
-	for i: int in _arena.dummies.size():
+	_stage.set_tide(clampi(message[4], -1, 99))
+	for i: int in _stage.foes.size():
 		var at: int = i * Wire.FOE
-		var who: Dummy = _arena.dummies[i]
+		var who: Foe = _stage.foes[i]
+		if who.waiting or int(all[at + 8]) == Foe.WAITING:
+			continue
 		var state: FightState.Kind = clampi(int(all[at + 8]), 0, FightState.Kind.HELD) as FightState.Kind
-		if all[at + 9] > who.life and who.life > 0 and _heard.has(-1):
+		if all[at + 9] > who.life and who.life > _stage.place * Foe.PLACE and _heard.has(-1):
 			_note_death(i, int(all[at + 9]) - 1)
 		if state == FightState.Kind.DOWN:
 			_note_death(i, int(all[at + 9]))
 		who.hear(Wire.place(all, at), Wire.place(all, at + 2), Wire.place(all, at + 4), state, int(all[at + 9]))
 		_health[i] = all[at + 6]
+		who.hear_health(all[at + 6])
 		who.chill = clampf(all[at + 10], 0.0, 9.0)
 		who.posture.value = clampf(all[at + 7], 0.0, who.posture.most)
 		_show_health(i)

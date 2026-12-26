@@ -1,26 +1,38 @@
 class_name FightHud
 extends CanvasLayer
-## Health, posture, the forms of both weapons and the arena's switches.
+## Health, posture, the forms of both weapons and the switches of the stage.
 
 const PAUSES: Array[Array] = [["soft", 1.0], ["strong", 1.8], ["off", 0.0]]
 
+const NEWS: float = 2.6
+
 var party: PartyPanel
-var _arena: Arena
-var _attacks: CheckButton
+var _arena: Stage
 var _pause: int = 0
 var _bars: Control
 var _side: PanelContainer
 var _forms: VBoxContainer
 var _tally: Label
 var _shown: String = ""
+var _news: PackedStringArray = ["", ""]
+var _news_left: float = 0.0
+var _dark: float = 0.0  ## how deep the night of a boss is
+var _night: ColorRect
 var _lack: float = 0.0  ## the 真气 bar blinks for a moment when a form costs too much
 
 
-func _init(arena: Arena) -> void:
+func _init(arena: Stage) -> void:
 	_arena = arena
 
 
 func _ready() -> void:
+	_night = ColorRect.new()
+	_night.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_night.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_night.material = ShaderMaterial.new()
+	_night.material.shader = preload("res://shaders/gloom.gdshader")
+	_night.material.set_shader_parameter("ink_noise", preload("res://assets/textures/ink_noise.png"))
+	add_child(_night)
 	_bars = Control.new()
 	_bars.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -41,30 +53,12 @@ func _ready() -> void:
 	play.focus_mode = Control.FOCUS_NONE
 	play.pressed.connect(func() -> void: party.visible = not party.visible)
 	rows.add_child(play)
-	var learn: Button = Button.new()
-	learn.text = "内功 and styles (G)"
-	learn.focus_mode = Control.FOCUS_NONE
-	learn.pressed.connect(func() -> void: _arena.practice.visible = not _arena.practice.visible)
-	rows.add_child(learn)
-	_attacks = _switch(rows, "Dummies attack", _arena.set_attacks, _arena.attacks)
-	_switch(rows, "Colour", Ink.show_pigment, true)
-	var pause: Button = Button.new()
-	pause.focus_mode = Control.FOCUS_NONE
+	_arena.fill_menu(self, rows)
+	var pause: Button = button(rows, "", Callable())
 	pause.pressed.connect(func() -> void:
 		_pause = (_pause + 1) % PAUSES.size()
 		_show_pause(pause))
 	_show_pause(pause)
-	rows.add_child(pause)
-	var look: Button = Button.new()
-	look.text = "Change character"
-	look.focus_mode = Control.FOCUS_NONE
-	look.pressed.connect(func() -> void: _arena.next_look())
-	rows.add_child(look)
-	var tune: Button = Button.new()
-	tune.text = "Tuning (T)"
-	tune.focus_mode = Control.FOCUS_NONE
-	tune.pressed.connect(func() -> void: _arena.tuning.visible = not _arena.tuning.visible)
-	rows.add_child(tune)
 	_tally = Label.new()
 	rows.add_child(_tally)
 
@@ -83,6 +77,7 @@ func _ready() -> void:
 		if who == _arena.hero:
 			_lack = 0.5
 			_arena.impact.sound.play("dry"))
+	Events.phase_begun.connect(func(_who: Foe, phase: Dictionary) -> void: announce(str(phase.get("says", ""))))
 	Settings.device_changed.connect(func() -> void: _shown = "")
 
 
@@ -96,12 +91,28 @@ func _panel(corner: Control.LayoutPreset) -> PanelContainer:
 	return made
 
 
-func _show_pause(button: Button) -> void:
-	button.text = "Hit pause: " + str(PAUSES[_pause][0])
+func _show_pause(which: Button) -> void:
+	which.text = "Hit pause: " + str(PAUSES[_pause][0])
 	FightClock.strength = PAUSES[_pause][1]
 
 
-func _switch(parent: Node, text: String, action: Callable, on: bool) -> CheckButton:
+func button(parent: Node, text: String, action: Callable) -> Button:
+	var made: Button = Button.new()
+	made.text = text
+	made.focus_mode = Control.FOCUS_NONE
+	if action.is_valid():
+		made.pressed.connect(action)
+	parent.add_child(made)
+	return made
+
+
+## Writes the name of a place or a fight across the screen for a moment.
+func announce(name_of_it: String, line: String = "") -> void:
+	_news = [name_of_it, line]
+	_news_left = NEWS
+
+
+func switch(parent: Node, text: String, action: Callable, on: bool) -> CheckButton:
 	var made: CheckButton = CheckButton.new()
 	made.text = text
 	made.focus_mode = Control.FOCUS_NONE
@@ -114,7 +125,8 @@ func _switch(parent: Node, text: String, action: Callable, on: bool) -> CheckBut
 func _process(delta: float) -> void:
 	_lack = maxf(_lack - delta, 0.0)
 	_bars.queue_redraw()
-	_attacks.set_pressed_no_signal(_arena.attacks)
+	_grow_dark(delta)
+	_news_left = maxf(_news_left - delta, 0.0)
 	_side.visible = not _arena.tuning.visible and not _arena.practice.visible
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
@@ -174,16 +186,20 @@ func _draw_bars() -> void:
 		_bar(spot - Vector2(32, 0), Vector2(64, 5), ally.health / ally.most_health, ally.tint)
 		if not ally.alive():
 			_help_ring(ally, ally.help)
-	for dummy: Dummy in _arena.dummies:
+	_draw_news()
+	for dummy: Foe in _arena.foes:
 		if not dummy.alive():
 			continue
+		var great: bool = dummy.rank() == "boss"
+		if great:
+			_draw_boss(dummy)
 		var head: Vector3 = dummy.position + Vector3(0, 2.25 * dummy.scale.y, 0)
 		if _arena.camera.is_position_behind(head):
 			continue
 		var at: Vector2 = _arena.camera.unproject_position(head)
-		if dummy.health < dummy.most_health:
+		if dummy.health < dummy.most_health and not great:
 			_bar(at - Vector2(32, 0), Vector2(64, 5), dummy.health / dummy.most_health, PaperTheme.INK)
-		if dummy.posture.value > 0.0:
+		if dummy.posture.value > 0.0 and not great:
 			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
 		for layer: int in roundi(dummy.chill):
 			_bars.draw_circle(at + Vector2(-28 + layer * 11, 18), 4.0, Color(0.20, 0.42, 0.62))
@@ -194,8 +210,45 @@ func _draw_bars() -> void:
 		elif dummy.winding_up():
 			# The ring closes as the blow comes down. Parry when it meets the dot.
 			var left: float = 1.0 - dummy.form.ms / float(dummy.form.windows[0]["from"])
-			_bars.draw_circle(at - Vector2(0, 22), 6.0, PaperTheme.SEAL)
-			_bars.draw_arc(at - Vector2(0, 22), 7.0 + 22.0 * left, 0, TAU, 32, PaperTheme.SEAL, 2.5, true)
+			var ink: Color = Warnings.colour(dummy.form.move)
+			if dummy.form.move.get("unparryable", false):
+				_seal(at - Vector2(0, 24), "危", ink)
+				continue
+			_bars.draw_circle(at - Vector2(0, 22), 6.0, ink)
+			_bars.draw_arc(at - Vector2(0, 22), 7.0 + 22.0 * left, 0, TAU, 32, ink, 3.0, true)
+
+
+## The bar of a boss lies at the bottom of the screen, with a mark where its next phase begins.
+func _draw_boss(foe: Foe) -> void:
+	var wide: float = minf(_bars.size.x * 0.5, 620.0)
+	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, _bars.size.y - 62.0)
+	_words(at + Vector2(wide * 0.5, -12), "%s  %s" % [foe.title(), foe.about["english"]], 22)
+	_bar(at, Vector2(wide, 12), foe.health / foe.most_health, PaperTheme.INK)
+	for phase: Dictionary in foe.about.get("phases", []):
+		var there: float = at.x + wide * float(phase["below"])
+		_bars.draw_line(Vector2(there, at.y - 3), Vector2(there, at.y + 15), PaperTheme.SEAL, 3.0)
+	_bar(at + Vector2(0, 20), Vector2(wide, 6), foe.posture.value / foe.posture.most, Color(0.80, 0.56, 0.20))
+
+
+func _grow_dark(delta: float) -> void:
+	var wanted: float = 0.0
+	for foe: Foe in _arena.foes:
+		if foe.alive() and foe.phase > 1:
+			wanted = float(foe.about["phases"][foe.phase - 2].get("gloom", 0.0))
+	_dark = move_toward(_dark, wanted, delta * 0.7)
+	_night.visible = _dark > 0.0
+	if _night.visible:
+		_night.material.set_shader_parameter("depth", _dark)
+		_night.material.set_shader_parameter("aspect", _night.size.x / maxf(_night.size.y, 1.0))
+		_night.material.set_shader_parameter("centre", _arena.camera.unproject_position(_arena.hero.position + Vector3(0, 1, 0)) / _night.size)
+
+
+func _draw_news() -> void:
+	if _news_left <= 0.0:
+		return
+	var there: float = clampf((NEWS - _news_left) * 5.0, 0.0, 1.0) * clampf(_news_left * 1.6, 0.0, 1.0)
+	_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.24), _news[0], 58, there)
+	_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.24 + 34), _news[1], 22, there)
 
 
 ## Shows how far a fallen hero has been helped up.
@@ -206,10 +259,10 @@ func _help_ring(who: Fighter, share: float) -> void:
 		_bars.draw_arc(at, 34.0, -PI * 0.5, -PI * 0.5 + TAU * share, 40, PaperTheme.SEAL, 5.0, true)
 
 
-func _words(at: Vector2, text: String, size: int) -> void:
+func _words(at: Vector2, text: String, size: int, there: float = 1.0) -> void:
 	var from: Vector2 = at - Vector2(400, 0)
-	_bars.draw_string_outline(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, 6, Color(PaperTheme.PAPER, 0.9))
-	_bars.draw_string(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, PaperTheme.INK)
+	_bars.draw_string_outline(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, 6, Color(PaperTheme.PAPER, 0.9 * there))
+	_bars.draw_string(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, Color(PaperTheme.INK, there))
 
 
 func _bar(at: Vector2, size: Vector2, share: float, colour: Color) -> void:

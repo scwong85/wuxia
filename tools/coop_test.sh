@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Four copies of the game fight the same enemies through a real relay, with 100 ms of delay and 5 % lost messages, and
-# must agree on which enemies died. Rounds: relay, direct (WebRTC), keeper (the game that keeps the enemies freezes,
+# must agree on which enemies died. Rounds: relay, direct (WebRTC), trial (they travel to a real fight), keeper (the game that keeps the enemies freezes,
 # then is killed). Usage: tools/coop_test.sh [round ...]. Needs Node.js and `npm ci` in server/relay.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -20,14 +20,15 @@ copy() {  # round, number, options
 play() {
 	local round=$1 direct=1 count=4 room="" bad=0
 	[[ $round == direct ]] || direct=0
-	copy "$round" 1 host=1 direct=$direct
+	local scene=arena; [[ $round == trial ]] && scene=trial
+	copy "$round" 1 scene=$scene fight=patrol host=1 direct=$direct
 	local keeper=$!
 	for _ in $(seq 60); do
 		room="$(sed -n 's/^PARTY_ROOM //p' "$work/${round}1.log")"
 		[[ -n $room ]] && break
 		sleep 0.25
 	done
-	for i in 2 3 4; do copy "$round" $i room="$room" direct=$direct; done
+	for i in 2 3 4; do copy "$round" $i scene=$scene room="$room" direct=$direct; done
 	if [[ $round == keeper ]]; then
 		sleep 16 && kill -STOP $keeper  # like a hidden browser tab
 		sleep 6 && kill -CONT $keeper   # it comes back and has to follow
@@ -40,7 +41,7 @@ play() {
 }
 
 rounds=("$@")
-[[ $# == 0 ]] && rounds=(relay direct keeper)
+[[ $# == 0 ]] && rounds=(relay direct trial keeper)
 bad=0
 # One after another: twelve copies at once would starve each other of time.
 for round in "${rounds[@]}"; do play "$round" || bad=1; done

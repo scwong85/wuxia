@@ -4,7 +4,7 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
-const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "run"]
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "lamp_idle", "bow_idle", "run"]
 
 static var _weapons: Dictionary[String, Mesh] = {}
 static var _clips: PackedStringArray = []
@@ -69,6 +69,7 @@ func _paint(piece: MeshInstance3D) -> void:
 
 
 func play(clip: String, blend: float = 0.12, speed: float = 1.0, from: float = 0.0) -> void:
+	player.speed_scale = 1.0
 	player.play(clip, blend, speed)
 	if from > 0.0 or not LOOPS.has(clip):
 		player.seek(from, false)

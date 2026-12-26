@@ -28,6 +28,10 @@ func _ready() -> void:
 		sound.play("parry", _quiet(who) - 4.0, 1.4)
 		marks.splash(at, Vector3.UP * 0.5, now, Color(0.93, 0.78, 0.40, 1.0), 0.5))
 	Events.swung.connect(_on_swung)
+	Events.phase_begun.connect(func(who: Foe, _phase: Dictionary) -> void:
+		sound.play("break", 0.0, 0.7)
+		marks.shock(who.position, 3.2, now, Color(who.tint, 0.5))
+		camera.kick(Vector3.DOWN, 1.0))
 	Events.dodged.connect(func(who: Fighter) -> void: sound.play("dodge", _quiet(who)))
 	Events.swapped.connect(func(who: Fighter) -> void: sound.play("swap", _quiet(who)))
 
@@ -79,6 +83,11 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 			sound.play("body_heavy", _quiet(who) - 2.0, 0.7)
 		"echo":
 			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.45 * who.faint)
+		"enter":
+			marks.gather(at, wide, now, Color(ink, 0.3))
+			marks.stain(at, wide, now, Color(0, 0, 0, 0))
+		"gone":
+			marks.splash(at + Vector3(0, 0.6, 0), Vector3.UP * 0.4, now, Color(ink, 0.2), 0.8)
 		"slip":
 			marks.gather(at, wide, now, ink)
 			sound.play("dodge", _quiet(who), 1.3)

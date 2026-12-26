@@ -345,3 +345,62 @@ def fan(shape):
                      ((0.06, UMBER, 0.0, 0.004), (0.17, PAPER, 0.0, 0.004), (0.36, PAPER, 0.7, 0.004), (0.42, DARK, 0.0, 0.004),
                       (0.42, DARK, 0.0, -0.004), (0.06, UMBER, 0.0, -0.004))])
     shape.loft(rows)
+
+
+def bow(shape):
+    """弓, held upright: +Y points at the enemy like every weapon."""
+    rows = []
+    for i in range(11):
+        t = i / 10 * 2 - 1
+        z, y = t * 0.62, 0.10 - 0.26 * abs(t) ** 1.8
+        r = 0.018 - 0.008 * abs(t)
+        rows.append([shape.add((r * a, y + r * b, z), WEAPON, RUST if abs(t) < 0.2 else UMBER, 0.0, 0.8) for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1))])
+    shape.loft(rows)
+    shape.tube([((0, -0.16, z), 0.004, 0.004) for z in (-0.62, 0.62)], 4, WEAPON, PAPER, 0.0, 0.5)
+
+
+def arrow(shape):
+    rod(shape, -0.35, 0.36, 0.010, UMBER, 5)
+    blade(shape, [(0.34, 0.010, 0.008, 0), (0.38, 0.026, 0.008, 0), (0.48, 0.002, 0.002, 0)], STEEL, line=1.0)
+    for a, b in ((1, 0), (0, 1)):
+        shape.loft([[shape.add((x * a, d, x * b), WEAPON, RUST, 0.0, 0.5) for x in (-w, w)] + [shape.add((x * a + 0.003 * b, d, x * b + 0.003 * a), WEAPON, RUST, 0.0, 0.5) for x in (w, -w)]
+                    for d, w in ((-0.36, 0.035), (-0.20, 0.010))])
+
+
+def helmet(shape, tone, plume):
+    """An iron cap with a red tuft."""
+    head, z = "DEF-head", 1.70
+    shape.tube([((0, 0.03, z - 0.06), 0.118, 0.128), ((0, 0.02, z + 0.02), 0.112, 0.132)], 12, head, UMBER, cap=False)
+    shape.tube([((0, 0.006, z + 0.03), 0.112, 0.138), ((0, 0.006, z + 0.055), 0.115, 0.140), ((0, 0.006, z + 0.11), 0.092, 0.110), ((0, 0.006, z + 0.165), 0.02, 0.02)], 12, head, tone)
+    shape.tube([((0, 0.006 + d, z + h), r, r) for d, h, r in ((0, 0.16, 0.008), (0, 0.22, 0.035), (0.03, 0.29, 0.026), (0.07, 0.31, 0.006))], 7, head, plume)
+
+
+def hood(shape, tone, scarf):
+    """A cloth over the hair and another over the mouth: only the eyes are left."""
+    head, z = "DEF-head", 1.70
+    shape.tube([((0, 0.05, z - 0.13), 0.10, 0.085), ((0, 0.045, z - 0.02), 0.112, 0.095), ((0, 0.035, z + 0.06), 0.112, 0.100)], 12, head, tone)
+    shape.tube([((0, 0.002, z + 0.048), 0.110, 0.132), ((0, 0.002, z + 0.095), 0.106, 0.124), ((0, 0.006, z + 0.142), 0.062, 0.074)], 12, head, tone)
+    shape.tube([((0, 0.0, z - 0.13), 0.092, 0.105), ((0, -0.004, z - 0.075), 0.096, 0.118), ((0, 0.0, z - 0.015), 0.094, 0.116)], 12, head, scarf, cap=False)
+    tail = lambda p: {"DEF-head": smooth(1.38, 1.60, p.z), "DEF-spine.003": 1 - smooth(1.38, 1.60, p.z)}
+    shape.tube([((0.03 + d, 0.12 + d, z - h), a, 0.012) for d, h, a in ((0, 0.08, 0.03), (0.05, 0.28, 0.05), (0.08, 0.52, 0.045), (0.09, 0.58, 0.01))], 6, tail, scarf)
+
+
+def armour(shape, tone, edge):
+    """Overlapping plates on the chest and the shoulders."""
+    for i in range(4):
+        z = 1.44 - i * 0.075
+        shape.tube([((0, 0.02, z), 0.176 - i * 0.004, 0.150), ((0, 0.02, z - 0.085), 0.184 - i * 0.004, 0.158)], 14, "DEF-spine.003" if i < 2 else "DEF-spine.002", tone if i % 2 else edge, cap=False)
+    for side, sign in ((".R", -1), (".L", 1)):
+        shape.tube([((sign * x, 0.066, 1.455), r, r * 1.1) for x, r in ((0.17, 0.075), (0.24, 0.105), (0.34, 0.110), (0.36, 0.10))], 9, "DEF-upper_arm" + side, tone, axis="x")
+
+
+def old_hair(shape, tone):
+    """White hair, loose at the back, and a thin beard."""
+    head, z = "DEF-head", 1.70
+    for z0, ry, rz, r2 in ((1.61, 0.055, 0.088, 0.070),):
+        shape.tube([((0, ry, z0), rz, r2), ((0, 0.050, 1.70), 0.102, 0.080), ((0, 0.040, 1.775), 0.100, 0.084)], 12, head, tone)
+    shape.tube([((0, 0.002, 1.760), 0.100, 0.126), ((0, 0.002, 1.797), 0.098, 0.114), ((0, 0.004, 1.838), 0.060, 0.070)], 12, head, tone)
+    shape.tube([((0, 0.05, z + d), r, r) for d, r in ((0.12, 0.022), (0.145, 0.036), (0.175, 0.036), (0.195, 0.014))], 8, head, tone)
+    fall = lambda p: {"DEF-head": smooth(1.42, 1.64, p.z), "DEF-spine.003": 1 - smooth(1.42, 1.64, p.z)}
+    shape.tube([((0, 0.10, 1.76), 0.075, 0.03), ((0, 0.14, 1.60), 0.10, 0.035), ((0, 0.165, 1.40), 0.105, 0.03), ((0, 0.18, 1.18), 0.03, 0.012)], 9, fall, tone)
+    beard(shape, tone)

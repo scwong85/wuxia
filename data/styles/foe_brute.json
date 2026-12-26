@@ -1,0 +1,123 @@
+{
+	"id": "foe_brute",
+	"name": "铁塔",
+	"english": "Iron Tower",
+	"about": "",
+	"family": "sabre",
+	"school": "",
+	"stance": "sabre_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"forms": [],
+	"weapon": { "model": "Sabre", "tip": 1.04 },
+	"moves": {
+		"foe_brute.cut": {
+			"name": "斜劈",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1160,
+			"hitWindowsMs": [[588, 660]],
+			"dodgeFromMs": 760,
+			"cancelFromMs": 880,
+			"shape": { "type": "arc", "radius": 2.9, "degrees": 140 },
+			"damage": 1.1,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 1.8, "fromMs": 60, "toMs": 640 },
+			"strokes": [
+				{
+					"ms": [572, 675],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.55,
+					"reach": 0.3
+				}
+			],
+			"wait": [100, 560],
+			"trackMs": 445
+		},
+		"foe_brute.side": {
+			"name": "横斩",
+			"clip": "sabre_side",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1070,
+			"hitWindowsMs": [[485, 570]],
+			"dodgeFromMs": 680,
+			"cancelFromMs": 940,
+			"shape": { "type": "arc", "radius": 3, "degrees": 210 },
+			"damage": 1.1,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 1.4, "fromMs": 50, "toMs": 550 },
+			"strokes": [
+				{
+					"ms": [475, 585],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.55,
+					"reach": 0.3
+				}
+			],
+			"wait": [88, 468],
+			"trackMs": 373
+		},
+		"foe_brute.split": {
+			"name": "开碑",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[1175, 1260]],
+			"dodgeFromMs": 1440,
+			"cancelFromMs": 1800,
+			"shape": { "type": "circle", "radius": 2.3, "ahead": 1 },
+			"damage": 1.9,
+			"posture": 44,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 5, "fromMs": 930, "toMs": 1180 },
+			"strokes": [
+				{
+					"ms": [1156, 1240],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 2.4,
+			"wait": [88, 908],
+			"trackMs": 1000
+		},
+		"foe_brute.quake": {
+			"name": "震地",
+			"clip": "fist_slam",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1800,
+			"hitWindowsMs": [[1090, 1170]],
+			"dodgeFromMs": 1460,
+			"cancelFromMs": 1780,
+			"shape": { "type": "circle", "radius": 3.7, "ahead": 0 },
+			"damage": 1.7,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 3.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"heavy": true,
+			"shock": 3.6,
+			"unparryable": true,
+			"wait": [120, 1020],
+			"trackMs": 795
+		}
+	}
+}

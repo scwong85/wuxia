@@ -7,6 +7,8 @@ static var problems: PackedStringArray = []
 static var _styles: Dictionary[String, Dictionary] = {}
 static var _weapons: Dictionary = {}
 static var _player_styles: PackedStringArray = []
+static var _enemies: Dictionary = {}
+static var _encounters: Dictionary = {}
 static var _inners: Dictionary = {}
 
 
@@ -47,6 +49,26 @@ static func player_styles() -> PackedStringArray:
 		for id: String in read("res://data/progress.json")["styles"]:
 			_player_styles.append(id)
 	return _player_styles
+
+
+## data/enemies.json: who fights the player.
+static func enemies() -> Dictionary:
+	if _enemies.is_empty():
+		_enemies = read("res://data/enemies.json")
+		problems.append_array(DataCheck.foes("data/enemies.json", _enemies))
+	return _enemies
+
+
+## data/encounters.json: single fights, wave by wave.
+static func encounters() -> Dictionary:
+	if _encounters.is_empty():
+		_encounters = read("res://data/encounters.json")
+		for id: String in _encounters:
+			for wave: Dictionary in _encounters[id]["waves"]:
+				for kind: String in wave:
+					if not enemies().has(kind):
+						problems.append("data/encounters.json: %s names %s, which is not in enemies.json" % [id, kind])
+	return _encounters
 
 
 static func find_move(id: String) -> Dictionary:

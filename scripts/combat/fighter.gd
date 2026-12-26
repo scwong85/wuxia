@@ -39,6 +39,7 @@ var buffer: InputBuffer = InputBuffer.new()
 var form: FormClock  ## the running move, or null
 var chain: int = 0  ## place in the light chain; it survives a weapon swap
 var aim: Vector3 = Vector3(0, 0, 1)
+var look: Vector3 = Vector3.ZERO  ## where it faces while walking, if not where it goes
 var wish: Vector3 = Vector3.ZERO  ## where the player wants to walk, up to length 1
 var build: Build = Build.new()
 var art: InnerArt  ## the rule of the active 内功, only for the fighter this game decides about
@@ -138,6 +139,11 @@ func spend_swap() -> bool:
 func show_art(what: String, at: Vector3, direction: Vector3, size: float) -> void:
 	Events.art_shown.emit(self, what, at, direction, size)
 	showed.emit(what, at, direction, size)
+
+
+## Where the running move goes.
+func heading() -> Vector3:
+	return _heading
 
 
 func running_move() -> Dictionary:
@@ -377,11 +383,17 @@ func _rest() -> void:
 func _walk(delta: float) -> void:
 	if wish.length() > 0.1:
 		position += wish.limit_length(1.0) * SPEED * delta
-		face(wish)
+		face(look if look != Vector3.ZERO else wish)
 		if player.current_animation != "run":
 			play("run", 0.1, 1.15)
-	elif player.current_animation != stance():
-		play(stance(), 0.18)
+		# Slow steps are slow, and somebody who gives way walks backwards.
+		player.speed_scale = maxf(wish.length(), 0.45) * (-1.0 if look != Vector3.ZERO and wish.dot(look) < -0.1 else 1.0)
+	else:
+		player.speed_scale = 1.0
+		if player.current_animation != stance():
+			play(stance(), 0.18)
+		if look != Vector3.ZERO:
+			face(look)
 
 
 func _attack(delta: float, now: float, view: Vector3) -> void:
@@ -411,7 +423,12 @@ func _step(delta: float, time: float) -> void:
 	var before: float = running.ms
 	var open: Array[Dictionary] = running.advance(delta * 1000.0)
 	state_ms = running.ms
-	tick(delta)
+	# "wait" freezes the pose while the time goes on: the moment before an enemy strikes.
+	var pause: Array = running.move.get("wait", [])
+	if pause.is_empty() or running.ms < float(pause[0]) or running.ms > float(pause[1]):
+		tick(delta)
+	else:
+		fade_flash(delta)
 	position += _heading * running.dash_between(before, running.ms)
 	var turn_at: float = running.move.get("turnMs", INF)
 	if before < turn_at and running.ms >= turn_at:
@@ -461,7 +478,12 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 	if FightState.evades(state, state_ms, build.plus("dodgeWindowMs")):
 		_turned_away("dodge")
 		return "dodge"
-	if FightState.parries(state, state_ms, build.plus("parryWindowMs")):
+	if _answers(move):
+		gain_qi(QI_PARRY)
+		_turned_away("parry")
+		_answer(attacker)
+		return "parry"
+	if FightState.parries(state, state_ms, build.plus("parryWindowMs")) and not move.get("unparryable", false):
 		gain_qi(QI_PARRY)
 		_turned_away("parry")
 		_counter(attacker)
@@ -489,9 +511,13 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		return "hit"
 	if power.hold != Power.Hold.NONE:
 		be_held(power.hold, power.hold_ms * (1.0 - resist))
-	elif heavy or not steady():
+	elif _gives_way(heavy):
 		stagger(heavy, -direction)
 	return "hit"
+
+
+func _gives_way(heavy: bool) -> bool:
+	return heavy or not steady()
 
 
 func _turned_away(what: String) -> void:
@@ -506,9 +532,24 @@ func _slips_away() -> bool:
 	return form.ms >= float(form.move["safeMs"][0]) and form.ms <= float(form.move["safeMs"][1])
 
 
+## Some forms wait for a blow and answer it by themselves.
+func _answers(move: Dictionary) -> bool:
+	if form == null or not form.move.has("answer") or move.get("unparryable", false):
+		return false
+	var span: Array = form.move["answer"]["ms"]
+	return form.ms >= float(span[0]) and form.ms <= float(span[1]) + build.plus("parryWindowMs")
+
+
+func _answer(attacker: Fighter) -> void:
+	var with: String = form.move["answer"]["move"]
+	_safe = 0.35
+	_enter(Kind.FREE)
+	_begin(with, attacker.position - position)
+
+
 ## A missile arrives. True when it is parried out of the air.
 func deflects(at: Vector3) -> bool:
-	if not FightState.parries(state, state_ms, build.plus("parryWindowMs")):
+	if not FightState.parries(state, state_ms, build.plus("parryWindowMs")) and not _answers({}):
 		return false
 	gain_qi(QI_PARRY)
 	_turned_away("parry")
@@ -544,7 +585,7 @@ func be_held(by: Power.Hold, ms: float) -> void:
 	_enter(Kind.HELD)
 	if by == Power.Hold.FROST:
 		chill = 0.0
-	acted.emit("held", str(by), ms)
+	acted.emit("held", str(int(by)), ms)
 
 
 func stagger(heavy: bool, towards: Vector3) -> void:
@@ -578,11 +619,11 @@ func _counter(attacker: Fighter) -> void:
 		_begin(style()["counter"], attacker.position - position)
 
 
-## This fighter's attack was parried: it reels and loses posture. True when that breaks it.
+## This hero's attack was parried by a master: a short stumble and lost posture. True when that breaks it.
 func was_parried(by: Fighter, amount: float) -> bool:
 	var breaks: bool = posture.add(amount * by.build.factor("parryPosture"))
-	stagger(true, by.position - position)
-	_hurt_ms = 700.0
+	stagger(false, by.position - position)
+	_hurt_ms = 380.0
 	if breaks:
 		break_open()
 	return breaks

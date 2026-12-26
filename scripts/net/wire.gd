@@ -9,7 +9,8 @@ class_name Wire
 ## hit      [number, foe, life, move id, window, direction, power]   a claim: "I hit this one"; "parry:sword" for a parry
 ## result   [term, from, number, foe, life, what, health, posture]   the keeper's answer to a claim
 ## foe      [term, foe, life, move id, place, heading, dash]  an enemy began an attack
-## snap     [term, number, attacks, FOE floats for each]      12 times a second, may get lost
+## place    [term, number, plan]                             the party goes somewhere new
+## snap     [term, number, place, tide, FOE floats for each]      12 times a second, may get lost
 ## keep     [term]                                            "I keep the enemies now"
 ## attacks  [on]
 ## reset    [term]                                            everybody was down
@@ -23,7 +24,8 @@ const SHAPES: Dictionary[String, Array] = {
 	"hit": [TYPE_INT, TYPE_INT, TYPE_INT, TYPE_STRING, TYPE_INT, TYPE_VECTOR2, TYPE_PACKED_FLOAT32_ARRAY],
 	"result": [TYPE_INT, TYPE_INT, TYPE_INT, TYPE_INT, TYPE_INT, TYPE_STRING, TYPE_FLOAT, TYPE_FLOAT],
 	"foe": [TYPE_INT, TYPE_INT, TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT],
-	"snap": [TYPE_INT, TYPE_INT, TYPE_BOOL, TYPE_PACKED_FLOAT32_ARRAY],
+	"place": [TYPE_INT, TYPE_INT, TYPE_DICTIONARY],
+	"snap": [TYPE_INT, TYPE_INT, TYPE_INT, TYPE_INT, TYPE_PACKED_FLOAT32_ARRAY],
 	"keep": [TYPE_INT], "attacks": [TYPE_BOOL], "reset": [TYPE_INT],
 }
 const LOSSY: PackedStringArray = ["move", "snap"]

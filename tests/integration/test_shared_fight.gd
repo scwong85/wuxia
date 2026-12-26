@@ -35,8 +35,8 @@ func _run(seconds: float) -> void:
 	while left > 0.00001:
 		left -= STEP
 		arena.auto_play = true
-		arena._seconds = 0.001  # the bot rests
-		arena._fought = 1.0
+		arena.seconds = 0.001  # the bot rests
+		arena.fought = 1.0
 		arena._process(STEP)
 
 
@@ -48,7 +48,7 @@ func _snap(term: int, number: int, state: K = K.FREE, life: int = 1, health: flo
 	var all: PackedFloat32Array = []
 	for dummy: Dummy in arena.dummies:
 		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life, 0])
-	return ["snap", term, number, false, all]
+	return ["snap", term, number, 0, 0, all]
 
 
 func test_a_guest_shows_its_hit_at_once_and_the_keeper_decides() -> void:

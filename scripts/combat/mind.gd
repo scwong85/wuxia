@@ -1,0 +1,135 @@
+class_name Mind
+extends RefCounted
+## Decides what an enemy does, in the game that keeps the enemies: where it stands, when it wants to attack and with
+## what. Encounter hands out the turns, so only a few strike at once.
+
+var foe: Foe
+var target: Fighter
+var rest: float = 0.8  ## seconds until it wants to attack again
+var plan: Array = []  ## moves still to come in the running combination
+var choice: Dictionary = {}  ## the attack it walks up for
+var granted: bool = false
+var _side: float = 1.0
+var _turn_in: float = 1.0
+var _patience: float = 0.0
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _init(who: Foe) -> void:
+	foe = who
+	_rng.randomize()
+	rest = _rng.randf_range(0.5, 1.4)
+	_side = 1.0 if _rng.randf() < 0.5 else -1.0
+
+
+## Turns that its attack takes from the others.
+func cost() -> int:
+	return 1 if foe.rank() == "fodder" else 2
+
+
+func wants_turn() -> bool:
+	return rest <= 0.0 and foe.state == Fighter.Kind.FREE
+
+
+func busy() -> bool:
+	return not plan.is_empty() or foe.state == Fighter.Kind.ATTACK
+
+
+func forget() -> void:
+	plan.clear()
+	choice = {}
+	granted = false
+	rest = maxf(rest, 0.5)
+
+
+func think(delta: float, hero: Fighter) -> void:
+	target = hero
+	foe.wish = Vector3.ZERO
+	foe.look = Vector3.ZERO
+	if hero == null or not foe.alive():
+		return
+	rest -= delta * (1.0 if foe.state == Fighter.Kind.FREE else 0.0)
+	var way: Vector3 = hero.position - foe.position
+	way.y = 0.0
+	var far: float = way.length()
+	if not plan.is_empty():
+		_go_on(way)
+		return
+	if foe.state != Fighter.Kind.FREE:
+		return
+	foe.look = way
+	if not hero.alive():
+		foe.wish = -way.normalized() * 0.3 if far < 3.0 else Vector3.ZERO
+		return
+	if granted and rest <= 0.0:
+		if choice.is_empty():
+			choice = _choose(far)
+			_patience = 2.5
+		_patience -= delta
+		var reach: Array = choice["reach"]
+		if far >= float(reach[0]) and far <= float(reach[1]):
+			plan = (choice["moves"] as Array).duplicate()
+			_go_on(way)
+			return
+		if _patience <= 0.0:
+			choice = {}  # the hero keeps away; think of something else
+			return
+		foe.wish = way.normalized() * (1.0 if far > float(reach[1]) else -1.0) * _pace() * 1.25
+		return
+	_hover(delta, way, far)
+
+
+## Starts the next move of the combination as soon as the last one allows it.
+func _go_on(way: Vector3) -> void:
+	if foe.busy() or foe.state != Fighter.Kind.FREE and foe.state != Fighter.Kind.ATTACK:
+		return
+	foe.face(way)
+	foe.begin(plan.pop_front(), way)
+	if plan.is_empty():
+		var pause: Array = choice.get("rest", [1.0, 2.0])
+		rest = _rng.randf_range(pause[0], pause[1]) * _calmness()
+		choice = {}
+		granted = false
+
+
+## Circles at its favourite distance.
+func _hover(delta: float, way: Vector3, far: float) -> void:
+	_turn_in -= delta
+	if _turn_in <= 0.0:
+		_turn_in = _rng.randf_range(1.2, 3.0)
+		_side = [-1.0, 0.0, 1.0][_rng.randi() % 3]
+	var keep: Array = foe.about["keep"]
+	var to: Vector3 = way.normalized()
+	var wish: Vector3 = to.cross(Vector3.UP) * _side * 0.5
+	if far > float(keep[1]):
+		wish += to
+	elif far < float(keep[0]):
+		wish -= to * 0.8
+	foe.wish = wish.limit_length(1.0) * _pace()
+
+
+func _pace() -> float:
+	return float(foe.about["speed"])
+
+
+func _calmness() -> float:
+	return float(foe.about["phases"][foe.phase - 2].get("rest", 1.0)) if foe.phase > 1 else 1.0
+
+
+## Weighs the attacks. Those that reach from here count double.
+func _choose(far: float) -> Dictionary:
+	var sum: float = 0.0
+	var weights: PackedFloat32Array = []
+	var attacks: Array = foe.about["attacks"]
+	for one: Dictionary in attacks:
+		var weight: float = float(one["weight"]) if foe.phase >= int(one.get("phase", 1)) else 0.0
+		if far >= float(one["reach"][0]) and far <= float(one["reach"][1]):
+			weight *= 3.0
+		weights.append(weight)
+		sum += weight
+	var pick: float = _rng.randf() * sum
+	for i: int in attacks.size():
+		pick -= weights[i]
+		if pick <= 0.0 and weights[i] > 0.0:
+			return attacks[i]
+	return attacks[0]

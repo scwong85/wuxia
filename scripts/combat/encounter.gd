@@ -1,0 +1,82 @@
+class_name Encounter
+extends RefCounted
+## Who comes in a fight, in which waves, and whose turn it is to attack. Every game of a party builds the same enemies
+## from the same plan; only the keeper lets them come and think.
+
+const TURNS: int = 2  ## how many fodder attack at once against one hero
+
+var foes: Array[Foe] = []
+var waves: int = 0
+var players: int = 1
+var _breath: float = 0.0
+
+
+## `waves` is a list of {enemy id: how many}. Fodder grows with the party. `spots` are places to stand, nearest first.
+static func plan(waves_of: Array, seed_of_it: int, players_now: int, level: int = 0, centre: Vector3 = Vector3.ZERO, spots: PackedVector3Array = []) -> Encounter:
+	var made: Encounter = Encounter.new()
+	made.players = players_now
+	made.waves = waves_of.size()
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = seed_of_it
+	for number: int in waves_of.size():
+		var kinds: PackedStringArray = []
+		for kind: String in waves_of[number]:
+			var count: int = int(waves_of[number][kind])
+			if StyleData.enemies()[kind]["rank"] == "fodder":
+				count = roundi(count * (1.0 + 0.5 * (players_now - 1)))
+			for i: int in count:
+				kinds.append(kind)
+		var start: float = rng.randf() * TAU
+		for i: int in kinds.size():
+			var foe: Foe = Foe.make(kinds[i], players_now, level)
+			foe.wave = number + 1
+			var turn: float = start + TAU * i / kinds.size() + rng.randf_range(-0.2, 0.2)
+			var far: float = rng.randf_range(5.0, 7.0) if kinds.size() > 1 else 5.0
+			foe.home = centre + Vector3(sin(turn), 0, cos(turn)) * far
+			if not spots.is_empty():
+				foe.home = spots[(i + number * 3) % spots.size()]
+			foe.position = foe.home
+			foe.wait()
+			made.foes.append(foe)
+	return made
+
+
+## The next wave comes when nobody of the last one is left. Returns the wave that should be here now;
+## `waves` + 1 means that all is won.
+func watch(delta: float, tide: int) -> int:
+	if tide > waves or tide < 0:
+		return tide
+	if foes.any(func(foe: Foe) -> bool: return foe.wave == tide and foe.alive()):
+		_breath = 0.0
+		return tide
+	_breath += delta
+	return tide + 1 if _breath > (0.6 if tide == 0 else 1.1) else tide
+
+
+func let_in(tide: int) -> void:
+	_breath = 0.0
+	for foe: Foe in foes:
+		if foe.waiting and foe.wave <= tide:
+			foe.enter()
+
+
+## `nearest` finds the hero that an enemy goes for.
+func think(delta: float, nearest: Callable) -> void:
+	var left: int = TURNS + players - 1
+	var asking: Array[Foe] = []
+	for foe: Foe in foes:
+		if not foe.alive():
+			continue
+		if foe.mind.granted or foe.mind.busy():
+			left -= foe.mind.cost()
+		elif foe.mind.wants_turn():
+			asking.append(foe)
+	# Whoever has waited longest goes first. Someone important never waits for fodder.
+	asking.sort_custom(func(a: Foe, b: Foe) -> bool: return a.mind.rest - a.mind.cost() < b.mind.rest - b.mind.cost())
+	for foe: Foe in asking:
+		if left >= foe.mind.cost() or foe.rank() == "boss":
+			foe.mind.granted = true
+			left -= foe.mind.cost()
+	for foe: Foe in foes:
+		if foe.alive():
+			foe.mind.think(delta, nearest.call(foe))

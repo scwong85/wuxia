@@ -2,14 +2,14 @@ class_name PracticePanel
 extends PanelContainer
 ## For the training ground: choose 内功, mastery and both styles freely, and read what every form does and how to do it.
 
-var _arena: Arena
+var _arena: Stage
 var _pages: VBoxContainer
 var _list: VBoxContainer
 var _shown: int = 0  ## the weapon whose forms are listed
 var _about: Label
 
 
-func _init(arena: Arena) -> void:
+func _init(arena: Stage) -> void:
 	_arena = arena
 	visible = false
 

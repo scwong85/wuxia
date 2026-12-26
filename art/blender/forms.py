@@ -430,6 +430,64 @@ def thrown_clips(rig, ready):
     write_action(rig, "knife_parry", [(0, idle, "SNAP"), (30, guard, "EASE"), (190, guard, "EASE"), (380, idle, "EASE")])
 
 
+def lamp_clips(rig, ready):
+    """孤灯剑法: still as a flame without wind, then one answer."""
+    k = lambda **a: key(rig, ready, **a)
+    lamp = ((-0.20, 0.80, -0.45), (0.10, 0.80, 0.55))  # the free hand holds an unseen lamp
+    base = dict(hips=(0, -0.03, 0.86), yaw=-30, lean=2, right=((0.30, -0.45, -0.85), (0.15, -0.35, -0.90)), blade=(0.18, -0.65, -0.72), left=lamp,
+                fr=(0.12, -0.20), fl=(-0.09, 0.20), toes=(-50, 0))
+    idle = k(**base)
+    calm = k(**{**base, "hips": (0, -0.03, 0.85), "left": ((-0.20, 0.80, -0.42), (0.10, 0.80, 0.60))})
+    write_action(rig, "lamp_idle", [(0, idle, "EASE"), (1100, calm, "EASE"), (2200, idle, "EASE")])
+    s = lambda azimuth, height=0.0, **a: swing(k, azimuth, height, **{**dict(left=lamp), **a})
+    write_action(rig, "lamp_rise", [(0, idle, "EASE"), (55, s(110, -0.75, low=0.74), "SNAP"), (95, s(20, 0.0, low=0.76, ahead=0.08), "SNAP"), (135, s(-60, 0.75, ahead=0.10, low=0.84), "EASE"),
+                                    (230, s(-65, 0.8, ahead=0.10, low=0.84), "EASE"), (520, idle, "EASE")])
+    write_action(rig, "lamp_fall", [(0, idle, "EASE"), (70, s(-70, 0.9, low=0.84), "SNAP"), (110, s(0, 0.1, ahead=0.1), "SNAP"), (150, s(95, -0.35, ahead=0.12, low=0.70), "EASE"),
+                                    (250, s(100, -0.4, ahead=0.12, low=0.70), "EASE"), (540, idle, "EASE")])
+    reach = (0.02, 1, 0.02)
+    stab = k(hips=(0, 0.14, 0.70), yaw=24, twist=20, lean=14, right=(reach, reach), blade=reach, left=((-0.5, -0.8, 0.1), (-0.3, -0.9, 0.3)), **LUNGE)
+    pull = k(hips=(0, -0.08, 0.80), yaw=-36, twist=-20, right=((0.5, -0.8, -0.3), (0.1, 0.9, 0.05)), blade=(0, 1, 0), left=lamp, **STAND)
+    write_action(rig, "lamp_point", [(0, idle, "EASE"), (75, pull, "SNAP"), (120, stab, "EASE"), (240, stab, "EASE"), (560, idle, "EASE")])
+    # 挑灯: the blade upright before the face, waiting for the blow it will answer.
+    guard = k(hips=(0, -0.04, 0.84), yaw=-14, lean=0, right=((0.20, 0.75, -0.20), (-0.35, 0.65, 0.60)), blade=(-0.08, 0.12, 1.0), left=((-0.35, 0.65, -0.45), (0.45, 0.65, 0.55)), **STAND)
+    still = k(hips=(0, -0.04, 0.83), yaw=-16, lean=0, right=((0.20, 0.75, -0.20), (-0.35, 0.65, 0.60)), blade=(-0.06, 0.10, 1.0), left=((-0.35, 0.65, -0.45), (0.45, 0.65, 0.55)), **STAND)
+    write_action(rig, "lamp_guard", [(0, idle, "SNAP"), (60, guard, "EASE"), (700, still, "EASE"), (1300, guard, "EASE"), (1600, idle, "EASE")])
+    # 剪烛: two cuts that close like scissors.
+    write_action(rig, "lamp_snip", [(0, idle, "EASE"), (70, s(-115, 0.35), "SNAP"), (105, s(0, 0.05, ahead=0.1), "SNAP"), (140, s(110, -0.1, ahead=0.12, low=0.72), "EASE"),
+                                    (190, s(118, 0.35, low=0.72, ahead=0.12), "SNAP"), (225, s(0, 0.05, ahead=0.18, low=0.70), "SNAP"), (262, s(-112, -0.1, ahead=0.22, low=0.70), "EASE"),
+                                    (380, s(-116, -0.1, ahead=0.22, low=0.70), "EASE"), (680, idle, "EASE")])
+    # 掩火: a sleeve over the flame while stepping back, then a low cut out of the dark.
+    cover = k(hips=(0, -0.10, 0.66), yaw=-40, lean=18, right=((0.35, -0.75, -0.55), (0.25, -0.9, -0.2)), blade=(0.2, -0.95, -0.15), left=((0.10, 0.80, 0.10), (0.75, 0.25, 0.30)), **STAND)
+    write_action(rig, "lamp_cover", [(0, idle, "SNAP"), (70, cover, "EASE"), (300, cover, "SNAP"), (345, s(60, -0.35, low=0.60, ahead=0.12), "SNAP"),
+                                     (385, s(-95, -0.30, low=0.58, ahead=0.18, feet=LUNGE), "EASE"), (520, s(-100, -0.30, low=0.58, ahead=0.18, feet=LUNGE), "EASE"), (860, idle, "EASE")])
+    # 灯花落: up without a sound, and straight down.
+    up = k(hips=(0, 0.02, 1.55), lean=-6, right=((0.15, 0.35, 0.92), (0.0, 0.15, 1.0)), blade=(0, -0.45, 0.9), left=((-0.55, 0.4, 0.55), (-0.3, 0.4, 0.8)),
+           fr=(0.10, -0.02, 1.00), fl=(-0.10, 0.16, 1.16), toes=(0, 0), heels=(50, 25))
+    down = k(hips=(0, 0.14, 0.52), lean=34, right=((0.05, 0.95, -0.25), (0, 0.75, -0.65)), blade=(0, 0.62, -0.78), left=((-0.55, -0.75, 0.4), (-0.35, -0.6, 0.7)),
+             fr=(0.16, 0.40), fl=(-0.16, -0.38, 0.16), toes=(0, 15), heels=(0, 35))
+    write_action(rig, "lamp_drop", [(0, idle, "EASE"), (110, cover, "EASE"), (270, up, "EASE"), (520, up, "SNAP"), (590, down, "EASE"), (780, down, "EASE"), (1150, idle, "EASE")])
+    # 长夜独明: head bowed in the dark; one line of light.
+    bowed = k(hips=(0, -0.06, 0.74), yaw=-20, lean=16, right=((-0.15, 0.55, -0.80), (-0.80, 0.10, -0.40)), blade=(-0.35, -0.92, -0.05), left=((-0.40, 0.10, -0.90), (0.25, 0.65, -0.35)), nod=26, **STAND)
+    drawn = k(hips=(0, 0.24, 0.60), yaw=-30, lean=20, twist=-34, right=((0.85, 0.45, 0.05), (0.95, 0.10, 0.10)), blade=(0.95, -0.25, 0.05), left=((-0.8, -0.5, 0.1), (-0.7, -0.6, 0.3)), **LUNGE)
+    rest = k(hips=(0, 0, 0.86), yaw=-10, right=((0.4, 0.1, -0.9), (0.3, 0.4, -0.85)), blade=(0.25, 0.5, -0.8), left=lamp, nod=10)
+    write_action(rig, "lamp_night", [(0, idle, "EASE"), (260, bowed, "EASE"), (900, bowed, "SNAP"), (940, s(0, 0.0, ahead=0.2, low=0.62, feet=LUNGE), "SNAP"), (975, drawn, "EASE"), (1380, drawn, "EASE"), (1800, rest, "EASE"),
+                                     (2100, idle, "EASE")])
+    write_action(rig, "lamp_parry", [(0, idle, "SNAP"), (35, guard, "EASE"), (210, guard, "EASE"), (420, idle, "EASE")])
+
+
+def bow_clips(rig, ready):
+    k = lambda **a: key(rig, ready, **a)
+    base = dict(hips=(0, -0.02, 0.84), yaw=50, twist=20, lean=2, right=((0.10, 0.85, -0.35), (-0.10, 0.92, -0.20)), blade=(0, 1, -0.1), left=((-0.55, 0.25, -0.70), (0.55, 0.60, 0.25)),
+                fr=(0.12, 0.26), fl=(-0.12, -0.24), toes=(-10, 60))
+    idle = k(**base)
+    calm = k(**{**base, "hips": (0, -0.02, 0.83)})
+    write_action(rig, "bow_idle", [(0, idle, "EASE"), (900, calm, "EASE"), (1800, idle, "EASE")])
+    nocked = k(**{**base, "right": ((0.05, 1, 0.02), (0, 1, 0.04)), "blade": (0, 1, 0), "left": ((-0.25, 0.80, 0.0), (0.45, 0.75, 0.05))})
+    drawn = k(**{**base, "hips": (0, -0.04, 0.82), "right": ((0.05, 1, 0.04), (0, 1, 0.06)), "blade": (0, 1, 0), "left": ((-0.85, -0.35, 0.10), (0.55, 0.80, 0.08))})
+    loose = k(**{**base, "right": ((0.05, 1, 0.04), (0, 1, 0.06)), "blade": (0, 1, 0), "left": ((-0.85, -0.45, 0.05), (-0.85, -0.4, 0.3))})
+    write_action(rig, "bow_shoot", [(0, idle, "EASE"), (220, nocked, "EASE"), (560, drawn, "EASE"), (880, drawn, "SNAP"), (910, loose, "EASE"), (1080, loose, "EASE"), (1400, idle, "EASE")])
+
+
 def body_clips(rig, ready):
     k = lambda **a: key(rig, ready, **a)
     trail = dict(right=((0.35, -0.85, -0.25), (0.15, -0.95, 0.0)), left=((-0.35, -0.85, -0.25), (-0.15, -0.95, 0.1)))
@@ -455,4 +513,6 @@ def build(rig, sword_idle, idle):
     pole_clips(rig, ready)
     dagger_clips(rig, ready)
     thrown_clips(rig, ready)
+    lamp_clips(rig, ready)
+    bow_clips(rig, ready)
     body_clips(rig, ready)

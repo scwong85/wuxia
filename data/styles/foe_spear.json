@@ -1,0 +1,53 @@
+{
+	"id": "foe_spear",
+	"name": "枪卒",
+	"english": "Spearman",
+	"about": "",
+	"family": "long",
+	"school": "",
+	"stance": "spear_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"forms": [],
+	"weapon": { "model": "Spear", "tip": 1.66 },
+	"moves": {
+		"foe_spear.thrust": {
+			"name": "刺",
+			"clip": "spear_thrust",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1120,
+			"hitWindowsMs": [[632, 690]],
+			"dodgeFromMs": 820,
+			"cancelFromMs": 990,
+			"shape": { "type": "line", "length": 3.6, "width": 0.8 },
+			"damage": 0.7,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 1.4, "fromMs": 30, "toMs": 680 },
+			"strokes": [{ "ms": [620, 695], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
+			"wait": [58, 618],
+			"trackMs": 478
+		},
+		"foe_spear.sweep": {
+			"name": "扫",
+			"clip": "spear_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1340,
+			"hitWindowsMs": [[715, 805]],
+			"dodgeFromMs": 960,
+			"cancelFromMs": 1160,
+			"shape": { "type": "arc", "radius": 3.1, "degrees": 190 },
+			"damage": 0.6,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 0.3, "fromMs": 40, "toMs": 780 },
+			"strokes": [{ "ms": [705, 820], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
+			"wait": [85, 705],
+			"trackMs": 550
+		}
+	}
+}

@@ -37,6 +37,7 @@ server has to wake up. Everybody needs the same version of the game.
 | `tools/coop_test.sh` | Four copies of the game fight over a slow, lossy line (first `npm ci` in `server/relay`) |
 | `node tools/web_coop.mjs` | Two browsers fight in one room |
 | `godot --headless --fixed-fps 60 -s tools/balance.gd -- short=1 tier=3` | What every style does with every 内功 |
+| `tools/trials.sh 0.7 1` | The bot fights every encounter and prints how long it took |
 | `godot --headless -s tools/check.gd` | Compiles every script |
 | `godot --headless -s tools/format_data.gd` | Writes data files the way the game does |
 | `tools/film.sh <folder> 120 auto=1` | Records the scene as pictures, without a screen |
