@@ -1,0 +1,9 @@
+.godot/
+build/
+*.tmp
+__pycache__/
+.venv/
+*.blend1
+*.keystore
+*.jks
+node_modules/

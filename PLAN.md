@@ -1,0 +1,569 @@
+# Wuxia action RPG: implementation plan
+
+Dec 26, 2026
+
+Build in ten milestones, starting with a browser performance test and then the battle engine. The first half of this plan says what to build and in what order. The second half defines the 内功, styles, schools and other content.
+
+## The game
+
+A fixed-camera action RPG in a grounded 武侠 world drawn in ink wash. You cut through crowds, then face bosses who fight like rival masters.
+
+| Area | Decision |
+| --- | --- |
+| Fights | Hordes, plus duel-like bosses with parry and posture (架势) |
+| Character | No classes; the equipped weapon decides which styles you can use |
+| 内功 | Five at first; one active at a time, all can be mastered |
+| Martial arts | Six weapon families, 13 styles, five forms (招式) per style |
+| Movement | Real 轻功 across rooftops, walls and water |
+| Players | Solo, or online co-op for up to 4 |
+| Platforms | Browser and PC, with Android later |
+| Input | Mouse and keyboard, and controller; touch later |
+| Assets | Free only; models and missing animation made in Blender |
+| Order | Battle, progression, dungeons and schools first; story later |
+
+## Technology
+
+Use Godot 4.8 with typed GDScript. [Aurora Wood](https://github.com/scwong85/aurora-wood) already ships to browser, PC and Android from one Godot project, with four-player co-op. Its solutions save more work than three.js would.
+
+Aurora Wood is a 2D game, so it does not prove that a 3D ink-wash crowd runs well in a browser. Milestone 0 tests that before anything else is built.
+
+### What the browser version limits
+
+Godot web builds use [WebGL 2 and the Compatibility renderer only](https://github.com/godotengine/godot-docs/blob/4.8/tutorials/export/exporting_for_web.rst). Use that renderer on every platform, so the game looks the same everywhere.
+
+| Limit ([renderer table](https://github.com/godotengine/godot-docs/blob/4.8/tutorials/rendering/renderers.rst)) | What to do instead |
+| --- | --- |
+| No particle trails | Build brush strokes as ribbon meshes that follow the weapon |
+| No normal buffer for screen outlines | Draw outlines with a slightly larger back-facing copy of each model |
+| No compute shaders | Keep effects to meshes, particles and ordinary shaders |
+| At most 8 decals on one mesh | Draw ink stains as pooled flat meshes |
+| No C# on the web | Use GDScript throughout |
+| Effects can stutter the first time they appear | Draw every effect once behind the loading screen |
+
+### What to reuse from Aurora Wood
+
+| Part | Where | Change needed |
+| --- | --- | --- |
+| Room codes and relay | `server/relay`, `scripts/net/party.gd` | New message list |
+| Direct WebRTC lines with relay fallback | `scripts/net/direct_links.gd` | Little |
+| Shared monsters with one owner | `scripts/net/shared_map.gd` | Adapt to 3D and faster melee |
+| Keyboard, controller and touch actions | `scripts/core/settings.gd` | New action list |
+| Saves with versions and backups | `SaveManager` | New save contents |
+| Seeded dungeon runs | `DungeonRun` | Adapt to 3D rooms |
+| Tests, bots and automatic builds | `tests`, `tools`, `.github` | New scenarios |
+| Blender scripts | `art/render_scripts` | Export animated 3D models, not rendered pictures |
+
+**Rules from day one**
+
+- Keep combat rules free of nodes, so tests can run them without a screen.
+- Check hits with simple arcs, capsules and lines, not physics overlaps. Aurora Wood already does this in 2D.
+- Store styles, forms and 内功 as JSON, so new content rarely needs new code.
+- Test the browser build at every milestone.
+
+## Project structure
+
+```text
+data/
+  weapons.json  neigong.json  schools.json  enemies.json  rooms.json
+  styles/        one file per style, holding its five forms
+scripts/
+  core/          events, data loading, settings, saves
+  rules/         damage, posture, qi, mastery (no nodes)
+  combat/        fighter, form runner, hit checks, hit-stop, parry
+  neigong/       one small script per special rule
+  enemies/       behaviour, attack turns, bosses
+  movement/      running, dodge, 轻功
+  net/           party, relay, direct links, shared arena
+  dungeon/       run planner, rooms, doors, rewards
+  view/          ink materials, strokes, splashes, camera, sound
+  ui/
+scenes/          arena, rooms, characters
+art/blender/     scripts that build models and animation
+tests/           unit, integration, co-op bots
+tools/           test runner, performance scene, builds
+```
+
+`rules` never refers to `view` or `ui`. Combat sends events such as `hit_landed`; effects, sound and camera listen to them.
+
+## Core systems
+
+### Fighter
+
+Players, elites and bosses share one `Fighter`, so any style can also be given to an enemy. Fodder use a lighter version.
+
+| State | Can change to |
+| --- | --- |
+| Free | Everything |
+| Attack | Next form, dodge, parry or weapon swap, once the cancel time is reached |
+| Parry | Counter on success, short recovery on failure |
+| Dodge | Attack or 轻功 near the end |
+| 轻功 | Air attack or landing |
+| Hurt / broken | Free when finished; a broken fighter can receive a finisher |
+| Down | Free when revived |
+
+### What happens on a hit
+
+1. The form runner opens the hit window and tests its shape against nearby fighters. Each target can be hit once per window.
+2. The target checks dodge first, then parry.
+3. The rules calculate damage and posture from the form, equipment and mastery.
+4. The active 内功 applies its rule, such as frost or a pull.
+5. The target takes the result and starts its reaction.
+6. `hit_landed` is sent, and the view plays hit-stop, ink, camera and sound.
+
+### Hit-stop
+
+Each fighter has its own clock. Hit-stop sets that clock near zero for the listed time, then restores it. Never use Godot’s global `Engine.time_scale`, because it would slow the co-op game for everyone.
+
+### Data files
+
+A style names its weapon and rhythm:
+
+```json
+{
+  "id": "tingyu",
+  "name": "听雨剑法",
+  "family": "sword",
+  "school": "qingyan",
+  "stance": "sword_light",
+  "speed": 1.1,
+  "stroke": "rain",
+  "chain": ["tingyu.light1", "tingyu.light2", "tingyu.light3"],
+  "forms": ["tingyu.1", "tingyu.2", "tingyu.3", "tingyu.4", "tingyu.5"]
+}
+```
+
+A 内功 changes numbers and names one special rule:
+
+```json
+{
+  "id": "hantan",
+  "name": "寒潭心法",
+  "ink": "#1F3F66",
+  "modify": { "speed": 0.97, "posture": 0.95 },
+  "rule": "frost_stacks",
+  "ruleByTier": [{ "stacks": 5 }, { "stacks": 5, "slow": 0.3 }, { "stacks": 4 }, { "stacks": 4, "shatterArea": 2.0 }],
+  "passive": { "dodgeWindowMs": 20 }
+}
+```
+
+Rules may only act at five moments: form start, hit landed, hit taken, dodge or parry, and kill. This keeps every 内功 compatible with every style.
+
+### Default controls
+
+| Action | Keyboard and mouse | Controller |
+| --- | --- | --- |
+| Move / aim | WASD / mouse | Left stick / right stick |
+| Light attack | Left click | X |
+| Forms 1–4 | Q, E, R, F | Hold RT + A, B, X, Y |
+| 绝招 | V | Hold RT + RB |
+| Parry | Right click | LB |
+| Dodge | Space | B |
+| 轻功 | Hold Shift | Hold A |
+| Swap weapon | Tab | Y |
+
+## Implementation milestones
+
+Work on one milestone per branch. Merge it only when its automatic tests pass, the browser build works and you have checked the **Done when** line yourself.
+
+### Milestone 0: browser proof
+
+- [ ] Create the Godot 4.8 project with the Compatibility renderer and threads off for web
+- [ ] Copy the test runner and automatic web build from Aurora Wood
+- [ ] Import one CC0 humanoid with idle, run and sword clips
+- [ ] Write a Blender script that adds one sword form to the same skeleton
+- [ ] Write the ink material: tone steps, paper grain and back-face outline
+- [ ] Build the ribbon stroke that follows a weapon tip
+- [ ] Add 30 animated enemies, a count slider and a frame-time display
+- [ ] Draw every effect once behind the loading screen
+
+**Done when:** the scene holds 60 fps in your PC browser, the first hit does not stutter, and it runs on one Android phone.
+
+### Milestone 1: combat arena
+
+- [ ] Input actions with a 150 ms buffer, for keyboard, mouse and controller
+- [ ] `Fighter` states, movement, dodge and soft aim
+- [ ] Form runner and data loading, with errors that name the broken file and field
+- [ ] Hit checks for arc, capsule, circle and line
+- [ ] Per-fighter hit-stop, knockback, flash, splash, camera kick and layered sound
+- [ ] Parry, posture and finisher against an attacking dummy
+- [ ] 听雨剑法 and 撼岳拳: a light chain and five forms each
+- [ ] Two weapon slots, with swap allowed at each form’s cancel time
+- [ ] Tuning panel that changes timing live and saves it back to JSON
+- [ ] Tests for hit windows, cancels, buffering, parry timing and swapping
+
+**Done when:** you keep hitting dummies for 10 minutes because it feels good.
+
+### Milestone 2: four-player co-op
+
+- [ ] Bring over the relay, room codes and direct links from Aurora Wood
+- [ ] Define messages: movement, form started, hit claim, hit result, enemy state, weapon swap, down and revive
+- [ ] Smooth other players’ movement and start their forms at the right moment
+- [ ] Show your own hits at once; let the room owner confirm damage
+- [ ] Hand enemies to another player when the owner leaves
+- [ ] Fade friends’ effects
+- [ ] Run four bots with delay and lost messages in the automatic tests
+
+**Done when:** attacks feel instant to four players with 100 ms of simulated delay, and all four agree on which enemies are dead.
+
+### Milestone 3: 内功 and mastery
+
+- [ ] 真气 cost, recovery and display
+- [ ] The five rule moments, then the five 内功
+- [ ] Ink colour and spread for each 内功
+- [ ] Four mastery tiers for styles and 内功, plus lasting passives
+- [ ] 裁云剑法, with its own stance and stroke
+- [ ] A test that runs every form with every 内功 and reports extreme damage
+
+**Done when:** a friend can tell the two sword styles and the active 内功 apart by sight.
+
+### Milestone 4: all six weapon families
+
+- [ ] 断江刀法, 破阵枪法 and 藏锋匕法
+- [ ] 流萤飞刀, with pooled projectiles that return
+- [ ] A parry animation and counter for each family
+- [ ] Swap attacks: the first hit after a swap gets a small bonus
+- [ ] Training screen listing every form and its controls
+
+**Done when:** each family has a situation where you would choose it, and swapping between any two feels smooth.
+
+### Milestone 5: enemies and first boss
+
+- [ ] Three fodder types, with attack turns so only a few strike at once
+- [ ] Two elites with posture and one parryable special attack
+- [ ] Ink warnings for enemy attacks, always drawn on top
+- [ ] First boss, a master of 孤灯剑法, with two phases
+- [ ] Enemy numbers and boss posture that scale from one to four players
+- [ ] A bot that fights each encounter and records its length
+
+**Done when:** you lose to the boss, know why and want to retry.
+
+### Milestone 6: 轻功
+
+- [ ] Landing marker, leap and chained leaps
+- [ ] Water running, wall running and safe return points
+- [ ] Air attacks and landing attacks
+- [ ] Roof and tree fading
+- [ ] Enemy jump links, plus ranged behaviour for those that cannot follow
+- [ ] A small test village
+
+**Done when:** you cross the village without touching the ground or fighting the camera.
+
+### Milestone 7: dungeon loop
+
+- [ ] Seeded run planner with door choices
+- [ ] Ten bamboo valley rooms, covering all five room types
+- [ ] Equipment with traits, 秘籍 pages and separate loot per player
+- [ ] Rewards, inventory and equipment screens
+- [ ] Versioned saves with backup and export
+- [ ] A test that checks many seeds for dead ends
+
+**Done when:** three runs in a row feel different and each improves your build.
+
+### Milestone 8: schools and full progression
+
+- [ ] Five schools: 拜师, 贡献, teachers and trial dungeons
+- [ ] Rival locks, leaving a school and 偷学
+- [ ] Breakthroughs for higher mastery tiers
+- [ ] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
+- [ ] Cliff monastery theme and a second boss
+- [ ] Balance report for every style with every 内功
+
+**Done when:** two players reach clearly different builds after the same number of runs.
+
+### Milestone 9: PC and Android
+
+- [ ] Windows download with display and control settings
+- [ ] Touch controls: stick, attack, form wheel, dodge, parry, 轻功 and swap
+- [ ] Lower-detail setting for phones
+- [ ] Android APK and save import
+- [ ] Credits and licence check for every asset
+
+**Done when:** one hero can be exported from the browser and loaded on PC and Android.
+
+### After milestone 9
+
+Plan the story, towns and characters, using the finished combat and schools as the base.
+
+## Design reference
+
+The sections below define the content and rules that the milestones build.
+
+## Battle engine
+
+Every attack is built from three layers: the form supplies the move, the style supplies its rhythm, and the active 内功 changes how it lands.
+
+```json
+{
+  "id": "sword.tingyu.3",
+  "name": "斜风入帘",
+  "clip": "sword_dash_thrust",
+  "hitWindowMs": [120, 190],
+  "cancelFromMs": 240,
+  "shape": { "type": "capsule", "length": 3.2, "radius": 0.5 },
+  "damage": 1.2,
+  "posture": 10,
+  "qi": 15,
+  "hitStopMs": 50,
+  "knockback": 1.0,
+  "vfxByTier": ["rain_1", "rain_2", "rain_3", "rain_4"]
+}
+```
+
+**Controls:** light attack plays the style’s basic chain. The five forms sit on their own buttons, with the fifth as the 绝招. Dodge, parry and 轻功 work with every weapon.
+
+**Weapon slots:** every character carries two weapons and can swap mid-combo, once a form reaches its cancel time. The combo continues with the new weapon’s style, and only the weapon in hand can use its forms.
+
+### 打击感 starting values
+
+These are first guesses to tune by feel in the arena.
+
+| Family | Hit-stop, light / heavy (ms) | Character of the hit |
+| --- | --- | --- |
+| 拳脚 | 35 / 90 | Fast chains; the enemy’s body snaps back |
+| 刀 | 65 / 120 | Heavy chop with a long follow-through |
+| 剑 | 50 / 100 | Clean cut; the ink line opens a moment later |
+| 长兵器 | 70 / 130 | Wide reach; groups are thrown in the swing direction |
+| 短兵器 | 30 / 80 | Rapid stabs with a sharp final hit |
+| 暗器 | 15 / 60 | Almost no pause on throw; a crisp pop on impact |
+
+Each hit plays together: hit-stop, white-ink flash, directional knockback, small camera kick, ink splash and three sound layers (swing, contact, body). Limit camera kick when many enemies are hit at once.
+
+**Responsiveness**
+
+- Buffer inputs for about 150 ms.
+- Let dodge cancel most recovery frames.
+- Turn attacks gently towards the nearest target in the aimed direction.
+- Start light attacks within about 100 ms of the button press.
+
+### Parry
+
+Every weapon can parry with the same 150 ms starting window. Only the reward differs, so timing learned with one weapon works with all.
+
+| Family | Successful parry |
+| --- | --- |
+| 拳脚 | Redirects the attacker and opens a throw |
+| 刀 | Heavy posture damage |
+| 剑 | Instant thrust in reply |
+| 长兵器 | Pushes back everyone in front |
+| 短兵器 | Slips behind the attacker |
+| 暗器 | Knocks projectiles back; melee attackers are pinned briefly |
+
+孤灯剑法 and 听松扇法 are the parry specialists: their forms give extra rewards, not a wider window. Some boss attacks cannot be parried and use a distinct warning colour.
+
+### Enemies
+
+- **Fodder:** one or two hits, exaggerated reactions, and only a few attack at once.
+- **Elites:** a posture bar and one attack worth learning.
+- **Bosses:** weapon users with readable forms, parry windows and a phase change. Breaking posture opens a finisher.
+
+## Five 内功
+
+Each 内功 changes a few numbers, adds one rule and recolours the ink. The move stays recognisable but plays differently.
+
+| 内功 | Nature | What it does to every form | Example: a sword thrust | Passive once mastered |
+| --- | --- | --- | --- | --- |
+| 赤曜诀 | 阳, fierce (vermilion) | More posture damage; every third hit bursts | The tip explodes behind the target | Posture damage +5% |
+| 寒潭心法 | 阴, cold (deep blue) | Hits slow; five stacks freeze, and the next heavy hit shatters | Leaves a line of frost on the ground | Longer dodge window |
+| 磐岳功 | Heavy, steady (ochre) | Slower attacks that small hits cannot interrupt; heavy hits send a shockwave | Becomes a slow lunge that pushes a crowd | Maximum posture +5% |
+| 流岚诀 | Light, swift (pale green) | Earlier cancels, and an afterimage repeats part of each hit | Dash through, and the afterimage thrusts again | 轻功 costs less 真气 |
+| 归墟诀 | Drawing inward (violet black) | Hits pull enemies closer; damage taken charges the next form | Drags the target onto the blade | Recover a little 真气 on kills |
+
+- Only one 内功 is active, but every mastered one keeps its passive.
+- Changing 内功 takes a moment outside combat, so it is a build choice and not another combo button.
+- Each 内功 has four mastery tiers. The last strengthens its one rule rather than adding a second.
+- Opposing natures and 走火入魔 can come later, once these five are fun.
+
+## Martial styles and forms
+
+The full set is 13 styles with five forms each: 65 forms. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
+
+### 剑
+
+| Style | How it plays | Forms 1–4 | 绝招 |
+| --- | --- | --- | --- |
+| 听雨剑法 | Fast, precise, many small hits | 檐前初滴 · 疏雨敲竹 · 斜风入帘 · 骤雨打荷 | 雨歇天青 |
+| 裁云剑法 | Wide, flowing arcs for crowds | 裁云一线 · 云开半山 · 卷云归岫 · 叠云千重 | 云散月明 |
+| 孤灯剑法 | Waiting, parrying, one deadly answer | 挑灯 · 剪烛 · 掩火 · 灯花落 | 长夜独明 |
+
+### 刀
+
+| Style | How it plays | Forms 1–4 | 绝招 |
+| --- | --- | --- | --- |
+| 断江刀法 | Charged, heavy single cuts | 横舟 · 截流 · 逆水 · 劈浪 | 一刀断江 |
+| 朔风刀法 | Advancing, spinning, relentless | 朔风起 · 卷蓬 · 折草 · 飞沙 | 万里雪 |
+
+### 拳脚
+
+| Style | How it plays | Forms 1–4 | 绝招 |
+| --- | --- | --- | --- |
+| 撼岳拳 | Close, heavy, breaks posture | 开山门 · 撞钟 · 崩石 · 连岳 | 山河倾 |
+| 踏浪腿 | Kicks, launches and air combat | 点水 · 逐波 · 回澜 · 千层浪 | 踏浪登天 |
+
+### 长兵器
+
+| Style | How it plays | Forms 1–4 | 绝招 |
+| --- | --- | --- | --- |
+| 破阵枪法 (枪) | Long thrusts that pierce a line | 出阵 · 挑旗 · 拒马 · 连营 | 破阵 |
+| 扫叶棍法 (棍) | Sweeps that control space | 扫阶 · 拨叶 · 旋风 · 落木 | 满山秋 |
+
+### 短兵器
+
+| Style | How it plays | Forms 1–4 | 绝招 |
+| --- | --- | --- | --- |
+| 藏锋匕法 (匕首) | Slip behind, bleed, finish | 露刃 · 贴影 · 错身 · 连环 | 藏锋 |
+| 听松扇法 (铁扇) | Deflects and interrupts with 点穴 | 开扇 · 拂尘 · 点穴 · 合扇 | 松涛 |
+
+### 暗器
+
+| Style | How it plays | Forms 1–4 | 绝招 |
+| --- | --- | --- | --- |
+| 流萤飞刀 | Blades that return and hit again | 一萤 · 双萤 · 逐光 · 回萤 | 满天流萤 |
+| 牵丝针 | Needles and threads that bind enemies | 穿线 · 引丝 · 缠结 · 收线 | 千丝 |
+
+**Build order:** 听雨剑法 and 撼岳拳 first, then 裁云剑法 to prove that two sword styles feel different. Next comes one style for each remaining family, then the rest.
+
+## Ink-wash look and effects
+
+The world stays grounded because the effects are brushwork: a sword form leaves a huge ink stroke, not a laser beam. This lets 绝招 fill the screen without turning the game into 仙侠.
+
+- **Surfaces:** shade in 3–4 ink tones with a paper grain that stays subtle in motion.
+- **Outlines:** thick and thin like a brush, strongest on characters so they read from a distant camera.
+- **留白:** distance fades to blank paper. This suits the style and reduces what must be drawn.
+- **Colour:** keep the world nearly monochrome. Reserve strong colour for 内功, danger warnings and loot.
+- **Trails:** ribbons with a dry-brush texture that break up at the end.
+- **Impacts:** ink splashes that stain the ground, then fade.
+
+**Effects by mastery**
+
+| Tier | What the player sees |
+| --- | --- |
+| 初窥门径 | One thin stroke |
+| 登堂入室 | Thicker stroke with splashes |
+| 炉火纯青 | Layered strokes in the 内功 colour |
+| 登峰造极 | Full brush painting around the character, with a calligraphy accent |
+| 返璞归真 | Optional final form: one quiet stroke, a pause, then the whole scene splits |
+
+Enemy attack warnings must always draw above player effects, especially in co-op.
+
+The style decides the shape of the stroke, and the 内功 decides its colour and how it spreads. Thirteen stroke sets and five ink treatments then cover all 65 combinations.
+
+## 轻功
+
+Precise jumping is hard to judge from a fixed angle, so the game should help with landings.
+
+- Hold the button to show a landing marker on valid ground, rooftops, branches or water.
+- Release to leap; chain leaps while 真气 lasts.
+- Running on water or walls drains 真气. Running out returns you to the nearest safe point, without death.
+- Roofs and trees fade to an ink outline when they hide a character.
+
+## Schools
+
+Each school teaches one 内功 and two or three styles. You can join several schools, but never two rivals at the same time.
+
+| School | Character | 内功 | Styles | Rival |
+| --- | --- | --- | --- | --- |
+| 青檐阁 | Elegant scholars | 流岚诀 | 听雨剑法, 裁云剑法, 听松扇法 | 无灯巷 |
+| 无灯巷 | Night-time informants | 归墟诀 | 孤灯剑法, 藏锋匕法, 流萤飞刀 | 青檐阁 |
+| 北朔营 | Former frontier soldiers | 赤曜诀 | 朔风刀法, 破阵枪法 | 寒汀宫 |
+| 寒汀宫 | Reclusive river sect | 寒潭心法 | 断江刀法, 踏浪腿, 牵丝针 | 北朔营 |
+| 镇岳门 | Mountain monks and labourers | 磐岳功 | 撼岳拳, 扫叶棍法 | None |
+
+- **拜师:** joining gives cheaper training and the school’s trial dungeon. The game names the rival that will close before you confirm.
+- **贡献:** dungeon goals earn standing, which unlocks forms.
+- **Leaving:** you keep what you learned but lose your standing and access to the trial. You can then join the rival.
+- **偷学:** 秘籍 pages found in dungeons teach a rival’s forms without joining, but mastery grows more slowly.
+- **Co-op:** friends from rival schools can still play together.
+
+## Progression
+
+| Layer | How it grows | What it gives |
+| --- | --- | --- |
+| Character level | Fighting | Health, 真气 and modest stats |
+| Style mastery | Using that style | New forms, then stronger effects |
+| 内功 mastery | Fighting with it active | Its rule improves; its passive stays forever |
+| 秘籍 | Dungeons, bosses, schools | New styles, 内功 and mastery breakthroughs |
+| Equipment | Dungeons and bosses | Numbers and traits, such as a wider third form |
+
+Higher mastery tiers need a breakthrough as well as practice: a 秘籍 page, a teacher or a duel. Repeating easy fights is then never the best route.
+
+## Dungeons
+
+A run is a random chain of handmade rooms from a shared seed, ending in a duel boss.
+
+- **Rooms:** horde, elite, 轻功 crossing, treasure and rest. Every combat room uses height or water.
+- **Choice:** after each room, pick between two doors that show their reward type.
+- **Themes:** begin with a bamboo valley and a cliff monastery.
+- **Difficulty:** higher tiers add enemy behaviour before adding health.
+
+## Story
+
+Story waits until the battle engine, schools and dungeons are fun. One idea to return to: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
+
+## Co-op for up to 4
+
+Friends join with a room code, as in Aurora Wood. Traffic goes over direct WebRTC lines when possible and through the relay when not.
+
+| Belongs to | What it decides |
+| --- | --- |
+| Each player’s machine | Own movement, forms, dodges, parries and hit-stop, so controls feel instant |
+| Room owner | Enemy behaviour, health, posture and dungeon layout |
+| Everyone, locally | Effects, sound and camera |
+
+- When your attack lands, show the impact at once and let the owner confirm the damage.
+- Hit-stop slows only the attacker and the struck enemy on the attacker’s screen. Never slow the whole game’s clock.
+- The player being attacked decides whether their own dodge or parry worked.
+- Friends’ effects draw smaller and fainter, so four 绝招 at once stay readable.
+- Enemy numbers and boss posture grow with the party. Loot is separate for each player.
+- If the owner leaves, another player takes over the enemies.
+- Solo play uses the same rules with a local owner.
+
+## Free assets and animation
+
+Animation is the largest job: 65 forms cannot all have their own clip at first.
+
+1. Start from [Universal Animation Library 1](https://quaternius.com/packs/universalanimationlibrary.html) and [2](https://quaternius.com/packs/universalanimationlibrary2.html). Both are CC0, and the second includes melee and armed combos. Only part of each pack is free.
+2. Use one humanoid skeleton for every human character.
+3. Give each style its own stance, rhythm and stroke, even where two styles share a clip.
+4. Make the missing thrusts, spins and throws in Blender, starting with each 绝招. Scripts can set key poses, but the timing needs your eye.
+5. Model characters, weapons and rooms in Blender with simple shapes. The ink shader supplies most of the detail.
+
+Keep a credits file with the source and licence of every asset.
+
+## Risks
+
+| Risk | Response |
+| --- | --- |
+| 3D crowds run slowly in a browser | Milestone 0 tests this; use simpler models and fewer animation updates for fodder |
+| Free and scripted animation looks stiff | Compare one of each in milestone 0; spend effort on key poses and timing |
+| 65 forms feel alike | Give each style one clear purpose; cut a style that lacks one |
+| Ink look hides the action | Reserve colour and the strongest outlines for characters and danger |
+| Four players’ effects cover the screen | Fade friends’ effects; draw enemy warnings on top |
+
+**If milestone 0 fails:** first reduce the crowd to 15–20 enemies. If 3D is still too slow in the browser, make PC the main version or return to three.js.
+
+## Working with Claude Code
+
+Export this document as Markdown and save it in the new repository as `PLAN.md`. Start a new session for each milestone.
+
+### First prompt
+
+```text
+Read PLAN.md. Implement milestone 0 only, in Godot 4.8 with typed GDScript
+and the Compatibility renderer.
+Use scwong85/aurora-wood as reference for its layers, tests and web export.
+Copy no game content.
+Before coding, show me your file plan and any assets I need to download.
+Tick each task in PLAN.md when it is finished and tested.
+Stop when I can check "Done when" in a browser.
+```
+
+### Prompt for each later milestone
+
+```text
+Read PLAN.md and the current code. Implement milestone N only.
+First list the files you will add or change, and anything in the plan
+that no longer fits the code. Wait for my approval.
+Put content in data files and keep scripts/rules free of nodes.
+Add tests for each task, run all tests and make the web build.
+Tick finished tasks in PLAN.md, then tell me how to check "Done when".
+```
