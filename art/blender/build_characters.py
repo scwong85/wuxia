@@ -18,11 +18,11 @@ import rig as r  # noqa: E402
 SOURCE = HERE.parent / "source/ual1/AnimationLibrary_Godot_Standard.gltf"
 OUT = HERE.parents[1] / "assets/characters/people.glb"
 CLIPS = {"Idle_Loop": "idle", "Sword_Idle": "sword_idle", "Jog_Fwd_Loop": "run", "Sword_Attack": "sword_slash",
-         "Hit_Chest": "hit", "Death01": "death"}
+         "Hit_Chest": "hit", "Death01": "death", "Punch_Jab": "fist_jab", "Punch_Cross": "fist_cross"}
 
 
 def body_part(source, triangles, tone, robe_hem):
-    """A lighter copy of the mannequin, painted: `tone(point)` gives the ink tone.
+    """A lighter copy of the mannequin, painted: `tone(point)` gives the pigment.
 
     What the robe always hides is cut away, so a thigh cannot poke through the cloth."""
     obj = source.copy()
@@ -44,18 +44,20 @@ def body_part(source, triangles, tone, robe_hem):
     obj.data.shade_smooth()
     for name in [a.name for a in obj.data.color_attributes]:
         obj.data.color_attributes.remove(obj.data.color_attributes[name])
-    layer = obj.data.color_attributes.new("Ink", "FLOAT_COLOR", "POINT")
-    for i, vertex in enumerate(obj.data.vertices):
-        layer.data[i].color = (tone(vertex.co), 0.0, 1.0, 1.0)
+    for layer in list(obj.data.uv_layers):
+        obj.data.uv_layers.remove(layer)
+    c.paint(obj.data, [(tone(v.co), 0.0, 1.0) for v in obj.data.vertices])
     return obj
 
 
-def dressed(coat, trousers, skin=c.PAPER):
+def dressed(coat, trousers, skin=c.SKIN, boots=c.INK, arms=None):
     def tone(p):
         if abs(p.x) > 0.70 or p.z > 1.53:
             return skin
+        if arms and abs(p.x) > 0.24 and p.z > 1.2:
+            return arms
         if p.z < 0.26:
-            return c.INK
+            return boots
         return trousers if p.z < 0.95 else coat
     return tone
 
@@ -95,19 +97,63 @@ def costume(build, rig, weapon=None):
     return shape.build("part")
 
 
-def hero_clothes(s):
-    c.robe(s, c.LIGHT, 0.42, 1.0, 18)
-    c.sleeves(s, c.LIGHT, 1.15, 12, trim=(c.MID, 1.0))
-    c.collar(s, c.MID, 1.0)
+def hero(s):
+    c.neckband(s, c.MOON)
+    c.robe(s, c.MOON, 0.42, 1.0, 18, hem=(c.INDIGO, 0.8))
+    c.sleeves(s, c.MOON, 1.15, 12, trim=(c.MID, 1.0))
+    c.collar(s, c.INDIGO, 0.8)
     c.sash(s, c.MID, 1.0, 18)
     c.hair(s)
+    c.face(s)
 
 
-def bandit_clothes(s):
-    c.robe(s, c.DARK, 0.62, 0.75, 10)
-    c.sleeves(s, c.DARK, 0.75, 7)
-    c.sash(s, c.INK, 0.0, 10)
+def bandit(s):
+    c.neckband(s, c.UMBER)
+    c.robe(s, c.UMBER, 0.62, 0.75, 10)
+    c.sleeves(s, c.UMBER, 0.75, 7)
+    c.sash(s, c.RUST, 0.0, 10)
     c.straw_hat(s)
+
+
+def monk(s):
+    c.neckband(s, c.OCHRE)
+    c.robe(s, c.OCHRE, 0.40, 0.85, 14)
+    c.sleeves(s, c.OCHRE, 1.0, 10)
+    c.shoulder_cloth(s, c.RUST)
+    c.sash(s, c.UMBER, 0.0, 12)
+    c.beads(s, c.INK)
+    c.beard(s, c.LIGHT)
+    c.face(s)
+
+
+def lady(s):
+    c.neckband(s, c.MAUVE)
+    c.robe(s, c.MAUVE, 0.24, 1.15, 18, hem=(c.INDIGO, 0.0))
+    c.robe(s, c.INDIGO, 0.70, 0.95, 18)
+    c.sleeves(s, c.MAUVE, 1.5, 12, trim=(c.INDIGO, 0.0))
+    c.collar(s, c.MOON)
+    c.sash(s, c.GOLD, 0.0, 16)
+    c.long_hair(s)
+    c.face(s)
+
+
+def brute(s):
+    c.robe(s, c.MOSS, 0.66, 0.9, 12)
+    c.mantle(s, c.UMBER, 0.22, 1.25)
+    c.sash(s, c.RUST, 0.0, 12)
+    c.beard(s, c.INK)
+    c.head_scarf(s, c.RUST)
+    c.face(s)
+
+
+# name: (body triangles, body paint, robe hem, clothes, weapon worn as part of the body)
+PEOPLE = {
+    "Hero": (3600, dressed(c.MOON, c.SLATE), 0.42, hero, None),
+    "Bandit": (1300, dressed(c.UMBER, c.INK, c.TAN), 0.62, bandit, c.sabre),
+    "Monk": (2400, dressed(c.OCHRE, c.UMBER, c.TAN, c.UMBER), 0.40, monk, None),
+    "Lady": (2400, dressed(c.MAUVE, c.INDIGO, boots=c.INDIGO), 0.42, lady, None),
+    "Brute": (2200, dressed(c.MOSS, c.INK, c.TAN, arms=c.TAN), 0.66, brute, c.sabre),
+}
 
 
 def main():
@@ -116,13 +162,13 @@ def main():
     r.close_hands(rig, body, clip["Sword_Idle"])
     r.finish_skeleton(rig)
     r.keep_actions(CLIPS)
-    forms.tingyu_3(rig, clip["Sword_Idle"])
+    forms.build(rig, clip["Sword_Idle"], clip["Idle_Loop"])
     for old, new in CLIPS.items():
         clip[old].name = new
 
     ink = bpy.data.materials.new("Ink")
-    person("Hero", rig, [body_part(body, 3600, dressed(c.LIGHT, c.DARK), 0.42), costume(hero_clothes, rig)], ink)
-    person("Bandit", rig, [body_part(body, 1300, dressed(c.DARK, c.INK, c.MID), 0.62), costume(bandit_clothes, rig, c.sabre)], ink)
+    for name, (triangles, paint, hem, clothes, weapon) in PEOPLE.items():
+        person(name, rig, [body_part(body, triangles, paint, hem), costume(clothes, rig, weapon)], ink)
     held = c.Shape()
     c.sword(held)
     weapon = person("Sword", rig, [held.build("part")], ink)
@@ -136,7 +182,7 @@ def main():
         filepath=str(OUT), export_format="GLB", export_animation_mode="ACTIONS", export_yup=True,
         export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_active_vertex_color_when_no_material=True,
         export_optimize_animation_size=True, export_optimize_animation_keep_anim_armature=False,
-        export_texcoords=False, export_materials="EXPORT", export_force_sampling=True)
+        export_texcoords=True, export_materials="EXPORT", export_force_sampling=True)
     print(f"{OUT.name}: {OUT.stat().st_size // 1024} KB, clips {sorted(a.name for a in clip)}")
 
 

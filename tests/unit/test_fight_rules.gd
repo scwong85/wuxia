@@ -1,0 +1,97 @@
+extends GutTest
+
+const K := FightState.Kind
+const MOVE: Dictionary = {
+	"lengthMs": 500.0, "dodgeFromMs": 160.0, "cancelFromMs": 230.0, "hitWindowsMs": [[80.0, 120.0], [150.0, 160.0]],
+	"dash": {"metres": 2.0, "fromMs": 50.0, "toMs": 100.0}, "damage": 0.5, "posture": 5.0, "final": {"damage": 2.0},
+}
+
+
+func test_attack_cancels() -> void:
+	assert_false(FightState.allows(K.ATTACK, 159.0, "dodge", MOVE))
+	assert_true(FightState.allows(K.ATTACK, 160.0, "dodge", MOVE), "dodge cancels recovery early")
+	for action: String in ["light", "form_1", "parry", "swap"]:
+		assert_false(FightState.allows(K.ATTACK, 229.0, action, MOVE), action)
+		assert_true(FightState.allows(K.ATTACK, 230.0, action, MOVE), action)
+
+
+func test_nothing_cancels_being_hurt() -> void:
+	for state: FightState.Kind in [K.HURT, K.BROKEN, K.DOWN]:
+		assert_false(FightState.allows(state, 9999.0, "dodge"))
+
+
+func test_parry_and_dodge_windows() -> void:
+	assert_true(FightState.parries(K.PARRY, 0.0))
+	assert_true(FightState.parries(K.PARRY, 150.0))
+	assert_false(FightState.parries(K.PARRY, 151.0))
+	assert_false(FightState.parries(K.FREE, 0.0))
+	assert_true(FightState.evades(K.DODGE, 100.0))
+	assert_false(FightState.evades(K.DODGE, FightState.DODGE_SAFE_MS + 1.0))
+
+
+func test_hit_windows_open_and_close() -> void:
+	var clock: FormClock = FormClock.new(MOVE)
+	assert_eq(clock.advance(79.0).size(), 0)
+	assert_eq(clock.advance(1.0).size(), 1)
+	assert_eq(clock.advance(30.0).size(), 1)
+	assert_eq(clock.advance(20.0).size(), 1, "it was still open when this step began")
+	assert_eq(clock.advance(10.0).size(), 0)
+	assert_eq(clock.advance(20.0)[0]["move"]["damage"], 2.0, "the last window uses the final values")
+	assert_false(clock.over())
+	clock.advance(400.0)
+	assert_true(clock.over())
+
+
+func test_a_slow_frame_cannot_skip_a_window() -> void:
+	assert_eq(FormClock.new(MOVE).advance(300.0).size(), 2)
+
+
+func test_dash_adds_up_at_any_frame_rate() -> void:
+	for step: float in [4.0, 16.7, 33.3, 200.0]:
+		var clock: FormClock = FormClock.new(MOVE)
+		var total: float = 0.0
+		while clock.ms < 200.0:
+			var before: float = clock.ms
+			clock.advance(step)
+			total += clock.dash_between(before, clock.ms)
+		assert_almost_eq(total, 2.0, 0.001)
+
+
+func test_hit_stop_slows_only_its_own_clock() -> void:
+	var stopped: FightClock = FightClock.new()
+	var other: FightClock = FightClock.new()
+	stopped.stop(50.0)
+	stopped.stop(30.0)
+	assert_almost_eq(stopped.take(0.05), 0.05 * FightClock.SLOW, 0.0001, "stops do not add up")
+	assert_almost_eq(stopped.take(0.02), 0.02, 0.0001)
+	assert_eq(other.take(0.05), 0.05)
+	stopped.stop(10.0)
+	assert_almost_eq(stopped.take(0.03), 0.02 + 0.01 * FightClock.SLOW, 0.0001, "a stop can end inside a frame")
+	assert_eq(Engine.time_scale, 1.0)
+
+
+func test_posture() -> void:
+	var posture: Posture = Posture.new(100.0)
+	assert_false(posture.add(60.0))
+	posture.recover(Posture.QUIET)
+	assert_eq(posture.value, 60.0, "it waits before it drains")
+	posture.recover(1.0)
+	assert_almost_eq(posture.value, 60.0 - Posture.DRAIN, 0.001)
+	assert_true(posture.add(100.0))
+	assert_eq(posture.value, 0.0)
+
+
+func test_damage() -> void:
+	assert_almost_eq(Damage.health(MOVE, false), 10.0, 0.001)
+	assert_almost_eq(Damage.health(MOVE, true), 15.0, 0.001)
+	assert_eq(Damage.posture(MOVE, true), 0.0)
+
+
+func test_soft_aim() -> void:
+	var ahead: Vector2 = Vector2(0, 1)
+	var near: Dictionary = SoftAim.pick(Vector2.ZERO, ahead, [Vector2(0.5, 2), Vector2(-2, -1)])
+	assert_almost_eq(rad_to_deg(near["facing"].angle_to(Vector2(0.5, 2))), 0.0, 0.1, "it turns to the target")
+	assert_almost_eq(near["distance"], Vector2(0.5, 2).length(), 0.001)
+	var far_off: Dictionary = SoftAim.pick(Vector2.ZERO, ahead, [Vector2(2.2, 2)])
+	assert_almost_eq(absf(rad_to_deg(ahead.angle_to(far_off["facing"]))), SoftAim.TURN, 0.1, "but only so far")
+	assert_eq(SoftAim.pick(Vector2.ZERO, ahead, [Vector2(0, -1), Vector2(0, 9)])["facing"], ahead)

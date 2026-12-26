@@ -7,17 +7,14 @@ extends Node3D
 ##   auto=1     the hero fights by itself
 ##   test=20    run the test for this many seconds, then print PROOF_RESULT with the numbers
 
-const VIEW_PITCH: float = 47.0
-const VIEW_DISTANCE: float = 15.0
-const WARM_FRAMES: int = 12
 const FIRST_HIT_WATCH: float = 0.6  ## seconds after the first hit in which a stutter counts
 const CROWD_LIMIT: int = 60
 const STYLE: String = "tingyu"
 
-var hero: Swordsman
+var hero: Fighter
 var bandits: Array[Bandit] = []
 var marks: InkMarks
-var camera: Camera3D
+var camera: FightCamera
 var hud: ProofHud
 var stats: FrameStats = FrameStats.new()
 var ready_to_play: bool = false
@@ -28,9 +25,7 @@ var last_result: Dictionary = {}
 var tint: Color = Color(0.36, 0.62, 0.50)
 
 var _now: float = 0.0
-var _warm: int = 0
 var _last_usec: int = 0
-var _focus: Vector3 = Vector3.ZERO
 var _first_hit_at: float = -1.0
 var _test_left: float = -1.0
 var _test_stats: FrameStats
@@ -40,17 +35,16 @@ var _auto_count: int = 0
 
 
 func _ready() -> void:
-	ProofControls.register()
 	_set_up_view()
 	add_child(Grove.new())
 	marks = InkMarks.new()
 	add_child(marks)
-	hero = Swordsman.new(STYLE)
+	hero = Fighter.new("Hero", [STYLE])
 	add_child(hero)
 	hero.struck.connect(_on_struck)
 	hud = ProofHud.new(self)
 	add_child(hud)
-	var options: Dictionary[String, String] = _options()
+	var options: Dictionary[String, String] = StartOptions.all()
 	auto_play = options.get("auto", "0") == "1"
 	set_crowd(int(options.get("count", "30")))
 	_begin_warm_up()
@@ -60,78 +54,35 @@ func _ready() -> void:
 	hud.refresh_choices()
 
 
-func _options() -> Dictionary[String, String]:
-	var words: PackedStringArray = OS.get_cmdline_user_args()
-	if OS.has_feature("web"):
-		words = str(JavaScriptBridge.eval("location.search.slice(1)")).split("&", false)
-	var found: Dictionary[String, String] = {}
-	for word: String in words:
-		found[word.get_slice("=", 0)] = word.get_slice("=", 1)
-	return found
-
-
 func _set_up_view() -> void:
 	var world: WorldEnvironment = WorldEnvironment.new()
 	world.environment = Environment.new()
 	world.environment.background_mode = Environment.BG_COLOR
 	world.environment.background_color = Color(0.929, 0.902, 0.839)
 	add_child(world)
-	camera = Camera3D.new()
-	camera.fov = 34.0
-	camera.near = 0.5
-	camera.far = 60.0
-	camera.rotation_degrees.x = -VIEW_PITCH
+	camera = FightCamera.new()
+	camera.distance = 15.0
 	add_child(camera)
-	_follow(1.0)
+	camera.jump_to(Vector3.ZERO)
 
-
-func _follow(share: float) -> void:
-	if hero != null:
-		_focus = _focus.lerp(hero.position, share)
-	camera.position = _focus + Vector3(0, 0.8, 0) + camera.basis.z * VIEW_DISTANCE
-
-
-# --- Warm-up: every effect is drawn once behind the loading screen, so the browser builds its shaders there.
 
 func _begin_warm_up() -> void:
-	hud.show_loading(true)
-	marks.splash(Vector3(0, 1, 0), Vector3(1, 0, 0), 0.0, tint)
-	marks.stain(Vector3(1, 0, 1), 1.0, 0.0)
+	var people: Array[Person] = [hero]
 	for bandit: Bandit in bandits:
 		bandit.position = Vector3(randf_range(-4, 4), 0, randf_range(-4, 4))
-		bandit.flash_white()
-	hero.flash_white()
-	for stroke: RibbonStroke in hero.strokes:
-		stroke.start({"kind": "cut", "width": 0.6, "life": 1.0})
-		for i: int in 8:
-			stroke.add(Vector3(i * 0.3 - 1.0, 1.0, 0.0), Vector3(i * 0.3 - 1.0, 0.2, 0.0), 0.0)
-		stroke.draw(camera.basis.z)
-		stroke.finish(0.0)
+		people.append(bandit)
+	var warm_up: WarmUp = WarmUp.new(marks, people, hero.strokes, camera.basis.z)
+	add_child(warm_up)
+	warm_up.done.connect(_on_warm)
 
 
-func _warm_up() -> void:
-	_warm += 1
-	# Every clip runs once as well, and the effects stay young enough to be drawn.
-	var clips: PackedStringArray = hero.player.get_animation_list()
-	hero.play(clips[_warm % clips.size()], 0.0)
-	hero.tick(0.02)
-	for bandit: Bandit in bandits:
-		bandit.tick(0.04)
-	_now = _warm * 0.01
-	marks.tick(_now)
-	hero.tick_strokes(_now)
-	if _warm < WARM_FRAMES:
-		return
-	marks.clear()
-	for stroke: RibbonStroke in hero.strokes:
-		stroke.tick(INF)
-	hero.play(str(hero.style["stance"]), 0.0)
+func _on_warm() -> void:
+	hero.rise()
 	for bandit: Bandit in bandits:
 		bandit.appear(hero.position)
 	_now = 10.0
 	ready_to_play = true
 	stats.clear()
-	hud.show_loading(false)
 	if _test_left > 0.0:
 		_test_stats = FrameStats.new(100000)
 	print("PROOF_READY")
@@ -175,11 +126,10 @@ func set_calm_crowd(on: bool) -> void:
 func _process(delta: float) -> void:
 	_measure()
 	if not ready_to_play:
-		_warm_up()
 		return
 	delta = minf(delta, 0.1)
 	_now += delta
-	_control(delta)
+	_control()
 	hero.advance(delta, _now, camera.basis.z)
 	hero.tick_strokes(_now)
 	var places: PackedVector3Array = [hero.position]
@@ -190,7 +140,7 @@ func _process(delta: float) -> void:
 			places.append(bandit.position)
 	marks.shadows(places)
 	marks.tick(_now)
-	_follow(1.0 - exp(-delta * 7.0))
+	camera.follow(hero.position, delta)
 	_script_stats.add((Time.get_ticks_usec() - _last_usec) / 1000.0)
 
 
@@ -246,32 +196,28 @@ func _finish_test() -> void:
 
 # --- Control
 
-func _control(delta: float) -> void:
+func _control() -> void:
 	if auto_play:
-		_fight_alone(delta)
+		_fight_alone()
 		return
-	var stick: Vector2 = Input.get_vector("left", "right", "up", "down")
-	if Input.is_action_just_pressed("form_3"):
-		attack("tingyu.3")
-	elif Input.is_action_just_pressed("light"):
-		attack("tingyu.light1")
-	hero.walk(Vector3(stick.x, 0, stick.y), delta)
+	hero.wish = Vector3(Settings.stick().x, 0, Settings.stick().y)
+	hero.aim = _aim()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	var click: InputEventMouseButton = event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT and not auto_play:
-		attack("tingyu.light1")
+	var action: String = Settings.action_of(event)
+	if action != "" and ready_to_play and not auto_play:
+		hero.press(action, _now)
 
 
 func attack(id: String) -> void:
 	if ready_to_play:
-		hero.start(id, _aim())
+		hero.begin(id, _aim())
 
 
 func _aim() -> Vector3:
-	var stick: Vector2 = Input.get_vector("left", "right", "up", "down")
-	var by_mouse: bool = Input.get_connected_joypads().is_empty() and not DisplayServer.is_touchscreen_available()
+	var stick: Vector2 = Settings.stick()
+	var by_mouse: bool = not Settings.on_pad and not DisplayServer.is_touchscreen_available()
 	if by_mouse and not auto_play:
 		var mouse: Vector2 = get_viewport().get_mouse_position()
 		var spot: Variant = Plane.PLANE_XZ.intersects_ray(camera.project_ray_origin(mouse), camera.project_ray_normal(mouse))
@@ -291,32 +237,29 @@ func _nearest() -> Bandit:
 	return best
 
 
-func _fight_alone(delta: float) -> void:
+func _fight_alone() -> void:
+	hero.wish = Vector3.ZERO
 	if _now < _next_auto:
-		hero.walk(Vector3.ZERO, delta)
 		return
 	_next_auto = _now + (0.42 if _auto_count % 5 != 4 else 0.9)
 	# Keep to the middle, so the crowd and the scenery stay in view.
 	if hero.position.length() > 5.0:
-		hero.start("tingyu.3", -hero.position)
+		hero.begin("tingyu.3", -hero.position)
 	else:
 		attack("tingyu.3" if _auto_count % 3 == 2 else "tingyu.light1")
 	_auto_count += 1
 
 
-func _on_struck(move: Dictionary, from: Vector3, direction: Vector3) -> void:
-	var hits: int = 0
+func _on_struck(_who: Fighter, window: Dictionary) -> void:
+	var move: Dictionary = window["move"]
+	var facing: Vector3 = hero.facing()
 	for bandit: Bandit in bandits:
-		if not bandit.alive() or not HitShapes.touches(move["shape"], _flat(from), _flat(direction), _flat(bandit.position), Bandit.RADIUS):
+		if window["touched"].has(bandit) or not bandit.alive() or not HitShapes.touches(move["shape"], Fighter.flat(hero.position),
+				Fighter.flat(facing), Fighter.flat(bandit.position), Bandit.RADIUS):
 			continue
-		var away: Vector3 = (bandit.position - from).normalized()
-		away = (away * 0.6 + direction).normalized()
+		window["touched"][bandit] = true
+		var away: Vector3 = ((bandit.position - hero.position).normalized() * 0.6 + facing).normalized()
 		bandit.take_hit(away, float(move["knockback"]))
 		marks.splash(bandit.position + Vector3(0, 1.15, 0), away, _now, Color(tint, 0.85))
-		hits += 1
-	if hits > 0 and _first_hit_at < 0.0:
-		_first_hit_at = _now
-
-
-static func _flat(place: Vector3) -> Vector2:
-	return Vector2(place.x, place.z)
+		if _first_hit_at < 0.0:
+			_first_hit_at = _now

@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import costume as c  # noqa: E402
 
+BAMBOO, LEAF, STONE = c.rgb("#a3ad7c"), c.rgb("#6f8562"), c.rgb("#9aa39f")
 OUT = HERE.parents[1] / "assets/scenery/scenery.glb"
 
 
@@ -23,7 +24,7 @@ def bamboo(shape, rng):
         x = lean * z * z * 0.25
         nx = lean * (z + step) ** 2 * 0.25
         shape.tube([((x, 0, z), r * 1.18, r * 1.18), ((x, 0, z + 0.05), r, r), ((nx, 0, z + step), r * 0.95, r * 0.95)],
-                   6, {}, c.MID, cap=False)
+                   6, {}, BAMBOO, cap=False)
         if z > 2.4:
             for _ in range(3):
                 turn, long = rng.uniform(0, math.tau), rng.uniform(0.45, 0.8)
@@ -33,7 +34,7 @@ def bamboo(shape, rng):
                 points = [root, (mid[0] - oy * w, mid[1] + ox * w, mid[2]), (nx + ox * long, oy * long, z + step - 0.28),
                           (mid[0] + oy * w, mid[1] - ox * w, mid[2])]
                 under = (mid[0], mid[1], mid[2] - 0.03)
-                v = [shape.add(p, {}, c.DARK, 0.0, 0.0) for p in [*points, under]]
+                v = [shape.add(p, {}, LEAF, 0.0, 0.0) for p in [*points, under]]
                 shape.faces += [(v[0], v[1], v[2], v[3]), (v[0], v[3], v[4]), (v[3], v[2], v[4]), (v[2], v[1], v[4]), (v[1], v[0], v[4])]
         z += step
         r *= 0.93
@@ -44,7 +45,7 @@ def rock(shape, rng):
     for z, r in ((-0.1, 0.62), (0.18, 0.66), (0.46, 0.48), (0.66, 0.2)):
         rings.append([shape.add((r * math.cos(math.tau * i / 8) * rng.uniform(0.8, 1.2) * 1.25,
                                  r * math.sin(math.tau * i / 8) * rng.uniform(0.8, 1.2), z * rng.uniform(0.85, 1.15)), {},
-                                c.LIGHT if z > 0.3 else c.MID, 0.0, 1.6) for i in range(8)])
+                                c.LIGHT if z > 0.3 else STONE, 0.0, 1.6) for i in range(8)])
     shape.loft(rings)
 
 
@@ -53,7 +54,7 @@ def grass(shape, rng):
         turn = math.tau * i / 7 + rng.uniform(-0.3, 0.3)
         ox, oy, h = math.cos(turn), math.sin(turn), rng.uniform(0.22, 0.42)
         w, out = 0.013, rng.uniform(0.08, 0.2)
-        v = [shape.add(p, {}, c.MID, 0.0, 0.0) for p in
+        v = [shape.add(p, {}, c.MOSS, 0.0, 0.0) for p in
              ((ox * 0.03 - oy * w, oy * 0.03 + ox * w, 0), (ox * 0.03 + oy * w, oy * 0.03 - ox * w, 0),
               (ox * (0.03 + w), oy * (0.03 + w), 0), (ox * out, oy * out, h))]
         shape.faces += [(v[0], v[1], v[3]), (v[1], v[2], v[3]), (v[2], v[0], v[3])]
@@ -70,4 +71,4 @@ for name, build in (("Bamboo", bamboo), ("Rock", rock), ("Grass", grass)):
     print(f"{name}: {len(obj.data.loop_triangles)} triangles")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(OUT), export_format="GLB", export_vertex_color="ACTIVE",
-                          export_all_vertex_colors=False, export_texcoords=False)
+                          export_all_vertex_colors=False, export_texcoords=True)

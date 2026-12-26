@@ -1,0 +1,89 @@
+"""Makes every sound in assets/sounds from noise and tones, so nothing has to be licensed.
+
+A hit plays three layers: the swing, the contact and the body.
+Usage: python art/make_sounds.py   (needs numpy)
+"""
+import wave
+from pathlib import Path
+
+import numpy as np
+
+RATE = 32000
+OUT = Path(__file__).resolve().parents[1] / "assets/sounds"
+rng = np.random.default_rng(21)
+
+
+def time(seconds):
+    return np.arange(int(RATE * seconds)) / RATE
+
+
+def noise(seconds, low, high):
+    count = int(RATE * seconds)
+    bands = np.fft.rfft(rng.standard_normal(count))
+    f = np.fft.rfftfreq(count, 1 / RATE)
+    bands *= np.exp(-(np.log(np.maximum(f, 1) / np.sqrt(low * high)) / (0.5 * np.log(high / low))) ** 2)
+    out = np.fft.irfft(bands, count)
+    return out / np.abs(out).max()
+
+
+def fall(x, attack, decay):
+    return np.minimum(1, x / attack) * np.exp(-x * decay)
+
+
+def swell(x, peak, wide):
+    return np.exp(-((x - peak) / wide) ** 2)
+
+
+def tone(seconds, start, end, bend=12.0):
+    x = time(seconds)
+    f = end + (start - end) * np.exp(-x * bend)
+    return np.sin(2 * np.pi * np.cumsum(f) / RATE)
+
+
+def ring(seconds, partials, decay):
+    x = time(seconds)
+    return sum(a * np.sin(2 * np.pi * f * x + i) * np.exp(-x * decay * (1 + i * 0.35)) for i, (f, a) in enumerate(partials))
+
+
+def mix(*layers):
+    out = np.zeros(max(len(layer) for layer in layers))
+    for layer in layers:
+        out[:len(layer)] += layer
+    return out
+
+
+def swing(seconds, low, high, peak, wide):
+    x = time(seconds)
+    return (noise(seconds, low, high) * swell(x, peak, wide) + 0.5 * noise(seconds, low * 2, high * 2) * swell(x, peak * 1.15, wide * 0.6))
+
+
+SOUNDS = {
+    "swing_blade": (swing(0.22, 1400, 5200, 0.06, 0.035), 0.42),
+    "swing_blade_heavy": (mix(swing(0.38, 700, 3600, 0.10, 0.06), 0.4 * noise(0.38, 150, 500) * swell(time(0.38), 0.11, 0.07)), 0.55),
+    "swing_fist": (swing(0.18, 400, 1700, 0.05, 0.03), 0.42),
+    "swing_fist_heavy": (swing(0.34, 180, 1100, 0.10, 0.06), 0.6),
+    "contact_blade": (mix(noise(0.14, 2500, 9000) * fall(time(0.14), 0.001, 55),
+                          0.35 * ring(0.3, [(3150, 1), (4730, 0.6), (6890, 0.4)], 22)), 0.55),
+    "contact_fist": (mix(noise(0.12, 500, 2600) * fall(time(0.12), 0.001, 60), tone(0.16, 240, 90, 40) * fall(time(0.16), 0.002, 30)), 0.7),
+    "body": (mix(tone(0.2, 150, 62, 30) * fall(time(0.2), 0.002, 22), 0.4 * noise(0.1, 200, 900) * fall(time(0.1), 0.002, 50)), 0.7),
+    "body_heavy": (mix(tone(0.42, 130, 40, 16) * fall(time(0.42), 0.002, 10), 0.5 * noise(0.2, 120, 700) * fall(time(0.2), 0.002, 24)), 0.9),
+    "parry": (mix(ring(0.7, [(1870, 1), (2790, 0.8), (4210, 0.6), (5630, 0.35)], 8), 0.6 * noise(0.06, 3000, 10000) * fall(time(0.06), 0.001, 80)), 0.6),
+    "break": (mix(tone(0.7, 210, 46, 9) * fall(time(0.7), 0.003, 6), 0.7 * noise(0.5, 250, 2200) * fall(time(0.5), 0.004, 11),
+                  0.3 * ring(0.7, [(620, 1), (930, 0.7)], 6)), 0.85),
+    "finisher": (mix(tone(1.0, 110, 34, 7) * fall(time(1.0), 0.003, 4), noise(0.25, 1200, 7000) * fall(time(0.25), 0.001, 22),
+                     0.25 * ring(1.0, [(780, 1), (1175, 0.7), (1560, 0.5)], 4)), 0.95),
+    "dodge": (noise(0.24, 300, 1500) * swell(time(0.24), 0.07, 0.05), 0.4),
+    "swap": (mix(ring(0.25, [(2300, 1), (3480, 0.5)], 20), noise(0.2, 1500, 6000) * swell(time(0.2), 0.05, 0.03)), 0.35),
+}
+
+OUT.mkdir(parents=True, exist_ok=True)
+for name, (sound, loud) in SOUNDS.items():
+    end = np.linspace(1, 0, min(400, len(sound)))
+    sound = sound / np.abs(sound).max() * loud
+    sound[-len(end):] *= end
+    with wave.open(str(OUT / f"{name}.wav"), "wb") as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(RATE)
+        file.writeframes((sound * 32767).astype("<i2").tobytes())
+print(f"{len(SOUNDS)} sounds, {sum(f.stat().st_size for f in OUT.glob('*.wav')) // 1024} KB")

@@ -6,7 +6,7 @@ var proof: Proof
 func before_each() -> void:
 	proof = (load("res://scenes/proof.tscn") as PackedScene).instantiate()
 	add_child_autofree(proof)
-	await wait_process_frames(Proof.WARM_FRAMES + 4)
+	await wait_process_frames(WarmUp.FRAMES + 4)
 
 
 func test_warm_up_ends_and_leaves_nothing_behind() -> void:
@@ -37,14 +37,14 @@ func test_a_form_hits_who_stands_in_front_once() -> void:
 	proof.bandits[1].slot = PI
 	proof.bandits[0].position = Vector3(0, 0, 2)
 	proof.bandits[1].position = Vector3(0, 0, -2)
-	assert_true(proof.hero.start("tingyu.3", Vector3(0, 0, 1)))
-	assert_false(proof.hero.start("tingyu.light1", Vector3(0, 0, 1)), "not before the cancel time")
+	assert_true(proof.hero.begin("tingyu.3", Vector3(0, 0, 1)))
+	assert_false(proof.hero.begin("tingyu.light1", Vector3(0, 0, 1)), "not before the cancel time")
 	await wait_seconds(0.3)
 	assert_eq(proof.bandits[0].health, Bandit.HEALTH - 1)
 	assert_eq(proof.bandits[1].health, Bandit.HEALTH)
 	assert_gt(proof.hero.position.z, 2.0, "the form dashes")
 	assert_gte(proof.first_hit_ms, 0.0)
-	assert_true(proof.hero.start("tingyu.light1", Vector3(0, 0, 1)), "after the cancel time")
+	assert_true(proof.hero.begin("tingyu.light1", Vector3(0, 0, 1)), "after the cancel time")
 
 
 func test_the_test_reports_its_numbers() -> void:

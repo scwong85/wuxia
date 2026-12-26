@@ -4,17 +4,19 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
-const LOOPS: PackedStringArray = ["idle", "sword_idle", "run"]
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "run"]
 const TIP: float = 0.98  ## metres from the grip
 
+static var _clips: PackedStringArray = []
+
 var body: MeshInstance3D
+var held: MeshInstance3D  ## the weapon in the hand, if it is not part of the body
 var skeleton: Skeleton3D
 var player: AnimationPlayer
 var step: float = 0.0  ## seconds between animation updates; 0 updates every frame
 var flash: float = 0.0
 var _waiting: float = 0.0
 var _grip: int
-var _tip: float = TIP
 
 
 ## `kind` is a mesh in people.glb. `weapon` is another one to hold, or "" when it is part of the body.
@@ -27,8 +29,6 @@ func _init(kind: String, weapon: String = "") -> void:
 	for clip: String in LOOPS:
 		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_grip = skeleton.find_bone("weapon.R")
-	if _grip < 0:
-		_grip = skeleton.find_bone("weapon_R")
 	for found: Node in model.find_children("*", "MeshInstance3D"):
 		var piece: MeshInstance3D = found
 		if piece.name == kind:
@@ -42,6 +42,7 @@ func _init(kind: String, weapon: String = "") -> void:
 			piece.reparent(hand, false)
 			piece.transform = Transform3D.IDENTITY
 			_paint(piece)
+			held = piece
 		else:
 			piece.free()
 
@@ -72,10 +73,33 @@ func flash_white() -> void:
 	body.set_instance_shader_parameter("flash", 1.0)
 
 
-## [tip, grip] of the held weapon in world space, for the pose set by the last tick().
-func weapon_line() -> PackedVector3Array:
-	var place: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(_grip)
-	return [place * Vector3(0, _tip, 0), place.origin]
+## [tip, grip] of what a stroke follows, in world space, for the pose set by the last tick().
+## `point` is "weapon", or "hand.R" or "hand.L" for a fist.
+func line_of(point: String) -> PackedVector3Array:
+	if point == "weapon":
+		var place: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(_grip)
+		return [place * Vector3(0, TIP, 0), place.origin]
+	var fist: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("DEF-" + point)).origin
+	var elbow: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("DEF-forearm" + point.right(2))).origin
+	return [fist + (fist - elbow).normalized() * 0.12, elbow]
+
+
+## Puts on another body from people.glb. The skeleton, and whatever it is doing, stays.
+func wear(kind: String) -> void:
+	var model: Node = MODEL.instantiate()
+	var other: MeshInstance3D = model.find_child(kind)
+	body.mesh = other.mesh
+	body.skin = other.skin
+	model.free()
+
+
+## The names of all animations.
+static func clips() -> PackedStringArray:
+	if _clips.is_empty():
+		var model: Node = MODEL.instantiate()
+		_clips = (model.find_children("*", "AnimationPlayer")[0] as AnimationPlayer).get_animation_list()
+		model.free()
+	return _clips
 
 
 func face(direction: Vector3) -> void:

@@ -3,11 +3,11 @@ extends Node3D
 ## Everything ink leaves behind: flying drops, stains on the ground and the shadow under each person.
 ## All of it is pooled in three meshes, so a hit costs no new nodes and no extra draw calls.
 
-const DROPS: int = 14
-const SPLASHES: int = 24
+const DROPS: int = 14  ## in a normal splash
+const SPLASHES: int = 30
 const STAINS: int = 64
 const SHADOWS: int = 80
-const STAIN_LIFE: float = 7.0
+const STAIN_LIFE: float = 5.5
 
 var _drops: MultiMesh
 var _stains: MultiMesh
@@ -58,25 +58,36 @@ func tick(time: float) -> void:
 	Ink.material("stain").set_shader_parameter("clock", time)
 
 
-## `tint` colours part of the drops; its alpha says how strongly.
-func splash(at: Vector3, direction: Vector3, time: float, tint: Color) -> void:
-	for i: int in DROPS:
-		var speed: Vector3 = direction * _rng.randf_range(1.5, 6.5)
+## `tint` colours part of the drops; its alpha says how strongly. `strength` is 1 for a normal hit.
+func splash(at: Vector3, direction: Vector3, time: float, tint: Color, strength: float = 1.0) -> void:
+	for i: int in roundi(DROPS * strength):
+		var speed: Vector3 = direction * _rng.randf_range(1.5, 6.5) * lerpf(1.0, strength, 0.5)
 		speed += Vector3(_rng.randf_range(-1, 1), _rng.randf_range(0.2, 1.6), _rng.randf_range(-1, 1)) * 2.0
-		var far: Vector3 = Vector3(0, 1, 0)
-		_drops.set_instance_transform(_next_drop, Transform3D(speed, far, Vector3(0, 0, 1), at))
-		var size: float = _rng.randf_range(0.03, 0.09) if i > 2 else _rng.randf_range(0.12, 0.2)
-		_drops.set_instance_custom_data(_next_drop, Color(time, _rng.randf_range(0.28, 0.6), size, _rng.randf() * 9.0))
-		_drops.set_instance_color(_next_drop, Color(tint, tint.a if i % 3 == 0 else 0.0))
-		_next_drop = (_next_drop + 1) % _drops.instance_count
-	stain(at + direction * _rng.randf_range(0.5, 1.1), _rng.randf_range(0.45, 0.9), time)
+		_drop(at, speed, _rng.randf_range(0.03, 0.09) if i > 2 else _rng.randf_range(0.12, 0.2), time, tint, i % 3 == 0)
+	stain(at + direction * _rng.randf_range(0.5, 1.1), _rng.randf_range(0.45, 0.9) * lerpf(1.0, strength, 0.5), time)
+
+
+## A heavy blow on the ground: a large stain, and drops thrown out all around.
+func shock(at: Vector3, size: float, time: float, tint: Color) -> void:
+	stain(at, size, time)
+	for i: int in 26:
+		var out: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 26.0 + _rng.randf_range(-0.1, 0.1))
+		_drop(at + out * size * 0.35 + Vector3(0, 0.1, 0), out * _rng.randf_range(2.0, 3.6) * sqrt(size) + Vector3(0, _rng.randf_range(1.5, 3.6), 0),
+				_rng.randf_range(0.05, 0.16), time, tint, i % 3 == 0)
+
+
+func _drop(at: Vector3, speed: Vector3, size: float, time: float, tint: Color, tinted: bool) -> void:
+	_drops.set_instance_transform(_next_drop, Transform3D(speed, Vector3(0, 1, 0), Vector3(0, 0, 1), at))
+	_drops.set_instance_custom_data(_next_drop, Color(time, _rng.randf_range(0.28, 0.6), size, _rng.randf() * 9.0))
+	_drops.set_instance_color(_next_drop, Color(tint, tint.a if tinted else 0.0))
+	_next_drop = (_next_drop + 1) % _drops.instance_count
 
 
 func stain(at: Vector3, size: float, time: float) -> void:
 	# Each stain lies a hair above the last, so two never flicker through each other.
 	var turn: Basis = Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(size, 1, size))
 	_stains.set_instance_transform(_next_stain, Transform3D(turn, Vector3(at.x, 0.012 + _next_stain * 0.0002, at.z)))
-	_stains.set_instance_custom_data(_next_stain, Color(time, STAIN_LIFE, _rng.randf() * 9.0, 0.7))
+	_stains.set_instance_custom_data(_next_stain, Color(time, STAIN_LIFE, _rng.randf() * 9.0, 0.55))
 	_next_stain = (_next_stain + 1) % _stains.instance_count
 
 

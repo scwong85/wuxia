@@ -12,7 +12,7 @@ for file in tests/unit/test_*.gd tests/integration/test_*.gd; do
 done
 run_one() {
 	local log="$2/$(basename "$1").log"
-	timeout "${TEST_TIMEOUT:-90}" "${GODOT:-godot}" --headless --fixed-fps 60 -s addons/gut/gut_cmdln.gd -gconfig= -gtest="res://$1" -gexit >"$log" 2>&1
+	timeout "${TEST_TIMEOUT:-60}" "${GODOT:-godot}" --headless --fixed-fps 60 -s addons/gut/gut_cmdln.gd -gconfig= -gtest="res://$1" -gexit >"$log" 2>&1
 	# GUT can exit 0 when a script fails to parse, so the log decides.
 	if grep -q "All tests passed" "$log" && ! grep -qE "SCRIPT ERROR|Parse Error" "$log"; then
 		echo "PASS $1 ($(grep -E '^Asserts' "$log" | awk '{print $2}') asserts)"

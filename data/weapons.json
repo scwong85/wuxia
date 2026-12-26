@@ -1,0 +1,18 @@
+{
+	"sword": {
+		"name": "剑",
+		"hitStopMs": { "light": 50, "heavy": 100 },
+		"splashDelayMs": 55,
+		"parryClip": "sword_parry",
+		"parry": { "posture": 26 },
+		"sound": "blade"
+	},
+	"fist": {
+		"name": "拳脚",
+		"hitStopMs": { "light": 35, "heavy": 90 },
+		"splashDelayMs": 0,
+		"parryClip": "fist_parry",
+		"parry": { "posture": 26 },
+		"sound": "fist"
+	}
+}

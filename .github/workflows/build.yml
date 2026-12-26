@@ -46,7 +46,8 @@ jobs:
       - name: Open it in a browser
         run: |
           npm install --no-save --no-package-lock --prefix tools playwright-core@1
-          CHROME="$(command -v google-chrome)" node tools/web_check.mjs --seconds 10 --width 640 --picture build/proof.png
+          CHROME="$(command -v google-chrome)" node tools/web_check.mjs --scene proof --seconds 10 --width 640 --picture build/proof.png
+          CHROME="$(command -v google-chrome)" node tools/web_check.mjs --scene arena --seconds 20 --width 640 --picture build/arena.png
       - if: always()
         uses: actions/upload-artifact@v4
         with:

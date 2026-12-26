@@ -34,3 +34,15 @@ func test_capsule() -> void:
 func test_facing_turns_the_shape() -> void:
 	assert_true(HitShapes.touches(LINE, Vector2(5, 5), Vector2(1, 0), Vector2(7.5, 5), 0.0))
 	assert_false(HitShapes.touches(LINE, Vector2(5, 5), Vector2(1, 0), Vector2(5, 7.5), 0.0))
+
+
+func test_circle_and_line() -> void:
+	var circle: Dictionary = {"type": "circle", "radius": 1.0, "ahead": 1.5}
+	assert_true(_hits(circle, Vector2(0, 2.4)))
+	assert_false(_hits(circle, Vector2(0, 0.4)))
+	assert_true(_hits({"type": "circle", "radius": 1.0}, Vector2(0, -0.9)), "without ahead it lies around the attacker")
+	var line: Dictionary = {"type": "line", "length": 4.0, "width": 0.6}
+	assert_true(_hits(line, Vector2(0.25, 3.9)))
+	assert_false(_hits(line, Vector2(0.25, 4.1)))
+	assert_false(_hits(line, Vector2(0.35, 2.0)))
+	assert_true(_hits(line, Vector2(0.35, 2.0), 0.1))

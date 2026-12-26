@@ -4,13 +4,20 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser and PC. Built wi
 
 [PLAN.md](PLAN.md) says what is being built and in what order. [CREDITS.md](CREDITS.md) lists every asset.
 
-Now: **milestone 0**, a scene that shows whether an ink-wash crowd holds 60 fps in a browser.
+Now: **milestone 1**, an arena for hitting dummies until it feels good. [Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`).
 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
-| Run / aim | WASD / mouse | Left stick |
-| Light attack | Left click or J | X |
-| 斜风入帘 | R | RB |
+| Run / aim | WASD / mouse | Left stick / right stick |
+| Light chain, and finisher on a broken enemy (破) | Left click or J | X |
+| Forms 1–4 | Q, E, R, F | RT + A, B, X, Y |
+| 绝招 | V | RT + RB |
+| Parry | Right click or K | LB |
+| Dodge | Space | B |
+| Swap weapon | Tab | Y |
+| Tuning panel | T | – |
+
+The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
 
 ## Commands
 
@@ -19,10 +26,22 @@ Now: **milestone 0**, a scene that shows whether an ink-wash crowd holds 60 fps 
 | `godot --headless --import` | Once after cloning, and after changing assets |
 | `tools/test.sh [name]` | Runs the tests |
 | `tools/web.sh serve` | Builds the browser version and offers it on `localhost:8060` |
-| `node tools/web_check.mjs` | Opens that build in Chromium and reports errors and frame times |
+| `node tools/web_check.mjs [--scene proof]` | Opens that build in Chromium and reports errors and frame times |
 | `tools/film.sh <folder> 120 auto=1` | Records the scene as pictures, without a screen |
 
-The scene takes `?auto=1&count=30&test=20` in the browser, or the same words after `--` on the command line.
+Options go after `?` in the browser, or after `--` on the command line:
+
+- `auto=1&attack=1&seconds=20` lets the arena fight by itself and prints what happened.
+- `scene=proof&count=30&test=20` opens the speed test from milestone 0.
+
+## Where things are
+
+| Folder | Holds |
+| --- | --- |
+| `data` | Every move and weapon. Mistakes are shown in the arena with file and field |
+| `scripts/rules` | Combat rules without any scene, so tests can run them alone |
+| `scripts/combat` | `Fighter`, hits, soft aim, dummies. They send `Events` |
+| `scripts/view`, `scripts/ui` | Ink, camera, sound and screens. They listen to `Events` |
 
 ## Making assets
 
@@ -32,5 +51,6 @@ Models, animation and textures come from scripts, which need `pip install bpy fo
 python art/blender/build_characters.py
 python art/blender/build_scenery.py
 python art/make_textures.py
+python art/make_sounds.py
 python tools/make_font.py LXGWWenKai-Regular.ttf
 ```

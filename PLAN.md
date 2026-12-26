@@ -180,18 +180,29 @@ Work on one milestone per branch. Merge it only when its automatic tests pass, t
 
 ### Milestone 1: combat arena
 
-- [ ] Input actions with a 150 ms buffer, for keyboard, mouse and controller
-- [ ] `Fighter` states, movement, dodge and soft aim
-- [ ] Form runner and data loading, with errors that name the broken file and field
-- [ ] Hit checks for arc, capsule, circle and line
-- [ ] Per-fighter hit-stop, knockback, flash, splash, camera kick and layered sound
-- [ ] Parry, posture and finisher against an attacking dummy
-- [ ] 听雨剑法 and 撼岳拳: a light chain and five forms each
-- [ ] Two weapon slots, with swap allowed at each form’s cancel time
-- [ ] Tuning panel that changes timing live and saves it back to JSON
-- [ ] Tests for hit windows, cancels, buffering, parry timing and swapping
+- [x] Input actions with a 150 ms buffer, for keyboard, mouse and controller
+- [x] `Fighter` states, movement, dodge and soft aim
+- [x] Form runner and data loading, with errors that name the broken file and field
+- [x] Hit checks for arc, capsule, circle and line
+- [x] Per-fighter hit-stop, knockback, flash, splash, camera kick and layered sound
+- [x] Parry, posture and finisher against an attacking dummy
+- [x] 听雨剑法 and 撼岳拳: a light chain and five forms each
+- [x] Two weapon slots, with swap allowed at each form’s cancel time
+- [x] Tuning panel that changes timing live and saves it back to JSON
+- [x] Tests for hit windows, cancels, buffering, parry timing and swapping
 
 **Done when:** you keep hitting dummies for 10 minutes because it feels good.
+
+Decided while building:
+
+- The tuning panel saves directly on PC. A browser cannot write files, so there it copies the JSON.
+- `dodgeFromMs` is separate from, and earlier than, `cancelFromMs`.
+- Forms store their 真气 cost, but nothing is charged until milestone 3.
+- Move ids are the style and number, such as `tingyu.3`.
+- A form holds a list of hit windows. Each window hits a target once.
+- The hero carries 剑 and 拳脚.
+- 轻功 (Shift / A) stays unused until milestone 6.
+- Characters and bamboo are coloured with muted mineral pigments inside ink outlines. A switch in the arena goes back to pure ink. Besides the hero and bandit there are a monk, a swordswoman and a heavy bandit, all built by `art/blender/build_characters.py`.
 
 ### Milestone 2: four-player co-op
 
@@ -294,7 +305,7 @@ Every attack is built from three layers: the form supplies the move, the style s
 
 ```json
 {
-  "id": "sword.tingyu.3",
+  "id": "tingyu.3",
   "name": "斜风入帘",
   "clip": "sword_dash_thrust",
   "hitWindowMs": [120, 190],

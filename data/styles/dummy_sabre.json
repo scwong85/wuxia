@@ -1,0 +1,27 @@
+{
+	"id": "dummy_sabre",
+	"name": "木人刀",
+	"family": "sword",
+	"stance": "sword_idle",
+	"chain": ["dummy_sabre.chop"],
+	"forms": [],
+	"moves": {
+		"dummy_sabre.chop": {
+			"name": "劈",
+			"clip": "sword_slash",
+			"clipFromMs": 0,
+			"clipSpeed": 0.5,
+			"lengthMs": 1600,
+			"hitWindowsMs": [[740, 860]],
+			"dodgeFromMs": 1000,
+			"cancelFromMs": 1300,
+			"shape": { "type": "arc", "radius": 2.4, "degrees": 130 },
+			"damage": 0.8,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.9, "fromMs": 600, "toMs": 760 },
+			"strokes": [{ "ms": [700, 900], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.35 }]
+		}
+	}
+}

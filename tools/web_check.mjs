@@ -1,5 +1,5 @@
-// Opens build/web in a real browser, runs the proof's own test and reports errors and frame times.
-// Usage: node tools/web_check.mjs [--seconds 15] [--count 30] [--width 1280] [--picture file.png] [--phone] [--need60]
+// Opens build/web in a real browser, lets a scene test itself and reports errors and frame times.
+// Usage: node tools/web_check.mjs [--scene arena|proof] [--seconds 15] [--count 30] [--width 1280] [--picture file.png] [--phone] [--need60]
 // A machine without a graphics card draws in software, so only --need60 makes slow frames a failure.
 // Needs playwright or playwright-core; CHROME can name the browser to use.
 import { createRequire } from 'node:module';
@@ -31,17 +31,20 @@ const browser = await playwright.chromium.launch({
 const page = await browser.newPage(flag('phone')
 	? { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } : { viewport: { width: Number(option('width', 1280)), height: Math.round(Number(option('width', 1280)) * 9 / 16) } });
 const errors = [];
+const scene = option('scene', 'arena');
+const word = scene.toUpperCase();
 let result, ready;
 page.on('pageerror', (error) => errors.push(String(error)));
 page.on('console', (message) => {
 	const text = message.text();
-	if (text.startsWith('PROOF_READY')) ready = Date.now();
-	else if (text.startsWith('PROOF_RESULT ')) result = JSON.parse(text.slice(13));
+	if (text.startsWith(`${word}_READY`)) ready = Date.now();
+	else if (text.startsWith(`${word}_RESULT `)) result = JSON.parse(text.slice(13));
 	else if (message.type() === 'error' && !/favicon/.test(text)) errors.push(text);
 });
 const start = Date.now();
 const seconds = Number(option('seconds', 15));
-await page.goto(`http://127.0.0.1:${server.address().port}/?test=${seconds}&count=${option('count', 30)}`);
+const query = scene === 'proof' ? `test=${seconds}&count=${option('count', 30)}` : `auto=1&attack=1&seconds=${seconds}`;
+await page.goto(`http://127.0.0.1:${server.address().port}/?scene=${scene}&${query}`);
 while (!result && Date.now() - start < 60000 + seconds * 1000) await page.waitForTimeout(250);
 if (option('picture')) await page.screenshot({ path: option('picture') });
 await browser.close();
@@ -49,6 +52,6 @@ server.close();
 console.log(ready ? `Ready after ${((ready - start) / 1000).toFixed(1)} s` : 'Never became ready');
 console.log(result ?? 'No result');
 if (errors.length) console.log(`${errors.length} errors:\n${errors.slice(0, 10).join('\n')}`);
-const good = result && !errors.length && result.firstHitMs > 0 && (!flag('need60') || result.holds60);
+const good = result && !errors.length && (scene === 'proof' ? result.firstHitMs > 0 : result.hits > 0 && result.problems === 0) && (!flag('need60') || result.holds60);
 console.log(good ? 'PASS' : 'FAIL');
 process.exit(good ? 0 : 1);

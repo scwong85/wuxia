@@ -17,13 +17,14 @@ func _init() -> void:
 	visible = false
 
 
-## `look` is the "stroke" entry of a move.
-func start(look: Dictionary) -> void:
+## `look` is one of the "strokes" of a move.
+func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50)) -> void:
 	path.clear()
 	path.width = float(look["width"])
 	path.thrust = look["kind"] == "thrust"
 	_life = float(look["life"])
 	_material.set_shader_parameter("life", _life)
+	_material.set_shader_parameter("accent_colour", tint)
 	_mesh.clear_surfaces()
 	visible = true
 	ends_at = INF
@@ -53,6 +54,12 @@ func draw(view: Vector3) -> void:
 
 func finish(time: float) -> void:
 	ends_at = time + _life
+
+
+## The stroke is complete. It dries from the moment its last point was added.
+func finish_now() -> void:
+	if ends_at == INF:
+		finish(path.births[-1] if not path.births.is_empty() else 0.0)
 
 
 func tick(time: float) -> void:

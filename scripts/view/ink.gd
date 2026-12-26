@@ -18,3 +18,9 @@ static func material(kind: String) -> ShaderMaterial:
 
 static func show_outlines(on: bool) -> void:
 	material("ink").next_pass = material("outline") if on else null
+
+
+## False paints everything in plain ink.
+static func show_pigment(on: bool) -> void:
+	for kind: String in ["ink", "ground"]:
+		material(kind).set_shader_parameter("pigment", 1.0 if on else 0.0)

@@ -1,28 +1,43 @@
 extends GutTest
-## Every move in data/styles must fit its clip and its own times.
+## Every file in data/styles must be sound, and mistakes in one must be named.
 
 
-func test_styles() -> void:
-	var clips: Array = Array(Person.new("Hero").player.get_animation_list())
+func test_styles_have_no_mistakes() -> void:
 	for file: String in DirAccess.get_files_at("res://data/styles"):
-		var style: Dictionary = StyleData.load_style(file.get_basename())
-		assert_eq(str(style.get("id")), file.get_basename())
-		assert_has(clips, style["stance"])
-		for id: String in style["chain"] + style["forms"]:
-			assert_has(style["moves"], id)
-		for id: String in style["moves"]:
-			var move: Dictionary = style["moves"][id]
-			var hit: Array = move["hitWindowMs"]
-			var stroke: Array = move["strokeMs"]
-			assert_has(clips, move["clip"], id)
-			assert_true(0 < hit[0] and hit[0] < hit[1], "%s: the hit window opens before it closes" % id)
-			assert_true(hit[1] <= move["cancelFromMs"] and move["cancelFromMs"] <= move["lengthMs"], "%s: hit, cancel, end" % id)
-			assert_true(stroke[0] < stroke[1] and stroke[1] <= move["lengthMs"], "%s: stroke" % id)
-			assert_has(["arc", "capsule"], move["shape"]["type"], id)
-			assert_has(["cut", "thrust"], move["stroke"]["kind"], id)
+		var id: String = file.get_basename()
+		var style: Dictionary = StyleData.load_style(id)
+		assert_eq(style.get("id"), id)
+		assert_eq(DataCheck.style(id, style, Person.clips()), PackedStringArray())
+		assert_true(StyleData.family(style["family"]).has("hitStopMs"))
+		assert_has(Person.clips(), StyleData.family(style["family"])["parryClip"])
 
 
-func test_light_attacks_start_fast() -> void:
-	var style: Dictionary = StyleData.load_style("tingyu")
-	for id: String in style["chain"]:
-		assert_lte(float(style["moves"][id]["hitWindowMs"][0]), 100.0, id)
+func test_player_styles_are_complete() -> void:
+	for id: String in ["tingyu", "hanyue"]:
+		var style: Dictionary = StyleData.load_style(id)
+		assert_eq(style["forms"].size(), 5)
+		assert_eq(style["chain"].size(), 3)
+		assert_true(style["moves"][style["finisher"]]["finisher"])
+		for light: String in style["chain"]:
+			assert_lte(style["moves"][light]["hitWindowsMs"][0][0], 100.0, "%s starts within 100 ms" % light)
+
+
+func test_mistakes_name_file_and_field() -> void:
+	var broken: Dictionary = StyleData.load_style("tingyu").duplicate(true)
+	broken["moves"]["tingyu.3"].erase("cancelFromMs")
+	broken["moves"]["tingyu.1"]["shape"] = {"type": "blob"}
+	broken["moves"]["tingyu.2"]["clip"] = "nothing"
+	broken["moves"]["tingyu.4"]["strokes"][0]["from"] = "nose"
+	broken["moves"]["tingyu.5"]["hitWindowsMs"] = [[300.0, 200.0]]
+	broken["chain"].append("tingyu.9")
+	var found: String = "\n".join(DataCheck.style("x.json", broken, Person.clips()))
+	for wanted: String in ["x.json: moves.tingyu.3.cancelFromMs is missing", "moves.tingyu.1.shape.type", "moves.tingyu.2.clip names nothing",
+			"moves.tingyu.4.strokes[0].from", "moves.tingyu.5.hitWindowsMs[0]", "chain names tingyu.9"]:
+		assert_string_contains(found, wanted)
+	assert_gt(DataCheck.style("x.json", {}).size(), 3, "an empty file is no crash")
+
+
+func test_data_files_are_written_the_way_the_game_saves_them() -> void:
+	for path: String in ["res://data/weapons.json", "res://data/styles/tingyu.json", "res://data/styles/hanyue.json"]:
+		var text: String = FileAccess.get_file_as_string(path)
+		assert_eq(JsonText.write(JSON.parse_string(text)), text, path)

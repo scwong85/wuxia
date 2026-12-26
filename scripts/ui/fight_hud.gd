@@ -1,0 +1,146 @@
+class_name FightHud
+extends CanvasLayer
+## Health, posture, the forms of both weapons and the arena's switches.
+
+var _arena: Arena
+var _bars: Control
+var _side: PanelContainer
+var _forms: VBoxContainer
+var _tally: Label
+var _shown: String = ""
+
+
+func _init(arena: Arena) -> void:
+	_arena = arena
+
+
+func _ready() -> void:
+	_bars = Control.new()
+	_bars.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bars.draw.connect(_draw_bars)
+	add_child(_bars)
+
+	_side = _panel(Control.PRESET_BOTTOM_LEFT)
+	_forms = VBoxContainer.new()
+	_forms.add_theme_constant_override("separation", 1)
+	_forms.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_side.add_child(_forms)
+
+	var top: PanelContainer = _panel(Control.PRESET_TOP_RIGHT)
+	var rows: VBoxContainer = VBoxContainer.new()
+	top.add_child(rows)
+	_switch(rows, "Dummies attack", _arena.set_attacks, StartOptions.all().get("attack", "0") == "1")
+	_switch(rows, "Colour", Ink.show_pigment, true)
+	var look: Button = Button.new()
+	look.text = "Change character"
+	look.focus_mode = Control.FOCUS_NONE
+	look.pressed.connect(func() -> void: _arena.next_look())
+	rows.add_child(look)
+	var tune: Button = Button.new()
+	tune.text = "Tuning (T)"
+	tune.focus_mode = Control.FOCUS_NONE
+	tune.pressed.connect(func() -> void: _arena.tuning.visible = not _arena.tuning.visible)
+	rows.add_child(tune)
+	_tally = Label.new()
+	rows.add_child(_tally)
+
+	if not StyleData.problems.is_empty():
+		var wrong: Label = Label.new()
+		wrong.text = "\n".join(StyleData.problems)
+		wrong.theme = PaperTheme.make(17)
+		wrong.add_theme_color_override("font_color", PaperTheme.SEAL)
+		wrong.position = Vector2(24, 110)
+		add_child(wrong)
+	Settings.device_changed.connect(func() -> void: _shown = "")
+
+
+func _panel(corner: Control.LayoutPreset) -> PanelContainer:
+	var made: PanelContainer = PanelContainer.new()
+	made.theme = PaperTheme.make(17)
+	add_child(made)
+	made.set_anchors_and_offsets_preset(corner, Control.PRESET_MODE_MINSIZE, 16)
+	made.grow_vertical = Control.GROW_DIRECTION_BEGIN if corner == Control.PRESET_BOTTOM_LEFT else Control.GROW_DIRECTION_END
+	made.grow_horizontal = Control.GROW_DIRECTION_BEGIN if corner == Control.PRESET_TOP_RIGHT else Control.GROW_DIRECTION_END
+	return made
+
+
+func _switch(parent: Node, text: String, action: Callable, on: bool) -> void:
+	var made: CheckButton = CheckButton.new()
+	made.text = text
+	made.focus_mode = Control.FOCUS_NONE
+	made.button_pressed = on
+	made.toggled.connect(action)
+	parent.add_child(made)
+
+
+func _process(_delta: float) -> void:
+	_bars.queue_redraw()
+	_side.visible = not _arena.tuning.visible
+	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
+		_arena.counts["finishers"]]
+	var style: Dictionary = _arena.hero.style()
+	if _shown == style["id"]:
+		return
+	_shown = style["id"]
+	for old: Node in _forms.get_children():
+		old.queue_free()
+	_row(style["name"], Settings.label("swap") + " to swap", 23)
+	_row("Light chain", Settings.label("light"))
+	for i: int in style["forms"].size():
+		_row(style["moves"][style["forms"][i]]["name"], Settings.label("form_%d" % (i + 1)))
+	_row("Parry", Settings.label("parry"))
+	_row("Dodge", Settings.label("dodge"))
+
+
+func _row(text: String, button: String, size: int = 17) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.custom_minimum_size.x = 230
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var words: Label = Label.new()
+	words.text = text
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_theme_font_size_override("font_size", size)
+	var press: Label = Label.new()
+	press.text = button
+	press.modulate.a = 0.65
+	row.add_child(words)
+	row.add_child(press)
+	_forms.add_child(row)
+
+
+func _draw_bars() -> void:
+	if not _arena.ready_to_play:
+		return
+	var hero: Fighter = _arena.hero
+	_bar(Vector2(24, 24), Vector2(300, 14), hero.health / hero.most_health, PaperTheme.INK)
+	_bar(Vector2(24, 44), Vector2(220, 7), hero.posture.value / hero.posture.most, Color(0.80, 0.56, 0.20))
+	for dummy: Dummy in _arena.dummies:
+		if not dummy.alive():
+			continue
+		var head: Vector3 = dummy.position + Vector3(0, 2.25 * dummy.scale.y, 0)
+		if _arena.camera.is_position_behind(head):
+			continue
+		var at: Vector2 = _arena.camera.unproject_position(head)
+		if dummy.health < dummy.most_health:
+			_bar(at - Vector2(32, 0), Vector2(64, 5), dummy.health / dummy.most_health, PaperTheme.INK)
+		if dummy.posture.value > 0.0:
+			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
+		if dummy.state == Fighter.Kind.BROKEN:
+			_seal(at - Vector2(0, 24), "破")
+		elif dummy.winding_up():
+			# The ring closes as the blow comes down. Parry when it meets the dot.
+			var left: float = 1.0 - dummy.form.ms / float(dummy.form.windows[0]["from"])
+			_bars.draw_circle(at - Vector2(0, 22), 6.0, PaperTheme.SEAL)
+			_bars.draw_arc(at - Vector2(0, 22), 7.0 + 22.0 * left, 0, TAU, 32, PaperTheme.SEAL, 2.5, true)
+
+
+func _bar(at: Vector2, size: Vector2, share: float, colour: Color) -> void:
+	_bars.draw_rect(Rect2(at - Vector2(2, 2), size + Vector2(4, 4)), Color(PaperTheme.PAPER, 0.8))
+	_bars.draw_rect(Rect2(at, Vector2(size.x * clampf(share, 0.0, 1.0), size.y)), colour)
+
+
+func _seal(at: Vector2, text: String) -> void:
+	_bars.draw_rect(Rect2(at - Vector2(15, 15), Vector2(30, 30)), PaperTheme.SEAL)
+	_bars.draw_string(ThemeDB.get_project_theme().default_font if ThemeDB.get_project_theme() != null else ThemeDB.fallback_font,
+			at + Vector2(-15, 8), text, HORIZONTAL_ALIGNMENT_CENTER, 30, 22, PaperTheme.PAPER)

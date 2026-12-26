@@ -1,0 +1,30 @@
+class_name PaperTheme
+## The look of every panel: ink on a slip of paper.
+
+const INK: Color = Color(0.13, 0.12, 0.14)
+const PAPER: Color = Color(0.97, 0.95, 0.9)
+const SEAL: Color = Color(0.72, 0.25, 0.18)
+
+
+static func make(size: int = 19) -> Theme:
+	var look: Theme = Theme.new()
+	look.default_font_size = size
+	for kind: String in ["Label", "Button", "CheckButton", "OptionButton"]:
+		for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			look.set_color(state, kind, INK)
+	for kind: String in ["Button", "OptionButton"]:
+		for state: String in ["normal", "hover", "pressed", "focus"]:
+			look.set_stylebox(state, kind, card(0.95 if state == "hover" else 0.8))
+		look.set_stylebox("disabled", kind, card(0.4))
+	for state: String in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		look.set_stylebox(state, "CheckButton", StyleBoxEmpty.new())
+	look.set_stylebox("panel", "PanelContainer", card(0.85))
+	return look
+
+
+static func card(solid: float) -> StyleBoxFlat:
+	var made: StyleBoxFlat = StyleBoxFlat.new()
+	made.bg_color = Color(PAPER, solid)
+	made.set_corner_radius_all(6)
+	made.set_content_margin_all(10)
+	return made

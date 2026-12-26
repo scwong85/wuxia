@@ -1,0 +1,28 @@
+{
+	"id": "dummy_fist",
+	"name": "木人拳",
+	"family": "fist",
+	"stance": "fist_idle",
+	"chain": ["dummy_fist.punch"],
+	"forms": [],
+	"moves": {
+		"dummy_fist.punch": {
+			"name": "冲",
+			"clip": "fist_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 0.2,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[640, 760]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1200,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.6 },
+			"damage": 0.8,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 1.2, "fromMs": 540, "toMs": 680 },
+			"strokes": [{ "ms": [590, 760], "kind": "thrust", "from": "hand.L", "width": 0.5, "life": 0.35 }],
+			"heavy": true
+		}
+	}
+}

@@ -10,7 +10,7 @@ void vertex() {
 	vec4 clip = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
 	vec2 push = (PROJECTION_MATRIX * vec4(MODELVIEW_NORMAL_MATRIX * NORMAL, 0.0)).xy;
 	push = normalize(push + vec2(1e-5)) * vec2(VIEWPORT_SIZE.y / VIEWPORT_SIZE.x, 1.0);
-	clip.xy += push * width * 2.0 * pressure * COLOR.b * clip.w;
+	clip.xy += push * width * 2.0 * pressure * UV.y * clip.w;
 	POSITION = clip;
 }
 

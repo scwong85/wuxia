@@ -1,0 +1,103 @@
+class_name DataCheck
+## Finds mistakes in data files and names the file and the field, such as
+## "data/styles/tingyu.json: moves.tingyu.3.cancelFromMs is missing".
+
+const NUMBERS: PackedStringArray = ["clipFromMs", "clipSpeed", "lengthMs", "dodgeFromMs", "cancelFromMs", "damage", "posture", "qi", "knockback"]
+const SHAPES: Dictionary[String, PackedStringArray] = {
+	"arc": ["radius", "degrees"], "capsule": ["length", "radius"], "circle": ["radius"], "line": ["length", "width"],
+}
+const POINTS: PackedStringArray = ["weapon", "hand.R", "hand.L"]
+
+
+## `clips` are the animations that exist; leave it empty to skip that check.
+static func style(file: String, data: Dictionary, clips: PackedStringArray = []) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for field: String in ["id", "name", "family", "stance"]:
+		if not data.get(field) is String:
+			say.call(field, "must be a text")
+	if not data.get("moves") is Dictionary:
+		say.call("moves", "is missing")
+		return found
+	var moves: Dictionary = data["moves"]
+	for field: String in ["chain", "forms"]:
+		if not data.get(field) is Array:
+			say.call(field, "must be a list")
+			continue
+		for id: Variant in data[field]:
+			if not moves.has(id):
+				say.call(field, "names %s, which is not in moves" % id)
+	for field: String in ["counter", "finisher"]:
+		if data.has(field) and not moves.has(data[field]):
+			say.call(field, "names %s, which is not in moves" % data[field])
+	for id: String in moves:
+		if moves[id] is Dictionary:
+			_move("moves.%s." % id, moves[id], clips, say)
+		else:
+			say.call("moves.%s" % id, "must be an object")
+	return found
+
+
+static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: Callable) -> void:
+	var before: int = 0
+	for field: String in NUMBERS:
+		if not move.has(field):
+			say.call(at + field, "is missing")
+			before += 1
+		elif not move[field] is float or move[field] < 0.0:
+			say.call(at + field, "must be a number of 0 or more")
+			before += 1
+	if not move.get("name") is String:
+		say.call(at + "name", "must be a text")
+	if not clips.is_empty() and not clips.has(str(move.get("clip"))):
+		say.call(at + "clip", "names %s, which is not an animation" % move.get("clip"))
+	var shape: Dictionary = _object(move.get("shape"))
+	var kind: String = str(shape.get("type"))
+	if not SHAPES.has(kind):
+		say.call(at + "shape.type", "must be one of %s" % ", ".join(SHAPES.keys()))
+	else:
+		_numbers(at + "shape.", shape, SHAPES[kind], say)
+	_numbers(at + "dash.", _object(move.get("dash")), ["metres", "fromMs", "toMs"], say)
+	var last: float = 0.0
+	if not move.get("hitWindowsMs") is Array or move["hitWindowsMs"].is_empty():
+		say.call(at + "hitWindowsMs", "needs at least one [from, to]")
+	else:
+		for i: int in move["hitWindowsMs"].size():
+			var window: Variant = move["hitWindowsMs"][i]
+			if not _is_span(window) or window[0] < last:
+				say.call(at + "hitWindowsMs[%d]" % i, "must be [from, to], after the one before it")
+				before += 1
+				break
+			last = window[1]
+	if not move.get("strokes") is Array:
+		say.call(at + "strokes", "must be a list")
+	else:
+		for i: int in move["strokes"].size():
+			var stroke: Dictionary = _object(move["strokes"][i])
+			var here: String = at + "strokes[%d]." % i
+			_numbers(here, stroke, ["width", "life"], say)
+			if not _is_span(stroke.get("ms")):
+				say.call(here + "ms", "must be [from, to]")
+			if not ["cut", "thrust"].has(stroke.get("kind")):
+				say.call(here + "kind", "must be cut or thrust")
+			if not POINTS.has(str(stroke.get("from"))):
+				say.call(here + "from", "must be one of %s" % ", ".join(POINTS))
+	if before == 0:
+		if move["dodgeFromMs"] > move["cancelFromMs"] or move["cancelFromMs"] > move["lengthMs"]:
+			say.call(at + "cancelFromMs", "must lie between dodgeFromMs and lengthMs")
+		if last > move["cancelFromMs"]:
+			say.call(at + "cancelFromMs", "comes before the last hit window ends")
+
+
+static func _is_span(value: Variant) -> bool:
+	return value is Array and value.size() == 2 and value[0] is float and value[1] is float and value[0] < value[1] and value[0] >= 0.0
+
+
+static func _object(value: Variant) -> Dictionary:
+	return value if value is Dictionary else {}
+
+
+static func _numbers(at: String, data: Dictionary, fields: PackedStringArray, say: Callable) -> void:
+	for field: String in fields:
+		if not data.get(field) is float:
+			say.call(at + field, "must be a number")

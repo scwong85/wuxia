@@ -1,7 +1,7 @@
 """Simple clothes and weapons, built from rings and weighted to the shared skeleton.
 
-Vertex colour is read by shaders/ink.gdshader: red is the ink tone (0 black, 1 bare paper), green marks
-cloth that takes the 内功 colour, blue is the outline thickness.
+shaders/ink.gdshader reads the vertex colour as the pigment (stored as sRGB), UV.x as how much the cloth
+takes the 内功 colour and UV.y as the outline thickness.
 """
 import math
 
@@ -10,7 +10,21 @@ from mathutils import Vector
 
 from rig import WEAPON
 
-INK, DARK, MID, LIGHT, PAPER = 0.08, 0.25, 0.5, 0.72, 0.95
+FACE = -0.111  # how far the face reaches forward
+
+
+def rgb(text):
+    return tuple(int(text[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+# Plain ink, from black to bare paper.
+INK, DARK, MID, LIGHT, PAPER = (rgb(c) for c in ("#38353a", "#7c7771", "#ada79b", "#cdc6b8", "#e8e1d2"))
+# Mineral and plant pigments. Muted, so 内功 and danger colours stay the strongest on the screen.
+SKIN, TAN = rgb("#e6c6a4"), rgb("#c99a74")
+MOON, INDIGO, SLATE = rgb("#dde0d6"), rgb("#56708a"), rgb("#6d7f86")  # 月白, 花青
+OCHRE, UMBER, RUST = rgb("#cf9544"), rgb("#7d6550"), rgb("#96523c")  # 赭石
+STRAW, MOSS, MAUVE, GOLD = rgb("#d3b173"), rgb("#7d8a5e"), rgb("#b295ab"), rgb("#d9b04a")
+STEEL = rgb("#dfe3e0")
 
 
 def smooth(low, high, x):
@@ -27,7 +41,7 @@ class Shape:
     def add(self, point, weights, tone, accent=0.0, line=1.0):
         self.points.append(Vector(point))
         self.weights.append(weights if isinstance(weights, dict) else {weights: 1.0})
-        self.paint.append((tone, accent, line, 1.0))
+        self.paint.append((tone, accent, line))
         return len(self.points) - 1
 
     def loft(self, rings, closed=True, cap=True):
@@ -57,9 +71,7 @@ class Shape:
     def build(self, name):
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.points, [], self.faces)
-        layer = mesh.color_attributes.new("Ink", "FLOAT_COLOR", "POINT")
-        for i, colour in enumerate(self.paint):
-            layer.data[i].color = colour
+        paint(mesh, self.paint)
         mesh.shade_smooth()
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.scene.collection.objects.link(obj)
@@ -77,6 +89,17 @@ class Shape:
         return obj
 
 
+def paint(mesh, colours):
+    """colours: (pigment, accent, line) for each vertex."""
+    layer = mesh.color_attributes.new("Ink", "FLOAT_COLOR", "POINT")
+    for i, (pigment, _, _) in enumerate(colours):
+        layer.data[i].color = (*pigment, 1.0)
+    marks = mesh.uv_layers.new(name="Marks")
+    for loop in mesh.loops:
+        _, accent, line = colours[loop.vertex_index]
+        marks.data[loop.index].uv = (accent, 1.0 - line)  # glTF turns V upside down
+
+
 def skirt_weights(point):
     """Follow the hips at the top and the nearer thigh lower down."""
     legs = smooth(0.98, 0.66, point.z) * 0.85
@@ -84,14 +107,20 @@ def skirt_weights(point):
     return {"DEF-hips": 1 - legs, "DEF-thigh.L": legs * left, "DEF-thigh.R": legs * (1 - left)}
 
 
-def robe(shape, tone, length=0.46, flare=1.0, sides=14, accent=0.0):
+def robe(shape, tone, length=0.46, flare=1.0, sides=14, accent=0.0, hem=None):
     top, y = 1.13, 0.02
     path = []
     for t in (0.0, 0.3, 0.65, 1.0):
         z = top + (length - top) * t
         path.append(((0, y, z), 0.150 + 0.17 * flare * t**1.1, 0.118 + 0.17 * flare * t**1.1))
     shape.tube(path, sides, skirt_weights, tone, accent, cap=False)
-    inner = [((0, y, length), path[-1][1], path[-1][2]), ((0, y, length + 0.3), 0.14, 0.12)]
+    if hem:
+        colour, glow = hem
+        low = path[-1]
+        shape.tube([((0, y, length + 0.055), low[1] * 0.985, low[2] * 0.985),
+                    ((0, y, length - 0.004), low[1] * 1.025, low[2] * 1.025)], sides, skirt_weights, colour, glow, cap=False)
+    inner = [((0, y, length + 0.004), path[-1][1] * 0.98, path[-1][2] * 0.98),
+             ((0, y, length + 0.14), path[-1][1] * 0.55, path[-1][2] * 0.55)]
     shape.tube(inner, sides, skirt_weights, INK, 0.0, 0.0, cap=False)  # the dark inside
 
 
@@ -125,11 +154,16 @@ def sleeves(shape, tone, flare=1.0, sides=10, trim=None):
                        sides, weights, trim[0], trim[1], cap=False, axis="x")
 
 
+def neckband(shape, tone):
+    shape.tube([((0, 0.03, 1.485), 0.125, 0.105), ((0, 0.03, 1.525), 0.088, 0.088), ((0, 0.028, 1.575), 0.070, 0.074)], 12, "DEF-spine.003",
+               tone, cap=False)
+
+
 def collar(shape, tone, accent=0.0):
     """A crossed collar, the simplest sign of a robe."""
     for sign, lift in ((1, 0.0), (-1, 0.006)):
         rows = []
-        for x, y, z in ((0.075, 0.03, 1.535), (0.075, -0.085, 1.46), (0.02, -0.130, 1.33), (-0.075, -0.135, 1.17)):
+        for x, y, z in ((0.075, 0.03, 1.535), (0.075, -0.112, 1.46), (0.02, -0.158, 1.33), (-0.075, -0.150, 1.17)):
             bone = "DEF-spine.003" if z > 1.3 else "DEF-spine.002"
             y -= lift
             rows.append([shape.add((sign * (x + dx), y + dy, z), bone, tone, accent, 0.6)
@@ -137,10 +171,74 @@ def collar(shape, tone, accent=0.0):
         shape.loft(rows)
 
 
+def face(shape):
+    """Brows and eyes as four brush marks, enough to tell which way somebody looks."""
+    for sign in (-1, 1):
+        for z, tilt, w, h in ((1.738, 0.007, 0.026, 0.006), (1.712, 0.003, 0.019, 0.008)):
+            x = sign * 0.036
+            front = [shape.add((x + dx * w, FACE, z + dz * h + sign * dx * tilt), "DEF-head", INK, 0.0, 0.0)
+                     for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            back = [shape.add((shape.points[i].x, FACE + 0.02, shape.points[i].z), "DEF-head", INK, 0.0, 0.0) for i in front]
+            shape.loft([front, back])
+
+
+def beard(shape, tone):
+    shape.tube([((0, -0.055, 1.665), 0.060, 0.042), ((0, -0.075, 1.625), 0.056, 0.036), ((0, -0.085, 1.56), 0.03, 0.02),
+                ((0, -0.085, 1.51), 0.006, 0.005)], 8, "DEF-head", tone)
+
+
+def beads(shape, tone):
+    for i in range(12):
+        turn = math.tau * i / 12
+        front = 0.5 - 0.5 * math.cos(turn)
+        x, y, z = 0.115 * math.sin(turn), 0.075 - 0.225 * front, 1.52 - 0.17 * front
+        shape.tube([((x, y, z + d), r, r) for d, r in ((-0.022, 0.008), (0, 0.024), (0.022, 0.008))], 5, "DEF-spine.003",
+                   tone, 0.0, 0.6)
+
+
+def mantle(shape, tone, drop=0.16, wide=1.0):
+    """Cloth or fur over the shoulders."""
+    shape.tube([((0, 0.03, 1.565), 0.075, 0.075), ((0, 0.03, 1.525), 0.165 * wide, 0.125),
+                ((0, 0.03, 1.525 - drop * 0.6), 0.215 * wide, 0.165), ((0, 0.03, 1.525 - drop), 0.225 * wide, 0.170)],
+               12, "DEF-spine.003", tone, cap=False)
+
+
+def shoulder_cloth(shape, tone):
+    """The monk's 袈裟: a band from the left shoulder to the right hip."""
+    rows = []
+    for x, y, z in ((0.13, 0.13, 1.40), (0.15, 0.04, 1.545), (0.12, -0.10, 1.47), (0.02, -0.158, 1.33), (-0.10, -0.150, 1.18),
+                    (-0.165, -0.04, 1.08)):
+        bone = "DEF-spine.003" if z > 1.3 else "DEF-spine.001"
+        rows.append([shape.add((x + dx, y + dy, z + dz), bone, tone) for dx, dy, dz in
+                     ((-0.05, 0, -0.03), (0.05, 0, 0.03), (0.05, 0.03, 0.03), (-0.05, 0.03, -0.03))])
+    shape.loft(rows)
+
+
+def hair_cap(shape):
+    head = "DEF-head"
+    shape.tube([((0, 0.055, 1.61), 0.088, 0.070), ((0, 0.050, 1.70), 0.100, 0.078), ((0, 0.040, 1.775), 0.098, 0.082)], 12, head, INK)
+    shape.tube([((0, 0.002, 1.758), 0.098, 0.124), ((0, 0.002, 1.795), 0.096, 0.112), ((0, 0.004, 1.835), 0.058, 0.068)], 12, head, INK)
+
+
+def long_hair(shape):
+    head, z = "DEF-head", 1.70
+    hair_cap(shape)
+
+    def fall(p):
+        up, low = smooth(1.42, 1.64, p.z), smooth(1.30, 1.05, p.z)
+        return {"DEF-head": up, "DEF-spine.003": (1 - up) * (1 - low), "DEF-spine.001": (1 - up) * low}
+    shape.tube([((0, 0.09, 1.76), 0.07, 0.03), ((0, 0.135, 1.62), 0.088, 0.035), ((0, 0.155, 1.42), 0.085, 0.032),
+                ((0, 0.170, 1.20), 0.060, 0.026), ((0, 0.185, 1.00), 0.010, 0.010)], 9, fall, INK)
+    for sign in (-1, 1):  # two loops of hair and a pin
+        shape.tube([((sign * 0.045, 0.045, z + d), r, r * 0.8) for d, r in ((0.10, 0.02), (0.13, 0.042), (0.17, 0.040), (0.195, 0.015))],
+                   7, head, INK)
+    shape.tube([((x, 0.045, z + 0.148), r, r) for x, r in ((-0.13, 0.006), (0.12, 0.006), (0.13, 0.018), (0.15, 0.004))],
+               6, head, GOLD, 0.0, 0.6, axis="x")
+
+
 def hair(shape):
-    head, z, y = "DEF-head", 1.70, 0.012
-    shape.tube([((0, y + 0.02, z - 0.06), 0.095, 0.105), ((0, y + 0.012, z + 0.02), 0.106, 0.122),
-                ((0, y + 0.008, z + 0.08), 0.088, 0.105), ((0, y + 0.01, z + 0.125), 0.045, 0.055)], 12, head, INK)
+    head, z = "DEF-head", 1.70
+    hair_cap(shape)
     shape.tube([((0, 0.05, z + d), r, r) for d, r in ((0.11, 0.020), (0.135, 0.042), (0.17, 0.046), (0.20, 0.022))],
                8, head, INK)
     shape.tube([((0, 0.05, z + d), 0.036, 0.036) for d in (0.112, 0.130)], 8, head, MID, 1.0)
@@ -153,16 +251,16 @@ def hair(shape):
 def straw_hat(shape):
     head, z = "DEF-head", 1.735
     shape.tube([((0, 0.01, z - 0.012), 0.300, 0.300), ((0, 0.01, z), 0.305, 0.305), ((0, 0.01, z + 0.09), 0.135, 0.135),
-                ((0, 0.01, z + 0.155), 0.018, 0.018)], 14, head, LIGHT, 0.0, 1.3)
-    shape.tube([((0, 0.01, z + 0.052), 0.206, 0.206), ((0, 0.01, z + 0.078), 0.166, 0.166)], 14, head, DARK, 0.0, 0.0,
+                ((0, 0.01, z + 0.155), 0.018, 0.018)], 14, head, STRAW, 0.0, 1.3)
+    shape.tube([((0, 0.01, z + 0.052), 0.206, 0.206), ((0, 0.01, z + 0.078), 0.166, 0.166)], 14, head, UMBER, 0.0, 0.0,
                cap=False)
 
 
-def head_scarf(shape):
+def head_scarf(shape, tone):
     head, z = "DEF-head", 1.70
-    shape.tube([((0, 0.02, z - 0.03), 0.100, 0.118), ((0, 0.018, z + 0.05), 0.104, 0.122), ((0, 0.02, z + 0.11), 0.06, 0.08)],
-               10, head, MID)
-    shape.tube([((0, 0.135, z + 0.02), 0.03, 0.02), ((0.02, 0.19, z - 0.10), 0.035, 0.012)], 6, head, MID)
+    shape.tube([((0, 0.006, z + 0.055), 0.098, 0.124), ((0, 0.004, z + 0.095), 0.096, 0.114), ((0, 0.006, z + 0.138), 0.055, 0.065)],
+               10, head, tone)
+    shape.tube([((0, 0.135, z + 0.02), 0.03, 0.02), ((0.02, 0.19, z - 0.10), 0.035, 0.012)], 6, head, tone)
 
 
 # Weapons are modelled along +Y from the grip, which is how the weapon bone points.
@@ -176,8 +274,8 @@ def blade(shape, profile, tone, bone=WEAPON, line=0.7):
 def sword(shape):
     shape.tube([((0, d, 0), r, r) for d, r in ((-0.17, 0.016), (-0.15, 0.024), (-0.13, 0.014), (0.06, 0.015))],
                6, WEAPON, INK, axis="y")
-    blade(shape, [(0.05, 0.05, 0.02, 0), (0.075, 0.062, 0.022, 0), (0.095, 0.02, 0.012, 0)], DARK)
-    blade(shape, [(0.09, 0.022, 0.008, 0), (0.80, 0.018, 0.007, 0), (0.98, 0.002, 0.002, 0)], PAPER)
+    blade(shape, [(0.05, 0.05, 0.02, 0), (0.075, 0.062, 0.022, 0), (0.095, 0.02, 0.012, 0)], GOLD)
+    blade(shape, [(0.09, 0.022, 0.008, 0), (0.80, 0.018, 0.007, 0), (0.98, 0.002, 0.002, 0)], STEEL)
     shape.tube([((0, -0.17, z), r, r) for z, r in ((-0.02, 0.008), (-0.14, 0.02), (-0.26, 0.012))], 5, WEAPON, MID, 1.0)
 
 
@@ -185,4 +283,4 @@ def sabre(shape):
     shape.tube([((0, d, 0), 0.017, 0.017) for d in (-0.13, 0.05)], 5, WEAPON, INK, axis="y")
     blade(shape, [(0.045, 0.05, 0.03, 0), (0.07, 0.05, 0.03, 0)], DARK)
     blade(shape, [(0.07, 0.022, 0.008, 0), (0.45, 0.034, 0.008, 0.02), (0.70, 0.045, 0.007, 0.055), (0.84, 0.003, 0.002, 0.11)],
-          PAPER)
+          STEEL)

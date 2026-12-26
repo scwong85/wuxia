@@ -13,7 +13,6 @@ var _crowd: Label
 var _auto: CheckButton
 var _calm: CheckButton
 var _test: Button
-var _loading: ColorRect
 var _graph: Control
 var _refresh: float = 0.0
 
@@ -23,17 +22,7 @@ func _init(proof: Proof) -> void:
 
 
 func _ready() -> void:
-	var look: Theme = Theme.new()
-	look.default_font_size = 19
-	for kind: String in ["Label", "Button", "CheckButton"]:
-		for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-			look.set_color(state, kind, INK_TEXT)
-	for state: String in ["normal", "hover", "pressed", "focus"]:
-		look.set_stylebox(state, "Button", _card(Color(0.97, 0.95, 0.9, 0.95 if state == "hover" else 0.8)))
-		look.set_stylebox(state, "CheckButton", StyleBoxEmpty.new())
-	look.set_stylebox("disabled", "Button", _card(Color(0.97, 0.95, 0.9, 0.4)))
-	look.set_stylebox("panel", "PanelContainer", _card(Color(0.97, 0.95, 0.9, 0.82)))
-
+	var look: Theme = PaperTheme.make()
 	var panel: PanelContainer = PanelContainer.new()
 	panel.theme = look
 	panel.position = Vector2(16, 16)
@@ -56,6 +45,7 @@ func _ready() -> void:
 	_auto = _switch(rows, "Fight by itself", func(on: bool) -> void: _proof.auto_play = on)
 	_calm = _switch(rows, "Enemy animation at 30 per second", _proof.set_calm_crowd)
 	_switch(rows, "Outlines", Ink.show_outlines).set_pressed_no_signal(true)
+	_switch(rows, "Colour", Ink.show_pigment).set_pressed_no_signal(true)
 	_switch(rows, "Half resolution", func(on: bool) -> void: get_viewport().scaling_3d_scale = 0.5 if on else 1.0)
 	_test = _button(rows, "Run the 20 second test", func() -> void: _proof.start_test(20.0))
 	_label(rows, "WASD or left stick to run, mouse to aim")
@@ -69,35 +59,15 @@ func _ready() -> void:
 	moves.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	moves.add_theme_constant_override("separation", 14)
 	add_child(moves)
-	for id: String in _proof.hero.style["moves"]:
+	for id: String in ["tingyu.light1", "tingyu.3"]:
 		var keys: String = "click" if id == "tingyu.light1" else "R"
-		var made: Button = _button(moves, "%s\n%s" % [_proof.hero.style["moves"][id]["name"], keys], _proof.attack.bind(id))
+		var made: Button = _button(moves, "%s\n%s" % [_proof.hero.style()["moves"][id]["name"], keys], _proof.attack.bind(id))
 		made.custom_minimum_size = Vector2(130, 84)
 
-	_loading = ColorRect.new()
-	_loading.color = Color(0.929, 0.902, 0.839)
-	_loading.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_loading)
-	var words: Label = Label.new()
-	words.text = "研墨"
-	words.add_theme_font_size_override("font_size", 64)
-	words.add_theme_color_override("font_color", INK_TEXT)
-	words.set_anchors_preset(Control.PRESET_FULL_RECT)
-	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_loading.add_child(words)
 	refresh_choices()
 	slider.value_changed.connect(func(value: float) -> void:
 		_proof.set_crowd(int(value))
 		refresh_choices())
-
-
-func _card(colour: Color) -> StyleBoxFlat:
-	var card: StyleBoxFlat = StyleBoxFlat.new()
-	card.bg_color = colour
-	card.set_corner_radius_all(6)
-	card.set_content_margin_all(12)
-	return card
 
 
 func _label(parent: Node, text: String) -> Label:
@@ -123,10 +93,6 @@ func _switch(parent: Node, text: String, action: Callable) -> CheckButton:
 	made.toggled.connect(action)
 	parent.add_child(made)
 	return made
-
-
-func show_loading(on: bool) -> void:
-	_loading.visible = on
 
 
 func refresh_choices() -> void:
