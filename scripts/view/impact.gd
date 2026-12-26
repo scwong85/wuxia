@@ -24,8 +24,8 @@ func _ready() -> void:
 	Events.posture_broken.connect(_on_broken)
 	Events.finished.connect(_on_finished)
 	Events.swung.connect(_on_swung)
-	Events.dodged.connect(func(_who: Fighter) -> void: sound.play("dodge"))
-	Events.swapped.connect(func(_who: Fighter) -> void: sound.play("swap"))
+	Events.dodged.connect(func(who: Fighter) -> void: sound.play("dodge", _quiet(who)))
+	Events.swapped.connect(func(who: Fighter) -> void: sound.play("swap", _quiet(who)))
 
 
 func tick(time: float) -> void:
@@ -41,22 +41,24 @@ func _on_hit(hit: Dictionary) -> void:
 	var heavy: bool = hit["heavy"]
 	var attacker: Fighter = hit["attacker"]
 	var ink: Color = Color(attacker.tint, 0.85)
-	var spill: Callable = func() -> void: marks.splash(hit["at"], hit["direction"], now, ink, 1.7 if heavy else 1.0)
+	var spill: Callable = func() -> void: marks.splash(hit["at"], hit["direction"], now, ink, (1.7 if heavy else 1.0) * attacker.faint)
 	# A heavy clean cut opens a moment after the blade has passed. Light hits answer at once.
 	if heavy and family["splashDelayMs"] > 0.0:
 		_later.append({"at": now + float(family["splashDelayMs"]) / 1000.0, "do": spill})
 	else:
 		spill.call()
-	sound.play("contact_" + family["sound"], 0.0 if heavy else -3.0, 0.9 if heavy else 1.0)
-	sound.play("body_heavy" if heavy else "body", 0.0 if heavy else -4.0)
+	var quiet: float = _quiet(attacker)
+	sound.play("contact_" + family["sound"], (0.0 if heavy else -3.0) + quiet, 0.9 if heavy else 1.0)
+	sound.play("body_heavy" if heavy else "body", (0.0 if heavy else -4.0) + quiet)
 	if watched in [attacker, hit["target"]]:
 		camera.kick(hit["direction"], 0.75 if heavy else (0.2 if hit["last"] else 0.08))
 
 
 func _on_parried(hit: Dictionary) -> void:
-	sound.play("parry")
+	sound.play("parry", _quiet(hit["target"]))
 	marks.splash(hit["at"], Vector3.UP * 0.6, now, Color(0.93, 0.78, 0.40, 1.0), 1.2)
-	camera.kick(-hit["direction"], 0.6)
+	if hit["target"] == watched:
+		camera.kick(-hit["direction"], 0.6)
 
 
 func _on_broken(who: Fighter) -> void:
@@ -65,9 +67,10 @@ func _on_broken(who: Fighter) -> void:
 
 
 func _on_finished(hit: Dictionary) -> void:
-	sound.play("finisher")
-	marks.splash(hit["at"], hit["direction"], now, Color(hit["attacker"].tint, 1.0), 3.0)
-	camera.kick(hit["direction"], 1.0)
+	sound.play("finisher", _quiet(hit["attacker"]))
+	marks.splash(hit["at"], hit["direction"], now, Color(hit["attacker"].tint, 1.0), 3.0 * hit["attacker"].faint)
+	if hit["attacker"] == watched:
+		camera.kick(hit["direction"], 1.0)
 
 
 func _on_swung(who: Fighter, move: Dictionary) -> void:
@@ -76,6 +79,12 @@ func _on_swung(who: Fighter, move: Dictionary) -> void:
 	if move.has("shock"):
 		# The ground answers when the blow lands, 45 ms after the swing starts.
 		_later.append({"at": now + 0.045, "do": func() -> void:
-			marks.shock(who.position + who.facing() * 0.9, float(move["shock"]), now, Color(who.tint, 0.8))
-			sound.play("body_heavy", 1.0, 0.8)
-			camera.kick(Vector3.DOWN, 0.9)})
+			marks.shock(who.position + who.facing() * 0.9, float(move["shock"]) * who.faint, now, Color(who.tint, 0.8))
+			sound.play("body_heavy", 1.0 + _quiet(who), 0.8)
+			if who == watched:
+				camera.kick(Vector3.DOWN, 0.9)})
+
+
+## Decibels to take off for a friend, so the own hits stay clear.
+func _quiet(who: Fighter) -> float:
+	return -9.0 if who.faint < 1.0 else 0.0

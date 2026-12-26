@@ -20,6 +20,12 @@ jobs:
       - uses: ./.github/actions/godot
       - run: godot --headless --import
       - run: tools/test.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm test
+        working-directory: server/relay
+      - run: tools/coop_test.sh
 
   web:
     needs: test
@@ -48,6 +54,8 @@ jobs:
           npm install --no-save --no-package-lock --prefix tools playwright-core@1
           CHROME="$(command -v google-chrome)" node tools/web_check.mjs --scene proof --seconds 10 --width 640 --picture build/proof.png
           CHROME="$(command -v google-chrome)" node tools/web_check.mjs --scene arena --seconds 20 --width 640 --picture build/arena.png
+          npm ci --prefix server/relay
+          CHROME="$(command -v google-chrome)" node tools/web_coop.mjs --picture build/coop.png
       - if: always()
         uses: actions/upload-artifact@v4
         with:

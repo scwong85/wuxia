@@ -18,13 +18,14 @@ func _init() -> void:
 
 
 ## `look` is one of the "strokes" of a move.
-func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50)) -> void:
+func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50), faint: float = 1.0) -> void:
 	path.clear()
-	path.width = float(look["width"])
+	path.width = float(look["width"]) * lerpf(0.55, 1.0, faint)
 	path.thrust = look["kind"] == "thrust"
 	_life = float(look["life"])
 	_material.set_shader_parameter("life", _life)
 	_material.set_shader_parameter("accent_colour", tint)
+	_material.set_shader_parameter("strength", faint)
 	_mesh.clear_surfaces()
 	visible = true
 	ends_at = INF

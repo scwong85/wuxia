@@ -4,7 +4,9 @@ extends CanvasLayer
 
 const PAUSES: Array[Array] = [["soft", 1.0], ["strong", 1.8], ["off", 0.0]]
 
+var party: PartyPanel
 var _arena: Arena
+var _attacks: CheckButton
 var _pause: int = 0
 var _bars: Control
 var _side: PanelContainer
@@ -33,7 +35,12 @@ func _ready() -> void:
 	var top: PanelContainer = _panel(Control.PRESET_TOP_RIGHT)
 	var rows: VBoxContainer = VBoxContainer.new()
 	top.add_child(rows)
-	_switch(rows, "Dummies attack", _arena.set_attacks, StartOptions.all().get("attack", "0") == "1")
+	var play: Button = Button.new()
+	play.text = "Play together (P)"
+	play.focus_mode = Control.FOCUS_NONE
+	play.pressed.connect(func() -> void: party.visible = not party.visible)
+	rows.add_child(play)
+	_attacks = _switch(rows, "Dummies attack", _arena.set_attacks, _arena.attacks)
 	_switch(rows, "Colour", Ink.show_pigment, true)
 	var pause: Button = Button.new()
 	pause.focus_mode = Control.FOCUS_NONE
@@ -54,6 +61,9 @@ func _ready() -> void:
 	rows.add_child(tune)
 	_tally = Label.new()
 	rows.add_child(_tally)
+
+	party = PartyPanel.new()
+	add_child(party)
 
 	if not StyleData.problems.is_empty():
 		var wrong: Label = Label.new()
@@ -80,17 +90,19 @@ func _show_pause(button: Button) -> void:
 	FightClock.strength = PAUSES[_pause][1]
 
 
-func _switch(parent: Node, text: String, action: Callable, on: bool) -> void:
+func _switch(parent: Node, text: String, action: Callable, on: bool) -> CheckButton:
 	var made: CheckButton = CheckButton.new()
 	made.text = text
 	made.focus_mode = Control.FOCUS_NONE
 	made.button_pressed = on
 	made.toggled.connect(action)
 	parent.add_child(made)
+	return made
 
 
 func _process(_delta: float) -> void:
 	_bars.queue_redraw()
+	_attacks.set_pressed_no_signal(_arena.attacks)
 	_side.visible = not _arena.tuning.visible
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
@@ -130,6 +142,18 @@ func _draw_bars() -> void:
 	var hero: Fighter = _arena.hero
 	_bar(Vector2(24, 24), Vector2(300, 14), hero.health / hero.most_health, PaperTheme.INK)
 	_bar(Vector2(24, 44), Vector2(220, 7), hero.posture.value / hero.posture.most, Color(0.80, 0.56, 0.20))
+	if not hero.alive() and Party.together():
+		_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.3), "You are down. A friend can stand next to you to help.", 24)
+		_help_ring(hero, _arena.shared.help)
+	for ally: Ally in _arena.shared.allies.values():
+		var over: Vector3 = ally.position + Vector3(0, 2.3, 0)
+		if _arena.camera.is_position_behind(over):
+			continue
+		var spot: Vector2 = _arena.camera.unproject_position(over)
+		_words(spot - Vector2(0, 8), ally.label, 17)
+		_bar(spot - Vector2(32, 0), Vector2(64, 5), ally.health / ally.most_health, ally.tint)
+		if not ally.alive():
+			_help_ring(ally, ally.help)
 	for dummy: Dummy in _arena.dummies:
 		if not dummy.alive():
 			continue
@@ -150,6 +174,20 @@ func _draw_bars() -> void:
 			_bars.draw_arc(at - Vector2(0, 22), 7.0 + 22.0 * left, 0, TAU, 32, PaperTheme.SEAL, 2.5, true)
 
 
+## Shows how far a fallen hero has been helped up.
+func _help_ring(who: Fighter, share: float) -> void:
+	var at: Vector2 = _arena.camera.unproject_position(who.position)
+	_bars.draw_arc(at, 34.0, 0, TAU, 40, Color(PaperTheme.INK, 0.25), 5.0, true)
+	if share > 0.01:
+		_bars.draw_arc(at, 34.0, -PI * 0.5, -PI * 0.5 + TAU * share, 40, PaperTheme.SEAL, 5.0, true)
+
+
+func _words(at: Vector2, text: String, size: int) -> void:
+	var from: Vector2 = at - Vector2(400, 0)
+	_bars.draw_string_outline(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, 6, Color(PaperTheme.PAPER, 0.9))
+	_bars.draw_string(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, PaperTheme.INK)
+
+
 func _bar(at: Vector2, size: Vector2, share: float, colour: Color) -> void:
 	_bars.draw_rect(Rect2(at - Vector2(2, 2), size + Vector2(4, 4)), Color(PaperTheme.PAPER, 0.8))
 	_bars.draw_rect(Rect2(at, Vector2(size.x * clampf(share, 0.0, 1.0), size.y)), colour)
@@ -157,5 +195,4 @@ func _bar(at: Vector2, size: Vector2, share: float, colour: Color) -> void:
 
 func _seal(at: Vector2, text: String) -> void:
 	_bars.draw_rect(Rect2(at - Vector2(15, 15), Vector2(30, 30)), PaperTheme.SEAL)
-	_bars.draw_string(ThemeDB.get_project_theme().default_font if ThemeDB.get_project_theme() != null else ThemeDB.fallback_font,
-			at + Vector2(-15, 8), text, HORIZONTAL_ALIGNMENT_CENTER, 30, 22, PaperTheme.PAPER)
+	_bars.draw_string(PaperTheme.font(), at + Vector2(-15, 8), text, HORIZONTAL_ALIGNMENT_CENTER, 30, 22, PaperTheme.PAPER)

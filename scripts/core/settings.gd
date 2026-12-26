@@ -23,13 +23,17 @@ const PAD_LABELS: Dictionary[String, String] = {
 	"parry": "LB", "dodge": "B", "swap": "Y",
 }
 
+const FILE: String = "user://settings.cfg"
+
 signal device_changed
 
 var on_pad: bool = false
 var _forms_held: bool = false
+var _kept: ConfigFile = ConfigFile.new()
 
 
 func _ready() -> void:
+	_kept.load(FILE)
 	for way: Array in [["left", KEY_A, KEY_LEFT, JOY_AXIS_LEFT_X, -1.0], ["right", KEY_D, KEY_RIGHT, JOY_AXIS_LEFT_X, 1.0],
 			["up", KEY_W, KEY_UP, JOY_AXIS_LEFT_Y, -1.0], ["down", KEY_S, KEY_DOWN, JOY_AXIS_LEFT_Y, 1.0]]:
 		InputMap.add_action(way[0], 0.25)
@@ -73,6 +77,8 @@ func label(action: String) -> String:
 
 
 func stick() -> Vector2:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return Vector2.ZERO  # somebody is typing
 	return Input.get_vector("left", "right", "up", "down")
 
 
@@ -80,6 +86,17 @@ func stick() -> Vector2:
 func aim_stick() -> Vector2:
 	var way: Vector2 = Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	return way if way.length() > 0.35 else Vector2.ZERO
+
+
+## A choice that is remembered on this device.
+func kept(key: String, usual: Variant) -> Variant:
+	var value: Variant = _kept.get_value("player", key, usual)
+	return value if typeof(value) == typeof(usual) else usual
+
+
+func keep(key: String, value: Variant) -> void:
+	_kept.set_value("player", key, value)
+	_kept.save(FILE)
 
 
 func _use_pad(on: bool) -> void:

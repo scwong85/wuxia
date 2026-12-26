@@ -207,15 +207,23 @@ Decided while building:
 
 ### Milestone 2: four-player co-op
 
-- [ ] Bring over the relay, room codes and direct links from Aurora Wood
-- [ ] Define messages: movement, form started, hit claim, hit result, enemy state, weapon swap, down and revive
-- [ ] Smooth other players’ movement and start their forms at the right moment
-- [ ] Show your own hits at once; let the room owner confirm damage
-- [ ] Hand enemies to another player when the owner leaves
-- [ ] Fade friends’ effects
-- [ ] Run four bots with delay and lost messages in the automatic tests
+- [x] Bring over the relay, room codes and direct links from Aurora Wood
+- [x] Define messages: movement, form started, hit claim, hit result, enemy state, weapon swap, down and revive
+- [x] Smooth other players’ movement and start their forms at the right moment
+- [x] Show your own hits at once; let the room owner confirm damage
+- [x] Hand enemies to another player when the owner leaves
+- [x] Fade friends’ effects
+- [x] Run four bots with delay and lost messages in the automatic tests
 
 **Done when:** attacks feel instant to four players with 100 ms of simulated delay, and all four agree on which enemies are dead.
+
+Decided while building:
+
+- The game shares Aurora Wood's relay. The version text starts with `wuxia-`, so the two games never meet in a room.
+- Direct WebRTC lines are on by default and can be switched off, because friends could find out each other's internet address.
+- One game keeps the enemies (`SharedFight`). The attacker shows a hit at once and sends a claim, which the keeper settles once.
+- A keeper that leaves is replaced at once, and one that is silent for 2.5 seconds, such as a hidden browser tab, is replaced too.
+- A fallen hero is helped up in 3 seconds by a friend who stands close. When everybody is down, the fight starts again.
 
 ### Milestone 3: 内功 and mastery
 

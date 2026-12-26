@@ -6,6 +6,7 @@ render_mode unshaded, cull_disabled, depth_draw_never;
 uniform vec3 accent_colour : source_color = vec3(0.36, 0.62, 0.50);
 uniform float clock = 0.0;
 uniform float life = 0.4;
+uniform float strength = 1.0;
 
 void fragment() {
 	float age = clamp((clock - UV2.x) / life, 0.0, 1.0);
@@ -18,5 +19,5 @@ void fragment() {
 	float body = wet * smoothstep(0.0, 0.16, edge + (blot - 0.5) * 0.22);
 	float rim = smoothstep(0.62, 0.95, UV.y);
 	ALBEDO = mix(ink_colour, accent_colour, rim * 0.75 + (1.0 - wet) * 0.2);
-	ALPHA = body * (1.0 - age * age);
+	ALPHA = body * (1.0 - age * age) * strength;
 }

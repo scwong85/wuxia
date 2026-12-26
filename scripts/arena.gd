@@ -1,9 +1,10 @@
 class_name Arena
 extends Node3D
-## Milestone 1: a place to hit dummies until it feels good.
+## A place to hit dummies, alone or with up to three friends.
 ##
 ## Options (see StartOptions): auto=1 lets the hero fight by itself, attack=1 lets the dummies attack,
-## seconds=20 prints ARENA_RESULT after that long.
+## seconds=20 prints ARENA_RESULT after that long, room=123456 joins a party, host=1 opens one, players=4 waits for that many
+## before the seconds count. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
 
 const CAST: Array[Array] = [
 	["Bandit", "dummy_sabre", "", Vector3(0.0, 0, -2.6), 1.0],
@@ -21,17 +22,21 @@ var marks: InkMarks
 var camera: FightCamera
 var impact: Impact
 var hud: FightHud
+var shared: SharedFight
+var attacks: bool = false
 var tuning: TuningPanel
 var now: float = 0.0
 var ready_to_play: bool = false
 var auto_play: bool = false
 var counts: Dictionary[String, int] = {"hits": 0, "parries": 0, "breaks": 0, "finishers": 0}
-var _look: int = 0
 var _turn: int = 0
 var _next_auto: float = 0.0
 var _auto_count: int = 0
 var _stats: FrameStats = FrameStats.new(100000)
 var _seconds: float = -1.0
+var _players: int = 1
+var _fought: float = 0.0
+var _next_result: float = 0.0
 
 
 func _ready() -> void:
@@ -57,7 +62,12 @@ func _ready() -> void:
 	everyone.append(hero)
 	everyone.append_array(dummies)
 	for who: Fighter in everyone:
-		who.struck.connect(func(from: Fighter, window: Dictionary) -> void: HitResolver.resolve(from, window, from.foes))
+		# Every game settles only what its own hero does and suffers.
+		who.struck.connect(func(from: Fighter, window: Dictionary) -> void:
+			var targets: Array[Fighter] = [hero]
+			HitResolver.resolve(from, window, from.foes if from == hero else targets, shared.report))
+	shared = SharedFight.new(self)
+	add_child(shared)
 	var sound: FightSound = FightSound.new()
 	add_child(sound)
 	impact = Impact.new(marks, camera, sound, hero)
@@ -69,11 +79,12 @@ func _ready() -> void:
 	Events.hit_landed.connect(func(hit: Dictionary) -> void: counts["hits"] += int(hit["attacker"] == hero))
 	Events.parried.connect(func(hit: Dictionary) -> void: counts["parries"] += int(hit["target"] == hero))
 	Events.posture_broken.connect(func(who: Fighter) -> void: counts["breaks"] += int(who != hero))
-	Events.finished.connect(func(_hit: Dictionary) -> void: counts["finishers"] += 1)
+	Events.finished.connect(func(hit: Dictionary) -> void: counts["finishers"] += int(hit["attacker"] == hero))
 	var options: Dictionary[String, String] = StartOptions.all()
 	auto_play = options.get("auto", "0") == "1"
 	_seconds = float(options.get("seconds", "-1"))
-	set_attacks(options.get("attack", "0") == "1")
+	_players = int(options.get("players", "1"))
+	show_attacks(options.get("attack", "0") == "1")
 	_warm_up()
 
 
@@ -91,23 +102,66 @@ func _warm_up() -> void:
 	now = 10.0
 	ready_to_play = true
 	print("ARENA_READY")
+	_meet(StartOptions.all())
+
+
+func _meet(options: Dictionary[String, String]) -> void:
+	# A link must not be able to send players to a strange server.
+	if not OS.has_feature("web") or JavaScriptBridge.eval("['localhost', '127.0.0.1'].includes(location.hostname)"):
+		Party.address = options.get("relay", "")
+		Party.lag = float(options.get("lag", "0")) / 1000.0
+		Party.loss = float(options.get("loss", "0")) / 100.0
+		Party.no_direct = options.get("direct", "1") == "0"
+	Party.began.connect(func() -> void: print("PARTY_ROOM ", Party.room))
+	if options.get("host", "0") == "1":
+		Party.open_room()
+	elif options.get("room", "").is_valid_int():
+		hud.party.visible = true
+		Party.join(options["room"])
+
+
+## A friend's hero comes into the arena.
+func welcome(ally: Ally) -> void:
+	add_child(ally)
+	everyone.append(ally)
+	for dummy: Dummy in dummies:
+		dummy.foes.append(ally)
+
+
+func farewell(ally: Ally) -> void:
+	everyone.erase(ally)
+	for dummy: Dummy in dummies:
+		dummy.foes.erase(ally)
 
 
 func set_attacks(on: bool) -> void:
+	show_attacks(on)
+	shared.set_attacks(on)
+
+
+func show_attacks(on: bool) -> void:
+	attacks = on
 	for dummy: Dummy in dummies:
 		dummy.attacks = on
 
 
 func next_look() -> void:
-	_look = (_look + 1) % LOOKS.size()
-	hero.wear(LOOKS[_look])
+	Party.look = (Party.look + 1) % LOOKS.size()
+	hero.wear(LOOKS[Party.look])
+	Party.introduce()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_T:
-		tuning.visible = not tuning.visible
-		return
+	if key != null and key.pressed and not key.echo:
+		if key.physical_keycode == KEY_T:
+			tuning.visible = not tuning.visible
+			return
+		if key.physical_keycode == KEY_P:
+			hud.party.visible = not hud.party.visible
+			return
+	if event is InputEventMouseButton:
+		get_viewport().gui_release_focus()  # done typing
 	var action: String = Settings.action_of(event)
 	if action != "" and ready_to_play and not auto_play:
 		hero.press(action, now)
@@ -128,16 +182,11 @@ func _process(delta: float) -> void:
 		hero.aim = _aim()
 	# The hero goes first, so a parry pressed now meets a blow that lands in this frame.
 	hero.advance(delta, now, camera.basis.z)
-	# The dummies take turns: only one comes at a time.
-	if dummies[_turn].state != Fighter.Kind.FREE and dummies[_turn].state != Fighter.Kind.ATTACK:
-		_turn = (_turn + 1) % dummies.size()
-	for i: int in dummies.size():
-		var was: FormClock = dummies[i].form
-		dummies[i].think(delta, hero, i == _turn)
-		dummies[i].advance(delta, now, camera.basis.z)
-		if i == _turn and was != null and dummies[i].form == null:
-			_turn = (_turn + 1) % dummies.size()
+	for ally: Ally in shared.allies.values():
+		ally.advance(delta, now, camera.basis.z)
+	_move_dummies(delta)
 	_keep_apart()
+	shared.tick(delta)
 	var places: PackedVector3Array = []
 	for who: Fighter in everyone:
 		who.tick_strokes(now)
@@ -146,11 +195,56 @@ func _process(delta: float) -> void:
 	marks.tick(now)
 	impact.tick(now)
 	camera.follow(hero.position, delta)
-	if _seconds > 0.0 and now - 10.0 > _seconds:
-		_seconds = -1.0
-		var result: Dictionary = counts.duplicate()
-		result.merge({"fps": snappedf(_stats.fps(), 0.1), "worstMs": snappedf(_stats.worst(), 0.1), "problems": StyleData.problems.size()})
-		print("ARENA_RESULT ", JSON.stringify(result))
+	_report(delta)
+
+
+func _move_dummies(delta: float) -> void:
+	if not shared.keeps():
+		for dummy: Dummy in dummies:
+			dummy.advance(delta, now, camera.basis.z)
+		return
+	# The dummies take turns: only one comes at a time.
+	if dummies[_turn].state != Fighter.Kind.FREE and dummies[_turn].state != Fighter.Kind.ATTACK:
+		_turn = (_turn + 1) % dummies.size()
+	for i: int in dummies.size():
+		var was: FormClock = dummies[i].form
+		dummies[i].think(delta, _nearest(dummies[i]), i == _turn)
+		dummies[i].advance(delta, now, camera.basis.z)
+		if i == _turn and was != null and dummies[i].form == null:
+			_turn = (_turn + 1) % dummies.size()
+
+
+## The nearest hero still standing.
+func _nearest(dummy: Dummy) -> Fighter:
+	var best: Fighter = hero
+	var least: float = INF
+	for one: Fighter in dummy.foes:
+		var far: float = one.position.distance_to(dummy.position)
+		if one.alive() and far < least:
+			best = one
+			least = far
+	return best
+
+
+## Once the seconds are over the bot rests. The results that follow then stay the same, and those of friends must agree.
+func _report(delta: float) -> void:
+	if _seconds <= 0.0 or _fought == 0.0 and Party.members.size() < _players and _players > 1:
+		return
+	_fought += delta
+	if _fought < _seconds + (6.0 if _players > 1 else 0.0) or now < _next_result:
+		return
+	_next_result = now + 1.0
+	var result: Dictionary = {}
+	result.merge(counts)
+	result.merge({"fps": snappedf(_stats.fps(), 0.1), "worstMs": snappedf(_stats.worst(), 0.1), "problems": StyleData.problems.size()})
+	if Party.together():
+		var known: Array = shared.deaths.keys()
+		known.sort()
+		result.merge({"me": Party.me, "keeper": shared.keeper, "term": shared.term, "friends": Party.friends(),
+			"direct": Party.friends().filter(Party.is_direct).size(), "deaths": known,
+			"lives": dummies.map(func(dummy: Dummy) -> int: return dummy.life),
+			"alive": dummies.map(func(dummy: Dummy) -> bool: return dummy.alive())})
+	print("ARENA_RESULT ", JSON.stringify(result))
 
 
 func _keep_apart() -> void:
@@ -158,15 +252,18 @@ func _keep_apart() -> void:
 		for j: int in range(i + 1, everyone.size()):
 			var a: Fighter = everyone[i]
 			var b: Fighter = everyone[j]
-			if not a.alive() or not b.alive() or a.state == Fighter.Kind.DODGE or a.running_move().get("through", false):
+			if not a.alive() or not b.alive() or not a.mine and not b.mine or a.state == Fighter.Kind.DODGE or a.running_move().get("through", false):
 				continue
 			var gap: Vector3 = b.position - a.position
 			gap.y = 0.0
 			var close: float = Fighter.RADIUS * 1.9 - gap.length()
 			if close > 0.0:
 				var way: Vector3 = gap.normalized() if gap.length() > 0.01 else Vector3.RIGHT
-				b.position += way * close * 0.7
-				a.position -= way * close * 0.3
+				# Somebody whom another game moves stays where that game puts them.
+				if b.mine:
+					b.position += way * close * 0.7
+				if a.mine:
+					a.position -= way * close * (0.3 if b.mine else 0.7)
 
 
 func _aim() -> Vector3:
@@ -185,6 +282,13 @@ func _aim() -> Vector3:
 ## A simple bot for tests and films: it parries what comes, finishes what is broken and shows every form.
 func _fight_alone() -> void:
 	hero.wish = Vector3.ZERO
+	if _seconds > 0.0 and _fought > _seconds or not hero.alive():
+		return
+	for ally: Ally in shared.allies.values():
+		if not ally.alive() and ally.position.distance_to(hero.position) < 12.0:
+			var there: Vector3 = ally.position - hero.position
+			hero.wish = there.normalized() if there.length() > 1.2 else Vector3.ZERO
+			return
 	var near: Dummy = null
 	var least: float = INF
 	for dummy: Dummy in dummies:

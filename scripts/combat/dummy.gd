@@ -1,13 +1,20 @@
 class_name Dummy
 extends Fighter
 ## Something to practise on. It goes back to its place after a beating, and attacks slowly when told to.
+## In a party one game keeps the dummies. In the others `mine` is false: they show at once what they hit, and take
+## health, broken posture and death from the keeper.
 
 const REST: float = 1.3  ## seconds between two attacks of the same dummy
+const LATE_FINISHER: float = 0.4  ## a friend's finisher still counts this long after the posture has recovered
 
 var home: Vector3
 var attacks: bool = false
+var life: int = 0  ## counts how often it got up, so late news about an earlier life is recognised
+var guide: Guide = Guide.new()
 var _wait: float = 0.6
 var _calm: float = 0.0
+var _since_broken: float = INF
+var _wrong: float = 0.0
 
 
 func _init(kind: String, style_id: String, weapon: String, place: Vector3, size: float = 1.0) -> void:
@@ -16,6 +23,16 @@ func _init(kind: String, style_id: String, weapon: String, place: Vector3, size:
 	position = place
 	scale = Vector3.ONE * size
 	tint = Color(0.55, 0.20, 0.15)
+
+
+## Says whether this game keeps it.
+func hand_to(us: bool) -> void:
+	if mine == us:
+		return
+	mine = us
+	rises = us
+	guide.hear(position, facing(), Vector3.ZERO)
+	wish = Vector3.ZERO
 
 
 ## `may_attack` is true for one dummy at a time.
@@ -44,11 +61,72 @@ func think(delta: float, hero: Fighter, may_attack: bool) -> void:
 		face(way)
 
 
+func advance(delta: float, now: float, view: Vector3) -> void:
+	_since_broken = 0.0 if state == Kind.BROKEN else _since_broken + delta
+	_wrong += delta
+	if not mine:
+		guide.steer(self, delta)
+	super(delta, now, view)
+
+
 ## True while its attack is on the way but has not landed, for the warning over its head.
 func winding_up() -> bool:
 	return form != null and form.ms < float(form.windows[0]["from"])
 
 
-func rise() -> void:
-	super()
+func receive(attacker: Fighter, move: Dictionary, direction: Vector3) -> String:
+	var finishes: bool = move.get("finisher", false)
+	if mine:
+		if finishes and alive() and state != Kind.BROKEN and _since_broken < LATE_FINISHER:
+			break_open()
+		return super(attacker, move, direction)
+	if not alive():
+		return "miss"
+	guide.calm = 0.35
+	push = direction * float(move["knockback"]) * 6.6
+	flash_white()
+	if state == Kind.BROKEN:
+		if finishes:
+			fall()
+			return "finish"
+	else:
+		stagger(bool(move.get("heavy", false)), -direction)
+	return "hit"
+
+
+func was_parried(by: Fighter) -> bool:
+	if mine:
+		return super(by)
+	guide.calm = 0.35
+	stagger(true, by.position - position)
+	return false
+
+
+func rise(share: float = 1.0) -> void:
+	super(share)
+	life += 1
 	position = home
+	_since_broken = INF
+
+
+## What the keeper says about it. Small differences are only timing; one that lasts is put right.
+func hear(place: Vector3, heading: Vector3, pace: Vector3, their_state: Kind, their_life: int) -> void:
+	guide.hear(place, heading, pace)
+	if their_life != life:
+		rise()
+		life = their_life
+		position = place
+		if their_state == Kind.DOWN:
+			fall()
+		return
+	var same: bool = (their_state == Kind.DOWN) == (state == Kind.DOWN) and (their_state == Kind.BROKEN) == (state == Kind.BROKEN)
+	if same:
+		_wrong = 0.0
+	elif _wrong > 0.6:
+		match their_state:
+			Kind.DOWN:
+				fall()
+			Kind.BROKEN:
+				break_open()
+			_:
+				_rest()

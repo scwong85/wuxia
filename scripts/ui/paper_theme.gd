@@ -9,7 +9,7 @@ const SEAL: Color = Color(0.72, 0.25, 0.18)
 static func make(size: int = 19) -> Theme:
 	var look: Theme = Theme.new()
 	look.default_font_size = size
-	for kind: String in ["Label", "Button", "CheckButton", "OptionButton"]:
+	for kind: String in ["Label", "Button", "CheckButton", "OptionButton", "LineEdit"]:
 		for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 			look.set_color(state, kind, INK)
 	for kind: String in ["Button", "OptionButton"]:
@@ -18,8 +18,17 @@ static func make(size: int = 19) -> Theme:
 		look.set_stylebox("disabled", kind, card(0.4))
 	for state: String in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 		look.set_stylebox(state, "CheckButton", StyleBoxEmpty.new())
+	for state: String in ["normal", "focus"]:
+		look.set_stylebox(state, "LineEdit", card(1.0))
+	look.set_color("caret_color", "LineEdit", INK)
+	look.set_color("font_placeholder_color", "LineEdit", Color(INK, 0.45))
 	look.set_stylebox("panel", "PanelContainer", card(0.85))
 	return look
+
+
+static func font() -> Font:
+	var look: Theme = ThemeDB.get_project_theme()
+	return look.default_font if look != null and look.default_font != null else ThemeDB.fallback_font
 
 
 static func card(solid: float) -> StyleBoxFlat:

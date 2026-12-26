@@ -16,8 +16,14 @@ Now: **milestone 1**, an arena for hitting dummies until it feels good. [Play it
 | Dodge | Space | B |
 | Swap weapon | Tab | Y |
 | Tuning panel | T | – |
+| Play together | P | – |
 
 The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
+
+## Playing together
+
+Press P, open a room and send friends the link or the six-digit code. Up to four can play. The first try may take a minute, because the free
+server has to wake up. Everybody needs the same version of the game.
 
 ## Commands
 
@@ -27,6 +33,8 @@ The tuning panel changes a move while you play. Run from the project folder (`go
 | `tools/test.sh [name]` | Runs the tests |
 | `tools/web.sh serve` | Builds the browser version and offers it on `localhost:8060` |
 | `node tools/web_check.mjs [--scene proof]` | Opens that build in Chromium and reports errors and frame times |
+| `tools/coop_test.sh` | Four copies of the game fight over a slow, lossy line (first `npm ci` in `server/relay`) |
+| `node tools/web_coop.mjs` | Two browsers fight in one room |
 | `tools/film.sh <folder> 120 auto=1` | Records the scene as pictures, without a screen |
 
 Options go after `?` in the browser, or after `--` on the command line:
@@ -41,6 +49,8 @@ Options go after `?` in the browser, or after `--` on the command line:
 | `data` | Every move and weapon. Mistakes are shown in the arena with file and field |
 | `scripts/rules` | Combat rules without any scene, so tests can run them alone |
 | `scripts/combat` | `Fighter`, hits, soft aim, dummies. They send `Events` |
+| `scripts/net` | Rooms, relay, direct lines and `SharedFight`. `wire.gd` lists every message |
+| `server/relay` | A copy of the relay server that this game shares with Aurora Wood |
 | `scripts/view`, `scripts/ui` | Ink, camera, sound and screens. They listen to `Events` |
 
 ## Making assets

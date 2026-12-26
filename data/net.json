@@ -1,0 +1,5 @@
+{
+	"relay": "https://aurora-wood-relay.onrender.com",
+	"stun": ["stun:stun.cloudflare.com:3478"],
+	"page": "https://scwong85.github.io/wuxia/"
+}

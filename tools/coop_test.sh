@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Four copies of the game fight the same enemies through a real relay, with 100 ms of delay and 5 % lost messages, and
+# must agree on which enemies died. Rounds: relay, direct (WebRTC), keeper (the game that keeps the enemies freezes,
+# then is killed). Usage: tools/coop_test.sh [round ...]. Needs Node.js and `npm ci` in server/relay.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+work="$(mktemp -d)"
+port=$((20000 + RANDOM % 20000))
+pids=()
+trap 'kill -9 "${pids[@]}" 2>/dev/null; wait 2>/dev/null; [[ -n "${KEEP:-}" ]] && cp -r "$work" "$KEEP"; rm -rf "$work"' EXIT
+PORT=$port node server/relay/server.js >"$work/relay.log" 2>&1 &
+pids+=($!)
+
+copy() {  # round, number, options
+	"${GODOT:-godot}" --headless --max-fps 60 --quit-after 6000 -- auto=1 attack=1 players=4 seconds=22 lag=100 loss=5 \
+		relay=ws://127.0.0.1:$port "${@:3}" >"$work/$1$2.log" 2>&1 &
+	pids+=($!)
+}
+
+play() {
+	local round=$1 direct=1 count=4 room="" bad=0
+	[[ $round == direct ]] || direct=0
+	copy "$round" 1 host=1 direct=$direct
+	local keeper=$!
+	for _ in $(seq 60); do
+		room="$(sed -n 's/^PARTY_ROOM //p' "$work/${round}1.log")"
+		[[ -n $room ]] && break
+		sleep 0.25
+	done
+	for i in 2 3 4; do copy "$round" $i room="$room" direct=$direct; done
+	if [[ $round == keeper ]]; then
+		sleep 16 && kill -STOP $keeper  # like a hidden browser tab
+		sleep 6 && kill -CONT $keeper   # it comes back and has to follow
+		sleep 4 && kill -9 $keeper
+	fi
+	sleep $([[ $round == keeper ]] && echo 14 || echo 38)
+	node tools/coop_check.mjs "$round" "$work/$round"[1-4].log || bad=1
+	grep -hE "SCRIPT ERROR|signal 11" -A3 "$work/$round"*.log | head -12 | grep . && bad=1
+	return $bad
+}
+
+rounds=("$@")
+[[ $# == 0 ]] && rounds=(relay direct keeper)
+bad=0
+# One after another: twelve copies at once would starve each other of time.
+for round in "${rounds[@]}"; do play "$round" || bad=1; done
+exit $bad

@@ -4,6 +4,7 @@ extends Person
 ## Rules live in scripts/rules, hits are settled by HitResolver, and what a hit looks like is up to scripts/view.
 
 signal struck(who: Fighter, window: Dictionary)  ## a hit window is open; sent for every step it stays open
+signal acted(what: String, id: String, dash: float)  ## something the other games have to be told
 
 const Kind := FightState.Kind
 const RADIUS: float = 0.4
@@ -33,6 +34,9 @@ var foes: Array[Fighter] = []
 var tint: Color = Color(0.36, 0.62, 0.50)
 var strokes: Array[RibbonStroke] = []
 var push: Vector3 = Vector3.ZERO
+var mine: bool = true  ## false when another game moves this fighter
+var rises: bool = true  ## gets up again without help
+var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
 var _drawing: Dictionary[int, RibbonStroke] = {}
@@ -100,6 +104,7 @@ func _act(now: float) -> void:
 			_enter(Kind.PARRY)
 			face(aim)
 			play(StyleData.family(family())["parryClip"], 0.02)
+			acted.emit("parry", "", 0.0)
 		"swap":
 			swap()
 		_:
@@ -138,6 +143,7 @@ func _dodge() -> void:
 	face(_heading)
 	play("dodge", 0.03, 1.1)
 	Events.dodged.emit(self)
+	acted.emit("dodge", "", 0.0)
 
 
 func swap() -> void:
@@ -145,6 +151,7 @@ func swap() -> void:
 		return
 	_leave()
 	slot = (slot + 1) % styles.size()
+	acted.emit("swap", "", 0.0)
 	_show_weapon()
 	_enter(Kind.FREE)
 	play(stance(), 0.1)
@@ -167,7 +174,6 @@ func begin(id: String, direction: Vector3) -> bool:
 
 
 func _begin(id: String, direction: Vector3) -> void:
-	_leave()
 	var move: Dictionary = style()["moves"][id]
 	var spots: PackedVector2Array = []
 	for foe: Fighter in foes:
@@ -176,10 +182,21 @@ func _begin(id: String, direction: Vector3) -> void:
 	if direction.length_squared() < 0.0001:
 		direction = facing()
 	var choice: Dictionary = SoftAim.pick(flat(position), flat(direction), spots)
-	_heading = Vector3(choice["facing"].x, 0, choice["facing"].y)
-	form = FormClock.new(move)
+	var dash: float = float(move["dash"]["metres"])
 	if not move.get("through", false):
-		form.dash = minf(form.dash, maxf(float(choice["distance"]) - TOUCH, 0.0))
+		dash = minf(dash, maxf(float(choice["distance"]) - TOUCH, 0.0))
+	start(id, Vector3(choice["facing"].x, 0, choice["facing"].y), dash)
+	acted.emit("move", id, dash)
+
+
+## Starts a move exactly like this, without aiming.
+func start(id: String, heading: Vector3, dash: float) -> void:
+	_leave()
+	var move: Dictionary = style()["moves"][id]
+	_heading = heading
+	form = FormClock.new(move)
+	form.id = id
+	form.dash = dash
 	_enter(Kind.ATTACK)
 	face(_heading)
 	play(str(move["clip"]), BLEND, float(move["clipSpeed"]), float(move["clipFromMs"]) / 1000.0)
@@ -235,7 +252,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 			if state_ms >= FightState.BROKEN_MS:
 				_rest()
 		Kind.DOWN:
-			if state_ms >= RISE_AFTER_MS:
+			if rises and state_ms >= RISE_AFTER_MS:
 				rise()
 	tick(own)
 
@@ -303,7 +320,7 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 			if not _drawing.has(i):
 				var fresh: RibbonStroke = strokes.pop_front()
 				strokes.append(fresh)
-				fresh.start(look, tint)
+				fresh.start(look, tint, faint)
 				_drawing[i] = fresh
 			var line: PackedVector3Array = line_of(look["from"])
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
@@ -335,15 +352,13 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3) -> String:
 	push = direction * float(move["knockback"]) * 6.6
 	flash_white()
 	if was_broken and move.get("finisher", false):
-		_fall()
+		fall()
 		return "finish"
 	if health <= 0.0:
-		_fall()
+		fall()
 		return "fell"
 	if breaks:
-		_leave()
-		_enter(Kind.BROKEN)
-		play("broken", 0.05)
+		break_open()
 		return "break"
 	if not was_broken:
 		stagger(bool(move.get("heavy", false)), -direction)
@@ -356,6 +371,15 @@ func stagger(heavy: bool, towards: Vector3) -> void:
 	_hurt_ms = 540.0 if heavy else 300.0
 	face(towards)
 	play("stagger" if heavy else "hit", 0.03)
+	acted.emit("heavy" if heavy else "hurt", "", 0.0)
+
+
+## Posture is gone: wide open for a finisher.
+func break_open() -> void:
+	_leave()
+	_enter(Kind.BROKEN)
+	play("broken", 0.05)
+	acted.emit("broken", "", 0.0)
 
 
 func _counter(attacker: Fighter) -> void:
@@ -371,24 +395,25 @@ func was_parried(by: Fighter) -> bool:
 	stagger(true, by.position - position)
 	_hurt_ms = 700.0
 	if breaks:
-		_enter(Kind.BROKEN)
-		play("broken", 0.05)
+		break_open()
 	return breaks
 
 
-func _fall() -> void:
+func fall() -> void:
 	_leave()
 	_enter(Kind.DOWN)
 	play("death", 0.05, 1.4)
+	acted.emit("down", "", 0.0)
 
 
-## Back on its feet with full health.
-func rise() -> void:
-	health = most_health
+## Back on its feet, with this share of its health.
+func rise(share: float = 1.0) -> void:
+	health = most_health * share
 	posture = Posture.new(posture.most)
 	push = Vector3.ZERO
 	buffer.clear()
 	_rest()
+	acted.emit("rise", "", 0.0)
 
 
 static func flat(place: Vector3) -> Vector2:
