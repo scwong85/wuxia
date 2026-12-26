@@ -47,7 +47,7 @@ func _kinds(kind: String) -> Array:
 func _snap(term: int, number: int, state: K = K.FREE, life: int = 1, health: float = 420.0) -> Array:
 	var all: PackedFloat32Array = []
 	for dummy: Dummy in arena.dummies:
-		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life])
+		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life, 0])
 	return ["snap", term, number, false, all]
 
 
@@ -77,17 +77,17 @@ func test_the_keeper_settles_a_claim_once() -> void:
 	_sit_down(1, [])
 	assert_true(arena.shared.keeps())
 	Party._on_peer_joined(2)
-	var claim: Array = ["hit", 1, 0, foe.life, "tingyu.1", 0, Vector2(0, -1)]
+	var claim: Array = ["hit", 1, 0, foe.life, "tingyu.1", 0, Vector2(0, -1), Power.new().pack()]
 	Party._hear(2, claim)
 	var after: float = foe.health
 	assert_lt(after, foe.most_health)
 	assert_eq(_kinds("result").size(), 1)
 	Party._hear(2, claim)
 	assert_eq(foe.health, after, "the same claim again changes nothing")
-	Party._hear(2, ["hit", 2, 0, foe.life + 5, "tingyu.1", 0, Vector2(0, -1)])
+	Party._hear(2, ["hit", 2, 0, foe.life + 5, "tingyu.1", 0, Vector2(0, -1), Power.new().pack()])
 	assert_eq(foe.health, after, "nor does one about another life")
-	Party._hear(2, ["hit", 3, 0, foe.life, "../secrets.1", 0, Vector2(0, -1)])
-	Party._hear(2, ["hit", 4, 99, foe.life, "tingyu.1", 0, Vector2(0, -1)])
+	Party._hear(2, ["hit", 3, 0, foe.life, "../secrets.1", 0, Vector2(0, -1), Power.new().pack()])
+	Party._hear(2, ["hit", 4, 99, foe.life, "tingyu.1", 0, Vector2(0, -1), Power.new().pack()])
 	assert_eq(foe.health, after, "nonsense is ignored")
 
 
@@ -96,8 +96,8 @@ func test_two_finishers_kill_once() -> void:
 	Party._on_peer_joined(2)
 	Party._on_peer_joined(3)
 	foe.break_open()
-	Party._hear(2, ["hit", 1, 0, foe.life, "tingyu.finisher", 0, Vector2(0, -1)])
-	Party._hear(3, ["hit", 1, 0, foe.life, "hanyue.finisher", 0, Vector2(0, -1)])
+	Party._hear(2, ["hit", 1, 0, foe.life, "tingyu.finisher", 0, Vector2(0, -1), Power.new().pack()])
+	Party._hear(3, ["hit", 1, 0, foe.life, "hanyue.finisher", 0, Vector2(0, -1), Power.new().pack()])
 	assert_eq(_kinds("result").map(func(message: Array) -> String: return message[6]), ["finish", "late"])
 
 

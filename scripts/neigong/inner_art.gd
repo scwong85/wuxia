@@ -1,0 +1,83 @@
+class_name InnerArt
+## The one special rule of a 内功. A rule may only act at five moments, so every 内功 fits every style:
+## a form starts, a hit lands, a hit is taken, a dodge or parry works, and an enemy falls.
+## It runs only in the game of the fighter who owns it; what it does to others travels as ordinary hits.
+
+const RULES: Dictionary[String, GDScript] = {
+	"ember_burst": preload("res://scripts/neigong/ember_burst.gd"),
+	"frost_layers": preload("res://scripts/neigong/frost_layers.gd"),
+	"mountain": preload("res://scripts/neigong/mountain.gd"),
+	"afterimage": preload("res://scripts/neigong/afterimage.gd"),
+	"void_pull": preload("res://scripts/neigong/void_pull.gd"),
+}
+
+var id: String
+var who: Fighter
+var rule: Dictionary  ## the numbers of this tier
+
+
+static func of(fighter: Fighter) -> InnerArt:
+	if fighter.build.inner == "":
+		return null
+	var made: InnerArt = RULES[StyleData.inner(fighter.build.inner)["rule"]].new()
+	made.id = fighter.build.inner
+	made.who = fighter
+	made.rule = fighter.build.rule()
+	return made
+
+
+func form_started(_form: FormClock) -> void:
+	pass
+
+
+## A hit is about to land. `power` may still be changed.
+func hit_landing(_target: Fighter, _move: Dictionary, _power: Power) -> void:
+	pass
+
+
+func hit_landed(_hit: Dictionary) -> void:
+	pass
+
+
+func hit_taken(_damage: float) -> void:
+	pass
+
+
+func turned_away(_what: String) -> void:
+	pass
+
+
+func killed(_target: Fighter) -> void:
+	pass
+
+
+## True while small hits cannot interrupt the running form.
+func steady() -> bool:
+	return false
+
+
+## What the rule has saved up, 0 to 1, for the ring around its seal.
+func stored() -> float:
+	return 0.0
+
+
+## A few rules have something that happens a moment later.
+func tick(_delta: float) -> void:
+	pass
+
+
+## A hit of the rule itself, on everybody its shape touches.
+func burst(move: String, at: Vector3, facing: Vector3, share: float, except: Fighter = null) -> void:
+	var shape: Dictionary = StyleData.find_move("%s.%s" % [id, move])["shape"]
+	for foe: Fighter in who.foes.duplicate():
+		if foe != except and foe.alive() and HitShapes.touches(shape, Fighter.flat(at), Fighter.flat(facing), Fighter.flat(foe.position), Fighter.RADIUS):
+			var away: Vector3 = foe.position - at
+			away.y = 0.0
+			strike(move, foe, away.normalized() if away.length() > 0.05 else facing, share)
+
+
+func strike(move: String, target: Fighter, direction: Vector3, share: float) -> void:
+	var power: Power = who.build.power(who.style()["id"])
+	power.damage *= share
+	power.posture *= share
+	HitResolver.extra(who, target, "%s.%s" % [id, move], direction, power)

@@ -38,6 +38,32 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	return found
 
 
+const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void"]
+
+
+static func inners(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for id: String in data:
+		var one: Dictionary = _object(data[id])
+		for field: String in ["name", "about", "ink", "school", "passiveText"]:
+			if not one.get(field) is String:
+				say.call("%s.%s" % [id, field], "must be a text")
+		if not SPREADS.has(str(one.get("spread"))):
+			say.call(id + ".spread", "must be one of %s" % ", ".join(SPREADS))
+		if not InnerArt.RULES.has(str(one.get("rule"))):
+			say.call(id + ".rule", "must be one of %s" % ", ".join(InnerArt.RULES.keys()))
+		if not one.get("tiers") is Array or one["tiers"].size() != 4:
+			say.call(id + ".tiers", "needs four entries")
+		for move: String in _object(one.get("moves")):
+			var here: String = "%s.moves.%s." % [id, move]
+			_numbers(here, one["moves"][move], ["damage", "posture", "knockback"], say)
+			var shape: Dictionary = _object(one["moves"][move].get("shape"))
+			if not SHAPES.has(str(shape.get("type"))):
+				say.call(here + "shape.type", "must be one of %s" % ", ".join(SHAPES.keys()))
+	return found
+
+
 static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: Callable) -> void:
 	var before: int = 0
 	for field: String in NUMBERS:

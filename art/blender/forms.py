@@ -15,8 +15,9 @@ LEFT_LUNGE = dict(fr=(0.16, -0.56, 0.16), fl=(-0.10, 0.52), toes=(-28, 0), heels
 
 
 def key(rig, base, hips=(0, 0, 0.84), yaw=0, lean=0, twist=0, right=None, left=None, blade=None,
-        fr=(0.14, -0.26), fl=(-0.12, 0.26), toes=(-45, 0), heels=(0, 0), spin=0, nod=0):
-    """right and left are (upper arm, forearm) directions. `spin` turns the whole body at the end."""
+        fr=(0.14, -0.26), fl=(-0.12, 0.26), toes=(-45, 0), heels=(0, 0), spin=0, nod=0, grip=None, other=None):
+    """right and left are (upper arm, forearm) directions. `spin` turns the whole body at the end.
+    `grip` is where the right hand goes instead. `other` puts the left hand that far along the weapon."""
     pose = Pose(rig, base)
     pose.hips(at(*hips), yaw=yaw, lean=lean)
     pose.turn("DEF-spine.001", yaw=twist * 0.5, lean=lean * 0.35)
@@ -30,8 +31,12 @@ def key(rig, base, hips=(0, 0, 0.84), yaw=0, lean=0, twist=0, right=None, left=N
             pose.aim("DEF-upper_arm" + side, at(*arm[0]))
             pose.aim("DEF-forearm" + side, at(*arm[1]))
             pose.aim("DEF-hand" + side, at(*arm[1]))
+    if grip:
+        pose.reach(".R", at(*grip))
     if blade:
         pose.aim_weapon(at(*blade))
+    if other is not None:
+        pose.reach(".L", pose.head("weapon.R") + at(*blade).normalized() * other)
     if spin:
         bone = rig.pose.bones["DEF-hips"]
         bone.matrix = Matrix.Rotation(math.radians(spin), 4, "Z") @ bone.matrix
@@ -170,6 +175,84 @@ def fist_clips(rig, plain):
     write_action(rig, "fist_parry", [(0, fist_ready, "SNAP"), (35, ward, "EASE"), (200, ward, "EASE"), (400, fist_ready, "EASE")])
 
 
+def way(azimuth, height=0.0):
+    """A direction: 0 is ahead, 90 to the right, -90 to the left."""
+    a = math.radians(azimuth)
+    return (math.sin(a), math.cos(a), height)
+
+
+def swing(k, azimuth, height=0.0, lag=0.0, low=0.76, ahead=0.0, lean=8, spin=0, feet=None, arm=0.0, **more):
+    """The body behind a one-handed cut whose blade points to `azimuth`. Hips, chest and the free hand go along.
+    `lag` lets the blade trail behind the hand, `arm` raises the hand above the blade."""
+    reach = max(-125, min(125, azimuth - lag))
+    feet = feet or dict(fr=(0.13, 0.36), fl=(-0.15, -0.34), toes=(0, 28), heels=(0, 14))
+    pose = dict(hips=(0, ahead, low), yaw=-reach * 0.22, twist=-reach * 0.30, lean=lean, spin=spin,
+                right=(way(reach * 0.75 + 8, height * 0.6 + arm - 0.15), way(reach * 0.95, height * 0.8 + arm * 0.5)), blade=way(azimuth, height),
+                left=(way(-reach * 0.4 - 100, 0.05), way(-reach * 0.4 - 80, 0.35)))
+    return k(**{**pose, **feet, **more})
+
+
+def cloud_clips(rig, ready):
+    """裁云剑法: wide, round cuts that never stop at the end but roll into the next."""
+    k = lambda **a: key(rig, ready, **a)
+    fingers = ((-0.25, 0.92, 0.10), (0.05, 0.95, 0.30))
+    low = dict(right=((0.70, -0.45, -0.55), (0.75, -0.35, -0.25)), blade=(0.45, -0.75, -0.30), left=fingers)
+    idle = k(hips=(0, -0.04, 0.77), yaw=-26, lean=4, fr=(0.18, -0.32), fl=(-0.10, 0.34), toes=(-60, 0), **low)
+    breath = k(hips=(0, -0.04, 0.755), yaw=-29, lean=5, fr=(0.18, -0.32), fl=(-0.10, 0.34), toes=(-60, 0),
+               right=((0.72, -0.45, -0.50), (0.78, -0.35, -0.18)), blade=(0.48, -0.75, -0.20), left=fingers)
+    write_action(rig, "cloud_idle", [(0, idle, "EASE"), (950, breath, "EASE"), (1900, idle, "EASE")])
+    s = lambda azimuth, height=0.0, **a: swing(k, azimuth, height, **a)
+    write_action(rig, "cloud_sweep", [(0, s(135, -0.35, lag=30), "SNAP"), (75, s(70, -0.10, lag=25, ahead=0.06), "SNAP"),
+                                      (120, s(-10, 0.12, lag=15, ahead=0.12, low=0.72), "SNAP"), (165, s(-100, 0.30, ahead=0.12), "EASE"),
+                                      (260, s(-135, 0.42, ahead=0.10, low=0.78), "EASE"), (560, idle, "EASE")])
+    write_action(rig, "cloud_back", [(0, s(-135, 0.42), "SNAP"), (75, s(-75, 0.30, lag=-25), "SNAP"), (120, s(10, 0.05, lag=-15, ahead=0.12, low=0.70), "SNAP"),
+                                     (170, s(105, -0.12, ahead=0.12, low=0.72), "EASE"), (270, s(135, -0.20, ahead=0.10), "EASE"), (560, idle, "EASE")])
+    turn = [(0, s(120, -0.1, lag=20), "SNAP")]
+    narrow = dict(fr=(0.15, 0.10), fl=(-0.15, -0.10), toes=(-10, 15), heels=(10, 20))
+    for i in range(1, 6):
+        turn.append((40 + i * 42, s(80, 0.10 + 0.04 * i, lag=25, spin=i * 72, feet=narrow, low=0.80), "SNAP"))
+    turn += [(300, s(-60, 0.25, spin=360, ahead=0.12, low=0.70), "EASE"), (390, s(-95, 0.30, spin=360, ahead=0.12, low=0.71), "EASE"),
+             (680, k(hips=(0, -0.04, 0.77), yaw=-26, lean=4, fr=(0.18, -0.32), fl=(-0.10, 0.34), toes=(-60, 0), spin=360, **low), "EASE")]
+    write_action(rig, "cloud_turn", turn)
+    drawn = k(hips=(0, -0.20, 0.70), yaw=-50, lean=10, twist=-30, right=((0.75, -0.65, -0.1), (0.35, -0.9, 0.1)), blade=(0.2, -1, 0.1), left=fingers,
+              fr=(0.16, -0.36), fl=(-0.10, 0.36), toes=(-60, 0))
+    write_action(rig, "cloud_line", [(0, idle, "EASE"), (90, drawn, "SNAP"), (130, s(75, 0, lag=20, ahead=0.12, low=0.64, feet=LUNGE), "SNAP"),
+                                     (165, s(0, 0, lag=10, ahead=0.20, low=0.62, feet=LUNGE), "SNAP"), (205, s(-95, 0.05, ahead=0.20, low=0.62, feet=LUNGE), "EASE"),
+                                     (330, s(-118, 0.10, ahead=0.18, low=0.64, feet=LUNGE), "EASE"), (620, idle, "EASE")])
+    crouch = k(hips=(0, -0.02, 0.58), yaw=20, lean=26, twist=20, right=((-0.25, 0.6, -0.75), (-0.5, 0.3, -0.8)), blade=(-0.6, 0.1, -0.8),
+               left=((0.2, 0.6, -0.75), (0.5, 0.4, -0.7)), fr=(0.14, 0.30), fl=(-0.16, -0.36), toes=(0, 30), heels=(0, 20))
+    parted = k(hips=(0, 0.06, 0.94), yaw=-6, lean=-12, right=((0.45, 0.35, 0.85), (0.35, 0.10, 0.95)), blade=(0.25, -0.1, 1),
+               left=((-0.5, 0.4, 0.75), (-0.4, 0.2, 0.9)), fr=(0.12, 0.16), fl=(-0.12, -0.12), toes=(0, 15), heels=(22, 26))
+    wide = k(hips=(0, 0.14, 0.66), lean=16, right=((0.95, 0.35, 0.0), (0.97, 0.2, -0.1)), blade=(0.95, 0.25, -0.35),
+             left=((-0.95, 0.35, 0.0), (-0.97, 0.2, 0.0)), **LUNGE)
+    write_action(rig, "cloud_open", [(0, idle, "EASE"), (100, crouch, "SNAP"), (170, parted, "EASE"), (300, parted, "SNAP"), (365, wide, "EASE"),
+                                     (480, wide, "EASE"), (780, idle, "EASE")])
+    roll = [(0, idle, "EASE"), (90, s(120, 0.1, lag=20), "SNAP")]
+    for i in range(1, 11):
+        roll.append((90 + i * 44, s(85 - i * 3, 0.25 - 0.05 * i, lag=30, spin=i * 72, feet=narrow, low=0.80 - 0.012 * i), "SNAP"))
+    roll += [(590, s(-40, -0.25, spin=720, ahead=0.05, low=0.64), "EASE"), (700, s(-70, -0.30, spin=720, ahead=0.05, low=0.64), "EASE"),
+             (980, k(hips=(0, -0.04, 0.77), yaw=-26, lean=4, fr=(0.18, -0.32), fl=(-0.10, 0.34), toes=(-60, 0), spin=720, **low), "EASE")]
+    write_action(rig, "cloud_gather", roll)
+    layers = [(0, idle, "EASE")]
+    for i in range(5):
+        side = 1 if i % 2 == 0 else -1
+        high = 0.05 + 0.10 * i
+        step = dict(fr=(0.12, 0.34 * side), fl=(-0.14, -0.34 * side), toes=(0, 20), heels=(0 if side > 0 else 20, 20 if side > 0 else 0))
+        layers += [(70 + i * 105, s(110 * side, high, lag=20 * side, feet=step), "SNAP"), (105 + i * 105, s(0, high, feet=step, ahead=0.08, low=0.73), "SNAP")]
+    layers += [(630, s(-115, 0.55, ahead=0.12), "EASE"), (740, s(-130, 0.6, ahead=0.12), "EASE"), (1050, idle, "EASE")]
+    write_action(rig, "cloud_layers", layers)
+    still = k(hips=(0, 0, 0.90), yaw=-10, right=((0.35, 0.25, 0.90), (0.05, 0.2, 0.97)), blade=(-0.05, 0.05, 1), left=((-0.3, 0.7, 0.2), (0.35, 0.6, 0.6)),
+              fr=(0.10, 0.02), fl=(-0.10, 0.0), toes=(-15, 10))
+    moon = [(0, idle, "EASE"), (220, still, "EASE"), (470, still, "SNAP")]
+    for i in range(1, 9):
+        moon.append((470 + i * 34, s(90, 0.0 + 0.03 * i, lag=15, spin=i * 90, feet=narrow, low=0.74), "SNAP"))
+    after = k(hips=(0, 0.05, 0.72), yaw=-20, lean=6, right=((0.9, -0.1, -0.2), (0.85, -0.3, -0.25)), blade=(0.7, -0.6, -0.35), left=fingers, spin=720,
+              fr=(0.16, -0.36), fl=(-0.12, 0.38), toes=(-50, 0))
+    moon += [(790, after, "EASE"), (1200, after, "EASE"),
+             (1500, k(hips=(0, -0.04, 0.77), yaw=-26, lean=4, fr=(0.18, -0.32), fl=(-0.10, 0.34), toes=(-60, 0), spin=720, **low), "EASE")]
+    write_action(rig, "cloud_moon", moon)
+
+
 def body_clips(rig, ready):
     k = lambda **a: key(rig, ready, **a)
     trail = dict(right=((0.35, -0.85, -0.25), (0.15, -0.95, 0.0)), left=((-0.35, -0.85, -0.25), (-0.15, -0.95, 0.1)))
@@ -190,4 +273,5 @@ def build(rig, sword_idle, idle):
     ready = pose_at(rig, sword_idle, 0)
     sword_clips(rig, ready)
     fist_clips(rig, pose_at(rig, idle, 0))
+    cloud_clips(rig, ready)
     body_clips(rig, ready)

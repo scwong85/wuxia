@@ -18,7 +18,12 @@ run_one() {
 		echo "PASS $1 ($(grep -E '^Asserts' "$log" | awk '{print $2}') asserts)"
 	else
 		echo "FAIL $1"
-		grep -vE '^\* |^\s*$' "$log" | tail -"${TEST_TAIL:-45}"
+		# Script errors say more than whatever failed because of them.
+		if grep -qE "SCRIPT ERROR|Parse Error" "$log"; then
+			grep -E "SCRIPT ERROR|Parse Error" -A2 "$log" | grep -v "^--" | awk '!seen[$0]++' | head -24
+		else
+			grep -E "^- test_|Failed\]|^ +at line|Totals|^Tests|^Passing" "$log" | tail -"${TEST_TAIL:-45}"
+		fi
 		return 1
 	fi
 }

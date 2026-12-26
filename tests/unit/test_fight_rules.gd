@@ -105,9 +105,9 @@ func test_posture() -> void:
 
 
 func test_damage() -> void:
-	assert_almost_eq(Damage.health(MOVE, false), 10.0, 0.001)
-	assert_almost_eq(Damage.health(MOVE, true), 15.0, 0.001)
-	assert_eq(Damage.posture(MOVE, true), 0.0)
+	assert_almost_eq(Damage.health(MOVE, false, Power.new()), 10.0, 0.001)
+	assert_almost_eq(Damage.health(MOVE, true, Power.new()), 15.0, 0.001)
+	assert_eq(Damage.posture(MOVE, true, Power.new()), 0.0)
 
 
 func test_soft_aim() -> void:

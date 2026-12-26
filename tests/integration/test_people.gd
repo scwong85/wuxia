@@ -17,7 +17,8 @@ func test_bodies() -> void:
 		assert_lte(_triangles(person), 2000 if kind == "Bandit" else 5000)
 		assert_ne(person.skeleton.find_bone("weapon.R"), -1)
 		assert_ne(person.body.mesh.surface_get_format(0) & Mesh.ARRAY_FORMAT_COLOR, 0, "ink tones are vertex colours")
-		assert_eq(person.player.get_animation_list().size(), 27)
+		for clip: String in ["idle", "run", "hit", "stagger", "broken", "death", "dodge", "sword_idle", "cloud_idle", "fist_idle"]:
+			assert_has(person.player.get_animation_list(), clip)
 
 
 func test_the_thrust_reaches_forward_in_its_hit_window() -> void:

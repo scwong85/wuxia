@@ -11,11 +11,12 @@ var _wrong: float = 0.0
 
 
 func _init(number: int) -> void:
-	super("Hero", ["tingyu", "hanyue"])
+	super("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
 	mine = false
 	rises = false
 	faint = 0.45
-	tint = TINTS[(number - 1) % TINTS.size()]
+	own_tint = TINTS[(number - 1) % TINTS.size()]
+	tint = own_tint
 
 
 func advance(delta: float, now: float, view: Vector3) -> void:
@@ -63,6 +64,8 @@ func hear_act(what: String, id: String, place: Vector3, heading: Vector3, weapon
 			stagger(what == "heavy", heading)
 		"broken":
 			break_open()
+		"held":
+			be_held(clampi(int(id), 1, 3) as Power.Hold, clampf(dash, 0.0, 4000.0))
 		"down":
 			fall()
 		"rise":

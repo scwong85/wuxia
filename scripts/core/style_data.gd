@@ -6,6 +6,8 @@ const PATH: String = "res://data/styles/%s.json"
 static var problems: PackedStringArray = []
 static var _styles: Dictionary[String, Dictionary] = {}
 static var _weapons: Dictionary = {}
+static var _player_styles: PackedStringArray = []
+static var _inners: Dictionary = {}
 
 
 static func load_style(id: String) -> Dictionary:
@@ -16,10 +18,43 @@ static func load_style(id: String) -> Dictionary:
 	return _styles[id]
 
 
-static func family(id: String) -> Dictionary:
+static func families() -> Dictionary:
 	if _weapons.is_empty():
 		_weapons = read("res://data/weapons.json")
-	return _weapons[id]
+	return _weapons
+
+
+static func family(id: String) -> Dictionary:
+	return families()[id]
+
+
+## All 内功 by id.
+static func inners() -> Dictionary:
+	if _inners.is_empty():
+		_inners = read("res://data/neigong.json")
+		problems.append_array(DataCheck.inners("data/neigong.json", _inners))
+	return _inners
+
+
+static func inner(id: String) -> Dictionary:
+	return inners().get(id, {})
+
+
+## A move of a style ("tingyu.1") or a hit of a 内功 ("chiyao.burst"); empty when there is none.
+## Every style a player can learn, in the order of the files.
+static func player_styles() -> PackedStringArray:
+	if _player_styles.is_empty():
+		for id: String in read("res://data/progress.json")["styles"]:
+			_player_styles.append(id)
+	return _player_styles
+
+
+static func find_move(id: String) -> Dictionary:
+	var owner: String = id.get_slice(".", 0)
+	var from: Dictionary = inner(owner)
+	if from.is_empty() and FileAccess.file_exists(PATH % owner):
+		from = load_style(owner)
+	return from.get("moves", {}).get(id, {})
 
 
 static func hit_stop(move: Dictionary, family_id: String) -> float:

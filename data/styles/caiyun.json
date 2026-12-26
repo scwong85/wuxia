@@ -1,0 +1,281 @@
+{
+	"id": "caiyun",
+	"name": "裁云剑法",
+	"english": "Cloud Shears",
+	"about": "Wide, flowing arcs that carry a whole crowd along.",
+	"family": "sword",
+	"school": "qingyan",
+	"stance": "cloud_idle",
+	"brush": { "split": 0, "wash": 0.75, "bump": 0.8 },
+	"chain": ["caiyun.light1", "caiyun.light2", "caiyun.light3"],
+	"forms": ["caiyun.1", "caiyun.2", "caiyun.3", "caiyun.4", "caiyun.5"],
+	"counter": "caiyun.counter",
+	"finisher": "caiyun.finisher",
+	"moves": {
+		"caiyun.light1": {
+			"name": "推云",
+			"clip": "cloud_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[88, 185]],
+			"dodgeFromMs": 190,
+			"cancelFromMs": 265,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 200 },
+			"damage": 0.65,
+			"posture": 8,
+			"qi": 0,
+			"knockback": 0.9,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 150 },
+			"strokes": [{ "ms": [70, 215], "kind": "cut", "from": "weapon", "width": 1.25, "life": 0.65 }]
+		},
+		"caiyun.light2": {
+			"name": "拂袖",
+			"clip": "cloud_back",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[88, 185]],
+			"dodgeFromMs": 190,
+			"cancelFromMs": 265,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 200 },
+			"damage": 0.65,
+			"posture": 8,
+			"qi": 0,
+			"knockback": 0.9,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 150 },
+			"strokes": [{ "ms": [70, 220], "kind": "cut", "from": "weapon", "width": 1.25, "life": 0.65 }]
+		},
+		"caiyun.light3": {
+			"name": "回云",
+			"clip": "cloud_turn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 680,
+			"hitWindowsMs": [[95, 290]],
+			"dodgeFromMs": 300,
+			"cancelFromMs": 390,
+			"shape": { "type": "circle", "radius": 2.7, "ahead": 0 },
+			"damage": 1,
+			"posture": 14,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 1, "fromMs": 40, "toMs": 260 },
+			"strokes": [{ "ms": [60, 320], "kind": "cut", "from": "weapon", "width": 1.35, "life": 0.7 }]
+		},
+		"caiyun.1": {
+			"name": "裁云一线",
+			"clip": "cloud_line",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 330,
+			"shape": { "type": "arc", "radius": 3.6, "degrees": 170 },
+			"damage": 1.3,
+			"posture": 18,
+			"qi": 10,
+			"knockback": 1.6,
+			"dash": { "metres": 2.2, "fromMs": 80, "toMs": 190 },
+			"strokes": [
+				{
+					"ms": [95, 235],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.8,
+					"reach": 0.9
+				}
+			],
+			"heavy": true
+		},
+		"caiyun.2": {
+			"name": "云开半山",
+			"clip": "cloud_open",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 780,
+			"hitWindowsMs": [[108, 175], [305, 370]],
+			"dodgeFromMs": 380,
+			"cancelFromMs": 480,
+			"shape": { "type": "arc", "radius": 3, "degrees": 130 },
+			"damage": 0.9,
+			"posture": 16,
+			"qi": 14,
+			"knockback": 0.4,
+			"dash": { "metres": 1, "fromMs": 60, "toMs": 350 },
+			"strokes": [
+				{
+					"ms": [100, 185],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.8,
+					"reach": 0.4
+				},
+				{
+					"ms": [298, 380],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.8,
+					"reach": 0.4
+				}
+			],
+			"final": { "damage": 1.3, "posture": 22, "knockback": 2.8, "heavy": true }
+		},
+		"caiyun.3": {
+			"name": "卷云归岫",
+			"clip": "cloud_gather",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 980,
+			"hitWindowsMs": [[110, 220], [240, 350], [370, 480], [500, 600]],
+			"dodgeFromMs": 610,
+			"cancelFromMs": 720,
+			"shape": { "type": "circle", "radius": 3.6, "ahead": 0 },
+			"damage": 0.45,
+			"posture": 6,
+			"qi": 16,
+			"knockback": 0.1,
+			"dash": { "metres": 0.2, "fromMs": 60, "toMs": 500 },
+			"strokes": [
+				{
+					"ms": [90, 340],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.5,
+					"life": 0.75,
+					"reach": 0.9
+				},
+				{
+					"ms": [340, 610],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.8,
+					"reach": 0.4
+				}
+			],
+			"pull": 1.3,
+			"final": { "damage": 1.1, "posture": 16, "knockback": 0.6, "heavy": true }
+		},
+		"caiyun.4": {
+			"name": "叠云千重",
+			"clip": "cloud_layers",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1050,
+			"hitWindowsMs": [[72, 118], [178, 224], [283, 329], [388, 434], [493, 560]],
+			"dodgeFromMs": 650,
+			"cancelFromMs": 760,
+			"shape": { "type": "arc", "radius": 3.1, "degrees": 210 },
+			"damage": 0.5,
+			"posture": 8,
+			"qi": 20,
+			"knockback": 0.5,
+			"dash": { "metres": 2.6, "fromMs": 60, "toMs": 560 },
+			"strokes": [
+				{ "ms": [66, 122], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.8 },
+				{ "ms": [170, 228], "kind": "cut", "from": "weapon", "width": 1.2, "life": 0.8 },
+				{ "ms": [276, 332], "kind": "cut", "from": "weapon", "width": 1.3, "life": 0.8 },
+				{ "ms": [380, 438], "kind": "cut", "from": "weapon", "width": 1.4, "life": 0.8 },
+				{
+					"ms": [486, 580],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 0.9,
+					"reach": 0.4
+				}
+			],
+			"final": { "damage": 1.4, "posture": 20, "knockback": 3, "heavy": true }
+		},
+		"caiyun.5": {
+			"name": "云散月明",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[500, 600], [620, 740]],
+			"dodgeFromMs": 820,
+			"cancelFromMs": 980,
+			"shape": { "type": "circle", "radius": 5.2, "ahead": 0 },
+			"damage": 1.4,
+			"posture": 24,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.4,
+					"life": 1.3,
+					"reach": 2.2
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 1.4
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true }
+		},
+		"caiyun.counter": {
+			"name": "送客",
+			"clip": "cloud_back",
+			"clipFromMs": 55,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[40, 140]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 230,
+			"shape": { "type": "arc", "radius": 2.9, "degrees": 240 },
+			"damage": 1.1,
+			"posture": 26,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 0.4, "fromMs": 10, "toMs": 90 },
+			"strokes": [{ "ms": [20, 175], "kind": "cut", "from": "weapon", "width": 1.3, "life": 0.7 }],
+			"heavy": true
+		},
+		"caiyun.finisher": {
+			"name": "月落",
+			"clip": "cloud_line",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 820,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 460,
+			"cancelFromMs": 560,
+			"shape": { "type": "arc", "radius": 3.4, "degrees": 120 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 1.8, "fromMs": 80, "toMs": 190 },
+			"strokes": [
+				{
+					"ms": [95, 235],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 1.1,
+					"reach": 0.8
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 190,
+			"finisher": true,
+			"shock": 1.4
+		}
+	}
+}

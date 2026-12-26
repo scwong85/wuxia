@@ -171,6 +171,22 @@ class Pose:
         foot.matrix = Matrix.LocRotScale(foot.matrix.translation, turned, None)
         self.update()
 
+    def reach(self, side, hand, elbow=None):
+        """Two-bone IK for an arm: put the wrist at a point, with the elbow towards `elbow`."""
+        bones = self.rig.data.bones
+        upper = (bones["DEF-forearm" + side].head_local - bones["DEF-upper_arm" + side].head_local).length
+        lower = (bones["DEF-hand" + side].head_local - bones["DEF-forearm" + side].head_local).length
+        shoulder = self.head("DEF-upper_arm" + side)
+        way = hand - shoulder
+        length = max(min(way.length, (upper + lower) * 0.995), abs(upper - lower) * 1.05)
+        way.normalize()
+        elbow = elbow or at(0.3 if side == ".R" else -0.3, -0.2, -1)
+        along = (upper**2 - lower**2 + length**2) / (2 * length)
+        side_way = (elbow - way * elbow.dot(way)).normalized()
+        joint = shoulder + way * along + side_way * math.sqrt(max(upper**2 - along**2, 0))
+        self.aim("DEF-upper_arm" + side, joint - shoulder)
+        self.aim("DEF-forearm" + side, shoulder + way * length - self.head("DEF-forearm" + side))
+
     def done(self):
         return {b.name: b.matrix_basis.copy() for b in self.rig.pose.bones}
 

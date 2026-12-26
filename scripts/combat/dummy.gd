@@ -74,22 +74,23 @@ func winding_up() -> bool:
 	return form != null and form.ms < float(form.windows[0]["from"])
 
 
-func receive(attacker: Fighter, move: Dictionary, direction: Vector3) -> String:
+func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power = Power.new()) -> String:
 	var finishes: bool = move.get("finisher", false)
 	if mine:
 		if finishes and alive() and state != Kind.BROKEN and _since_broken < LATE_FINISHER:
 			break_open()
-		return super(attacker, move, direction)
+		return super(attacker, move, direction, power)
 	if not alive():
 		return "miss"
 	guide.calm = 0.35
-	push = direction * float(move["knockback"]) * 6.6
-	flash_white()
+	_feel(attacker, move, direction, power)
 	if state == Kind.BROKEN:
 		if finishes:
 			fall()
 			return "finish"
-	else:
+	elif power.hold != Power.Hold.NONE:
+		be_held(power.hold, power.hold_ms * (1.0 - resist))
+	elif move.get("heavy", false) or state != Kind.HELD and not steady():
 		stagger(bool(move.get("heavy", false)), -direction)
 	return "hit"
 
@@ -119,8 +120,7 @@ func hear(place: Vector3, heading: Vector3, pace: Vector3, their_state: Kind, th
 		if their_state == Kind.DOWN:
 			fall()
 		return
-	var same: bool = (their_state == Kind.DOWN) == (state == Kind.DOWN) and (their_state == Kind.BROKEN) == (state == Kind.BROKEN)
-	if same:
+	if their_state == state or not _lasting(their_state) and not _lasting(state):
 		_wrong = 0.0
 	elif _wrong > 0.6:
 		match their_state:
@@ -128,5 +128,11 @@ func hear(place: Vector3, heading: Vector3, pace: Vector3, their_state: Kind, th
 				fall()
 			Kind.BROKEN:
 				break_open()
+			Kind.HELD:
+				be_held(Power.Hold.THREAD, 400.0)
 			_:
 				_rest()
+
+
+static func _lasting(kind: Kind) -> bool:
+	return kind in [Kind.DOWN, Kind.BROKEN, Kind.HELD]

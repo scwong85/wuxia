@@ -1,9 +1,12 @@
 {
 	"id": "hanyue",
 	"name": "撼岳拳",
+	"english": "Mountain Shaker",
+	"about": "Close and heavy. Breaks posture.",
 	"family": "fist",
 	"school": "zhenyue",
 	"stance": "fist_idle",
+	"brush": { "split": 0, "wash": 0, "bump": 0.25 },
 	"chain": ["hanyue.light1", "hanyue.light2", "hanyue.light3"],
 	"forms": ["hanyue.1", "hanyue.2", "hanyue.3", "hanyue.4", "hanyue.5"],
 	"counter": "hanyue.counter",

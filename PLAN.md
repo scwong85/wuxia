@@ -227,14 +227,22 @@ Decided while building:
 
 ### Milestone 3: 内功 and mastery
 
-- [ ] 真气 cost, recovery and display
-- [ ] The five rule moments, then the five 内功
-- [ ] Ink colour and spread for each 内功
-- [ ] Four mastery tiers for styles and 内功, plus lasting passives
-- [ ] 裁云剑法, with its own stance and stroke
-- [ ] A test that runs every form with every 内功 and reports extreme damage
+- [x] 真气 cost, recovery and display
+- [x] The five rule moments, then the five 内功
+- [x] Ink colour and spread for each 内功
+- [x] Four mastery tiers for styles and 内功, plus lasting passives
+- [x] 裁云剑法, with its own stance and stroke
+- [x] A test that runs every form with every 内功 and reports extreme damage
 
 **Done when:** a friend can tell the two sword styles and the active 内功 apart by sight.
+
+Decided while building:
+
+- `Build` holds everything a fighter adds to a style (内功, mastery, passives, later equipment). `Power` carries it with each hit to the game that keeps the enemies.
+- 真气: light hits give 5, a parry 12, and 5 return every second. Forms cost 10 to 20 and a 绝招 40.
+- The style sets how the brush behaves (`brush` in its file), and the 内功 sets the colour and one of five ways to spread (`shaders/ribbon.gdshader`).
+- `tools/balance.gd` prints what each form does with each 内功. A test fails when a form does more than 3 times or less than 0.3 times the usual for its price.
+- 返璞归真 waits until the story, because it needs a scene of its own.
 
 ### Milestone 4: all six weapon families
 

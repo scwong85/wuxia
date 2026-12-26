@@ -2,8 +2,7 @@ class_name HitResolver
 ## Settles an open hit window: who is touched, what it does and who hears about it.
 
 
-## `report(hit)` hears of every hit and parry, so the other games can be told.
-static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighter], report: Callable = Callable()) -> void:
+static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighter]) -> void:
 	var move: Dictionary = window["move"]
 	var facing: Vector3 = attacker.facing()
 	var id: String = attacker.form.id if attacker.form != null else ""
@@ -16,27 +15,69 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 		away.y = 0.0
 		away = (away.normalized() * 0.6 + facing).normalized()
 		var last: bool = attacker.form == null or window == attacker.form.windows[-1]
-		var hit: Dictionary = settle(attacker, target, move, away, last)
+		var first: bool = window["touched"].is_empty()
+		var hit: Dictionary = land(attacker, target, move, away, last, id, window["index"])
 		if hit["result"] == "miss":
 			continue
 		window["touched"][target] = true
-		if hit["result"] == "dodge":
-			continue
-		hit["id"] = id
-		hit["window"] = window["index"]
-		if report.is_valid():
-			report.call(hit)
 		if hit["result"] == "parry":
 			return
+		if hit["result"] != "dodge" and first and float(move["qi"]) == 0.0:
+			attacker.gain_qi(Fighter.QI_LIGHT)
+
+
+## A hit by the attacker's own form or missile: its build and its 内功 have a say.
+static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vector3, last: bool, id: String, window: int) -> Dictionary:
+	var power: Power = attacker.power()
+	power.pull = float(move.get("pull", 0.0))
+	power.bleed = float(move.get("bleed", 0.0)) * Damage.BASE
+	if move.has("hold"):
+		power.hold = Power.Hold[str(move["hold"]["by"]).to_upper()]
+		power.hold_ms = float(move["hold"]["ms"])
+	if attacker.art != null:
+		attacker.art.hit_landing(target, move, power)
+	var hit: Dictionary = settle(attacker, target, move, away, last, power)
+	_tell(attacker, target, hit, id, window)
+	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
+		attacker.art.hit_landed(hit)
+		_mourn(attacker, hit)
+	return hit
+
+
+## A hit that a 内功 adds. It has no say in this one, or a burst could burst again.
+static func extra(attacker: Fighter, target: Fighter, id: String, away: Vector3, power: Power) -> void:
+	var hit: Dictionary = settle(attacker, target, StyleData.find_move(id), away, false, power)
+	_tell(attacker, target, hit, id, 0)
+	_mourn(attacker, hit)
+
+
+static func _tell(attacker: Fighter, target: Fighter, hit: Dictionary, id: String, window: int) -> void:
+	if hit["result"] in ["miss", "dodge"]:
+		return
+	hit["id"] = id
+	hit["window"] = window
+	var report: Callable = attacker.report if attacker.report.is_valid() else target.report
+	if report.is_valid():
+		report.call(hit)
+
+
+static func _mourn(attacker: Fighter, hit: Dictionary) -> void:
+	if hit["result"] in ["fell", "finish"]:
+		attacker.gain_qi(attacker.build.plus("qiOnKill"))
+		if attacker.art != null:
+			attacker.art.killed(hit["target"])
 
 
 ## One touch, wherever it was seen. Returns the hit with its `result`.
-static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: Vector3, last: bool) -> Dictionary:
+static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: Vector3, last: bool, power: Power = Power.new()) -> Dictionary:
+	var was_broken: bool = target.state == Fighter.Kind.BROKEN
+	var iced: bool = target.state == Fighter.Kind.HELD and target.hold == Power.Hold.FROST
 	var hit: Dictionary = {
-		"attacker": attacker, "target": target, "move": move, "direction": away, "family": attacker.family(),
+		"attacker": attacker, "target": target, "move": move, "direction": away, "family": attacker.family(), "power": power,
 		"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, 1.15, 0), "last": last,
-		"result": target.receive(attacker, move, away),
+		"damage": Damage.health(move, was_broken, power), "result": target.receive(attacker, move, away, power),
 	}
+	hit["shattered"] = iced and hit["heavy"]
 	match hit["result"]:
 		"miss", "dodge":
 			return hit

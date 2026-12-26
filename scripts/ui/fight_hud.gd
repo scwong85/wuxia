@@ -13,6 +13,7 @@ var _side: PanelContainer
 var _forms: VBoxContainer
 var _tally: Label
 var _shown: String = ""
+var _lack: float = 0.0  ## the 真气 bar blinks for a moment when a form costs too much
 
 
 func _init(arena: Arena) -> void:
@@ -40,6 +41,11 @@ func _ready() -> void:
 	play.focus_mode = Control.FOCUS_NONE
 	play.pressed.connect(func() -> void: party.visible = not party.visible)
 	rows.add_child(play)
+	var learn: Button = Button.new()
+	learn.text = "内功 and styles (G)"
+	learn.focus_mode = Control.FOCUS_NONE
+	learn.pressed.connect(func() -> void: _arena.practice.visible = not _arena.practice.visible)
+	rows.add_child(learn)
 	_attacks = _switch(rows, "Dummies attack", _arena.set_attacks, _arena.attacks)
 	_switch(rows, "Colour", Ink.show_pigment, true)
 	var pause: Button = Button.new()
@@ -72,6 +78,11 @@ func _ready() -> void:
 		wrong.add_theme_color_override("font_color", PaperTheme.SEAL)
 		wrong.position = Vector2(24, 110)
 		add_child(wrong)
+	add_child(FormTitle.new(_arena))
+	Events.short_of_qi.connect(func(who: Fighter) -> void:
+		if who == _arena.hero:
+			_lack = 0.5
+			_arena.impact.sound.play("dry"))
 	Settings.device_changed.connect(func() -> void: _shown = "")
 
 
@@ -100,22 +111,25 @@ func _switch(parent: Node, text: String, action: Callable, on: bool) -> CheckBut
 	return made
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_lack = maxf(_lack - delta, 0.0)
 	_bars.queue_redraw()
 	_attacks.set_pressed_no_signal(_arena.attacks)
 	_side.visible = not _arena.tuning.visible
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
-	if _shown == style["id"]:
+	var showing: String = str(style["id"], _arena.hero.build.inner)
+	if _shown == showing:
 		return
-	_shown = style["id"]
+	_shown = showing
 	for old: Node in _forms.get_children():
 		old.queue_free()
 	_row(style["name"], Settings.label("swap") + " to swap", 23)
 	_row("Light chain", Settings.label("light"))
 	for i: int in style["forms"].size():
-		_row(style["moves"][style["forms"][i]]["name"], Settings.label("form_%d" % (i + 1)))
+		var move: Dictionary = style["moves"][style["forms"][i]]
+		_row("%s  %d" % [move["name"], roundi(float(move["qi"]) * _arena.hero.build.factor("qiCost"))], Settings.label("form_%d" % (i + 1)))
 	_row("Parry", Settings.label("parry"))
 	_row("Dodge", Settings.label("dodge"))
 
@@ -142,6 +156,12 @@ func _draw_bars() -> void:
 	var hero: Fighter = _arena.hero
 	_bar(Vector2(24, 24), Vector2(300, 14), hero.health / hero.most_health, PaperTheme.INK)
 	_bar(Vector2(24, 44), Vector2(220, 7), hero.posture.value / hero.posture.most, Color(0.80, 0.56, 0.20))
+	var breath: Color = Color(0.25, 0.47, 0.55) if _lack <= 0.0 or fmod(_lack, 0.2) < 0.1 else PaperTheme.SEAL
+	_bar(Vector2(24, 57), Vector2(260, 9), hero.qi / Fighter.QI, breath)
+	if hero.build.inner != "":
+		_seal(Vector2(352, 40), str(hero.build.about()["name"]).left(1), hero.build.inner_ink())
+		if hero.art.stored() > 0.0:
+			_bars.draw_arc(Vector2(352, 40), 21.0, -PI * 0.5, -PI * 0.5 + TAU * hero.art.stored(), 24, hero.tint, 4.0, true)
 	if not hero.alive() and Party.together():
 		_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.3), "You are down. A friend can stand next to you to help.", 24)
 		_help_ring(hero, _arena.shared.help)
@@ -165,6 +185,10 @@ func _draw_bars() -> void:
 			_bar(at - Vector2(32, 0), Vector2(64, 5), dummy.health / dummy.most_health, PaperTheme.INK)
 		if dummy.posture.value > 0.0:
 			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
+		for layer: int in roundi(dummy.chill):
+			_bars.draw_circle(at + Vector2(-28 + layer * 11, 18), 4.0, Color(0.20, 0.42, 0.62))
+		if dummy.state == Fighter.Kind.HELD:
+			_seal(at - Vector2(0, 24), "冰" if dummy.hold == Power.Hold.FROST else "定", Color(0.20, 0.42, 0.62))
 		if dummy.state == Fighter.Kind.BROKEN:
 			_seal(at - Vector2(0, 24), "破")
 		elif dummy.winding_up():
@@ -193,6 +217,6 @@ func _bar(at: Vector2, size: Vector2, share: float, colour: Color) -> void:
 	_bars.draw_rect(Rect2(at, Vector2(size.x * clampf(share, 0.0, 1.0), size.y)), colour)
 
 
-func _seal(at: Vector2, text: String) -> void:
-	_bars.draw_rect(Rect2(at - Vector2(15, 15), Vector2(30, 30)), PaperTheme.SEAL)
+func _seal(at: Vector2, text: String, colour: Color = PaperTheme.SEAL) -> void:
+	_bars.draw_rect(Rect2(at - Vector2(15, 15), Vector2(30, 30)), colour)
 	_bars.draw_string(PaperTheme.font(), at + Vector2(-15, 8), text, HORIZONTAL_ALIGNMENT_CENTER, 30, 22, PaperTheme.PAPER)

@@ -4,7 +4,7 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
-const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "run"]
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "run"]
 const TIP: float = 0.98  ## metres from the grip
 
 static var _clips: PackedStringArray = []
@@ -15,6 +15,7 @@ var skeleton: Skeleton3D
 var player: AnimationPlayer
 var step: float = 0.0  ## seconds between animation updates; 0 updates every frame
 var flash: float = 0.0
+var _glazed: float = 0.0
 var _waiting: float = 0.0
 var _grip: int
 
@@ -66,6 +67,13 @@ func tick(delta: float) -> void:
 	if _waiting >= step:
 		player.advance(_waiting)
 		_waiting = 0.0
+
+
+## Lays a colour over the whole body, such as frost.
+func glaze(strength: float) -> void:
+	if absf(strength - _glazed) > 0.01:
+		_glazed = strength
+		body.set_instance_shader_parameter("glaze", strength)
 
 
 func flash_white() -> void:

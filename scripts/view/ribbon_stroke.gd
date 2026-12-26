@@ -18,14 +18,20 @@ func _init() -> void:
 
 
 ## `look` is one of the "strokes" of a move.
-func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50), faint: float = 1.0) -> void:
+## `brush` is the style's own hand: split (dry hairs), wash (thin ink) and bump (cloudy edges), each 0 to 1.
+## `spread` is how the ink of the 内功 behaves, or "".
+func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50), faint: float = 1.0, brush: Dictionary = {}, spread: String = "") -> void:
 	path.clear()
 	path.width = float(look["width"]) * lerpf(0.55, 1.0, faint)
 	path.thrust = look["kind"] == "thrust"
 	_life = float(look["life"])
 	_material.set_shader_parameter("life", _life)
 	_material.set_shader_parameter("accent_colour", tint)
-	_material.set_shader_parameter("strength", faint)
+	_material.set_shader_parameter("strength", faint * (1.0 if int(look.get("layer", 0)) == 0 else 0.7))
+	for part: String in ["split", "wash", "bump"]:
+		_material.set_shader_parameter(part, float(brush.get(part, 0.0)))
+	_material.set_shader_parameter("spread", DataCheck.SPREADS.find(spread) + 1)
+	_material.set_shader_parameter("colouring", 0.85 if int(look.get("layer", 0)) > 0 else (0.42 if spread != "" else 0.0))
 	_mesh.clear_surfaces()
 	visible = true
 	ends_at = INF

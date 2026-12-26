@@ -1,7 +1,7 @@
 extends Node
 ## What happened in a fight. Combat sends these; effects, sound, camera and screens listen.
 ## A `hit` holds: attacker, target, move, at (Vector3), direction (Vector3), heavy, family, result,
-## and last (false for the early hits of a flurry).
+## last (false for the early hits of a flurry), damage, and shattered when it broke ice.
 
 signal hit_landed(hit: Dictionary)
 signal parried(hit: Dictionary)
@@ -11,3 +11,6 @@ signal felled(who: Fighter)
 signal swung(who: Fighter, move: Dictionary)
 signal dodged(who: Fighter)
 signal swapped(who: Fighter)
+signal began_form(who: Fighter, move: Dictionary)
+signal short_of_qi(who: Fighter)
+signal art_shown(who: Fighter, what: String, at: Vector3, direction: Vector3, size: float)  ## a 内功 did something

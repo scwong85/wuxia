@@ -23,6 +23,7 @@ func _ready() -> void:
 	Events.parried.connect(_on_parried)
 	Events.posture_broken.connect(_on_broken)
 	Events.finished.connect(_on_finished)
+	Events.art_shown.connect(_on_art)
 	Events.swung.connect(_on_swung)
 	Events.dodged.connect(func(who: Fighter) -> void: sound.play("dodge", _quiet(who)))
 	Events.swapped.connect(func(who: Fighter) -> void: sound.play("swap", _quiet(who)))
@@ -52,6 +53,35 @@ func _on_hit(hit: Dictionary) -> void:
 	sound.play("body_heavy" if heavy else "body", (0.0 if heavy else -4.0) + quiet)
 	if watched in [attacker, hit["target"]]:
 		camera.kick(hit["direction"], 0.75 if heavy else (0.2 if hit["last"] else 0.08))
+
+
+## What a 内功 did, each in its own way of spreading.
+func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: float) -> void:
+	var ink: Color = Color(who.tint, 1.0)
+	var wide: float = size * lerpf(0.7, 1.0, who.faint)
+	match what:
+		"burst":
+			marks.sparks(at + Vector3(0, 0.9, 0), wide, now, ink)
+			marks.stain(at, wide, now, Color(ink, 0.8), InkMarks.Mark.RING)
+			sound.play("burst", _quiet(who))
+		"frost":
+			marks.stain(at + direction * 0.3, wide, now, Color(ink, 0.85), InkMarks.Mark.FROST)
+		"shatter":
+			marks.splash(at + Vector3(0, 1.15, 0), direction, now, Color(0.75, 0.88, 0.96, 1.0), 2.2 * who.faint)
+			marks.stain(at, wide * 1.4, now, Color(ink, 0.9), InkMarks.Mark.FROST)
+			sound.play("shatter", _quiet(who))
+		"wave":
+			for i: int in 3:
+				marks.stain(at + direction * i * 1.2, wide * (0.6 + 0.25 * i), now, Color(ink, 0.7), InkMarks.Mark.RING)
+			sound.play("body_heavy", _quiet(who) - 2.0, 0.7)
+		"echo":
+			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.45 * who.faint)
+		"pull":
+			marks.gather(at, wide, now, ink)
+		"charge":
+			marks.gather(at, wide * 1.4, now, ink)
+			marks.stain(at, wide, now, Color(ink, 0.9), InkMarks.Mark.RING)
+			sound.play("charge", _quiet(who))
 
 
 func _on_parried(hit: Dictionary) -> void:

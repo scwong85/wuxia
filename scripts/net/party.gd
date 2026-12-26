@@ -21,6 +21,7 @@ var members: Dictionary[int, Dictionary] = {}  ## number -> {name, look, direct}
 var delays: Dictionary[int, int] = {}  ## number -> ms there and back
 var address: String = ""  ## a relay to use instead of the usual one
 var look: int = 0  ## this player's character
+var about_me: Dictionary = {}  ## what else the friends should know: build and styles
 var lag: float = 0.0  ## seconds that every message is held back, for tests
 var loss: float = 0.0  ## share of messages that get lost, for tests
 var no_direct: bool = false  ## for tests
@@ -171,6 +172,12 @@ static func tidy(about: Dictionary, number: int = 0) -> Dictionary:
 	if about.get("look") is int:
 		clean["look"] = clampi(about["look"], 0, 9)
 	clean["direct"] = about.get("direct") is bool and about["direct"]
+	clean["build"] = Build.from_wire(about["build"]).to_wire() if about.get("build") is Dictionary else {}
+	clean["styles"] = []
+	if about.get("styles") is Array:
+		for id: Variant in about["styles"]:
+			if id is String and StyleData.player_styles().has(id) and clean["styles"].size() < 2:
+				clean["styles"].append(id)
 	return clean
 
 

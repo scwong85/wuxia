@@ -4,7 +4,7 @@ extends Node3D
 ##
 ## Options (see StartOptions): auto=1 lets the hero fight by itself, attack=1 lets the dummies attack,
 ## seconds=20 prints ARENA_RESULT after that long, room=123456 joins a party, host=1 opens one, players=4 waits for that many
-## before the seconds count. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
+## before the seconds count. inner=chiyao, tier=0..3, style1=caiyun and style2=... choose the build. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
 
 const CAST: Array[Array] = [
 	["Bandit", "dummy_sabre", "", Vector3(0.0, 0, -2.6), 1.0],
@@ -25,6 +25,7 @@ var hud: FightHud
 var shared: SharedFight
 var attacks: bool = false
 var tuning: TuningPanel
+var practice: PracticePanel
 var now: float = 0.0
 var ready_to_play: bool = false
 var auto_play: bool = false
@@ -51,7 +52,8 @@ func _ready() -> void:
 	camera.jump_to(Vector3.ZERO)
 	marks = InkMarks.new()
 	add_child(marks)
-	hero = Fighter.new("Hero", ["tingyu", "hanyue"])
+	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
+	hero.endless_qi = false
 	add_child(hero)
 	for one: Array in CAST:
 		var dummy: Dummy = Dummy.new(one[0], one[1], one[2], one[3], one[4])
@@ -65,9 +67,11 @@ func _ready() -> void:
 		# Every game settles only what its own hero does and suffers.
 		who.struck.connect(func(from: Fighter, window: Dictionary) -> void:
 			var targets: Array[Fighter] = [hero]
-			HitResolver.resolve(from, window, from.foes if from == hero else targets, shared.report))
+			HitResolver.resolve(from, window, from.foes if from == hero else targets))
 	shared = SharedFight.new(self)
 	add_child(shared)
+	for who: Fighter in everyone:
+		who.report = shared.report
 	var sound: FightSound = FightSound.new()
 	add_child(sound)
 	impact = Impact.new(marks, camera, sound, hero)
@@ -76,11 +80,25 @@ func _ready() -> void:
 	add_child(hud)
 	tuning = TuningPanel.new(hero)
 	hud.add_child(tuning)
+	practice = PracticePanel.new(self)
+	hud.add_child(practice)
 	Events.hit_landed.connect(func(hit: Dictionary) -> void: counts["hits"] += int(hit["attacker"] == hero))
 	Events.parried.connect(func(hit: Dictionary) -> void: counts["parries"] += int(hit["target"] == hero))
 	Events.posture_broken.connect(func(who: Fighter) -> void: counts["breaks"] += int(who != hero))
 	Events.finished.connect(func(hit: Dictionary) -> void: counts["finishers"] += int(hit["attacker"] == hero))
 	var options: Dictionary[String, String] = StartOptions.all()
+	var build: Build = Build.new()
+	if StyleData.inners().has(options.get("inner", "")):
+		build.inner = options["inner"]
+	build.inner_tier = clampi(int(options.get("tier", "0")), 0, Build.TOP)
+	for id: String in StyleData.player_styles():
+		build.style_tiers[id] = build.inner_tier
+	hero.learn(build)
+	for i: int in 2:
+		var wanted: String = options.get("style%d" % (i + 1), "")
+		if StyleData.player_styles().has(wanted):
+			hero.arm(i, wanted)
+	present()
 	auto_play = options.get("auto", "0") == "1"
 	_seconds = float(options.get("seconds", "-1"))
 	_players = int(options.get("players", "1"))
@@ -145,6 +163,12 @@ func show_attacks(on: bool) -> void:
 		dummy.attacks = on
 
 
+## The hero's build or styles have changed: friends must know.
+func present() -> void:
+	Party.about_me = {"build": hero.build.to_wire(), "styles": hero.styles.map(func(style: Dictionary) -> String: return style["id"])}
+	Party.introduce()
+
+
 func next_look() -> void:
 	Party.look = (Party.look + 1) % LOOKS.size()
 	hero.wear(LOOKS[Party.look])
@@ -156,6 +180,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed and not key.echo:
 		if key.physical_keycode == KEY_T:
 			tuning.visible = not tuning.visible
+			return
+		if key.physical_keycode == KEY_G:
+			practice.visible = not practice.visible
 			return
 		if key.physical_keycode == KEY_P:
 			hud.party.visible = not hud.party.visible

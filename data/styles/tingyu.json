@@ -1,9 +1,12 @@
 {
 	"id": "tingyu",
 	"name": "听雨剑法",
+	"english": "Listening to Rain",
+	"about": "Fast and precise: many small hits and long thrusts.",
 	"family": "sword",
 	"school": "qingyan",
 	"stance": "sword_idle",
+	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
 	"chain": ["tingyu.light1", "tingyu.light2", "tingyu.light3"],
 	"forms": ["tingyu.1", "tingyu.2", "tingyu.3", "tingyu.4", "tingyu.5"],
 	"counter": "tingyu.counter",

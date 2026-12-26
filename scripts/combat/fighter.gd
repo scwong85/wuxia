@@ -4,6 +4,7 @@ extends Person
 ## Rules live in scripts/rules, hits are settled by HitResolver, and what a hit looks like is up to scripts/view.
 
 signal struck(who: Fighter, window: Dictionary)  ## a hit window is open; sent for every step it stays open
+signal showed(what: String, at: Vector3, direction: Vector3, size: float)  ## the 内功 did something to be seen
 signal acted(what: String, id: String, dash: float)  ## something the other games have to be told
 
 const Kind := FightState.Kind
@@ -15,6 +16,13 @@ const DODGE_METRES: float = 3.2
 const CHAIN_MEMORY: float = 0.55  ## seconds a light chain waits for the next press
 const RISE_AFTER_MS: float = 2300.0
 const FINISHER_REACH: float = 2.6
+const QI: float = 100.0
+const QI_BACK: float = 5.0  ## every second
+const QI_LIGHT: float = 5.0  ## for a hit that costs none
+const QI_PARRY: float = 12.0
+const CHILL_LASTS: float = 4.0
+const CHILL_SLOWS: float = 0.06  ## per layer
+const BLEED_TIME: float = 3.0
 const TOUCH: float = 1.05  ## a dash stops this far from the target it aims at
 
 var styles: Array[Dictionary] = []
@@ -30,28 +38,40 @@ var form: FormClock  ## the running move, or null
 var chain: int = 0  ## place in the light chain; it survives a weapon swap
 var aim: Vector3 = Vector3(0, 0, 1)
 var wish: Vector3 = Vector3.ZERO  ## where the player wants to walk, up to length 1
+var build: Build = Build.new()
+var art: InnerArt  ## the rule of the active 内功, only for the fighter this game decides about
+var qi: float = QI
+var endless_qi: bool = true  ## enemies never run out
+var chill: float = 0.0  ## layers of frost
+var hold: Power.Hold = Power.Hold.NONE
+var resist: float = 0.0  ## share of a hold that a strong enemy shakes off
+var bleed: float = 0.0
+var report: Callable = Callable()  ## hears of every hit, so the other games can be told
 var foes: Array[Fighter] = []
 var tint: Color = Color(0.36, 0.62, 0.50)
 var strokes: Array[RibbonStroke] = []
 var push: Vector3 = Vector3.ZERO
 var mine: bool = true  ## false when another game moves this fighter
 var rises: bool = true  ## gets up again without help
+var own_tint: Color = Color(0.36, 0.62, 0.50)  ## ink without a 内功
 var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
 var _drawing: Dictionary[int, RibbonStroke] = {}
 var _since_chain: float = INF
 var _hurt_ms: float = 0.0
+var _hold_ms: float = 0.0
+var _chill_left: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
 
 
-func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0) -> void:
+func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 8) -> void:
 	super(kind, weapon)
 	most_health = life
 	health = life
 	for id: String in style_ids:
 		styles.append(StyleData.load_style(id))
-	for i: int in 8:
+	for i: int in brushes:
 		var stroke: RibbonStroke = RibbonStroke.new()
 		strokes.append(stroke)
 		add_child(stroke)
@@ -69,6 +89,39 @@ func family() -> String:
 
 func stance() -> String:
 	return style()["stance"]
+
+
+## Takes on another build. Health and posture keep their share.
+func learn(next: Build, life: float = 0.0) -> void:
+	build = next
+	art = InnerArt.of(self) if mine else null
+	tint = build.inner_ink() if build.inner != "" else own_tint
+	if life > 0.0:
+		health = life * health / most_health
+		most_health = life
+	posture.most = 100.0 * build.factor("mostPosture")
+
+
+## Changes a weapon slot.
+func arm(place: int, style_id: String) -> void:
+	styles[place] = StyleData.load_style(style_id)
+	_leave()
+	_show_weapon()
+	_rest()
+
+
+## The place of a move among the forms, 1 to 5, or 0.
+func place_of(id: String) -> int:
+	return (style()["forms"] as Array).find(id) + 1
+
+
+func power() -> Power:
+	return build.power(style()["id"], place_of(form.id) if form != null else 0)
+
+
+func show_art(what: String, at: Vector3, direction: Vector3, size: float) -> void:
+	Events.art_shown.emit(self, what, at, direction, size)
+	showed.emit(what, at, direction, size)
 
 
 func running_move() -> Dictionary:
@@ -110,9 +163,24 @@ func _act(now: float) -> void:
 		_:
 			var forms: Array = style()["forms"]
 			var number: int = int(action.trim_prefix("form_")) - 1
-			if number < forms.size():
+			if number < forms.size() and _pay(float(style()["moves"][forms[number]]["qi"])):
 				chain = 0
 				begin(forms[number], aim)
+
+
+func _pay(cost: float) -> bool:
+	cost *= build.factor("qiCost")
+	if endless_qi:
+		return true
+	if qi < cost:
+		Events.short_of_qi.emit(self)
+		return false
+	qi -= cost
+	return true
+
+
+func gain_qi(amount: float) -> void:
+	qi = clampf(qi + amount * build.factor("qiGain"), 0.0, QI)
 
 
 func _light() -> void:
@@ -192,7 +260,7 @@ func _begin(id: String, direction: Vector3) -> void:
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = style()["moves"][id]
+	var move: Dictionary = build.tune(style()["moves"][id], style()["id"], place_of(id))
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
@@ -200,6 +268,9 @@ func start(id: String, heading: Vector3, dash: float) -> void:
 	_enter(Kind.ATTACK)
 	face(_heading)
 	play(str(move["clip"]), BLEND, float(move["clipSpeed"]), float(move["clipFromMs"]) / 1000.0)
+	Events.began_form.emit(self, move)
+	if art != null:
+		art.form_started(form)
 
 
 func _enter(next: Kind) -> void:
@@ -220,10 +291,14 @@ func _leave() -> void:
 ## `now` is the time at the end of this frame, `view` points from the scene to the camera.
 func advance(delta: float, now: float, view: Vector3) -> void:
 	_act(now)
-	var own: float = clock.take(delta)
+	_suffer(delta)
+	var own: float = clock.take(delta) * (1.0 - minf(chill * CHILL_SLOWS, 0.45))
+	if art != null:
+		art.tick(delta)
 	_safe = maxf(_safe - own, 0.0)
 	if form == null:
 		_since_chain += own
+	gain_qi(own * QI_BACK)
 	if state != Kind.BROKEN:
 		posture.recover(own)
 	# Knockback ignores hit-stop, so a struck fighter gives way at once.
@@ -251,13 +326,31 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 		Kind.BROKEN:
 			if state_ms >= FightState.BROKEN_MS:
 				_rest()
+		Kind.HELD:
+			if state_ms >= _hold_ms:
+				_rest()
+			return  # nothing about it moves
 		Kind.DOWN:
 			if rises and state_ms >= RISE_AFTER_MS:
 				rise()
 	tick(own)
 
 
+## Frost melts, and wounds go on bleeding.
+func _suffer(delta: float) -> void:
+	_chill_left -= delta
+	if chill > 0.0 and _chill_left <= 0.0:
+		chill = 0.0
+	glaze(clampf(chill * 0.12, 0.0, 0.6) if state != Kind.HELD or hold != Power.Hold.FROST else 0.9)
+	if bleed > 0.0 and alive():
+		var lost: float = minf(bleed, maxf(bleed, 6.0) * delta / BLEED_TIME)
+		bleed -= lost
+		if mine:
+			health = maxf(health - lost, 1.0)  # a wound alone never kills
+
+
 func _rest() -> void:
+	hold = Power.Hold.NONE
 	_enter(Kind.FREE)
 	play(stance(), 0.15)
 
@@ -273,7 +366,7 @@ func _walk(delta: float) -> void:
 
 
 func _attack(delta: float, now: float, view: Vector3) -> void:
-	var left: float = delta
+	var left: float = delta * build.factor("speed")
 	while left > 0.0 and form != null and state == Kind.ATTACK:
 		var part: float = minf(left, FINE_STEP) if _near_stroke(left) else left
 		left -= part
@@ -320,12 +413,12 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 			if not _drawing.has(i):
 				var fresh: RibbonStroke = strokes.pop_front()
 				strokes.append(fresh)
-				fresh.start(look, tint, faint)
+				fresh.start(look, tint, faint, style().get("brush", {}), str(build.about().get("spread", "")))
 				_drawing[i] = fresh
 			var line: PackedVector3Array = line_of(look["from"])
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
 			var beyond: Vector3 = (line[0] - line[1]).normalized() * float(look.get("reach", 0.0))
-			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time)
+			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time + float(look.get("late", 0.0)))
 		elif _drawing.has(i) and running.ms > float(look["ms"][1]):
 			_drawing[i].finish_now()
 
@@ -338,19 +431,25 @@ func tick_strokes(now: float) -> void:
 # --- Being hit. The target decides whether its own dodge or parry worked.
 
 ## Returns "miss", "dodge", "parry", "hit", "break", "finish" or "fell".
-func receive(attacker: Fighter, move: Dictionary, direction: Vector3) -> String:
+func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power = Power.new()) -> String:
 	if state == Kind.DOWN or _safe > 0.0:
 		return "miss"
-	if FightState.evades(state, state_ms):
+	if FightState.evades(state, state_ms, build.plus("dodgeWindowMs")):
+		_turned_away("dodge")
 		return "dodge"
-	if FightState.parries(state, state_ms):
+	if FightState.parries(state, state_ms, build.plus("parryWindowMs")):
+		gain_qi(QI_PARRY)
+		_turned_away("parry")
 		_counter(attacker)
 		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
-	health = maxf(health - Damage.health(move, was_broken), 0.0)
-	var breaks: bool = posture.add(Damage.posture(move, was_broken))
-	push = direction * float(move["knockback"]) * 6.6
-	flash_white()
+	var heavy: bool = move.get("heavy", false)
+	var lost: float = Damage.health(move, was_broken, power) * build.factor("harm")
+	health = maxf(health - lost, 0.0)
+	var breaks: bool = posture.add(Damage.posture(move, was_broken, power))
+	_feel(attacker, move, direction, power)
+	if art != null:
+		art.hit_taken(lost)
 	if was_broken and move.get("finisher", false):
 		fall()
 		return "finish"
@@ -360,13 +459,55 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3) -> String:
 	if breaks:
 		break_open()
 		return "break"
-	if not was_broken:
-		stagger(bool(move.get("heavy", false)), -direction)
+	if was_broken:
+		return "hit"
+	if state == Kind.HELD and not heavy:
+		return "hit"
+	if power.hold != Power.Hold.NONE:
+		be_held(power.hold, power.hold_ms * (1.0 - resist))
+	elif heavy or not steady():
+		stagger(heavy, -direction)
 	return "hit"
+
+
+func _turned_away(what: String) -> void:
+	if art != null:
+		art.turned_away(what)
+
+
+## True while small hits do not interrupt this fighter.
+func steady() -> bool:
+	return state == Kind.ATTACK and art != null and art.steady()
+
+
+## Knockback, frost, wounds and the white flash: everything a blow does besides health and posture.
+func _feel(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power) -> void:
+	push = direction * float(move["knockback"]) * power.knock * 6.6 * build.factor("pushed")
+	if power.pull > 0.0:
+		push = (attacker.position - position).normalized() * sqrt(power.pull) * 7.0 * build.factor("pushed")
+	if power.chill > 0.0:
+		chill += power.chill
+		_chill_left = CHILL_LASTS
+	bleed = maxf(bleed, power.bleed)
+	flash_white()
+
+
+## Frozen, tied up or struck at a pressure point: nothing moves until it wears off or a heavy hit comes.
+func be_held(by: Power.Hold, ms: float) -> void:
+	if ms < 50.0:
+		return
+	_leave()
+	hold = by
+	_hold_ms = ms
+	_enter(Kind.HELD)
+	if by == Power.Hold.FROST:
+		chill = 0.0
+	acted.emit("held", str(by), ms)
 
 
 func stagger(heavy: bool, towards: Vector3) -> void:
 	_leave()
+	hold = Power.Hold.NONE
 	_enter(Kind.HURT)
 	_hurt_ms = 540.0 if heavy else 300.0
 	face(towards)
@@ -377,6 +518,7 @@ func stagger(heavy: bool, towards: Vector3) -> void:
 ## Posture is gone: wide open for a finisher.
 func break_open() -> void:
 	_leave()
+	hold = Power.Hold.NONE
 	_enter(Kind.BROKEN)
 	play("broken", 0.05)
 	acted.emit("broken", "", 0.0)
@@ -401,6 +543,9 @@ func was_parried(by: Fighter) -> bool:
 
 func fall() -> void:
 	_leave()
+	hold = Power.Hold.NONE
+	chill = 0.0
+	bleed = 0.0
 	_enter(Kind.DOWN)
 	play("death", 0.05, 1.4)
 	acted.emit("down", "", 0.0)
@@ -411,6 +556,7 @@ func rise(share: float = 1.0) -> void:
 	health = most_health * share
 	posture = Posture.new(posture.most)
 	push = Vector3.ZERO
+	qi = maxf(qi, QI * 0.5)
 	buffer.clear()
 	_rest()
 	acted.emit("rise", "", 0.0)

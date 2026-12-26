@@ -13,7 +13,7 @@ func test_styles_have_no_mistakes() -> void:
 
 
 func test_player_styles_are_complete() -> void:
-	for id: String in ["tingyu", "hanyue"]:
+	for id: String in StyleData.player_styles():
 		var style: Dictionary = StyleData.load_style(id)
 		assert_eq(style["forms"].size(), 5)
 		assert_eq(style["chain"].size(), 3)
@@ -38,6 +38,14 @@ func test_mistakes_name_file_and_field() -> void:
 
 
 func test_data_files_are_written_the_way_the_game_saves_them() -> void:
-	for path: String in ["res://data/weapons.json", "res://data/styles/tingyu.json", "res://data/styles/hanyue.json"]:
-		var text: String = FileAccess.get_file_as_string(path)
-		assert_eq(JsonText.write(JSON.parse_string(text)), text, path)
+	for folder: String in ["res://data", "res://data/styles"]:
+		for file: String in DirAccess.get_files_at(folder):
+			if file.get_extension() == "json":
+				var text: String = FileAccess.get_file_as_string(folder.path_join(file))
+				assert_eq(JsonText.write(JSON.parse_string(text)), text, file + ": run tools/format_data.gd")
+
+
+func test_inner_arts_have_no_mistakes() -> void:
+	assert_eq(DataCheck.inners("neigong.json", StyleData.inners()), PackedStringArray())
+	assert_eq(StyleData.inners().size(), 5)
+	assert_gt(DataCheck.inners("x.json", {"a": {}}).size(), 5)

@@ -1,0 +1,130 @@
+{
+	"chiyao": {
+		"id": "chiyao",
+		"name": "赤曜诀",
+		"english": "Crimson Sun",
+		"school": "beishuo",
+		"nature": "阳",
+		"ink": "#c8382a",
+		"spread": "flame",
+		"about": "Breaks posture faster. Every third hit bursts behind the target.",
+		"modify": { "posture": 1.22 },
+		"rule": "ember_burst",
+		"tiers": [
+			{ "every": 3, "size": 1.5, "share": 0.5 },
+			{ "every": 3, "size": 1.8, "share": 0.65 },
+			{ "every": 3, "size": 2, "share": 0.8 },
+			{ "every": 3, "size": 2.4, "share": 1.05 }
+		],
+		"passive": { "posture": 0.05 },
+		"passiveText": "Posture damage +5%",
+		"moves": {
+			"chiyao.burst": {
+				"shape": { "type": "circle", "radius": 1.8, "ahead": 0 },
+				"damage": 0.6,
+				"posture": 9,
+				"knockback": 1.2
+			}
+		}
+	},
+	"hantan": {
+		"id": "hantan",
+		"name": "寒潭心法",
+		"english": "Cold Pool",
+		"school": "hanting",
+		"nature": "阴",
+		"ink": "#1f4f86",
+		"spread": "frost",
+		"about": "Hits slow and leave frost. Five layers freeze, and the next heavy hit shatters.",
+		"modify": { "speed": 0.97, "posture": 0.95 },
+		"rule": "frost_layers",
+		"tiers": [
+			{ "layers": 5, "freezeMs": 1500, "shatter": 1.6 },
+			{ "layers": 5, "freezeMs": 1900, "shatter": 1.8 },
+			{ "layers": 4, "freezeMs": 1900, "shatter": 2 },
+			{ "layers": 4, "freezeMs": 2200, "shatter": 2.2, "shatterArea": 1 }
+		],
+		"passive": { "dodgeWindowMs": 20 },
+		"passiveText": "Dodges protect 20 ms longer",
+		"moves": {
+			"hantan.shards": {
+				"shape": { "type": "circle", "radius": 2.4, "ahead": 0 },
+				"damage": 0.9,
+				"posture": 16,
+				"knockback": 1.6
+			}
+		}
+	},
+	"panyue": {
+		"id": "panyue",
+		"name": "磐岳功",
+		"english": "Bedrock",
+		"school": "zhenyue",
+		"nature": "Steady",
+		"ink": "#b07a2a",
+		"spread": "earth",
+		"about": "Slower, but small hits cannot stop your forms. Heavy hits send a shockwave.",
+		"modify": { "speed": 0.88, "damage": 1.18, "mostPosture": 1.1 },
+		"rule": "mountain",
+		"tiers": [
+			{ "size": 2, "share": 0.8 },
+			{ "size": 2.3, "share": 1 },
+			{ "size": 2.6, "share": 1.25 },
+			{ "size": 3, "share": 1.6 }
+		],
+		"passive": { "mostPosture": 0.05 },
+		"passiveText": "Maximum posture +5%",
+		"moves": {
+			"panyue.wave": {
+				"shape": { "type": "line", "length": 4.6, "width": 2.2 },
+				"damage": 0.55,
+				"posture": 18,
+				"knockback": 2.4
+			}
+		}
+	},
+	"liulan": {
+		"id": "liulan",
+		"name": "流岚诀",
+		"english": "Drifting Mist",
+		"school": "qingyan",
+		"nature": "Light",
+		"ink": "#6fb98a",
+		"spread": "wind",
+		"about": "You can move on earlier, and an afterimage repeats part of each hit.",
+		"modify": { "speed": 1.04, "cancelEarlyMs": 60, "knockback": 0.8 },
+		"rule": "afterimage",
+		"tiers": [{ "echo": 0.18 }, { "echo": 0.22 }, { "echo": 0.27 }, { "echo": 0.34 }],
+		"passive": { "leapCost": -0.2 },
+		"passiveText": "轻功 costs 20% less 真气",
+		"moves": {
+			"liulan.echo": {
+				"shape": { "type": "circle", "radius": 1, "ahead": 0 },
+				"damage": 1,
+				"posture": 3,
+				"knockback": 0.2
+			}
+		}
+	},
+	"guixu": {
+		"id": "guixu",
+		"name": "归墟诀",
+		"english": "Returning Void",
+		"school": "wudeng",
+		"nature": "Inward",
+		"ink": "#4a2a66",
+		"spread": "void",
+		"about": "Hits drag enemies closer. Damage you take charges your next form.",
+		"modify": { "damage": 1.1, "qiCost": 0.95 },
+		"rule": "void_pull",
+		"tiers": [
+			{ "pull": 0.7, "charge": 0.6 },
+			{ "pull": 0.9, "charge": 0.8 },
+			{ "pull": 1.1, "charge": 1 },
+			{ "pull": 1.3, "charge": 1.4 }
+		],
+		"passive": { "qiOnKill": 4 },
+		"passiveText": "Every kill returns 4 真气",
+		"moves": {}
+	}
+}
