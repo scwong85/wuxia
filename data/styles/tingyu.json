@@ -1,0 +1,40 @@
+{
+	"id": "tingyu",
+	"name": "听雨剑法",
+	"family": "sword",
+	"school": "qingyan",
+	"stance": "sword_idle",
+	"speed": 1.1,
+	"chain": ["tingyu.light1"],
+	"forms": ["tingyu.3"],
+	"moves": {
+		"tingyu.light1": {
+			"name": "起手",
+			"clip": "sword_slash",
+			"clipFromMs": 250,
+			"clipSpeed": 1.6,
+			"lengthMs": 520,
+			"hitWindowMs": [90, 165],
+			"strokeMs": [65, 190],
+			"cancelFromMs": 260,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 150 },
+			"dash": 0.5,
+			"knockback": 0.9,
+			"stroke": { "kind": "cut", "width": 0.85, "life": 0.42 }
+		},
+		"tingyu.3": {
+			"name": "斜风入帘",
+			"clip": "sword_dash_thrust",
+			"clipFromMs": 0,
+			"clipSpeed": 1.0,
+			"lengthMs": 520,
+			"hitWindowMs": [120, 190],
+			"strokeMs": [90, 200],
+			"cancelFromMs": 240,
+			"shape": { "type": "capsule", "length": 3.2, "radius": 0.5 },
+			"dash": 2.6,
+			"knockback": 1.6,
+			"stroke": { "kind": "thrust", "width": 0.34, "life": 0.55 }
+		}
+	}
+}

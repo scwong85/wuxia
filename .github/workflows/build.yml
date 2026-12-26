@@ -1,0 +1,91 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - run: godot --headless --import
+      - run: tools/test.sh
+
+  web:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+        with:
+          templates: "true"
+      - run: godot --headless --import
+      - run: tools/web.sh
+      - name: Check the size budget
+        run: |
+          # Hosts send these files compressed, so the budget is for what a player downloads.
+          size=0
+          for file in build/web/*; do size=$((size + $(gzip -6 -c "$file" | wc -c))); done
+          echo "Web build: $((size / 1000000)) MB to download"
+          test "$size" -lt 50000000
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The runner draws in software, so this checks for errors, not for speed.
+      - name: Open it in a browser
+        run: |
+          npm install --no-save --no-package-lock --prefix tools playwright-core@1
+          CHROME="$(command -v google-chrome)" node tools/web_check.mjs --seconds 10 --width 640 --picture build/proof.png
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wuxia-web
+          path: build
+
+  # Publishes every push to main. Does nothing until Settings > Pages is set to "GitHub Actions".
+  pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: web
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)"
+          if [ "$kind" = "workflow" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published. Set Settings > Pages > Source to GitHub Actions, then run this workflow again."
+          fi
+      - if: steps.ask.outputs.on == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: wuxia-web
+          path: build
+      - if: steps.ask.outputs.on == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - if: steps.ask.outputs.on == 'true'
+        id: deploy
+        uses: actions/deploy-pages@v4

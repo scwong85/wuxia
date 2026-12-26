@@ -1,0 +1,64 @@
+class_name RibbonStroke
+extends MeshInstance3D
+## One brush stroke. Feed it the weapon while the move is on; it then dries and fades by itself.
+
+var path: RibbonPath = RibbonPath.new()
+var ends_at: float = -1.0
+var _mesh: ImmediateMesh = ImmediateMesh.new()
+var _material: ShaderMaterial = Ink.material("ribbon").duplicate()
+var _life: float = 0.4
+
+
+func _init() -> void:
+	mesh = _mesh
+	top_level = true
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	extra_cull_margin = 4.0
+	visible = false
+
+
+## `look` is the "stroke" entry of a move.
+func start(look: Dictionary) -> void:
+	path.clear()
+	path.width = float(look["width"])
+	path.thrust = look["kind"] == "thrust"
+	_life = float(look["life"])
+	_material.set_shader_parameter("life", _life)
+	_mesh.clear_surfaces()
+	visible = true
+	ends_at = INF
+
+
+func add(tip: Vector3, grip: Vector3, time: float) -> void:
+	path.add(tip, grip, time)
+
+
+## Rebuild the mesh. Call it once per frame while the stroke grows.
+func draw(view: Vector3) -> void:
+	_mesh.clear_surfaces()
+	if path.tips.size() < 3:
+		return
+	path.build(view)
+	var length: float = maxf(path.along[-1], 0.001)
+	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, _material)
+	for i: int in path.tips.size():
+		_mesh.surface_set_uv2(Vector2(path.births[i], path.along[i] / length))
+		_mesh.surface_set_uv(Vector2(path.along[i], 1.0))
+		_mesh.surface_add_vertex(path.outer[i])
+		_mesh.surface_set_uv2(Vector2(path.births[i], path.along[i] / length))
+		_mesh.surface_set_uv(Vector2(path.along[i], 0.0))
+		_mesh.surface_add_vertex(path.inner[i])
+	_mesh.surface_end()
+
+
+func finish(time: float) -> void:
+	ends_at = time + _life
+
+
+func tick(time: float) -> void:
+	if not visible:
+		return
+	_material.set_shader_parameter("clock", time)
+	if time > ends_at:
+		visible = false
+		_mesh.clear_surfaces()

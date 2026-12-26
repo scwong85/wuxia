@@ -1,0 +1,20 @@
+class_name Ink
+## The ink materials, made once and shared.
+
+static var _materials: Dictionary[String, ShaderMaterial] = {}
+
+
+## `kind` is a file name in shaders/. "ink" comes with its outline.
+static func material(kind: String) -> ShaderMaterial:
+	if not _materials.has(kind):
+		var made: ShaderMaterial = ShaderMaterial.new()
+		made.shader = load("res://shaders/%s.gdshader" % kind)
+		made.set_shader_parameter("ink_noise", preload("res://assets/textures/ink_noise.png"))
+		_materials[kind] = made
+		if kind == "ink":
+			made.next_pass = material("outline")
+	return _materials[kind]
+
+
+static func show_outlines(on: bool) -> void:
+	material("ink").next_pass = material("outline") if on else null

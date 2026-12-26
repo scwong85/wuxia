@@ -1,0 +1,143 @@
+"""Builds assets/characters/people.glb: one skeleton, its clips, and a mesh per kind of person.
+
+Usage: python art/blender/build_characters.py   (needs `pip install bpy`, or run it with Blender's own Python)
+"""
+import sys
+from pathlib import Path
+
+import bpy
+import bmesh  # only exists once bpy is loaded
+from mathutils import Matrix
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import costume as c  # noqa: E402
+import forms  # noqa: E402
+import rig as r  # noqa: E402
+
+SOURCE = HERE.parent / "source/ual1/AnimationLibrary_Godot_Standard.gltf"
+OUT = HERE.parents[1] / "assets/characters/people.glb"
+CLIPS = {"Idle_Loop": "idle", "Sword_Idle": "sword_idle", "Jog_Fwd_Loop": "run", "Sword_Attack": "sword_slash",
+         "Hit_Chest": "hit", "Death01": "death"}
+
+
+def body_part(source, triangles, tone, robe_hem):
+    """A lighter copy of the mannequin, painted: `tone(point)` gives the ink tone.
+
+    What the robe always hides is cut away, so a thigh cannot poke through the cloth."""
+    obj = source.copy()
+    obj.data = source.data.copy()
+    bpy.context.scene.collection.objects.link(obj)
+    obj.data.calc_loop_triangles()
+    shrink = obj.modifiers.new("less", "DECIMATE")
+    shrink.ratio = triangles / len(obj.data.loop_triangles)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="less")
+    hidden = bmesh.new()
+    hidden.from_mesh(obj.data)
+    under = [f for f in hidden.faces if all(abs(v.co.x) < 0.3 and robe_hem + 0.16 < v.co.z < 1.10 for v in f.verts)]
+    bmesh.ops.delete(hidden, geom=under, context="FACES")
+    hidden.to_mesh(obj.data)
+    hidden.free()
+    obj.data.shade_smooth()
+    for name in [a.name for a in obj.data.color_attributes]:
+        obj.data.color_attributes.remove(obj.data.color_attributes[name])
+    layer = obj.data.color_attributes.new("Ink", "FLOAT_COLOR", "POINT")
+    for i, vertex in enumerate(obj.data.vertices):
+        layer.data[i].color = (tone(vertex.co), 0.0, 1.0, 1.0)
+    return obj
+
+
+def dressed(coat, trousers, skin=c.PAPER):
+    def tone(p):
+        if abs(p.x) > 0.70 or p.z > 1.53:
+            return skin
+        if p.z < 0.26:
+            return c.INK
+        return trousers if p.z < 0.95 else coat
+    return tone
+
+
+def person(name, rig, parts, material):
+    bpy.ops.object.select_all(action="DESELECT")
+    for part in parts:
+        part.select_set(True)
+        part.data.materials.clear()
+        part.data.materials.append(material)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.join()
+    obj = parts[0]
+    obj.name = obj.data.name = name
+    if name != "Sword":
+        obj.parent = rig
+        obj.modifiers.new("Rig", "ARMATURE").object = rig
+        bpy.ops.object.vertex_group_limit_total(limit=4)
+        bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+    obj.data.calc_loop_triangles()
+    print(f"{name}: {len(obj.data.loop_triangles)} triangles")
+    return obj
+
+
+def costume(build, rig, weapon=None):
+    shape = c.Shape()
+    build(shape)
+    if weapon:
+        held = c.Shape()
+        weapon(held)
+        grip = rig.data.bones[r.WEAPON].matrix_local
+        base = len(shape.points)
+        shape.points += [grip @ p for p in held.points]
+        shape.faces += [tuple(i + base for i in f) for f in held.faces]
+        shape.weights += held.weights
+        shape.paint += held.paint
+    return shape.build("part")
+
+
+def hero_clothes(s):
+    c.robe(s, c.LIGHT, 0.42, 1.0, 18)
+    c.sleeves(s, c.LIGHT, 1.15, 12, trim=(c.MID, 1.0))
+    c.collar(s, c.MID, 1.0)
+    c.sash(s, c.MID, 1.0, 18)
+    c.hair(s)
+
+
+def bandit_clothes(s):
+    c.robe(s, c.DARK, 0.62, 0.75, 10)
+    c.sleeves(s, c.DARK, 0.75, 7)
+    c.sash(s, c.INK, 0.0, 10)
+    c.straw_hat(s)
+
+
+def main():
+    rig, body = r.load(SOURCE)
+    clip = bpy.data.actions
+    r.close_hands(rig, body, clip["Sword_Idle"])
+    r.finish_skeleton(rig)
+    r.keep_actions(CLIPS)
+    forms.tingyu_3(rig, clip["Sword_Idle"])
+    for old, new in CLIPS.items():
+        clip[old].name = new
+
+    ink = bpy.data.materials.new("Ink")
+    person("Hero", rig, [body_part(body, 3600, dressed(c.LIGHT, c.DARK), 0.42), costume(hero_clothes, rig)], ink)
+    person("Bandit", rig, [body_part(body, 1300, dressed(c.DARK, c.INK, c.MID), 0.62), costume(bandit_clothes, rig, c.sabre)], ink)
+    held = c.Shape()
+    c.sword(held)
+    weapon = person("Sword", rig, [held.build("part")], ink)
+    # glTF turns Blender's Z-up into Y-up; undo that here so the blade stays on +Y in the game.
+    weapon.data.transform(Matrix.Rotation(1.5707963, 4, "X"))
+    weapon.vertex_groups.clear()
+    bpy.data.objects.remove(body)
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.export_scene.gltf(
+        filepath=str(OUT), export_format="GLB", export_animation_mode="ACTIONS", export_yup=True,
+        export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_active_vertex_color_when_no_material=True,
+        export_optimize_animation_size=True, export_optimize_animation_keep_anim_armature=False,
+        export_texcoords=False, export_materials="EXPORT", export_force_sampling=True)
+    print(f"{OUT.name}: {OUT.stat().st_size // 1024} KB, clips {sorted(a.name for a in clip)}")
+
+
+main()

@@ -1,0 +1,87 @@
+class_name Person
+extends Node3D
+## A character's body: the shared skeleton, one mesh from people.glb and its clips.
+## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
+
+const MODEL: PackedScene = preload("res://assets/characters/people.glb")
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "run"]
+const TIP: float = 0.98  ## metres from the grip
+
+var body: MeshInstance3D
+var skeleton: Skeleton3D
+var player: AnimationPlayer
+var step: float = 0.0  ## seconds between animation updates; 0 updates every frame
+var flash: float = 0.0
+var _waiting: float = 0.0
+var _grip: int
+var _tip: float = TIP
+
+
+## `kind` is a mesh in people.glb. `weapon` is another one to hold, or "" when it is part of the body.
+func _init(kind: String, weapon: String = "") -> void:
+	var model: Node = MODEL.instantiate()
+	add_child(model)
+	skeleton = model.find_children("*", "Skeleton3D")[0]
+	player = model.find_children("*", "AnimationPlayer")[0]
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	for clip: String in LOOPS:
+		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	_grip = skeleton.find_bone("weapon.R")
+	if _grip < 0:
+		_grip = skeleton.find_bone("weapon_R")
+	for found: Node in model.find_children("*", "MeshInstance3D"):
+		var piece: MeshInstance3D = found
+		if piece.name == kind:
+			body = piece
+			_paint(piece)
+		elif piece.name == weapon:
+			var hand: BoneAttachment3D = BoneAttachment3D.new()
+			skeleton.add_child(hand)
+			hand.bone_idx = _grip
+			piece.owner = null
+			piece.reparent(hand, false)
+			piece.transform = Transform3D.IDENTITY
+			_paint(piece)
+		else:
+			piece.free()
+
+
+func _paint(piece: MeshInstance3D) -> void:
+	piece.material_override = Ink.material("ink")
+	piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func play(clip: String, blend: float = 0.12, speed: float = 1.0, from: float = 0.0) -> void:
+	player.play(clip, blend, speed)
+	if from > 0.0 or not LOOPS.has(clip):
+		player.seek(from, false)
+
+
+func tick(delta: float) -> void:
+	if flash > 0.0:
+		flash = maxf(flash - delta * 9.0, 0.0)
+		body.set_instance_shader_parameter("flash", minf(flash, 1.0))
+	_waiting += delta
+	if _waiting >= step:
+		player.advance(_waiting)
+		_waiting = 0.0
+
+
+func flash_white() -> void:
+	flash = 1.35
+	body.set_instance_shader_parameter("flash", 1.0)
+
+
+## [tip, grip] of the held weapon in world space, for the pose set by the last tick().
+func weapon_line() -> PackedVector3Array:
+	var place: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(_grip)
+	return [place * Vector3(0, _tip, 0), place.origin]
+
+
+func face(direction: Vector3) -> void:
+	if direction.length_squared() > 0.0001:
+		rotation.y = atan2(direction.x, direction.z)
+
+
+func facing() -> Vector3:
+	return Vector3(sin(rotation.y), 0, cos(rotation.y))

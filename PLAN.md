@@ -167,14 +167,14 @@ Work on one milestone per branch. Merge it only when its automatic tests pass, t
 
 ### Milestone 0: browser proof
 
-- [ ] Create the Godot 4.8 project with the Compatibility renderer and threads off for web
-- [ ] Copy the test runner and automatic web build from Aurora Wood
-- [ ] Import one CC0 humanoid with idle, run and sword clips
-- [ ] Write a Blender script that adds one sword form to the same skeleton
-- [ ] Write the ink material: tone steps, paper grain and back-face outline
-- [ ] Build the ribbon stroke that follows a weapon tip
-- [ ] Add 30 animated enemies, a count slider and a frame-time display
-- [ ] Draw every effect once behind the loading screen
+- [x] Create the Godot 4.8 project with the Compatibility renderer and threads off for web
+- [x] Copy the test runner and automatic web build from Aurora Wood
+- [x] Import one CC0 humanoid with idle, run and sword clips
+- [x] Write a Blender script that adds one sword form to the same skeleton
+- [x] Write the ink material: tone steps, paper grain and back-face outline
+- [x] Build the ribbon stroke that follows a weapon tip
+- [x] Add 30 animated enemies, a count slider and a frame-time display
+- [x] Draw every effect once behind the loading screen
 
 **Done when:** the scene holds 60 fps in your PC browser, the first hit does not stutter, and it runs on one Android phone.
 
