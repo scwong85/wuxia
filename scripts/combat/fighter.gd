@@ -209,8 +209,9 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 		_since_chain += own
 	if state != Kind.BROKEN:
 		posture.recover(own)
-	position += push * own
-	push = push.move_toward(Vector3.ZERO, own * 24.0)
+	# Knockback ignores hit-stop, so a struck fighter gives way at once.
+	position += push * delta
+	push = push.move_toward(Vector3.ZERO, delta * 24.0)
 	if state == Kind.ATTACK:
 		_attack(own, now, view)
 		return

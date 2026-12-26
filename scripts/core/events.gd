@@ -1,6 +1,7 @@
 extends Node
 ## What happened in a fight. Combat sends these; effects, sound, camera and screens listen.
-## A `hit` holds: attacker, target, move, at (Vector3), direction (Vector3), heavy, family.
+## A `hit` holds: attacker, target, move, at (Vector3), direction (Vector3), heavy, family, result,
+## and last (false for the early hits of a flurry).
 
 signal hit_landed(hit: Dictionary)
 signal parried(hit: Dictionary)

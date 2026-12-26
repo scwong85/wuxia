@@ -42,15 +42,15 @@ func _on_hit(hit: Dictionary) -> void:
 	var attacker: Fighter = hit["attacker"]
 	var ink: Color = Color(attacker.tint, 0.85)
 	var spill: Callable = func() -> void: marks.splash(hit["at"], hit["direction"], now, ink, 1.7 if heavy else 1.0)
-	# A clean cut opens a moment after the blade has passed.
-	if family["splashDelayMs"] > 0.0:
+	# A heavy clean cut opens a moment after the blade has passed. Light hits answer at once.
+	if heavy and family["splashDelayMs"] > 0.0:
 		_later.append({"at": now + float(family["splashDelayMs"]) / 1000.0, "do": spill})
 	else:
 		spill.call()
 	sound.play("contact_" + family["sound"], 0.0 if heavy else -3.0, 0.9 if heavy else 1.0)
 	sound.play("body_heavy" if heavy else "body", 0.0 if heavy else -4.0)
 	if watched in [attacker, hit["target"]]:
-		camera.kick(hit["direction"], 0.75 if heavy else 0.32)
+		camera.kick(hit["direction"], 0.75 if heavy else (0.2 if hit["last"] else 0.08))
 
 
 func _on_parried(hit: Dictionary) -> void:

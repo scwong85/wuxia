@@ -201,6 +201,7 @@ Decided while building:
 - Move ids are the style and number, such as `tingyu.3`.
 - A form holds a list of hit windows. Each window hits a target once.
 - The hero carries 剑 and 拳脚.
+- After the first play test, hit-stop became softer: it eases back to full speed, light hits only drag, and the early hits of a flurry do not stop anyone. Knockback starts at once. **Hit pause** in the arena compares soft, strong and off.
 - 轻功 (Shift / A) stays unused until milestone 6.
 - Characters and bamboo are coloured with muted mineral pigments inside ink outlines. A switch in the arena goes back to pure ink. Besides the hero and bandit there are a monk, a swordswoman and a heavy bandit, all built by `art/blender/build_characters.py`.
 
@@ -330,9 +331,9 @@ These are first guesses to tune by feel in the arena.
 
 | Family | Hit-stop, light / heavy (ms) | Character of the hit |
 | --- | --- | --- |
-| 拳脚 | 35 / 90 | Fast chains; the enemy’s body snaps back |
+| 拳脚 | 30 / 80 | Fast chains; the enemy’s body snaps back |
 | 刀 | 65 / 120 | Heavy chop with a long follow-through |
-| 剑 | 50 / 100 | Clean cut; the ink line opens a moment later |
+| 剑 | 40 / 85 | Clean cut; the ink line opens a moment later |
 | 长兵器 | 70 / 130 | Wide reach; groups are thrown in the swing direction |
 | 短兵器 | 30 / 80 | Rapid stabs with a sharp final hit |
 | 暗器 | 15 / 60 | Almost no pause on throw; a crisp pop on impact |

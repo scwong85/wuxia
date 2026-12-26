@@ -60,14 +60,37 @@ func test_dash_adds_up_at_any_frame_rate() -> void:
 func test_hit_stop_slows_only_its_own_clock() -> void:
 	var stopped: FightClock = FightClock.new()
 	var other: FightClock = FightClock.new()
-	stopped.stop(50.0)
+	stopped.stop(60.0)
 	stopped.stop(30.0)
-	assert_almost_eq(stopped.take(0.05), 0.05 * FightClock.SLOW, 0.0001, "stops do not add up")
-	assert_almost_eq(stopped.take(0.02), 0.02, 0.0001)
+	var first: float = stopped.take(0.02)
+	var second: float = stopped.take(0.02)
+	var third: float = stopped.take(0.02)
+	assert_lt(first, 0.003, "it bites at once")
+	assert_true(first < second and second < third, "and lets go smoothly")
+	assert_eq(stopped.take(0.02), 0.02, "stops do not add up")
 	assert_eq(other.take(0.05), 0.05)
-	stopped.stop(10.0)
-	assert_almost_eq(stopped.take(0.03), 0.02 + 0.01 * FightClock.SLOW, 0.0001, "a stop can end inside a frame")
 	assert_eq(Engine.time_scale, 1.0)
+
+
+func test_hit_stop_is_the_same_at_any_frame_rate() -> void:
+	var totals: Array[float] = []
+	for steps: int in [1, 3, 12]:
+		var clock: FightClock = FightClock.new()
+		clock.stop(60.0, FightClock.LIGHT)
+		var total: float = 0.0
+		for i: int in steps:
+			total += clock.take(0.12 / steps)
+		totals.append(total)
+	assert_almost_eq(totals[0], totals[1], 0.0001)
+	assert_almost_eq(totals[0], totals[2], 0.0001)
+
+
+func test_hit_stop_can_be_turned_off() -> void:
+	FightClock.strength = 0.0
+	var clock: FightClock = FightClock.new()
+	clock.stop(100.0)
+	FightClock.strength = 1.0
+	assert_eq(clock.take(0.02), 0.02)
 
 
 func test_posture() -> void:

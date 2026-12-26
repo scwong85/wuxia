@@ -78,7 +78,18 @@ func test_hit_stop_holds_only_the_two_fighters() -> void:
 	assert_eq(arena.dummies[1].clock.stop_left, 0.0)
 	var before: float = hero.state_ms
 	_run(0.05)
-	assert_lt(hero.state_ms - before, 5.0)
+	assert_lt(hero.state_ms - before, 15.0)
+
+
+func test_a_flurry_flows_and_the_target_gives_way_at_once() -> void:
+	hero.press("form_4", arena.now)
+	_run(0.02)
+	while dummy.health == dummy.most_health and hero.state == K.ATTACK:
+		_run(STEP)
+	assert_eq(hero.clock.stop_left, 0.0, "an early hit does not stop the attacker")
+	var before: float = dummy.position.z
+	_run(STEP)
+	assert_gt(dummy.position.z, before)
 
 
 func test_swap_waits_for_the_cancel_time_and_the_chain_goes_on() -> void:

@@ -2,7 +2,10 @@ class_name FightHud
 extends CanvasLayer
 ## Health, posture, the forms of both weapons and the arena's switches.
 
+const PAUSES: Array[Array] = [["soft", 1.0], ["strong", 1.8], ["off", 0.0]]
+
 var _arena: Arena
+var _pause: int = 0
 var _bars: Control
 var _side: PanelContainer
 var _forms: VBoxContainer
@@ -32,6 +35,13 @@ func _ready() -> void:
 	top.add_child(rows)
 	_switch(rows, "Dummies attack", _arena.set_attacks, StartOptions.all().get("attack", "0") == "1")
 	_switch(rows, "Colour", Ink.show_pigment, true)
+	var pause: Button = Button.new()
+	pause.focus_mode = Control.FOCUS_NONE
+	pause.pressed.connect(func() -> void:
+		_pause = (_pause + 1) % PAUSES.size()
+		_show_pause(pause))
+	_show_pause(pause)
+	rows.add_child(pause)
 	var look: Button = Button.new()
 	look.text = "Change character"
 	look.focus_mode = Control.FOCUS_NONE
@@ -63,6 +73,11 @@ func _panel(corner: Control.LayoutPreset) -> PanelContainer:
 	made.grow_vertical = Control.GROW_DIRECTION_BEGIN if corner == Control.PRESET_BOTTOM_LEFT else Control.GROW_DIRECTION_END
 	made.grow_horizontal = Control.GROW_DIRECTION_BEGIN if corner == Control.PRESET_TOP_RIGHT else Control.GROW_DIRECTION_END
 	return made
+
+
+func _show_pause(button: Button) -> void:
+	button.text = "Hit pause: " + str(PAUSES[_pause][0])
+	FightClock.strength = PAUSES[_pause][1]
 
 
 func _switch(parent: Node, text: String, action: Callable, on: bool) -> void:

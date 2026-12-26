@@ -23,6 +23,7 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 		var hit: Dictionary = {
 			"attacker": attacker, "target": target, "move": move, "direction": away, "family": attacker.family(),
 			"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, 1.15, 0), "result": result,
+			"last": attacker.form == null or window == attacker.form.windows[-1],
 		}
 		if result == "parry":
 			hit["at"] = (attacker.position + target.position) * 0.5 + Vector3(0, 1.3, 0)
@@ -33,8 +34,11 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 			if broke:
 				Events.posture_broken.emit(attacker)
 			return
-		attacker.clock.stop(stop)
-		target.clock.stop(stop)
+		# The quick hits inside a flurry flow on; only its last hit bites.
+		if hit["last"]:
+			var slowest: float = FightClock.HEAVY if hit["heavy"] else FightClock.LIGHT
+			attacker.clock.stop(stop, slowest)
+			target.clock.stop(stop, slowest)
 		Events.hit_landed.emit(hit)
 		match result:
 			"break":
