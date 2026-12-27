@@ -28,6 +28,7 @@ static func make(kind: String, players: int = 1, level: int = 0) -> Foe:
 	made.name = kind.capitalize()
 	made.scale = Vector3.ONE * float(data.get("size", 1.0))
 	made.resist = float(data.get("resist", 0.0))
+	made.ward = Damage.ward_of(data.get("ward", ""))
 	made.mind = Mind.new(made)
 	var next: Build = Build.new()
 	next.extra["pushed"] = -float(data.get("weight", 0.0))
@@ -150,7 +151,7 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		if finishes and alive() and state != Kind.BROKEN and _since_broken < LATE_FINISHER:
 			break_open()
 		if _floor() > 0.0 and alive() and _safe <= 0.0 and not _slips_away() and not _answers(move):
-			var lost: float = Damage.health(move, state == Kind.BROKEN, power)
+			var lost: float = Damage.health(move, state == Kind.BROKEN, power, ward)
 			if finishes and state == Kind.BROKEN or health - lost <= _floor():
 				_feel(attacker, move, direction, power)
 				_next_phase()
@@ -191,6 +192,8 @@ func leap_to(goal: Vector3) -> void:
 
 func _begin_phase(next: Dictionary) -> void:
 	build.extra["speed"] = float(next.get("speed", 0.0))
+	if next.has("ward"):
+		ward = Damage.ward_of(next["ward"])
 	Events.phase_begun.emit(self, next)
 
 

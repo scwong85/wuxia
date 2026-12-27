@@ -84,9 +84,10 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 		return
 	_done[target] = who.form
 	var strength: float = (hit["power"] as Power).damage * float(hit["move"]["damage"])
+	var inner: float = (hit["power"] as Power).inner
 	if here.has("again"):
 		for i: int in int(here["again"]["count"]):
-			_coming.append({"in": PAUSE * (i + 1), "target": target, "way": hit["direction"], "strength": strength * float(here["again"]["share"])})
+			_coming.append({"in": PAUSE * (i + 1), "target": target, "way": hit["direction"], "strength": strength * float(here["again"]["share"]), "inner": inner})
 	if here.has("splash"):
 		var others: Array[Fighter] = _near(target.position, float(here["splash"]["radius"]))
 		if others.size() > 1:
@@ -95,7 +96,7 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 			if foe != target:
 				var over: Vector3 = foe.position - target.position
 				who.show_art("pass", target.position, over.normalized() if over.length() > 0.05 else who.facing(), minf(over.length(), 4.0))
-				_touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]))
+				_touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]), inner)
 
 
 func tick(delta: float) -> void:
@@ -105,7 +106,7 @@ func tick(delta: float) -> void:
 			_coming.erase(one)
 			if is_instance_valid(one["target"]) and one["target"].alive():
 				who.show_art("again", one["target"].position, one["way"], 1.0)
-				_touch(one["target"], one["way"], one["strength"])
+				_touch(one["target"], one["way"], one["strength"], one["inner"])
 	for field: Dictionary in _fields.duplicate():
 		field["in"] -= delta
 		if field["in"] > 0.0:
@@ -119,9 +120,9 @@ func tick(delta: float) -> void:
 		if about.get("follows", false):
 			field["at"] = who.position
 		who.show_art("fall", field["at"], Vector3.UP, float(about["radius"]))
-		var strength: float = who.build.power(who.style()["id"], "ultimate").damage * float(about["share"])
+		var power: Power = who.build.power(who.style()["id"], "ultimate")
 		for foe: Fighter in _near(field["at"], float(about["radius"])):
-			_touch(foe, foe.position - field["at"], strength, field["way"])
+			_touch(foe, foe.position - field["at"], power.damage * float(about["share"]), power.inner, field["way"])
 
 
 func going() -> bool:
@@ -136,12 +137,13 @@ func clear() -> void:
 	_row = 0
 
 
-func _touch(target: Fighter, direction: Vector3, strength: float, here: Dictionary = {}) -> void:
+func _touch(target: Fighter, direction: Vector3, strength: float, inner: float, here: Dictionary = {}) -> void:
 	if not target.alive():
 		return
 	direction.y = 0.0
 	var power: Power = Power.new()
 	power.damage = strength
+	power.inner = inner
 	power.posture = who.build.factor("posture") * strength
 	power.knock = 0.4
 	power.chill = float(here.get("chill", 0.0))

@@ -66,6 +66,7 @@ var chill: float = 0.0  ## layers of frost
 var hold: Power.Hold = Power.Hold.NONE
 var resist: float = 0.0  ## share of a hold that a strong enemy shakes off
 var bleed: float = 0.0
+var ward: Damage.Ward = Damage.Ward.NONE  ## what holds off a part of the blows; a hero has none
 var report: Callable = Callable()  ## hears of every hit, so the other games can be told
 var foes: Array[Fighter] = []
 var tint: Color = Color(0.36, 0.62, 0.50)
@@ -818,7 +819,7 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
 	var heavy: bool = move.get("heavy", false)
-	var lost: float = Damage.health(move, was_broken, power) * build.factor("harm") * (0.5 if shield > 0.0 else 1.0)
+	var lost: float = Damage.health(move, was_broken, power, ward) * build.factor("harm") * (0.5 if shield > 0.0 else 1.0)
 	health = maxf(health - lost, 0.0)
 	var breaks: bool = posture.add(Damage.posture(move, was_broken, power))
 	_feel(attacker, move, direction, power)

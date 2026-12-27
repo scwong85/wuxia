@@ -40,7 +40,12 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	if target.state == Fighter.Kind.HELD:
 		power.damage *= float(move.get("airBonus" if target.hold == Power.Hold.AIR else "heldBonus", 1.0))
 	if attacker.art != null:
+		var before: float = power.damage
 		attacker.art.hit_landing(target, move, power)
+		if power.damage > before and before > 0.0:  # what a 内功 adds is 内劲
+			var times: float = power.damage / before
+			power.damage = before
+			power.add_inner(times)
 	if attacker.way_art != null:
 		attacker.way_art.hit_landing(target, power, id)
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)
@@ -88,7 +93,8 @@ static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: V
 	var hit: Dictionary = {
 		"attacker": attacker, "target": target, "move": move, "direction": away, "family": attacker.family(), "power": power,
 		"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, 1.15, 0), "last": last,
-		"damage": Damage.health(move, was_broken, power), "result": target.receive(attacker, move, away, power),
+		"damage": Damage.health(move, was_broken, power, target.ward), "bite": 1.0 if was_broken else Damage.bite(power, target.ward),
+		"result": target.receive(attacker, move, away, power),
 	}
 	hit["shattered"] = iced and hit["heavy"]
 	match hit["result"]:

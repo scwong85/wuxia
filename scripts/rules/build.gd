@@ -84,20 +84,22 @@ func rule() -> Dictionary:
 func power(style: String, part: String = "") -> Power:
 	var made: Power = Power.new()
 	var level: int = level_of(style)
-	made.damage = DAMAGE[level] * factor("damage") * _schooled(style) * (1.0 + extra.get(part + ".damage", 0.0))
+	var kinds: Vector2 = _schooled(style)
+	made.damage = DAMAGE[level] * factor("damage") * (kinds.x + kinds.y) * (1.0 + extra.get(part + ".damage", 0.0))
+	made.inner = kinds.y / (kinds.x + kinds.y)
 	made.posture = POSTURE[level] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
 	made.knock = factor("knockback")
 	return made
 
 
-## What the attributes add for a style, by its shares of 外功 and 内劲. All shares of a hero add up, so this comes on top
+## A style's shares of 外功 and 内劲, with what the attributes add to each. All shares of a hero add up, so this comes on top
 ## of "damage" as if it stood in the same sum.
-func _schooled(style: String) -> float:
-	if style == "" or not extra.has("outer.force") and not extra.has("outer.agility") and not extra.has("inner"):
-		return 1.0
+func _schooled(style: String) -> Vector2:
+	if style == "":
+		return Vector2(1.0, 0.0)
 	var share: Vector2 = StyleData.shares(style)
-	var more: float = share.x * extra.get("outer." + StyleData.drives(style), 0.0) + share.y * extra.get("inner", 0.0)
-	return 1.0 + more / (1.0 + _added("damage"))
+	var sum: float = 1.0 + _added("damage")
+	return share * Vector2(1.0 + extra.get("outer." + StyleData.drives(style), 0.0) / sum, 1.0 + extra.get("inner", 0.0) / sum)
 
 
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.

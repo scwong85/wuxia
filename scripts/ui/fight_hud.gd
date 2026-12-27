@@ -3,6 +3,14 @@ extends CanvasLayer
 ## Health, posture, the arts of both weapons and the switches of the stage.
 
 const NEWS: float = 2.6
+const WARDS: Dictionary[Damage.Ward, String] = {Damage.Ward.ARMOUR: "甲", Damage.Ward.BREATH: "罡"}
+const WARD_INKS: Dictionary[Damage.Ward, Color] = {Damage.Ward.ARMOUR: Color(0.27, 0.28, 0.32), Damage.Ward.BREATH: Color(0.16, 0.42, 0.50)}
+const WARD_WORDS: Dictionary[Damage.Ward, String] = {
+	Damage.Ward.ARMOUR: "甲: armour. 外功 does less to this enemy, 内劲 does more.",
+	Damage.Ward.BREATH: "罡: a guard of breath. 内劲 does less to this enemy, 外功 does more."}
+const PULSE: float = 0.45
+
+static var _met: Dictionary[Damage.Ward, bool] = {}  ## the wards that have been explained
 
 var party: PartyPanel
 var _arena: Stage
@@ -26,6 +34,7 @@ var _news_left: float = 0.0
 var _dark: float = 0.0  ## how deep the night of a boss is
 var _night: ColorRect
 var _toasts: Array[Dictionary] = []
+var _pulses: Dictionary[Fighter, Vector2] = {}  ## seconds left and what the last blow was worth, for the sign of a ward
 var _lack: float = 0.0  ## the 真气 bar blinks for a moment when a form costs too much
 
 
@@ -91,6 +100,9 @@ func _ready() -> void:
 		if who == _arena.hero:
 			_lack = 0.5
 			_arena.impact.sound.play("dry"))
+	Events.hit_landed.connect(func(hit: Dictionary) -> void:
+		if hit["attacker"] == _arena.hero and (hit["target"] as Fighter).ward != Damage.Ward.NONE:
+			_pulses[hit["target"]] = Vector2(PULSE, hit["bite"]))
 	Events.not_ready.connect(func(who: Fighter) -> void:
 		if who == _arena.hero:
 			_arena.impact.sound.play("dry"))
@@ -188,9 +200,14 @@ func _process(delta: float) -> void:
 	_look_in -= delta
 	if _look_in <= 0.0:
 		_look_in = 0.4
+		_explain_wards()
 		for mark: Badge in _marks:
 			mark.number = _arena.waiting() if not (_menu_open and mark.get_parent() == _menu) else 0
 	_lack = maxf(_lack - delta, 0.0)
+	for one: Variant in _pulses.keys():
+		_pulses[one].x -= delta
+		if _pulses[one].x <= 0.0 or not is_instance_valid(one):
+			_pulses.erase(one)
 	_bars.queue_redraw()
 	_grow_dark(delta)
 	for one: Dictionary in _toasts.duplicate():
@@ -306,6 +323,8 @@ func _draw_bars() -> void:
 		var at: Vector2 = _arena.camera.unproject_position(head)
 		if dummy.health < dummy.most_health and not great:
 			_bar(at - Vector2(32, 0), Vector2(64, 5), dummy.health / dummy.most_health, PaperTheme.INK)
+		if dummy.ward != Damage.Ward.NONE and not great:
+			_draw_ward(at + Vector2(-48, 3), dummy, 14.0)
 		if dummy.posture.value > 0.0 and not great:
 			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
 		for layer: int in roundi(dummy.chill):
@@ -333,7 +352,39 @@ func _draw_boss(foe: Foe) -> void:
 	for phase: Dictionary in foe.about.get("phases", []):
 		var there: float = at.x + wide * float(phase["below"])
 		_bars.draw_line(Vector2(there, at.y - 3), Vector2(there, at.y + 15), PaperTheme.SEAL, 3.0)
+	if foe.ward != Damage.Ward.NONE:
+		_draw_ward(at + Vector2(-26, 11), foe, 18.0)
 	_bar(at + Vector2(0, 20), Vector2(wide, 6), foe.posture.value / foe.posture.most, Color(0.80, 0.56, 0.20))
+
+
+## The sign beside a health bar: a plate for 甲, a ring for 罡. It swells gold under a blow that suits, shrinks under one that is
+## held off, and is only an outline while the enemy is 破.
+func _draw_ward(at: Vector2, foe: Foe, r: float) -> void:
+	var pulse: Vector2 = _pulses.get(foe, Vector2(0.0, 1.0))
+	var beat: float = maxf(pulse.x, 0.0) / PULSE
+	var suits: bool = pulse.y > 1.0
+	r *= 1.0 + beat * (0.35 if suits else -0.3)
+	var ink: Color = WARD_INKS[foe.ward].lerp(Color(0.88, 0.62, 0.16) if suits else Color(0.62, 0.61, 0.58), beat)
+	var broken: bool = foe.state == Fighter.Kind.BROKEN
+	var line: PackedVector2Array = []
+	for i: int in 7 if foe.ward == Damage.Ward.ARMOUR else 25:
+		line.append(at + Vector2.UP.rotated(TAU * i / (6.0 if foe.ward == Damage.Ward.ARMOUR else 24.0)) * r)
+	if not broken:
+		_bars.draw_colored_polygon(line.slice(1), ink)
+	_bars.draw_polyline(line, PaperTheme.PAPER if not broken else Color(ink, 0.6), 2.0, true)
+	if foe.ward == Damage.Ward.BREATH and not broken:
+		_bars.draw_arc(at, r * 1.25, 0, TAU, 28, Color(ink, 0.7), 1.5, true)
+	if not broken and Words.language == "zh":
+		var size: int = roundi(r * 1.3)
+		_bars.draw_string(PaperTheme.font(), at + Vector2(-r, size * 0.35), WARDS[foe.ward], HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size, PaperTheme.PAPER)
+
+
+## Says once what the sign of an enemy means.
+func _explain_wards() -> void:
+	for foe: Foe in _arena.foes:
+		if foe.alive() and foe.ward != Damage.Ward.NONE and not _met.has(foe.ward) and foe.position.distance_to(_arena.hero.position) < 9.0:
+			_met[foe.ward] = true
+			toast(WARD_WORDS[foe.ward], PaperTheme.SEAL, 9.0)
 
 
 func _grow_dark(delta: float) -> void:

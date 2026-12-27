@@ -109,6 +109,9 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 		_numbers(id + ".", one, ["health", "posture", "speed", "xp"], say)
 		if not RANKS.has(str(one.get("rank"))):
 			say.call(id + ".rank", "must be one of %s" % ", ".join(RANKS))
+		for part: Dictionary in [one] + one.get("phases", []):
+			if part.has("ward") and not part["ward"] in ["", "armour", "breath"]:
+				say.call(id + ".ward", "must be armour or breath")
 		if not _is_span(one.get("keep")):
 			say.call(id + ".keep", "must be [near, far]")
 		if not one.get("attacks") is Array or one["attacks"].is_empty():

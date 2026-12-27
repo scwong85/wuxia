@@ -98,5 +98,6 @@ func strike(move: String, target: Fighter, direction: Vector3, share: float) -> 
 	var power: Power = who.build.power(who.style()["id"])
 	power.damage *= share * might()
 	power.posture *= share * might()
+	power.inner = 1.0
 	_season(move, target, power)
 	HitResolver.extra(who, target, "%s.%s" % [id, move], direction, power)

@@ -1,7 +1,7 @@
 class_name Arena
 extends Stage
 ## A place to hit dummies, alone or with up to three friends. attack=1 lets the dummies attack, panel=1 opens the training screen,
-## move=saoye.dragons shows one move at the start.
+## move=saoye.dragons shows one move at the start, ward=armour or ward=breath protects the dummies.
 
 const CAST: Array[Array] = [
 	["Bandit", "dummy_sabre", "", Vector3(0.0, 0, -2.6), 1.0],
@@ -31,10 +31,16 @@ func _furnish() -> void:
 
 func _begin_play(options: Dictionary[String, String]) -> void:
 	set_tide(int(options.get("attack", "0") == "1"))
+	ward_all(Damage.ward_of(options.get("ward", "")))
 	var shown: String = options.get("move", "")
 	if StyleData.player_styles().has(shown.get_slice(".", 0)):
 		hero.arm(hero.slot, shown.get_slice(".", 0))
 		get_tree().create_timer(0.5).timeout.connect(func() -> void: hero.begin(shown, hero.aim))
+
+
+func ward_all(ward: Damage.Ward) -> void:
+	for dummy: Dummy in dummies:
+		dummy.ward = ward
 
 
 func set_attacks(on: bool) -> void:

@@ -123,6 +123,11 @@ func _refresh() -> void:
 			var next: Dictionary[String, int] = _points.duplicate()
 			next[id] = steps[i]
 			grow(_level, next))
+	if _arena is Arena and not Party.together():
+		var wards: Array = ["none", "甲", "罡"]
+		_choice("Dummies' ward", wards, _arena.foes[0].ward, func(i: int) -> void:
+			(_arena as Arena).ward_all(i as Damage.Ward)
+			_refresh())
 	var free: CheckButton = CheckButton.new()
 	free.text = "No waiting for 强 and 绝"
 	free.focus_mode = Control.FOCUS_NONE

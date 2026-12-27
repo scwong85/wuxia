@@ -724,7 +724,11 @@
 		"GUT, which runs the tests and is not in the finished game": "GUT，用于测试，不含在成品中",
 		"Search": "搜索",
 		"Reach the watchtower: %s, aim, let go.": "前往望楼：%s，瞄准，松开。",
-		"Wuxia": "武侠"
+		"Wuxia": "武侠",
+		"甲: armour. 外功 does less to this enemy, 内劲 does more.": "甲：身披重甲。外功伤害减弱，内劲伤害增强。",
+		"罡: a guard of breath. 内劲 does less to this enemy, 外功 does more.": "罡：罡气护体。内劲伤害减弱，外功伤害增强。",
+		"Dummies' ward": "木人护体",
+		"外功 %d%% · 内劲 %d%%": "外功 %d%% · 内劲 %d%%"
 	},
 	"en": {
 		"刀手": "Swordsman",
@@ -980,7 +984,8 @@
 		"With all pages you can piece it together (偷学). It grows at half speed until its school accepts you.": "With all pages you can piece it together. It grows at half speed until its school accepts you.",
 		"When an enemy shows 破, strike it from close by.": "When an enemy shows Broken, strike it from close by.",
 		"试炼: Challenge %s": "Challenge %s",
-		"试炼: one 突破 in an art of %s.": "Trial won: one breakthrough in an art of %s."
+		"试炼: one 突破 in an art of %s.": "Trial won: one breakthrough in an art of %s.",
+		"外功 %d%% · 内劲 %d%%": "Outer force %d%% · inner force %d%%"
 	},
 	"glossary": {
 		"初窥门径": "First Glimpse",
@@ -1006,6 +1011,10 @@
 		"闪": "dash",
 		"换": "swap",
 		"轻": "leap",
-		"破": "broken"
+		"破": "broken",
+		"外功": "outer force",
+		"内劲": "inner force",
+		"甲": "armour",
+		"罡": "guard"
 	}
 }
