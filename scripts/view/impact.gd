@@ -32,6 +32,7 @@ func _ready() -> void:
 	add_child(rain)
 	add_child(glyph)
 	Events.hit_landed.connect(_on_hit)
+	Events.thing_struck.connect(_on_thing)
 	Events.parried.connect(_on_parried)
 	Events.posture_broken.connect(_on_broken)
 	Events.finished.connect(_on_finished)
@@ -86,6 +87,16 @@ func _on_hit(hit: Dictionary) -> void:
 	sound.play("body_heavy" if heavy else "body", (0.0 if heavy else -4.0) + quiet)
 	if watched in [attacker, hit["target"]]:
 		camera.kick(hit["direction"], 0.75 if heavy else (0.2 if hit["last"] else 0.08))
+
+
+## Something of the scenery was struck: a dull sound, and a puff of its own colour when it breaks.
+func _on_thing(kind: String, at: Vector3, way: Vector3, from: Fighter, broke: bool) -> void:
+	var about: Dictionary = Breakables.about(kind)
+	sound.play(about["sound"], (-5.0 if broke else -9.0) + _quiet(from), 1.25)
+	if broke:
+		marks.splash(at + Vector3(0, float(about.get("at", 0.5)), 0), way, now, Color(Color(str(about.get("dust", about.get("leaf")))), 0.7), 0.45)
+		if from == watched:
+			camera.kick(way, 0.06)
 
 
 ## What a 内功 did, each in its own way of spreading.

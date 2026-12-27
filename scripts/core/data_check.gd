@@ -359,7 +359,7 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 		for step: Variant in one.get("steps", []):
 			_texts("tasks.%s.steps" % id, _object(step), ["text"], say)
 			var goal: PackedStringArray = str(_object(step).get("goal")).split(":")
-			if goal.size() < 2 or not Story.GOALS.has(goal[0]) or goal[0] == "visit" and not areas.has(goal[1]) or goal[0] == "talk" and not people.has(goal[1]):
+			if goal.size() < 2 or not Story.GOALS.has(goal[0]) or goal[0] == "visit" and not areas.has(goal[1]) or goal[0] == "talk" and not people.has(goal[1]) or goal[0] == "broke" and goal[1] != "any" and not StyleData.breakables().has(goal[1]):
 				say.call("tasks.%s.steps.goal" % id, "cannot be reached: %s" % ":".join(goal))
 	return found
 
@@ -382,3 +382,21 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "does not understand %s" % one)
 		elif kind in ["task", "done", "start"] and not tasks.has(one.get_slice(":", 1).get_slice("=", 0)):
 			say.call(here, "names a task that does not exist: %s" % one)
+
+
+static func breakables(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for kind: String in data:
+		var one: Dictionary = _object(data[kind])
+		if not Place.PROPS.has(kind):
+			say.call(kind, "is not a prop of a place")
+		if not one.get("how") in ["cut", "shatter"]:
+			say.call(kind + ".how", "must be cut or shatter")
+		_numbers(kind + ".", one, ["reach", "at"] if one.get("how") == "cut" else ["reach"], say)
+		if not Color.html_is_valid(str(one.get("leaf" if one.get("how") == "cut" else "dust"))):
+			say.call(kind, "needs a colour")
+		if not FightSound.NAMES.has(str(one.get("sound"))):
+			say.call(kind + ".sound", "is not one of the sounds")
+		_story_words(kind + ".gives", one.get("gives", []), Story.EFFECTS, {}, say)
+	return found

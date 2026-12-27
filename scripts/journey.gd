@@ -53,6 +53,7 @@ func _furnish() -> void:
 	hero.visible = false
 	Events.hit_landed.connect(_on_hit)
 	Events.felled.connect(_on_felled)
+	Events.thing_struck.connect(_on_thing)
 
 
 func _begin_play(options: Dictionary[String, String]) -> void:
@@ -815,6 +816,16 @@ func _on_felled(who: Fighter) -> void:
 	if record.level() > before:
 		hud.toast(Words.say("Level %d. 属性: %d points to spend, in your book.") % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
+
+
+## Tasks may ask for it, and on the road there may be something inside.
+func _on_thing(kind: String, _at: Vector3, _way: Vector3, from: Fighter, broke: bool) -> void:
+	if record == null or from != hero or not broke:
+		return
+	_tell_news(record.story.happened("broke", kind, record))
+	var about: Dictionary = Breakables.about(kind)
+	if in_run() and _rng.randf() < float(about.get("chance", 0.0)):
+		_tell_news(record.story.act(about.get("gives", []), record))
 
 
 func _practise(id: String, gain: float) -> void:

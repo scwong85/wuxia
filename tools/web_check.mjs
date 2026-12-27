@@ -52,6 +52,6 @@ server.close();
 console.log(ready ? `Ready after ${((ready - start) / 1000).toFixed(1)} s` : 'Never became ready');
 console.log(result ?? 'No result');
 if (errors.length) console.log(`${errors.length} errors:\n${errors.slice(0, 10).join('\n')}`);
-const good = result && !errors.length && (scene === 'proof' ? result.firstHitMs > 0 : result.hits > 0 && result.problems === 0) && (!flag('need60') || result.holds60);
+const good = result && !errors.length && (scene === 'proof' ? result.firstHitMs > 0 : (result.hits > 0 || scene === 'breaking') && result.problems === 0) && (!flag('need60') || result.holds60);
 console.log(good ? 'PASS' : 'FAIL');
 process.exit(good ? 0 : 1);

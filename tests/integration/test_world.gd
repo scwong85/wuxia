@@ -223,3 +223,14 @@ func test_talking_can_be_closed() -> void:
 	game.speak_to("elder")
 	assert_true(game.back())
 	assert_false(game.talk.open())
+
+
+func test_bamboo_counts_for_a_task() -> void:
+	game.record.story.start("bamboo", game.record)
+	game.walk_to("grove")
+	assert_eq(game.area(), "grove")
+	var things: Breakables = game.things()
+	for i: int in 40:
+		things.strike(i, game.hero, Vector3.BACK, false)
+	_run(0.3)
+	assert_true(game.record.story.done.has("bamboo"))

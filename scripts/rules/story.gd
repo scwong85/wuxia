@@ -3,11 +3,12 @@ class_name Story
 ## Data speaks to it in short words. Conditions: "flag:x", "task:x" (under way), "task:x=2" (at that step, from 0), "done:x",
 ## "seen:area", "won:dungeon", "member:school", "level:8", each also with "!" before it for the opposite.
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10".
-## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2", "flag:x".
+## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
+## "broke:Bamboo:10", "flag:x".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level"]
 const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing"]
-const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "flag"]
+const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag"]
 const MOST: int = 500  ## of each kind in a save
 
 var flags: PackedStringArray = []

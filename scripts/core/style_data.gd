@@ -10,6 +10,7 @@ static var _attributes: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
 static var _world: Dictionary = {}
+static var _breakables: Dictionary = {}
 static var _epiphanies: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
@@ -125,6 +126,14 @@ static func schools() -> Dictionary:
 	if _schools.is_empty():
 		_schools = told("res://data/schools.json")
 	return _schools
+
+
+## What can be cut or broken, see Breakables.
+static func breakables() -> Dictionary:
+	if _breakables.is_empty():
+		_breakables = read("res://data/breakables.json")
+		problems.append_array(DataCheck.breakables("data/breakables.json", _breakables))
+	return _breakables
 
 
 ## Areas, people and tasks, see World.

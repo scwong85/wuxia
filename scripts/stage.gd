@@ -112,6 +112,7 @@ func set_place(layout: Dictionary) -> void:
 	else:
 		scenery = Place.new(layout)
 		Fighter.land = (scenery as Place).terrain
+	missiles.things = things()
 	add_child(scenery)
 	var from: Array = layout.get("start", [0.0, 0.0])
 	start_at = Vector3(from[0], 0, from[1])
@@ -310,8 +311,20 @@ func _meet(options: Dictionary[String, String]) -> void:
 
 ## Every game settles only what its own hero does and suffers.
 func _on_struck(from: Fighter, window: Dictionary) -> void:
+	_sweep(from, window)
 	var targets: Array[Fighter] = [hero]
 	missiles.handle(from, window, from.foes if from == hero else targets)
+
+
+## Every blow that is seen cuts and breaks what stands in its way.
+func _sweep(from: Fighter, window: Dictionary) -> void:
+	if things() != null:
+		things().sweep(from, window)
+
+
+## What can be broken here, or null.
+func things() -> Breakables:
+	return (scenery as Place).things if scenery is Place else null
 
 
 func put_foes(some: Array[Foe]) -> void:
@@ -350,6 +363,7 @@ func welcome(ally: Ally) -> void:
 	add_child(ally)
 	everyone.append(ally)
 	ally.struck.connect(missiles.show_only)
+	ally.struck.connect(_sweep)
 	for foe: Foe in foes:
 		foe.foes.append(ally)
 
@@ -450,6 +464,8 @@ func _process(delta: float) -> void:
 	_move_foes(delta)
 	missiles.tick(delta, now, camera.basis.z)
 	camera.back = 4.5 if missiles.spirits.busy() else 0.0
+	if things() != null:
+		things().tick(delta, everyone)
 	_keep_apart()
 	shared.tick(delta)
 	var places: PackedVector3Array = []

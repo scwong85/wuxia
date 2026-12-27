@@ -845,7 +845,22 @@ Built as a framework. The areas, people and tasks in it are placeholders; the re
 - The words for conditions, effects and goals are listed at the top of `scripts/rules/story.gd`, and `DataCheck.world` finds mistakes in them.
 - `Story` is saved with the hero: flags, areas seen, tasks under way and done. Old saves start with none.
 - In a party the player who opened the room leads: whoever steps to an exit takes everybody along, by the leader's story. Conversations and tasks are each player's own.
+- Bamboo, banners, lanterns, jars, crates and stone lamps break in every place, by any blow, missile or enemy (`data/breakables.json`). A task can count them (`broke:Bamboo:20`), and on a journey jars and crates sometimes hold silver. They stand again when the area is entered anew.
 - Still open: enemies that roam an area, shops, day and night, and whether journeys should start only at their gates. For now the book starts them from anywhere.
+
+### Breaking things
+
+Whole things stay in one batch. `MeshCutter` cuts a mesh once, when the place is built, and closes the cut; `Debris` moves the pieces without a physics engine, draws all pieces of a shape at once, and lets those at rest cost nothing. At most four things break in one frame, the others follow like a wave. Each game of a party breaks what it sees being struck, so nothing is sent.
+
+`?scene=breaking` is the test ground. Measured in a browser on a machine without a graphics card, so the times are only good for comparing:
+
+| Test | Work for blows and pieces, average | Worst frame |
+| --- | --- | --- |
+| The hero cuts a way through the grove (307 stalks) | 0.35 ms | 3.2 ms |
+| 60 things break at once, every second | 1.2 ms | 4.5 ms |
+| 119 of 1000 stalks cut within 9 s | 2.4 ms | 7.5 ms |
+
+A frame at 60 fps has 16.7 ms. What does cost is how many stalks stand: drawing the grove took 45 ms where a room with 162 stalks took 32 ms, cut or not. So a forest should stay near 300 stalks until it has been tried on a phone.
 
 ## Story
 

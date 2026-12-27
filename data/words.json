@@ -809,7 +809,13 @@
 		"%s (here)": "%s（在此）",
 		"No task. People with a red sign have something to say.": "暂无任务。头顶有红印的人有话要说。",
 		"Map and tasks": "地图与任务",
-		"Paths lead from place to place: look for the signs at the edge of the village.": "各地有路相通：村边有路标。"
+		"Paths lead from place to place: look for the signs at the edge of the village.": "各地有路相通：村边有路标。",
+		"Strike the bamboo, the jars and the crates.": "挥剑砍竹，也试试陶罐和木箱。",
+		"Enough for a whole winter. It grows back faster than I can cut.": "够烧一冬了。这竹子，长得比我砍得还快。",
+		"One clean stroke each. Mind where they fall.": "一刀一根，干净利落。当心倒向哪边。",
+		"My back is not what it was. Cut some bamboo for me?": "老腰不中用了。替我砍些竹子可好？",
+		"The woodcutter needs bamboo before the winter.": "入冬之前，樵夫要备足竹子。",
+		"Cut bamboo": "砍竹子"
 	},
 	"en": {
 		"刀手": "Swordsman",
@@ -1111,6 +1117,9 @@
 		"三岔茶亭": "Crossroads Teahouse",
 		"幽篁谷口": "Valley Mouth",
 		"云台山脚": "Mountain Foot",
-		"路": "Path"
+		"路": "Path",
+		"竹海": "Bamboo Sea",
+		"樵夫": "Woodcutter",
+		"伐竹": "Cutting Bamboo"
 	}
 }

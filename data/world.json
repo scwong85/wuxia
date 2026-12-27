@@ -29,7 +29,7 @@
 			"english": "Valley Mouth",
 			"place": "bamboo_road",
 			"map": [0.72, 0.2],
-			"exits": [{ "to": "tea", "at": [0, 10.8] }],
+			"exits": [{ "to": "tea", "at": [0, 10.8] }, { "to": "grove", "at": [5, -9.6] }],
 			"gates": [{ "dungeon": "bamboo", "at": [-5, -9.6] }]
 		},
 		"mountain": {
@@ -39,6 +39,13 @@
 			"map": [0.8, 0.75],
 			"exits": [{ "to": "tea", "at": [0, 11.2] }],
 			"gates": [{ "dungeon": "cliff", "at": [-5, -10] }]
+		},
+		"grove": {
+			"name": "竹海",
+			"english": "Bamboo Sea",
+			"place": "bamboo_grove",
+			"map": [0.93, 0.42],
+			"exits": [{ "to": "valley", "at": [0, 13.2] }]
 		}
 	},
 	"people": {
@@ -116,6 +123,32 @@
 					"then": ["flag:met_monk"]
 				}
 			]
+		},
+		"woodcutter": {
+			"name": "樵夫",
+			"english": "Woodcutter",
+			"body": "Bandit",
+			"area": "grove",
+			"at": [-5.2, 10.6],
+			"turn": 50,
+			"talk": [
+				{
+					"if": ["done:bamboo"],
+					"text": "Enough for a whole winter. It grows back faster than I can cut."
+				},
+				{ "if": ["task:bamboo"], "text": "One clean stroke each. Mind where they fall." },
+				{
+					"text": "My back is not what it was. Cut some bamboo for me?",
+					"answers": [
+						{
+							"text": "Leave it to me.",
+							"then": ["start:bamboo"],
+							"reply": "One clean stroke each. Mind where they fall."
+						},
+						{ "text": "Another time." }
+					]
+				}
+			]
 		}
 	},
 	"tasks": {
@@ -138,6 +171,13 @@
 			"about": "The tea keeper waits for guests who do not come.",
 			"steps": [{ "text": "Defeat enemies on the road", "goal": "fell:any:12" }],
 			"gives": ["silver:50"]
+		},
+		"bamboo": {
+			"name": "伐竹",
+			"english": "Cutting Bamboo",
+			"about": "The woodcutter needs bamboo before the winter.",
+			"steps": [{ "text": "Cut bamboo", "goal": "broke:Bamboo:20" }],
+			"gives": ["silver:30"]
 		}
 	}
 }
