@@ -3,6 +3,7 @@ extends RefCounted
 ## Who comes in a fight, in which waves, and whose turn it is to attack. Every game of a party builds the same enemies
 ## from the same plan; only the keeper lets them come and think.
 
+const HIGH: float = 1.3  ## metres; blows from the ground reach a little higher
 const TURNS: int = 2  ## how many fodder attack at once against one hero
 
 var foes: Array[Foe] = []
@@ -28,6 +29,7 @@ static func plan(waves_of: Array, seed_of_it: int, players_now: int, level: int 
 			for i: int in count:
 				kinds.append(kind)
 		var start: float = rng.randf() * TAU
+		var taken: Array[int] = []
 		for i: int in kinds.size():
 			var foe: Foe = Foe.make(kinds[i], players_now, level)
 			foe.wave = number + 1
@@ -35,12 +37,27 @@ static func plan(waves_of: Array, seed_of_it: int, players_now: int, level: int 
 			var far: float = rng.randf_range(5.0, 7.0) if kinds.size() > 1 else 5.0
 			foe.home = centre + Vector3(sin(turn), 0, cos(turn)) * far
 			if not spots.is_empty():
-				foe.home = spots[(i + number * 3) % spots.size()]
+				foe.home = _spot_for(foe, spots, i + number * 3, taken)
 			foe.home = Fighter.land.footing(Fighter.flat(foe.home), foe.home.y)
 			foe.position = foe.home
 			foe.wait()
 			made.foes.append(foe)
 	return made
+
+
+## The next free place. Heights are for archers and for those who can leap down again; anybody else up there is out of
+## reach for a hero who does not know 轻功 yet.
+static func _spot_for(foe: Foe, spots: PackedVector3Array, from: int, taken: Array[int]) -> Vector3:
+	var climbs: bool = foe.about.get("perches", false) or foe.about.get("leaps", false)
+	if taken.size() >= spots.size():
+		taken.clear()
+	for pass_of_it: int in 2:  # the second time a place may be shared
+		for i: int in spots.size():
+			var at: int = (from + i) % spots.size()
+			if (pass_of_it == 1 or not taken.has(at)) and (climbs or spots[at].y <= HIGH):
+				taken.append(at)
+				return spots[at]
+	return spots[from % spots.size()]
 
 
 ## The next wave comes when nobody of the last one is left. Returns the wave that should be here now;

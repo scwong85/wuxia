@@ -301,8 +301,8 @@ func _draw_signs() -> void:
 	for i: int in _toasts.size():
 		var there: float = clampf(_toasts[i]["left"] * 1.5, 0.0, 1.0)
 		var at: Vector2 = Vector2(24, 104 + i * 26)
-		_bars.draw_string_outline(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 460, 19, 6, Color(PaperTheme.PAPER, 0.9 * there))
-		_bars.draw_string(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 460, 19, Color(_toasts[i]["ink"], there))
+		_bars.draw_string_outline(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 640, 19, 6, Color(PaperTheme.PAPER, 0.9 * there))
+		_bars.draw_string(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 640, 19, Color(_toasts[i]["ink"], there))
 	for one: Dictionary in _arena.signs():
 		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else Vector2(_bars.size.x * 0.5, 0)
 		var held: Vector2 = spot.clamp(Vector2(60, 70), _bars.size - Vector2(60, 90))

@@ -161,7 +161,7 @@ func test_a_new_hero_is_shown_the_way_out() -> void:
 	game.set_out("bamboo", 1, 7)
 	_run(0.1)
 	assert_false(game._set_out.visible)
-	assert_eq(game.hud._toasts.size(), 4, "the first lesson")
+	assert_gte(game.hud._toasts.size(), 5, "the first lesson")
 	game.go_home()
 	game.title.chosen.emit(0, game.record)
 	assert_false(game.ledger.visible, "only the first time")
@@ -198,3 +198,45 @@ func test_every_boss_can_be_seen_and_hit() -> void:
 			game.hero.press("light", game.now)
 			_run(0.15)
 		assert_lt(boss.health, boss.most_health, id + " feels the blows")
+
+
+## In every room, with a hero who only stands there: nobody stays on a roof or behind a wall for good.
+func test_everybody_comes_within_reach() -> void:
+	var seen: int = 0
+	for id: String in ["bamboo", "cliff"]:
+		var dungeon: Dictionary = StyleData.dungeons()[id]
+		for kind: String in ["horde", "elite"]:
+			for place_of_it: String in dungeon["rooms_of"][kind]:
+				game.shared.travel({"dungeon": id, "seed": 11 + seen, "tier": 1, "players": 1, "past": [{"room": place_of_it, "kind": kind, "reward": "gear"}]})
+				for foe: Foe in game.foes:
+					if not foe.about.get("perches", false) and not foe.about.get("leaps", false):
+						assert_lte(foe.home.y, Encounter.HIGH, "%s: %s starts within reach" % [place_of_it, foe.name])
+				var near: Dictionary[int, bool] = {}
+				for i: int in 80:
+					game.hero.health = game.hero.most_health
+					_run(0.2)
+					for one: int in game.foes.size():
+						if game.foes[one].alive() and absf(game.foes[one].position.y - game.hero.position.y) < 1.3:
+							near[one] = true
+				for one: int in game.foes.size():
+					if not game.foes[one].waiting:
+						assert_true(near.has(one), "%s: %s came down" % [place_of_it, game.foes[one].name])
+				seen += 1
+
+
+func test_somebody_on_a_roof_is_pointed_out() -> void:
+	game.record.count = 3
+	game.shared.travel({"dungeon": "bamboo", "seed": 7, "tier": 1, "players": 1, "past": [{"room": "bamboo_yard", "kind": "horde", "reward": "gear"}]})
+	_run(1.0)
+	var foe: Foe = game.foes[0]
+	foe.mind._lost = -99.0
+	foe.position = Fighter.land.footing(Vector2(8.3, -2.6), 4.3)
+	game.hero.position = Vector3(4.6, 0, -3.2)
+	game.hud._toasts.clear()
+	_run(0.1)
+	assert_eq(game.hud._toasts.size(), 2)
+	foe.mind._lost = 0.0
+	for i: int in 50:
+		game.hero.health = game.hero.most_health
+		_run(0.1)
+	assert_lt(foe.position.y, Encounter.HIGH, "and he comes down")

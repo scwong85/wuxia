@@ -53,6 +53,7 @@
 		"health": 40,
 		"posture": 40,
 		"speed": 0.6,
+		"perches": true,
 		"keep": [6, 9.5],
 		"attacks": [
 			{

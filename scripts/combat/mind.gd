@@ -131,17 +131,30 @@ func _look(delta: float, hero: Fighter) -> void:
 	_lost = _lost + delta if _apart else 0.0
 
 
-## Leaps after the hero if it can. The others throw what they have, see "far" in their attacks. True when it leaps.
+## Leaps after the hero if it can. The others throw what they have at one above them, see "far" in their attacks. But
+## nobody stays where the hero cannot reach them: they come down, archers last. True when it leaps.
 func _follow(_delta: float, hero: Fighter) -> bool:
-	if not foe.about.get("leaps", false) or _lost < 1.0 or foe.leap != null:
+	if foe.leap != null or _lost < _patience_apart(hero):
 		return false
+	var perches: bool = foe.about.get("perches", false)
 	_lost = -_rng.randf_range(0.6, 1.6)
 	var back: Vector3 = (foe.position - hero.position) * Vector3(1, 0, 1)
-	var goal: Vector3 = Fighter.land.landing(foe.position, hero.position + back.normalized() * 1.5)
+	var goal: Vector3 = Fighter.land.landing(foe.position, hero.position + back.normalized() * (5.0 if perches else 1.5))
 	if goal == Vector3.INF or Fighter.land.wet(Fighter.flat(goal), goal.y):
 		return false
 	foe.leap_to(goal)
 	return true
+
+
+## Seconds that it stays apart from the hero.
+func _patience_apart(hero: Fighter) -> float:
+	if foe.about.get("leaps", false):
+		return 1.0
+	if hero.position.y > foe.position.y + 1.0:
+		return INF  # it throws things instead
+	if foe.about.get("perches", false):
+		return 9.0
+	return 1.0 if foe.position.y > hero.position.y + 1.0 else 6.0
 
 
 ## Turns the way aside where a wall, an edge or water would stop it.

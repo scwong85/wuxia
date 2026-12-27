@@ -28,6 +28,8 @@ var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
 var _set_out: Button  ## at home, so that nobody looks for enemies in the village
 var _answered: float = -10.0  ## when a master last said that this is no place to fight
+var _leapt: bool = false  ## has used 轻功 since the game was opened
+var _hint_in: float = 0.0
 var _tells: bool = false
 var _tell_in: float = 0.0
 var _again: int = 0  ## runs that the bot still has to do
@@ -252,6 +254,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	if record != null and record.count == 1 and step == 0:
 		for line: String in first_lesson():
 			hud.toast(line, PaperTheme.INK, 14.0)
+		_hint_in = 14.0  # one thing at a time
 
 
 ## What the red button at home leads to.
@@ -279,8 +282,27 @@ func first_lesson() -> PackedStringArray:
 		"%s: strike. Again and again makes a chain." % Settings.label("light"),
 		"%s: parry as an amber ring closes." % Settings.label("parry"),
 		"%s: dodge. Crimson cannot be parried." % Settings.label("dodge"),
+		how_to_leap(),
 		"%s: %s, your first form. Practice opens more." % [str(form["name"]).left(1) if Settings.on_touch else Settings.label("form_1"), form["name"]],
 	]
+
+
+static func how_to_leap() -> String:
+	if Settings.on_touch:
+		return "轻: hold it, draw towards a roof or over water, and let go."
+	return "%s and let go: leap onto a roof or over water." % Settings.label("leap")
+
+
+## Tells a hero who never leaps how to reach somebody above.
+func _hint_at_heights(delta: float) -> void:
+	_leapt = _leapt or hero.leap != null
+	_hint_in -= delta
+	if _leapt or _hint_in > 0.0 or not in_run() or not hero.alive():
+		return
+	if foes.any(func(foe: Foe) -> bool: return foe.alive() and foe.position.y > hero.position.y + Encounter.HIGH and foe.position.distance_to(hero.position) < 12.0):
+		_hint_in = 20.0
+		hud.toast("Somebody stands up on a roof or a rock, out of reach.", PaperTheme.SEAL, 8.0)
+		hud.toast(how_to_leap(), PaperTheme.SEAL, 8.0)
 
 
 func _arrive(share: float) -> void:
@@ -630,6 +652,8 @@ func _process(delta: float) -> void:
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
 	super(delta)
+	if ready_to_play:
+		_hint_at_heights(delta)
 	if _tells:
 		_tell(delta)
 
