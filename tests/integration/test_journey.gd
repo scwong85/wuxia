@@ -228,15 +228,18 @@ func test_somebody_on_a_roof_is_pointed_out() -> void:
 	game.record.count = 3
 	game.shared.travel({"dungeon": "bamboo", "seed": 7, "tier": 1, "players": 1, "past": [{"room": "bamboo_yard", "kind": "horde", "reward": "gear"}]})
 	_run(1.0)
-	var foe: Foe = game.foes[0]
-	foe.mind._lost = -99.0
-	foe.position = Fighter.land.footing(Vector2(8.3, -2.6), 4.3)
+	game.clear_foes()
+	var foe: Foe = Foe.make("spearman")
+	foe.home = Fighter.land.footing(Vector2(8.3, -2.6), 4.3)  # behind the ridge, where his legs cannot be seen
+	var some: Array[Foe] = [foe]
+	game.put_foes(some)
+	game.fight.foes = some
+	foe.enter()
 	game.hero.position = Vector3(4.6, 0, -3.2)
 	game.hud._toasts.clear()
 	_run(0.1)
 	assert_eq(game.hud._toasts.size(), 2)
-	foe.mind._lost = 0.0
-	for i: int in 50:
+	for i: int in 40:
 		game.hero.health = game.hero.most_health
 		_run(0.1)
 	assert_lt(foe.position.y, Encounter.HIGH, "and he comes down")

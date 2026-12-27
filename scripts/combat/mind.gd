@@ -140,7 +140,10 @@ func _follow(_delta: float, hero: Fighter) -> bool:
 	_lost = -_rng.randf_range(0.6, 1.6)
 	var back: Vector3 = (foe.position - hero.position) * Vector3(1, 0, 1)
 	var goal: Vector3 = Fighter.land.landing(foe.position, hero.position + back.normalized() * (5.0 if perches else 1.5))
+	if perches and (goal == Vector3.INF or goal.y > hero.position.y + 1.0):
+		goal = Fighter.land.landing(foe.position, hero.position + back.normalized() * 1.5)
 	if goal == Vector3.INF or Fighter.land.wet(Fighter.flat(goal), goal.y):
+		_lost = _patience_apart(hero) - 0.7  # soon again, from where it stands then
 		return false
 	foe.leap_to(goal)
 	return true
@@ -153,7 +156,7 @@ func _patience_apart(hero: Fighter) -> float:
 	if hero.position.y > foe.position.y + 1.0:
 		return INF  # it throws things instead
 	if foe.about.get("perches", false):
-		return 9.0
+		return 6.0
 	return 1.0 if foe.position.y > hero.position.y + 1.0 else 6.0
 
 
