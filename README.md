@@ -6,7 +6,7 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser, PC and Android.
 
 [Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`). Make a hero, press C, and set out: seven rooms, a choice of doors after each, and a duel at the end.
 
-The build server only builds the browser version for now. `tools/package.sh` makes the Windows and Android downloads on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
+The build server only builds the browser version, and only from `main`. Windows and Android are built on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
 A hero moves between them with C, **Save**: as a file, or as text to paste.
 
 The browser version can be installed: press **Install** on the title screen (on an iPhone: Share, then Add to Home Screen). It then has its own icon and opens without a connection, except for playing together. A new version is fetched in the background and starts at the title screen, or the next time you open the game. Heroes belong to the browser that you installed it from.
@@ -14,21 +14,41 @@ The browser version can be installed: press **Install** on the title screen (on 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Run / aim | WASD / mouse | Left stick / right stick |
-| Attack 攻, and finisher on a broken enemy (破) | Left click or J | X |
+| Attack 攻 (hold it to go on with the chain), and finisher on a broken enemy (破) | Left click or J | X |
 | Strong attack 强, and the answer after a perfect dash | Right click or K | Y |
 | Ultimate 绝 | Q or L | LT + RT |
 | Dash 闪; perfect just before a blow lands | Space | B |
 | Swap weapon 换 | Tab | RB |
 | 轻功: hold, aim, let go. Against a wall: run up it | Shift | A |
-| The hero's book: journeys, attributes, arts, equipment, schools, save | C | Start |
+| The hero's book: journeys, attributes, arts, equipment, schools, save (in the training ground Start opens the menu) | C | Start |
 | Tuning panel (training ground) | T | – |
 | Play together | P | – |
-| Settings: display, sound, controls, credits | O | Back |
-| Training screen: 内功, styles, their mastery, level, attributes and every attack | G | – |
+| Settings: main menu, display, sound, controls, credits | O | Back |
+| Training screen: 内功, styles, their mastery, 变招, level, attributes and every attack | G | – |
+
+In every panel a controller moves with the stick or the cross; A chooses, B goes back, LB and RB turn the pages and the right stick scrolls. The settings (O or Back) also lead to the main menu.
 
 Keys and controller buttons can be changed in the settings. On a phone, buttons appear on the screen: a stick to run, 攻 attack, 强 strong attack, 绝 ultimate, 闪 dash, 换 swap, and 轻 to hold and draw towards where you want to land.
 
 The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
+
+## Branches
+
+Every change goes to `test` first, where the build server runs the tests. When it has been played there, a pull request brings it to `main`, and that builds and publishes the website.
+
+## Building the Windows game yourself
+
+Once: in Godot 4.8, **Editor > Manage Export Templates > Download and Install**. The templates must be of the same version as the editor. Then, in the project folder:
+
+```powershell
+git switch test
+git pull
+mkdir -Force build/windows
+godot --headless --import
+godot --headless --export-release Windows build/windows/Wuxia.exe
+```
+
+Or in the editor: **Project > Export > Windows > Export Project**. Keep the `.dll` that appears beside `Wuxia.exe`; it is for direct lines between friends. The options of the commands below work here too: `Wuxia.exe -- scene=arena tier=3`. The exe and `godot --path .` share the same saves and settings.
 
 ## Playing together
 

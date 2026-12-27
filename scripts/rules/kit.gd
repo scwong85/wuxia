@@ -117,6 +117,12 @@ func struck(style: Dictionary) -> void:
 		_shorten(style, button, HIT_BACK[button])
 
 
+## A 变招 that hurries both arts.
+func sooner(style: Dictionary, seconds: float) -> void:
+	for button: String in ["strong", "ultimate"]:
+		_shorten(style, button, seconds)
+
+
 func dashed() -> void:
 	dash_wait = DASH_APART
 	since_dash = 0.0

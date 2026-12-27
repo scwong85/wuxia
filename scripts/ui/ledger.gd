@@ -5,6 +5,8 @@ extends Screen
 const TABS: Dictionary[String, String] = {"way": "出行 Journey", "self": "属性 Attributes", "arts": "武学 Arts", "gear": "行囊 Equipment", "schools": "门派 Schools", "save": "存档 Save"}
 
 var tab: String = "way"
+var _chart: String = ""  ## the art whose 经脉图 is open
+var _point: int = 1
 var _draft: Dictionary[String, int] = {}  ## the points on the page, before they are confirmed
 var _game: Journey
 
@@ -16,6 +18,7 @@ func _init(game: Journey) -> void:
 
 func open(which: String = tab) -> void:
 	tab = which
+	_chart = ""
 	if _game.record != null:
 		_draft = _game.record.points.duplicate()
 	visible = true
@@ -27,21 +30,40 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 
 
+func cancel() -> void:
+	if _chart != "":
+		_chart = ""
+		refresh()
+	else:
+		close()
+
+
+func turn(by: int) -> void:
+	open(TABS.keys()[posmod(TABS.keys().find(tab) + by, TABS.size())])
+
+
 func refresh() -> void:
 	clear()
 	var top: HBoxContainer = row(rows, 8)
 	for id: String in TABS:
 		var here: Button = button(top, TABS[id], open.bind(id))
+		here.set_meta("tab", true)
 		here.modulate.a = 1.0 if id == tab else 0.55
 		if id == "self" and _game.record != null and _game.record.points_left() > 0:
+			here.text += " •"
+			here.modulate.a = 1.0
+		if id == "arts" and _game.record != null and _calls(_game.record):
 			here.text += " •"
 			here.modulate.a = 1.0
 	var space: Control = Control.new()
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(space)
-	button(top, "Close", close)
+	button(top, "Close", close).set_meta("tab", true)
 	var hero: HeroRecord = _game.record
 	if hero == null:
+		return
+	if tab == "arts" and not hero.art(_chart).is_empty():
+		_chart_page(hero, _chart)  # it needs the whole page
 		return
 	var line: HBoxContainer = row(rows)
 	words(line, "%s   ·   level %d   ·   health %d   ·   %d silver" % [hero.name, hero.level(), roundi(hero.life()), hero.silver], 21)
@@ -59,7 +81,11 @@ func refresh() -> void:
 			_schools(hero)
 		"save":
 			_save(hero)
-	focus_first()
+
+
+## Something in the arts waits for a decision.
+static func _calls(hero: HeroRecord) -> bool:
+	return (hero.styles.keys() + hero.inners.keys()).any(func(id: String) -> bool: return not hero.ways_to_break(id).is_empty() or not hero.ways_unpicked(id).is_empty())
 
 
 func _changed() -> void:
@@ -196,21 +222,12 @@ static func _same(one: Dictionary, other: Dictionary) -> bool:
 # --- Arts
 
 func _arts(hero: HeroRecord) -> void:
-	words(rows, "内功: one is active, and the passives of mastered ones stay.", 18, 0.75)
+	words(rows, "内功: one is active. A part of the passive of every other one stays as well, a third for each 突破.", 18, 0.75)
 	for id: String in hero.inners:
-		var card: VBoxContainer = _art_card(hero, id)
-		words(card, StyleData.inner(id)["about"], 18)
-		for i: int in Build.TIERS.size():
-			words(card, "%s   %s" % [Build.TIERS[i], StyleData.inner(id)["milestones"][i]], 17, 1.0 if i <= hero.tier(id) else 0.5)
-		words(card, "When mastered: " + str(StyleData.inner(id)["passiveText"]), 17, 0.75)
+		words(_art_card(hero, id), StyleData.inner(id)["about"], 18)
 	words(rows, "Styles: two weapons at most.", 18, 0.75)
 	for id: String in hero.styles:
-		var card: VBoxContainer = _art_card(hero, id)
-		var style: Dictionary = StyleData.load_style(id)
-		words(card, style["about"], 18)
-		for i: int in Build.TIERS.size():
-			words(card, "%s   %s" % [Build.TIERS[i], "   ·   ".join(Kit.news(style, i))], 17, 1.0 if i <= hero.tier(id) else 0.5)
-	var loose: PackedStringArray = []
+		words(_art_card(hero, id), StyleData.load_style(id)["about"], 18)
 	for id: String in hero.pages:
 		if hero.pages[id] > 0 and hero.art(id).is_empty():
 			var line: HBoxContainer = row(rows)
@@ -219,34 +236,171 @@ func _arts(hero: HeroRecord) -> void:
 			button(line, "Piece together", func() -> void:
 				hero.piece_together(id)
 				_changed(), hero.can_piece_together(id))
-			loose.append(id)
 
 
 func _art_card(hero: HeroRecord, id: String) -> VBoxContainer:
 	var card: VBoxContainer = slip(rows, 0.7)
 	var line: HBoxContainer = row(card)
 	var one: Dictionary = hero.art(id)
-	words(line, "%s   ·   %s" % [art_name(id), Build.TIERS[hero.tier(id)]], 23)
+	words(line, "%s   ·   %s" % [art_name(id), Mastery.name_of(hero.level_in(id))], 23)
 	bar(line, Mastery.progress(one["points"], one["opened"]))
+	_hold_buttons(line, hero, id)
+	var calls: bool = hero.ripe(id) or not hero.ways_unpicked(id).is_empty()
+	var open_it: Button = button(line, "经脉图", _open_chart.bind(id))
+	if calls:
+		PaperTheme.stand_out(open_it)
+		words(card, "A 突破 waits." if hero.ripe(id) else "A 变招 can be chosen.", 18, 1.0, PaperTheme.SEAL)
+	return card
+
+
+func _hold_buttons(line: Node, hero: HeroRecord, id: String) -> void:
 	if StyleData.inners().has(id):
 		button(line, "Active" if hero.inner == id else "Use", func() -> void:
 			hero.inner = id
 			_changed(), hero.inner != id and _game.may_change())
-	else:
-		for place: int in 2:
-			var here: bool = place < hero.hands.size() and hero.hands[place] == id
-			button(line, ["First hand", "Second hand"][place] if not here else ["In first hand", "In second hand"][place], func() -> void:
-				hero.hold(place, id)
-				_changed(), not here and _game.may_change() and (place < hero.hands.size() or not hero.hands.has(id)))
-	if hero.ripe(id):
-		var ways: HBoxContainer = row(card)
-		words(ways, "Practice alone leads no further: 突破 needs a 秘籍 page of this art (you have %d), its teacher, or a trial won." % hero.pages.get(id, 0), 18, 1.0, PaperTheme.SEAL)
-		for way: String in hero.ways_to_break(id):
-			button(ways, {"page": "突破 with a page", "teacher": "突破 with the teacher", "trial": "突破 from the trial"}[way], func() -> void:
-				hero.break_through(id, way)
-				_game.hud.announce("突破", art_name(id))
-				_changed())
-	return card
+		return
+	for place: int in 2:
+		var here: bool = place < hero.hands.size() and hero.hands[place] == id
+		button(line, ["First hand", "Second hand"][place] if not here else ["In first hand", "In second hand"][place], func() -> void:
+			hero.hold(place, id)
+			_changed(), not here and _game.may_change() and (place < hero.hands.size() or not hero.hands.has(id)))
+
+
+# --- 经脉图
+
+## The point that says most now: a breakthrough that waits, a choice, or the next level.
+func _open_chart(id: String) -> void:
+	_chart = id
+	var hero: HeroRecord = _game.record
+	var unpicked: Array[int] = hero.ways_unpicked(id)
+	_point = Mastery.GATES[unpicked[0]] if not unpicked.is_empty() and not hero.ripe(id) else mini(hero.level_in(id) + 1, Mastery.TOP)
+	refresh()
+
+
+func _chart_page(hero: HeroRecord, id: String) -> void:
+	var one: Dictionary = hero.art(id)
+	var level: int = hero.level_in(id)
+	var line: HBoxContainer = row(rows)
+	button(line, "Back", func() -> void:
+		_chart = ""
+		refresh())
+	words(line, "%s   ·   %s  %s" % [art_name(id), Mastery.name_of(level), Build.TIERS[hero.tier(id)]], 22)
+	var both: HBoxContainer = row(rows, 20)
+	var chart: MeridianChart = MeridianChart.new()
+	chart.level = level
+	chart.chosen = _point
+	chart.ripe = hero.ripe(id)
+	chart.share = Mastery.progress(one["points"], one["opened"])
+	chart.ink = Color(str(StyleData.inner(id)["ink"])) if StyleData.inners().has(id) else PaperTheme.INK
+	for place: int in 3:
+		var ways: Array = HeroRecord.ways_at(id, place)
+		if not ways.is_empty():
+			chart.forks[Mastery.GATES[place]] = [ways[0]["name"], ways[1]["name"], hero.way(id, place)]
+	chart.touched.connect(func(at: int) -> void:
+		_point = at
+		refresh())
+	chart.wants.connect(func(place: int, _pick: int) -> void:
+		_point = Mastery.GATES[place]
+		refresh())
+	both.add_child(chart)
+	var side: VBoxContainer = slip(both, 0.6)
+	_about_point(side, hero, id, level)
+
+
+func _about_point(side: VBoxContainer, hero: HeroRecord, id: String, level: int) -> void:
+	var one: Dictionary = hero.art(id)
+	var gate: int = Mastery.GATES.find(_point)
+	var top_line: HBoxContainer = row(side)
+	words(top_line, Mastery.name_of(_point) + ("   %s" % Build.TIERS[gate + 1] if gate >= 0 else ""), 25)
+	var place: int = hero.hands.find(id)
+	if gate >= 0 and place >= 0 and not _game.in_run():
+		var move: String = _new_move(id, gate + 1)
+		button(top_line, "Show %s" % StyleData.find_move(move)["name"], _show_move.bind(place, move))
+	if _point <= level:
+		words(side, "Reached.", 18, 0.7)
+	elif float(one["points"]) < Mastery.NEEDS[_point]:
+		words(side, "%d of %d practice." % [int(one["points"]), int(Mastery.NEEDS[_point])], 18, 0.7)
+	for text: String in _brings(id, _point):
+		words(side, text, 19)
+	if gate < 0:
+		return
+	if hero.ripe(id) and _point == level + 1:
+		_offer_breakthrough(side, hero, id)
+	elif _point > level:
+		words(side, "Its 突破 needs " + _what_it_takes(hero, id, gate), 17, 0.75)
+	var ways: Array = HeroRecord.ways_at(id, gate)
+	if ways.is_empty():
+		return
+	words(side, "变招: choose one of two. It can be changed at any time outside a fight." if _point <= level else "变招: then you choose one of two.", 17, 1.0, PaperTheme.SEAL)
+	for pick: int in 2:
+		var card: VBoxContainer = slip(side, 0.9)
+		var top: HBoxContainer = row(card)
+		words(top, "%s  %s" % [ways[pick]["name"], ways[pick]["english"]], 20)
+		if _point <= level:
+			var mine: bool = hero.way(id, gate) == pick
+			button(top, "Chosen" if mine else "Choose", func() -> void:
+				hero.choose_way(id, gate, pick)
+				_changed(), not mine and _game.may_change())
+		words(card, ways[pick]["about"], 17, 0.85)
+
+
+## The most striking move that a tier brings.
+static func _new_move(id: String, tier: int) -> String:
+	var style: Dictionary = StyleData.load_style(id)
+	if Kit.ultimate(style, tier) != Kit.ultimate(style, tier - 1):
+		return Kit.ultimate(style, tier)
+	for when: String in Kit.WHENS:
+		if Kit.strong(style, tier, when) != Kit.strong(style, tier - 1, when):
+			return Kit.strong(style, tier, when)[0]
+	return Kit.chain(style, tier)[-1]
+
+
+## Closes the book, and the hero performs it.
+func _show_move(place: int, move: String) -> void:
+	close()
+	if _game.hero.state == Fighter.Kind.FREE and _game.hero.leap == null:
+		_game.hero.slot = place
+		_game.hero.arm(place, _game.hero.styles[place]["id"])
+		_game.hero.start(move, _game.hero.facing(), float(StyleData.find_move(move)["dash"]["metres"]))
+
+
+## What a level adds, in words.
+static func _brings(id: String, at: int) -> PackedStringArray:
+	var gate: int = Mastery.GATES.find(at)
+	var found: PackedStringArray = []
+	if StyleData.inners().has(id):
+		if at == 1 or gate >= 0:
+			found.append(str(StyleData.inner(id)["milestones"][gate + 1]))
+		else:
+			found.append("Its effect is 2% stronger")
+		if gate >= 0:
+			found.append("Stays with every 内功, %s: %s" % [["a third of", "two thirds of", "in full"][gate], StyleData.inner(id)["passiveText"]])
+		return found
+	if at > 1:
+		found.append("Damage +%d%% in all" % roundi((Build.DAMAGE[at] - 1.0) * 100.0))
+	if at == 1 or gate >= 0:
+		found.append_array(Kit.news(StyleData.load_style(id), gate + 1))
+	return found
+
+
+static func _what_it_takes(hero: HeroRecord, id: String, gate: int) -> String:
+	var pages: int = HeroRecord.BREAK_PAGES[gate]
+	if gate < 2:
+		return "%d 秘籍 page%s, its teacher (贡献 %d), or a trial won." % [pages, "s" if pages > 1 else "", HeroRecord.BREAK_STANDING[gate]]
+	if hero.is_member(HeroRecord.school_of(id)):
+		return "a won duel with %s, with this art in use." % StyleData.schools()[HeroRecord.school_of(id)]["master"]["name"]
+	return "%d 秘籍 pages, or its school and a won duel with the master." % pages
+
+
+func _offer_breakthrough(side: VBoxContainer, hero: HeroRecord, id: String) -> void:
+	words(side, "突破 needs %s You have %d page%s." % [_what_it_takes(hero, id, _point / 3 - 1), hero.pages.get(id, 0), "" if hero.pages.get(id, 0) == 1 else "s"], 18, 1.0, PaperTheme.SEAL)
+	var line: HBoxContainer = row(side, 8)
+	for how: String in hero.ways_to_break(id):
+		var go: Button = button(line, {"page": "突破 with pages", "teacher": "突破 with the teacher", "trial": "突破 from the duel"}[how], func() -> void:
+			hero.break_through(id, how)
+			_game.hud.announce("突破", art_name(id))
+			_changed())
+		PaperTheme.stand_out(go)
 
 
 # --- Equipment
@@ -321,7 +475,7 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 				hero.be_taught(style)
 				_changed(), home and hero.can_be_taught(style))
 		else:
-			words(line, "%s   ·   %s" % [art_name(style), Build.TIERS[hero.tier(style)]], 18)
+			words(line, "%s   ·   %s" % [art_name(style), Mastery.name_of(hero.level_in(style))], 18)
 			if hero.ripe(style):
 				words(line, "ready for a 突破", 18, 1.0, PaperTheme.SEAL)
 			elif hero.tier(style) < Build.TOP:
@@ -334,7 +488,7 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 		button(pages, (StyleData.inner(art) if StyleData.inners().has(art) else StyleData.load_style(art))["name"], func() -> void:
 			hero.buy_page(art)
 			_changed(), home and hero.silver >= HeroRecord.PAGE_PRICE)
-	words(card, "试炼: fight through two rooms, then duel %s. Winning gives one 突破%s." % [school["master"]["name"], " (won and unused: %d)" % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
+	words(card, "试炼: fight through two rooms, then duel %s. Winning gives one 突破, and the last 突破 of an art of this school that you use in the duel%s." % [school["master"]["name"], " (won and unused: %d)" % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
 	var duel: HBoxContainer = row(card, 8)
 	_plain(duel, "Challenge at difficulty")
 	var won: int = hero.runs.get("trial_" + id, 0)
@@ -361,7 +515,6 @@ func _ask_to_join(id: String) -> void:
 		_game.record.join(id)
 		_game.hud.announce("拜师", school["name"])
 		_changed())
-	focus_first()
 
 
 func _ask_to_leave(id: String) -> void:
@@ -376,7 +529,6 @@ func _ask_to_leave(id: String) -> void:
 	button(both, "Leave", func() -> void:
 		_game.record.leave(id)
 		_changed())
-	focus_first()
 
 
 # --- Save

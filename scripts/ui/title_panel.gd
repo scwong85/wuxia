@@ -14,6 +14,10 @@ var _update: Button
 var _look_again: float = 0.0
 
 
+func cancel() -> void:
+	show_heroes()
+
+
 func show_heroes() -> void:
 	visible = true
 	clear()
@@ -57,7 +61,6 @@ func show_heroes() -> void:
 			_why = "Press Share in Safari, then “Add to Home Screen”."
 			show_heroes())
 	_offer()
-	focus_first()
 
 
 ## The browser makes its offers whenever it likes.

@@ -41,12 +41,16 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 		power.damage *= float(move.get("airBonus" if target.hold == Power.Hold.AIR else "heldBonus", 1.0))
 	if attacker.art != null:
 		attacker.art.hit_landing(target, move, power)
+	if attacker.way_art != null:
+		attacker.way_art.hit_landing(target, power, id)
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)
 	if not hit["result"] in ["miss", "dodge", "parry"] and attacker.spend_swap():
 		attacker.show_art("fresh", target.position, away, 0.9)
 	if attacker.kit != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.kit.struck(attacker.style())
 	_tell(attacker, target, hit, id, window)
+	if attacker.way_art != null and not hit["result"] in ["miss", "dodge", "parry"]:
+		attacker.way_art.hit_landed(hit, id)
 	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.art.hit_landed(hit)
 		_mourn(attacker, hit)

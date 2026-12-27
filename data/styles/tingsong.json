@@ -527,5 +527,59 @@
 			]
 		}
 	},
-	"outer": 0.5
+	"outer": 0.5,
+	"ways": [
+		[
+			{
+				"name": "点睛",
+				"english": "The Final Dot",
+				"about": "强 is stronger and holds its target for a moment.",
+				"part": "strong",
+				"damage": 1.12,
+				"hold": 500
+			},
+			{
+				"name": "松风",
+				"english": "Wind in the Pines",
+				"about": "强 reaches further and blows enemies back.",
+				"part": "strong",
+				"reach": 1.3,
+				"knock": 1.5,
+				"crowd": 0.15
+			}
+		],
+		[
+			{
+				"name": "封脉",
+				"english": "Sealed Meridian",
+				"about": "The answer holds its target for longer.",
+				"part": "answer",
+				"damage": 1.15,
+				"hold": 1300
+			},
+			{
+				"name": "扇影",
+				"english": "Shadow of the Fan",
+				"about": "The answer passes on to everybody near.",
+				"part": "answer",
+				"splash": { "radius": 3.2, "share": 0.34 }
+			}
+		],
+		[
+			{
+				"name": "孤松",
+				"english": "Lone Pine",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "松涛",
+				"english": "Roar of the Pines",
+				"about": "After 绝 the wind follows you for three seconds.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.35, "follows": true }
+			}
+		]
+	]
 }

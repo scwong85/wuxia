@@ -494,5 +494,59 @@
 				{ "tier": 3, "move": "saoye.dragons" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "重帚",
+				"english": "Heavy Broom",
+				"about": "强 is stronger and takes more posture.",
+				"part": "strong",
+				"damage": 1.12,
+				"posture": 1.3
+			},
+			{
+				"name": "落叶",
+				"english": "Falling Leaves",
+				"about": "强 is wider and sweeps enemies together.",
+				"part": "strong",
+				"reach": 1.2,
+				"pull": 1
+			}
+		],
+		[
+			{
+				"name": "叩门",
+				"english": "Knock at the Gate",
+				"about": "攻 takes more posture.",
+				"part": "basic",
+				"posture": 1.4,
+				"damage": 1.05
+			},
+			{
+				"name": "满地",
+				"english": "Leaves Everywhere",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2.4, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "争珠",
+				"english": "One Pearl",
+				"about": "The dragons strike the strongest enemy harder.",
+				"part": "ultimate",
+				"focus": 0.45
+			},
+			{
+				"name": "群龙",
+				"english": "Host of Dragons",
+				"about": "A third dragon joins the two.",
+				"part": "ultimate",
+				"count": 1,
+				"damage": 0.85
+			}
+		]
+	]
 }

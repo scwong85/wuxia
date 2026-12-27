@@ -74,6 +74,7 @@ func let_go() -> void:
 	_fingers.clear()
 	Settings.touch_stick = Vector2.ZERO
 	Settings.touch_leap = false
+	Settings.touch_light = false
 
 
 func _input(event: InputEvent) -> void:
@@ -103,6 +104,8 @@ func _down(finger: int, at: Vector2) -> bool:
 			Settings.touch_leap_way = Vector2.ZERO
 			Settings.touch_leap = true
 		else:
+			if id == "light":
+				Settings.touch_light = true
 			_stage.act(id)
 		return true
 	# The stick starts wherever the thumb lands on its side.
@@ -131,6 +134,8 @@ func _up(finger: int) -> void:
 			Settings.touch_stick = Vector2.ZERO
 		"leap":
 			Settings.touch_leap = false
+		"light":
+			Settings.touch_light = false
 	_fingers.erase(finger)
 
 

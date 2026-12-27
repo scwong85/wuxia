@@ -14,7 +14,7 @@
 			{ "every": 3, "size": 1.5, "share": 0.5 },
 			{ "every": 3, "size": 2, "share": 0.75 },
 			{ "every": 3, "size": 2.1, "share": 0.85, "burn": 1 },
-			{ "every": 3, "size": 2.4, "share": 0.95, "burn": 1.1, "chain": true }
+			{ "every": 3, "size": 2.4, "share": 0.86, "burn": 1.1, "chain": true }
 		],
 		"passive": { "posture": 0.05 },
 		"passiveText": "Posture damage +5%",
@@ -31,6 +31,20 @@
 			"Bursts reach further and hit harder",
 			"Bursts leave burning ink",
 			"A burst on something that burns sets off another"
+		],
+		"ways": [
+			{
+				"name": "燎原",
+				"english": "Prairie Fire",
+				"about": "Bursts are much wider.",
+				"factors": { "wide": 1.45, "size": 1.3 }
+			},
+			{
+				"name": "焚心",
+				"english": "Burning Heart",
+				"about": "Bursts are stronger and burn deeper.",
+				"factors": { "share": 1.15, "burn": 1.6 }
+			}
 		]
 	},
 	"hantan": {
@@ -65,6 +79,20 @@
 			"Ice holds longer",
 			"Shattering ice cuts and chills everybody near",
 			"Four layers are enough"
+		],
+		"ways": [
+			{
+				"name": "坚冰",
+				"english": "Hard Ice",
+				"about": "Ice holds longer.",
+				"factors": { "freezeMs": 1.45 }
+			},
+			{
+				"name": "碎玉",
+				"english": "Broken Jade",
+				"about": "Ice holds shorter, but shatters harder and wider.",
+				"factors": { "freezeMs": 0.75, "shatter": 1.25, "shatterArea": 1.3, "wide": 1.3 }
+			}
 		]
 	},
 	"panyue": {
@@ -99,6 +127,20 @@
 			"The wave is wider and stronger",
 			"A strong attack shields you: half the harm for a moment",
 			"Nothing interrupts your ultimate"
+		],
+		"ways": [
+			{
+				"name": "地裂",
+				"english": "Split Earth",
+				"about": "The wave runs further and wider.",
+				"factors": { "wide": 1.45, "size": 1.25 }
+			},
+			{
+				"name": "不动",
+				"english": "Immovable",
+				"about": "The shield lasts much longer.",
+				"factors": { "shield": 1.8 }
+			}
 		]
 	},
 	"liulan": {
@@ -133,6 +175,20 @@
 			"The afterimage hits harder",
 			"A perfect dash returns 真气",
 			"Two afterimages follow you"
+		],
+		"ways": [
+			{
+				"name": "追影",
+				"english": "Hunting Shadow",
+				"about": "The afterimage hits harder.",
+				"factors": { "echo": 1.35 }
+			},
+			{
+				"name": "乘风",
+				"english": "Riding the Wind",
+				"about": "For a moment after a leap, one more afterimage follows you.",
+				"factors": { "windborne": 1 }
+			}
 		]
 	},
 	"guixu": {
@@ -160,6 +216,20 @@
 			"The pull is stronger, and more is stored",
 			"Every hit returns a little 真气",
 			"The ultimate lets go of nearly twice what is stored"
+		],
+		"ways": [
+			{
+				"name": "吞海",
+				"english": "Swallow the Sea",
+				"about": "Hits pull from much further.",
+				"factors": { "pull": 1.6 }
+			},
+			{
+				"name": "反噬",
+				"english": "Turned Back",
+				"about": "Harm you take is stored faster, and more of it.",
+				"factors": { "charge": 1.4 }
+			}
 		]
 	}
 }

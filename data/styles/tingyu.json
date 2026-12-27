@@ -397,5 +397,59 @@
 				{ "tier": 3, "move": "tingyu.storm2" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "密雨",
+				"english": "Dense Rain",
+				"about": "Each thrust of 强 is followed by two more at the same enemy.",
+				"part": "strong",
+				"again": { "count": 2, "share": 0.28 }
+			},
+			{
+				"name": "斜雨",
+				"english": "Slanting Rain",
+				"about": "强 reaches further and passes on to those beside the target.",
+				"part": "strong",
+				"reach": 1.25,
+				"splash": { "radius": 2, "share": 0.34 }
+			}
+		],
+		[
+			{
+				"name": "滴水穿石",
+				"english": "Water Wears Stone",
+				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
+				"part": "basic",
+				"same": 0.09
+			},
+			{
+				"name": "连雨",
+				"english": "Lasting Rain",
+				"about": "The fourth blow of 攻 sweeps all around you.",
+				"part": "basic",
+				"moves": ["light4"],
+				"around": true,
+				"reach": 1.7,
+				"damage": 1.25
+			}
+		],
+		[
+			{
+				"name": "倾盆",
+				"english": "Downpour",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "满城",
+				"english": "All Over Town",
+				"about": "After 绝 the rain follows you for three seconds.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true }
+			}
+		]
+	]
 }

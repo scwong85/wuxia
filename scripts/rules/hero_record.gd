@@ -6,7 +6,8 @@ const VERSION: int = 1
 const TOP_LEVEL: int = 30
 const STOLEN: float = 0.5  ## share of practice that counts for a style without a teacher
 const PAGES_TO_LEARN: int = 3
-const BREAK_STANDING: PackedInt32Array = [60, 140, 260]  ## what a teacher asks for each breakthrough
+const BREAK_STANDING: PackedInt32Array = [60, 140]  ## what a teacher asks for the first two breakthroughs
+const BREAK_PAGES: PackedInt32Array = [1, 2, 4]  ## the last one is only for who has no school to duel in
 const STYLE_STANDING: int = 40  ## for each further style of a school
 const LESSON_STANDING: int = 15  ## times the tier that is being learned
 const LESSONS: PackedFloat32Array = [30.0, 60.0, 110.0]  ## the practice that a lesson is worth
@@ -17,8 +18,8 @@ var xp: float = 0.0:  ## in tenths, as it is saved, so that nobody comes back a 
 	set(value):
 		xp = snappedf(value, 0.1)
 var silver: int = 0
-var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
-var inners: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
+var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened, ways, proved}
+var inners: Dictionary[String, Dictionary] = {}  ## the same
 var hands: PackedStringArray = []  ## one or two styles
 var inner: String = ""
 var gear: Array[Dictionary] = []
@@ -72,11 +73,15 @@ func build() -> Build:
 	made.inner = inner
 	if inner != "":
 		made.inner_tier = tier(inner)
+		made.inner_way = way(inner, 1)
 	for id: String in styles:
 		made.style_tiers[id] = tier(id)
+		made.levels[id] = level_in(id)
+		made.ways[id] = (styles[id]["ways"] as Array).duplicate()
 	for id: String in inners:
-		if tier(id) >= Build.TOP:
-			made.mastered.append(id)
+		made.levels[id] = level_in(id)
+		if tier(id) > 0:
+			made.kept[id] = float(tier(id)) / Build.TOP
 	made.extra = Attributes.gives(level(), points)
 	for slot: String in worn:
 		var more: Dictionary[String, float] = Loot.extra(worn[slot])
@@ -114,63 +119,120 @@ func tier(id: String) -> int:
 	return Mastery.tier(one["points"], one["opened"]) if not one.is_empty() else 0
 
 
+## 1 to 10, or 0 for an art that was never learned.
+func level_in(id: String) -> int:
+	var one: Dictionary = art(id)
+	return Mastery.level(one["points"], one["opened"]) if not one.is_empty() else 0
+
+
+## The 变招 picked at this breakthrough (0 to 2), or Ways.NONE.
+func way(id: String, place: int) -> int:
+	return int(art(id)["ways"][place]) if not art(id).is_empty() else Ways.NONE
+
+
+## The two ways at a breakthrough of a style or a 内功, or [].
+static func ways_at(id: String, place: int) -> Array:
+	if StyleData.inners().has(id):
+		return StyleData.inner(id)["ways"] if place == Ways.INNER_TIER - 1 else []
+	return Ways.pair(StyleData.load_style(id), place)
+
+
+func choose_way(id: String, place: int, pick: int) -> bool:
+	if tier(id) <= place or ways_at(id, place).is_empty() or not pick in [0, 1]:
+		return false
+	art(id)["ways"][place] = pick
+	return true
+
+
+## Breakthroughs of this art whose 变招 has not been picked yet.
+func ways_unpicked(id: String) -> Array[int]:
+	var found: Array[int] = []
+	for place: int in tier(id):
+		if not ways_at(id, place).is_empty() and way(id, place) == Ways.NONE:
+			found.append(place)
+	return found
+
+
 func learn(id: String) -> void:
 	if StyleData.inners().has(id):
 		if not inners.has(id):
-			inners[id] = {"points": 0.0, "opened": 0}
+			inners[id] = _art({})
 		if inner == "":
 			inner = id
 	elif not styles.has(id):
-		styles[id] = {"points": 0.0, "opened": 0}
+		styles[id] = _art({})
 		if hands.size() < 2:
 			hands.append(id)
 
 
-## Practice from a hit or a kill. Returns what is new: "", "tier" or "ripe".
+## Practice from a fight. Returns what is new: "", "level" or "ripe".
 func practise(id: String, gain: float) -> String:
 	var one: Dictionary = art(id)
 	if one.is_empty():
 		return ""
-	var before: int = tier(id)
-	var was_ripe: bool = Mastery.ripe(one["points"], one["opened"])
-	one["points"] = Mastery.practise(one["points"], one["opened"], gain, 1.0 if is_member(school_of(id)) else STOLEN)
-	if tier(id) > before:
-		return "tier"
-	if Mastery.ripe(one["points"], one["opened"]) and not was_ripe:
+	var before: int = level_in(id)
+	var was_ripe: bool = ripe(id)
+	one["points"] = Mastery.practise(one["points"], one["opened"], gain, (1.0 if is_member(school_of(id)) else STOLEN) * (Mastery.KINDRED if kindred(id) else 1.0))
+	if ripe(id) and not was_ripe:
 		return "ripe"
-	return ""
+	return "level" if level_in(id) > before else ""
+
+
+## 触类旁通: who has mastered one style learns the others faster, and the same with 内功.
+func kindred(id: String) -> bool:
+	var all: Dictionary[String, Dictionary] = inners if inners.has(id) else styles
+	return all.keys().any(func(other: String) -> bool: return other != id and tier(other) >= Build.TOP)
 
 
 func ripe(id: String) -> bool:
 	return not art(id).is_empty() and Mastery.ripe(art(id)["points"], art(id)["opened"])
 
 
-## How a breakthrough can be had now: "page", "teacher" or "trial" (won against the master of its school).
+## Pages that the next breakthrough takes. The last one can be read about only by who has no master to face.
+func pages_to_break(id: String) -> int:
+	return BREAK_PAGES[clampi(int(art(id)["opened"]), 0, 2)]
+
+
+## How a breakthrough can be had now: "page", "teacher" or "trial" (won against the master of its school). The last one asks
+## a pupil for a duel in which this very art was used.
 func ways_to_break(id: String) -> PackedStringArray:
 	var ways: PackedStringArray = []
 	if not ripe(id):
 		return ways
-	if pages.get(id, 0) > 0:
-		ways.append("page")
+	var opened: int = int(art(id)["opened"])
 	var school: String = school_of(id)
-	if is_member(school) and standing(school) >= BREAK_STANDING[int(art(id)["opened"])]:
+	var pupil: bool = is_member(school)
+	if (opened < 2 or not pupil) and pages.get(id, 0) >= pages_to_break(id):
+		ways.append("page")
+	if pupil and opened < 2 and standing(school) >= BREAK_STANDING[opened]:
 		ways.append("teacher")
-	if is_member(school) and int(schools[school]["trials"]) > 0:
+	if pupil and (bool(art(id)["proved"]) if opened == 2 else int(schools[school]["trials"]) > 0):
 		ways.append("trial")
 	return ways
 
 
-func break_through(id: String, way: String) -> bool:
-	if not ways_to_break(id).has(way):
+func break_through(id: String, how: String) -> bool:
+	if not ways_to_break(id).has(how):
 		return false
-	if way == "page":
-		pages[id] -= 1
-	elif way == "trial":
+	var opened: int = int(art(id)["opened"])
+	if how == "page":
+		pages[id] -= pages_to_break(id)
+	elif how == "teacher":
+		schools[school_of(id)]["standing"] -= BREAK_STANDING[opened]
+	elif opened < 2:
 		schools[school_of(id)]["trials"] -= 1
-	else:
-		schools[school_of(id)]["standing"] -= BREAK_STANDING[int(art(id)["opened"])]
-	art(id)["opened"] = int(art(id)["opened"]) + 1
+	art(id)["opened"] = opened + 1
 	return true
+
+
+## A master was beaten: the arts in use that wait for their last breakthrough have proved themselves. Returns which.
+func prove(school: String) -> PackedStringArray:
+	var proved: PackedStringArray = []
+	for id: String in Array(hands) + [inner]:
+		if id != "" and school_of(id) == school and ripe(id) and int(art(id)["opened"]) == 2 and not art(id)["proved"]:
+			art(id)["proved"] = true
+			proved.append(id)
+	return proved
 
 
 ## 偷学: pages of an unknown art, put together.
@@ -372,7 +434,8 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 
 static func _art(raw: Variant) -> Dictionary:
 	var one: Dictionary = _table(raw)
-	return {"points": clampf(Loot._number(one.get("points")), 0.0, 1.0e6), "opened": clampi(int(Loot._number(one.get("opened"))), 0, Build.TOP)}
+	return {"points": clampf(Loot._number(one.get("points")), 0.0, 1.0e6), "opened": clampi(int(Loot._number(one.get("opened"))), 0, Build.TOP),
+		"ways": Ways.tidy(one.get("ways")), "proved": one.get("proved") is bool and one["proved"]}
 
 
 static func _table(value: Variant) -> Dictionary:

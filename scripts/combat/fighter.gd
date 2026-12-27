@@ -59,6 +59,8 @@ var kit: Kit  ## what the six buttons of a hero do, or null for everybody else
 var shield: float = 0.0  ## seconds in which blows do half their harm
 var qi: float = QI
 var most_qi: float = QI
+var way_art: WayArt  ## the 变招 of a hero, only in the game of its owner
+var since_leap: float = INF
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
 var hold: Power.Hold = Power.Hold.NONE
@@ -125,6 +127,8 @@ func stance() -> String:
 func learn(next: Build, life: float = 0.0) -> void:
 	build = next
 	art = InnerArt.of(self) if mine else null
+	if mine and kit != null and way_art == null:
+		way_art = WayArt.new(self)
 	tint = build.inner_ink() if build.inner != "" else own_tint
 	if life > 0.0:
 		health = life * health / most_health
@@ -204,9 +208,19 @@ func press(action: String, now: float) -> void:
 	buffer.press(action, now)
 
 
+## The attack button stays down: the next blow of the chain comes as soon as it can. Any other press goes first, and in the
+## air every blow wants a press of its own.
+func keep_striking(now: float) -> void:
+	if buffer.is_empty() and leap == null and not climbing and _allows("light"):
+		buffer.press("light", now)
+
+
+func _allows(wanted: String) -> bool:
+	return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted) or _may_break_off(wanted)
+
+
 func _act(now: float) -> void:
-	var action: String = buffer.take(now, func(wanted: String) -> bool:
-		return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted) or _may_break_off(wanted))
+	var action: String = buffer.take(now, _allows)
 	match action:
 		"":
 			return
@@ -441,7 +455,7 @@ func move_of(id: String) -> Dictionary:
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = build.tune(move_of(id), style()["id"], part_of(id))
+	var move: Dictionary = build.tune(move_of(id), style()["id"], part_of(id), build.way_for(style(), id))
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
@@ -454,6 +468,8 @@ func start(id: String, heading: Vector3, dash: float) -> void:
 	Events.began_form.emit(self, move)
 	if art != null:
 		art.form_started(form)
+	if way_art != null:
+		way_art.form_started(form)
 
 
 func _enter(next: Kind) -> void:
@@ -488,6 +504,9 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	var own: float = clock.take(delta) * (1.0 - minf(chill * CHILL_SLOWS, 0.45))
 	if art != null:
 		art.tick(delta)
+	if way_art != null:
+		way_art.tick(delta)
+	since_leap = 0.0 if leap != null else since_leap + delta
 	if kit != null:
 		kit.tick(delta)
 	_safe = maxf(_safe - own, 0.0)

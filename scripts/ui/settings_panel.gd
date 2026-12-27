@@ -2,17 +2,19 @@ class_name SettingsPanel
 extends Screen
 ## Display, sound, controls and credits. It lies over whatever is open and gives that back when it closes.
 
-const TABS: Dictionary[String, String] = {"view": "Display and sound", "controls": "Controls", "touch": "Touch", "credits": "Credits"}
+const TABS: Dictionary[String, String] = {"game": "Game", "view": "Display and sound", "controls": "Controls", "touch": "Touch", "credits": "Credits"}
 
-var tab: String = "view"
+var tab: String = "game"
+var _stage: Stage
 var _under: Array[Screen] = []
 var _waits_for: String = ""  ## the action that gets the next press
 var _for_pad: bool = false
 var _hint: String = ""
 
 
-func _init() -> void:
+func _init(stage: Stage) -> void:
 	super(Vector2(1010, 610))
+	_stage = stage
 
 
 func open(which: String = tab) -> void:
@@ -38,16 +40,33 @@ func close() -> void:
 	_under.clear()
 
 
+func cancel() -> void:
+	close()
+
+
+func turn(by: int) -> void:
+	open(TABS.keys()[posmod(TABS.keys().find(tab) + by, TABS.size())])
+
+
+## The next press becomes the button of an action.
+func waits() -> bool:
+	return visible and _waits_for != ""
+
+
 func refresh() -> void:
 	clear()
 	var top: HBoxContainer = row(rows, 8)
 	for id: String in TABS:
-		button(top, TABS[id], open.bind(id)).modulate.a = 1.0 if id == tab else 0.55
+		var here: Button = button(top, TABS[id], open.bind(id))
+		here.modulate.a = 1.0 if id == tab else 0.55
+		here.set_meta("tab", true)
 	var space: Control = Control.new()
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(space)
-	button(top, "Close", close)
+	button(top, "Close", close).set_meta("tab", true)
 	match tab:
+		"game":
+			_game()
 		"view":
 			_view()
 		"controls":
@@ -56,7 +75,6 @@ func refresh() -> void:
 			_touch()
 		"credits":
 			_credits()
-	focus_first()
 
 
 ## A line with a few possible values; the present one stands out.
@@ -73,6 +91,33 @@ func _choice(title: String, key: String, usual: Variant, values: Dictionary, abo
 			Settings.change(key, values[name_of_it])
 			refresh())
 		pick.modulate.a = 1.0 if Settings.kept(key, usual) == values[name_of_it] else 0.5
+
+
+## Where to go from here.
+func _game() -> void:
+	var column: VBoxContainer = VBoxContainer.new()
+	column.custom_minimum_size.x = 460
+	column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	column.add_theme_constant_override("separation", 8)
+	rows.add_child(column)
+	button(column, "Go on", close)
+	button(column, "Play together", func() -> void:
+		close()
+		_stage.hud.party.show())
+	if _stage.leaving() != "":
+		words(column, _stage.leaving(), 18, 0.75)
+	button(column, "Main menu", _go.bind("journey"))
+	button(column, "Training ground", _go.bind("arena"))
+	button(column, "Single fights", _go.bind("trial"))
+	if OS.has_feature("pc"):
+		button(column, "Leave the game", func() -> void:
+			_stage.put_away()
+			get_tree().quit())
+
+
+func _go(where: String) -> void:
+	_stage.put_away()
+	Main.open(where)
 
 
 func _view() -> void:
@@ -110,7 +155,7 @@ func _controls() -> void:
 	button(rows, "Back to the usual controls", func() -> void:
 		Settings.reset_controls()
 		refresh())
-	words(rows, "Always the same: C the hero's book (Start), P play together, O settings (Back), Esc close.", 17, 0.75)
+	words(rows, "Always the same: C the hero's book (Start), P play together, O settings and main menu (Back), Esc close. In panels A chooses, B goes back, LB and RB turn the pages.", 17, 0.75)
 
 
 func _binding(parent: Node, action: String, with_pad: bool) -> void:

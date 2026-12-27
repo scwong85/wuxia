@@ -33,12 +33,43 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 		if data.has(field) and not moves.has(data[field]):
 			say.call(field, "names %s, which is not in moves" % data[field])
 	_arts(_object(data.get("arts")), moves, say)
+	_ways(data.get("ways", []), str(data.get("id")), moves, say)
 	for id: String in moves:
 		if moves[id] is Dictionary:
 			_move("moves.%s." % id, moves[id], clips, say)
 		else:
 			say.call("moves.%s" % id, "must be an object")
 	return found
+
+
+## "ways": three pairs of 变招, see scripts/rules/ways.gd.
+static func _ways(all: Variant, id: String, moves: Dictionary, say: Callable) -> void:
+	if not all is Array or not all.size() in [0, 3]:
+		say.call("ways", "must be three pairs")
+		return
+	for place: int in all.size():
+		if not all[place] is Array or all[place].size() != 2:
+			say.call("ways[%d]" % place, "must be a pair")
+			continue
+		for way: Dictionary in all[place]:
+			var here: String = "ways[%d].%s." % [place, way.get("name", "?")]
+			for field: String in ["name", "english", "about"]:
+				if not way.get(field) is String:
+					say.call(here + field, "must be a text")
+			if not Ways.PARTS.has(str(way.get("part"))):
+				say.call(here + "part", "must be one of %s" % ", ".join(Ways.PARTS))
+			for key: String in way:
+				if not key in ["name", "english", "about", "part"] and not Ways.EFFECTS.has(key):
+					say.call(here + key, "is not something that a way can do")
+			for move: Variant in way.get("moves", []):
+				if not moves.has("%s.%s" % [id, move]):
+					say.call(here + "moves", "names %s, which is not in moves" % move)
+			if way.has("again"):
+				_numbers(here + "again.", _object(way["again"]), ["count", "share"], say)
+			if way.has("splash"):
+				_numbers(here + "splash.", _object(way["splash"]), ["radius", "share"], say)
+			if way.has("linger"):
+				_numbers(here + "linger.", _object(way["linger"]), ["seconds", "every", "radius", "share"], say)
 
 
 ## "arts": what the six buttons do, see scripts/rules/kit.gd.
@@ -140,6 +171,14 @@ static func inners(file: String, data: Dictionary) -> PackedStringArray:
 			say.call(id + ".tiers", "needs four entries")
 		if not one.get("milestones") is Array or one["milestones"].size() != 4:
 			say.call(id + ".milestones", "needs four lines")
+		if not one.get("ways") is Array or one["ways"].size() != 2:
+			say.call(id + ".ways", "needs two entries")
+		else:
+			for way: Variant in one["ways"]:
+				for field: String in ["name", "english", "about"]:
+					if not _object(way).get(field) is String:
+						say.call("%s.ways.%s" % [id, field], "must be a text")
+				_numbers(id + ".ways.factors.", _object(_object(way).get("factors")), PackedStringArray(_object(_object(way).get("factors")).keys()), say)
 		for move: String in _object(one.get("moves")):
 			var here: String = "%s.moves.%s." % [id, move]
 			_numbers(here, one["moves"][move], ["damage", "posture", "knockback"], say)

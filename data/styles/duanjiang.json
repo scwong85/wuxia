@@ -462,5 +462,58 @@
 				{ "tier": 3, "move": "duanjiang.great2" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "断流",
+				"english": "Severed Stream",
+				"about": "强 takes more posture, and hits a lone enemy harder.",
+				"part": "strong",
+				"posture": 1.35,
+				"alone": 0.18
+			},
+			{
+				"name": "横江",
+				"english": "Across the River",
+				"about": "强 reaches further, and is stronger in a crowd.",
+				"part": "strong",
+				"reach": 1.25,
+				"crowd": 0.18
+			}
+		],
+		[
+			{
+				"name": "沉刀",
+				"english": "Sunken Blade",
+				"about": "攻 takes more posture.",
+				"part": "basic",
+				"posture": 1.4,
+				"damage": 1.05
+			},
+			{
+				"name": "回澜",
+				"english": "Returning Wave",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2.2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "定江",
+				"english": "Still River",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "决堤",
+				"english": "Broken Dam",
+				"about": "After 绝 the river goes on where it struck.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false }
+			}
+		]
+	]
 }

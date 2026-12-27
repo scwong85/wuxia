@@ -9,6 +9,7 @@ func _init() -> void:
 	theme = PaperTheme.make(20)
 	visible = false
 	add_to_group("over")
+	add_to_group("menus")
 	_rows = VBoxContainer.new()
 	_rows.custom_minimum_size.x = 400
 	_rows.add_theme_constant_override("separation", 8)
@@ -42,8 +43,6 @@ func open(word: String, line: String, choices: Dictionary[String, Callable]) -> 
 			choices[text].call())
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		list.add_child(button)
-		if button.get_index() == 0 and Settings.on_pad:
-			button.grab_focus.call_deferred()
 	visible = true
 
 

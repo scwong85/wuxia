@@ -24,7 +24,6 @@ func offer(title: String, line: String, choices: Array[Dictionary]) -> void:
 			words(card, text, 18)
 		button(card, "Take it", pick.bind(i))
 	visible = true
-	focus_first()
 
 
 func pick(index: int) -> void:

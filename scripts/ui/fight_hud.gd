@@ -10,6 +10,8 @@ var settings: SettingsPanel
 var _corner_rows: VBoxContainer
 var _menu: Button  ## on a phone the corner is folded up
 var _menu_open: bool = false
+var pad_menu: bool = false  ## the controller is in the corner
+var _pad_hint: Label
 var _bars: Control
 var _side: PanelContainer
 var _corner: PanelContainer
@@ -61,12 +63,15 @@ func _ready() -> void:
 	button(rows, "Play together (P)", func() -> void: party.visible = not party.visible)
 	_arena.fill_menu(self, rows)
 	_menu.custom_minimum_size.y = 48
-	button(rows, "Settings (O)", func() -> void: settings.open("view"))
+	button(rows, "Settings (O)", func() -> void: settings.open())
+	_pad_hint = Label.new()
+	_pad_hint.text = "Start: %s\nBack: settings, main menu" % _arena.start_means()
+	rows.add_child(_pad_hint)
 	_name_buttons()
 	_tally = Label.new()
 	rows.add_child(_tally)
 
-	settings = SettingsPanel.new()
+	settings = SettingsPanel.new(_arena)
 	add_child(settings)
 	party = PartyPanel.new()
 	add_child(party)
@@ -79,6 +84,7 @@ func _ready() -> void:
 		wrong.position = Vector2(24, 110)
 		add_child(wrong)
 	add_child(FormTitle.new(_arena))
+	add_child(PadFocus.new(self))
 	Events.short_of_qi.connect(func(who: Fighter) -> void:
 		if who == _arena.hero:
 			_lack = 0.5
@@ -106,15 +112,22 @@ func _panel(corner: Control.LayoutPreset) -> PanelContainer:
 func _name_buttons() -> void:
 	for one: Node in _corner_rows.get_children():
 		if one is Button and one.has_meta("text"):
-			(one as Button).text = str(one.get_meta("text")).get_slice(" (", 0) if Settings.on_touch else str(one.get_meta("text"))
-		if one != _tally:
+			(one as Button).text = str(one.get_meta("text")).get_slice(" (", 0) if Settings.on_touch or Settings.on_pad else str(one.get_meta("text"))
+		if one == _pad_hint:
+			_pad_hint.visible = Settings.on_pad
+		elif one != _tally:
 			(one as Control).visible = Settings.on_touch if one == _menu else (_menu_open or not Settings.on_touch)
 	_corner.reset_size.call_deferred()
 
 
 ## Something lies over the fight, and takes keys and fingers.
 func busy() -> bool:
-	return covered or _menu_open and Settings.on_touch or party.visible or _arena.tuning.visible or _arena.practice.visible or screen_open()
+	return covered or _menu_open and Settings.on_touch or pad_menu or party.visible or _arena.tuning.visible or _arena.practice.visible or screen_open()
+
+
+## The corner with its buttons, while a controller is in it.
+func corner_menu() -> Control:
+	return _corner if pad_menu and _corner.visible else null
 
 
 func screen_open() -> bool:
@@ -127,6 +140,7 @@ func button(parent: Node, text: String, action: Callable) -> Button:
 	made.set_meta("text", text)
 	made.focus_mode = Control.FOCUS_NONE
 	made.pressed.connect(func() -> void:
+		pad_menu = false
 		if made != _menu:
 			_menu_open = false
 			_name_buttons()
@@ -294,10 +308,10 @@ func _draw_bars() -> void:
 			_bars.draw_arc(at - Vector2(0, 22), 7.0 + 22.0 * left, 0, TAU, 32, ink, 3.0, true)
 
 
-## The bar of a boss lies at the bottom of the screen, with a mark where its next phase begins.
+## The bar of a boss lies at the top of the screen, away from 强 and 绝, with a mark where its next phase begins.
 func _draw_boss(foe: Foe) -> void:
 	var wide: float = minf(_bars.size.x * 0.5, 620.0)
-	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, 108.0 if Settings.on_touch else _bars.size.y - 62.0)
+	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, 108.0 if Settings.on_touch else 76.0)
 	_words(at + Vector2(wide * 0.5, -12), "%s  %s" % [foe.title(), foe.about["english"]], 22)
 	_bar(at, Vector2(wide, 12), foe.health / foe.most_health, PaperTheme.INK)
 	for phase: Dictionary in foe.about.get("phases", []):

@@ -553,5 +553,57 @@
 			]
 		}
 	},
-	"outer": 0.8
+	"outer": 0.8,
+	"ways": [
+		[
+			{
+				"name": "寸劲",
+				"english": "One-Inch Force",
+				"about": "强 takes much more posture.",
+				"part": "strong",
+				"posture": 1.4,
+				"damage": 1.08
+			},
+			{
+				"name": "震山",
+				"english": "Shaken Mountain",
+				"about": "强 shakes everybody near the target.",
+				"part": "strong",
+				"splash": { "radius": 2.8, "share": 0.34 }
+			}
+		],
+		[
+			{
+				"name": "叠劲",
+				"english": "Layered Force",
+				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
+				"part": "basic",
+				"same": 0.1
+			},
+			{
+				"name": "推山",
+				"english": "Push the Mountain",
+				"about": "The answer throws the whole crowd back.",
+				"part": "answer",
+				"splash": { "radius": 3.2, "share": 0.34 },
+				"knock": 1.7
+			}
+		],
+		[
+			{
+				"name": "崩岳",
+				"english": "Falling Peak",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "余震",
+				"english": "Aftershock",
+				"about": "After 绝 the ground goes on shaking there.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false }
+			}
+		]
+	]
 }

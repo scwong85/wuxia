@@ -76,9 +76,17 @@ func tick(_delta: float) -> void:
 	pass
 
 
+## How strong its effect is at this level.
+func might() -> float:
+	return float(rule.get("might", 1.0))
+
+
 ## A hit of the rule itself, on everybody its shape touches.
 func burst(move: String, at: Vector3, facing: Vector3, share: float, except: Fighter = null) -> void:
-	var shape: Dictionary = StyleData.find_move("%s.%s" % [id, move])["shape"]
+	var shape: Dictionary = (StyleData.find_move("%s.%s" % [id, move])["shape"] as Dictionary).duplicate()
+	for size: String in ["radius", "length", "width"]:
+		if shape.has(size):
+			shape[size] = float(shape[size]) * float(rule.get("wide", 1.0))
 	for foe: Fighter in who.foes.duplicate():
 		if foe != except and foe.alive() and HitShapes.touches(shape, Fighter.flat(at), Fighter.flat(facing), Fighter.flat(foe.position), Fighter.RADIUS):
 			var away: Vector3 = foe.position - at
@@ -88,7 +96,7 @@ func burst(move: String, at: Vector3, facing: Vector3, share: float, except: Fig
 
 func strike(move: String, target: Fighter, direction: Vector3, share: float) -> void:
 	var power: Power = who.build.power(who.style()["id"])
-	power.damage *= share
-	power.posture *= share
+	power.damage *= share * might()
+	power.posture *= share * might()
 	_season(move, target, power)
 	HitResolver.extra(who, target, "%s.%s" % [id, move], direction, power)

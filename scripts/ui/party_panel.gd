@@ -11,6 +11,7 @@ var _why: String = ""
 func _ready() -> void:
 	theme = PaperTheme.make(18)
 	visible = false
+	add_to_group("menus")
 	_rows = VBoxContainer.new()
 	_rows.custom_minimum_size.x = 380
 	_rows.add_theme_constant_override("separation", 8)
@@ -22,6 +23,10 @@ func _ready() -> void:
 		_refresh())
 	Party.began.connect(func() -> void: visible = visible and Party.members.size() == 1)
 	_refresh()
+
+
+func cancel() -> void:
+	hide()
 
 
 func _process(_delta: float) -> void:

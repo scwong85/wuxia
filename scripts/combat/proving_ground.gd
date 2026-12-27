@@ -26,11 +26,13 @@ func _ready() -> void:
 
 
 ## {damage, posture, seconds} of one move, starting with fresh targets. Damage to the second and third target counts less.
-func measure(style: String, inner: String, tier: int, move: String) -> Dictionary:
+func measure(style: String, inner: String, tier: int, move: String, picks: Array[int] = []) -> Dictionary:
 	var build: Build = Build.new()
 	build.inner = inner
 	build.inner_tier = tier
 	build.style_tiers[style] = tier
+	if not picks.is_empty():
+		build.ways[style] = picks
 	hero.learn(build)
 	hero.arm(0, style)
 	hero.slot = 0
@@ -38,6 +40,7 @@ func measure(style: String, inner: String, tier: int, move: String) -> Dictionar
 	hero.push = Vector3.ZERO
 	hero.clock = FightClock.new()
 	missiles.clear()
+	hero.way_art.clear()
 	for target: Dummy in targets:
 		target.most_health = 100000.0
 		target.rise()
@@ -50,13 +53,13 @@ func measure(style: String, inner: String, tier: int, move: String) -> Dictionar
 		move = answer["move"]
 	hero.start(move, Vector3(0, 0, 1), minf(float(StyleData.find_move(move)["dash"]["metres"]), 0.6))
 	var busy: float = 0.0
-	for i: int in 260:
+	for i: int in 420:
 		now += STEP
 		hero.advance(STEP, now, Vector3.UP)
 		missiles.tick(STEP, now, Vector3.UP)
 		for target: Dummy in targets:
 			target.advance(STEP, now, Vector3.UP)
-		if hero.busy():
+		if hero.busy() or hero.way_art.going():
 			busy = (i + 1) * STEP
 		elif i * STEP > busy + 0.9:
 			break

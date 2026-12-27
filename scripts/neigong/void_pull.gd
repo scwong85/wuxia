@@ -14,7 +14,7 @@ func form_started(form: FormClock) -> void:
 	if charge < 0.05 or not part in ["strong", "ultimate"]:
 		return
 	_spending = form
-	_bonus = charge * (float(rule.get("release", 1.0)) if part == "ultimate" else 1.0)
+	_bonus = charge * (float(rule.get("release", 1.0)) if part == "ultimate" else 1.0) * might()
 	who.show_art("charge", who.position, who.facing(), 1.0 + charge)
 	charge = 0.0
 

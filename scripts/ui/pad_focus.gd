@@ -1,0 +1,215 @@
+class_name PadFocus
+extends Label
+## Lets a controller use every panel: it keeps the focus inside the one on top, finds the place again when a panel builds
+## itself anew, and gives B, LB, RB and the right stick their meaning. As a label it says which button does what.
+## Panels are in the group "menus". They may have cancel() for B and turn(by) for LB and RB.
+## Buttons with the meta "tab" are not where a panel begins; the one with the meta "first" is.
+
+const HOLD: float = 0.42  ## seconds until a held direction goes on by itself
+const AGAIN: float = 0.11
+const SCROLL: float = 900.0
+const WAYS: Dictionary[String, Side] = {"ui_up": SIDE_TOP, "ui_down": SIDE_BOTTOM, "ui_left": SIDE_LEFT, "ui_right": SIDE_RIGHT}
+
+var _hud: FightHud
+var _panel: Control
+var _texts: PackedStringArray = []  ## what stood on the buttons, to know a page again
+var _text: String = ""  ## of the button that had the focus
+var _spot: Vector2
+var _held: float = 0.0
+var _settling: int = 0  ## frames until a new page knows its size
+
+
+func _init(hud: FightHud) -> void:
+	_hud = hud
+
+
+func _ready() -> void:
+	theme = PaperTheme.make(17)
+	add_theme_stylebox_override("normal", PaperTheme.card(0.92))
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	z_index = 10
+	visible = false
+
+
+func _exit_tree() -> void:
+	Settings.in_menu = false
+
+
+## The panel on top, or null.
+func top() -> Control:
+	var children: Array[Node] = _hud.get_children()
+	for i: int in range(children.size() - 1, -1, -1):
+		if children[i].is_in_group("menus") and (children[i] as Control).visible:
+			return children[i]
+	return _hud.corner_menu()
+
+
+func _process(delta: float) -> void:
+	var now: Control = top() if Settings.on_pad else null
+	if now != _panel:
+		_leave()
+		_panel = now
+	# The button that closed the last panel must not start a leap.
+	Settings.in_menu = now != null or Settings.in_menu and Input.is_joy_button_pressed(0, JOY_BUTTON_A)
+	visible = now != null
+	if now == null:
+		return
+	_say()
+	var all: Array[Control] = _open_up(now)
+	var focus: Control = get_viewport().gui_get_focus_owner()
+	if focus == null or not all.has(focus):
+		_settling += 1
+		if _settling > 2:
+			_find_place(all)
+		return
+	_settling = 0
+	_text = _name_of(focus)
+	_spot = focus.get_global_rect().get_center()
+	_texts = _names(all)
+	if get_viewport().get_embedded_subwindows().is_empty():  # a list that is open does this itself
+		_go_on(focus, delta)
+		_scroll(focus, delta)
+
+
+func _input(event: InputEvent) -> void:
+	if _panel == null or _hud.settings.waits():
+		return
+	var press: InputEventJoypadButton = event as InputEventJoypadButton
+	var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
+	if press != null:
+		if press.button_index in [JOY_BUTTON_A, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_START, JOY_BUTTON_BACK]:
+			return
+		if press.pressed:
+			match press.button_index:
+				JOY_BUTTON_B:
+					if _panel.has_method("cancel"):
+						_panel.call("cancel")
+					elif _panel == _hud.corner_menu():
+						_hud.pad_menu = false
+				JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER:
+					if _panel.has_method("turn"):
+						_texts.clear()
+						_panel.call("turn", 1 if press.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1)
+		get_viewport().set_input_as_handled()
+	elif motion != null and motion.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+		get_viewport().set_input_as_handled()
+
+
+# --- Where the focus is
+
+## Everything in the panel that can be pressed now. What keeps away from the keyboard is opened up for the controller.
+func _open_up(panel: Control) -> Array[Control]:
+	var found: Array[Control] = []
+	for one: Node in panel.find_children("*", "Control", true, false):
+		if not (one is BaseButton or one is Slider or one is LineEdit):
+			continue
+		var it: Control = one as Control
+		var off: bool = it is BaseButton and (it as BaseButton).disabled
+		if off and it.focus_mode == Control.FOCUS_ALL:
+			it.focus_mode = Control.FOCUS_NONE
+		elif not off and it.focus_mode == Control.FOCUS_NONE:
+			it.focus_mode = Control.FOCUS_ALL
+			it.set_meta("pad_only", true)
+		if not off and it.is_visible_in_tree():
+			found.append(it)
+	return found
+
+
+## Leaves the panel as the mouse and the keyboard want it.
+func _leave() -> void:
+	_texts.clear()
+	_settling = 0
+	if is_instance_valid(_panel):
+		for one: Node in _panel.find_children("*", "Control", true, false):
+			if one.has_meta("pad_only"):
+				(one as Control).focus_mode = Control.FOCUS_NONE
+				one.remove_meta("pad_only")
+	if not get_viewport().gui_get_focus_owner() is LineEdit:
+		get_viewport().gui_release_focus()
+
+
+func _find_place(all: Array[Control]) -> void:
+	if all.is_empty():
+		return
+	var names: PackedStringArray = _names(all)
+	var known: int = 0
+	for one: String in names:
+		known += int(_texts.has(one))
+	var best: Control
+	if not _texts.is_empty() and known * 2 > maxi(names.size(), _texts.size()):
+		var least: float = INF
+		for one: Control in all:
+			var far: float = one.get_global_rect().get_center().distance_to(_spot) + (0.0 if _name_of(one) == _text else 120.0)
+			if far < least:
+				least = far
+				best = one
+	else:
+		for one: Control in all:
+			if one.has_meta("first"):
+				best = one
+				break
+			if best == null and not one.has_meta("tab") and not one is LineEdit:
+				best = one
+		if best == null:
+			best = all[0]
+	best.grab_focus()
+
+
+static func _names(all: Array[Control]) -> PackedStringArray:
+	var made: PackedStringArray = []
+	for one: Control in all:
+		made.append(_name_of(one))
+	return made
+
+
+static func _name_of(one: Control) -> String:
+	var text: String = str(one.get("text")) if one is Button else ""
+	return text if text != "" else str(one.name).get_slice("@", 0)
+
+
+# --- Sticks
+
+## A direction that is held goes from button to button.
+func _go_on(focus: Control, delta: float) -> void:
+	for way: String in WAYS:
+		if Input.is_action_pressed(way):
+			_held += delta
+			if _held < HOLD:
+				return
+			_held -= AGAIN
+			var slider: Slider = focus as Slider
+			if slider != null and WAYS[way] in [SIDE_LEFT, SIDE_RIGHT]:
+				slider.value += slider.step * (1 if WAYS[way] == SIDE_RIGHT else -1)
+				return
+			var next: Control = focus.find_valid_focus_neighbor(WAYS[way])
+			if next != null and _panel.is_ancestor_of(next):
+				next.grab_focus()
+			return
+	_held = 0.0
+
+
+func _scroll(focus: Control, delta: float) -> void:
+	var push: float = Settings.aim_stick().y
+	if absf(push) < 0.2:
+		return
+	for kind: String in ["TextEdit", "ScrollContainer"]:
+		for one: Node in _panel.find_children("*", kind, true, false):
+			if one is TextEdit:
+				(one as TextEdit).scroll_vertical += push * delta * SCROLL / 24.0
+				return
+			if one.is_ancestor_of(focus) or one.get_parent() == _panel:
+				(one as ScrollContainer).scroll_vertical += roundi(push * delta * SCROLL)
+				return
+
+
+func _say() -> void:
+	var parts: PackedStringArray = ["A choose"]
+	if _panel.has_method("cancel") or _panel == _hud.corner_menu():
+		parts.append("B back")
+	if _panel.has_method("turn"):
+		parts.append("LB RB pages")
+	parts.append("right stick scrolls")
+	text = "   ·   ".join(parts)
+	reset_size()
+	var view: Vector2 = get_viewport_rect().size
+	position = Vector2((view.x - size.x) * 0.5, view.y - size.y - 6.0).floor()

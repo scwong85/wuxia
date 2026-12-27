@@ -5,7 +5,7 @@ extends InnerArt
 func hit_landing(target: Fighter, move: Dictionary, power: Power) -> void:
 	if target.state == Fighter.Kind.HELD and target.hold == Power.Hold.FROST:
 		if move.get("heavy", false):
-			power.damage *= float(rule["shatter"])
+			power.damage *= float(rule["shatter"]) * might()
 		return
 	power.chill = 1.0
 	if target.chill + 1.0 >= float(rule["layers"]):
