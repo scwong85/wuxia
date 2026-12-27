@@ -11,3 +11,4 @@ exclude_tags = ["web", "no-webrtc"]
 windows.x86_64 = "lib/libwebrtc_native.windows.template_release.x86_64.dll"
 linux.x86_64 = "lib/libwebrtc_native.linux.template_release.x86_64.so"
 macos = "lib/libwebrtc_native.macos.template_release.universal.framework"
+android.arm64 = "lib/libwebrtc_native.android.template_release.arm64.so"

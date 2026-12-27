@@ -1,51 +1,89 @@
 extends Node
-## Turns keys, mouse buttons and controller buttons into the actions of a fight.
-## Holding RT gives the face buttons and RB their form, as in PLAN.md.
+## What the player prefers on this device, and how keys, mouse buttons, controller buttons and fingers become the actions
+## of a fight. Holding RT gives the controller's buttons their form, as in PLAN.md.
 
-const KEYS: Dictionary[Key, String] = {
-	KEY_J: "light", KEY_Q: "form_1", KEY_E: "form_2", KEY_R: "form_3", KEY_F: "form_4", KEY_V: "form_5",
-	KEY_K: "parry", KEY_SPACE: "dodge", KEY_TAB: "swap",
+## A number above 0 is a key, one below 0 a mouse button.
+const KEYS: Dictionary[String, int] = {
+	"light": -MOUSE_BUTTON_LEFT, "form_1": KEY_Q, "form_2": KEY_E, "form_3": KEY_R, "form_4": KEY_F, "form_5": KEY_V,
+	"parry": -MOUSE_BUTTON_RIGHT, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT,
+	"up": KEY_W, "left": KEY_A, "down": KEY_S, "right": KEY_D,
 }
-const MOUSE: Dictionary[MouseButton, String] = {MOUSE_BUTTON_LEFT: "light", MOUSE_BUTTON_RIGHT: "parry"}
-const PAD: Dictionary[JoyButton, String] = {
-	JOY_BUTTON_X: "light", JOY_BUTTON_LEFT_SHOULDER: "parry", JOY_BUTTON_B: "dodge", JOY_BUTTON_Y: "swap",
+const PAD: Dictionary[String, int] = {
+	"light": JOY_BUTTON_X, "parry": JOY_BUTTON_LEFT_SHOULDER, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_Y, "leap": JOY_BUTTON_A,
+	"form_1": JOY_BUTTON_A, "form_2": JOY_BUTTON_B, "form_3": JOY_BUTTON_X, "form_4": JOY_BUTTON_Y, "form_5": JOY_BUTTON_RIGHT_SHOULDER,
 }
-const PAD_FORMS: Dictionary[JoyButton, String] = {
-	JOY_BUTTON_A: "form_1", JOY_BUTTON_B: "form_2", JOY_BUTTON_X: "form_3", JOY_BUTTON_Y: "form_4",
-	JOY_BUTTON_RIGHT_SHOULDER: "form_5",
+const NAMES: Dictionary[String, String] = {
+	"light": "Light attack", "form_1": "Form 1", "form_2": "Form 2", "form_3": "Form 3", "form_4": "Form 4", "form_5": "绝招",
+	"parry": "Parry", "dodge": "Dodge", "swap": "Swap weapon", "leap": "轻功 (hold)",
+	"up": "Run up", "left": "Run left", "down": "Run down", "right": "Run right",
 }
-const LABELS: Dictionary[String, String] = {
-	"light": "click", "form_1": "Q", "form_2": "E", "form_3": "R", "form_4": "F", "form_5": "V",
-	"parry": "right click", "dodge": "Space", "swap": "Tab", "leap": "hold Shift",
+## These work as well, unless the player gave them another task.
+const SECOND: Dictionary[int, String] = {KEY_J: "light", KEY_K: "parry"}
+## The game's own keys, which cannot be given away.
+const TAKEN: PackedInt32Array = [KEY_ESCAPE, KEY_ENTER, KEY_C, KEY_P, KEY_G, KEY_T, KEY_O]
+const PAD_NAMES: Dictionary[int, String] = {
+	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y", JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB",
+	JOY_BUTTON_LEFT_STICK: "left stick", JOY_BUTTON_RIGHT_STICK: "right stick", JOY_BUTTON_DPAD_UP: "up", JOY_BUTTON_DPAD_DOWN: "down",
+	JOY_BUTTON_DPAD_LEFT: "left", JOY_BUTTON_DPAD_RIGHT: "right",
 }
-const PAD_LABELS: Dictionary[String, String] = {
-	"light": "X", "form_1": "RT+A", "form_2": "RT+B", "form_3": "RT+X", "form_4": "RT+Y", "form_5": "RT+RB",
-	"parry": "LB", "dodge": "B", "swap": "Y", "leap": "hold A",
+const TOUCH_LABELS: Dictionary[String, String] = {
+	"light": "攻", "form_1": "一", "form_2": "二", "form_3": "三", "form_4": "四", "form_5": "绝",
+	"parry": "挡", "dodge": "闪", "swap": "换", "leap": "hold 轻",
 }
-
 const FILE: String = "user://settings.cfg"
 
 signal device_changed
+signal view_changed  ## detail, text size, or how touch works
 
 var on_pad: bool = false
+var on_touch: bool = false
+var keys: Dictionary[String, int] = {}
+var pad: Dictionary[String, int] = {}
+## What the fingers do, written by TouchControls.
+var touch_stick: Vector2 = Vector2.ZERO
+var touch_leap: bool = false
+var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
 var _forms_held: bool = false
 var _kept: ConfigFile = ConfigFile.new()
 
 
 func _ready() -> void:
 	_kept.load(FILE)
-	for way: Array in [["left", KEY_A, KEY_LEFT, JOY_AXIS_LEFT_X, -1.0], ["right", KEY_D, KEY_RIGHT, JOY_AXIS_LEFT_X, 1.0],
-			["up", KEY_W, KEY_UP, JOY_AXIS_LEFT_Y, -1.0], ["down", KEY_S, KEY_DOWN, JOY_AXIS_LEFT_Y, 1.0]]:
+	for way: Array in [["left", JOY_AXIS_LEFT_X, -1.0], ["right", JOY_AXIS_LEFT_X, 1.0], ["up", JOY_AXIS_LEFT_Y, -1.0], ["down", JOY_AXIS_LEFT_Y, 1.0]]:
 		InputMap.add_action(way[0], 0.25)
-		for i: int in [1, 2]:
-			var press: InputEventKey = InputEventKey.new()
-			press.physical_keycode = way[i]
-			InputMap.action_add_event(way[0], press)
-		var stick: InputEventJoypadMotion = InputEventJoypadMotion.new()
-		stick.axis = way[3]
-		stick.axis_value = way[4]
-		InputMap.action_add_event(way[0], stick)
+	load_controls()
+	on_touch = kept("touch", "auto") == "on" or kept("touch", "auto") == "auto" and is_phone()
+	apply()
 
+
+# --- Which device is in use
+
+static func is_phone() -> bool:
+	return ["mobile", "web_android", "web_ios"].any(func(kind: String) -> bool: return OS.has_feature(kind))
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and kept("touch", "auto") != "off":
+		_use(false, true)
+
+
+## Somebody plays with something else now, and the labels on the screen follow.
+func _use(with_pad: bool, with_touch: bool = false) -> void:
+	if kept("touch", "auto") == "on" and not with_pad:
+		with_touch = true
+	if on_pad == with_pad and on_touch == with_touch:
+		return
+	var touch_before: bool = on_touch
+	on_pad = with_pad
+	on_touch = with_touch
+	if touch_before != on_touch:
+		touch_stick = Vector2.ZERO
+		touch_leap = false
+		apply()
+	device_changed.emit()
+
+
+# --- Actions
 
 ## The action a press stands for, or "".
 func action_of(event: InputEvent) -> String:
@@ -54,39 +92,47 @@ func action_of(event: InputEvent) -> String:
 		if motion.axis == JOY_AXIS_TRIGGER_RIGHT:
 			_forms_held = motion.axis_value > 0.4
 		if absf(motion.axis_value) > 0.4:
-			_use_pad(true)
+			_use(true)
 		return ""
-	if not event.is_pressed() or event.is_echo():
-		return ""
+	if not event.is_pressed() or event.is_echo() or event.device == InputEvent.DEVICE_ID_EMULATION:
+		return ""  # a finger also sends a click
 	if event is InputEventJoypadButton:
-		_use_pad(true)
-		var button: JoyButton = (event as InputEventJoypadButton).button_index
-		return (PAD_FORMS if _forms_held else PAD).get(button, "")
+		_use(true)
+		for action: String in pad:
+			if pad[action] == (event as InputEventJoypadButton).button_index and action.begins_with("form_") == _forms_held and action != "leap":
+				return action
+		return ""
+	var code: int = code_of(event)
+	if code == 0:
+		return ""
+	_use(false)
+	var found: Variant = keys.find_key(code)
+	if found == null:
+		found = SECOND.get(code, "")
+	return "" if found in ["up", "left", "down", "right", "leap"] else found
+
+
+## The number that `keys` holds for this press, or 0.
+static func code_of(event: InputEvent) -> int:
 	if event is InputEventMouseButton:
-		_use_pad(false)
-		return MOUSE.get((event as InputEventMouseButton).button_index, "")
-	if event is InputEventKey:
-		_use_pad(false)
-		var key: InputEventKey = event
-		return KEYS.get(key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode, "")
-	return ""
+		return -(event as InputEventMouseButton).button_index
+	var key: InputEventKey = event as InputEventKey
+	return 0 if key == null else (key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode)
 
 
 ## True while the button for 轻功 is down.
 func leap_held() -> bool:
-	if get_viewport().gui_get_focus_owner() is LineEdit:
+	if _is_typing():
 		return false
-	return Input.is_physical_key_pressed(KEY_SHIFT) or not _forms_held and Input.is_joy_button_pressed(0, JOY_BUTTON_A)
-
-
-func label(action: String) -> String:
-	return (PAD_LABELS if on_pad else LABELS).get(action, "")
+	var code: int = keys["leap"]
+	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton)
+	return down or touch_leap or not _forms_held and Input.is_joy_button_pressed(0, pad["leap"] as JoyButton)
 
 
 func stick() -> Vector2:
-	if get_viewport().gui_get_focus_owner() is LineEdit:
-		return Vector2.ZERO  # somebody is typing
-	return Input.get_vector("left", "right", "up", "down")
+	if _is_typing():
+		return Vector2.ZERO
+	return touch_stick if on_touch and touch_stick != Vector2.ZERO else Input.get_vector("left", "right", "up", "down")
 
 
 ## The right stick, or nothing when it rests.
@@ -95,7 +141,101 @@ func aim_stick() -> Vector2:
 	return way if way.length() > 0.35 else Vector2.ZERO
 
 
-## A choice that is remembered on this device.
+func _is_typing() -> bool:
+	return get_viewport().gui_get_focus_owner() is LineEdit
+
+
+## What to press for an action, in words.
+func label(action: String) -> String:
+	if on_touch:
+		return TOUCH_LABELS.get(action, "")
+	return ("hold " if action == "leap" else "") + (pad_name(action) if on_pad else key_name(action))
+
+
+func key_name(action: String) -> String:
+	var code: int = keys.get(action, 0)
+	if code < 0:
+		return {-MOUSE_BUTTON_LEFT: "click", -MOUSE_BUTTON_RIGHT: "right click", -MOUSE_BUTTON_MIDDLE: "middle click"}.get(code, "mouse %d" % -code)
+	return OS.get_keycode_string(code as Key)
+
+
+func pad_name(action: String) -> String:
+	return ("RT+" if action.begins_with("form_") else "") + PAD_NAMES.get(pad.get(action, -1), "button %d" % pad.get(action, -1))
+
+
+# --- Changing the controls
+
+func load_controls() -> void:
+	keys = KEYS.duplicate()
+	pad = PAD.duplicate()
+	for action: String in KEYS:
+		var code: Variant = _kept.get_value("keys", action, KEYS[action])
+		keys[action] = code if code is int else KEYS[action]
+	for action: String in PAD:
+		var button: Variant = _kept.get_value("pad", action, PAD[action])
+		pad[action] = button if button is int else PAD[action]
+	_tell_input_map()
+
+
+## Gives an action another key. Whatever had that key gets the old one. False when the game needs that key itself.
+func bind_key(action: String, code: int) -> bool:
+	if code == 0 or TAKEN.has(code) or code <= -MOUSE_BUTTON_WHEEL_UP and code >= -MOUSE_BUTTON_WHEEL_RIGHT:
+		return false
+	var other: Variant = keys.find_key(code)
+	if other != null:
+		keys[other] = keys[action]
+	keys[action] = code
+	_keep_controls()
+	return true
+
+
+func bind_pad(action: String, button: int) -> bool:
+	if not PAD_NAMES.has(button):
+		return false
+	for other: String in pad:
+		if other != action and pad[other] == button and other.begins_with("form_") == action.begins_with("form_"):
+			pad[other] = pad[action]
+	pad[action] = button
+	_keep_controls()
+	return true
+
+
+func reset_controls() -> void:
+	keys = KEYS.duplicate()
+	pad = PAD.duplicate()
+	_keep_controls()
+
+
+func _keep_controls() -> void:
+	for action: String in keys:
+		_kept.set_value("keys", action, keys[action])
+	for action: String in pad:
+		_kept.set_value("pad", action, pad[action])
+	_kept.save(FILE)
+	_tell_input_map()
+	device_changed.emit()
+
+
+func _tell_input_map() -> void:
+	for way: Array in [["left", KEY_LEFT, JOY_AXIS_LEFT_X, -1.0], ["right", KEY_RIGHT, JOY_AXIS_LEFT_X, 1.0], ["up", KEY_UP, JOY_AXIS_LEFT_Y, -1.0], ["down", KEY_DOWN, JOY_AXIS_LEFT_Y, 1.0]]:
+		InputMap.action_erase_events(way[0])
+		for code: int in [keys[way[0]], way[1]]:
+			if code < 0:
+				var click: InputEventMouseButton = InputEventMouseButton.new()
+				click.button_index = -code as MouseButton
+				InputMap.action_add_event(way[0], click)
+			elif code == keys[way[0]] or keys.find_key(code) == null:
+				var press: InputEventKey = InputEventKey.new()
+				press.physical_keycode = code as Key
+				InputMap.action_add_event(way[0], press)
+		var push: InputEventJoypadMotion = InputEventJoypadMotion.new()
+		push.axis = way[2]
+		push.axis_value = way[3]
+		InputMap.action_add_event(way[0], push)
+
+
+# --- What is remembered
+
 func kept(key: String, usual: Variant) -> Variant:
 	var value: Variant = _kept.get_value("player", key, usual)
 	return value if typeof(value) == typeof(usual) else usual
@@ -106,7 +246,45 @@ func keep(key: String, value: Variant) -> void:
 	_kept.save(FILE)
 
 
-func _use_pad(on: bool) -> void:
-	if on_pad != on:
-		on_pad = on
-		device_changed.emit()
+## Fewer lines, plants and drops, and a coarser picture, for phones.
+func low_detail() -> bool:
+	var wanted: String = kept("detail", "auto")
+	return wanted == "low" or wanted == "auto" and (is_phone() or on_touch)
+
+
+## How much larger than usual text and buttons are.
+func text_scale() -> float:
+	var wanted: float = kept("text", 0.0)
+	return clampf(wanted, 1.0, 1.6) if wanted > 0.0 else (1.3 if on_touch else 1.0)
+
+
+## Brings screen and sound in line with what is kept.
+func apply() -> void:
+	FightClock.strength = clampf(kept("hit_pause", 1.0), 0.0, 2.0)
+	var loud: float = clampf(kept("volume", 0.8), 0.0, 1.0)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(loud / 0.8, 0.0001)))
+	AudioServer.set_bus_mute(0, loud <= 0.0)
+	Ink.show_scenery_outlines(not low_detail())
+	var window: Window = get_window()
+	window.content_scale_factor = text_scale()
+	window.scaling_3d_scale = 0.7 if low_detail() else 1.0
+	window.msaa_3d = Viewport.MSAA_DISABLED if low_detail() else Viewport.MSAA_2X
+	if DisplayServer.get_name() != "headless" and OS.has_feature("pc"):
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if kept("vsync", true) else DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = kept("max_fps", 0)
+		if kept("fullscreen", false) != is_fullscreen():
+			show_fullscreen(kept("fullscreen", false))
+	view_changed.emit()
+
+
+func change(key: String, value: Variant) -> void:
+	keep(key, value)
+	apply()
+
+
+static func is_fullscreen() -> bool:
+	return DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+
+
+static func show_fullscreen(on: bool) -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)

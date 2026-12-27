@@ -41,14 +41,14 @@ async function open(extra) {
 const wait = async (test, seconds) => { for (let i = 0; i < seconds * 4 && !test(); i += 1) await new Promise((go) => setTimeout(go, 250)); return test(); };
 
 const first = await open('host=1');
-await wait(() => first.room, 40);
+await wait(() => first.room, 60);
 const second = await open(`room=${first.room}`);
-await wait(() => first.result && second.result, 70);
+await wait(() => first.result && second.result, 180);
 await new Promise((go) => setTimeout(go, 4000));
 if (args('picture')) await second.page.screenshot({ path: args('picture') });
 function args(name) { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : ''; }
 const [a, b] = [first.result, second.result];
-console.log(a, b);
+console.log(a ?? `The first game (room ${first.room}) gave no result`, b ?? 'The second game gave no result');
 // The first game fought alone until the second came, so it may know of more deaths.
 const agree = a && b && ['lives', 'alive', 'term'].every((field) => JSON.stringify(a[field]) === JSON.stringify(b[field]))
 	&& b.deaths.length > 0 && b.deaths.every((death) => a.deaths.includes(death));

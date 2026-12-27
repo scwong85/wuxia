@@ -60,7 +60,7 @@ func tick(time: float) -> void:
 
 ## `tint` colours part of the drops; its alpha says how strongly. `strength` is 1 for a normal hit.
 func splash(at: Vector3, direction: Vector3, time: float, tint: Color, strength: float = 1.0) -> void:
-	for i: int in roundi(DROPS * strength):
+	for i: int in roundi(DROPS * strength * (0.6 if Settings.low_detail() else 1.0)):
 		var speed: Vector3 = direction * _rng.randf_range(1.5, 6.5) * lerpf(1.0, strength, 0.5)
 		speed += Vector3(_rng.randf_range(-1, 1), _rng.randf_range(0.2, 1.6), _rng.randf_range(-1, 1)) * 2.0
 		_drop(at, speed, _rng.randf_range(0.03, 0.09) if i > 2 else _rng.randf_range(0.12, 0.2), time, tint, i % 3 == 0)

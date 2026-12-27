@@ -106,7 +106,7 @@ static func _dialog(parent: Node, mode: FileDialog.FileMode) -> FileDialog:
 	made.access = FileDialog.ACCESS_FILESYSTEM
 	made.file_mode = mode
 	made.use_native_dialog = true
-	made.filters = ["*.json;Wuxia hero"]
+	made.filters = ["*.json;Wuxia hero;application/json,text/plain,application/octet-stream"]
 	parent.add_child(made)
 	made.popup_centered(Vector2i(800, 520))
 	return made

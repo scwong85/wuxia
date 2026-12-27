@@ -52,6 +52,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		else:
 			title = panel
 	title.chosen.connect(_on_chosen)
+	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
 		var made: HeroRecord = HeroRecord.begin("Bot", 0, options.get("school", "qingyan"))
@@ -61,10 +62,20 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 			set_out(options.get("dungeon", "bamboo"), int(options.get("tier", "1")), int(options.get("seed", "7")))
 	else:
 		title.show_heroes()
-	# For pictures: page=new, arts, gear, schools, way or save.
+	# To see that a hero travels: give=1 hands over the bot's hero as a file, load=<file> reads one and says who it is.
+	if options.get("give", "") == "1" and record != null:
+		record.take(Loot.roll(_rng, 3, 0.4))
+		print("HERO_GIVEN ", hash(Saves.write(record)))
+		Saves.give_file(self, record)
+	if options.has("load") and not OS.has_feature("web"):
+		var read: HeroRecord = Saves.read(FileAccess.get_file_as_string(options["load"]))
+		print("HERO_READ ", hash(Saves.write(read)) if read != null else 0, " %s, level %d" % [read.name, read.level()] if read != null else "")
+	# For pictures: page=new, view, controls, touch, credits, arts, gear, schools, way or save.
 	if options.get("page", "") == "new":
 		title._make(1)
 		title.visible = true
+	elif SettingsPanel.TABS.has(options.get("page", "")):
+		hud.settings.open(options["page"])
 	elif Ledger.TABS.has(options.get("page", "")):
 		for i: int in 5:
 			record.take(Loot.roll(_rng, 3, 0.4))
@@ -438,7 +449,7 @@ func _offer_gear(items: Array[Dictionary]) -> void:
 		cards.append({"title": "%s  %s" % [Loot.title(item), Loot.about(item)["english"]], "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
 			record.take(item)
 			_log.append(Loot.title(item))
-			_taken("%s goes into the bag. Press C to look." % Loot.title(item))})
+			_taken("%s goes into the bag." % Loot.title(item))})
 	choice.offer("Equipment", "One of these is yours.", cards)
 
 
@@ -505,7 +516,7 @@ func _practise(id: String, gain: float) -> void:
 			hud.toast("%s: %s" % [Screen.art_name(id), Build.TIERS[record.tier(id)]], PaperTheme.SEAL)
 			hero.learn(record.build(), record.life())
 		"ripe":
-			hud.toast("%s needs a 突破 to go on. Press C." % Screen.art_name(id), PaperTheme.SEAL)
+			hud.toast("%s needs a 突破 to go on. Look into your book." % Screen.art_name(id), PaperTheme.SEAL)
 
 
 # --- Screens
@@ -513,23 +524,53 @@ func _practise(id: String, gain: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	var pad: InputEventJoypadButton = event as InputEventJoypadButton
-	var opens: bool = key != null and key.pressed and not key.echo and key.physical_keycode in [KEY_C, KEY_ESCAPE] or pad != null and pad.pressed and pad.button_index == JOY_BUTTON_START
-	if opens and record != null:
+	var opens: bool = key != null and key.pressed and not key.echo and key.physical_keycode == KEY_C or pad != null and pad.pressed and pad.button_index == JOY_BUTTON_START
+	if opens and record != null and not hud.settings.visible:
 		if ledger.visible:
 			ledger.close()
 		elif not title.visible:
 			ledger.open("arts" if in_run() else ("schools" if teacher_near() != "" else "way"))
 		return
-	if ledger != null and (ledger.visible or title.visible or choice.open()):
+	if ledger != null and (ledger.visible or title.visible or choice.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return
 	super(event)
+
+
+## Esc and the settings also work while a screen is open.
+func _is_for_everywhere(key: InputEventKey, pad: InputEventJoypadButton) -> bool:
+	return key != null and key.physical_keycode in [KEY_ESCAPE, KEY_O] and not get_viewport().gui_get_focus_owner() is LineEdit or pad != null and pad.button_index == JOY_BUTTON_BACK
+
+
+func back() -> bool:
+	if super():
+		return true
+	if ledger.visible:
+		ledger.close()
+	elif title.visible:
+		return not Settings.is_phone()  # leaves the game there
+	elif record != null and not choice.open():
+		ledger.open("arts" if in_run() else "way")
+	return true
+
+
+func nearby() -> Dictionary:
+	var id: String = teacher_near()
+	if id == "" or record == null or in_run():
+		return {}
+	return {"text": "Speak to " + str(StyleData.schools()[id]["master"]["name"]), "call": func() -> void: ledger.open("schools")}
+
+
+## A phone may never come back to a game it has put aside.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST] and record != null:
+		save()
 
 
 func _process(delta: float) -> void:
 	for id: String in _teachers:
 		_teachers[id].tick(delta)
 	if ready_to_play and title != null:
-		var busy: bool = ledger.visible or title.visible
+		var busy: bool = ledger.visible or title.visible or hud.settings.visible
 		hud.covered = busy
 		hero.climbs = hero.climbs and not busy
 	super(delta)
@@ -542,7 +583,7 @@ func signs() -> Array[Dictionary]:
 			var far: float = _teachers[id].position.distance_to(hero.position)
 			if far < 9.0:
 				made.append({"at": _teachers[id].position + Vector3(0, 2.5, 0), "seal": str(StyleData.schools()[id]["name"]).left(1), "ink": Color(str(StyleData.schools()[id]["ink"])),
-					"text": StyleData.schools()[id]["master"]["name"] + ("" if far > 2.4 else ": press " + ("Start" if Settings.on_pad else "C"))})
+					"text": StyleData.schools()[id]["master"]["name"] + ("" if far > 2.4 or Settings.on_touch else ": press " + ("Start" if Settings.on_pad else "C"))})
 		return made
 	if tide >= CLEARED:
 		for i: int in doors.size():

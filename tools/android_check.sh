@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# On a GitHub runner: starts the game in an Android emulator and checks that it reads the hero of tools/carry_test.mjs.
+# Usage: tools/android_check.sh <hero.json>   (with <hero.json>.sum beside it)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+hero="$1"; out=build/android_check; tools="$ANDROID_HOME/cmdline-tools/latest/bin"; adb="$ANDROID_HOME/platform-tools/adb"
+mkdir -p "$out"; touch build/.gdignore
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
+sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+image="system-images;android-34;default;x86_64"
+yes | "$tools/sdkmanager" --install emulator "$image" > /dev/null || true
+echo no | "$tools/avdmanager" create avd --force --name check --package "$image" --device pixel_5
+"$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$out/emulator.txt" 2>&1 &
+# The emulator has a PC's processor, so this build is made for that one. The runner's checkout is thrown away afterwards.
+cp "$hero" data/carried_hero.json
+sed -i 's|architectures/x86_64=false|architectures/x86_64=true|; s|architectures/arm64-v8a=true|architectures/arm64-v8a=false|' export_presets.cfg
+sed -i '/^architectures\/x86_64=true/a command_line/extra_args="-- scene=journey load=res://data/carried_hero.json"' export_presets.cfg
+godot --headless --import
+tools/package.sh android
+timeout 400 "$adb" wait-for-device
+for _ in $(seq 150); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+"$adb" install -r build/android/wuxia-android.apk
+"$adb" logcat -c
+"$adb" shell monkey -p io.github.scwong85.wuxia -c android.intent.category.LAUNCHER 1
+for _ in $(seq 60); do "$adb" logcat -d -s godot > "$out/log.txt"; grep -q HERO_READ "$out/log.txt" && break; sleep 2; done
+sleep 5; "$adb" exec-out screencap -p > "$out/screen.png"
+"$adb" emu kill || true
+grep -E "HERO_READ|ERROR" "$out/log.txt" || tail -40 "$out/log.txt"
+grep -q "HERO_READ $(cat "$hero.sum")" "$out/log.txt"

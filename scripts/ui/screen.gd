@@ -11,6 +11,8 @@ func _init(size_wanted: Vector2 = Vector2(980, 600)) -> void:
 	theme = PaperTheme.make(19)
 	add_theme_stylebox_override("panel", PaperTheme.card(0.96))
 	visible = false
+	add_to_group("screens")
+	add_to_group("over")
 
 
 ## Empties the sheet. What is added afterwards scrolls when it is too long.
@@ -63,6 +65,7 @@ static func slip(parent: Node, solid: float = 0.6) -> VBoxContainer:
 	look.bg_color = Color(0.90, 0.87, 0.79, solid)
 	card.add_theme_stylebox_override("panel", look)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.mouse_filter = Control.MOUSE_FILTER_PASS  # so that a finger can move the page
 	parent.add_child(card)
 	var made: VBoxContainer = VBoxContainer.new()
 	made.add_theme_constant_override("separation", 4)
@@ -74,6 +77,7 @@ static func slip(parent: Node, solid: float = 0.6) -> VBoxContainer:
 static func button(parent: Node, text: String, action: Callable, enabled: bool = true) -> Button:
 	var made: Button = Button.new()
 	made.text = text
+	made.custom_minimum_size.y = 48.0 if Settings.on_touch else 0.0
 	made.disabled = not enabled
 	made.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	made.pressed.connect(action, CONNECT_DEFERRED)

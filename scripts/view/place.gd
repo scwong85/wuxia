@@ -108,6 +108,8 @@ func _scatter(one: Dictionary) -> void:
 func _plant() -> void:
 	var source: Node = SCENERY.instantiate()
 	for kind: String in _spots:
+		if kind == "Grass" and Settings.low_detail():
+			continue
 		var many: MultiMesh = MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
 		many.mesh = (source.find_child(kind) as MeshInstance3D).mesh

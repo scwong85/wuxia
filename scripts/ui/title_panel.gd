@@ -3,6 +3,7 @@ extends Screen
 ## The first screen: the heroes on this device, a new one, or one brought from elsewhere.
 
 signal chosen(slot: int, hero: HeroRecord)
+signal wants_settings(tab: String)
 
 var _slot: int = 0
 var _name: String = ""
@@ -42,6 +43,12 @@ func show_heroes() -> void:
 	more.alignment = BoxContainer.ALIGNMENT_CENTER
 	button(more, "Training ground", func() -> void: Main.open("arena"))
 	button(more, "Single fights", func() -> void: Main.open("trial"))
+	# The site also holds the downloads; see .github/workflows/build.yml.
+	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")).ends_with(".github.io"):
+		button(more, "For Windows", func() -> void: JavaScriptBridge.eval("location.href = 'downloads/wuxia-windows.zip'"))
+		button(more, "For Android", func() -> void: JavaScriptBridge.eval("location.href = 'downloads/wuxia-android.apk'"))
+	button(more, "Settings", func() -> void: wants_settings.emit("view"))
+	button(more, "Credits", func() -> void: wants_settings.emit("credits"))
 	focus_first()
 
 
@@ -78,6 +85,8 @@ func _paste(slot: int) -> void:
 	rows.add_child(field)
 	var both: HBoxContainer = row(rows)
 	button(both, "Back", show_heroes)
+	if not OS.has_feature("web"):  # a browser only pastes into the field itself
+		button(both, "Paste", func() -> void: field.text = DisplayServer.clipboard_get())
 	button(both, "Bring in", func() -> void: _bring(Saves.read(field.text), slot))
 
 

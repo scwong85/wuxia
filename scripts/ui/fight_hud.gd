@@ -2,13 +2,14 @@ class_name FightHud
 extends CanvasLayer
 ## Health, posture, the forms of both weapons and the switches of the stage.
 
-const PAUSES: Array[Array] = [["soft", 1.0], ["strong", 1.8], ["off", 0.0]]
-
 const NEWS: float = 2.6
 
 var party: PartyPanel
 var _arena: Stage
-var _pause: int = 0
+var settings: SettingsPanel
+var _corner_rows: VBoxContainer
+var _menu: Button  ## on a phone the corner is folded up
+var _menu_open: bool = false
 var _bars: Control
 var _side: PanelContainer
 var _corner: PanelContainer
@@ -48,24 +49,24 @@ func _ready() -> void:
 	_forms.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_side.add_child(_forms)
 
+	add_child(TouchControls.new(_arena))
 	var top: PanelContainer = _panel(Control.PRESET_TOP_RIGHT)
 	_corner = top
 	var rows: VBoxContainer = VBoxContainer.new()
 	top.add_child(rows)
-	var play: Button = Button.new()
-	play.text = "Play together (P)"
-	play.focus_mode = Control.FOCUS_NONE
-	play.pressed.connect(func() -> void: party.visible = not party.visible)
-	rows.add_child(play)
+	_corner_rows = rows
+	_menu = button(rows, "Menu", func() -> void:
+		_menu_open = not _menu_open
+		_name_buttons())
+	button(rows, "Play together (P)", func() -> void: party.visible = not party.visible)
 	_arena.fill_menu(self, rows)
-	var pause: Button = button(rows, "", Callable())
-	pause.pressed.connect(func() -> void:
-		_pause = (_pause + 1) % PAUSES.size()
-		_show_pause(pause))
-	_show_pause(pause)
+	button(rows, "Settings (O)", func() -> void: settings.open("view"))
+	_name_buttons()
 	_tally = Label.new()
 	rows.add_child(_tally)
 
+	settings = SettingsPanel.new()
+	add_child(settings)
 	party = PartyPanel.new()
 	add_child(party)
 
@@ -82,7 +83,9 @@ func _ready() -> void:
 			_lack = 0.5
 			_arena.impact.sound.play("dry"))
 	Events.phase_begun.connect(func(_who: Foe, phase: Dictionary) -> void: announce(str(phase.get("says", ""))))
-	Settings.device_changed.connect(func() -> void: _shown = "")
+	Settings.device_changed.connect(func() -> void:
+		_shown = ""
+		_name_buttons())
 
 
 func _panel(corner: Control.LayoutPreset) -> PanelContainer:
@@ -95,17 +98,36 @@ func _panel(corner: Control.LayoutPreset) -> PanelContainer:
 	return made
 
 
-func _show_pause(which: Button) -> void:
-	which.text = "Hit pause: " + str(PAUSES[_pause][0])
-	FightClock.strength = PAUSES[_pause][1]
+## The key of a button stands in brackets, except where there are no keys.
+func _name_buttons() -> void:
+	for one: Node in _corner_rows.get_children():
+		if one is Button and one.has_meta("text"):
+			(one as Button).text = str(one.get_meta("text")).get_slice(" (", 0) if Settings.on_touch else str(one.get_meta("text"))
+		if one != _tally:
+			(one as Control).visible = Settings.on_touch if one == _menu else (_menu_open or not Settings.on_touch)
+	_corner.reset_size.call_deferred()
+
+
+## Something lies over the fight, and takes keys and fingers.
+func busy() -> bool:
+	return covered or _menu_open and Settings.on_touch or party.visible or _arena.tuning.visible or _arena.practice.visible or screen_open()
+
+
+func screen_open() -> bool:
+	return get_tree().get_nodes_in_group("over").any(func(one: Node) -> bool: return (one as Control).visible)
 
 
 func button(parent: Node, text: String, action: Callable) -> Button:
 	var made: Button = Button.new()
 	made.text = text
+	made.set_meta("text", text)
 	made.focus_mode = Control.FOCUS_NONE
-	if action.is_valid():
-		made.pressed.connect(action)
+	made.pressed.connect(func() -> void:
+		if made != _menu:
+			_menu_open = false
+			_name_buttons()
+		if action.is_valid():
+			action.call())
 	parent.add_child(made)
 	return made
 
@@ -142,9 +164,9 @@ func _process(delta: float) -> void:
 		if one["left"] <= 0.0:
 			_toasts.erase(one)
 	_news_left = maxf(_news_left - delta, 0.0)
-	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered
-	_corner.visible = not covered
-	_tally.visible = _arena.shows_tally()
+	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch
+	_corner.visible = not covered and not settings.visible
+	_tally.visible = _arena.shows_tally() and not Settings.on_touch
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
@@ -244,7 +266,7 @@ func _draw_bars() -> void:
 ## The bar of a boss lies at the bottom of the screen, with a mark where its next phase begins.
 func _draw_boss(foe: Foe) -> void:
 	var wide: float = minf(_bars.size.x * 0.5, 620.0)
-	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, _bars.size.y - 62.0)
+	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, 108.0 if Settings.on_touch else _bars.size.y - 62.0)
 	_words(at + Vector2(wide * 0.5, -12), "%s  %s" % [foe.title(), foe.about["english"]], 22)
 	_bar(at, Vector2(wide, 12), foe.health / foe.most_health, PaperTheme.INK)
 	for phase: Dictionary in foe.about.get("phases", []):

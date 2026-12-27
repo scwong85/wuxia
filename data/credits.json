@@ -1,0 +1,65 @@
+{
+	"about": "Everything the game ships with that has a licence or an author. Every file in assets and addons must match one entry (tests/unit/test_credits.gd).",
+	"entries": [
+		{
+			"what": "Skeleton, body and eight animation clips: Universal Animation Library",
+			"by": "Quaternius, quaternius.com",
+			"licence": "CC0 1.0 (public domain)",
+			"files": ["assets/characters/*"],
+			"kept": "art/source/ual1/LICENSE.txt"
+		},
+		{
+			"what": "Clothes, faces, hair, weapons, all other animation, scenery, textures, sounds and icon",
+			"by": "Made for this game by the scripts in its art folder",
+			"licence": "Part of the game",
+			"files": [
+				"assets/characters/*",
+				"assets/scenery/*",
+				"assets/textures/*",
+				"assets/sounds/*",
+				"assets/icon/*"
+			]
+		},
+		{
+			"what": "Font: cut down and renamed from LXGW WenKai",
+			"by": "LXGW and contributors",
+			"licence": "SIL Open Font License 1.1",
+			"files": ["assets/fonts/*"],
+			"texts": ["res://assets/fonts/OFL.txt"]
+		},
+		{
+			"what": "Direct lines between friends on PC and Android: webrtc-native 1.2.2",
+			"by": "Godot Engine contributors, with libdatachannel, libjuice, libsrtp, Mbed TLS, plog and usrsctp",
+			"licence": "MIT; the parts have their own",
+			"files": ["addons/webrtc_native/*"],
+			"texts": [
+				"res://addons/webrtc_native/LICENSE.webrtc-native",
+				"res://addons/webrtc_native/LICENSE.libdatachannel",
+				"res://addons/webrtc_native/LICENSE.libjuice",
+				"res://addons/webrtc_native/LICENSE.libsrtp",
+				"res://addons/webrtc_native/LICENSE.mbedtls",
+				"res://addons/webrtc_native/LICENSE.plog",
+				"res://addons/webrtc_native/LICENSE.usrsctp"
+			]
+		},
+		{
+			"what": "Relay and direct lines, brought over from Aurora Wood",
+			"by": "The author of this game",
+			"licence": "Part of the game",
+			"files": []
+		},
+		{
+			"what": "GUT, which runs the tests and is not in the finished game",
+			"by": "Bitwes",
+			"licence": "MIT",
+			"files": ["addons/gut/*"],
+			"kept": "addons/gut/LICENSE.md"
+		},
+		{
+			"what": "Godot Engine 4.8",
+			"by": "Juan Linietsky, Ariel Manzur and contributors",
+			"licence": "MIT; the full text is below",
+			"files": []
+		}
+	]
+}

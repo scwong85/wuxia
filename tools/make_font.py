@@ -11,7 +11,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-text = set(map(chr, range(0x20, 0x7F))) | set("·…—–×→“”‘’")
+text = set(map(chr, [*range(0x20, 0x7F), *range(0xA0, 0x180)])) | set("·…—–×→“”‘’")
 for folder, kinds in (("data", (".json",)), ("scripts", (".gd",)), ("scenes", (".tscn",))):
     for file in (ROOT / folder).rglob("*"):
         if file.suffix in kinds:

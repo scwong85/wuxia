@@ -22,6 +22,11 @@ static func show_outlines(on: bool) -> void:
 	material("ink").next_pass = material("outline") if on else null
 
 
+## Houses and plants without their outline are half as much to draw.
+static func show_scenery_outlines(on: bool) -> void:
+	material("scenery").next_pass = material("outline_scenery") if on else null
+
+
 ## Scenery in front of this spot opens up.
 static func look_at(hero: Vector3) -> void:
 	for kind: String in ["scenery", "outline_scenery"]:

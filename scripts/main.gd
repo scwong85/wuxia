@@ -11,6 +11,7 @@ static var _now: Main
 
 func _ready() -> void:
 	_now = self
+	get_tree().root.add_child.call_deferred(TurnHint.new())
 	open(StartOptions.all().get("scene", "journey"))
 
 

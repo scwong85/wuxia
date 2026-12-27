@@ -347,13 +347,22 @@ Decided while building:
 
 ### Milestone 9: PC and Android
 
-- [ ] Windows download with display and control settings
-- [ ] Touch controls: stick, attack, form wheel, dodge, parry, 轻功 and swap
-- [ ] Lower-detail setting for phones
-- [ ] Android APK and save import
-- [ ] Credits and licence check for every asset
+- [x] Windows download with display and control settings
+- [x] Touch controls: stick, attack, form wheel, dodge, parry, 轻功 and swap
+- [x] Lower-detail setting for phones
+- [x] Android APK and save import
+- [x] Credits and licence check for every asset
 
 **Done when:** one hero can be exported from the browser and loaded on PC and Android.
+
+Decided while building:
+
+- Settings open with O, from the title or from the menu: full screen, v-sync, frame limit, detail, text size, sound and hit pause. Every key and controller button can be changed; two actions change places instead of sharing a key.
+- On a phone the menu folds up, text is larger, and the forms' buttons show the first character of each form. Drawing a finger from 轻 aims the leap.
+- Low detail draws 70% of the picture, without anti-aliasing, without the outline of houses and plants, without grass, and moves lesser enemies at 30 steps a second. Phones use it unless told otherwise.
+- The site also holds the Windows zip and the APK, so nothing large goes into the repository. The APK is signed with a test key; a shop needs one of its own.
+- The build server takes a hero out of the browser build as a file and has the PC game, the Windows download on a real Windows, and an Android emulator read it. The hero must be the same to the letter.
+- Credits are data, shown in the game with their licence texts. A test fails for any file in assets or addons without an entry.
 
 ### After milestone 9
 

@@ -7,3 +7,5 @@ __pycache__/
 *.keystore
 *.jks
 node_modules/
+# Signs test APKs only, so that a new one installs over the last. Its password is public.
+!.github/android/test.keystore

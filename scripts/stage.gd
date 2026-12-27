@@ -176,6 +176,22 @@ func status() -> String:
 	return ""
 
 
+## Somebody or something the hero can turn to here: {text, call}, or {}.
+func nearby() -> Dictionary:
+	return {}
+
+
+## What the back button of a phone and Esc do. False when there is nothing to close.
+func back() -> bool:
+	if hud.settings.visible:
+		hud.settings.close()
+	elif hud.party.visible:
+		hud.party.visible = false
+	else:
+		return false
+	return true
+
+
 ## Whether the tuning and training screens make sense here, with their numbers.
 func shows_tally() -> bool:
 	return true
@@ -247,6 +263,7 @@ func put_foes(some: Array[Foe]) -> void:
 		add_child(foe)
 		foes.append(foe)
 		everyone.append(foe)
+		foe.step = 0.03 if Settings.low_detail() and foe.rank() != "boss" else 0.0
 		foe.foes = [hero]
 		foe.foes.append_array(shared.allies.values())
 		foe.struck.connect(_on_struck)
@@ -309,12 +326,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key.physical_keycode == KEY_P:
 			hud.party.visible = not hud.party.visible
 			return
+		if key.physical_keycode == KEY_ESCAPE:
+			back()
+			return
+	var pad: InputEventJoypadButton = event as InputEventJoypadButton
+	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_O or pad != null and pad.pressed and pad.button_index == JOY_BUTTON_BACK:
+		if hud.settings.visible:
+			hud.settings.close()
+		else:
+			hud.settings.open()
+		return
+	if hud.settings.visible:
+		return
 	if event is InputEventMouseButton:
 		get_viewport().gui_release_focus()  # done typing
 	var action: String = Settings.action_of(event)
-	if action != "" and ready_to_play and not auto_play:
-		hero.press(action, now)
+	if action != "":
+		act(action)
 		get_viewport().set_input_as_handled()
+
+
+func act(action: String) -> void:
+	if ready_to_play and not auto_play:
+		hero.press(action, now)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and ready_to_play and not back():
+		get_tree().quit()
 
 
 func _process(delta: float) -> void:
@@ -426,7 +465,10 @@ func _aim_leap(delta: float) -> void:
 	if not hero.alive() or not hero.climbs:
 		marker.hide_it()
 		return
-	if Settings.on_pad:
+	if Settings.on_touch and Settings.touch_leap_way.length() > 0.2:
+		var there: Vector2 = Settings.touch_leap_way * Leap.REACH
+		hero.leap_goal = Fighter.land.landing(hero.position, hero.position + Vector3(there.x, 0, there.y), true)
+	elif Settings.on_pad or Settings.on_touch:
 		var stick: Vector2 = Settings.stick()
 		var way: Vector3 = Vector3(stick.x, 0, stick.y) if stick.length() > 0.2 else hero.facing()
 		hero.leap_goal = Fighter.land.landing(hero.position, hero.position + way.normalized() * minf(3.5 + _leap_held * 10.0, Leap.REACH), true)
@@ -438,7 +480,7 @@ func _aim_leap(delta: float) -> void:
 
 
 func _aim() -> Vector3:
-	if Settings.on_pad:
+	if Settings.on_pad or Settings.on_touch:
 		var stick: Vector2 = Settings.aim_stick()
 		if stick == Vector2.ZERO:
 			stick = Settings.stick()

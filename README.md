@@ -1,10 +1,13 @@
 # Wuxia
 
-A fixed-camera 武侠 action RPG drawn in ink wash, for browser and PC. Built with Godot 4.8 and typed GDScript.
+A fixed-camera 武侠 action RPG drawn in ink wash, for browser, PC and Android. Built with Godot 4.8 and typed GDScript.
 
 [PLAN.md](PLAN.md) says what is being built and in what order. [CREDITS.md](CREDITS.md) lists every asset.
 
 [Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`). Make a hero, press C, and set out: seven rooms, a choice of doors after each, and a duel at the end.
+
+Downloads: [Windows](https://scwong85.github.io/wuxia/downloads/wuxia-windows.zip) (unpack it and start `Wuxia.exe`) and [Android](https://scwong85.github.io/wuxia/downloads/wuxia-android.apk). Neither is signed by a known publisher, so both systems ask before they start it.
+A hero moves between them with C, **Save**: as a file, or as text to paste.
 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
@@ -19,7 +22,10 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser and PC. Built wi
 | The hero's book: journeys, arts, equipment, schools, save | C | Start |
 | Tuning panel (training ground) | T | – |
 | Play together | P | – |
+| Settings: display, sound, controls, credits | O | Back |
 | Training screen: 内功, styles and every form | G | – |
+
+Keys and controller buttons can be changed in the settings. On a phone, buttons appear on the screen: a stick to run, 攻 to attack, 挡 parry, 闪 dodge, 换 swap, 轻 to hold and draw towards where you want to land, and the five forms around 攻.
 
 The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
 
@@ -36,6 +42,8 @@ server has to wake up. Everybody needs the same version of the game.
 | `tools/test.sh [name]` | Runs the tests |
 | `tools/web.sh serve` | Builds the browser version and offers it on `localhost:8060` |
 | `node tools/web_check.mjs [--scene proof]` | Opens that build in Chromium and reports errors and frame times |
+| `tools/package.sh windows android` | Builds both downloads. Android needs an SDK, see the file |
+| `node tools/carry_test.mjs build/hero.json godot` | Takes a hero from the browser build to the PC game |
 | `tools/coop_test.sh` | Four copies of the game fight over a slow, lossy line (first `npm ci` in `server/relay`) |
 | `node tools/web_coop.mjs` | Two browsers fight in one room |
 | `godot --headless --fixed-fps 60 -s tools/balance.gd -- short=1 tier=3` | What every style does with every 内功 |
@@ -66,6 +74,8 @@ Options go after `?` in the browser, or after `--` on the command line:
 | `server/relay` | A copy of the relay server that this game shares with Aurora Wood |
 | `scripts/view`, `scripts/ui` | Ink, camera, sound and screens. They listen to `Events` |
 
+The Android file is signed with a test key whose password is public (`.github/android/test.keystore`), so that a new build installs over the last one. For a shop, sign with a key of your own: `ANDROID_KEY`, `ANDROID_KEY_USER` and `ANDROID_KEY_PASSWORD`.
+
 ## Making assets
 
 Models, animation and textures come from scripts, which need `pip install bpy fonttools` (Python 3.13):
@@ -76,4 +86,5 @@ python art/blender/build_scenery.py
 python art/make_textures.py
 python art/make_sounds.py
 python tools/make_font.py LXGWWenKai-Regular.ttf
+node tools/make_icons.mjs
 ```
