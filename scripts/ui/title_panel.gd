@@ -131,10 +131,9 @@ func _make(slot: int) -> void:
 	field.text_changed.connect(func(text: String) -> void: _name = text)
 	top.add_child(field)
 	for i: int in Stage.LOOKS.size():
-		var pick: Button = button(top, ["Robe and topknot", "Long robe", "Monk"][i], func() -> void:
+		option(top, ["Robe and topknot", "Long robe", "Monk"][i], func() -> void:
 			_look = i
-			_make(_slot))
-		pick.modulate.a = 1.0 if _look == i else 0.55
+			_make(_slot), _look == i)
 	button(top, "Back", show_heroes)
 	words(rows, "拜师: choose your first school. It teaches you its 内功 and a weapon. Others can follow, but never two rivals.")
 	for id: String in StyleData.schools():

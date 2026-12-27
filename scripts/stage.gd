@@ -205,6 +205,16 @@ func close_panels() -> bool:
 
 
 ## What the Start button does, in a word.
+## How many things wait for the player in the hero's book.
+func waiting() -> int:
+	return 0
+
+
+## More for the page "Game" of the settings.
+func fill_pause(_column: Node) -> void:
+	pass
+
+
 func start_means() -> String:
 	return "this menu"
 

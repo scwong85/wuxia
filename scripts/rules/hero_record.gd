@@ -153,6 +153,15 @@ func ways_unpicked(id: String) -> Array[int]:
 	return found
 
 
+## An art waits for a decision: a breakthrough that can be had now, or a 变招 to choose.
+func calls(id: String) -> bool:
+	return not art(id).is_empty() and (not ways_to_break(id).is_empty() or not ways_unpicked(id).is_empty())
+
+
+func arts_calling() -> int:
+	return (styles.keys() + inners.keys()).filter(calls).size()
+
+
 func learn(id: String) -> void:
 	if StyleData.inners().has(id):
 		if not inners.has(id):

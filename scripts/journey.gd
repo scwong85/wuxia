@@ -70,7 +70,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	_set_out.pressed.connect(func() -> void: ledger.open("way" if teacher_near() == "" else "schools"))
 	hud.add_child(_set_out)
 	hud.move_child(_set_out, 2)  # over the signs, under every screen
-	PaperTheme.stand_out(_set_out)
+	PaperTheme.main(_set_out)
 	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
@@ -89,13 +89,13 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	if options.has("load") and not OS.has_feature("web"):
 		var read: HeroRecord = Saves.read(FileAccess.get_file_as_string(options["load"]))
 		print("HERO_READ ", hash(Saves.write(read)) if read != null else 0, " %s, level %d" % [read.name, read.level()] if read != null else "")
-	# For pictures: page=new, view, controls, touch, credits, arts, gear, schools, way or save.
+	# For pictures: page=new, view, controls, touch, credits, self, points, arts, gear, schools or way.
 	if options.get("page", "") == "new":
 		title._make(1)
 		title.visible = true
 	elif SettingsPanel.TABS.has(options.get("page", "")):
 		hud.settings.open(options["page"])
-	elif Ledger.TABS.has(options.get("page", "")):
+	elif options.has("page"):
 		for i: int in 5:
 			record.take(Loot.roll(_rng, 3, 0.4))
 		record.pages["gudeng"] = 2
@@ -481,7 +481,20 @@ func _over(won: bool) -> void:
 	var line: String = "%s   ·   %d:%02d" % [dungeon()["name"], int(spent) / 60, int(spent) % 60]
 	if not won and not last_blow.is_empty():
 		line = "%s ended it. %s" % [last_blow["name"], "Crimson does not stumble when you dash past it: answer, and get away." if last_blow.get("unparryable", false) else "Dash as the ring closes, and it stumbles."]
-	_banner.open("胜" if won else "败", line + "\nWhat you found and practised stays yours.", choices)
+	_say_the_end("胜" if won else "败", line + "\nWhat you found and practised stays yours.", choices)
+
+
+## The points of a new level are offered here, where nobody is fighting. The banner comes back once the book is closed.
+func _say_the_end(word: String, line: String, choices: Dictionary[String, Callable]) -> void:
+	var all: Dictionary[String, Callable] = choices.duplicate()
+	var here: int = place
+	if record.points_left() > 0:
+		all["Spend %d attribute points" % record.points_left()] = func() -> void:
+			ledger.open("points")
+			ledger.visibility_changed.connect(func() -> void:
+				if place == here and in_run() and not ledger.visible:
+					_say_the_end(word, line, choices), CONNECT_ONE_SHOT)
+	_banner.open(word, line, all)
 
 
 func _reward(what: String, luck: float) -> void:
@@ -647,7 +660,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if ledger.visible:
 			ledger.close()
 		elif not title.visible:
-			ledger.open("arts" if in_run() else ("schools" if teacher_near() != "" else "way"))
+			ledger.open("schools" if teacher_near() != "" else "self")
 		return
 	if ledger != null and (ledger.visible or title.visible or choice.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return
@@ -667,7 +680,7 @@ func back() -> bool:
 	elif title.visible:
 		return not Settings.is_phone()  # leaves the game there
 	elif record != null and not choice.open():
-		ledger.open("arts" if in_run() else "way")
+		ledger.open("self")
 	return true
 
 
@@ -750,7 +763,27 @@ func shows_tally() -> bool:
 func fill_menu(to: FightHud, corner: Node) -> void:
 	to.button(corner, "Hero (C)", func() -> void:
 		if record != null and not title.visible:
-			ledger.open("arts" if in_run() else "way"))
+			ledger.open("self"))
+
+
+func waiting() -> int:
+	return record.points_left() + record.arts_calling() if record != null else 0
+
+
+func fill_pause(column: Node) -> void:
+	if record == null:
+		return
+	var both: HBoxContainer = Screen.row(column, 8)
+	for one: Button in [Screen.button(both, "Save as a file", func() -> void: Saves.give_file(hud.settings, record)), Screen.button(both, "Copy as text", func() -> void:
+			DisplayServer.clipboard_set(Saves.code(record))
+			hud.toast("The hero's text is copied."))]:
+		one.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Screen.words(column, "The game saves by itself, on this device only. A file or the text takes the hero to another one.", 16, 0.75)
+	if not in_run():
+		Screen.button(column, "Other heroes", func() -> void:
+			hud.settings.close()
+			ledger.close()
+			leave_hero())
 
 
 # --- The bot

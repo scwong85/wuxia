@@ -55,15 +55,7 @@ func waits() -> bool:
 
 func refresh() -> void:
 	clear()
-	var top: HBoxContainer = row(rows, 8)
-	for id: String in TABS:
-		var here: Button = button(top, TABS[id], open.bind(id))
-		here.modulate.a = 1.0 if id == tab else 0.55
-		here.set_meta("tab", true)
-	var space: Control = Control.new()
-	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(space)
-	button(top, "Close", close).set_meta("tab", true)
+	tab_bar(TABS, tab, open, close)
 	match tab:
 		"game":
 			_game()
@@ -87,10 +79,9 @@ func _choice(title: String, key: String, usual: Variant, values: Dictionary, abo
 	if about != "":
 		words(text, about, 16, 0.75)
 	for name_of_it: String in values:
-		var pick: Button = button(line, name_of_it, func() -> void:
+		option(line, name_of_it, func() -> void:
 			Settings.change(key, values[name_of_it])
-			refresh())
-		pick.modulate.a = 1.0 if Settings.kept(key, usual) == values[name_of_it] else 0.5
+			refresh(), Settings.kept(key, usual) == values[name_of_it])
 
 
 ## Where to go from here.
@@ -100,10 +91,11 @@ func _game() -> void:
 	column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_theme_constant_override("separation", 8)
 	rows.add_child(column)
-	button(column, "Go on", close)
+	main_button(column, "Go on", close)
 	button(column, "Play together", func() -> void:
 		close()
 		_stage.hud.party.show())
+	_stage.fill_pause(column)
 	if _stage.leaving() != "":
 		words(column, _stage.leaving(), 18, 0.75)
 	button(column, "Main menu", _go.bind("journey"))

@@ -63,6 +63,58 @@ static func lines(item: Dictionary) -> PackedStringArray:
 	return made
 
 
+const PARTS: Dictionary[String, String] = {"basic": "攻", "strong": "强", "ultimate": "绝"}
+const MORE_WORDS: Dictionary[String, String] = {"dodgeWindowMs": "Dodge window", "qiOnKill": "真气 for a kill", "swapLonger": "Bonus after a swap", "parryPosture": "Perfect dash posture"}
+const LESS_IS_BETTER: PackedStringArray = ["harm", "wait", "leapCost"]
+
+
+static func word_for(key: String) -> String:
+	if key.contains("."):
+		return "%s: %s" % [PARTS[key.get_slice(".", 0)], word_for(key.get_slice(".", 1)).to_lower()]
+	return WORDS.get(key, MORE_WORDS.get(key, ""))
+
+
+static func amount_of(key: String, amount: float) -> String:
+	return "%+d%s" % [roundi(amount), " ms" if key.ends_with("Ms") else ""] if Build.PLAIN.has(key) else "%+d%%" % roundi(amount * 100.0)
+
+
+## Line by line what this item gives, and how that differs from the other one ({} for nothing worn):
+## {word, value, by, good: 1 better, -1 worse, 0 the same}.
+static func compare(item: Dictionary, other: Dictionary) -> Array[Dictionary]:
+	var mine: Dictionary[String, float] = extra(item)
+	var theirs: Dictionary[String, float] = {}
+	if not other.is_empty():
+		theirs = extra(other)
+	var made: Array[Dictionary] = []
+	for key: String in mine.keys() + theirs.keys().filter(func(one: String) -> bool: return not mine.has(one)):
+		var by: float = mine.get(key, 0.0) - theirs.get(key, 0.0)
+		var text: String = amount_of(key, by)
+		var none: bool = text.trim_prefix("+").trim_prefix("-").to_int() == 0
+		made.append({"word": word_for(key), "value": amount_of(key, mine[key]) if mine.has(key) else "–", "by": "" if none else text,
+			"good": 0 if none else (1 if (by > 0.0) != LESS_IS_BETTER.has(key) else -1)})
+	return made
+
+
+## The places of the bag's items in the order of `how`: "new", "grade", "kind" or "tier". `only` keeps one kind.
+static func sorted(gear: Array[Dictionary], how: String, only: String = "") -> Array[int]:
+	var order: Array[int] = []
+	for i: int in range(gear.size() - 1, -1, -1):  # the newest lies on top
+		if only == "" or slot_of(gear[i]) == only:
+			order.append(i)
+	var worth: Callable = func(i: int) -> int:
+		var item: Dictionary = gear[i]
+		match how:
+			"grade":
+				return int(item["grade"]) * 10 + int(item["tier"])
+			"tier":
+				return int(item["tier"]) * 10 + int(item["grade"])
+			"kind":
+				return (9 - SLOTS.find(slot_of(item))) * 100 + int(item["grade"]) * 10 + int(item["tier"])
+		return 0
+	order.sort_custom(func(a: int, b: int) -> bool: return worth.call(a) > worth.call(b) if worth.call(a) != worth.call(b) else a > b)
+	return order
+
+
 static func title(item: Dictionary) -> String:
 	return "%s·%s" % [StyleData.gear()["grades"][int(item["grade"])]["name"], about(item)["name"]]
 

@@ -12,6 +12,8 @@ var _menu: Button  ## on a phone the corner is folded up
 var _menu_open: bool = false
 var pad_menu: bool = false  ## the controller is in the corner
 var _pad_hint: Label
+var _marks: Array[Badge] = []  ## on the ways into the book
+var _look_in: float = 0.0
 var _bars: Control
 var _side: PanelContainer
 var _corner: PanelContainer
@@ -147,6 +149,8 @@ func button(parent: Node, text: String, action: Callable) -> Button:
 		if action.is_valid():
 			action.call())
 	parent.add_child(made)
+	if text in ["Menu", "Hero (C)"]:
+		_marks.append(Badge.pin(made, 0))
 	return made
 
 
@@ -174,6 +178,11 @@ func switch(parent: Node, text: String, action: Callable, on: bool) -> CheckButt
 
 
 func _process(delta: float) -> void:
+	_look_in -= delta
+	if _look_in <= 0.0:
+		_look_in = 0.4
+		for mark: Badge in _marks:
+			mark.number = _arena.waiting() if not (_menu_open and mark.get_parent() == _menu) else 0
 	_lack = maxf(_lack - delta, 0.0)
 	_bars.queue_redraw()
 	_grow_dark(delta)
