@@ -34,7 +34,7 @@ func _again() -> void:
 	running = -1.0
 	touches = 0
 	_next = 0
-	hud.announce("溪边村", "Reach the watchtower. Hold %s, aim, let go." % Settings.label("leap").trim_prefix("hold "))
+	hud.announce("溪边村", Words.say("Reach the watchtower: %s, aim, let go.") % Settings.label("leap"))
 
 
 func _on_landed(who: Fighter) -> void:
@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 	if ready_to_play and auto_play:
 		_show_the_way()
 	super(delta)
-	if not ready_to_play:
+	if not ready_to_play or rests():
 		return
 	if running < 0.0 and hero.leap != null:
 		running = 0.0
@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 func _arrive() -> void:
 	print("VILLAGE_RESULT ", JSON.stringify({"seconds": snappedf(running, 0.1), "touches": touches}))
 	var choices: Dictionary[String, Callable] = {"Again": _again, "Fight here": func() -> void: Main.open("trial"), "Training ground": func() -> void: Main.open("arena")}
-	_banner.open("燕过无痕" if touches == 0 else "到", "%.1f seconds · touched the ground %d times" % [running, touches], choices)
+	_banner.open("燕过无痕" if touches == 0 else "到", Words.say("%.1f seconds · touched the ground %d times") % [running, touches], choices)
 
 
 func _show_the_way() -> void:

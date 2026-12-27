@@ -223,7 +223,7 @@ func _say() -> void:
 	if _panel.has_method("hints"):
 		parts.append_array(_panel.call("hints"))
 	parts.append("right stick scrolls")
-	text = "   ·   ".join(parts)
+	text = "   ·   ".join(PackedStringArray(Array(parts).map(Words.say)))
 	reset_size()
 	var view: Vector2 = get_viewport_rect().size
 	position = Vector2((view.x - size.x) * 0.5, view.y - size.y - 6.0).floor()

@@ -75,7 +75,7 @@ func _choice(list: Node, what: String, title: String) -> void:
 	list.add_child(flow)
 	var all: Array = Appearance.choices(look, what)
 	for i: int in all.size():
-		var text: String = ("%s  %s" % [all[i]["name"], all[i]["english"]]) if all[i].has("name") else str(all[i]["english"])
+		var text: String = (str(all[i]["name"])) if all[i].has("name") else str(all[i]["english"])
 		var one: Button = Screen.option(flow, text, func() -> void:
 			look = Appearance.of_gender(look, i) if what == "gender" else look.merged({what: i}, true)
 			open(), int(look[what]) == i)
@@ -85,7 +85,7 @@ func _choice(list: Node, what: String, title: String) -> void:
 			dot.ink = Color(str(all[i][INKS[what]]))
 			dot.position = Vector2(12, 14)
 			one.add_child(dot)
-			one.text = "      " + text
+			one.text = "      " + Words.say(text)
 
 
 func _own_clothes(list: Node) -> void:
@@ -115,10 +115,10 @@ func _name_and_school(list: Node) -> void:
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		text.add_theme_constant_override("separation", 1)
 		line.add_child(text)
-		Screen.words(text, "%s  %s" % [about["name"], about["english"]], 22, 1.0, Color(str(about["ink"])))
+		Screen.words(text, str(about["name"]), 22, 1.0, Color(str(about["ink"])))
 		Screen.words(text, about["about"], 17)
 		Screen.words(text, "%s   ·   %s%s" % [Screen.art_name(about["inner"]), Screen.art_name(about["styles"][0]),
-			"   ·   rival: " + str(StyleData.schools()[about["rival"]]["name"]) if about["rival"] != "" else ""], 16, 0.75)
+			Words.say("   ·   rival: %s") % StyleData.schools()[about["rival"]]["name"] if about["rival"] != "" else ""], 16, 0.75)
 		Screen.main_button(line, "Join", func() -> void:
 			school = id
 			is_done.emit())

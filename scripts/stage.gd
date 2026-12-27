@@ -416,10 +416,17 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 
+## Alone, the fight waits while the settings are open. With friends in the room it cannot.
+func rests() -> bool:
+	return hud.settings.visible and Party.friends().is_empty()
+
+
 func _process(delta: float) -> void:
 	if not ready_to_play:
 		return
 	stats.add(delta * 1000.0)
+	if rests():
+		return
 	delta = minf(delta, 0.1)
 	now += delta
 	if auto_play:

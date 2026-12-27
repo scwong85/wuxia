@@ -67,7 +67,7 @@ func _ready() -> void:
 	_menu.custom_minimum_size.y = 48
 	button(rows, "Settings (O)", func() -> void: settings.open())
 	_pad_hint = Label.new()
-	_pad_hint.text = "Start: %s\nBack: settings, main menu" % _arena.start_means()
+	_say_pad_hint()
 	rows.add_child(_pad_hint)
 	_name_buttons()
 	_tally = Label.new()
@@ -95,9 +95,16 @@ func _ready() -> void:
 		if who == _arena.hero:
 			_arena.impact.sound.play("dry"))
 	Events.phase_begun.connect(func(_who: Foe, phase: Dictionary) -> void: announce(str(phase.get("says", ""))))
+	Settings.view_changed.connect(func() -> void:
+		_shown = ""
+		_say_pad_hint())
 	Settings.device_changed.connect(func() -> void:
 		_shown = ""
 		_name_buttons())
+
+
+func _say_pad_hint() -> void:
+	_pad_hint.text = Words.say("Start: %s\nBack: settings, main menu") % Words.say(_arena.start_means())
 
 
 func _panel(corner: Control.LayoutPreset) -> PanelContainer:
@@ -156,7 +163,7 @@ func button(parent: Node, text: String, action: Callable) -> Button:
 
 ## A short line at the side for a few seconds.
 func toast(text: String, ink: Color = PaperTheme.INK, seconds: float = 4.0) -> void:
-	_toasts.append({"text": text, "ink": ink, "left": seconds})
+	_toasts.append({"text": Words.say(text), "ink": ink, "left": seconds})
 	if _toasts.size() > 6:
 		_toasts.pop_front()
 
@@ -195,7 +202,7 @@ func _process(delta: float) -> void:
 	_corner.visible = not covered and not settings.visible
 	_menu.text = "Close" if _arena.practice.visible or _arena.tuning.visible else "Menu"
 	_tally.visible = _arena.shows_tally() and not Settings.on_touch
-	_tally.text = "Hits %d   Perfect dashes %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
+	_tally.text = Words.say("Hits %d   Perfect dashes %d\nBreaks %d   Finishers %d") % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
 	var showing: String = str(style["id"], _arena.hero.build.inner, _arena.hero.styles.size(), _arena.hero.tier())
@@ -204,7 +211,7 @@ func _process(delta: float) -> void:
 	_shown = showing
 	for old: Node in _forms.get_children():
 		old.queue_free()
-	_row(style["name"], Settings.label("swap") + " to swap" if _arena.hero.styles.size() > 1 else "", 23)
+	_row(style["name"], Words.say("%s to swap") % Settings.label("swap") if _arena.hero.styles.size() > 1 else "", 23)
 	_list_arts(style)
 
 
@@ -216,7 +223,7 @@ func _list_arts(style: Dictionary) -> void:
 	for when: String in Kit.WHENS:
 		var ids: Array = Kit.strong(style, tier, when)
 		if not ids.is_empty():
-			_row(moves[ids[0]]["name"] + (" +%d" % (ids.size() - 1) if ids.size() > 1 else ""), {"plain": "", "dash": "dash, ", "counter": "perfect dash, "}[when] + Settings.label("strong"))
+			_row(moves[ids[0]]["name"] + (" +%d" % (ids.size() - 1) if ids.size() > 1 else ""), Words.say({"plain": "%s", "dash": "after a dash: %s", "counter": "after a perfect dash: %s"}[when]) % Settings.label("strong"))
 	_row(moves[Kit.ultimate(style, tier)]["name"], Settings.label("ultimate"))
 	_row("Dash", Settings.label("dodge"))
 	_row("轻功", Settings.label("leap"))
@@ -237,8 +244,8 @@ func _draw_arts(hero: Fighter) -> void:
 				_bars.draw_circle(at, r + 8.0, Color(0.93, 0.70, 0.22, 0.55 + 0.35 * sin(hero.kit.opening * 24.0)), true, -1.0, true)
 			_bars.draw_circle(at, r, Color(PaperTheme.PAPER, 0.85), true, -1.0, true)
 			_bars.draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / hero.kit.whole(style, button)), 40, Color(ink, 1.0 if wait <= 0.0 else 0.6), 4.0, true)
-			var size: int = roundi(r * 0.95)
-			var text: String = Settings.TOUCH_LABELS[button] if wait <= 0.0 else str(ceili(wait))
+			var text: String = Words.say(Settings.TOUCH_LABELS[button]) if wait <= 0.0 else str(ceili(wait))
+			var size: int = roundi(r * (0.95 if text.length() < 3 else 0.7))
 			_bars.draw_string(PaperTheme.font(), at + Vector2(-r, size * 0.36), text, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size, Color(ink, 1.0 if wait <= 0.0 else 0.6))
 
 
@@ -321,7 +328,7 @@ func _draw_bars() -> void:
 func _draw_boss(foe: Foe) -> void:
 	var wide: float = minf(_bars.size.x * 0.5, 620.0)
 	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, 108.0 if Settings.on_touch else 76.0)
-	_words(at + Vector2(wide * 0.5, -12), "%s  %s" % [foe.title(), foe.about["english"]], 22)
+	_words(at + Vector2(wide * 0.5, -12), foe.title(), 22)
 	_bar(at, Vector2(wide, 12), foe.health / foe.most_health, PaperTheme.INK)
 	for phase: Dictionary in foe.about.get("phases", []):
 		var there: float = at.x + wide * float(phase["below"])
@@ -372,7 +379,8 @@ func _help_ring(who: Fighter, share: float) -> void:
 		_bars.draw_arc(at, 34.0, -PI * 0.5, -PI * 0.5 + TAU * share, 40, PaperTheme.SEAL, 5.0, true)
 
 
-func _words(at: Vector2, text: String, size: int, there: float = 1.0) -> void:
+func _words(at: Vector2, written: String, size: int, there: float = 1.0) -> void:
+	var text: String = Words.say(written) if written != "" else ""
 	var from: Vector2 = at - Vector2(400, 0)
 	_bars.draw_string_outline(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, 6, Color(PaperTheme.PAPER, 0.9 * there))
 	_bars.draw_string(PaperTheme.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 800, size, Color(PaperTheme.INK, there))
@@ -385,4 +393,6 @@ func _bar(at: Vector2, size: Vector2, share: float, colour: Color) -> void:
 
 func _seal(at: Vector2, text: String, colour: Color = PaperTheme.SEAL) -> void:
 	_bars.draw_rect(Rect2(at - Vector2(15, 15), Vector2(30, 30)), colour)
-	_bars.draw_string(PaperTheme.font(), at + Vector2(-15, 8), text, HORIZONTAL_ALIGNMENT_CENTER, 30, 22, PaperTheme.PAPER)
+	var said: String = Words.say(text)
+	var tall: int = 22 if said.length() < 2 else 15 if said.length() < 4 else 11
+	_bars.draw_string(PaperTheme.font(), at + Vector2(-15, 1.0 + tall * 0.32), said, HORIZONTAL_ALIGNMENT_CENTER, 30, tall, PaperTheme.PAPER)

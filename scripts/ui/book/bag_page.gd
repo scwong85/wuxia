@@ -19,12 +19,12 @@ func _init(book: Ledger) -> void:
 
 
 static func kind_name(slot: String) -> String:
-	return "%s %s" % [StyleData.gear()["slots"][slot]["name"], StyleData.gear()["slots"][slot]["english"]]
+	return StyleData.gear()["slots"][slot]["name"]
 
 
 static func grade_name(item: Dictionary) -> String:
 	var grade: Dictionary = StyleData.gear()["grades"][int(item["grade"])]
-	return "%s %s · %d" % [grade["name"], str(grade["english"]).capitalize(), int(item["tier"])]
+	return "%s · %d" % [grade["name"], int(item["tier"])]
 
 
 func show_in(hero: HeroRecord) -> void:
@@ -72,15 +72,15 @@ func _filters(middle: Node, hero: HeroRecord) -> void:
 	var line: HBoxContainer = Screen.row(middle, 6)
 	for slot: String in [""] + Array(Loot.SLOTS):
 		var many: int = hero.gear.filter(func(item: Dictionary) -> bool: return slot == "" or Loot.slot_of(item) == slot).size()
-		var chip: Button = Screen.option(line, "%s %d" % ["All" if slot == "" else StyleData.gear()["slots"][slot]["english"], many], func() -> void:
+		var chip: Button = Screen.option(line, "%s %d" % [Words.say("All") if slot == "" else StyleData.gear()["slots"][slot]["name"], many], func() -> void:
 			kind = slot
 			_book.refresh(), kind == slot)
 		chip.name = "Kind_" + slot
 		chip.set_meta("tab", true)
 		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var below: HBoxContainer = Screen.row(middle)
-	Screen.words(below, "In the bag: %d of %d" % [hero.gear.size(), Loot.MOST], 17, 0.75)
-	Screen.button(below, "Sort: " + ORDERS[order], next_order).set_meta("tab", true)
+	Screen.words(below, Words.say("In the bag: %d of %d") % [hero.gear.size(), Loot.MOST], 17, 0.75)
+	Screen.button(below, Words.say("Sort: %s") % Words.say(ORDERS[order]), next_order).set_meta("tab", true)
 
 
 func _tile(grid: Node, hero: HeroRecord, item: Dictionary) -> void:
@@ -93,7 +93,7 @@ func _tile(grid: Node, hero: HeroRecord, item: Dictionary) -> void:
 	var top: HBoxContainer = Screen.row(box, 6)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	KindIcon.put(top, slot, 18.0)
-	Screen.words(top, StyleData.gear()["slots"][slot]["english"], 15, 0.75)
+	Screen.words(top, StyleData.gear()["slots"][slot]["name"], 15, 0.75)
 	if is_same(hero.worn.get(slot, {}), item):
 		Screen.plain(top, "Worn", 15, 1.0, PaperTheme.GOOD)
 	Screen.plain(box, Loot.about(item)["name"], 21)
@@ -141,7 +141,6 @@ func _show_chosen() -> void:
 	var card: VBoxContainer = Screen.slip(_look)
 	Screen.words(card, kind_name(slot), 16, 0.75)
 	Screen.words(card, Loot.about(_chosen)["name"], 27)
-	Screen.words(card, Loot.about(_chosen)["english"], 17, 0.75)
 	Screen.words(card, grade_name(_chosen), 17, 1.0, Screen.grade_ink(_chosen))
 	for one: Dictionary in Loot.compare(_chosen, worn if not is_worn else _chosen):
 		card.add_child(HSeparator.new())
@@ -149,13 +148,13 @@ func _show_chosen() -> void:
 		Screen.words(line, one["word"], 17)
 		Screen.plain(line, one["value"], 18)
 		if one["by"] != "":
-			Screen.plain(line, "%s %s" % ["better" if one["good"] > 0 else "worse", one["by"]], 16, 1.0, PaperTheme.GOOD if one["good"] > 0 else PaperTheme.BAD)
+			Screen.plain(line, Words.say("better %s" if one["good"] > 0 else "worse %s") % one["by"], 16, 1.0, PaperTheme.GOOD if one["good"] > 0 else PaperTheme.BAD)
 	if not is_worn:
-		Screen.words(_look, "Compared with %s, which you wear." % Loot.about(worn)["name"] if not worn.is_empty() else "You wear nothing there yet.", 16, 0.75)
+		Screen.words(_look, Words.say("Compared with %s, which you wear.") % Loot.about(worn)["name"] if not worn.is_empty() else "You wear nothing there yet.", 16, 0.75)
 	var both: HBoxContainer = Screen.row(_look, 8)
 	Screen.main_button(both, "Take off" if is_worn else "Wear", wear, _book.game.may_change() and (not is_worn or hero.gear.size() < Loot.MOST)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not is_worn:
-		Screen.button(both, "Sell for %d" % Loot.price(_chosen), sell)
+		Screen.button(both, Words.say("Sell for %d") % Loot.price(_chosen), sell)
 	if not _book.game.may_change():
 		Screen.words(_look, "Not in the middle of a fight.", 16, 0.75)
 

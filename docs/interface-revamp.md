@@ -1,16 +1,29 @@
 # Interface revamp
 
-**Status: research and a clickable mockup are done. Nothing is built in the game yet.** The mockup waits for a review. Add new wishes here.
+**Status: all seven steps and the two languages are built, on the branch `test`.** Add new wishes here.
+
+What was decided: the worn robe shows, with a switch "Show my own clothes"; two bodies; the categories are weapon, robe, shoes and pendant; the look can be changed later, free, outside a fight.
 
 ## Wishes
 
-- [ ] **Show the category of every item**: weapon, clothes, shoes or relic. Today only the four worn places are named (兵器 Weapon, 衣袍 Robe, 鞋履 Shoes, 佩饰 Pendant); an item in the bag, or among finds, does not say where it belongs. `data/gear.json` already knows the place of each item (`slot`).
-- [ ] **Sorting**: let the player sort the bag.
-- [ ] **Tell the player clearly when attribute points can be allocated.**
-- [ ] **Hero creation** with a choice of gender, face, hair, clothes and colours.
-- [ ] **A better hero screen** with a full size hero in their clothes, and worn equipment visible on them if possible.
-- [ ] **Clearer tabs.** Now everything blends together.
-- [ ] **Clearer styles and 内功**: which ones are in use, and how far they are.
+- [x] **Show the category of every item**: weapon, clothes, shoes or relic. Today only the four worn places are named (兵器 Weapon, 衣袍 Robe, 鞋履 Shoes, 佩饰 Pendant); an item in the bag, or among finds, does not say where it belongs. `data/gear.json` already knows the place of each item (`slot`).
+- [x] **Sorting**: let the player sort the bag.
+- [x] **Tell the player clearly when attribute points can be allocated.**
+- [x] **Hero creation** with a choice of gender, face, hair, clothes and colours.
+- [x] **A better hero screen** with a full size hero in their clothes, and worn equipment visible on them if possible.
+- [x] **Clearer tabs.** Now everything blends together.
+- [x] **Clearer styles and 内功**: which ones are in use, and how far they are.
+
+- [x] **One language at a time.** Everything is in Mandarin; English can be chosen instead. See "Language".
+- [x] **Faces of many shapes.** Modelled heads in place of brush marks: four faces for each body, six eye shapes and six eye colours, open to everybody. No eye shape is drawn up at its outer end, and masters and enemies differ too.
+
+## Language
+
+- **Mandarin is the usual language.** English is chosen in 设置 → 画面与声音 → 语言, or on the title screen, and counts at once. The option `lang=en` starts the game in English.
+- **The two never mix.** A name appears in one language only: 听雨剑法 or "Listening to Rain", never both. That goes for the letters on the touch buttons and the marks over enemies too (攻 or Atk, 破 or Break). Left as they are: names of keys and buttons (Esc, LB), names of other projects in the credits, and what players type themselves.
+- **How it works**: every text is written once and is its own key. `data/words.json` holds its Mandarin and English; `scripts/core/words.gd` gives them to Godot, and labels change by themselves. A sentence with a number or a name in it is a pattern, `Words.say("Level %d") % level`, because the order of words differs. English texts that name our arts (真气, 变招) get the English words from the glossary in the same file.
+- **For every new text**: add it to `data/words.json`, then run `tools/make_font.py` for new characters. `tests/integration/test_words.gd` opens every page in both languages and fails on a word of the other one.
+- The names in the tables below are written in both languages only for the reader of this plan.
 
 ## Short answers
 
@@ -107,7 +120,7 @@ Taken from search results; the pages were not read in full, and nothing here was
 
 ## Order of work
 
-Each step can be played by itself.
+Each step can be played by itself. All are built.
 
 1. **Tabs, colours, points.** New bar, three levels of paper, the red number everywhere. No new models. Most relief for the least work.
 2. **Bag.** Category, filter, sorting, comparison.
@@ -117,7 +130,7 @@ Each step can be played by itself.
 6. **Hero creation**, and a "Change look" button on the hero screen.
 7. **Equipment on the hero**: robes and grade, beads, weapon, shoes, then the two new pendants.
 
-## Questions
+## Questions, all answered as recommended
 
 1. **Worn robe or own clothes?** Recommended: the worn robe shows, with a switch for the own clothes.
 2. **One body or two?** Recommended: two on the same skeleton. Without the second body, gender is only hair, face and clothes.

@@ -143,7 +143,7 @@ func _hero(hero: HeroRecord) -> void:
 	who.add_theme_constant_override("separation", 0)
 	left.add_child(who)
 	plain(who, hero.name, 28)
-	plain(who, "Level %d   ·   %d silver" % [hero.level(), hero.silver], 17, 0.75)
+	plain(who, Words.say("Level %d   ·   %d silver") % [hero.level(), hero.silver], 17, 0.75)
 	for id: String in hero.schools:
 		if hero.is_member(id):
 			plain(who, StyleData.schools()[id]["name"], 17, 0.9, Color(str(StyleData.schools()[id]["ink"])))
@@ -160,9 +160,9 @@ func _hero(hero: HeroRecord) -> void:
 		_fights_with(fights, hero, ["First hand", "Second hand", "内功"][place], id)
 	var level: VBoxContainer = slip(side)
 	var line: HBoxContainer = row(level)
-	words(line, "Level %d" % hero.level(), 20)
-	plain(line, "%d health" % roundi(hero.life()), 17, 0.75)
-	plain(line, "%d of %d to level %d" % [int(hero.xp - HeroRecord.xp_for(hero.level())), int(HeroRecord.xp_for(hero.level() + 1) - HeroRecord.xp_for(hero.level())), hero.level() + 1] if hero.level() < HeroRecord.TOP_LEVEL else "the highest", 17, 0.75)
+	words(line, Words.say("Level %d") % hero.level(), 20)
+	plain(line, Words.say("%d health") % roundi(hero.life()), 17, 0.75)
+	plain(line, Words.say("%d of %d to level %d") % [int(hero.xp - HeroRecord.xp_for(hero.level())), int(HeroRecord.xp_for(hero.level() + 1) - HeroRecord.xp_for(hero.level())), hero.level() + 1] if hero.level() < HeroRecord.TOP_LEVEL else "the highest", 17, 0.75)
 	bar(level, hero.level_share(), PaperTheme.INK)
 
 
@@ -192,7 +192,7 @@ func _place(around: Control, hero: HeroRecord, slot: String) -> void:
 	if item.is_empty():
 		plain(box, "nothing", 18, 0.5)
 	else:
-		plain(box, Loot.about(item)["name"], 20)
+		plain(box, Loot.about(item)["name"], 20 if Words.language == "zh" else 17)
 		plain(box, BagPage.grade_name(item), 15, 1.0, grade_ink(item))
 	var at: Vector2 = {"weapon": Vector2(0, 0.42), "robe": Vector2(1, 0.12), "jade": Vector2(1, 0.45), "shoes": Vector2(1, 0.80)}[slot]
 	var one: Button = of(box)
@@ -242,14 +242,14 @@ func _fights_with(card: Node, hero: HeroRecord, role: String, id: String) -> voi
 	words(line, art_name(id), 21)
 	if hero.calls(id):
 		plain(line, "waits for you", 16, 1.0, PaperTheme.SEAL)
-	plain(line, "%s   %d of 10" % [Mastery.name_of(hero.level_in(id)), hero.level_in(id)], 18, 0.85)
+	plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.85)
 
 
 # --- Journey
 
 func _way(hero: HeroRecord) -> void:
 	if game.in_run():
-		words(rows, "On the road: " + game.status(), 24)
+		words(rows, Words.say("On the road: %s") % game.status(), 24)
 		words(rows, "What you have found stays yours, even when you turn back.")
 		button(rows, "Turn back", func() -> void:
 			close()
@@ -265,11 +265,11 @@ func _way(hero: HeroRecord) -> void:
 		if about.has("school"):
 			continue  # on the page of the schools
 		var card: VBoxContainer = slip(rows, 0.7)
-		words(card, "%s  %s" % [about["name"], about["english"]], 26)
+		words(card, str(about["name"]), 26)
 		words(card, about["about"], 18)
 		var won: int = hero.runs.get(id, 0)
 		if about.has("needs") and hero.runs.get(about["needs"], 0) < 1:
-			words(card, "First reach the end of %s." % StyleData.dungeons()[about["needs"]]["name"], 18, 1.0, PaperTheme.SEAL)
+			words(card, Words.say("First reach the end of %s.") % StyleData.dungeons()[about["needs"]]["name"], 18, 1.0, PaperTheme.SEAL)
 			continue
 		var tiers: HBoxContainer = row(card, 8)
 		plain(tiers, "Set out at difficulty")
@@ -294,7 +294,7 @@ func _points_page(hero: HeroRecord) -> void:
 	var free: bool = game.may_change()
 	var top: HBoxContainer = row(rows, 8)
 	button(top, "Back", cancel)
-	words(top, "%d points to spend. Every level brings %d; one attribute takes at most %d." % [left, Attributes.EACH_LEVEL, Attributes.MOST], 19, 1.0, PaperTheme.SEAL if left > 0 else PaperTheme.INK)
+	words(top, Words.say("%d points to spend. Every level brings %d; one attribute takes at most %d.") % [left, Attributes.EACH_LEVEL, Attributes.MOST], 19, 1.0, PaperTheme.SEAL if left > 0 else PaperTheme.INK)
 	button(top, "Suggested", func() -> void:
 		_draft = Attributes.suggest(hero.level(), hero.hands)
 		refresh(), free and hero.level() > 1)
@@ -325,7 +325,7 @@ func _attribute(list: Node, id: String, left: int, free: bool) -> void:
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.add_theme_constant_override("separation", 0)
 	line.add_child(texts)
-	words(texts, "%s  %s" % [about["name"], about["english"]], 21)
+	words(texts, str(about["name"]), 21)
 	words(texts, about["about"], 16, 0.75)
 	var now: int = _draft.get(id, 0)
 	for step: int in [-5, -1, 0, 1, 5]:

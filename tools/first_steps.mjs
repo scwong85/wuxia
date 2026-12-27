@@ -49,11 +49,12 @@ let good = false;
 try {
 	await page.goto(`http://127.0.0.1:${server.address().port}/?tell=1`);
 	await press('New hero');
+	for (const step of ['body', 'face', 'clothes']) { await page.waitForTimeout(1200); await picture(step); await press('Next'); }
 	await press('Join');
 	await page.waitForTimeout(1500); await picture('way');
 	await press('Close');
 	await page.waitForTimeout(1500); await picture('home');
-	await press('Set out');
+	await press('出行');
 	await press('1');
 	const foes = await heard('FOES ', 40);
 	await page.waitForTimeout(2500); await picture('road');

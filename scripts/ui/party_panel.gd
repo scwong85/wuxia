@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
 	reset_size()  # wrapped lines only know their height a frame later
 	position = ((get_viewport_rect().size - size) * 0.5).floor()
 	if Party.state == Party.State.CONNECTING:
-		_status.text = "Connecting…" if Party.waited() < 4.0 else "Waking the server. This can take a minute: %d s" % Party.waited()
+		_status.text = "Connecting…" if Party.waited() < 4.0 else Words.say("Waking the server. This can take a minute: %d s") % Party.waited()
 	elif Party.together():
 		_status.text = _who_is_here()
 
@@ -87,7 +87,7 @@ func _join() -> void:
 
 func _together() -> void:
 	var code: Label = Label.new()
-	code.text = "Room  " + Party.room
+	code.text = Words.say("Room  %s") % Party.room
 	code.add_theme_font_size_override("font_size", 34)
 	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rows.add_child(code)
@@ -104,7 +104,7 @@ func _who_is_here() -> String:
 	var ids: Array[int] = Party.members.keys()
 	ids.sort()
 	for id: int in ids:
-		var line: String = "you" if id == Party.me else "%s, %s ms" % ["direct line" if Party.is_direct(id) else "over the server", Party.delays.get(id, "…")]
+		var line: String = "you" if id == Party.me else Words.say("%s, %s ms") % ["direct line" if Party.is_direct(id) else "over the server", Party.delays.get(id, "…")]
 		lines.append("%s  ·  %s" % [Party.members[id]["name"], line])
 	if ids.size() == 1:
 		lines.append("Waiting for friends…")

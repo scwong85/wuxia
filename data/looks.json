@@ -3,7 +3,7 @@
 	"faces": [
 		[
 			{ "english": "Even" },
-			{ "english": "Strong" },
+			{ "english": "Strong-jawed" },
 			{ "english": "Slim" },
 			{ "english": "Broad" }
 		],
@@ -11,7 +11,7 @@
 			{ "english": "Oval" },
 			{ "english": "Angular" },
 			{ "english": "Round" },
-			{ "english": "Strong" }
+			{ "english": "Strong-jawed" }
 		]
 	],
 	"skins": [

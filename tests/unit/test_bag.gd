@@ -27,7 +27,7 @@ func test_better_and_worse() -> void:
 	var good: Dictionary = {}
 	for one: Dictionary in Loot.compare(_item("quilted", 2, 1), _item("hemp", 0, 1)):
 		good[one["word"]] = one["good"]
-	assert_eq(good, {"Damage taken": 1, "Health": -1}, "less damage taken is better")
+	assert_eq(good, {"所受伤害": 1, "气血": -1}, "less damage taken is better")
 	for one: Dictionary in Loot.compare(_item("hemp", 1, 1), _item("hemp", 1, 1)):
 		assert_eq(one["good"], 0)
-	assert_eq(Loot.compare(_item("bead", 0, 1), {})[0]["value"], "+12 ms")
+	assert_eq(Loot.compare(_item("bead", 0, 1), {})[0]["value"], "+12 毫秒")

@@ -74,7 +74,6 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 		return
 	var about: Dictionary = StyleData.inner(id) if place == 2 else StyleData.load_style(id)
 	Screen.words(box, about["name"], 31)
-	Screen.words(box, about["english"], 17, 0.7)
 	var text: VBoxContainer = Screen.column(box, 1.0, 6)
 	Screen.words(text, about["about"], 17, 0.9)
 	_steps(text, hero, id)
@@ -114,7 +113,7 @@ func _steps(parent: Node, hero: HeroRecord, id: String) -> void:
 	if hero.ripe(id):
 		Screen.words(parent, "A 突破 waits." if hero.calls(id) else "Needs a 突破 to go on.", 17, 1.0, PaperTheme.SEAL if hero.calls(id) else PaperTheme.INK)
 	elif level < Mastery.TOP:
-		Screen.words(parent, "%d of %d practice to level %d" % [int(one["points"]), int(Mastery.NEEDS[level + 1]), level + 1], 16, 0.75)
+		Screen.words(parent, Words.say("%d of %d practice to level %d") % [int(one["points"]), int(Mastery.NEEDS[level + 1]), level + 1], 16, 0.75)
 
 
 func _way_line(parent: Node, hero: HeroRecord, id: String, gate: int) -> void:
@@ -127,7 +126,7 @@ func _way_line(parent: Node, hero: HeroRecord, id: String, gate: int) -> void:
 		Screen.words(line, "A 变招 waits for your choice", 18, 1.0, PaperTheme.SEAL)
 	else:
 		var way: Dictionary = HeroRecord.ways_at(id, gate)[pick]
-		Screen.words(line, "%s  %s" % [way["name"], way["english"]], 18)
+		Screen.words(line, str(way["name"]), 18)
 
 
 # --- Another one
@@ -147,7 +146,7 @@ static func _pieces(hero: HeroRecord) -> Array:
 func _change_page(hero: HeroRecord) -> void:
 	var top: HBoxContainer = Screen.row(_book.rows)
 	Screen.button(top, "Back", _book.cancel)
-	Screen.words(top, "Choose for: %s" % ROLES[_place], 24)
+	Screen.words(top, Words.say("Choose for: %s") % Words.say(ROLES[_place]), 24)
 	if not _book.game.may_change():
 		Screen.plain(top, "Not in the middle of a fight.", 18, 0.8)
 	if _place == 2:
@@ -157,13 +156,13 @@ func _change_page(hero: HeroRecord) -> void:
 		var line: HBoxContainer = Screen.row(card)
 		Screen.words(line, Screen.art_name(id), 23)
 		if hero.art(id).is_empty():
-			Screen.plain(line, "%d of %d pages" % [hero.pages[id], HeroRecord.PAGES_TO_LEARN], 18)
+			Screen.plain(line, Words.say("%d of %d pages") % [hero.pages[id], HeroRecord.PAGES_TO_LEARN], 18)
 			Screen.button(line, "Piece together", func() -> void:
 				hero.piece_together(id)
 				_book.changed(), hero.can_piece_together(id))
 			Screen.words(card, "With all pages you can piece it together (偷学). It grows at half speed until its school accepts you.", 17, 0.8)
 			continue
-		Screen.plain(line, "%s   %d of 10" % [Mastery.name_of(hero.level_in(id)), hero.level_in(id)], 18, 0.8)
+		Screen.plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.8)
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))
 		if hero.calls(id):
 			PaperTheme.stand_out(chart)
@@ -198,7 +197,7 @@ func _chart_page(hero: HeroRecord, id: String) -> void:
 	Screen.button(line, "Back", func() -> void:
 		_chart = ""
 		_book.refresh())
-	Screen.words(line, "%s   ·   %s  %s" % [Screen.art_name(id), Mastery.name_of(level), Build.TIERS[hero.tier(id)]], 22)
+	Screen.words(line, "%s   ·   %s  %s" % [Screen.art_name(id), Mastery.name_of(level), Words.say(Build.TIERS[hero.tier(id)])], 22)
 	var both: HBoxContainer = Screen.row(_book.rows, 20)
 	var chart: MeridianChart = MeridianChart.new()
 	chart.level = level
@@ -225,15 +224,15 @@ func _about_point(side: VBoxContainer, hero: HeroRecord, id: String, level: int)
 	var one: Dictionary = hero.art(id)
 	var gate: int = Mastery.GATES.find(_point)
 	var top_line: HBoxContainer = Screen.row(side)
-	Screen.words(top_line, Mastery.name_of(_point) + ("   %s" % Build.TIERS[gate + 1] if gate >= 0 else ""), 25)
+	Screen.words(top_line, Mastery.name_of(_point) + ("   %s" % Words.say(Build.TIERS[gate + 1]) if gate >= 0 else ""), 25)
 	var place: int = hero.hands.find(id)
 	if gate >= 0 and place >= 0 and not _book.game.in_run():
 		var move: String = _new_move(id, gate + 1)
-		Screen.button(top_line, "Show %s" % StyleData.find_move(move)["name"], _show_move.bind(place, move))
+		Screen.button(top_line, Words.say("Show %s") % StyleData.find_move(move)["name"], _show_move.bind(place, move))
 	if _point <= level:
 		Screen.words(side, "Reached.", 18, 0.7)
 	elif float(one["points"]) < Mastery.NEEDS[_point]:
-		Screen.words(side, "%d of %d practice." % [int(one["points"]), int(Mastery.NEEDS[_point])], 18, 0.7)
+		Screen.words(side, Words.say("%d of %d practice.") % [int(one["points"]), int(Mastery.NEEDS[_point])], 18, 0.7)
 	for text: String in _brings(id, _point):
 		Screen.words(side, text, 19)
 	if gate < 0:
@@ -241,7 +240,7 @@ func _about_point(side: VBoxContainer, hero: HeroRecord, id: String, level: int)
 	if hero.ripe(id) and _point == level + 1:
 		_offer_breakthrough(side, hero, id)
 	elif _point > level:
-		Screen.words(side, "Its 突破 needs " + _what_it_takes(hero, id, gate), 17, 0.75)
+		Screen.words(side, Words.say("Its 突破 needs %s") % _what_it_takes(hero, id, gate), 17, 0.75)
 	var ways: Array = HeroRecord.ways_at(id, gate)
 	if ways.is_empty():
 		return
@@ -249,7 +248,7 @@ func _about_point(side: VBoxContainer, hero: HeroRecord, id: String, level: int)
 	for one_of: int in 2:
 		var card: VBoxContainer = Screen.slip(side, 0.9)
 		var top: HBoxContainer = Screen.row(card)
-		Screen.words(top, "%s  %s" % [ways[one_of]["name"], ways[one_of]["english"]], 20)
+		Screen.words(top, str(ways[one_of]["name"]), 20)
 		if _point <= level:
 			var mine: bool = hero.way(id, gate) == one_of
 			Screen.option(top, "Chosen" if mine else "Choose", func() -> void:
@@ -288,10 +287,10 @@ static func _brings(id: String, at: int) -> PackedStringArray:
 		else:
 			found.append("Its effect is 2% stronger")
 		if gate >= 0:
-			found.append("Stays with every 内功, %s: %s" % [["a third of", "two thirds of", "in full"][gate], StyleData.inner(id)["passiveText"]])
+			found.append(Words.say("Stays with every 内功, %s: %s") % [Words.say(["a third of", "two thirds of", "in full"][gate]), StyleData.inner(id)["passiveText"]])
 		return found
 	if at > 1:
-		found.append("Damage +%d%% in all" % roundi((Build.DAMAGE[at] - 1.0) * 100.0))
+		found.append(Words.say("Damage +%d%% in all") % roundi((Build.DAMAGE[at] - 1.0) * 100.0))
 	if at == 1 or gate >= 0:
 		found.append_array(Kit.news(StyleData.load_style(id), gate + 1))
 	return found
@@ -300,14 +299,14 @@ static func _brings(id: String, at: int) -> PackedStringArray:
 static func _what_it_takes(hero: HeroRecord, id: String, gate: int) -> String:
 	var pages: int = HeroRecord.BREAK_PAGES[gate]
 	if gate < 2:
-		return "%d 秘籍 page%s, its teacher (贡献 %d), or a trial won." % [pages, "s" if pages > 1 else "", HeroRecord.BREAK_STANDING[gate]]
+		return Words.say("%d 秘籍 pages, its teacher (贡献 %d), or a trial won.") % [pages, HeroRecord.BREAK_STANDING[gate]]
 	if hero.is_member(HeroRecord.school_of(id)):
-		return "a won duel with %s, with this art in use." % StyleData.schools()[HeroRecord.school_of(id)]["master"]["name"]
-	return "%d 秘籍 pages, or its school and a won duel with the master." % pages
+		return Words.say("a won duel with %s, with this art in use.") % StyleData.schools()[HeroRecord.school_of(id)]["master"]["name"]
+	return Words.say("%d 秘籍 pages, or its school and a won duel with the master.") % pages
 
 
 func _offer_breakthrough(side: VBoxContainer, hero: HeroRecord, id: String) -> void:
-	Screen.words(side, "突破 needs %s You have %d page%s." % [_what_it_takes(hero, id, _point / 3 - 1), hero.pages.get(id, 0), "" if hero.pages.get(id, 0) == 1 else "s"], 18, 1.0, PaperTheme.SEAL)
+	Screen.words(side, Words.say("突破 needs %s You have %d pages.") % [_what_it_takes(hero, id, _point / 3 - 1), hero.pages.get(id, 0)], 18, 1.0, PaperTheme.SEAL)
 	var line: HBoxContainer = Screen.row(side, 8)
 	for how: String in hero.ways_to_break(id):
 		var go: Button = Screen.button(line, {"page": "突破 with pages", "teacher": "突破 with the teacher", "trial": "突破 from the duel"}[how], func() -> void:

@@ -113,6 +113,12 @@ func _go(where: String) -> void:
 
 
 func _view() -> void:
+	var tongue: HBoxContainer = row(slip(rows, 0.7), 8)
+	words(tongue, "Language", 21)
+	for which: String in Words.LANGUAGES:
+		option(tongue, Words.LANGUAGES[which], func() -> void:
+			Settings.speak(which)
+			refresh(), Words.language == which)
 	if OS.has_feature("pc"):
 		_choice("Full screen", "fullscreen", false, {"On": true, "Off": false})
 		_choice("V-sync", "vsync", true, {"On": true, "Off": false}, "Off reacts a little sooner, but the picture may tear.")
@@ -188,13 +194,13 @@ func _touch() -> void:
 
 func _credits() -> void:
 	var all: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
-	words(rows, "Wuxia %s" % ProjectSettings.get_setting("application/config/version"), 26)
+	words(rows, Words.say("Wuxia %s") % ProjectSettings.get_setting("application/config/version"), 26)
 	for one: Dictionary in all["entries"]:
 		var card: VBoxContainer = slip(rows, 0.7)
 		words(card, one["what"], 20)
-		words(card, "%s   ·   %s" % [one["by"], one["licence"]], 17, 0.8)
+		words(card, "%s   ·   %s" % [Words.say(one["by"]), Words.say(one["licence"])], 17, 0.8)
 		for file: String in one.get("texts", []):
-			button(card, "Read " + file.get_file(), _read.bind(file))
+			button(card, Words.say("Read %s") % file.get_file(), _read.bind(file))
 	button(rows, "Read the licences of the Godot Engine", _read.bind(""))
 
 

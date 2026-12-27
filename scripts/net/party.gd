@@ -168,7 +168,7 @@ static func tidy(about: Dictionary, number: int = 0) -> Dictionary:
 			if PaperTheme.font().has_char(letter.unicode_at(0)):
 				clean["name"] += letter
 	if clean["name"] == "":
-		clean["name"] = "Player %d" % number if number > 0 else "Friend"
+		clean["name"] = Words.say("Player %d") % number if number > 0 else "Friend"
 	if about.get("look") is int:
 		clean["look"] = clampi(about["look"], 0, 9)
 	clean["appearance"] = Appearance.tidy(about.get("appearance"), clean["look"])

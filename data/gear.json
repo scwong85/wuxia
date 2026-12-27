@@ -1,9 +1,9 @@
 {
 	"grades": [
-		{ "name": "凡品", "english": "plain", "traits": 0, "ink": "#5b5852" },
-		{ "name": "良品", "english": "good", "traits": 1, "ink": "#3f7a5a" },
-		{ "name": "珍品", "english": "fine", "traits": 2, "ink": "#33629a" },
-		{ "name": "绝品", "english": "peerless", "traits": 3, "ink": "#b0402e" }
+		{ "name": "凡品", "english": "Plain", "traits": 0, "ink": "#5b5852" },
+		{ "name": "良品", "english": "Good", "traits": 1, "ink": "#3f7a5a" },
+		{ "name": "珍品", "english": "Fine", "traits": 2, "ink": "#33629a" },
+		{ "name": "绝品", "english": "Peerless", "traits": 3, "ink": "#b0402e" }
 	],
 	"slots": {
 		"weapon": { "name": "兵器", "english": "Weapon" },

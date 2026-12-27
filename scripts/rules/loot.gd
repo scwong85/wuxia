@@ -57,7 +57,7 @@ static func lines(item: Dictionary) -> PackedStringArray:
 	var better: float = 1.0 + 0.35 * float(item["grade"]) + 0.15 * (float(item["tier"]) - 1.0)
 	for key: String in about(item)["stats"]:
 		var amount: float = float(about(item)["stats"][key]) * better
-		made.append("%s %+d%s" % [WORDS[key], roundi(amount if Build.PLAIN.has(key) else amount * 100.0), " ms" if Build.PLAIN.has(key) else "%"])
+		made.append("%s %+d%s" % [Words.say(WORDS[key]), roundi(amount if Build.PLAIN.has(key) else amount * 100.0), Words.say(" ms") if Build.PLAIN.has(key) else "%"])
 	for one: Array in item["traits"]:
 		made.append(str(StyleData.gear()["traits"][one[0]]["text"]) % int(one[1]))
 	return made
@@ -70,12 +70,13 @@ const LESS_IS_BETTER: PackedStringArray = ["harm", "wait", "leapCost"]
 
 static func word_for(key: String) -> String:
 	if key.contains("."):
-		return "%s: %s" % [PARTS[key.get_slice(".", 0)], word_for(key.get_slice(".", 1)).to_lower()]
-	return WORDS.get(key, MORE_WORDS.get(key, ""))
+		return "%s: %s" % [Words.say(PARTS[key.get_slice(".", 0)]), word_for(key.get_slice(".", 1))]
+	var word: String = WORDS.get(key, MORE_WORDS.get(key, ""))
+	return Words.say(word) if word != "" else ""
 
 
 static func amount_of(key: String, amount: float) -> String:
-	return "%+d%s" % [roundi(amount), " ms" if key.ends_with("Ms") else ""] if Build.PLAIN.has(key) else "%+d%%" % roundi(amount * 100.0)
+	return "%+d%s" % [roundi(amount), Words.say(" ms") if key.ends_with("Ms") else ""] if Build.PLAIN.has(key) else "%+d%%" % roundi(amount * 100.0)
 
 
 ## Line by line what this item gives, and how that differs from the other one ({} for nothing worn):

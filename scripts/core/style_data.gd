@@ -22,13 +22,14 @@ static func load_style(id: String) -> Dictionary:
 	if not _styles.has(id):
 		var data: Dictionary = read(PATH % id)
 		problems.append_array(DataCheck.style("data/styles/%s.json" % id, data, Person.clips()))
+		Words.teach(data)
 		_styles[id] = data
 	return _styles[id]
 
 
 static func families() -> Dictionary:
 	if _weapons.is_empty():
-		_weapons = read("res://data/weapons.json")
+		_weapons = told("res://data/weapons.json")
 	return _weapons
 
 
@@ -41,6 +42,7 @@ static func inners() -> Dictionary:
 	if _inners.is_empty():
 		_inners = read("res://data/neigong.json")
 		problems.append_array(DataCheck.inners("data/neigong.json", _inners))
+		Words.teach(_inners)
 	return _inners
 
 
@@ -62,13 +64,14 @@ static func enemies() -> Dictionary:
 	if _enemies.is_empty():
 		_enemies = read("res://data/enemies.json")
 		problems.append_array(DataCheck.foes("data/enemies.json", _enemies))
+		Words.teach(_enemies)
 	return _enemies
 
 
 ## data/encounters.json: single fights, wave by wave.
 static func encounters() -> Dictionary:
 	if _encounters.is_empty():
-		_encounters = read("res://data/encounters.json")
+		_encounters = told("res://data/encounters.json")
 		for id: String in _encounters:
 			for wave: Dictionary in _encounters[id]["waves"]:
 				for kind: String in wave:
@@ -80,14 +83,14 @@ static func encounters() -> Dictionary:
 ## data/gear.json: items, their grades and their traits.
 static func gear() -> Dictionary:
 	if _gear.is_empty():
-		_gear = read("res://data/gear.json")
+		_gear = told("res://data/gear.json")
 	return _gear
 
 
 ## data/looks.json: what a hero can look like, and how equipment shows on them.
 static func looks() -> Dictionary:
 	if _looks.is_empty():
-		_looks = read("res://data/looks.json")
+		_looks = told("res://data/looks.json")
 	return _looks
 
 
@@ -95,6 +98,7 @@ static func attributes() -> Dictionary:
 	if _attributes.is_empty():
 		_attributes = read("res://data/attributes.json")
 		problems.append_array(DataCheck.attributes("data/attributes.json", _attributes))
+		Words.teach(_attributes)
 	return _attributes
 
 
@@ -112,13 +116,13 @@ static func drives(style: String) -> String:
 
 static func schools() -> Dictionary:
 	if _schools.is_empty():
-		_schools = read("res://data/schools.json")
+		_schools = told("res://data/schools.json")
 	return _schools
 
 
 static func dungeons() -> Dictionary:
 	if _dungeons.is_empty():
-		_dungeons = read("res://data/dungeons.json")
+		_dungeons = told("res://data/dungeons.json")
 	return _dungeons
 
 
@@ -129,6 +133,7 @@ static func place(id: String) -> Dictionary:
 	if not _places.has(id):
 		_places[id] = read("res://data/places/%s.json" % id)
 		problems.append_array(DataCheck.place("data/places/%s.json" % id, _places[id]))
+		Words.teach(_places[id])
 	return _places[id]
 
 
@@ -143,6 +148,13 @@ static func find_move(id: String) -> Dictionary:
 static func hit_stop(move: Dictionary, family_id: String) -> float:
 	var usual: Dictionary = family(family_id)["hitStopMs"]
 	return float(move.get("hitStopMs", usual["heavy" if move.get("heavy", false) else "light"]))
+
+
+## Reads a file whose texts a player sees, see Words.
+static func told(path: String) -> Dictionary:
+	var data: Dictionary = read(path)
+	Words.teach(data)
+	return data
 
 
 static func read(path: String) -> Dictionary:
@@ -163,5 +175,5 @@ static func save(id: String) -> bool:
 	var file: FileAccess = FileAccess.open(PATH % id, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JsonText.write(_styles[id]))
+	Words.as_written(func() -> void: file.store_string(JsonText.write(_styles[id])))
 	return true

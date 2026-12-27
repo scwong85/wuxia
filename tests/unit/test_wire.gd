@@ -15,4 +15,4 @@ func test_about_a_friend_is_tidied() -> void:
 	assert_eq(clean["look"], 9)
 	assert_false(clean["direct"])
 	assert_false(clean.has("more"))
-	assert_eq(Party.tidy({"name": 5}, 3)["name"], "Player 3")
+	assert_eq(Party.tidy({"name": 5}, 3)["name"], "侠客3")

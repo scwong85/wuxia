@@ -34,6 +34,8 @@ func _ready() -> void:
 			var node: Button = _spot(_end(at, pick), Vector2(104, 42))
 			node.name = "Fork%d_%d" % [at, pick]
 			node.text = forks[at][pick]
+			if Words.language != "zh":
+				node.add_theme_font_size_override("font_size", 14)
 			node.modulate.a = 1.0 if at <= level else 0.5
 			if at <= level and int(forks[at][2]) == pick:
 				PaperTheme.main(node)

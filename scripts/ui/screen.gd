@@ -102,7 +102,7 @@ func tab_bar(tabs: Dictionary[String, String], open_now: String, action: Callabl
 		here.set_meta("tab", true)
 		PaperTheme.tab(here, id == open_now)
 		if marks.get(id, 0) > 0:
-			here.text += "      "
+			here.text = Words.say(here.text) + "      "
 			Badge.pin(here, marks[id], Vector2(-26, 26))
 	var space: Control = Control.new()
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -253,4 +253,4 @@ static func grade_ink(item: Dictionary) -> Color:
 
 static func art_name(id: String) -> String:
 	var about: Dictionary = StyleData.inner(id) if StyleData.inners().has(id) else StyleData.load_style(id)
-	return "%s  %s" % [about["name"], about["english"]]
+	return str(about["name"])

@@ -36,9 +36,9 @@ func show_heroes() -> void:
 		var hero: HeroRecord = Saves.load_slot(slot)
 		if hero != null:
 			words(card, hero.name if hero.name != "" else "Nameless", 28)
-			words(card, "Level %d   ·   %d journeys" % [hero.level(), hero.count])
+			words(card, Words.say("Level %d   ·   %d journeys") % [hero.level(), hero.count])
 			for id: String in hero.hands:
-				words(card, "%s   %s" % [art_name(id), Build.TIERS[hero.tier(id)]], 18)
+				words(card, "%s   %s" % [art_name(id), Words.say(Build.TIERS[hero.tier(id)])], 18)
 			if hero.inner != "":
 				words(card, art_name(hero.inner), 18)
 			main_button(card, "Play", func() -> void: _choose(slot, hero))
@@ -55,8 +55,13 @@ func show_heroes() -> void:
 	button(more, "Training ground", func() -> void: Main.open("arena"))
 	button(more, "Single fights", func() -> void: Main.open("trial"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
+	for which: String in Words.LANGUAGES:
+		if which != Words.language:
+			button(more, Words.LANGUAGES[which], func() -> void:
+				Settings.speak(which)
+				show_heroes())
 	button(more, "Credits", func() -> void: wants_settings.emit("credits"))
-	words(rows, "version %s" % ProjectSettings.get_setting("application/config/version"), 16, 0.6).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words(rows, Words.say("version %s") % ProjectSettings.get_setting("application/config/version"), 16, 0.6).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_update = button(more, "Get the new version", WebApp.update)
 	_install = button(more, "Install", func() -> void:
 		if WebApp.can_install():
@@ -91,7 +96,7 @@ func _choose(slot: int, hero: HeroRecord) -> void:
 
 func _ask_removal(slot: int, hero: HeroRecord) -> void:
 	clear()
-	words(rows, "Take %s off the list?" % hero.name, 30)
+	words(rows, Words.say("Take %s off the list?") % hero.name, 30)
 	words(rows, "The hero's file stays on this device, but only by hand can it be brought back. Save a copy first if you are not sure.")
 	var both: HBoxContainer = row(rows)
 	button(both, "Keep", show_heroes)
@@ -128,7 +133,7 @@ func _make(slot: int) -> void:
 	_maker.wants_away.connect(show_heroes)
 	_maker.is_done.connect(func() -> void:
 		var wanted: String = _maker.name.strip_edges()
-		var hero: HeroRecord = HeroRecord.begin(wanted if wanted != "" else "无名", 0, _maker.school)
+		var hero: HeroRecord = HeroRecord.begin(wanted if wanted != "" else Words.say("Nameless"), 0, _maker.school)
 		hero.appearance = _maker.look
 		hero.look = int(_maker.look["outfit"])  # for friends with an older game
 		Saves.store(_slot, hero)

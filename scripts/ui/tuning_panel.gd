@@ -89,10 +89,10 @@ func _show_move() -> void:
 	var fields: Array[Array] = FIELDS.duplicate()
 	for size: String in move()["shape"]:
 		if size != "type":
-			fields.append(["Reach: " + size, ["shape", size], 0, 360 if size == "degrees" else 8, 5 if size == "degrees" else 0.05])
+			fields.append([Words.say("Reach: %s") % size, ["shape", size], 0, 360 if size == "degrees" else 8, 5 if size == "degrees" else 0.05])
 	for i: int in move()["hitWindowsMs"].size():
-		fields.append(["Hit %d opens" % (i + 1), ["hitWindowsMs", i, 0], 0, move()["lengthMs"], 1])
-		fields.append(["Hit %d closes" % (i + 1), ["hitWindowsMs", i, 1], 0, move()["lengthMs"], 1])
+		fields.append([Words.say("Hit %d opens") % (i + 1), ["hitWindowsMs", i, 0], 0, move()["lengthMs"], 1])
+		fields.append([Words.say("Hit %d closes") % (i + 1), ["hitWindowsMs", i, 1], 0, move()["lengthMs"], 1])
 	for field: Array in fields.slice(0, 22):
 		_slider(field)
 	_note.text = ""
@@ -144,12 +144,12 @@ func write(path: Array, value: float) -> void:
 func save() -> void:
 	var wrong: PackedStringArray = DataCheck.style(_style, _hero.style())
 	if not wrong.is_empty():
-		_note.text = "Not saved. " + wrong[0]
+		_note.text = Words.say("Not saved. %s") % wrong[0]
 	elif StyleData.can_save():
-		_note.text = "Saved data/styles/%s.json" % _style if StyleData.save(_style) else "The file could not be written"
+		_note.text = Words.say("Saved data/styles/%s.json") % _style if StyleData.save(_style) else "The file could not be written"
 	else:
 		DisplayServer.clipboard_set(JsonText.write(_hero.style()))
-		_note.text = "Copied. Paste it over data/styles/%s.json" % _style
+		_note.text = Words.say("Copied. Paste it over data/styles/%s.json") % _style
 
 
 func undo() -> void:

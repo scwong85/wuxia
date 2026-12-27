@@ -247,16 +247,16 @@ func test_a_master_at_home_says_where_to_fight_him() -> void:
 	var master: Person = game._teachers["qingyan"]
 	game.hero.position = master.position + Vector3(1.0, 0, 0)
 	_run(0.1)
-	assert_string_contains(game._set_out.text, "Challenge")
+	assert_string_contains(game._set_out.text, "挑战")
 	game.hero.press("light", game.now)
 	_run(1.0)
-	assert_string_contains(game.hud._news[1], "Challenge me")
+	assert_string_contains(game.hud._news[1], "要比试")
 	game._set_out.pressed.emit()
 	assert_eq(game.ledger.tab, "schools")
 	game.ledger.close()
 	game.hero.position = game._teachers["wudeng"].position + Vector3(1.0, 0, 0)
 	_run(0.1)
-	assert_string_contains(game._set_out.text, "Speak")
+	assert_string_contains(game._set_out.text, "拜访")
 
 
 func test_every_boss_can_be_seen_and_hit() -> void:
@@ -319,3 +319,36 @@ func test_somebody_on_a_roof_is_pointed_out() -> void:
 		game.hero.health = game.hero.most_health
 		_run(0.1)
 	assert_lt(foe.position.y, Encounter.HIGH, "and he comes down")
+
+
+func test_alone_the_settings_stop_the_fight() -> void:
+	game.set_out("bamboo", 1)
+	_run(0.5)
+	game.hud.settings.open("game")
+	var then: float = game.now
+	_run(1.0)
+	assert_eq(game.now, then, "nothing moves")
+	Party.members = {0: {}, 7: {}}
+	_run(0.2)
+	assert_gt(game.now, then, "friends do not wait")
+	Party.members = {}
+	game.hud.settings.close()
+	then = game.now
+	_run(0.2)
+	assert_gt(game.now, then)
+
+
+func test_drifting_mist_shows_its_afterimage() -> void:
+	game.set_out("bamboo", 1)
+	_run(0.3)
+	assert_eq(game.hero.build.inner, "liulan")
+	Events.swung.emit(game.hero, {})
+	var seen: Callable = func() -> int: return game.impact._shadows.filter(func(one: Afterimage) -> bool: return one.visible).size()
+	assert_eq(seen.call(), 0)
+	for i: int in 2:  # one blow that hit two enemies
+		game.hero.show_art("echo", game.hero.position + Vector3(0, 0, 1.5), Vector3(0, 0, 1), 0.7)
+	assert_eq(seen.call(), 1)
+	_run(0.2)
+	assert_gt(game.impact._shadows[0].position.distance_to(game.hero.position), 0.5, "beside the hero")
+	_run(Afterimage.LIFE)
+	assert_eq(seen.call(), 0)
