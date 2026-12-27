@@ -203,6 +203,12 @@ static func attributes(file: String, data: Dictionary) -> PackedStringArray:
 		if gives.is_empty():
 			say.call(id + ".gives", "is missing")
 		_numbers(id + ".gives.", gives, PackedStringArray(gives.keys()), say)
+		var feats: Array = one.get("feats", [])
+		if feats.size() != Attributes.FEATS_AT.size():
+			say.call(id + ".feats", "needs three entries")
+		for feat: Dictionary in feats:
+			if not FeatArt.ALL.has(str(feat.get("id"))):
+				say.call(id + ".feats", "names %s, which nothing does" % feat.get("id"))
 	return found
 
 

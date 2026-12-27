@@ -17,6 +17,8 @@ var phase: int = 1
 var guide: Guide = Guide.new()
 var mind: Mind
 var _since_broken: float = INF
+var _lure: Vector3 = Vector3.ZERO  ## an image it takes for the hero
+var _lured: float = 0.0  ## seconds
 var _wrong: float = 0.0
 
 
@@ -94,6 +96,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 		return
 	_since_broken = 0.0 if state == Kind.BROKEN else _since_broken + delta
 	_wrong += delta
+	_lured = maxf(_lured - delta, 0.0)
 	if not mine:
 		guide.steer(self, delta)
 	_track()
@@ -110,11 +113,22 @@ func _track() -> void:
 	if not mine:
 		_heading = guide.heading
 	elif mind != null and is_instance_valid(mind.target):
-		var way: Vector3 = mind.target.position - position
+		var way: Vector3 = sees(mind.target) - position
 		way.y = 0.0
 		if way.length() > 0.2:
 			_heading = _heading.slerp(way.normalized(), 0.16).normalized() if _heading.dot(way.normalized()) > -0.95 else way.normalized()
 	face(_heading)
+
+
+## It goes for an image at this place for a while. The great ones notice sooner.
+func lure(at: Vector3, seconds: float) -> void:
+	_lure = at
+	_lured = seconds * (0.5 if rank() == "boss" else 1.0)
+
+
+## Where it believes the hero to be.
+func sees(hero: Fighter) -> Vector3:
+	return _lure if _lured > 0.0 else hero.position
 
 
 ## True while its attack is on the way but has not landed, for the warning.

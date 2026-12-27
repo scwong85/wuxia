@@ -24,3 +24,8 @@ func hit_landed(hit: Dictionary) -> void:
 	_last = who.form
 	who.show_art("wave", who.position + hit["direction"] * 0.8, hit["direction"], float(rule["size"]))
 	burst("wave", who.position, hit["direction"], float(rule["share"]), hit["target"])
+
+
+func release(at: Vector3, way: Vector3, share: float) -> void:
+	who.show_art("wave", at + way * 0.8, way, float(rule["size"]))
+	burst("wave", at, way, float(rule["share"]) * share)

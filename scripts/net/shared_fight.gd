@@ -432,6 +432,8 @@ func _hear_result(from: int, message: Array) -> void:
 			if who.state != Fighter.Kind.BROKEN:
 				who.break_open()
 				Events.posture_broken.emit(who)
+				if message[2] == Party.me and _stage.hero.feat_art != null:
+					_stage.hero.feat_art.broke(who)
 		"fell", "finish":
 			who.fall()
 			Events.felled.emit(who)

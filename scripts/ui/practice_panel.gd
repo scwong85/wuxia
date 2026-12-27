@@ -145,6 +145,10 @@ func _refresh() -> void:
 		lines.append(Words.say("Mastered: %s") % hero.build.about()["passiveText"])
 		if hero.build.inner_tier >= Ways.INNER_TIER and hero.build.inner_way >= 0:
 			lines.append("%s: %s" % [hero.build.about()["ways"][hero.build.inner_way]["name"], hero.build.about()["ways"][hero.build.inner_way]["about"]])
+	for id: String in _points:
+		for i: int in Attributes.reached(_points[id]):
+			var feat: Dictionary = StyleData.attributes()[id]["feats"][i]
+			lines.append("%s: %s" % [feat["name"], feat["about"]])
 	for style: Dictionary in hero.styles:
 		lines.append("%s: %s" % [style["name"], style["about"]])
 		for way: Dictionary in Ways.chosen(style, hero.build.ways.get(style["id"], []), hero.build.tier_of(style["id"])):
@@ -162,6 +166,7 @@ func change(inner: String, tier: int) -> void:
 	build.inner_tier = tier
 	build.style_tiers = _arena.hero.build.style_tiers
 	build.extra = _arena.hero.build.extra
+	build.feats = _arena.hero.build.feats
 	build.ways = _arena.hero.build.ways
 	if tier > 0 and inner != "":
 		build.kept[inner] = float(tier) / Build.TOP
@@ -176,6 +181,7 @@ func grow(level: int, points: Dictionary[String, int]) -> void:
 	_points = points
 	var build: Build = _arena.hero.build
 	build.extra = Attributes.gives(level, points)
+	build.feats = Attributes.feats(points)
 	_arena.hero.learn(build, Attributes.life(build.extra))
 	_arena.present()
 	_refresh()

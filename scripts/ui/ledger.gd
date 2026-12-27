@@ -310,7 +310,7 @@ func _points_page(hero: HeroRecord) -> void:
 		words(rows, "Not in the middle of a fight.", 18, 0.75)
 	var both: HBoxContainer = row(rows, 18)
 	var list: VBoxContainer = VBoxContainer.new()
-	list.custom_minimum_size.x = 650
+	list.custom_minimum_size.x = 790
 	list.add_theme_constant_override("separation", 6)
 	both.add_child(list)
 	for id: String in Attributes.ids():
@@ -325,9 +325,13 @@ func _attribute(list: Node, id: String, left: int, free: bool) -> void:
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.add_theme_constant_override("separation", 0)
 	line.add_child(texts)
-	words(texts, str(about["name"]), 21)
-	words(texts, about["about"], 16, 0.75)
 	var now: int = _draft.get(id, 0)
+	var top: HBoxContainer = row(texts, 12)
+	plain(top, str(about["name"]), 21)
+	_feats(top, about["feats"], now)
+	words(texts, about["about"], 16, 0.75)
+	var next: Dictionary = about["feats"][mini(Attributes.reached(now), 2)]
+	words(texts, "%s: %s" % [next["name"], next["about"]], 16, 0.75, PaperTheme.SEAL)
 	for step: int in [-5, -1, 0, 1, 5]:
 		if step == 0:
 			var number: Label = words(line, str(now), 25)
@@ -341,6 +345,14 @@ func _attribute(list: Node, id: String, left: int, free: bool) -> void:
 			if _draft[id] == 0:
 				_draft.erase(id)
 			refresh(), free and by != 0).custom_minimum_size.x = 48
+
+
+## The three things that an attribute brings on the way: those that are there in red.
+func _feats(line: Node, feats: Array, now: int) -> void:
+	for i: int in feats.size():
+		var there: bool = now >= Attributes.FEATS_AT[i]
+		var one: Label = plain(line, "%s %d" % [feats[i]["name"], Attributes.FEATS_AT[i]], 16, 1.0 if there else 0.55, PaperTheme.SEAL if there else PaperTheme.INK)
+		one.tooltip_text = feats[i]["about"]
 
 
 ## What the hero can do now, and what the points on the page would make of it.

@@ -22,6 +22,7 @@ var levels: Dictionary[String, int] = {}  ## 1 to 10 for styles and 内功; what
 var ways: Dictionary[String, Array] = {}  ## style -> the 变招 chosen at each breakthrough, see Ways
 var inner_way: int = Ways.NONE
 var extra: Dictionary[String, float] = {}  ## from equipment and level
+var feats: PackedStringArray = []  ## what the attributes have brought, see FeatArt
 
 
 func about() -> Dictionary:

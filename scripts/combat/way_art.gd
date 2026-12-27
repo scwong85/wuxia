@@ -53,9 +53,9 @@ func hit_landing(target: Fighter, power: Power, id: String) -> void:
 	if here.is_empty():
 		return
 	var more: float = float(here.get("damage", 1.0))
-	if here.has("alone") and _near(target.position, ALONE).size() <= 1:
+	if here.has("alone") and near(target.position, ALONE).size() <= 1:
 		more += float(here["alone"])
-	if here.has("crowd") and _near(who.position, CROWD).size() >= 3:
+	if here.has("crowd") and near(who.position, CROWD).size() >= 3:
 		more += float(here["crowd"])
 	if here.has("low") and target.health < target.most_health * LOW:
 		more += float(here["low"])
@@ -89,14 +89,14 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 		for i: int in int(here["again"]["count"]):
 			_coming.append({"in": PAUSE * (i + 1), "target": target, "way": hit["direction"], "strength": strength * float(here["again"]["share"]), "inner": inner})
 	if here.has("splash"):
-		var others: Array[Fighter] = _near(target.position, float(here["splash"]["radius"]))
+		var others: Array[Fighter] = near(target.position, float(here["splash"]["radius"]))
 		if others.size() > 1:
 			who.show_art("spill", target.position, hit["direction"], float(here["splash"]["radius"]) * 0.8)
 		for foe: Fighter in others:
 			if foe != target:
 				var over: Vector3 = foe.position - target.position
 				who.show_art("pass", target.position, over.normalized() if over.length() > 0.05 else who.facing(), minf(over.length(), 4.0))
-				_touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]), inner)
+				touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]), inner)
 
 
 func tick(delta: float) -> void:
@@ -106,7 +106,7 @@ func tick(delta: float) -> void:
 			_coming.erase(one)
 			if is_instance_valid(one["target"]) and one["target"].alive():
 				who.show_art("again", one["target"].position, one["way"], 1.0)
-				_touch(one["target"], one["way"], one["strength"], one["inner"])
+				touch(one["target"], one["way"], one["strength"], one["inner"])
 	for field: Dictionary in _fields.duplicate():
 		field["in"] -= delta
 		if field["in"] > 0.0:
@@ -121,8 +121,8 @@ func tick(delta: float) -> void:
 			field["at"] = who.position
 		who.show_art("fall", field["at"], Vector3.UP, float(about["radius"]))
 		var power: Power = who.build.power(who.style()["id"], "ultimate")
-		for foe: Fighter in _near(field["at"], float(about["radius"])):
-			_touch(foe, foe.position - field["at"], power.damage * float(about["share"]), power.inner, field["way"])
+		for foe: Fighter in near(field["at"], float(about["radius"])):
+			touch(foe, foe.position - field["at"], power.damage * float(about["share"]), power.inner, field["way"])
 
 
 func going() -> bool:
@@ -137,7 +137,8 @@ func clear() -> void:
 	_row = 0
 
 
-func _touch(target: Fighter, direction: Vector3, strength: float, inner: float, here: Dictionary = {}) -> void:
+## A blow of its own: `strength` is damage in the measure of a move, `move` air.touch or the heavy air.shove.
+func touch(target: Fighter, direction: Vector3, strength: float, inner: float, here: Dictionary = {}, move: String = TOUCH) -> void:
 	if not target.alive():
 		return
 	direction.y = 0.0
@@ -149,16 +150,16 @@ func _touch(target: Fighter, direction: Vector3, strength: float, inner: float, 
 	power.chill = float(here.get("chill", 0.0))
 	power.pull = float(here.get("pull", 0.0))
 	power.bleed = float(here.get("bleed", 0.0)) * Damage.BASE
-	HitResolver.extra(who, target, TOUCH, direction.normalized() if direction.length() > 0.05 else who.facing(), power)
+	HitResolver.extra(who, target, move, direction.normalized() if direction.length() > 0.05 else who.facing(), power)
 
 
-func _near(there: Vector3, reach: float) -> Array[Fighter]:
+func near(there: Vector3, reach: float) -> Array[Fighter]:
 	return who.foes.filter(func(foe: Fighter) -> bool: return is_instance_valid(foe) and foe.alive() and foe.position.distance_to(there) <= reach + Fighter.RADIUS)
 
 
 func _strongest() -> Fighter:
 	var best: Fighter
-	for foe: Fighter in _near(who.position, 14.0):
+	for foe: Fighter in near(who.position, 14.0):
 		if best == null or foe.most_health > best.most_health or foe.most_health == best.most_health and foe.health < best.health:
 			best = foe
 	return best

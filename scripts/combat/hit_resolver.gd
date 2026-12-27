@@ -48,6 +48,8 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 			power.add_inner(times)
 	if attacker.way_art != null:
 		attacker.way_art.hit_landing(target, power, id)
+	if attacker.feat_art != null:
+		attacker.feat_art.season(power)
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)
 	if not hit["result"] in ["miss", "dodge", "parry"] and attacker.spend_swap():
 		attacker.show_art("fresh", target.position, away, 0.9)
@@ -56,6 +58,7 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	_tell(attacker, target, hit, id, window)
 	if attacker.way_art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.way_art.hit_landed(hit, id)
+		attacker.feat_art.hit_landed(hit, id)
 	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.art.hit_landed(hit)
 		_mourn(attacker, hit)

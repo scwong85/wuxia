@@ -66,6 +66,11 @@ func _season(_move: String, _target: Fighter, _power: Power) -> void:
 	pass
 
 
+## Lets its effect go at a place, whatever its rule waits for. Two feats of 内息 do this.
+func release(_at: Vector3, _way: Vector3, _share: float) -> void:
+	pass
+
+
 ## What the rule has saved up, 0 to 1, for the ring around its seal.
 func stored() -> float:
 	return 0.0
@@ -99,5 +104,7 @@ func strike(move: String, target: Fighter, direction: Vector3, share: float) -> 
 	power.damage *= share * might()
 	power.posture *= share * might()
 	power.inner = 1.0
+	if who.feat_art != null:
+		who.feat_art.season(power)
 	_season(move, target, power)
 	HitResolver.extra(who, target, "%s.%s" % [id, move], direction, power)

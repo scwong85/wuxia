@@ -38,3 +38,9 @@ func hit_taken(damage: float) -> void:
 
 func stored() -> float:
 	return charge / float(rule["charge"])
+
+
+func release(at: Vector3, _way: Vector3, share: float) -> void:
+	who.show_art("pull", at, Vector3.UP, 2.2)
+	for foe: Fighter in who.way_art.near(at, 5.0):
+		who.way_art.touch(foe, foe.position - who.position, 0.4 * share, 1.0, {"pull": rule["pull"]})

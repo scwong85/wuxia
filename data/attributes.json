@@ -3,30 +3,130 @@
 		"name": "力道",
 		"english": "Force",
 		"about": "The weight behind a blow: sabres, long weapons and fists.",
-		"gives": { "outer.force": 0.01, "posture": 0.008 }
+		"gives": { "outer.force": 0.01, "posture": 0.008 },
+		"feats": [
+			{
+				"id": "quake",
+				"name": "震地",
+				"english": "Quake",
+				"about": "A finisher shakes the ground and strikes everybody near."
+			},
+			{
+				"id": "tumble",
+				"name": "撞阵",
+				"english": "Tumble",
+				"about": "Enemies thrown by a heavy blow knock over whoever they hit."
+			},
+			{
+				"id": "shockwave",
+				"name": "崩山",
+				"english": "Landslide",
+				"about": "Breaking a posture sends a shockwave through the crowd."
+			}
+		]
 	},
 	"agility": {
 		"name": "身法",
 		"english": "Agility",
 		"about": "Quick hands and feet: swords, short and hidden weapons.",
-		"gives": { "outer.agility": 0.01, "perfectMs": 0.75, "speed": 0.002, "leapCost": -0.007 }
+		"gives": { "outer.agility": 0.01, "perfectMs": 0.75, "speed": 0.002, "leapCost": -0.007 },
+		"feats": [
+			{
+				"id": "landing",
+				"name": "惊鸿",
+				"english": "Startled Swan",
+				"about": "After a leap your first hit throws the enemy off balance."
+			},
+			{
+				"id": "decoy",
+				"name": "留影",
+				"english": "Left Behind",
+				"about": "A dash leaves an image that enemies strike at. Every 4 seconds."
+			},
+			{
+				"id": "still",
+				"name": "凝光",
+				"english": "Still Light",
+				"about": "A perfect dash slows every enemy near you."
+			}
+		]
 	},
 	"body": {
 		"name": "根骨",
 		"english": "Constitution",
 		"about": "A body that stands firm.",
-		"gives": { "life": 0.015, "mostPosture": 0.01, "harm": -0.003 }
+		"gives": { "life": 0.015, "mostPosture": 0.01, "harm": -0.003 },
+		"feats": [
+			{
+				"id": "mend",
+				"name": "回春",
+				"english": "Second Spring",
+				"about": "A finisher gives back a tenth of your health."
+			},
+			{
+				"id": "firm",
+				"name": "磐石",
+				"english": "Bedrock",
+				"about": "Every 8 seconds one small hit cannot interrupt you."
+			},
+			{
+				"id": "cling",
+				"name": "不倒",
+				"english": "Unfallen",
+				"about": "Once in each room a deadly blow leaves you standing."
+			}
+		]
 	},
 	"breath": {
 		"name": "内息",
 		"english": "Breath",
 		"about": "Inner force, and 真气 for longer 轻功.",
-		"gives": { "inner": 0.01, "mostQi": 1, "qiGain": 0.01 }
+		"gives": { "inner": 0.01, "mostQi": 1, "qiGain": 0.01 },
+		"feats": [
+			{
+				"id": "full",
+				"name": "盈气",
+				"english": "Brimming",
+				"about": "While 真气 is above half, your 内劲 is 10% stronger."
+			},
+			{
+				"id": "release",
+				"name": "换气",
+				"english": "Change of Breath",
+				"about": "A swap lets off the effect of your 内功. Every 5 seconds."
+			},
+			{
+				"id": "twice",
+				"name": "归元",
+				"english": "Return to One",
+				"about": "The last blow of 绝 lets off the effect of your 内功, twice as strong."
+			}
+		]
 	},
 	"insight": {
 		"name": "悟性",
 		"english": "Insight",
 		"about": "强 and 绝 return sooner, and 绝 strikes harder.",
-		"gives": { "wait": -0.004, "ultimate.damage": 0.008 }
+		"gives": { "wait": -0.004, "ultimate.damage": 0.008 },
+		"feats": [
+			{
+				"id": "ready",
+				"name": "会意",
+				"english": "Understanding",
+				"about": "A finisher makes 强 ready."
+			},
+			{
+				"id": "flow",
+				"name": "连珠",
+				"english": "String of Pearls",
+				"about": "The bonus of a swap counts for three hits."
+			},
+			{
+				"id": "both",
+				"name": "贯通",
+				"english": "All as One",
+				"about": "A perfect dash also makes 强 of the other weapon ready."
+			}
+		]
 	}
 }

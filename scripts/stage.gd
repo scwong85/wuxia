@@ -89,6 +89,7 @@ func _ready() -> void:
 			last_blow = hit["move"])
 	Events.parried.connect(func(hit: Dictionary) -> void: counts["parries"] += int(hit["target"] == hero))
 	Events.posture_broken.connect(func(who: Fighter) -> void: counts["breaks"] += int(who != hero))
+	Events.art_shown.connect(_on_art)
 	Events.finished.connect(func(hit: Dictionary) -> void: counts["finishers"] += int(hit["attacker"] == hero))
 	var options: Dictionary[String, String] = StartOptions.all()
 	_dress_hero(options)
@@ -257,6 +258,7 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	for id: String in Attributes.ids():
 		points[id] = float(options.get(id, "0"))
 	build.extra = Attributes.gives(int(options.get("level", "1")), Attributes.tidy(points, 99))
+	build.feats = Attributes.feats(Attributes.tidy(points, 99))
 	hero.learn(build, Attributes.life(build.extra))
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")
@@ -330,6 +332,7 @@ func clear_foes() -> void:
 	missiles.clear()
 	if hero.way_art != null:
 		hero.way_art.clear()
+		hero.feat_art.clear()
 	for foe: Foe in foes:
 		everyone.erase(foe)
 		hero.foes.erase(foe)
@@ -461,6 +464,19 @@ func _process(delta: float) -> void:
 	camera.follow(hero.position, delta)
 	Ink.look_at(hero.position)
 	_report(delta)
+
+
+## Two feats of a hero change what the enemies do, in every game: an image draws them, and slow time holds them.
+func _on_art(who: Fighter, what: String, at: Vector3, _direction: Vector3, _size: float) -> void:
+	if not what in ["decoy", "still"] or who is Foe:
+		return
+	for foe: Foe in foes:
+		if not foe.alive():
+			continue
+		if what == "still" and foe.position.distance_to(at) < FeatArt.STILL_REACH:
+			foe.slowed = FeatArt.STILL_TIME
+		elif what == "decoy" and foe.position.distance_to(at) < 9.0 and (foe.mind == null or foe.mind.target == who or foe.mind.target == null):
+			foe.lure(at, FeatArt.IMAGE_TIME)
 
 
 ## The nearest hero still standing.

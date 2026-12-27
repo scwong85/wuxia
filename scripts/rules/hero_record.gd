@@ -85,6 +85,7 @@ func build() -> Build:
 		if tier(id) > 0:
 			made.kept[id] = float(tier(id)) / Build.TOP
 	made.extra = Attributes.gives(level(), points)
+	made.feats = Attributes.feats(points)
 	for slot: String in worn:
 		var more: Dictionary[String, float] = Loot.extra(worn[slot])
 		for key: String in more:

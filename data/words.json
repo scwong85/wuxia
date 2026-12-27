@@ -728,7 +728,23 @@
 		"甲: armour. 外功 does less to this enemy, 内劲 does more.": "甲：身披重甲。外功伤害减弱，内劲伤害增强。",
 		"罡: a guard of breath. 内劲 does less to this enemy, 外功 does more.": "罡：罡气护体。内劲伤害减弱，外功伤害增强。",
 		"Dummies' ward": "木人护体",
-		"外功 %d%% · 内劲 %d%%": "外功 %d%% · 内劲 %d%%"
+		"外功 %d%% · 内劲 %d%%": "外功 %d%% · 内劲 %d%%",
+		"震开": "震开",
+		"A finisher shakes the ground and strikes everybody near.": "终结技震动大地，击中附近所有敌人。",
+		"Enemies thrown by a heavy blow knock over whoever they hit.": "被重击打飞的敌人会撞倒旁人。",
+		"Breaking a posture sends a shockwave through the crowd.": "击破架势时，震波席卷四周。",
+		"After a leap your first hit throws the enemy off balance.": "轻功落地后的第一击令敌人失衡。",
+		"A dash leaves an image that enemies strike at. Every 4 seconds.": "闪避留下残影，引敌人攻击。每4秒一次。",
+		"A perfect dash slows every enemy near you.": "完美闪避使附近敌人变慢。",
+		"A finisher gives back a tenth of your health.": "终结技恢复一成气血。",
+		"Every 8 seconds one small hit cannot interrupt you.": "每8秒，一次轻击无法打断你。",
+		"Once in each room a deadly blow leaves you standing.": "每个场地一次，致命一击打不倒你。",
+		"While 真气 is above half, your 内劲 is 10% stronger.": "真气过半时，内劲增强一成。",
+		"A swap lets off the effect of your 内功. Every 5 seconds.": "换兵器时释放内功之效。每5秒一次。",
+		"The last blow of 绝 lets off the effect of your 内功, twice as strong.": "绝的最后一击释放内功之效，威力加倍。",
+		"A finisher makes 强 ready.": "终结技使强立即可用。",
+		"The bonus of a swap counts for three hits.": "换兵器的加成持续三击。",
+		"A perfect dash also makes 强 of the other weapon ready.": "完美闪避使另一件兵器的强也立即可用。"
 	},
 	"en": {
 		"刀手": "Swordsman",
@@ -985,7 +1001,8 @@
 		"When an enemy shows 破, strike it from close by.": "When an enemy shows Broken, strike it from close by.",
 		"试炼: Challenge %s": "Challenge %s",
 		"试炼: one 突破 in an art of %s.": "Trial won: one breakthrough in an art of %s.",
-		"外功 %d%% · 内劲 %d%%": "Outer force %d%% · inner force %d%%"
+		"外功 %d%% · 内劲 %d%%": "Outer force %d%% · inner force %d%%",
+		"震开": "Shove"
 	},
 	"glossary": {
 		"初窥门径": "First Glimpse",

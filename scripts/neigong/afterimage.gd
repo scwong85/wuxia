@@ -27,3 +27,8 @@ func tick(delta: float) -> void:
 		if is_instance_valid(one["target"]) and one["target"].alive():
 			who.show_art("echo", one["target"].position, one["direction"], 0.7)
 			strike("echo", one["target"], one["direction"], one["share"])
+
+
+func release(at: Vector3, way: Vector3, share: float) -> void:
+	for foe: Fighter in who.way_art.near(at, 3.5).slice(0, 3):
+		_coming.append({"in": AFTER, "target": foe, "direction": way, "share": 0.6 * share})

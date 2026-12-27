@@ -54,7 +54,7 @@ func think(delta: float, hero: Fighter) -> void:
 		return
 	_look(delta, hero)
 	rest -= delta * (1.0 if foe.state == Fighter.Kind.FREE else 0.0)
-	var way: Vector3 = hero.position - foe.position
+	var way: Vector3 = foe.sees(hero) - foe.position
 	way.y = 0.0
 	var far: float = way.length()
 	if not plan.is_empty():
