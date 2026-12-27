@@ -97,6 +97,8 @@ SOUNDS = {
     "swap": (mix(ring(0.25, [(2300, 1), (3480, 0.5)], 20), noise(0.2, 1500, 6000) * swell(time(0.2), 0.05, 0.03)), 0.35),
     # A roar: a growling voice that rises and falls, with wind around it.
     "dragon": (mix(roar(1.7), 0.55 * noise(1.7, 160, 1500) * swell(time(1.7), 0.42, 0.38), 0.5 * tone(1.2, 120, 38, 3) * fall(time(1.2), 0.03, 3)), 0.75),
+    # Three swallows from a gourd.
+    "drink": (sum(np.pad(tone(0.13, 210 + 40 * i, 430 + 60 * i, 22) * swell(time(0.13), 0.05, 0.03), (int(RATE * 0.15 * i), int(RATE * 0.15 * (2 - i)))) for i in range(3)), 0.4),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)

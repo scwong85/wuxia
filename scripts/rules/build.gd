@@ -22,6 +22,8 @@ var levels: Dictionary[String, int] = {}  ## 1 to 10 for styles and 内功; what
 var ways: Dictionary[String, Array] = {}  ## style -> the 变招 chosen at each breakthrough, see Ways
 var inner_way: int = Ways.NONE
 var extra: Dictionary[String, float] = {}  ## from equipment and level
+var epiphanies: PackedStringArray = []  ## what has come on this journey, see Epiphanies
+var feats: PackedStringArray = []  ## what the attributes have brought, see FeatArt
 
 
 func about() -> Dictionary:
@@ -40,9 +42,10 @@ func level_of(id: String) -> int:
 	return levels.get(id, Mastery.level_of(inner_tier if id == inner else tier_of(id)))
 
 
-## The 变招 that changes this move, or {}.
+## What changes this move, or {}: the 变招 that was chosen, with everything that has come on the road.
 func way_for(style: Dictionary, id: String) -> Dictionary:
-	return Ways.for_move(style, ways[style["id"]], tier_of(style["id"]), id) if ways.has(style.get("id", "")) else {}
+	var own: Dictionary = Ways.for_move(style, ways[style["id"]], tier_of(style["id"]), id) if ways.has(style.get("id", "")) else {}
+	return own if epiphanies.is_empty() else Epiphanies.on_top(own, epiphanies, style, Ways.part(style, id))
 
 
 ## Everything that multiplies `key`, such as "damage", "posture", "speed", "wait", "mostPosture" or "reach".
@@ -50,6 +53,12 @@ func factor(key: String) -> float:
 	var own: float = float(about().get("modify", {}).get(key, 1.0)) if inner != "" else 1.0
 	var all: float = own * maxf(1.0 + _added(key), 0.1)
 	return clampf(all, LIMITS[key].x, LIMITS[key].y) if LIMITS.has(key) else all
+
+
+## What is left of a blow of which this share is 内劲. Clothes may hold off one kind more than the other.
+func harm(inner_share: float) -> float:
+	var own: float = float(about().get("modify", {}).get("harm", 1.0)) if inner != "" else 1.0
+	return clampf(own * (1.0 + _added("harm") + lerpf(extra.get("outer.harm", 0.0), extra.get("inner.harm", 0.0), inner_share)), LIMITS["harm"].x, LIMITS["harm"].y)
 
 
 ## Everything that adds to `key`, for the names in PLAIN.
@@ -84,20 +93,22 @@ func rule() -> Dictionary:
 func power(style: String, part: String = "") -> Power:
 	var made: Power = Power.new()
 	var level: int = level_of(style)
-	made.damage = DAMAGE[level] * factor("damage") * _schooled(style) * (1.0 + extra.get(part + ".damage", 0.0))
-	made.posture = POSTURE[level] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
+	var kinds: Vector2 = _schooled(style)
+	made.damage = DAMAGE[level] * factor("damage") * (kinds.x + kinds.y) * StyleData.might(style) * (1.0 + extra.get(part + ".damage", 0.0))
+	made.inner = kinds.y / (kinds.x + kinds.y)
+	made.posture = POSTURE[level] * factor("posture") * StyleData.might(style) * (1.0 + extra.get(part + ".posture", 0.0))
 	made.knock = factor("knockback")
 	return made
 
 
-## What the attributes add for a style, by its shares of 外功 and 内劲. All shares of a hero add up, so this comes on top
+## A style's shares of 外功 and 内劲, with what the attributes add to each. All shares of a hero add up, so this comes on top
 ## of "damage" as if it stood in the same sum.
-func _schooled(style: String) -> float:
-	if style == "" or not extra.has("outer.force") and not extra.has("outer.agility") and not extra.has("inner"):
-		return 1.0
+func _schooled(style: String) -> Vector2:
+	if style == "":
+		return Vector2(1.0, 0.0)
 	var share: Vector2 = StyleData.shares(style)
-	var more: float = share.x * extra.get("outer." + StyleData.drives(style), 0.0) + share.y * extra.get("inner", 0.0)
-	return 1.0 + more / (1.0 + _added("damage"))
+	var sum: float = 1.0 + _added("damage")
+	return share * Vector2(1.0 + extra.get("outer." + StyleData.drives(style), 0.0) / sum, 1.0 + extra.get("inner", 0.0) / sum)
 
 
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.
@@ -147,7 +158,7 @@ func _strokes(plain: Array, tier: int, reach: float) -> Array:
 
 ## What friends have to know to show this fighter as it is.
 func to_wire() -> Dictionary:
-	return {"inner": inner, "innerTier": inner_tier, "tiers": style_tiers.duplicate(), "ways": ways.duplicate(true), "speed": snappedf(factor("speed"), 0.01)}
+	return {"inner": inner, "innerTier": inner_tier, "tiers": style_tiers.duplicate(), "ways": ways.duplicate(true), "epiphanies": Array(epiphanies), "speed": snappedf(factor("speed"), 0.01)}
 
 
 static func from_wire(about_it: Dictionary) -> Build:
@@ -164,4 +175,5 @@ static func from_wire(about_it: Dictionary) -> Build:
 		for id: Variant in about_it["ways"]:
 			if id is String and made.ways.size() < 20:
 				made.ways[id] = Ways.tidy(about_it["ways"][id])
+	made.epiphanies = Epiphanies.tidy(about_it.get("epiphanies"))
 	return made

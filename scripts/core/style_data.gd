@@ -9,6 +9,10 @@ static var _weapons: Dictionary = {}
 static var _attributes: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
+static var _world: Dictionary = {}
+static var _breakables: Dictionary = {}
+static var _epiphanies: Dictionary = {}
+static var _craft: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
 static var _looks: Dictionary = {}
@@ -109,6 +113,11 @@ static func shares(style: String) -> Vector2:
 	return Vector2(outer, 1.0 - outer)
 
 
+## "might" evens out what styles do in a fight, as tools/heroes.py styles measures it.
+static func might(style: String) -> float:
+	return float(load_style(style).get("might", 1.0)) if style != "" else 1.0
+
+
 ## The attribute that makes its 外功 stronger.
 static func drives(style: String) -> String:
 	return family(load_style(style)["family"])["grows"]
@@ -118,6 +127,46 @@ static func schools() -> Dictionary:
 	if _schools.is_empty():
 		_schools = told("res://data/schools.json")
 	return _schools
+
+
+## What can be cut or broken, see Breakables.
+static func breakables() -> Dictionary:
+	if _breakables.is_empty():
+		_breakables = read("res://data/breakables.json")
+		problems.append_array(DataCheck.breakables("data/breakables.json", _breakables))
+	return _breakables
+
+
+## Areas, people and tasks, see World.
+static func world() -> Dictionary:
+	if _world.is_empty():
+		_world = read("res://data/world.json")
+		problems.append_array(DataCheck.world("data/world.json", _world))
+		Words.teach(_world)
+	return _world
+
+
+## The name of a style or a 内功.
+static func told_name(art: String) -> String:
+	return str((inner(art) if inners().has(art) else load_style(art))["name"])
+
+
+## What can come to a hero on the road, see Epiphanies.
+static func epiphanies() -> Dictionary:
+	if _epiphanies.is_empty():
+		_epiphanies = read("res://data/epiphanies.json")
+		problems.append_array(DataCheck.epiphanies("data/epiphanies.json", _epiphanies))
+		Words.teach(_epiphanies)
+	return _epiphanies
+
+
+## data/craft.json: what fills the pouch and what is made of it, see Craft.
+static func craft() -> Dictionary:
+	if _craft.is_empty():
+		_craft = read("res://data/craft.json")
+		problems.append_array(DataCheck.craft("data/craft.json", _craft))
+		Words.teach(_craft)
+	return _craft
 
 
 static func dungeons() -> Dictionary:

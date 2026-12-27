@@ -38,7 +38,10 @@
 			"english": "Tiger Tooth",
 			"stats": { "knockback": 0.1, "damage": 0.03 }
 		},
-		"bead": { "slot": "jade", "name": "佛珠", "english": "Prayer Beads", "stats": { "perfectMs": 12 } }
+		"bead": { "slot": "jade", "name": "佛珠", "english": "Prayer Beads", "stats": { "perfectMs": 12 } },
+		"soft_armour": { "slot": "robe", "name": "软甲", "english": "Soft Armour", "stats": { "outer.harm": -0.08 } },
+		"taoist": { "slot": "robe", "name": "道袍", "english": "Taoist Robe", "stats": { "inner.harm": -0.08 } },
+		"warm_jade": { "slot": "jade", "name": "暖玉", "english": "Warm Jade", "stats": { "at.breath": 2 } }
 	},
 	"traits": {
 		"keen": { "text": "Damage +%d%%", "low": 4, "high": 9, "key": "damage" },
@@ -82,6 +85,13 @@
 			"low": 15,
 			"high": 35,
 			"key": "parryPosture"
-		}
+		},
+		"strong": { "text": "力道 +%d", "low": 2, "high": 5, "key": "at.force", "plain": true },
+		"nimble": { "text": "身法 +%d", "low": 2, "high": 5, "key": "at.agility", "plain": true },
+		"sturdy": { "text": "根骨 +%d", "low": 2, "high": 5, "key": "at.body", "plain": true },
+		"breathing": { "text": "内息 +%d", "low": 2, "high": 5, "key": "at.breath", "plain": true },
+		"bright": { "text": "悟性 +%d", "low": 2, "high": 5, "key": "at.insight", "plain": true },
+		"plate": { "text": "Damage from 外功 -%d%%", "low": 4, "high": 10, "key": "outer.harm", "sign": -1 },
+		"still": { "text": "Damage from 内劲 -%d%%", "low": 4, "high": 10, "key": "inner.harm", "sign": -1 }
 	}
 }

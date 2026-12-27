@@ -118,17 +118,18 @@ func report() -> void:
 	print("\nExtreme:\n", "\n".join(extremes(rows)))
 
 
-## Forms that do far more or less than others of the same price.
+## Forms that do far more or less than others of the same price. "might" is left out: it lifts or lowers a whole style, by
+## what real fights show (tools/heroes.py styles), and says nothing about one form.
 static func extremes(rows: Array[Dictionary], most: float = 3.0, least: float = 0.3) -> PackedStringArray:
 	var kinds: Dictionary[String, Array] = {}
 	for row: Dictionary in rows:
-		kinds.get_or_add(_kind(row), []).append(row["rate"])
+		kinds.get_or_add(_kind(row), []).append(row["rate"] / StyleData.might(row["style"]))
 	for kind: String in kinds:
 		kinds[kind].sort()
 	var found: PackedStringArray = []
 	for row: Dictionary in rows:
 		var usual: float = kinds[_kind(row)][kinds[_kind(row)].size() / 2]
-		var share: float = row["rate"] / maxf(usual, 0.01)
+		var share: float = row["rate"] / StyleData.might(row["style"]) / maxf(usual, 0.01)
 		if share > most or share < least:
 			found.append("%s with %s: %.1f times the usual %s" % [row["move"], row["inner"] if row["inner"] != "" else "no 内功", share, _kind(row)])
 	return found

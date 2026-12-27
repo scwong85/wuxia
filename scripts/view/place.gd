@@ -4,9 +4,10 @@ extends Node3D
 ## can walk come from the same numbers.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass"]
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate"]
 
 var terrain: Terrain
+var things: Breakables
 var _spots: Dictionary[String, Array] = {}
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -14,6 +15,8 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _init(layout: Dictionary) -> void:
 	terrain = Terrain.from_layout(layout)
 	_rng.seed = 11
+	things = Breakables.new(terrain)
+	add_child(things)
 	var paint: Brushwork = Brushwork.new()
 	if terrain.abyss:
 		_plane(Vector2.ZERO, Vector2(200, 200), 0.0, "mist", -9.0)
@@ -112,7 +115,7 @@ func _plant() -> void:
 			continue
 		var many: MultiMesh = MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = (source.find_child(kind) as MeshInstance3D).mesh
+		many.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind != "Crate" else _crate()
 		many.instance_count = _spots[kind].size()
 		for i: int in many.instance_count:
 			many.set_instance_transform(i, _spots[kind][i])
@@ -120,4 +123,43 @@ func _plant() -> void:
 		node.multimesh = many
 		node.material_override = Ink.material("scenery")
 		add_child(node)
+		if StyleData.breakables().has(kind):
+			many.custom_aabb = Debris.FAR  # or it would be measured again after every cut
+			things.add(kind, many, _spots[kind])
 	source.free()
+
+
+static func _crate() -> Mesh:
+	var paint: Brushwork = Brushwork.new()
+	# Built a little higher and set down, because boxes that stand on the ground get no underside.
+	paint.frame(Vector2.ZERO, 0.0, -1.0)
+	paint.box(Vector3(-0.4, 1.05, -0.4), Vector3(0.4, 1.75, 0.4), Brushwork.PLANK)
+	for x: float in [-0.43, 0.33]:
+		for z: float in [-0.43, 0.33]:
+			paint.box(Vector3(x, 1.0, z), Vector3(x + 0.1, 1.8, z + 0.1), Brushwork.WOOD)
+	return paint.mesh()
+
+
+## One prop by itself, for something that comes and goes.
+## A board for notices, between two posts under a small roof.
+static func notices() -> MeshInstance3D:
+	var paint: Brushwork = Brushwork.new()
+	paint.box(Vector3(-0.95, 0, -0.06), Vector3(-0.8, 2.0, 0.08), Brushwork.WOOD)
+	paint.box(Vector3(0.8, 0, -0.06), Vector3(0.95, 2.0, 0.08), Brushwork.WOOD)
+	paint.box(Vector3(-0.8, 0.8, -0.03), Vector3(0.8, 1.8, 0.05), Brushwork.PLANK)
+	paint.box(Vector3(-1.15, 2.0, -0.28), Vector3(1.15, 2.12, 0.3), Brushwork.TILE)
+	for one: Array in [[-0.62, 1.05, 0.4, 0.55], [-0.1, 0.95, 0.36, 0.7], [0.36, 1.12, 0.34, 0.5]]:
+		paint.box(Vector3(one[0], one[1], 0.05), Vector3(one[0] + one[2], one[1] + one[3], 0.07), Brushwork.WALL, 0.4)
+	var made: MeshInstance3D = MeshInstance3D.new()
+	made.mesh = paint.mesh()
+	made.material_override = Ink.material("scenery")
+	return made
+
+
+static func single(kind: String) -> MeshInstance3D:
+	var source: Node = SCENERY.instantiate()
+	var made: MeshInstance3D = MeshInstance3D.new()
+	made.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind != "Crate" else _crate()
+	made.material_override = Ink.material("scenery")
+	source.free()
+	return made

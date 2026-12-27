@@ -12,6 +12,8 @@ const STYLE_STANDING: int = 40  ## for each further style of a school
 const LESSON_STANDING: int = 15  ## times the tier that is being learned
 const LESSONS: PackedFloat32Array = [30.0, 60.0, 110.0]  ## the practice that a lesson is worth
 
+var story: Story = Story.new()  ## what was seen and done in the world
+var area: String = World.home()  ## where the hero is between journeys
 var name: String = ""
 var look: int = 0  ## one of the three looks of older versions
 var appearance: Dictionary = Appearance.usual(0)
@@ -29,7 +31,14 @@ var pages: Dictionary[String, int] = {}  ## style or 内功 -> 秘籍 pages
 var schools: Dictionary[String, Dictionary] = {}  ## id -> {member, standing, trials: won and not used yet}
 var runs: Dictionary[String, int] = {}  ## dungeon -> highest tier won
 var count: int = 0  ## runs begun
+var bought: Dictionary[String, Array] = {}  ## person -> what of their goods is gone until the next journey, see Shop
 var points: Dictionary[String, int] = {}  ## attribute -> points spent
+var pouch: Dictionary[String, int] = {}  ## materials, medicine, meals and stones, see Craft
+var remedy: String = ""  ## the medicine under the button
+var used: int = 0  ## medicine taken on this journey
+var meal: String = ""  ## eaten, and still felt
+var bounties: Array[Dictionary] = []  ## under way, see Bounties
+var paid: int = 0  ## bounties so far
 
 
 static func school_of(art: String) -> String:
@@ -44,6 +53,7 @@ static func school_of(art: String) -> String:
 static func begin(new_name: String, new_look: int, school: String) -> HeroRecord:
 	var made: HeroRecord = HeroRecord.new()
 	made.name = new_name
+	World.forget(new_name)
 	made.look = new_look
 	made.appearance = Appearance.usual(new_look)
 	made.join(school)
@@ -84,12 +94,31 @@ func build() -> Build:
 		made.levels[id] = level_in(id)
 		if tier(id) > 0:
 			made.kept[id] = float(tier(id)) / Build.TOP
-	made.extra = Attributes.gives(level(), points)
+	var all: Dictionary[String, int] = attributes()
+	made.extra = Attributes.gives(level(), all)
+	made.feats = Attributes.feats(all)
+	made.epiphanies = PackedStringArray(Craft.stones_in(worn.get("weapon", {})))
+	var more: Dictionary[String, float] = _from_worn()
+	for key: String in more:
+		made.extra[key] = made.extra.get(key, 0.0) + more[key]
+	return made
+
+
+func _from_worn() -> Dictionary[String, float]:
+	var sum: Dictionary[String, float] = {}
 	for slot: String in worn:
 		var more: Dictionary[String, float] = Loot.extra(worn[slot])
 		for key: String in more:
-			made.extra[key] = made.extra.get(key, 0.0) + more[key]
-	return made
+			sum[key] = sum.get(key, 0.0) + more[key]
+	var eaten: Dictionary = Craft.about(meal).get("extra", {})
+	for key: String in eaten:
+		sum[key] = sum.get(key, 0.0) + float(eaten[key])
+	return sum
+
+
+## The five attributes with what the equipment adds.
+func attributes() -> Dictionary[String, int]:
+	return Attributes.with_worn(points, _from_worn())
 
 
 func life() -> float:
@@ -374,7 +403,17 @@ func take_off(slot: String) -> void:
 
 
 func sell(index: int) -> void:
-	silver += Loot.price(gear.pop_at(index))
+	var item: Dictionary = gear.pop_at(index)
+	Craft.free_stones(item, self)
+	silver += Loot.price(item)
+
+
+## A new journey begins: goods, medicine and what grows by the road are there again.
+func set_off() -> void:
+	count += 1
+	used = 0
+	bought.clear()
+	story.grow_back()
 
 
 const PAGE_PRICE: int = 60
@@ -393,7 +432,8 @@ func buy_page(id: String) -> bool:
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
 		"hands": Array(hands), "inner": inner, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
-		"runs": runs.duplicate(), "count": count, "points": points.duplicate()}
+		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data(), "bought": bought.duplicate(true),
+		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "bounties": bounties.duplicate(true), "paid": paid}
 
 
 ## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
@@ -441,6 +481,15 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	for id: String in _table(raw.get("runs")):
 		made.runs[id] = clampi(int(Loot._number(raw["runs"][id])), 0, 5)
 	made.points = Attributes.tidy(_table(raw.get("points")), made.level())
+	made.story = Story.from_data(raw.get("story"))
+	made.bought = Shop.tidy(raw.get("bought"))
+	made.pouch = Craft.tidy(raw.get("pouch"))
+	made.remedy = raw["remedy"] if raw.get("remedy") is String and Craft.kind_of(raw["remedy"]) == "remedy" else ""
+	made.used = clampi(int(Loot._number(raw.get("used"))), 0, 99)
+	made.meal = raw["meal"] if raw.get("meal") is String and Craft.kind_of(raw["meal"]) == "meal" else ""
+	made.bounties = Bounties.tidy(raw.get("bounties"))
+	made.paid = maxi(int(Loot._number(raw.get("paid"))), 0)
+	made.area = raw["area"] if World.has_area(raw.get("area")) else World.home()
 	return made
 
 

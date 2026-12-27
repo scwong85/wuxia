@@ -31,7 +31,7 @@ void fragment() {
 		splat = (1.0 - smoothstep(0.55, 0.75, length(at) + spike * 0.5 + fine * 0.3)) * (0.45 + 0.55 * smoothstep(0.35, 0.0, spike));
 	} else if (kind.y > 10.0) {  // a ring that runs outwards
 		float ring = age * 1.6;
-		splat = smoothstep(0.24, 0.0, abs(length(at) + blot * 0.18 - min(ring, 0.85)));
+		splat = smoothstep(0.24, 0.0, abs(length(at) + blot * 0.18 - min(ring, 0.70)));
 	}
 	ALBEDO = mix(ink_colour, paint.rgb, paint.a);
 	ALPHA = (kind.x > 0.0 ? splat * (1.0 - smoothstep(0.45, 1.0, age)) : shadow) * kind.z

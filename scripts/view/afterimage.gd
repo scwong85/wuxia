@@ -11,6 +11,7 @@ static var _last_side: float = 1.0
 
 var of: Fighter
 var age: float = LIFE
+var life: float = LIFE
 var _from: Vector3
 var _to: Vector3
 
@@ -30,6 +31,7 @@ func _paint(piece: MeshInstance3D) -> void:
 func step_out(who: Fighter, target: Vector3, stroke: Dictionary) -> void:
 	_put_on(who)
 	age = 0.0
+	life = LIFE
 	_last_side = -_last_side
 	var way: Vector3 = target - who.position
 	way.y = 0.0
@@ -43,16 +45,30 @@ func step_out(who: Fighter, target: Vector3, stroke: Dictionary) -> void:
 	visible = true
 
 
+## The image that a dash leaves behind. It stays on guard where the fighter stood.
+func stand_in(who: Fighter, at: Vector3, seconds: float) -> void:
+	_put_on(who)
+	age = 0.0
+	life = seconds
+	_from = at
+	_to = at
+	position = at
+	face(who.facing())
+	play(who.stance(), 0.0)
+	_thin(0.0)
+	visible = true
+
+
 func tick(delta: float) -> void:
 	if not visible or not is_instance_valid(of):
 		return
 	age += delta
-	if age >= LIFE:
+	if age >= life:
 		visible = false
 		return
 	super(delta)
 	position = _from.lerp(_to, 1.0 - pow(1.0 - minf(age / 0.16, 1.0), 3.0))
-	_thin(smoothstep(0.45, 1.0, age / LIFE))
+	_thin(smoothstep(0.45, 1.0, age / life))
 
 
 ## Drawn once behind the loading screen, so that the browser has its shader.

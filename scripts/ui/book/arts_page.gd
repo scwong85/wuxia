@@ -47,6 +47,12 @@ func _cards(hero: HeroRecord) -> void:
 		_card(all, hero, place, id)
 
 
+## How the damage of a style is shared, to choose a weapon against 甲 and 罡.
+static func kinds_of(id: String) -> String:
+	var share: Vector2 = StyleData.shares(id)
+	return Words.say("外功 %d%% · 内劲 %d%%") % [roundi(share.x * 100.0), roundi(share.y * 100.0)]
+
+
 static func ink_of(id: String) -> Color:
 	return Color(str(StyleData.inner(id)["ink"])) if StyleData.inners().has(id) else PaperTheme.INK
 
@@ -76,6 +82,8 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 	Screen.words(box, about["name"], 31)
 	var text: VBoxContainer = Screen.column(box, 1.0, 6)
 	Screen.words(text, about["about"], 17, 0.9)
+	if place != 2:
+		Screen.words(text, kinds_of(id), 17, 1.0, PaperTheme.SEAL)
 	_steps(text, hero, id)
 	for gate: int in 3:
 		if not HeroRecord.ways_at(id, gate).is_empty():

@@ -8,6 +8,7 @@ const SAME_TARGET: int = 2
 
 var spirits: Spirits = Spirits.new()
 var crowd: Array[Fighter] = []  ## whom the creatures of a friend seem to hunt
+var things: Breakables  ## what they cut on their way
 var _flying: Array[Dictionary] = []
 var _spare: Array[Dictionary] = []
 var _now: float = 0.0
@@ -159,6 +160,8 @@ func _move(one: Dictionary, delta: float, time: float) -> void:
 	if not one["home"] and Fighter.land.blocks(one["at"]):
 		_land(one)
 		return
+	if is_instance_valid(things):
+		things.pierce(one["at"], Vector3(way.x, 0, way.z).normalized(), from)
 	_touch(one, way)
 	if _flying.has(one) and not one["home"] and one["gone"] >= float(shape["range"]):
 		if shape.get("returns", false):

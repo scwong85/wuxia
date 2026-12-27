@@ -33,14 +33,14 @@ func test_every_level_brings_two_points() -> void:
 func test_a_point_helps_the_weapons_that_it_suits() -> void:
 	var hero: HeroRecord = _hero(30)
 	var plain: Build = hero.build()
-	assert_almost_eq(plain.power("duanjiang").damage, 1.29, 0.001)
+	assert_almost_eq(plain.power("duanjiang").damage / StyleData.might("duanjiang"), 1.29, 0.001)
 	hero.spread({"force": 40})
 	var strong: Build = hero.build()
-	assert_almost_eq(strong.power("duanjiang").damage, 1.65, 0.001, "nine parts of ten are 外功")
-	assert_almost_eq(strong.power("cangfeng").damage, 1.29, 0.001, "a dagger needs quick hands")
+	assert_almost_eq(strong.power("duanjiang").damage / StyleData.might("duanjiang"), 1.65, 0.001, "nine parts of ten are 外功")
+	assert_almost_eq(strong.power("cangfeng").damage / StyleData.might("cangfeng"), 1.29, 0.001, "a dagger needs quick hands")
 	assert_almost_eq(strong.power("").damage, 1.29, 0.001)
 	hero.spread({"breath": 40})
-	assert_gt(hero.build().power("qiansi").damage, hero.build().power("duanjiang").damage + 0.2)
+	assert_gt(hero.build().power("qiansi").damage / StyleData.might("qiansi"), hero.build().power("duanjiang").damage / StyleData.might("duanjiang") + 0.2)
 
 
 func test_what_the_others_give() -> void:

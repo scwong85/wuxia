@@ -17,6 +17,8 @@ var phase: int = 1
 var guide: Guide = Guide.new()
 var mind: Mind
 var _since_broken: float = INF
+var _lure: Vector3 = Vector3.ZERO  ## an image it takes for the hero
+var _lured: float = 0.0  ## seconds
 var _wrong: float = 0.0
 
 
@@ -28,6 +30,7 @@ static func make(kind: String, players: int = 1, level: int = 0) -> Foe:
 	made.name = kind.capitalize()
 	made.scale = Vector3.ONE * float(data.get("size", 1.0))
 	made.resist = float(data.get("resist", 0.0))
+	made.ward = Damage.ward_of(data.get("ward", ""))
 	made.mind = Mind.new(made)
 	var next: Build = Build.new()
 	next.extra["pushed"] = -float(data.get("weight", 0.0))
@@ -93,6 +96,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 		return
 	_since_broken = 0.0 if state == Kind.BROKEN else _since_broken + delta
 	_wrong += delta
+	_lured = maxf(_lured - delta, 0.0)
 	if not mine:
 		guide.steer(self, delta)
 	_track()
@@ -109,11 +113,22 @@ func _track() -> void:
 	if not mine:
 		_heading = guide.heading
 	elif mind != null and is_instance_valid(mind.target):
-		var way: Vector3 = mind.target.position - position
+		var way: Vector3 = sees(mind.target) - position
 		way.y = 0.0
 		if way.length() > 0.2:
 			_heading = _heading.slerp(way.normalized(), 0.16).normalized() if _heading.dot(way.normalized()) > -0.95 else way.normalized()
 	face(_heading)
+
+
+## It goes for an image at this place for a while. The great ones notice sooner.
+func lure(at: Vector3, seconds: float) -> void:
+	_lure = at
+	_lured = seconds * (0.5 if rank() == "boss" else 1.0)
+
+
+## Where it believes the hero to be.
+func sees(hero: Fighter) -> Vector3:
+	return _lure if _lured > 0.0 else hero.position
 
 
 ## True while its attack is on the way but has not landed, for the warning.
@@ -150,7 +165,7 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		if finishes and alive() and state != Kind.BROKEN and _since_broken < LATE_FINISHER:
 			break_open()
 		if _floor() > 0.0 and alive() and _safe <= 0.0 and not _slips_away() and not _answers(move):
-			var lost: float = Damage.health(move, state == Kind.BROKEN, power)
+			var lost: float = Damage.health(move, state == Kind.BROKEN, power, ward)
 			if finishes and state == Kind.BROKEN or health - lost <= _floor():
 				_feel(attacker, move, direction, power)
 				_next_phase()
@@ -191,6 +206,8 @@ func leap_to(goal: Vector3) -> void:
 
 func _begin_phase(next: Dictionary) -> void:
 	build.extra["speed"] = float(next.get("speed", 0.0))
+	if next.has("ward"):
+		ward = Damage.ward_of(next["ward"])
 	Events.phase_begun.emit(self, next)
 
 
@@ -225,6 +242,7 @@ func rise(share: float = 1.0) -> void:
 	super(share)
 	life += 1
 	position = home
+	visible = true
 	_since_broken = INF
 
 

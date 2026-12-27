@@ -1,0 +1,143 @@
+class_name World
+## The world between the journeys, from data/world.json: areas that are joined by paths, the people in them, and tasks.
+## An area is a place to walk through; at an exit the whole party goes on to the next one, at a gate a journey begins.
+## What a hero has seen and done is in Story.
+
+
+const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
+
+static var _beaten: Dictionary[String, bool] = {}  ## "area:number:hero" of the bands that are beaten
+
+
+static func home() -> String:
+	return StyleData.world()["home"]
+
+
+static func area(id: String) -> Dictionary:
+	return StyleData.world()["areas"].get(id, {})
+
+
+static func has_area(id: Variant) -> bool:
+	return id is String and StyleData.world()["areas"].has(id)
+
+
+static func person(id: String) -> Dictionary:
+	return StyleData.world()["people"].get(id, {})
+
+
+## Something of the story that a hero can carry.
+static func thing(id: String) -> Dictionary:
+	return StyleData.world()["things"].get(id, {})
+
+
+## Where somebody is for this hero: {area, at, turn}. The first of their "moves" whose conditions hold, or their own place.
+static func place_of(id: String, hero: HeroRecord) -> Dictionary:
+	for one: Dictionary in person(id).get("moves", []):
+		if Story.all_hold(one.get("if", []), hero):
+			return one
+	return person(id)
+
+
+## What lies in this area for the hero to pick up: number -> its entry in "finds".
+static func finds_in(id: String, hero: HeroRecord) -> Dictionary[int, Dictionary]:
+	var made: Dictionary[int, Dictionary] = {}
+	var all: Array = area(id).get("finds", [])
+	for i: int in all.size():
+		if not hero.story.flags.has(found(id, i)) and Story.all_hold(all[i].get("if", []), hero):
+			made[i] = all[i]
+	return made
+
+
+static func find(id: String, index: int) -> Dictionary:
+	var all: Array = area(id).get("finds", [])
+	return all[index] if index in range(all.size()) else {}
+
+
+## What it is: something of the story, or something for the pouch.
+static func find_name(one: Dictionary) -> String:
+	return Craft.about(one["stuff"])["name"] if one.has("stuff") else thing(one["thing"])["name"]
+
+
+## The flag that remembers it.
+static func found(id: String, index: int) -> String:
+	return "found/%s/%d" % [id, index]
+
+
+static func task(id: String) -> Dictionary:
+	return StyleData.world()["tasks"].get(id, {})
+
+
+## Who is here for this hero.
+static func people_in(id: String, hero: HeroRecord) -> Array[String]:
+	var made: Array[String] = []
+	for one: String in StyleData.world()["people"]:
+		if place_of(one, hero)["area"] == id and not hero.story.led().has(one) and Story.all_hold(person(one).get("here", []), hero):
+			made.append(one)
+	return made
+
+
+## The part of a conversation that fits: the first whose conditions hold, or {}.
+static func words_of(id: String, hero: HeroRecord) -> Dictionary:
+	for one: Dictionary in person(id).get("talk", []):
+		if Story.all_hold(one.get("if", []), hero):
+			return one
+	return {}
+
+
+## How the plan of a stage names an area. Home is {}, as it always was. Enemies are as strong as `players` ask for.
+static func plan_to(id: String, from: String = "", players: int = 1) -> Dictionary:
+	if not has_area(id) or id == home() and from == "":
+		return {}
+	var made: Dictionary = {"area": id}
+	if from != "":
+		made["from"] = from
+	if players > 1:
+		made["players"] = players
+	return made
+
+
+## This hero has beaten a band. It stays away until the game is started again, so this is not saved.
+static func beat(id: String, index: int, hero: HeroRecord) -> void:
+	_beaten["%s:%d:%s" % [id, index, hero.name]] = true
+
+
+## Whether a band of this area is there for this hero.
+static func roams(id: String, index: int, hero: HeroRecord) -> bool:
+	return not _beaten.has("%s:%d:%s" % [id, index, hero.name]) and Story.all_hold(area(id)["bands"][index].get("if", []), hero)
+
+
+## How many bands are left to beat, in one area or in "any".
+static func bands_left(where: String, hero: HeroRecord) -> int:
+	var count: int = 0
+	for id: String in StyleData.world()["areas"]:
+		if where in [id, "any"]:
+			for i: int in area(id).get("bands", []).size():
+				count += int(roams(id, i, hero))
+	return count
+
+
+## A new hero finds the world as it was, even with the name of an earlier one.
+static func forget(name: String) -> void:
+	for one: String in _beaten.keys():
+		if one.split(":", true, 2)[2] == name:
+			_beaten.erase(one)
+
+
+## Nobody attacks here.
+static func peaceful(id: String) -> bool:
+	return area(id).get("bands", []).is_empty()
+
+
+static func makes_sense(plan: Dictionary) -> bool:
+	return has_area(plan.get("area")) and (not plan.has("from") or has_area(plan["from"])) and (not plan.has("players") or plan["players"] is int and plan["players"] in range(1, Party.PLAYERS + 1)) \
+			and plan.keys().all(func(key: Variant) -> bool: return key in ["area", "from", "players"])
+
+
+## Where somebody arrives: a few steps inside the exit that leads back, or at the start of the place.
+static func arrival(plan: Dictionary) -> Vector2:
+	var about: Dictionary = area(plan.get("area", home()))
+	for one: Dictionary in about["exits"]:
+		if one["to"] == plan.get("from", ""):
+			var at: Vector2 = Terrain.pair(one["at"])
+			return at - at.normalized() * 3.2
+	return Terrain.pair(StyleData.place(about["place"])["start"])

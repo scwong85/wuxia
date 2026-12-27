@@ -93,6 +93,30 @@ func test_gear_adds_up() -> void:
 	assert_gt(hero.silver, 0, "what does not fit is sold")
 
 
+func test_worn_attributes_count_up_to_ten() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	hero.xp = HeroRecord.xp_for(6)
+	hero.spread({"agility": 8})
+	assert_eq(hero.build().feats, PackedStringArray())
+	hero.worn["robe"] = {"base": "hemp", "grade": 1, "tier": 1, "traits": [["nimble", 4]]}
+	assert_eq(hero.attributes()["agility"], 12)
+	assert_eq(hero.build().feats, PackedStringArray(["landing"]))
+	assert_almost_eq(hero.build().extra["outer.agility"], 0.12, 0.001)
+	hero.worn["shoes"] = {"base": "straw", "grade": 2, "tier": 1, "traits": [["nimble", 5], ["strong", 5]]}
+	hero.worn["jade"] = {"base": "bead", "grade": 1, "tier": 1, "traits": [["nimble", 5]]}
+	assert_eq(hero.attributes()["agility"], 18, "ten at most from equipment")
+	assert_eq(hero.points["agility"], 8)
+
+
+func test_clothes_hold_off_one_kind() -> void:
+	var build: Build = Build.new()
+	build.extra["outer.harm"] = -0.2
+	assert_almost_eq(build.harm(0.0), 0.8, 0.001)
+	assert_almost_eq(build.harm(1.0), 1.0, 0.001)
+	build.extra["harm"] = -0.4
+	assert_almost_eq(build.harm(0.0), 0.6, 0.001, "never less than the limit")
+
+
 func test_level() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "beishuo")
 	hero.xp = HeroRecord.xp_for(10)

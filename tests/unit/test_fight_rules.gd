@@ -106,6 +106,32 @@ func test_damage() -> void:
 	assert_eq(Damage.posture(MOVE, true, Power.new()), 0.0)
 
 
+func test_wards() -> void:
+	var outer: Power = Power.new()
+	var inner: Power = Power.new()
+	inner.inner = 1.0
+	assert_almost_eq(Damage.health(MOVE, false, outer, Damage.Ward.ARMOUR), 7.0, 0.001)
+	assert_almost_eq(Damage.health(MOVE, false, inner, Damage.Ward.ARMOUR), 11.5, 0.001)
+	assert_almost_eq(Damage.health(MOVE, false, outer, Damage.Ward.BREATH), 11.5, 0.001)
+	assert_almost_eq(Damage.health(MOVE, false, inner, Damage.Ward.BREATH), 7.0, 0.001)
+	assert_almost_eq(Damage.health(MOVE, true, outer, Damage.Ward.ARMOUR), 15.0, 0.001, "破 leaves no ward")
+	outer.add_inner(2.0)
+	assert_eq([outer.damage, outer.inner], [2.0, 0.5], "what is added is 内劲")
+	var build: Build = Build.new()
+	assert_almost_eq(build.power("duanjiang").inner, 0.1, 0.001)
+	build.extra["inner"] = 0.4
+	assert_gt(build.power("tingyu").inner, 0.55, "points in 内息 shift the kind")
+
+
+## The right kind of weapon is clearly better, the wrong one still does.
+func test_the_right_weapon_against_a_ward() -> void:
+	var build: Build = Build.new()
+	var heavy: float = Damage.bite(build.power("duanjiang"), Damage.Ward.ARMOUR)
+	var soft: float = Damage.bite(build.power("qiansi"), Damage.Ward.ARMOUR)
+	assert_between(soft / heavy, 1.2, 1.5)
+	assert_gt(heavy, 0.65)
+
+
 func test_soft_aim() -> void:
 	var ahead: Vector2 = Vector2(0, 1)
 	var near: Dictionary = SoftAim.pick(Vector2.ZERO, ahead, [Vector2(0.5, 2), Vector2(-2, -1)])

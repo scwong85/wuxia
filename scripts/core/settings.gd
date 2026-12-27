@@ -4,14 +4,14 @@ extends Node
 
 ## A number above 0 is a key, one below 0 a mouse button.
 const KEYS: Dictionary[String, int] = {
-	"light": -MOUSE_BUTTON_LEFT, "strong": -MOUSE_BUTTON_RIGHT, "ultimate": KEY_Q, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT,
+	"light": -MOUSE_BUTTON_LEFT, "strong": -MOUSE_BUTTON_RIGHT, "ultimate": KEY_Q, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT, "remedy": KEY_E,
 	"up": KEY_W, "left": KEY_A, "down": KEY_S, "right": KEY_D,
 }
 const PAD: Dictionary[String, int] = {
-	"light": JOY_BUTTON_X, "strong": JOY_BUTTON_Y, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_RIGHT_SHOULDER, "leap": JOY_BUTTON_A,
+	"light": JOY_BUTTON_X, "strong": JOY_BUTTON_Y, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_RIGHT_SHOULDER, "leap": JOY_BUTTON_A, "remedy": JOY_BUTTON_LEFT_SHOULDER,
 }
 const NAMES: Dictionary[String, String] = {
-	"light": "Attack", "strong": "Strong attack", "ultimate": "Ultimate", "dodge": "Dash", "swap": "Swap weapon", "leap": "轻功 (hold)",
+	"light": "Attack", "strong": "Strong attack", "ultimate": "Ultimate", "dodge": "Dash", "swap": "Swap weapon", "leap": "轻功 (hold)", "remedy": "Medicine",
 	"up": "Run up", "left": "Run left", "down": "Run down", "right": "Run right",
 }
 ## These work as well, unless the player gave them another task.
@@ -24,7 +24,7 @@ const PAD_NAMES: Dictionary[int, String] = {
 	JOY_BUTTON_DPAD_LEFT: "left", JOY_BUTTON_DPAD_RIGHT: "right",
 }
 const TOUCH_LABELS: Dictionary[String, String] = {
-	"light": "攻", "strong": "强", "ultimate": "绝", "dodge": "闪", "swap": "换", "leap": "hold 轻",
+	"light": "攻", "strong": "强", "ultimate": "绝", "dodge": "闪", "swap": "换", "leap": "hold 轻", "remedy": "药",
 }
 const FILE: String = "user://settings.cfg"
 

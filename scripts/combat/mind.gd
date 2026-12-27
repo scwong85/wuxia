@@ -54,7 +54,7 @@ func think(delta: float, hero: Fighter) -> void:
 		return
 	_look(delta, hero)
 	rest -= delta * (1.0 if foe.state == Fighter.Kind.FREE else 0.0)
-	var way: Vector3 = hero.position - foe.position
+	var way: Vector3 = foe.sees(hero) - foe.position
 	way.y = 0.0
 	var far: float = way.length()
 	if not plan.is_empty():
@@ -85,7 +85,7 @@ func think(delta: float, hero: Fighter) -> void:
 		if _patience <= 0.0:
 			choice = {}  # the hero keeps away; think of something else
 			return
-		foe.wish = _around(way.normalized() * (1.0 if far > float(reach[1]) else -1.0)) * _pace() * 1.25
+		foe.wish = around(way.normalized() * (1.0 if far > float(reach[1]) else -1.0)) * _pace() * 1.25
 		return
 	_hover(delta, way, far)
 
@@ -116,7 +116,7 @@ func _hover(delta: float, way: Vector3, far: float) -> void:
 		wish += to
 	elif far < float(keep[0]):
 		wish -= to * 0.8
-	foe.wish = _around(wish.limit_length(1.0)) * _pace()
+	foe.wish = around(wish.limit_length(1.0)) * _pace()
 
 
 ## Notices now and then whether a wall, a height or water lies between them.
@@ -161,7 +161,7 @@ func _patience_apart(hero: Fighter) -> float:
 
 
 ## Turns the way aside where a wall, an edge or water would stop it.
-func _around(wish: Vector3) -> Vector3:
+func around(wish: Vector3) -> Vector3:
 	if wish.length() < 0.1 or Fighter.land.solids.is_empty() and Fighter.land.waters.is_empty() and not Fighter.land.abyss:
 		return wish
 	var at: Vector2 = Fighter.flat(foe.position)

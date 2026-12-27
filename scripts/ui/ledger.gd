@@ -10,6 +10,7 @@ var arts: ArtsPage
 var bag: BagPage
 var school: SchoolPage
 var game: Journey
+var _map: bool = false  ## the page of the world is open
 var _looks: LookPage  ## the page where the hero's look is changed
 var _spends: bool = false  ## the page of the points is open
 var _draft: Dictionary[String, int] = {}  ## the points on the page, before they are confirmed
@@ -29,11 +30,12 @@ func _init(journey: Journey) -> void:
 	tree_exiting.connect(func() -> void: get_viewport().disable_3d = false)
 
 
-## `which` may also be "points", the page where attribute points are spent.
+## `which` may also be "points", the page where attribute points are spent, or "map", the world and the tasks.
 func open(which: String = tab) -> void:
 	_looks = null
 	_spends = which == "points"
-	tab = "self" if _spends else which
+	_map = which == "map"
+	tab = "self" if _spends else "way" if _map else which
 	arts.leave()
 	if game.record != null:
 		_draft = game.record.points.duplicate()
@@ -53,6 +55,8 @@ func cancel() -> void:
 		refresh()
 	elif _spends:
 		open("self")
+	elif _map:
+		open("way")
 	else:
 		close()
 
@@ -90,6 +94,8 @@ func hints() -> PackedStringArray:
 		return []
 	if tab == "self" and not _spends:
 		return ["X attribute points"]
+	if tab == "gear" and bag.kind == BagPage.POUCH:
+		return ["LT RT kind"]
 	return ["X sell", "Y sort", "LT RT kind"] if tab == "gear" else PackedStringArray()
 
 
@@ -117,7 +123,10 @@ func refresh() -> void:
 		"schools":
 			school.show_in(hero)
 		"way":
-			_way(hero)
+			if _map:
+				MapPage.new(self).show_in(hero)
+			else:
+				_way(hero)
 
 
 ## The record has changed: the hero in the world follows, and it is saved.
@@ -248,9 +257,25 @@ func _fights_with(card: Node, hero: HeroRecord, role: String, id: String) -> voi
 # --- Journey
 
 func _way(hero: HeroRecord) -> void:
+	var top: HBoxContainer = row(rows, 12)
+	button(top, "Map and tasks", open.bind("map"))
+	var leads: String = hero.story.leading()
+	words(top, "%s: %s" % [World.task(leads)["name"], hero.story.step_text(leads)] if leads != "" else "Paths lead from place to place: look for the signs at the edge of the village.", 18, 0.85)
 	if game.in_run():
 		words(rows, Words.say("On the road: %s") % game.status(), 24)
 		words(rows, "What you have found stays yours, even when you turn back.")
+		if not game.epiphanies.is_empty():
+			words(rows, "顿悟, until this journey ends:", 22, 1.0, PaperTheme.SEAL)
+			var both: HBoxContainer = row(rows, 12)
+			for side: int in 2:
+				var list: VBoxContainer = VBoxContainer.new()
+				list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				both.add_child(list)
+				for i: int in range(side, game.epiphanies.size(), 2):
+					var about: Dictionary = Epiphanies.about(game.epiphanies[i])
+					var card: VBoxContainer = slip(list, 0.7)
+					words(card, "%s · %s" % [Words.say(Journey.PARTS[about["part"]]), about["name"]], 20)
+					words(card, about["about"], 17, 0.85)
 		button(rows, "Turn back", func() -> void:
 			close()
 			game.go_home(), game.shared.keeps())
@@ -276,7 +301,7 @@ func _way(hero: HeroRecord) -> void:
 		for tier: int in range(1, 6):
 			tier_button(tiers, tier, won, func() -> void:
 				close()
-				game.set_out(id, tier))
+				game.set_out(id, tier), not game.in_fight())
 
 
 ## Starts a journey or a trial. The next one to win is dark.
@@ -310,7 +335,7 @@ func _points_page(hero: HeroRecord) -> void:
 		words(rows, "Not in the middle of a fight.", 18, 0.75)
 	var both: HBoxContainer = row(rows, 18)
 	var list: VBoxContainer = VBoxContainer.new()
-	list.custom_minimum_size.x = 650
+	list.custom_minimum_size.x = 790
 	list.add_theme_constant_override("separation", 6)
 	both.add_child(list)
 	for id: String in Attributes.ids():
@@ -325,9 +350,16 @@ func _attribute(list: Node, id: String, left: int, free: bool) -> void:
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.add_theme_constant_override("separation", 0)
 	line.add_child(texts)
-	words(texts, str(about["name"]), 21)
-	words(texts, about["about"], 16, 0.75)
 	var now: int = _draft.get(id, 0)
+	var top: HBoxContainer = row(texts, 12)
+	plain(top, str(about["name"]), 21)
+	var worn: int = game.record.attributes().get(id, 0) - int(game.record.points.get(id, 0))
+	if worn > 0:
+		plain(top, Words.say("%+d worn") % worn, 16, 1.0, PaperTheme.GOOD)
+	_feats(top, about["feats"], now + worn)
+	words(texts, about["about"], 16, 0.75)
+	var next: Dictionary = about["feats"][mini(Attributes.reached(now + worn), 2)]
+	words(texts, "%s: %s" % [next["name"], next["about"]], 16, 0.75, PaperTheme.SEAL)
 	for step: int in [-5, -1, 0, 1, 5]:
 		if step == 0:
 			var number: Label = words(line, str(now), 25)
@@ -341,6 +373,14 @@ func _attribute(list: Node, id: String, left: int, free: bool) -> void:
 			if _draft[id] == 0:
 				_draft.erase(id)
 			refresh(), free and by != 0).custom_minimum_size.x = 48
+
+
+## The three things that an attribute brings on the way: those that are there in red.
+func _feats(line: Node, feats: Array, now: int) -> void:
+	for i: int in feats.size():
+		var there: bool = now >= Attributes.FEATS_AT[i]
+		var one: Label = plain(line, "%s %d" % [feats[i]["name"], Attributes.FEATS_AT[i]], 16, 1.0 if there else 0.55, PaperTheme.SEAL if there else PaperTheme.INK)
+		one.tooltip_text = feats[i]["about"]
 
 
 ## What the hero can do now, and what the points on the page would make of it.

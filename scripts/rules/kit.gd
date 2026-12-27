@@ -123,6 +123,10 @@ func sooner(style: Dictionary, seconds: float) -> void:
 		_shorten(style, button, seconds)
 
 
+func ready(style: Dictionary, button: String = "strong") -> void:
+	_waits[_key(style, button)] = 0.0
+
+
 func dashed() -> void:
 	dash_wait = DASH_APART
 	since_dash = 0.0

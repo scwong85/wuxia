@@ -14,6 +14,8 @@ var who: Fighter
 var _coming: Array[Dictionary] = []
 var _fields: Array[Dictionary] = []
 var _last: Fighter
+var _struck: Array[Fighter] = []  ## in this dash
+var _pass_in: float = 0.0
 var _row: int = 0  ## hits on _last without another in between
 var _done: Dictionary[Fighter, FormClock] = {}  ## for whom this form has already had its extra blows
 
@@ -53,9 +55,9 @@ func hit_landing(target: Fighter, power: Power, id: String) -> void:
 	if here.is_empty():
 		return
 	var more: float = float(here.get("damage", 1.0))
-	if here.has("alone") and _near(target.position, ALONE).size() <= 1:
+	if here.has("alone") and near(target.position, ALONE).size() <= 1:
 		more += float(here["alone"])
-	if here.has("crowd") and _near(who.position, CROWD).size() >= 3:
+	if here.has("crowd") and near(who.position, CROWD).size() >= 3:
 		more += float(here["crowd"])
 	if here.has("low") and target.health < target.most_health * LOW:
 		more += float(here["low"])
@@ -84,28 +86,30 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 		return
 	_done[target] = who.form
 	var strength: float = (hit["power"] as Power).damage * float(hit["move"]["damage"])
+	var inner: float = (hit["power"] as Power).inner
 	if here.has("again"):
 		for i: int in int(here["again"]["count"]):
-			_coming.append({"in": PAUSE * (i + 1), "target": target, "way": hit["direction"], "strength": strength * float(here["again"]["share"])})
+			_coming.append({"in": PAUSE * (i + 1), "target": target, "way": hit["direction"], "strength": strength * float(here["again"]["share"]), "inner": inner})
 	if here.has("splash"):
-		var others: Array[Fighter] = _near(target.position, float(here["splash"]["radius"]))
+		var others: Array[Fighter] = near(target.position, float(here["splash"]["radius"]))
 		if others.size() > 1:
 			who.show_art("spill", target.position, hit["direction"], float(here["splash"]["radius"]) * 0.8)
 		for foe: Fighter in others:
 			if foe != target:
 				var over: Vector3 = foe.position - target.position
 				who.show_art("pass", target.position, over.normalized() if over.length() > 0.05 else who.facing(), minf(over.length(), 4.0))
-				_touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]))
+				touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]), inner)
 
 
 func tick(delta: float) -> void:
+	_pass_by(delta)
 	for one: Dictionary in _coming.duplicate():
 		one["in"] -= delta
 		if one["in"] <= 0.0:
 			_coming.erase(one)
 			if is_instance_valid(one["target"]) and one["target"].alive():
 				who.show_art("again", one["target"].position, one["way"], 1.0)
-				_touch(one["target"], one["way"], one["strength"])
+				touch(one["target"], one["way"], one["strength"], one["inner"])
 	for field: Dictionary in _fields.duplicate():
 		field["in"] -= delta
 		if field["in"] > 0.0:
@@ -119,9 +123,32 @@ func tick(delta: float) -> void:
 		if about.get("follows", false):
 			field["at"] = who.position
 		who.show_art("fall", field["at"], Vector3.UP, float(about["radius"]))
-		var strength: float = who.build.power(who.style()["id"], "ultimate").damage * float(about["share"])
-		for foe: Fighter in _near(field["at"], float(about["radius"])):
-			_touch(foe, foe.position - field["at"], strength, field["way"])
+		var power: Power = who.build.power(who.style()["id"], "ultimate")
+		for foe: Fighter in near(field["at"], float(about["radius"])):
+			touch(foe, foe.position - field["at"], power.damage * float(about["share"]), power.inner, field["way"])
+
+
+## A dash, a swap or a landing. What has come on the road may make a blow of it.
+func moment(what: String) -> void:
+	for one: Dictionary in Epiphanies.at(what, who.build.epiphanies):
+		var about: Dictionary = one["strike"]
+		var power: Power = who.build.power(who.style()["id"])
+		who.show_art("sweep" if what != "land" else "wave", who.position, who.facing(), float(about["radius"]))
+		for foe: Fighter in near(who.position, float(about["radius"])):
+			if not _struck.has(foe) or what != "dash":
+				_struck.append(foe)
+				touch(foe, foe.position - who.position, power.damage * float(about["share"]), power.inner, one)
+
+
+## Along the way of a dash.
+func _pass_by(delta: float) -> void:
+	if who.state != Fighter.Kind.DODGE:
+		_struck.clear()
+		return
+	_pass_in -= delta
+	if _pass_in <= 0.0 and not Epiphanies.at("dash", who.build.epiphanies).is_empty():
+		_pass_in = 0.07
+		moment("dash")
 
 
 func going() -> bool:
@@ -136,27 +163,29 @@ func clear() -> void:
 	_row = 0
 
 
-func _touch(target: Fighter, direction: Vector3, strength: float, here: Dictionary = {}) -> void:
+## A blow of its own: `strength` is damage in the measure of a move, `move` air.touch or the heavy air.shove.
+func touch(target: Fighter, direction: Vector3, strength: float, inner: float, here: Dictionary = {}, move: String = TOUCH) -> void:
 	if not target.alive():
 		return
 	direction.y = 0.0
 	var power: Power = Power.new()
 	power.damage = strength
+	power.inner = inner
 	power.posture = who.build.factor("posture") * strength
 	power.knock = 0.4
 	power.chill = float(here.get("chill", 0.0))
 	power.pull = float(here.get("pull", 0.0))
 	power.bleed = float(here.get("bleed", 0.0)) * Damage.BASE
-	HitResolver.extra(who, target, TOUCH, direction.normalized() if direction.length() > 0.05 else who.facing(), power)
+	HitResolver.extra(who, target, move, direction.normalized() if direction.length() > 0.05 else who.facing(), power)
 
 
-func _near(there: Vector3, reach: float) -> Array[Fighter]:
+func near(there: Vector3, reach: float) -> Array[Fighter]:
 	return who.foes.filter(func(foe: Fighter) -> bool: return is_instance_valid(foe) and foe.alive() and foe.position.distance_to(there) <= reach + Fighter.RADIUS)
 
 
 func _strongest() -> Fighter:
 	var best: Fighter
-	for foe: Fighter in _near(who.position, 14.0):
+	for foe: Fighter in near(who.position, 14.0):
 		if best == null or foe.most_health > best.most_health or foe.most_health == best.most_health and foe.health < best.health:
 			best = foe
 	return best

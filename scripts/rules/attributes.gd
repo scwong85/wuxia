@@ -2,6 +2,9 @@ class_name Attributes
 ## The five attributes of a hero: what a point gives, and how many there are to spend. Each level brings two.
 ## Points become shares under the names that Build adds up, see data/attributes.json.
 
+## Points at which an attribute brings something new to a fight, see FeatArt.
+const FEATS_AT: PackedInt32Array = [10, 20, 35]
+const MOST_WORN: int = 10  ## that equipment adds to one attribute; it may go past MOST
 const EACH_LEVEL: int = 2
 const MOST: int = 40  ## in one attribute
 const LEVEL_DAMAGE: float = 0.01
@@ -32,6 +35,33 @@ static func gives(level: int, points: Dictionary) -> Dictionary[String, float]:
 		for key: String in each:
 			made[key] = made.get(key, 0.0) + float(each[key]) * int(points[id])
 	return made
+
+
+## Points of a hero with what their equipment adds. In equipment the names begin with "at.".
+static func with_worn(points: Dictionary, worn: Dictionary) -> Dictionary[String, int]:
+	var made: Dictionary[String, int] = {}
+	for id: String in ids():
+		var here: int = int(points.get(id, 0)) + clampi(roundi(float(worn.get("at." + id, 0.0))), 0, MOST_WORN)
+		if here > 0:
+			made[id] = here
+	return made
+
+
+## The ids of everything that so many points have brought.
+static func feats(points: Dictionary) -> PackedStringArray:
+	var made: PackedStringArray = []
+	for id: String in ids():
+		for i: int in reached(int(points.get(id, 0))):
+			made.append(StyleData.attributes()[id]["feats"][i]["id"])
+	return made
+
+
+## How many of the three so many points are enough for.
+static func reached(points: int) -> int:
+	var count: int = 0
+	for at: int in FEATS_AT:
+		count += int(points >= at)
+	return count
 
 
 static func life(extra: Dictionary) -> float:

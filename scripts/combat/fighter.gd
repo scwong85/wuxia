@@ -60,12 +60,15 @@ var shield: float = 0.0  ## seconds in which blows do half their harm
 var qi: float = QI
 var most_qi: float = QI
 var way_art: WayArt  ## the 变招 of a hero, only in the game of its owner
+var feat_art: FeatArt  ## and what the hero's attributes have brought
 var since_leap: float = INF
+var slowed: float = 0.0  ## seconds in which its own time runs slowly
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
 var hold: Power.Hold = Power.Hold.NONE
 var resist: float = 0.0  ## share of a hold that a strong enemy shakes off
 var bleed: float = 0.0
+var ward: Damage.Ward = Damage.Ward.NONE  ## what holds off a part of the blows; a hero has none
 var report: Callable = Callable()  ## hears of every hit, so the other games can be told
 var foes: Array[Fighter] = []
 var tint: Color = Color(0.36, 0.62, 0.50)
@@ -93,6 +96,7 @@ var _since_chain: float = INF
 var _hurt_ms: float = 0.0
 var _own_weapon: String  ## for a style that names none
 var _fresh: float = 0.0  ## seconds in which the first hit after a swap is stronger
+var _fresh_hits: int = 1
 var _hold_ms: float = 0.0
 var _chill_left: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
@@ -131,6 +135,7 @@ func learn(next: Build, life: float = 0.0) -> void:
 	art = InnerArt.of(self) if mine else null
 	if mine and kit != null and way_art == null:
 		way_art = WayArt.new(self)
+		feat_art = FeatArt.new(self)
 	tint = build.inner_ink() if build.inner != "" else own_tint
 	if not appearance.is_empty():
 		dress_up(appearance, shown)
@@ -184,10 +189,12 @@ func power() -> Power:
 	return made
 
 
-## The first hit after a swap has landed. True when it got the bonus.
+## A hit after a swap has landed. True when it got the bonus.
 func spend_swap() -> bool:
 	var was: bool = _fresh > 0.0
-	_fresh = 0.0
+	_fresh_hits -= 1
+	if _fresh_hits <= 0:
+		_fresh = 0.0
 	return was
 
 
@@ -291,6 +298,8 @@ func _strike_hard() -> void:
 		moves = Kit.strong(style(), tier())
 	kit.spend(style(), "strong")
 	chain = 0
+	if styles.size() > 1 and Array(build.epiphanies).any(func(id: String) -> bool: return Epiphanies.about(id).get("borrow", false)):
+		moves = moves + [Kit.strong(styles[(slot + 1) % styles.size()], 0)[0]]
 	if countering:
 		_counter(_opener, moves[0])
 	else:
@@ -316,6 +325,8 @@ func _dash_perfectly(attacker: Fighter, move: Dictionary) -> bool:
 	_safe = 0.35
 	_opener = attacker
 	kit.perfect(style())
+	if feat_art != null:
+		feat_art.dashed_perfectly()
 	show_art("perfect", position, facing(), 1.0)
 	return not move.get("unparryable", false) and attacker.position.distance_to(position) < 5.0
 
@@ -411,6 +422,8 @@ func _dodge() -> void:
 		kit.dashed()
 		_dashed_from = position
 	Events.dodged.emit(self)
+	if feat_art != null:
+		feat_art.dashed()
 	acted.emit("dodge", "", 0.0)
 
 
@@ -420,6 +433,13 @@ func swap() -> void:
 	_leave()
 	slot = (slot + 1) % styles.size()
 	_fresh = SWAP_TIME * (1.0 + build.plus("swapLonger"))
+	_fresh_hits = 1
+	if feat_art != null:
+		if feat_art.has("flow"):
+			_fresh *= 1.6
+			_fresh_hits = 3
+		feat_art.swapped()
+		way_art.moment("swap")
 	acted.emit("swap", "", 0.0)
 	_show_weapon()
 	_enter(Kind.FREE)
@@ -512,11 +532,13 @@ func _leave() -> void:
 func advance(delta: float, now: float, view: Vector3) -> void:
 	_act(now)
 	_suffer(delta)
-	var own: float = clock.take(delta) * (1.0 - minf(chill * CHILL_SLOWS, 0.45))
+	var own: float = clock.take(delta) * (1.0 - minf(chill * CHILL_SLOWS, 0.45)) * (lerpf(0.4, 1.0, resist) if slowed > 0.0 else 1.0)
+	slowed = maxf(slowed - delta, 0.0)
 	if art != null:
 		art.tick(delta)
 	if way_art != null:
 		way_art.tick(delta)
+		feat_art.tick(delta)
 	since_leap = 0.0 if leap != null else since_leap + delta
 	if kit != null:
 		kit.tick(delta)
@@ -575,7 +597,7 @@ func _suffer(delta: float) -> void:
 	_chill_left -= delta
 	if chill > 0.0 and _chill_left <= 0.0:
 		chill = 0.0
-	glaze(clampf(chill * 0.12, 0.0, 0.6) if state != Kind.HELD or hold != Power.Hold.FROST else 0.9)
+	glaze(maxf(clampf(chill * 0.12, 0.0, 0.6), 0.45 if slowed > 0.0 else 0.0) if state != Kind.HELD or hold != Power.Hold.FROST else 0.9)
 	if bleed > 0.0 and alive():
 		var lost: float = minf(bleed, maxf(bleed, 6.0) * delta / BLEED_TIME)
 		bleed -= lost
@@ -630,8 +652,11 @@ func _drop(speed: Vector3) -> Leap:
 
 
 func _touch_down() -> void:
+	var high: bool = leap.high > 0.0
 	position = leap.to
 	leap = null
+	if way_art != null and high:
+		way_art.moment("land")
 	Events.landed.emit(self)
 	if state == Kind.LEAP:
 		_enter(Kind.FREE)
@@ -818,7 +843,10 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
 	var heavy: bool = move.get("heavy", false)
-	var lost: float = Damage.health(move, was_broken, power) * build.factor("harm") * (0.5 if shield > 0.0 else 1.0)
+	var lost: float = Damage.health(move, was_broken, power, ward) * build.harm(power.inner) * (0.5 if shield > 0.0 else 1.0)
+	if feat_art != null and lost >= health and feat_art.clings():
+		lost = health - 1.0
+		_safe = 1.0
 	health = maxf(health - lost, 0.0)
 	var breaks: bool = posture.add(Damage.posture(move, was_broken, power))
 	_feel(attacker, move, direction, power)
@@ -845,6 +873,8 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 
 
 func _gives_way(heavy: bool) -> bool:
+	if not heavy and feat_art != null and not steady() and feat_art.stands_firm():
+		return false
 	return not steady() or heavy and not (art != null and art.unshaken())
 
 

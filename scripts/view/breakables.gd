@@ -1,0 +1,232 @@
+class_name Breakables
+extends Node3D
+## What can be cut or broken in a place, from data/breakables.json: bamboo, jars, crates. Whole things stay in one batch, as
+## all scenery does; only when one breaks do its pieces come to life in Debris.
+## Every game of a party sees every blow, so each breaks the same things by itself and nothing has to be sent.
+
+const CELL: float = 2.0
+const LIE: float = 9.0  ## seconds until pieces are gone
+const CUT: Color = Color("e9dfb4")
+const TOPS: int = 40  ## poles that lie about at once, of each kind
+const AT_ONCE: int = 4  ## things that break in one frame; the others follow in the next ones, like a wave
+const SETS: int = 12  ## broken things of each kind whose pieces are there at once
+
+static var _shapes: Dictionary[String, Array] = {}  ## kind -> what it breaks into, cut once
+
+var debris: Debris
+var broken: int = 0
+var cost: int = 0  ## microseconds of work, for scripts/breaking.gd
+var _falling: Array[Array] = []  ## [thing, way, heavy, from] that are struck through and wait for their frame
+var _things: Array[Dictionary] = []  ## {kind, at, reach, left, place in its batch, form}
+var _cells: Dictionary[Vector2i, PackedInt32Array] = {}
+var _batches: Dictionary[String, MultiMesh] = {}
+var _stumps: Dictionary[String, MultiMesh] = {}
+var _pools: Dictionary[String, Array] = {}
+var _leaves: Dictionary[String, Debris.Pool] = {}
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _init(terrain: Terrain) -> void:
+	debris = Debris.new(terrain)
+	add_child(debris)
+
+
+static func about(kind: String) -> Dictionary:
+	return StyleData.breakables().get(kind, {})
+
+
+## Takes over a batch of whole things.
+func add(kind: String, batch: MultiMesh, spots: Array) -> void:
+	var data: Dictionary = about(kind)
+	_batches[kind] = batch
+	var pieces: Array = _pieces(kind, batch.mesh)
+	var few: bool = Settings.low_detail()
+	_pools[kind] = []
+	if data["how"] == "cut":
+		_stumps[kind] = _stand(pieces[0], spots.size())
+		_pools[kind].append(debris.pool(pieces[1], TOPS / 2 if few else TOPS))
+		if float(data.get("leaves", 0)) > 0.0:
+			_leaves[kind] = debris.pool(_leaf(Color(str(data["leaf"]))), 60 if few else 140)
+	else:
+		for one: Array in pieces:
+			_pools[kind].append(debris.pool(one[0], SETS / 2 if few else SETS))
+	for i: int in spots.size():
+		var form: Transform3D = spots[i]
+		var reach: float = float(data["reach"])
+		var index: int = _things.size()
+		_things.append({"kind": kind, "at": form.origin, "reach": reach, "left": int(data.get("hits", 1)), "place": i, "form": form})
+		var from: Vector2i = _cell(form.origin - Vector3(reach, 0, reach))
+		var to: Vector2i = _cell(form.origin + Vector3(reach, 0, reach))
+		for x: int in range(from.x, to.x + 1):
+			for z: int in range(from.y, to.y + 1):
+				var here: PackedInt32Array = _cells.get(Vector2i(x, z), PackedInt32Array())
+				here.append(index)
+				_cells[Vector2i(x, z)] = here
+
+
+func whole() -> int:
+	return _things.size() - broken
+
+
+## A blow passes: everything in its shape is struck once by this window.
+func sweep(from: Fighter, window: Dictionary) -> void:
+	var began: int = Time.get_ticks_usec()
+	_sweep(from, window)
+	cost += Time.get_ticks_usec() - began
+
+
+func _sweep(from: Fighter, window: Dictionary) -> void:
+	var move: Dictionary = window["move"]
+	var shape: Dictionary = move["shape"]
+	if _things.is_empty() or shape["type"] in ["throw", "spirits"]:
+		return
+	var far: float = float(shape.get("ahead", 0.0)) + float(shape.get("length", 0.0)) + float(shape.get("radius", 0.0)) + float(shape.get("width", 0.0)) + 0.5
+	var facing: Vector3 = from.facing()
+	var struck: Dictionary = window.get_or_add("things", {})
+	var a: Vector2i = _cell(from.position - Vector3(far, 0, far))
+	var b: Vector2i = _cell(from.position + Vector3(far, 0, far))
+	for x: int in range(a.x, b.x + 1):
+		for z: int in range(a.y, b.y + 1):
+			for i: int in _cells.get(Vector2i(x, z), PackedInt32Array()):
+				if struck.has(i):
+					continue
+				var one: Dictionary = _things[i]
+				if int(one["left"]) <= 0 or absf((one["at"] as Vector3).y - from.position.y) > 2.2:
+					continue
+				if HitShapes.touches(shape, Fighter.flat(from.position), Fighter.flat(facing), Fighter.flat(one["at"]), one["reach"]):
+					struck[i] = true
+					strike(i, from, _away(from.position, one["at"], facing), bool(move.get("heavy", false)))
+
+
+## A missile passes. It does not stop for these.
+func pierce(at: Vector3, way: Vector3, from: Fighter) -> void:
+	for i: int in _cells.get(_cell(at), PackedInt32Array()):
+		var one: Dictionary = _things[i]
+		if int(one["left"]) > 0 and absf((one["at"] as Vector3).y - at.y) < 2.2 and Fighter.flat(one["at"]).distance_to(Fighter.flat(at)) < float(one["reach"]):
+			strike(i, from, way, false)
+
+
+func strike(index: int, from: Fighter, way: Vector3, heavy: bool) -> void:
+	var one: Dictionary = _things[index]
+	one["left"] = int(one["left"]) - (3 if heavy else 1)
+	if int(one["left"]) <= 0:
+		_falling.append([one, way, heavy, from])
+	else:
+		Events.thing_struck.emit(one["kind"], one["at"], way, from, false)
+
+
+func tick(delta: float, people: Array[Fighter]) -> void:
+	var began: int = Time.get_ticks_usec()
+	for i: int in mini(_falling.size(), AT_ONCE):
+		var next: Array = _falling.pop_front()
+		_break(next[0], next[1], next[2])
+		if is_instance_valid(next[3]):
+			Events.thing_struck.emit(next[0]["kind"], next[0]["at"], next[1], next[3], true)
+	debris.tick(delta)
+	for who: Fighter in people:
+		if who.heading().length() > 0.3 and who.state in [Fighter.Kind.FREE, Fighter.Kind.DODGE]:
+			debris.kick(who.position, 0.45, who.heading() * 2.0)
+	cost += Time.get_ticks_usec() - began
+
+
+func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
+	broken += 1
+	var kind: String = one["kind"]
+	var data: Dictionary = about(kind)
+	var form: Transform3D = one["form"]
+	var size: float = form.basis.x.length()
+	_batches[kind].set_instance_transform(one["place"], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), form.origin - Vector3(0, 20, 0)))
+	if data["how"] == "cut":
+		var stumps: MultiMesh = _stumps[kind]
+		stumps.set_instance_transform(stumps.visible_instance_count, form)
+		stumps.visible_instance_count += 1
+		way = way.rotated(Vector3.UP, _rng.randf_range(-0.5, 0.5))
+		var top: Debris.Piece = Debris.Piece.new()
+		top.at = form.origin + Vector3(0, float(data["at"]) * size, 0)
+		top.turn_at_first = form.basis.orthonormalized()
+		top.turn = top.turn_at_first
+		top.size = size
+		top.long = (_batches[kind].mesh.get_aabb().size.y - float(data["at"])) * size
+		top.axis = Vector3.UP.cross(way).normalized()
+		top.spin = 0.5 if heavy else 0.25
+		top.speed = way * (1.6 if heavy else 0.8)
+		top.low = 0.06
+		top.life = LIE + _rng.randf() * 2.0
+		_pools[kind][0].add(top)
+		for i: int in (int(data.get("leaves", 0)) if _leaves.has(kind) else 0):
+			var leaf: Debris.Piece = Debris.Piece.new()
+			leaf.drifts = true
+			leaf.at = top.at + Vector3(_rng.randf_range(-0.6, 0.6), _rng.randf_range(1.0, 3.6) * size, _rng.randf_range(-0.6, 0.6))
+			leaf.speed = way * _rng.randf_range(0.5, 2.5) + Vector3(_rng.randf_range(-1, 1), _rng.randf_range(0, 1.5), _rng.randf_range(-1, 1))
+			leaf.axis = Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-0.3, 0.3), _rng.randf_range(-1, 1)).normalized()
+			leaf.spin = _rng.randf_range(2.0, 6.0)
+			leaf.life = _rng.randf_range(4.0, 6.0)
+			_leaves[kind].add(leaf)
+		return
+	var pieces: Array = _pieces(kind, _batches[kind].mesh)
+	for i: int in pieces.size():
+		var middle: Vector3 = form * (pieces[i][1] as Vector3)
+		var out: Vector3 = middle - form.origin
+		out.y = 0.0
+		var bit: Debris.Piece = Debris.Piece.new()
+		bit.at = middle
+		bit.turn = form.basis.orthonormalized()
+		bit.size = size
+		bit.speed = way * _rng.randf_range(1.0, 3.4) * (1.5 if heavy else 1.0) + out.normalized() * _rng.randf_range(0.6, 1.8) + Vector3(0, _rng.randf_range(1.2, 3.6), 0)
+		bit.axis = Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)).normalized()
+		bit.spin = _rng.randf_range(3.0, 11.0)
+		var box: Vector3 = (pieces[i][0] as Mesh).get_aabb().size
+		bit.low = minf(box.x, minf(box.y, box.z)) * 0.5 * size
+		bit.life = LIE + _rng.randf() * 2.0
+		_pools[kind][i].add(bit)
+
+
+static func _pieces(kind: String, mesh: Mesh) -> Array:
+	if not _shapes.has(kind):
+		var data: Dictionary = about(kind)
+		if data["how"] == "cut":
+			var high: float = float(data["at"])
+			var both: Array[ArrayMesh] = MeshCutter.split(mesh, Plane(Vector3.UP, high), CUT)
+			_shapes[kind] = [both[0], MeshCutter.moved(both[1], Vector3(0, -high, 0))]
+		else:
+			_shapes[kind] = MeshCutter.shatter(mesh, 7, Color(str(data["dust"])))
+	return _shapes[kind]
+
+
+func _stand(mesh: Mesh, most: int) -> MultiMesh:
+	var many: MultiMesh = MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.mesh = mesh
+	many.instance_count = most
+	many.visible_instance_count = 0
+	many.custom_aabb = Debris.FAR
+	var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	node.multimesh = many
+	node.material_override = Ink.material("scenery")
+	add_child(node)
+	return many
+
+
+## A bent leaf that is seen from both sides.
+static func _leaf(paint: Color) -> Mesh:
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var p: PackedVector3Array = [Vector3(-0.17, 0, 0), Vector3(0, 0.025, 0.045), Vector3(0.17, 0, 0), Vector3(0, 0.025, -0.045)]
+	for face: Array in [[0, 1, 2], [0, 2, 3], [2, 1, 0], [3, 2, 0]]:
+		for i: int in face:
+			tool.set_color(paint)
+			tool.set_uv(Vector2.ZERO)
+			tool.set_normal(Vector3.UP)
+			tool.add_vertex(p[i])
+	return tool.commit()
+
+
+static func _away(from: Vector3, to: Vector3, facing: Vector3) -> Vector3:
+	var way: Vector3 = to - from
+	way.y = 0.0
+	way = way.normalized() * 0.6 + facing
+	return way.normalized() if way.length() > 0.05 else facing
+
+
+static func _cell(at: Vector3) -> Vector2i:
+	return Vector2i(floori(at.x / CELL), floori(at.z / CELL))

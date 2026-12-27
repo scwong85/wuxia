@@ -42,3 +42,7 @@ func tick(delta: float) -> void:
 
 func stored() -> float:
 	return float(_count) / float(rule["every"])
+
+
+func release(at: Vector3, way: Vector3, share: float) -> void:
+	_burst(at, way, float(rule["share"]) * share, rule.get("chain", false))

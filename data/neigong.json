@@ -8,13 +8,13 @@
 		"ink": "#c8382a",
 		"spread": "flame",
 		"about": "Breaks posture faster. Every third hit bursts behind the target.",
-		"modify": { "posture": 1.22 },
+		"modify": { "posture": 1.16 },
 		"rule": "ember_burst",
 		"tiers": [
-			{ "every": 3, "size": 1.5, "share": 0.5 },
-			{ "every": 3, "size": 2, "share": 0.75 },
-			{ "every": 3, "size": 2.1, "share": 0.85, "burn": 1 },
-			{ "every": 3, "size": 2.4, "share": 0.86, "burn": 1.1, "chain": true }
+			{ "every": 3, "size": 1.5, "share": 0.42 },
+			{ "every": 3, "size": 2, "share": 0.62 },
+			{ "every": 3, "size": 2.1, "share": 0.7, "burn": 1 },
+			{ "every": 3, "size": 2.4, "share": 0.58, "burn": 1.1, "chain": true }
 		],
 		"passive": { "posture": 0.05 },
 		"passiveText": "Posture damage +5%",
@@ -56,7 +56,7 @@
 		"ink": "#1f4f86",
 		"spread": "frost",
 		"about": "Hits slow and leave frost. Five layers freeze, and the next heavy hit shatters.",
-		"modify": { "speed": 0.97, "posture": 0.95 },
+		"modify": { "speed": 0.97, "posture": 1.04, "damage": 1.06 },
 		"rule": "frost_layers",
 		"tiers": [
 			{ "layers": 5, "freezeMs": 1500, "shatter": 1.6 },
@@ -104,13 +104,13 @@
 		"ink": "#b07a2a",
 		"spread": "earth",
 		"about": "Slower, but small hits cannot stop your attacks. Heavy hits send a shockwave.",
-		"modify": { "speed": 0.88, "damage": 1.18, "mostPosture": 1.1 },
+		"modify": { "speed": 0.88, "damage": 1.24, "mostPosture": 1.1 },
 		"rule": "mountain",
 		"tiers": [
 			{ "size": 2, "share": 0.8 },
 			{ "size": 2.6, "share": 1.05 },
 			{ "size": 2.6, "share": 1.25, "shield": 2.5 },
-			{ "size": 3, "share": 1.5, "shield": 3, "unshaken": true }
+			{ "size": 3, "share": 1.68, "shield": 3, "unshaken": true }
 		],
 		"passive": { "mostPosture": 0.05 },
 		"passiveText": "Maximum posture +5%",

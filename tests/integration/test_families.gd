@@ -122,10 +122,10 @@ func test_missiles_can_be_dashed_past_and_thrown_back() -> void:
 func test_first_hit_after_a_swap_is_stronger_once() -> void:
 	hero.swap()
 	hero.swap()
-	assert_almost_eq(hero.power().damage, 1.3, 0.001)
+	assert_almost_eq(hero.power().damage, 1.3 * StyleData.might("tingyu"), 0.001)
 	hero.start("tingyu.light1", Vector3(0, 0, 1), 0.0)
 	_run(0.4)
-	assert_almost_eq(hero.power().damage, 1.0, 0.001)
+	assert_almost_eq(hero.power().damage, StyleData.might("tingyu"), 0.001)
 
 
 func test_some_forms_carry_a_dodge_and_some_cannot_be_stopped() -> void:

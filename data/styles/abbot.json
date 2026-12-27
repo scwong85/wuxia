@@ -368,5 +368,6 @@
 			"safeMs": [0, 1700],
 			"steady": true
 		}
-	}
+	},
+	"outer": 0.4
 }

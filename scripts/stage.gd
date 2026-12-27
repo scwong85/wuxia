@@ -17,6 +17,7 @@ var camera: FightCamera
 var missiles: Missiles
 var warnings: Warnings
 var impact: Impact
+var music: Music
 var marker: LeapMarker
 var scenery: Node3D
 var start_at: Vector3 = Vector3.ZERO
@@ -74,6 +75,8 @@ func _ready() -> void:
 	hero.report = shared.report
 	var sound: FightSound = FightSound.new()
 	add_child(sound)
+	music = Music.new()
+	add_child(music)
 	impact = Impact.new(marks, camera, sound, hero)
 	add_child(impact)
 	_furnish()
@@ -89,6 +92,7 @@ func _ready() -> void:
 			last_blow = hit["move"])
 	Events.parried.connect(func(hit: Dictionary) -> void: counts["parries"] += int(hit["target"] == hero))
 	Events.posture_broken.connect(func(who: Fighter) -> void: counts["breaks"] += int(who != hero))
+	Events.art_shown.connect(_on_art)
 	Events.finished.connect(func(hit: Dictionary) -> void: counts["finishers"] += int(hit["attacker"] == hero))
 	var options: Dictionary[String, String] = StartOptions.all()
 	_dress_hero(options)
@@ -111,6 +115,7 @@ func set_place(layout: Dictionary) -> void:
 	else:
 		scenery = Place.new(layout)
 		Fighter.land = (scenery as Place).terrain
+	missiles.things = things()
 	add_child(scenery)
 	var from: Array = layout.get("start", [0.0, 0.0])
 	start_at = Vector3(from[0], 0, from[1])
@@ -175,6 +180,37 @@ func signs() -> Array[Dictionary]:
 	return []
 
 
+## Marks for the small map: {at, kind}, see MiniMap.
+func map_points() -> Array[Dictionary]:
+	var made: Array[Dictionary] = []
+	for foe: Foe in foes:
+		if foe.alive() and not foe.waiting and foe.visible:
+			made.append({"at": foe.position, "kind": "foe"})
+	for ally: Ally in shared.allies.values():
+		made.append({"at": ally.position, "kind": "friend"})
+	return made
+
+
+## The page with the map, where there is one.
+func open_map() -> void:
+	pass
+
+
+## The medicine under its button: {id, count, left, wait: 0 to 1}, or {} where there is none.
+func remedy() -> Dictionary:
+	return {}
+
+
+func use_remedy() -> void:
+	pass
+
+
+## The piece of music and the sound of the place that fit now.
+func mood() -> PackedStringArray:
+	var danger: bool = foes.any(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting and foe.rank() == "boss")
+	return ["boss" if danger else "fight", "wind"]
+
+
 ## A line at the top of the screen.
 func status() -> String:
 	return ""
@@ -235,6 +271,11 @@ func shows_tally() -> bool:
 	return true
 
 
+## Whether the small map belongs here.
+func shows_map() -> bool:
+	return false
+
+
 ## What a test wants to know at the end.
 func _result() -> Dictionary:
 	return {}
@@ -257,6 +298,10 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	for id: String in Attributes.ids():
 		points[id] = float(options.get(id, "0"))
 	build.extra = Attributes.gives(int(options.get("level", "1")), Attributes.tidy(points, 99))
+	build.feats = Attributes.feats(Attributes.tidy(points, 99))
+	build.epiphanies = Epiphanies.tidy(Array(options.get("epiphanies", "").split(",", false)))
+	for one: String in options.get("extra", "").split(",", false):  # like equipment: extra=damage:0.1,life:0.2
+		build.extra[one.get_slice(":", 0)] = build.extra.get(one.get_slice(":", 0), 0.0) + float(one.get_slice(":", 1))
 	hero.learn(build, Attributes.life(build.extra))
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")
@@ -305,8 +350,24 @@ func _meet(options: Dictionary[String, String]) -> void:
 
 ## Every game settles only what its own hero does and suffers.
 func _on_struck(from: Fighter, window: Dictionary) -> void:
-	var targets: Array[Fighter] = [hero]
-	missiles.handle(from, window, from.foes if from == hero else targets)
+	_sweep(from, window)
+	missiles.handle(from, window, from.foes if from == hero else _in_the_way())
+
+
+## Whom the blows of enemies can hurt in this game.
+func _in_the_way() -> Array[Fighter]:
+	return [hero]
+
+
+## Every blow that is seen cuts and breaks what stands in its way.
+func _sweep(from: Fighter, window: Dictionary) -> void:
+	if things() != null:
+		things().sweep(from, window)
+
+
+## What can be broken here, or null.
+func things() -> Breakables:
+	return (scenery as Place).things if scenery is Place else null
 
 
 func put_foes(some: Array[Foe]) -> void:
@@ -330,6 +391,7 @@ func clear_foes() -> void:
 	missiles.clear()
 	if hero.way_art != null:
 		hero.way_art.clear()
+		hero.feat_art.clear()
 	for foe: Foe in foes:
 		everyone.erase(foe)
 		hero.foes.erase(foe)
@@ -344,6 +406,7 @@ func welcome(ally: Ally) -> void:
 	add_child(ally)
 	everyone.append(ally)
 	ally.struck.connect(missiles.show_only)
+	ally.struck.connect(_sweep)
 	for foe: Foe in foes:
 		foe.foes.append(ally)
 
@@ -405,7 +468,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func act(action: String) -> void:
-	if ready_to_play and not auto_play:
+	if ready_to_play and not auto_play and action == "remedy":
+		use_remedy()
+	elif ready_to_play and not auto_play:
 		hero.press(action, now)
 		if action == "light":
 			_striking = 0.001
@@ -425,6 +490,8 @@ func _process(delta: float) -> void:
 	if not ready_to_play:
 		return
 	stats.add(delta * 1000.0)
+	var fits: PackedStringArray = mood()
+	music.want(fits[0], fits[1])
 	if rests():
 		return
 	delta = minf(delta, 0.1)
@@ -444,6 +511,8 @@ func _process(delta: float) -> void:
 	_move_foes(delta)
 	missiles.tick(delta, now, camera.basis.z)
 	camera.back = 4.5 if missiles.spirits.busy() else 0.0
+	if things() != null:
+		things().tick(delta, everyone)
 	_keep_apart()
 	shared.tick(delta)
 	var places: PackedVector3Array = []
@@ -461,6 +530,19 @@ func _process(delta: float) -> void:
 	camera.follow(hero.position, delta)
 	Ink.look_at(hero.position)
 	_report(delta)
+
+
+## Two feats of a hero change what the enemies do, in every game: an image draws them, and slow time holds them.
+func _on_art(who: Fighter, what: String, at: Vector3, _direction: Vector3, _size: float) -> void:
+	if not what in ["decoy", "still"] or who is Foe:
+		return
+	for foe: Foe in foes:
+		if not foe.alive():
+			continue
+		if what == "still" and foe.position.distance_to(at) < FeatArt.STILL_REACH:
+			foe.slowed = FeatArt.STILL_TIME
+		elif what == "decoy" and foe.position.distance_to(at) < 9.0 and (foe.mind == null or foe.mind.target == who or foe.mind.target == null):
+			foe.lure(at, FeatArt.IMAGE_TIME)
 
 
 ## The nearest hero still standing.

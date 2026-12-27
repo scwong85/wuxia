@@ -25,7 +25,7 @@ func hand_to(us: bool) -> void:
 ## `may_attack` is true for one dummy at a time.
 func think(delta: float, hero: Fighter, may_attack: bool) -> void:
 	wish = Vector3.ZERO
-	var way: Vector3 = hero.position - position
+	var way: Vector3 = sees(hero) - position
 	way.y = 0.0
 	_calm = 0.0 if state != Kind.FREE else _calm + delta
 	if state != Kind.FREE:

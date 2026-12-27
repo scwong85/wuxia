@@ -3,8 +3,8 @@ class_name RunPlan
 ## same rooms from the same seed and the doors taken so far, so only those have to be sent.
 
 const ROOMS: int = 7  ## before the boss
-const REWARDS: Dictionary[String, String] = {"gear": "器", "page": "籍", "silver": "财", "insight": "悟", "standing": "名", "rest": "息"}
-const HINTS: Dictionary[String, String] = {"gear": "Equipment", "page": "秘籍 page", "silver": "Silver", "insight": "Practice", "standing": "贡献", "rest": "Rest"}
+const REWARDS: Dictionary[String, String] = {"gear": "器", "epiphany": "顿", "page": "籍", "silver": "财", "insight": "悟", "standing": "名", "rest": "息"}
+const HINTS: Dictionary[String, String] = {"gear": "Equipment", "epiphany": "顿悟", "page": "秘籍 page", "silver": "Silver", "insight": "Practice", "standing": "贡献", "rest": "Rest"}
 const KINDS: Dictionary[String, String] = {"horde": "Horde", "elite": "Elite", "crossing": "轻功 crossing", "treasure": "Treasure", "rest": "Rest", "boss": "Duel"}
 
 
@@ -17,7 +17,7 @@ static func dice(run_seed: int, step: int, salt: int) -> RandomNumberGenerator:
 
 ## The first room, before any door.
 static func first(run_seed: int, dungeon: Dictionary) -> Dictionary:
-	return {"kind": "horde", "reward": "gear", "room": _room(dice(run_seed, 0, 1), dungeon, "horde", [])}
+	return {"kind": "horde", "reward": "epiphany", "room": _room(dice(run_seed, 0, 1), dungeon, "horde", [])}
 
 
 ## The two doors behind a room. `past` holds the rooms taken so far, the present one last. After the last room there is one door, to the boss.
@@ -69,8 +69,8 @@ static func _reward(rng: RandomNumberGenerator, kind: String, others: Array[Dict
 		"rest":
 			return "rest"
 		"elite":
-			return ["gear", "page"][rng.randi() % 2]
-	var bag: Array[String] = ["gear", "gear", "page", "silver", "insight", "standing"]
+			return ["gear", "page", "epiphany"][rng.randi() % 3]
+	var bag: Array[String] = ["gear", "gear", "epiphany", "epiphany", "epiphany", "page", "silver", "insight", "standing"]
 	if kind == "treasure":
 		bag = ["gear", "page"]
 	bag = bag.filter(func(one: String) -> bool: return others.all(func(other: Dictionary) -> bool: return other["reward"] != one))

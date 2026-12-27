@@ -3,6 +3,11 @@ extends Node
 ## Makes a hit felt. It listens to Events and plays ink, camera and sound together; the white flash and the
 ## hit-stop belong to the fighters themselves.
 
+const EARTH: Color = Color(0.62, 0.36, 0.14, 1.0)
+const MOON: Color = Color(0.56, 0.70, 0.84, 1.0)
+const LEAF: Color = Color(0.30, 0.56, 0.30, 1.0)
+const GOLD: Color = Color(0.93, 0.70, 0.22, 1.0)
+
 var marks: InkMarks
 var camera: FightCamera
 var sound: FightSound
@@ -27,6 +32,7 @@ func _ready() -> void:
 	add_child(rain)
 	add_child(glyph)
 	Events.hit_landed.connect(_on_hit)
+	Events.thing_struck.connect(_on_thing)
 	Events.parried.connect(_on_parried)
 	Events.posture_broken.connect(_on_broken)
 	Events.finished.connect(_on_finished)
@@ -81,6 +87,16 @@ func _on_hit(hit: Dictionary) -> void:
 	sound.play("body_heavy" if heavy else "body", (0.0 if heavy else -4.0) + quiet)
 	if watched in [attacker, hit["target"]]:
 		camera.kick(hit["direction"], 0.75 if heavy else (0.2 if hit["last"] else 0.08))
+
+
+## Something of the scenery was struck: a dull sound, and a puff of its own colour when it breaks.
+func _on_thing(kind: String, at: Vector3, way: Vector3, from: Fighter, broke: bool) -> void:
+	var about: Dictionary = Breakables.about(kind)
+	sound.play(about["sound"], (-5.0 if broke else -9.0) + _quiet(from), 1.25)
+	if broke:
+		marks.splash(at + Vector3(0, float(about.get("at", 0.5)), 0), way, now, Color(Color(str(about.get("dust", about.get("leaf")))), 0.7), 0.45)
+		if from == watched:
+			camera.kick(way, 0.06)
 
 
 ## What a 内功 did, each in its own way of spreading.
@@ -161,6 +177,46 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 			sound.play("dragon", _quiet(who) + 2.0)
 			if who == watched:
 				camera.kick(Vector3.UP, 0.8)
+		# What the attributes bring: earth for 力道, moonlight for 身法, green for 根骨, gold for 悟性.
+		"quake":
+			marks.shock(at, wide * 0.8, now, Color(EARTH, 0.9))
+			marks.stain(at, wide, now, Color(EARTH, 0.8), InkMarks.Mark.RING)
+			marks.stain(at, wide * 0.6, now, Color(EARTH, 0.7), InkMarks.Mark.RING)
+			sound.play("body_heavy", _quiet(who) + 1.0, 0.6)
+			if who == watched:
+				camera.kick(Vector3.DOWN, 0.9)
+		"shove":
+			marks.sparks(at + Vector3(0, 0.8, 0), wide * 0.7, now, EARTH)
+			marks.stain(at, wide, now, Color(EARTH, 0.8), InkMarks.Mark.RING)
+			sound.play("body_heavy", _quiet(who) - 2.0, 0.9)
+		"decoy":
+			marks.gather(at, 1.0, now, MOON)
+			var free: Array[Afterimage] = _shadows.filter(func(one: Afterimage) -> bool: return not one.visible)
+			if not free.is_empty():
+				free[0].stand_in(who, at, FeatArt.IMAGE_TIME)
+		"still":
+			marks.gather(at, FeatArt.STILL_REACH * 0.7, now, MOON)
+			marks.stain(at, FeatArt.STILL_REACH * 0.8 * who.faint, now, Color(MOON, 0.9), InkMarks.Mark.FROST)
+			marks.stain(at, FeatArt.STILL_REACH * who.faint, now, Color(MOON, 0.8), InkMarks.Mark.RING)
+		"mend":
+			marks.gather(at, wide, now, LEAF)
+			marks.stain(at, wide, now, Color(LEAF, 0.8), InkMarks.Mark.RING)
+		"firm":
+			marks.stain(at, 1.0, now, Color(LEAF, 0.95), InkMarks.Mark.RING)
+			marks.stain(at, 1.4, now, Color(LEAF, 0.6), InkMarks.Mark.RING)
+			sound.play("parry", _quiet(who) - 5.0, 0.6)
+		"cling":
+			marks.shock(at, 2.0 * who.faint, now, Color(LEAF, 0.9))
+			marks.gather(at, 2.4, now, LEAF)
+			sound.play("break", _quiet(who) - 2.0, 1.3)
+			if who == watched:
+				camera.kick(Vector3.UP, 1.0)
+		"brim":
+			marks.sparks(at + Vector3(0, 1.1, 0), wide * 0.6, now, Color(0.25, 0.55, 0.66, 1.0))
+		"ready":
+			marks.gather(at, 1.2, now, GOLD)
+			marks.sparks(at + Vector3(0, 1.2, 0), 0.7 * who.faint, now, GOLD)
+			sound.play("charge", _quiet(who) - 5.0, 1.7)
 		"shed":
 			marks.splash(at, direction, now, ink, wide)
 		"pull":
@@ -207,7 +263,7 @@ func _on_swung(who: Fighter, move: Dictionary) -> void:
 
 ## The afterimage of 流岚诀: a double of mist leaves the hero and repeats the last stroke at the same enemy.
 func _step_out(who: Fighter, at: Vector3) -> void:
-	if not _strokes.has(who) or _shadows.any(func(one: Afterimage) -> bool: return one.of == who and one.age < 0.1):
+	if not _strokes.has(who) or _shadows.any(func(one: Afterimage) -> bool: return one.of == who and one.age < 0.1 and one.life == Afterimage.LIFE):
 		return  # one is enough for a blow that hit several
 	var free: Array[Afterimage] = _shadows.filter(func(one: Afterimage) -> bool: return not one.visible)
 	if free.is_empty():
@@ -237,7 +293,7 @@ func _paint_more(who: Fighter, move: Dictionary) -> void:
 
 ## Behind the loading screen, so the first rain and the first landing do not stutter.
 func rehearse() -> void:
-	for i: int in 2 if Settings.low_detail() else 4:
+	for i: int in 3 if Settings.low_detail() else 5:
 		_shadows.append(Afterimage.new())
 		add_child(_shadows[i])
 	_shadows[0].rehearse(watched)
