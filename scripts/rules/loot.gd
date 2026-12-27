@@ -48,6 +48,7 @@ static func extra(item: Dictionary) -> Dictionary[String, float]:
 
 const WORDS: Dictionary[String, String] = {
 	"damage": "Damage", "posture": "Posture damage", "reach": "Reach", "life": "Health", "harm": "Damage taken", "qiGain": "真气 return", "leapCost": "轻功 cost",
+	"outer.harm": "Damage from 外功", "inner.harm": "Damage from 内劲",
 	"speed": "Attack speed", "mostPosture": "Posture", "wait": "Waiting time", "knockback": "Knockback", "perfectMs": "Perfect dash",
 }
 
@@ -57,7 +58,7 @@ static func lines(item: Dictionary) -> PackedStringArray:
 	var better: float = 1.0 + 0.35 * float(item["grade"]) + 0.15 * (float(item["tier"]) - 1.0)
 	for key: String in about(item)["stats"]:
 		var amount: float = float(about(item)["stats"][key]) * better
-		made.append("%s %+d%s" % [Words.say(WORDS[key]), roundi(amount if Build.PLAIN.has(key) else amount * 100.0), Words.say(" ms") if Build.PLAIN.has(key) else "%"])
+		made.append("%s %s" % [word_for(key), amount_of(key, amount)])
 	for one: Array in item["traits"]:
 		made.append(str(StyleData.gear()["traits"][one[0]]["text"]) % int(one[1]))
 	return made
@@ -65,17 +66,21 @@ static func lines(item: Dictionary) -> PackedStringArray:
 
 const PARTS: Dictionary[String, String] = {"basic": "攻", "strong": "强", "ultimate": "绝"}
 const MORE_WORDS: Dictionary[String, String] = {"dodgeWindowMs": "Dodge window", "qiOnKill": "真气 for a kill", "swapLonger": "Bonus after a swap", "parryPosture": "Perfect dash posture"}
-const LESS_IS_BETTER: PackedStringArray = ["harm", "wait", "leapCost"]
+const LESS_IS_BETTER: PackedStringArray = ["harm", "outer.harm", "inner.harm", "wait", "leapCost"]
 
 
 static func word_for(key: String) -> String:
-	if key.contains("."):
+	if key.begins_with("at."):
+		return str(StyleData.attributes()[key.trim_prefix("at.")]["name"])
+	if key.contains(".") and not WORDS.has(key):
 		return "%s: %s" % [Words.say(PARTS[key.get_slice(".", 0)]), word_for(key.get_slice(".", 1))]
 	var word: String = WORDS.get(key, MORE_WORDS.get(key, ""))
 	return Words.say(word) if word != "" else ""
 
 
 static func amount_of(key: String, amount: float) -> String:
+	if key.begins_with("at."):
+		return "%+d" % roundi(amount)
 	return "%+d%s" % [roundi(amount), Words.say(" ms") if key.ends_with("Ms") else ""] if Build.PLAIN.has(key) else "%+d%%" % roundi(amount * 100.0)
 
 

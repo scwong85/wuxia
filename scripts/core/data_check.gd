@@ -18,6 +18,8 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	for field: String in ["id", "name", "family", "stance"]:
 		if not data.get(field) is String:
 			say.call(field, "must be a text")
+	if not data.get("might", 1.0) is float or data.get("might", 1.0) < 0.6 or data.get("might", 1.0) > 1.6:
+		say.call("might", "must be from 0.6 to 1.6: beyond that the style itself needs work")
 	if not data.get("moves") is Dictionary:
 		say.call("moves", "is missing")
 		return found

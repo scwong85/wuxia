@@ -152,7 +152,10 @@
 		"bead": { "part": "Beads", "thing": "#7a3b2a", "cord": "#7a3b2a" },
 		"cold_iron": { "blade": "#a5c8e4" },
 		"tassel": { "tassel": "#cf3022" },
-		"whetstone": { "blade": "#ffffff" }
+		"whetstone": { "blade": "#ffffff" },
+		"soft_armour": { "part": "Quilted", "cloth": "#70747e", "second": "#3d4048", "legs": "#42434a" },
+		"taoist": { "part": "Scholar", "cloth": "#cfc8ac", "second": "#46505e", "legs": "#57574f" },
+		"warm_jade": { "part": "Ring", "thing": "#e3a566", "cord": "#8a4a2c" }
 	},
 	"grades": ["#a89f8c", "#5c9a75", "#4f80b8", "#c04c36"],
 	"eyes": [

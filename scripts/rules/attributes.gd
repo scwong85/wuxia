@@ -4,6 +4,7 @@ class_name Attributes
 
 ## Points at which an attribute brings something new to a fight, see FeatArt.
 const FEATS_AT: PackedInt32Array = [10, 20, 35]
+const MOST_WORN: int = 10  ## that equipment adds to one attribute; it may go past MOST
 const EACH_LEVEL: int = 2
 const MOST: int = 40  ## in one attribute
 const LEVEL_DAMAGE: float = 0.01
@@ -33,6 +34,16 @@ static func gives(level: int, points: Dictionary) -> Dictionary[String, float]:
 		var each: Dictionary = StyleData.attributes()[id]["gives"]
 		for key: String in each:
 			made[key] = made.get(key, 0.0) + float(each[key]) * int(points[id])
+	return made
+
+
+## Points of a hero with what their equipment adds. In equipment the names begin with "at.".
+static func with_worn(points: Dictionary, worn: Dictionary) -> Dictionary[String, int]:
+	var made: Dictionary[String, int] = {}
+	for id: String in ids():
+		var here: int = int(points.get(id, 0)) + clampi(roundi(float(worn.get("at." + id, 0.0))), 0, MOST_WORN)
+		if here > 0:
+			made[id] = here
 	return made
 
 

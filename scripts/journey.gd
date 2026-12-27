@@ -268,7 +268,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	for one: Array in StyleData.place(room()["room"]).get("spots", []):
 		spots.append(Vector3(one[0], one[2] if one.size() > 2 else 0.0, one[1]))
 	fight = Encounter.plan(RunPlan.waves(plan["seed"], step, dungeon(), room()["kind"], tier), hash([plan["seed"], step]), clampi(plan["players"], 1, Party.PLAYERS),
-			[0, 1, 3, 6, 9][tier - 1], start_at, spots)
+			Encounter.LEVELS[tier - 1], start_at, spots)
 	fight.tier = tier
 	put_foes(fight.foes)
 	_arrive(1.0 if step == 0 else 0.0)

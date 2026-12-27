@@ -515,5 +515,6 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false }
 			}
 		]
-	]
+	],
+	"might": 0.62
 }

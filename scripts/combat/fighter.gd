@@ -837,7 +837,7 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
 	var heavy: bool = move.get("heavy", false)
-	var lost: float = Damage.health(move, was_broken, power, ward) * build.factor("harm") * (0.5 if shield > 0.0 else 1.0)
+	var lost: float = Damage.health(move, was_broken, power, ward) * build.harm(power.inner) * (0.5 if shield > 0.0 else 1.0)
 	if feat_art != null and lost >= health and feat_art.clings():
 		lost = health - 1.0
 		_safe = 1.0

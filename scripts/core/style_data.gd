@@ -109,6 +109,11 @@ static func shares(style: String) -> Vector2:
 	return Vector2(outer, 1.0 - outer)
 
 
+## "might" evens out what styles do in a fight, as tools/heroes.py styles measures it.
+static func might(style: String) -> float:
+	return float(load_style(style).get("might", 1.0)) if style != "" else 1.0
+
+
 ## The attribute that makes its 外功 stronger.
 static func drives(style: String) -> String:
 	return family(load_style(style)["family"])["grows"]

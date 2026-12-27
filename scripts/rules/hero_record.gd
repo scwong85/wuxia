@@ -84,13 +84,27 @@ func build() -> Build:
 		made.levels[id] = level_in(id)
 		if tier(id) > 0:
 			made.kept[id] = float(tier(id)) / Build.TOP
-	made.extra = Attributes.gives(level(), points)
-	made.feats = Attributes.feats(points)
+	var all: Dictionary[String, int] = attributes()
+	made.extra = Attributes.gives(level(), all)
+	made.feats = Attributes.feats(all)
+	var more: Dictionary[String, float] = _from_worn()
+	for key: String in more:
+		made.extra[key] = made.extra.get(key, 0.0) + more[key]
+	return made
+
+
+func _from_worn() -> Dictionary[String, float]:
+	var sum: Dictionary[String, float] = {}
 	for slot: String in worn:
 		var more: Dictionary[String, float] = Loot.extra(worn[slot])
 		for key: String in more:
-			made.extra[key] = made.extra.get(key, 0.0) + more[key]
-	return made
+			sum[key] = sum.get(key, 0.0) + more[key]
+	return sum
+
+
+## The five attributes with what the equipment adds.
+func attributes() -> Dictionary[String, int]:
+	return Attributes.with_worn(points, _from_worn())
 
 
 func life() -> float:

@@ -259,6 +259,8 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 		points[id] = float(options.get(id, "0"))
 	build.extra = Attributes.gives(int(options.get("level", "1")), Attributes.tidy(points, 99))
 	build.feats = Attributes.feats(Attributes.tidy(points, 99))
+	for one: String in options.get("extra", "").split(",", false):  # like equipment: extra=damage:0.1,life:0.2
+		build.extra[one.get_slice(":", 0)] = build.extra.get(one.get_slice(":", 0), 0.0) + float(one.get_slice(":", 1))
 	hero.learn(build, Attributes.life(build.extra))
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")

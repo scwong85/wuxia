@@ -1,12 +1,13 @@
 class_name Trial
 extends Stage
 ## Single fights from data/encounters.json, one after another as chosen. fight=keeper starts one at once, and with
-## auto=1 it ends by printing TRIAL_RESULT. skill=0.7 is how often the bot answers an attack.
+## auto=1 it ends by printing TRIAL_RESULT. skill=0.7 is how often the bot answers an attack, difficulty=1 to 5 how strong they are.
 
 var fight: Encounter
 var spent: float = 0.0  ## seconds in the present fight
 var _banner: BannerPanel
 var _wanted: String = ""
+var _difficulty: int = 1
 var _told: bool = false
 
 
@@ -17,6 +18,7 @@ func _furnish() -> void:
 
 func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "1"))
+	_difficulty = clampi(int(options.get("difficulty", "1")), 1, 5)
 	_banner = BannerPanel.new()
 	hud.add_child(_banner)
 	var wanted: String = options.get("fight", "")
@@ -44,7 +46,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	_banner.hide()
 	var about: Dictionary = StyleData.encounters()[plan["fight"]]
 	set_place(StyleData.place(about.get("place", "")))
-	fight = Encounter.plan(about["waves"], int(plan.get("seed", 0)), clampi(int(plan.get("players", 1)), 1, Party.PLAYERS), 0, start_at)
+	fight = Encounter.plan(about["waves"], int(plan.get("seed", 0)), clampi(int(plan.get("players", 1)), 1, Party.PLAYERS), Encounter.LEVELS[_difficulty - 1], start_at)
+	fight.tier = _difficulty
 	put_foes(fight.foes)
 	hero.position = start_place()
 	hero.rise()
@@ -91,7 +94,7 @@ func _end(won: bool) -> void:
 	_told = true
 	var about: Dictionary = StyleData.encounters()[plan["fight"]]
 	if auto_play and not Party.together():
-		print("TRIAL_RESULT ", JSON.stringify({"fight": plan["fight"], "players": plan["players"], "won": won, "seconds": snappedf(spent, 0.1), "health": roundi(hero.health),
+		print("TRIAL_RESULT ", JSON.stringify({"fight": plan["fight"], "players": plan["players"], "won": won, "seconds": snappedf(spent, 0.1), "health": roundi(hero.health / hero.most_health * 100.0), "hits": counts["hits"],
 			"left": foes.filter(func(foe: Foe) -> bool: return foe.alive() or foe.waiting).size(), "parries": counts["parries"], "breaks": counts["breaks"]}))
 	if won and not hero.alive():
 		hero.rise(0.3)

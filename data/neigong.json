@@ -8,13 +8,13 @@
 		"ink": "#c8382a",
 		"spread": "flame",
 		"about": "Breaks posture faster. Every third hit bursts behind the target.",
-		"modify": { "posture": 1.22 },
+		"modify": { "posture": 1.16 },
 		"rule": "ember_burst",
 		"tiers": [
-			{ "every": 3, "size": 1.5, "share": 0.5 },
-			{ "every": 3, "size": 2, "share": 0.75 },
-			{ "every": 3, "size": 2.1, "share": 0.85, "burn": 1 },
-			{ "every": 3, "size": 2.4, "share": 0.86, "burn": 1.1, "chain": true }
+			{ "every": 3, "size": 1.5, "share": 0.42 },
+			{ "every": 3, "size": 2, "share": 0.62 },
+			{ "every": 3, "size": 2.1, "share": 0.7, "burn": 1 },
+			{ "every": 3, "size": 2.4, "share": 0.72, "burn": 1.1, "chain": true }
 		],
 		"passive": { "posture": 0.05 },
 		"passiveText": "Posture damage +5%",

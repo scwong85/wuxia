@@ -744,7 +744,20 @@
 		"The last blow of 绝 lets off the effect of your 内功, twice as strong.": "绝的最后一击释放内功之效，威力加倍。",
 		"A finisher makes 强 ready.": "终结技使强立即可用。",
 		"The bonus of a swap counts for three hits.": "换兵器的加成持续三击。",
-		"A perfect dash also makes 强 of the other weapon ready.": "完美闪避使另一件兵器的强也立即可用。"
+		"A perfect dash also makes 强 of the other weapon ready.": "完美闪避使另一件兵器的强也立即可用。",
+		"力道 +%d": "力道 +%d",
+		"身法 +%d": "身法 +%d",
+		"根骨 +%d": "根骨 +%d",
+		"内息 +%d": "内息 +%d",
+		"悟性 +%d": "悟性 +%d",
+		"Damage from 外功 -%d%%": "所受外功伤害 -%d%%",
+		"Damage from 内劲 -%d%%": "所受内劲伤害 -%d%%",
+		"Damage from 外功": "所受外功伤害",
+		"Damage from 内劲": "所受内劲伤害",
+		"It brings %s: %s": "穿上得%s：%s",
+		"Without it %s is gone.": "脱下将失去%s。",
+		"It costs %s.": "穿上将失去%s。",
+		"%+d worn": "装备 %+d"
 	},
 	"en": {
 		"刀手": "Swordsman",
@@ -1002,7 +1015,12 @@
 		"试炼: Challenge %s": "Challenge %s",
 		"试炼: one 突破 in an art of %s.": "Trial won: one breakthrough in an art of %s.",
 		"外功 %d%% · 内劲 %d%%": "Outer force %d%% · inner force %d%%",
-		"震开": "Shove"
+		"震开": "Shove",
+		"力道 +%d": "Force +%d",
+		"身法 +%d": "Agility +%d",
+		"根骨 +%d": "Constitution +%d",
+		"内息 +%d": "Breath +%d",
+		"悟性 +%d": "Insight +%d"
 	},
 	"glossary": {
 		"初窥门径": "First Glimpse",

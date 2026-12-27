@@ -620,5 +620,6 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.39, "follows": true }
 			}
 		]
-	]
+	],
+	"might": 1.12
 }

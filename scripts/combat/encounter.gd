@@ -4,6 +4,7 @@ extends RefCounted
 ## from the same plan; only the keeper lets them come and think.
 
 const HIGH: float = 1.3  ## metres; blows from the ground reach a little higher
+const LEVELS: PackedInt32Array = [0, 1, 3, 7, 12]  ## how much stronger enemies are at each of the five difficulties
 const TURNS: int = 2  ## how many fodder attack at once against one hero
 
 var foes: Array[Foe] = []

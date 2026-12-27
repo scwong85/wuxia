@@ -344,5 +344,6 @@
 			"trackMs": 696,
 			"unparryable": true
 		}
-	}
+	},
+	"outer": 0.5
 }

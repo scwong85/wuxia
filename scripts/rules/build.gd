@@ -53,6 +53,12 @@ func factor(key: String) -> float:
 	return clampf(all, LIMITS[key].x, LIMITS[key].y) if LIMITS.has(key) else all
 
 
+## What is left of a blow of which this share is 内劲. Clothes may hold off one kind more than the other.
+func harm(inner_share: float) -> float:
+	var own: float = float(about().get("modify", {}).get("harm", 1.0)) if inner != "" else 1.0
+	return clampf(own * (1.0 + _added("harm") + lerpf(extra.get("outer.harm", 0.0), extra.get("inner.harm", 0.0), inner_share)), LIMITS["harm"].x, LIMITS["harm"].y)
+
+
 ## Everything that adds to `key`, for the names in PLAIN.
 func plus(key: String) -> float:
 	var own: float = float(about().get("modify", {}).get(key, 0.0)) if inner != "" else 0.0
@@ -86,9 +92,9 @@ func power(style: String, part: String = "") -> Power:
 	var made: Power = Power.new()
 	var level: int = level_of(style)
 	var kinds: Vector2 = _schooled(style)
-	made.damage = DAMAGE[level] * factor("damage") * (kinds.x + kinds.y) * (1.0 + extra.get(part + ".damage", 0.0))
+	made.damage = DAMAGE[level] * factor("damage") * (kinds.x + kinds.y) * StyleData.might(style) * (1.0 + extra.get(part + ".damage", 0.0))
 	made.inner = kinds.y / (kinds.x + kinds.y)
-	made.posture = POSTURE[level] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
+	made.posture = POSTURE[level] * factor("posture") * StyleData.might(style) * (1.0 + extra.get(part + ".posture", 0.0))
 	made.knock = factor("knockback")
 	return made
 

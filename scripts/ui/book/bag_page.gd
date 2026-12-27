@@ -151,12 +151,35 @@ func _show_chosen() -> void:
 			Screen.plain(line, Words.say("better %s" if one["good"] > 0 else "worse %s") % one["by"], 16, 1.0, PaperTheme.GOOD if one["good"] > 0 else PaperTheme.BAD)
 	if not is_worn:
 		Screen.words(_look, Words.say("Compared with %s, which you wear.") % Loot.about(worn)["name"] if not worn.is_empty() else "You wear nothing there yet.", 16, 0.75)
+	for line: Array in _feats_lines(hero, slot, is_worn):
+		Screen.words(_look, line[0], 16, 1.0, line[1])
 	var both: HBoxContainer = Screen.row(_look, 8)
 	Screen.main_button(both, "Take off" if is_worn else "Wear", wear, _book.game.may_change() and (not is_worn or hero.gear.size() < Loot.MOST)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not is_worn:
 		Screen.button(both, Words.say("Sell for %d") % Loot.price(_chosen), sell)
 	if not _book.game.may_change():
 		Screen.words(_look, "Not in the middle of a fight.", 16, 0.75)
+
+
+## What wearing it would bring or cost of the feats of the attributes: [text, ink].
+func _feats_lines(hero: HeroRecord, slot: String, is_worn: bool) -> Array[Array]:
+	var before: PackedStringArray = hero.build().feats
+	var kept: Dictionary[String, Dictionary] = hero.worn
+	hero.worn = kept.duplicate()
+	if is_worn:
+		hero.worn.erase(slot)
+	else:
+		hero.worn[slot] = _chosen
+	var after: PackedStringArray = hero.build().feats
+	hero.worn = kept
+	var made: Array[Array] = []
+	for id: String in StyleData.attributes():
+		for feat: Dictionary in StyleData.attributes()[id]["feats"]:
+			if after.has(feat["id"]) and not before.has(feat["id"]):
+				made.append([Words.say("It brings %s: %s") % [feat["name"], feat["about"]], PaperTheme.GOOD])
+			elif before.has(feat["id"]) and not after.has(feat["id"]):
+				made.append([Words.say("Without it %s is gone." if is_worn else "It costs %s.") % feat["name"], PaperTheme.BAD])
+	return made
 
 
 ## Puts on what is looked at, or takes it off.

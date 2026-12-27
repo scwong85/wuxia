@@ -328,9 +328,12 @@ func _attribute(list: Node, id: String, left: int, free: bool) -> void:
 	var now: int = _draft.get(id, 0)
 	var top: HBoxContainer = row(texts, 12)
 	plain(top, str(about["name"]), 21)
-	_feats(top, about["feats"], now)
+	var worn: int = game.record.attributes().get(id, 0) - int(game.record.points.get(id, 0))
+	if worn > 0:
+		plain(top, Words.say("%+d worn") % worn, 16, 1.0, PaperTheme.GOOD)
+	_feats(top, about["feats"], now + worn)
 	words(texts, about["about"], 16, 0.75)
-	var next: Dictionary = about["feats"][mini(Attributes.reached(now), 2)]
+	var next: Dictionary = about["feats"][mini(Attributes.reached(now + worn), 2)]
 	words(texts, "%s: %s" % [next["name"], next["about"]], 16, 0.75, PaperTheme.SEAL)
 	for step: int in [-5, -1, 0, 1, 5]:
 		if step == 0:
