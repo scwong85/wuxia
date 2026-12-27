@@ -56,10 +56,11 @@ func _ready() -> void:
 	top.add_child(rows)
 	_corner_rows = rows
 	_menu = button(rows, "Menu", func() -> void:
-		_menu_open = not _menu_open
+		_menu_open = not _arena.close_panels() and not _menu_open
 		_name_buttons())
 	button(rows, "Play together (P)", func() -> void: party.visible = not party.visible)
 	_arena.fill_menu(self, rows)
+	_menu.custom_minimum_size.y = 48
 	button(rows, "Settings (O)", func() -> void: settings.open("view"))
 	_name_buttons()
 	_tally = Label.new()
@@ -169,6 +170,7 @@ func _process(delta: float) -> void:
 	_news_left = maxf(_news_left - delta, 0.0)
 	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch
 	_corner.visible = not covered and not settings.visible
+	_menu.text = "Close" if _arena.practice.visible or _arena.tuning.visible else "Menu"
 	_tally.visible = _arena.shows_tally() and not Settings.on_touch
 	_tally.text = "Hits %d   %s %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], "Parries" if _arena.hero.kit == null else "Perfect dashes", _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]

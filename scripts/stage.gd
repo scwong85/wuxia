@@ -189,8 +189,16 @@ func back() -> bool:
 	elif hud.party.visible:
 		hud.party.visible = false
 	else:
-		return false
+		return close_panels()
 	return true
+
+
+## The training and tuning panels. False when neither was open.
+func close_panels() -> bool:
+	var open: bool = practice.visible or tuning.visible
+	practice.visible = false
+	tuning.visible = false
+	return open
 
 
 ## Whether the tuning and training screens make sense here, with their numbers.

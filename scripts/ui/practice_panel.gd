@@ -20,7 +20,34 @@ func _ready() -> void:
 	theme = PaperTheme.make(17)
 	add_theme_stylebox_override("panel", PaperTheme.card(0.95))
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(_scroll)
+	var column: VBoxContainer = VBoxContainer.new()
+	add_child(column)
+	# Outside the part that scrolls, so the way out is always in sight.
+	var top: HBoxContainer = HBoxContainer.new()
+	column.add_child(top)
+	var title: Label = Label.new()
+	title.text = "内功 and styles.  Every choice counts at once."
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(title)
+	var done: Button = Button.new()
+	done.name = "Done"
+	done.text = "Done"
+	done.focus_mode = Control.FOCUS_NONE
+	done.custom_minimum_size = Vector2(170, 52)
+	done.add_theme_color_override("font_color", PaperTheme.PAPER)
+	done.add_theme_color_override("font_hover_color", PaperTheme.PAPER)
+	done.add_theme_color_override("font_pressed_color", PaperTheme.PAPER)
+	var seal: StyleBoxFlat = StyleBoxFlat.new()
+	seal.bg_color = PaperTheme.SEAL
+	seal.set_corner_radius_all(6)
+	for state: String in ["normal", "hover", "pressed"]:
+		done.add_theme_stylebox_override(state, seal)
+	# On the press: a finger that slides before it lifts still closes it.
+	done.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	done.pressed.connect(func() -> void: visible = false)
+	top.add_child(done)
+	_scroll.scroll_deadzone = 14
+	column.add_child(_scroll)
 	_both.add_theme_constant_override("separation", 26)
 	_scroll.add_child(_both)
 	_both.minimum_size_changed.connect(_fit, CONNECT_DEFERRED)
@@ -43,7 +70,7 @@ func _fit() -> void:
 		return
 	position = Vector2(16, 8 if Settings.on_touch else 90)
 	var wanted: Vector2 = _both.get_combined_minimum_size()
-	_scroll.custom_minimum_size = Vector2(wanted.x + 14.0, minf(wanted.y, get_viewport_rect().size.y - position.y - 56.0))
+	_scroll.custom_minimum_size = Vector2(wanted.x + 14.0, minf(wanted.y, get_viewport_rect().size.y - position.y - 104.0))
 	reset_size.call_deferred()
 
 
@@ -71,11 +98,6 @@ func _refresh() -> void:
 		free.button_pressed = hero.kit.free
 		free.toggled.connect(func(on: bool) -> void: hero.kit.free = on)
 		_pages.add_child(free)
-	var close: Button = Button.new()
-	close.text = "Close"
-	close.focus_mode = Control.FOCUS_NONE
-	close.pressed.connect(func() -> void: visible = false)
-	_pages.add_child(close)
 	_about = Label.new()
 	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_about.custom_minimum_size.x = 340
