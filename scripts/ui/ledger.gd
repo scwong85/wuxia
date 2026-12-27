@@ -10,6 +10,7 @@ var arts: ArtsPage
 var bag: BagPage
 var school: SchoolPage
 var game: Journey
+var _map: bool = false  ## the page of the world is open
 var _looks: LookPage  ## the page where the hero's look is changed
 var _spends: bool = false  ## the page of the points is open
 var _draft: Dictionary[String, int] = {}  ## the points on the page, before they are confirmed
@@ -29,11 +30,12 @@ func _init(journey: Journey) -> void:
 	tree_exiting.connect(func() -> void: get_viewport().disable_3d = false)
 
 
-## `which` may also be "points", the page where attribute points are spent.
+## `which` may also be "points", the page where attribute points are spent, or "map", the world and the tasks.
 func open(which: String = tab) -> void:
 	_looks = null
 	_spends = which == "points"
-	tab = "self" if _spends else which
+	_map = which == "map"
+	tab = "self" if _spends else "way" if _map else which
 	arts.leave()
 	if game.record != null:
 		_draft = game.record.points.duplicate()
@@ -53,6 +55,8 @@ func cancel() -> void:
 		refresh()
 	elif _spends:
 		open("self")
+	elif _map:
+		open("way")
 	else:
 		close()
 
@@ -117,7 +121,10 @@ func refresh() -> void:
 		"schools":
 			school.show_in(hero)
 		"way":
-			_way(hero)
+			if _map:
+				MapPage.new(self).show_in(hero)
+			else:
+				_way(hero)
 
 
 ## The record has changed: the hero in the world follows, and it is saved.
@@ -248,6 +255,10 @@ func _fights_with(card: Node, hero: HeroRecord, role: String, id: String) -> voi
 # --- Journey
 
 func _way(hero: HeroRecord) -> void:
+	var top: HBoxContainer = row(rows, 12)
+	button(top, "Map and tasks", open.bind("map"))
+	var leads: String = hero.story.leading()
+	words(top, "%s: %s" % [World.task(leads)["name"], hero.story.step_text(leads)] if leads != "" else "Paths lead from place to place: look for the signs at the edge of the village.", 18, 0.85)
 	if game.in_run():
 		words(rows, Words.say("On the road: %s") % game.status(), 24)
 		words(rows, "What you have found stays yours, even when you turn back.")

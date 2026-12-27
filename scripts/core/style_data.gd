@@ -9,6 +9,7 @@ static var _weapons: Dictionary = {}
 static var _attributes: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
+static var _world: Dictionary = {}
 static var _epiphanies: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
@@ -124,6 +125,20 @@ static func schools() -> Dictionary:
 	if _schools.is_empty():
 		_schools = told("res://data/schools.json")
 	return _schools
+
+
+## Areas, people and tasks, see World.
+static func world() -> Dictionary:
+	if _world.is_empty():
+		_world = read("res://data/world.json")
+		problems.append_array(DataCheck.world("data/world.json", _world))
+		Words.teach(_world)
+	return _world
+
+
+## The name of a style or a 内功.
+static func told_name(art: String) -> String:
+	return str((inner(art) if inners().has(art) else load_style(art))["name"])
 
 
 ## What can come to a hero on the road, see Epiphanies.

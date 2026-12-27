@@ -12,6 +12,8 @@ const STYLE_STANDING: int = 40  ## for each further style of a school
 const LESSON_STANDING: int = 15  ## times the tier that is being learned
 const LESSONS: PackedFloat32Array = [30.0, 60.0, 110.0]  ## the practice that a lesson is worth
 
+var story: Story = Story.new()  ## what was seen and done in the world
+var area: String = World.home()  ## where the hero is between journeys
 var name: String = ""
 var look: int = 0  ## one of the three looks of older versions
 var appearance: Dictionary = Appearance.usual(0)
@@ -408,7 +410,7 @@ func buy_page(id: String) -> bool:
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
 		"hands": Array(hands), "inner": inner, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
-		"runs": runs.duplicate(), "count": count, "points": points.duplicate()}
+		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data()}
 
 
 ## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
@@ -456,6 +458,8 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	for id: String in _table(raw.get("runs")):
 		made.runs[id] = clampi(int(Loot._number(raw["runs"][id])), 0, 5)
 	made.points = Attributes.tidy(_table(raw.get("points")), made.level())
+	made.story = Story.from_data(raw.get("story"))
+	made.area = raw["area"] if World.has_area(raw.get("area")) else World.home()
 	return made
 
 

@@ -1,0 +1,143 @@
+{
+	"home": "village",
+	"areas": {
+		"village": {
+			"name": "溪边村",
+			"english": "Creekside",
+			"place": "village",
+			"map": [0.12, 0.6],
+			"exits": [{ "to": "tea", "at": [25.6, 1.5] }]
+		},
+		"tea": {
+			"name": "三岔茶亭",
+			"english": "Crossroads Teahouse",
+			"place": "bamboo_tea",
+			"map": [0.42, 0.45],
+			"exits": [
+				{ "to": "village", "at": [0, 9.8] },
+				{ "to": "valley", "at": [-5.5, -8.8] },
+				{
+					"to": "mountain",
+					"at": [5.5, -8.8],
+					"needs": ["won:bamboo"],
+					"closed": "The mountain road is closed while bandits hold the valley."
+				}
+			]
+		},
+		"valley": {
+			"name": "幽篁谷口",
+			"english": "Valley Mouth",
+			"place": "bamboo_road",
+			"map": [0.72, 0.2],
+			"exits": [{ "to": "tea", "at": [0, 10.8] }],
+			"gates": [{ "dungeon": "bamboo", "at": [-5, -9.6] }]
+		},
+		"mountain": {
+			"name": "云台山脚",
+			"english": "Mountain Foot",
+			"place": "cliff_stairs",
+			"map": [0.8, 0.75],
+			"exits": [{ "to": "tea", "at": [0, 11.2] }],
+			"gates": [{ "dungeon": "cliff", "at": [-5, -10] }]
+		}
+	},
+	"people": {
+		"elder": {
+			"name": "里正",
+			"english": "Village Elder",
+			"body": "Scholar",
+			"area": "village",
+			"at": [-24, 1.5],
+			"turn": 60,
+			"talk": [
+				{ "if": ["done:road"], "text": "The road is quiet again. The village owes you." },
+				{
+					"if": ["task:road=3"],
+					"text": "The valley is free? Then take this, with our thanks."
+				},
+				{
+					"if": ["task:road"],
+					"text": "Follow the path at the east end of the village. The teahouse is not far."
+				},
+				{
+					"text": "Bandits hold the road, and no news comes through. Will you look into it?",
+					"answers": [
+						{
+							"text": "I will go.",
+							"then": ["start:road"],
+							"reply": "Ask at the teahouse. They hear everything."
+						},
+						{ "text": "Not today." }
+					]
+				}
+			]
+		},
+		"innkeeper": {
+			"name": "茶娘",
+			"english": "Tea Keeper",
+			"body": "Lady",
+			"area": "tea",
+			"at": [-5.2, 3.4],
+			"turn": 40,
+			"talk": [
+				{
+					"if": ["task:road=1"],
+					"text": "Bandits? They came down from the bamboo valley. Take the left path, and mind the light at its end."
+				},
+				{ "if": ["done:guests"], "text": "My guests are back. Your tea is on the house." },
+				{ "if": ["task:guests"], "text": "The road is not safe yet. My guests stay away." },
+				{
+					"text": "Nobody dares to travel. Drive some of them off, and I will pay you.",
+					"answers": [
+						{
+							"text": "Leave it to me.",
+							"then": ["start:guests"],
+							"reply": "Come back in one piece."
+						},
+						{ "text": "Another time." }
+					]
+				}
+			]
+		},
+		"monk": {
+			"name": "扫阶僧",
+			"english": "Sweeping Monk",
+			"body": "Monk",
+			"area": "mountain",
+			"at": [3.8, 7.6],
+			"turn": -20,
+			"talk": [
+				{
+					"if": ["won:cliff"],
+					"text": "You have been to the top. The steps are the same as before."
+				},
+				{
+					"text": "The temple is above. Whoever goes up should look where they step.",
+					"then": ["flag:met_monk"]
+				}
+			]
+		}
+	},
+	"tasks": {
+		"road": {
+			"name": "道阻",
+			"english": "The Closed Road",
+			"about": "The village has heard nothing from the road for days.",
+			"story": true,
+			"steps": [
+				{ "text": "Walk east to the teahouse", "goal": "visit:tea" },
+				{ "text": "Ask the tea keeper", "goal": "talk:innkeeper" },
+				{ "text": "Free the bamboo valley", "goal": "win:bamboo" },
+				{ "text": "Tell the village elder", "goal": "talk:elder" }
+			],
+			"gives": ["silver:80", "xp:60"]
+		},
+		"guests": {
+			"name": "清道",
+			"english": "Clear the Way",
+			"about": "The tea keeper waits for guests who do not come.",
+			"steps": [{ "text": "Defeat enemies on the road", "goal": "fell:any:12" }],
+			"gives": ["silver:50"]
+		}
+	}
+}

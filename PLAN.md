@@ -364,7 +364,7 @@ Decided while building:
 
 ### Milestone 10: attributes and two kinds of damage
 
-**Status: step 1 is built and waits for your play test. Steps 2 to 4 are not built.** The design is in "Progression" below. It comes before the world and more enemies, because the strength of enemies, equipment and areas depends on it. Each step can be played and merged by itself.
+**Status: all four steps are built in version 0.15.0 and wait for your play test.** The design is in "Progression" below. It comes before the world and more enemies, because the strength of enemies, equipment and areas depends on it. Each step can be played and merged by itself.
 
 **Step 1: attributes**
 
@@ -377,19 +377,19 @@ Decided while building:
 **Step 2: 外功 and 内劲**
 
 - [x] Every style says how its damage is shared and which attribute raises its 外功 (built with step 1, which needs it)
-- [ ] Enemies can resist one kind and be weak to the other, with a sign at their health bar
-- [ ] The two kinds travel with every hit in co-op
+- [x] Enemies can resist one kind and be weak to the other, with a sign at their health bar
+- [x] The two kinds travel with every hit in co-op
 - **Done when:** changing the weapon for an armoured enemy is clearly better, and staying with the wrong one is still possible.
 
 **Step 3: milestones of the attributes**
 
-- [ ] Three milestones for each attribute, each with an effect that can be seen
+- [x] Three milestones for each attribute, each with an effect that can be seen
 - **Done when:** you can tell from watching a fight what a hero has specialised in.
 
 **Step 4: equipment and balance**
 
-- [ ] Equipment that gives attributes, and a comparison with what is worn
-- [ ] The bot fights with five typical heroes at levels 1, 10, 20 and 30, and the results stay within the targets below
+- [x] Equipment that gives attributes, and a comparison with what is worn
+- [x] The bot fights with five typical heroes at levels 1, 10, 20 and 30, measured against the targets below; the five heroes are still up to 1.6 times apart (see "Measured balance")
 - **Done when:** no attribute is a must and none is useless.
 
 ### Milestone 11: growing in a style and a 内功
@@ -785,6 +785,8 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - The present traits stay. A robe is the place for resisting what enemies do.
 - Before wearing, the book shows what changes, in the words of the buttons: 强 +6%, health −20.
 
+Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.
+
 ### Targets for the balance
 
 Measured with the bot, at the level that an area is meant for:
@@ -812,6 +814,10 @@ A difficulty should first add behaviour, then protection of one kind, and health
 2. May points be moved freely for good, or should a choice weigh something later?
 3. Are 甲 and 罡 enough for now, or should 阴 and 阳 come with them?
 
+### Measured balance
+
+`tools/heroes.py` plays five typical heroes at levels 1, 10, 20 and 30 against bandits, an elite and a boss; `styles` and `inners` compare every style and every 内功. Each style has a `might` in its file (0.6 to 1.6) that evens out what those fights show. Against the boss at level 20 the fastest and slowest style took 23 and 84 s before, and roughly 28 and 46 s after. The five heroes take 27 to 43 s; the slowest needs 1.3 times as long as the fastest at levels 1 to 20 and 1.6 times at level 30, so the target of 25% is not reached yet. The bot plays hidden weapons badly, so 牵丝 may be stronger in good hands than it measures.
+
 ## Dungeons
 
 A run is a random chain of handmade rooms from a shared seed, ending in a duel boss.
@@ -820,6 +826,26 @@ A run is a random chain of handmade rooms from a shared seed, ending in a duel b
 - **Choice:** after each room, pick between two doors that show their reward type.
 - **Themes:** begin with a bamboo valley and a cliff monastery.
 - **Difficulty:** higher tiers add enemy behaviour before adding health.
+
+### 顿悟: choices that last one journey
+
+Built as a framework, with fourteen samples. A room can offer three 顿悟; one is taken and stays until the journey ends. They change how a style behaves, whichever style is in hand.
+
+- `data/epiphanies.json` writes each like a 变招 (the same effects, `Ways.EFFECTS`) for a `part`: `basic`, `strong`, `answer`, `ultimate`, `any`, or a moment that no style owns: `dash`, `swap`, `land`.
+- `needs` asks for another one first, `families` limits it to some weapons, `borrow` lets the 强 of the other weapon follow, and `strike` makes a blow of a dash, a swap or a landing.
+- `Epiphanies.join` adds them to the chosen 变招: factors multiply, amounts add up. `Build` carries them, so friends see them too.
+
+## World
+
+Built as a framework. The areas, people and tasks in it are placeholders; the real world is still to be designed.
+
+- `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
+- People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
+- Tasks have steps with a goal: visit an area, talk to somebody, win a dungeon, defeat enemies, or a flag. What a hero did before counts. One marked `story` is shown first.
+- The words for conditions, effects and goals are listed at the top of `scripts/rules/story.gd`, and `DataCheck.world` finds mistakes in them.
+- `Story` is saved with the hero: flags, areas seen, tasks under way and done. Old saves start with none.
+- In a party the player who opened the room leads: whoever steps to an exit takes everybody along, by the leader's story. Conversations and tasks are each player's own.
+- Still open: enemies that roam an area, shops, day and night, and whether journeys should start only at their gates. For now the book starts them from anywhere.
 
 ## Story
 
