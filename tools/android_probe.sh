@@ -8,7 +8,7 @@ sudo chmod 666 /dev/kvm
 image="system-images;android-34;default;x86_64"
 yes | "$tools/sdkmanager" --install emulator "$image" > /dev/null
 echo no | "$tools/avdmanager" create avd --force --name check --package "$image" --device pixel_5 > /dev/null
-"$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > /dev/null 2>&1 &
+"$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect -memory 3072 > /dev/null 2>&1 &
 (sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick) > /dev/null 2>&1
 sed -i 's|architectures/x86_64=false|architectures/x86_64=true|; s|architectures/arm64-v8a=true|architectures/arm64-v8a=false|' export_presets.cfg
 cp export_presets.cfg /tmp/presets
