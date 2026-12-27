@@ -361,7 +361,7 @@ Decided while building:
 - On a phone the menu folds up, text is larger, and the forms' buttons show the first character of each form. Drawing a finger from 轻 aims the leap.
 - Low detail draws 70% of the picture, without anti-aliasing, without the outline of houses and plants, without grass, and moves lesser enemies at 30 steps a second. Phones use it unless told otherwise.
 - The site also holds the Windows zip and the APK, so nothing large goes into the repository. The APK is signed with a test key; a shop needs one of its own.
-- The build server takes a hero out of the browser build as a file and has the PC game, the Windows download on a real Windows, and an Android emulator read it. The hero must be the same to the letter.
+- The build server takes a hero out of the browser build as a file and has the PC game, the Windows download on a real Windows, and an Android emulator read it. The hero must be the same to the letter. On Android it also plays a fight and checks that the picture is not dark.
 - Credits are data, shown in the game with their licence texts. A test fails for any file in assets or addons without an entry.
 
 ### After milestone 9
