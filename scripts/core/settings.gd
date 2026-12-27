@@ -44,6 +44,7 @@ var touch_stick: Vector2 = Vector2.ZERO
 var touch_leap: bool = false
 var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
 var _forms_held: bool = false
+var _start: Dictionary[String, String] = StartOptions.all()
 var _kept: ConfigFile = ConfigFile.new()
 
 
@@ -248,7 +249,7 @@ func keep(key: String, value: Variant) -> void:
 
 ## Fewer lines, plants and drops, and a coarser picture, for phones.
 func low_detail() -> bool:
-	var wanted: String = kept("detail", "auto")
+	var wanted: String = _start.get("detail", kept("detail", "auto"))
 	return wanted == "low" or wanted == "auto" and (is_phone() or on_touch)
 
 
