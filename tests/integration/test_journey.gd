@@ -232,6 +232,7 @@ func test_somebody_on_a_roof_is_pointed_out() -> void:
 	var foe: Foe = Foe.make("spearman")
 	foe.home = Fighter.land.footing(Vector2(8.3, -2.6), 4.3)  # behind the ridge, where his legs cannot be seen
 	var some: Array[Foe] = [foe]
+	foe.wave = game.tide  # or the room counts as won, and he falls where he stands
 	game.put_foes(some)
 	game.fight.foes = some
 	foe.enter()
