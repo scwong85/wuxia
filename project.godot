@@ -46,4 +46,7 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=1
+limits/opengl/max_renderable_lights=2
+limits/opengl/max_lights_per_object=2
+limits/opengl/max_decals=2
 environment/defaults/default_clear_color=Color(0.929, 0.902, 0.839, 1)
