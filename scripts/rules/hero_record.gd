@@ -31,6 +31,7 @@ var pages: Dictionary[String, int] = {}  ## style or 内功 -> 秘籍 pages
 var schools: Dictionary[String, Dictionary] = {}  ## id -> {member, standing, trials: won and not used yet}
 var runs: Dictionary[String, int] = {}  ## dungeon -> highest tier won
 var count: int = 0  ## runs begun
+var bought: Dictionary[String, Array] = {}  ## person -> what of their goods is gone until the next journey, see Shop
 var points: Dictionary[String, int] = {}  ## attribute -> points spent
 
 
@@ -410,7 +411,7 @@ func buy_page(id: String) -> bool:
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
 		"hands": Array(hands), "inner": inner, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
-		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data()}
+		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data(), "bought": bought.duplicate(true)}
 
 
 ## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
@@ -459,6 +460,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 		made.runs[id] = clampi(int(Loot._number(raw["runs"][id])), 0, 5)
 	made.points = Attributes.tidy(_table(raw.get("points")), made.level())
 	made.story = Story.from_data(raw.get("story"))
+	made.bought = Shop.tidy(raw.get("bought"))
 	made.area = raw["area"] if World.has_area(raw.get("area")) else World.home()
 	return made
 

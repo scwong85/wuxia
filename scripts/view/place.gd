@@ -138,3 +138,13 @@ static func _crate() -> Mesh:
 		for z: float in [-0.43, 0.33]:
 			paint.box(Vector3(x, 1.0, z), Vector3(x + 0.1, 1.8, z + 0.1), Brushwork.WOOD)
 	return paint.mesh()
+
+
+## One prop by itself, for something that comes and goes.
+static func single(kind: String) -> MeshInstance3D:
+	var source: Node = SCENERY.instantiate()
+	var made: MeshInstance3D = MeshInstance3D.new()
+	made.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind != "Crate" else _crate()
+	made.material_override = Ink.material("scenery")
+	source.free()
+	return made

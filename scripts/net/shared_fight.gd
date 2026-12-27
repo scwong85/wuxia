@@ -465,8 +465,10 @@ func _hear_snap(from: int, message: Array) -> void:
 	for i: int in _stage.foes.size():
 		var at: int = i * Wire.FOE
 		var who: Foe = _stage.foes[i]
-		if who.waiting or int(all[at + 8]) == Foe.WAITING:
+		if int(all[at + 8]) == Foe.WAITING:
 			continue
+		if who.waiting:  # a band of the world has come, see Band
+			who.enter()
 		var state: FightState.Kind = clampi(int(all[at + 8]), 0, FightState.Kind.LEAP) as FightState.Kind
 		if all[at + 9] > who.life and who.life > _stage.place * Foe.PLACE and _heard.has(-1):
 			_note_death(i, int(all[at + 9]) - 1)

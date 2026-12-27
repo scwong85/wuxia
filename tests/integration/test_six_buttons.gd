@@ -121,10 +121,10 @@ func test_equipment_speaks_of_the_buttons() -> void:
 	hero.learn(hero.build)
 	assert_almost_eq(hero.kit.whole(hero.style(), "strong"), 5.6, 0.001)
 	_press("strong")
-	assert_almost_eq(hero.power().damage, 1.5, 0.001)
+	assert_almost_eq(hero.power().damage, 1.5 * StyleData.might("tingyu"), 0.001)
 	_run(2.0)
 	_press("light")
-	assert_almost_eq(hero.power().damage, 1.0, 0.001)
+	assert_almost_eq(hero.power().damage, StyleData.might("tingyu"), 0.001)
 
 
 func test_a_dash_in_the_last_moment_opens_the_enemy() -> void:

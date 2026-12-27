@@ -841,12 +841,18 @@ Built as a framework. The areas, people and tasks in it are placeholders; the re
 
 - `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
 - People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
-- Tasks have steps with a goal: visit an area, talk to somebody, win a dungeon, defeat enemies, or a flag. What a hero did before counts. One marked `story` is shown first.
+- Tasks have steps with a goal: visit an area, talk to somebody, win a dungeon, defeat enemies, break or carry things, hand them over, lead somebody, or a flag. What a hero did before counts. One marked `story` is shown first.
 - The words for conditions, effects and goals are listed at the top of `scripts/rules/story.gd`, and `DataCheck.world` finds mistakes in them.
 - `Story` is saved with the hero: flags, areas seen, tasks under way and done. Old saves start with none.
 - In a party the player who opened the room leads: whoever steps to an exit takes everybody along, by the leader's story. Conversations and tasks are each player's own.
+- **Enemies that roam:** `bands` of an area (`scripts/combat/band.gd`). A band strolls around its spot, notices a hero in front of it from further away than behind it, follows for a few metres beyond its ground, then goes back and recovers. A beaten band pays each player its `gives` and comes back after `back` seconds (90), not sooner for leaving the area. `if` lets the story remove one. A hero who falls wakes up in the last peaceful area and loses nothing. Practice, experience and tasks count as on a journey.
+- **Shops:** `shop` of a person (`scripts/rules/shop.gd`): equipment, 秘籍 pages, things for tasks, buying what the hero does not need, and tempering, which raises a worn piece tier by tier as far as the hero's level goes. The goods suit the level and change after each journey. A piece costs six times what it sells for.
+- **Things:** `things` are carried for the story, given by people, bought, or picked up where an area has `finds`.
+- **Leading somebody:** with the goal `lead:person:area` that person walks along (`scripts/combat/follower.gd`). Enemies attack them and their health shows; hurt too much, they go back to where they were met and can be fetched again. In a party only the player with the task sees them, and enemies do not go for them, though blows still hurt.
+- **Choices that last:** answers set flags; `moves` lets a person live elsewhere afterwards, `here` and `if` make people, bands and finds come or go, and `endings` close a task in different ways. The young bandit in the valley is the sample: spared, he works at the teahouse and a band leaves the forest; handed over, the village pays.
+- Alone, the world waits while the hero's book, a conversation or a shop is open.
 - Bamboo, banners, lanterns, jars, crates and stone lamps break in every place, by any blow, missile or enemy (`data/breakables.json`). A task can count them (`broke:Bamboo:20`), and on a journey jars and crates sometimes hold silver. They stand again when the area is entered anew.
-- Still open: enemies that roam an area, shops, day and night, and whether journeys should start only at their gates. For now the book starts them from anywhere.
+- Still open: day and night, and whether journeys should start only at their gates. For now the book starts them from anywhere.
 
 ### Breaking things
 

@@ -242,6 +242,7 @@ func rise(share: float = 1.0) -> void:
 	super(share)
 	life += 1
 	position = home
+	visible = true
 	_since_broken = INF
 
 

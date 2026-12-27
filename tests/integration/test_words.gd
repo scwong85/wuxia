@@ -86,6 +86,12 @@ func test_no_page_mixes_the_languages() -> void:
 			game.hud.settings.open(tab)
 			_look_at(game.hud.settings, tab)
 		game.hud.settings.close()
+		for who: String in ["peddler", "smith"]:
+			game.shop.open(who)
+			_look_at(game.shop, who)
+			game.shop._turn("sell" if who == "smith" else "temper")
+			_look_at(game.shop, who + ", the other side")
+		game.shop.close()
 		game.title.show_heroes()
 		_look_at(game.title, "title")
 		game.title._make(3)

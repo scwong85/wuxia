@@ -312,8 +312,12 @@ func _meet(options: Dictionary[String, String]) -> void:
 ## Every game settles only what its own hero does and suffers.
 func _on_struck(from: Fighter, window: Dictionary) -> void:
 	_sweep(from, window)
-	var targets: Array[Fighter] = [hero]
-	missiles.handle(from, window, from.foes if from == hero else targets)
+	missiles.handle(from, window, from.foes if from == hero else _in_the_way())
+
+
+## Whom the blows of enemies can hurt in this game.
+func _in_the_way() -> Array[Fighter]:
+	return [hero]
 
 
 ## Every blow that is seen cuts and breaks what stands in its way.

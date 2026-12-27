@@ -6,7 +6,7 @@ var _closing: Callable
 
 
 func _init() -> void:
-	super(Vector2(760, 220))
+	super(Vector2(760, 300))
 
 
 ## `answers`: text on the button -> what it does. Without any there is one to go on. `closing` is called once it is over.

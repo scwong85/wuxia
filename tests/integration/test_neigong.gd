@@ -72,7 +72,7 @@ func test_five_layers_freeze_and_a_heavy_hit_shatters() -> void:
 	hero.start("tingyu.1", Vector3(0, 0, 1), 0.0)
 	_run(0.4)
 	assert_ne(foe.state, K.HELD)
-	assert_almost_eq(before - foe.health, 20.0 * 1.4 * 1.6, 0.5)
+	assert_almost_eq(before - foe.health, 20.0 * 1.4 * 1.6 * StyleData.might("tingyu") * hero.build.factor("damage"), 0.5)
 
 
 func test_the_mountain_does_not_flinch_and_shakes_the_ground() -> void:

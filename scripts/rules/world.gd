@@ -4,6 +4,9 @@ class_name World
 ## What a hero has seen and done is in Story.
 
 
+const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
+
+
 static func home() -> String:
 	return StyleData.world()["home"]
 
@@ -20,6 +23,34 @@ static func person(id: String) -> Dictionary:
 	return StyleData.world()["people"].get(id, {})
 
 
+## Something of the story that a hero can carry.
+static func thing(id: String) -> Dictionary:
+	return StyleData.world()["things"].get(id, {})
+
+
+## Where somebody is for this hero: {area, at, turn}. The first of their "moves" whose conditions hold, or their own place.
+static func place_of(id: String, hero: HeroRecord) -> Dictionary:
+	for one: Dictionary in person(id).get("moves", []):
+		if Story.all_hold(one.get("if", []), hero):
+			return one
+	return person(id)
+
+
+## What lies in this area for the hero to pick up: number -> its entry in "finds".
+static func finds_in(id: String, hero: HeroRecord) -> Dictionary[int, Dictionary]:
+	var made: Dictionary[int, Dictionary] = {}
+	var all: Array = area(id).get("finds", [])
+	for i: int in all.size():
+		if not hero.story.flags.has(found(id, i)) and Story.all_hold(all[i].get("if", []), hero):
+			made[i] = all[i]
+	return made
+
+
+## The flag that remembers it.
+static func found(id: String, index: int) -> String:
+	return "found/%s/%d" % [id, index]
+
+
 static func task(id: String) -> Dictionary:
 	return StyleData.world()["tasks"].get(id, {})
 
@@ -28,7 +59,7 @@ static func task(id: String) -> Dictionary:
 static func people_in(id: String, hero: HeroRecord) -> Array[String]:
 	var made: Array[String] = []
 	for one: String in StyleData.world()["people"]:
-		if person(one)["area"] == id and Story.all_hold(person(one).get("here", []), hero):
+		if place_of(one, hero)["area"] == id and not hero.story.led().has(one) and Story.all_hold(person(one).get("here", []), hero):
 			made.append(one)
 	return made
 
@@ -41,15 +72,26 @@ static func words_of(id: String, hero: HeroRecord) -> Dictionary:
 	return {}
 
 
-## How the plan of a stage names an area. Home is {}, as it always was.
-static func plan_to(id: String, from: String = "") -> Dictionary:
+## How the plan of a stage names an area. Home is {}, as it always was. Enemies are as strong as `players` ask for.
+static func plan_to(id: String, from: String = "", players: int = 1) -> Dictionary:
 	if not has_area(id) or id == home() and from == "":
 		return {}
-	return {"area": id} if from == "" else {"area": id, "from": from}
+	var made: Dictionary = {"area": id}
+	if from != "":
+		made["from"] = from
+	if players > 1:
+		made["players"] = players
+	return made
+
+
+## Nobody attacks here.
+static func peaceful(id: String) -> bool:
+	return area(id).get("bands", []).is_empty()
 
 
 static func makes_sense(plan: Dictionary) -> bool:
-	return has_area(plan.get("area")) and (not plan.has("from") or has_area(plan["from"])) and plan.keys().all(func(key: Variant) -> bool: return key in ["area", "from"])
+	return has_area(plan.get("area")) and (not plan.has("from") or has_area(plan["from"])) and (not plan.has("players") or plan["players"] is int and plan["players"] in range(1, Party.PLAYERS + 1)) \
+			and plan.keys().all(func(key: Variant) -> bool: return key in ["area", "from", "players"])
 
 
 ## Where somebody arrives: a few steps inside the exit that leads back, or at the start of the place.

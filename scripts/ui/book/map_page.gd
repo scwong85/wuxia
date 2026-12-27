@@ -33,7 +33,7 @@ func show_in(hero: HeroRecord) -> void:
 		var at: Button = Screen.button(sheet, areas[id]["name"] if known else "?", func() -> void:
 			_book.close()
 			if id != here:
-				_book.game.walk_to(id), known and not _book.game.in_run() and (id == here or _book.game.shared.keeps()))
+				_book.game.walk_to(id), known and not _book.game.in_run() and not _book.game.in_fight() and (id == here or _book.game.shared.keeps()))
 		at.custom_minimum_size = Vector2(56, 48)
 		if id == here and not _book.game.in_run():
 			at.text = Words.say("%s (here)") % areas[id]["name"]
@@ -48,6 +48,8 @@ func show_in(hero: HeroRecord) -> void:
 		Screen.words(card, about["name"], 23, 1.0, PaperTheme.SEAL if about.get("story", false) else PaperTheme.INK)
 		Screen.words(card, about["about"], 17, 0.8)
 		Screen.words(card, hero.story.step_text(id), 19)
+	if not hero.story.items.is_empty():
+		Screen.words(list, Words.say("You carry: %s") % Words.say(", ").join(hero.story.items.keys().map(func(id: String) -> String: return "%s ×%d" % [World.thing(id)["name"], hero.story.items[id]])), 17)
 	if not hero.story.done.is_empty():
 		Screen.words(list, Words.say("Done: %s") % Words.say(", ").join(Array(hero.story.done).map(func(id: String) -> String: return World.task(id)["name"])), 17, 0.7)
 

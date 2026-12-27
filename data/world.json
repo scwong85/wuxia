@@ -30,7 +30,16 @@
 			"place": "bamboo_road",
 			"map": [0.72, 0.2],
 			"exits": [{ "to": "tea", "at": [0, 10.8] }, { "to": "grove", "at": [5, -9.6] }],
-			"gates": [{ "dungeon": "bamboo", "at": [-5, -9.6] }]
+			"gates": [{ "dungeon": "bamboo", "at": [-5, -9.6] }],
+			"bands": [
+				{
+					"foes": { "cutter": 2, "spearman": 1 },
+					"at": [13, 4],
+					"roam": 2.5,
+					"tier": 1,
+					"gives": ["silver:12"]
+				}
+			]
 		},
 		"mountain": {
 			"name": "云台山脚",
@@ -38,14 +47,48 @@
 			"place": "cliff_stairs",
 			"map": [0.8, 0.75],
 			"exits": [{ "to": "tea", "at": [0, 11.2] }],
-			"gates": [{ "dungeon": "cliff", "at": [-5, -10] }]
+			"gates": [{ "dungeon": "cliff", "at": [-5, -10] }],
+			"bands": [
+				{
+					"foes": { "novice": 3 },
+					"at": [7, -6.8],
+					"roam": 2,
+					"tier": 3,
+					"gives": ["silver:24"]
+				}
+			]
 		},
 		"grove": {
 			"name": "竹海",
 			"english": "Bamboo Sea",
 			"place": "bamboo_grove",
 			"map": [0.93, 0.42],
-			"exits": [{ "to": "valley", "at": [0, 13.2] }]
+			"exits": [{ "to": "valley", "at": [0, 13.2] }],
+			"bands": [
+				{
+					"foes": { "cutter": 2, "archer": 1 },
+					"at": [-2, -8],
+					"roam": 3.5,
+					"tier": 2,
+					"gives": ["silver:18"],
+					"if": ["!flag:spared"]
+				},
+				{
+					"foes": { "brute": 1 },
+					"at": [15, -8],
+					"roam": 2.5,
+					"sight": 6,
+					"tier": 2,
+					"back": 180,
+					"gives": ["silver:30"]
+				}
+			],
+			"finds": [
+				{ "thing": "herb", "prop": "Grass", "at": [-9, 3], "if": ["task:herbs"] },
+				{ "thing": "herb", "prop": "Grass", "at": [-15, -9], "if": ["task:herbs"] },
+				{ "thing": "herb", "prop": "Grass", "at": [8, -11], "if": ["task:herbs"] },
+				{ "thing": "herb", "prop": "Grass", "at": [16, 9], "if": ["task:herbs"] }
+			]
 		}
 	},
 	"people": {
@@ -57,6 +100,26 @@
 			"at": [-24, 1.5],
 			"turn": 60,
 			"talk": [
+				{
+					"if": ["task:captive", "flag:handed"],
+					"text": "So this is one of them. He will mend the bridge until spring."
+				},
+				{
+					"if": ["task:captive", "flag:spared"],
+					"text": "You let him go? I hope you know better than I do."
+				},
+				{
+					"if": ["done:road", "!task:letter", "!done:letter"],
+					"text": "The road is quiet again. Would you carry a letter to the monk below Yuntai?",
+					"answers": [
+						{
+							"text": "Give it to me.",
+							"then": ["item:letter", "start:letter"],
+							"reply": "He sweeps the steps there. Keep it dry."
+						},
+						{ "text": "Not today." }
+					]
+				},
 				{ "if": ["done:road"], "text": "The road is quiet again. The village owes you." },
 				{
 					"if": ["task:road=3"],
@@ -91,6 +154,26 @@
 					"if": ["task:road=1"],
 					"text": "Bandits? They came down from the bamboo valley. Take the left path, and mind the light at its end."
 				},
+				{
+					"if": ["task:herbs", "has:herb:3"],
+					"text": "Three of them, and still fresh. This will be a good tea."
+				},
+				{
+					"if": ["task:herbs"],
+					"text": "The orchid grows in the Bamboo Sea. The peddler has some as well, if you would rather pay."
+				},
+				{
+					"if": ["done:guests", "!done:herbs"],
+					"text": "My guests are back, and they drink everything. Will you bring me three seven-leaf orchids?",
+					"answers": [
+						{
+							"text": "I will look for them.",
+							"then": ["start:herbs"],
+							"reply": "Look where the bamboo is old."
+						},
+						{ "text": "Another time." }
+					]
+				},
 				{ "if": ["done:guests"], "text": "My guests are back. Your tea is on the house." },
 				{ "if": ["task:guests"], "text": "The road is not safe yet. My guests stay away." },
 				{
@@ -114,6 +197,10 @@
 			"at": [3.8, 7.6],
 			"turn": -20,
 			"talk": [
+				{
+					"if": ["task:letter", "has:letter"],
+					"text": "A letter? Nobody has written to me for eleven years."
+				},
 				{
 					"if": ["won:cliff"],
 					"text": "You have been to the top. The steps are the same as before."
@@ -149,6 +236,88 @@
 					]
 				}
 			]
+		},
+		"peddler": {
+			"name": "行商",
+			"english": "Peddler",
+			"body": "Bandit",
+			"area": "tea",
+			"at": [6.4, 4.6],
+			"turn": -60,
+			"talk": [{ "text": "Everything here has a story, and I sell the story for nothing." }],
+			"shop": { "gear": 4, "pages": 2, "goods": { "herb": 25 }, "buys": true }
+		},
+		"smith": {
+			"name": "铁匠",
+			"english": "Smith",
+			"body": "Brute",
+			"area": "village",
+			"at": [6.4, 1.2],
+			"turn": -40,
+			"talk": [{ "text": "Bring me what you wear, not what you wish for." }],
+			"shop": { "gear": 2, "slots": ["weapon"], "tempers": true, "buys": true }
+		},
+		"scholar": {
+			"name": "迷路书生",
+			"english": "Lost Scholar",
+			"body": "Scholar",
+			"area": "grove",
+			"at": [-16, 1.5],
+			"turn": 80,
+			"moves": [{ "if": ["done:scholar"], "area": "tea", "at": [-9.5, 6.2], "turn": 60 }],
+			"talk": [
+				{
+					"if": ["done:scholar"],
+					"text": "I am writing it all down. In my book you are taller."
+				},
+				{
+					"if": ["task:scholar"],
+					"text": "They came out of nowhere! Let us try once more, and stay close."
+				},
+				{
+					"text": "I followed a poem into this forest, and now I cannot find the way out. Will you take me to the teahouse?",
+					"answers": [
+						{
+							"text": "Stay behind me.",
+							"then": ["start:scholar"],
+							"reply": "Gladly. Nobody shall say that I was in front."
+						},
+						{ "text": "Wait here." }
+					]
+				}
+			]
+		},
+		"captive": {
+			"name": "小喽啰",
+			"english": "Young Bandit",
+			"body": "Bandit",
+			"area": "valley",
+			"at": [-5, 6.6],
+			"turn": 60,
+			"here": ["!flag:handed"],
+			"moves": [{ "if": ["flag:spared"], "area": "tea", "at": [9.4, 7.4], "turn": -60 }],
+			"talk": [
+				{
+					"if": ["flag:spared"],
+					"text": "I wash bowls here now. The others left the Bamboo Sea when I told them about you."
+				},
+				{
+					"text": "Wait! I only carried their pots. Let me go, and I will talk the others out of the forest.",
+					"answers": [
+						{
+							"text": "Go, and find honest work.",
+							"then": ["flag:spared", "start:captive"],
+							"reply": "I will. You will see!"
+						},
+						{
+							"text": "You will answer to the village.",
+							"then": ["flag:handed", "start:captive"],
+							"reply": "Then at least let me keep the pot."
+						},
+						{ "text": "I will think about it." }
+					]
+				}
+			]
 		}
 	},
 	"tasks": {
@@ -178,6 +347,56 @@
 			"about": "The woodcutter needs bamboo before the winter.",
 			"steps": [{ "text": "Cut bamboo", "goal": "broke:Bamboo:20" }],
 			"gives": ["silver:30"]
+		},
+		"letter": {
+			"name": "传书",
+			"english": "The Letter",
+			"about": "A letter waits for the monk at the foot of the mountain.",
+			"steps": [{ "text": "Bring the letter to the sweeping monk", "goal": "bring:monk:letter" }],
+			"gives": ["xp:50", "page:saoye"]
+		},
+		"herbs": {
+			"name": "采兰",
+			"english": "Orchids for Tea",
+			"about": "The tea keeper wants to serve something rare.",
+			"steps": [
+				{ "text": "Find seven-leaf orchids in the Bamboo Sea", "goal": "have:herb:3" },
+				{ "text": "Bring them to the tea keeper", "goal": "bring:innkeeper:herb:3" }
+			],
+			"gives": ["silver:90"]
+		},
+		"scholar": {
+			"name": "引路",
+			"english": "Showing the Way",
+			"about": "A scholar has lost his way among the bamboo.",
+			"steps": [{ "text": "Lead the scholar to the teahouse", "goal": "lead:scholar:tea" }],
+			"gives": ["silver:60", "xp:40"]
+		},
+		"captive": {
+			"name": "去留",
+			"english": "To Stay or to Go",
+			"about": "A young bandit was left behind in the valley.",
+			"steps": [{ "text": "Tell the village elder about the young bandit", "goal": "talk:elder" }],
+			"endings": [
+				{
+					"if": ["flag:handed"],
+					"text": "The village thanks you with silver.",
+					"gives": ["silver:70"]
+				},
+				{
+					"if": ["flag:spared"],
+					"text": "The elder pays nothing, but one band has left the forest.",
+					"gives": ["xp:60"]
+				}
+			]
+		}
+	},
+	"things": {
+		"letter": { "name": "家书", "english": "Letter", "about": "Sealed with red wax, and a little damp." },
+		"herb": {
+			"name": "七叶兰",
+			"english": "Seven-Leaf Orchid",
+			"about": "Grows in the shade of old bamboo."
 		}
 	}
 }

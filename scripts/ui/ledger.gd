@@ -299,7 +299,7 @@ func _way(hero: HeroRecord) -> void:
 		for tier: int in range(1, 6):
 			tier_button(tiers, tier, won, func() -> void:
 				close()
-				game.set_out(id, tier))
+				game.set_out(id, tier), not game.in_fight())
 
 
 ## Starts a journey or a trial. The next one to win is dark.

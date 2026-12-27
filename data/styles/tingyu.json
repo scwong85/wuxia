@@ -3,6 +3,7 @@
 	"name": "听雨剑法",
 	"english": "Listening to Rain",
 	"about": "Fast and precise: many small hits and long thrusts.",
+	"might": 0.9,
 	"family": "sword",
 	"school": "qingyan",
 	"stance": "sword_idle",

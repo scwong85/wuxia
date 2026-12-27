@@ -1,0 +1,174 @@
+class_name Band
+extends RefCounted
+## A group of enemies that is at home somewhere in the world, from "bands" of an area in data/world.json. It strolls around its
+## place, goes for a hero whom it notices, gives up when the hero is far away, and comes back some time after a defeat.
+## Every game of a party builds the same bands and follows their mood; only the keeper moves them.
+
+enum Mood { AWAY, CALM, FIGHT, BACK }
+
+const AWAY_FOR: float = 90.0  ## seconds after a defeat
+const SIGHT: float = 7.5
+const BEHIND: float = 0.45  ## how much of its sight it has at its back
+const FOLLOWS: float = 9.0  ## metres that it goes beyond its own ground
+const STROLL: float = 0.4
+
+var about: Dictionary
+var spot: Vector3
+var roam: float
+var tier: int
+var foes: Array[Foe] = []
+var mood: Mood = Mood.AWAY
+var since: float = INF  ## seconds in this mood
+var away: float = 0.0  ## seconds until it comes; INF when the story keeps it away
+var paid: bool = false  ## its defeat has been counted in this game
+var _fight: Encounter = Encounter.new()
+var _lost: float = 0.0
+var _goals: Dictionary[Foe, Vector3] = {}
+var _pause: Dictionary[Foe, float] = {}
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+static func make(data: Dictionary, players: int) -> Band:
+	var made: Band = Band.new()
+	made.about = data
+	made.spot = Fighter.land.footing(Terrain.pair(data["at"]), 0.6)
+	made.roam = float(data.get("roam", 3.0))
+	made.tier = clampi(int(data.get("tier", 1)), 1, 5)
+	made._fight.players = players
+	made._fight.tier = made.tier
+	var kinds: PackedStringArray = []
+	for kind: String in data["foes"]:
+		var count: int = int(data["foes"][kind])
+		if StyleData.enemies()[kind]["rank"] == "fodder":
+			count = roundi(count * (1.0 + 0.5 * (players - 1)))
+		for i: int in count:
+			kinds.append(kind)
+	for i: int in kinds.size():
+		var foe: Foe = Foe.make(kinds[i], players, Encounter.LEVELS[made.tier - 1])
+		var out: Vector3 = Vector3(minf(made.roam, 1.6), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
+		foe.home = Fighter.land.footing(Fighter.flat(made.spot + out), made.spot.y + 0.6)
+		foe.position = foe.home
+		foe.wait()
+		made.foes.append(foe)
+	made._fight.foes = made.foes
+	return made
+
+
+func up() -> bool:
+	return foes.any(func(foe: Foe) -> bool: return foe.alive())
+
+
+## `heroes` are all who may be noticed. Only with `leads` does it move anybody.
+func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) -> void:
+	since += delta
+	if not up():
+		if mood != Mood.AWAY:
+			_be(Mood.AWAY)
+			away = float(about.get("back", AWAY_FOR))
+		away -= delta
+		if leads and away <= 0.0 and (since == INF or not _near(heroes, spot, 13.0)):
+			_come()
+		return
+	match mood:
+		Mood.AWAY:
+			paid = false
+			_be(Mood.CALM)
+		Mood.CALM:
+			if _notices(heroes):
+				_be(Mood.FIGHT)
+			elif leads:
+				_stroll(delta)
+		Mood.FIGHT:
+			_lost = 0.0 if _near(heroes, spot, roam + FOLLOWS) else _lost + delta
+			if _lost > 1.5:
+				_be(Mood.BACK)
+			elif leads:
+				_fight.think(delta, nearest)
+		Mood.BACK:
+			if since > 1.0 and _near(heroes, spot, roam + FOLLOWS - 3.0) and _notices(heroes):
+				_be(Mood.FIGHT)
+			elif _is_home(leads, heroes):
+				_be(Mood.CALM)
+
+
+func _be(next: Mood) -> void:
+	mood = next
+	since = 0.0
+	_lost = 0.0
+	_goals.clear()
+	for foe: Foe in foes:
+		if next in [Mood.CALM, Mood.BACK]:
+			foe.mind.forget()
+			foe.look = Vector3.ZERO
+			foe.wish = Vector3.ZERO
+
+
+func _come() -> void:
+	for foe: Foe in foes:
+		if foe.waiting:
+			foe.enter()
+		else:
+			foe.rise()
+			foe.show_art("enter", foe.position, foe.facing(), 1.0)
+
+
+func _notices(heroes: Array[Fighter]) -> bool:
+	var sight: float = float(about.get("sight", SIGHT))
+	for foe: Foe in foes:
+		if not foe.alive():
+			continue
+		if foe.health < foe.most_health or foe.state in [Fighter.Kind.HURT, Fighter.Kind.BROKEN, Fighter.Kind.HELD]:
+			return true
+		for hero: Fighter in heroes:
+			var way: Vector3 = hero.position - foe.position
+			var far: float = sight * (1.0 if way.dot(foe.facing()) > 0.0 else BEHIND)
+			if hero.alive() and way.length() < far and Fighter.land.clear(Fighter.flat(foe.position), Fighter.flat(hero.position), foe.position.y):
+				return true
+	return false
+
+
+static func _near(heroes: Array[Fighter], there: Vector3, reach: float) -> bool:
+	return heroes.any(func(hero: Fighter) -> bool: return hero.alive() and hero.position.distance_to(there) < reach)
+
+
+## Each walks to some place on its ground, stands there for a while, and goes on.
+func _stroll(delta: float) -> void:
+	for foe: Foe in foes:
+		if not foe.alive() or foe.state != Fighter.Kind.FREE:
+			continue
+		_pause[foe] = _pause.get(foe, _rng.randf_range(0.0, 3.0)) - delta
+		foe.wish = Vector3.ZERO
+		if _pause[foe] > 0.0:
+			continue
+		if not _goals.has(foe):
+			_goals[foe] = Fighter.land.footing(Fighter.flat(spot + Vector3(_rng.randf() * roam, 0, 0).rotated(Vector3.UP, _rng.randf() * TAU)), spot.y + 0.6)
+		if _walk(foe, _goals[foe], STROLL) or _pause[foe] < -5.0:
+			_goals.erase(foe)
+			_pause[foe] = _rng.randf_range(1.5, 4.5)
+
+
+## True when it is there.
+func _walk(foe: Foe, goal: Vector3, pace: float) -> bool:
+	var way: Vector3 = goal - foe.position
+	way.y = 0.0
+	foe.look = Vector3.ZERO
+	foe.wish = foe.mind.around(way.normalized()) * pace if way.length() > 0.4 else Vector3.ZERO
+	return way.length() <= 0.4
+
+
+## Back on its own ground it recovers. Who finds no way is there once nobody looks.
+func _is_home(leads: bool, heroes: Array[Fighter]) -> bool:
+	if not leads:
+		return since > 8.0
+	var there: bool = true
+	for foe: Foe in foes:
+		if foe.alive() and foe.state == Fighter.Kind.FREE and not _walk(foe, foe.home, 0.8):
+			if since > 10.0 and not _near(heroes, foe.position, 13.0):
+				foe.position = foe.home
+			there = false
+	if there:
+		for foe: Foe in foes:
+			if foe.alive():
+				foe.health = foe.most_health
+				foe.posture.value = 0.0
+	return there
