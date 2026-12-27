@@ -6,7 +6,7 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser, PC and Android.
 
 [Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`). Make a hero, press C, and set out: seven rooms, a choice of doors after each, and a duel at the end.
 
-The build server only builds the browser version for now. `tools/package.sh` makes the Windows and Android downloads on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
+The build server only builds the browser version, and only from `main`. Windows and Android are built on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
 A hero moves between them with C, **Save**: as a file, or as text to paste.
 
 The browser version can be installed: press **Install** on the title screen (on an iPhone: Share, then Add to Home Screen). It then has its own icon and opens without a connection, except for playing together. A new version is fetched in the background and starts at the title screen, or the next time you open the game. Heroes belong to the browser that you installed it from.
@@ -29,6 +29,24 @@ The browser version can be installed: press **Install** on the title screen (on 
 Keys and controller buttons can be changed in the settings. On a phone, buttons appear on the screen: a stick to run, 攻 attack, 强 strong attack, 绝 ultimate, 闪 dash, 换 swap, and 轻 to hold and draw towards where you want to land.
 
 The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
+
+## Branches
+
+Every change goes to `test` first, where the build server runs the tests. When it has been played there, a pull request brings it to `main`, and that builds and publishes the website.
+
+## Building the Windows game yourself
+
+Once: in Godot 4.8, **Editor > Manage Export Templates > Download and Install**. The templates must be of the same version as the editor. Then, in the project folder:
+
+```powershell
+git switch test
+git pull
+mkdir -Force build/windows
+godot --headless --import
+godot --headless --export-release Windows build/windows/Wuxia.exe
+```
+
+Or in the editor: **Project > Export > Windows > Export Project**. Keep the `.dll` that appears beside `Wuxia.exe`; it is for direct lines between friends. The options of the commands below work here too: `Wuxia.exe -- scene=arena tier=3`. The exe and `godot --path .` share the same saves and settings.
 
 ## Playing together
 

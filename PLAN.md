@@ -161,7 +161,7 @@ Rules may only act at five moments: form start, hit landed, hit taken, dash or a
 
 ## Implementation milestones
 
-Work on one milestone per branch. Merge it only when its automatic tests pass, the browser build works and you have checked the **Done when** line yourself.
+All work goes to the branch `test`. A pull request brings it to `main`, which publishes the website. Merge only when its automatic tests pass, the browser build works and you have checked the **Done when** line yourself.
 
 ### Milestone 0: browser proof
 

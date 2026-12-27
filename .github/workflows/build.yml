@@ -1,8 +1,10 @@
 name: Build
 
+# Pushes to test run the tests, and a pull request from there to main shows their result.
+# Only main builds and publishes the website.
 on:
   push:
-  pull_request:
+    branches: [main, test]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,7 @@ jobs:
       - run: tools/coop_test.sh
 
   web:
+    if: github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -71,7 +74,7 @@ jobs:
 
   # Publishes every push to main. Does nothing until Settings > Pages is set to "GitHub Actions".
   pages:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     needs: web
     runs-on: ubuntu-24.04
     permissions:
