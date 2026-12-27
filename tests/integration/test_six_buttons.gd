@@ -191,3 +191,42 @@ func test_every_style_has_its_own_arts_at_every_tier() -> void:
 		var last: Array = range(4).map(func(tier: int) -> String: return Kit.ultimate(style, tier))
 		for one: String in last:
 			assert_eq(last.count(one), 1, "each tier has its own ultimate")
+
+
+func test_holding_the_attack_goes_on_with_the_chain() -> void:
+	var begun: Array[String] = []
+	hero.acted.connect(func(_kind: String, id: String, _dash: float) -> void: begun.append(id))
+	arena.auto_play = false
+	Settings.touch_light = true
+	arena.act("light")
+	var hold: Callable = func(seconds: float) -> void:
+		for i: int in roundi(seconds / STEP):
+			arena._keep_striking(STEP)
+			_run(STEP)
+	hold.call(2.5)
+	assert_gt(begun.size(), 3, "one press, many blows")
+	assert_eq(Array(begun).slice(0, 3), Kit.chain(hero.style(), 0).slice(0, 3), "in the order of the chain")
+	hero.press("dodge", arena.now)
+	hold.call(0.5)
+	assert_has(begun, "", "a dash goes first")
+	Settings.touch_light = false
+	hold.call(1.5)
+	var many: int = begun.size()
+	hold.call(1.0)
+	assert_eq(begun.size(), many, "letting go ends it")
+
+
+func test_a_short_press_is_one_blow() -> void:
+	var begun: Array[String] = []
+	hero.acted.connect(func(_kind: String, id: String, _dash: float) -> void: begun.append(id))
+	arena.auto_play = false
+	Settings.touch_light = true
+	arena.act("light")
+	for i: int in 8:
+		arena._keep_striking(STEP)
+		_run(STEP)
+	Settings.touch_light = false
+	for i: int in 90:
+		arena._keep_striking(STEP)
+		_run(STEP)
+	assert_eq(begun.size(), 1)

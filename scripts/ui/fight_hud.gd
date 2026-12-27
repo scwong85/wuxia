@@ -308,10 +308,10 @@ func _draw_bars() -> void:
 			_bars.draw_arc(at - Vector2(0, 22), 7.0 + 22.0 * left, 0, TAU, 32, ink, 3.0, true)
 
 
-## The bar of a boss lies at the bottom of the screen, with a mark where its next phase begins.
+## The bar of a boss lies at the top of the screen, away from 强 and 绝, with a mark where its next phase begins.
 func _draw_boss(foe: Foe) -> void:
 	var wide: float = minf(_bars.size.x * 0.5, 620.0)
-	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, 108.0 if Settings.on_touch else _bars.size.y - 62.0)
+	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, 108.0 if Settings.on_touch else 76.0)
 	_words(at + Vector2(wide * 0.5, -12), "%s  %s" % [foe.title(), foe.about["english"]], 22)
 	_bar(at, Vector2(wide, 12), foe.health / foe.most_health, PaperTheme.INK)
 	for phase: Dictionary in foe.about.get("phases", []):

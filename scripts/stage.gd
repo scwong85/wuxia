@@ -7,6 +7,7 @@ extends Node3D
 ## room=123456 joins a party, host=1 opens one, players=4 waits for that many before the seconds count. inner=chiyao, tier=0..3,
 ## style1=caiyun and style2=... choose the build. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
 
+const HOLD: float = 0.25  ## seconds after which a press of the attack counts as held
 const LOOKS: PackedStringArray = ["Hero", "Lady", "Monk"]
 
 var hero: Fighter
@@ -32,6 +33,7 @@ var now: float = 0.0
 var ready_to_play: bool = false
 var auto_play: bool = false
 var counts: Dictionary[String, int] = {"hits": 0, "parries": 0, "breaks": 0, "finishers": 0}
+var _striking: float = 0.0  ## seconds that the attack button has been down
 var last_blow: Dictionary = {}  ## the move that hit the hero last
 var stats: FrameStats = FrameStats.new(100000)
 var seconds: float = -1.0
@@ -395,6 +397,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func act(action: String) -> void:
 	if ready_to_play and not auto_play:
 		hero.press(action, now)
+		if action == "light":
+			_striking = 0.001
 
 
 func _notification(what: int) -> void:
@@ -415,6 +419,7 @@ func _process(delta: float) -> void:
 		hero.wish = Vector3(stick.x, 0, stick.y)
 		hero.aim = _aim()
 		_aim_leap(delta)
+		_keep_striking(delta)
 	# The hero goes first, so a parry pressed now meets a blow that lands in this frame.
 	hero.advance(delta, now, camera.basis.z)
 	for ally: Ally in shared.allies.values():
@@ -495,6 +500,18 @@ func _keep_apart() -> void:
 					b.position += way * close * 0.7
 				if a.mine:
 					a.position -= way * close * (0.3 if b.mine else 0.7)
+
+
+## A press that stays down goes on with the chain. It counts from the press, so a click on a panel never starts it.
+func _keep_striking(delta: float) -> void:
+	if _striking <= 0.0:
+		return
+	if not Settings.light_held() or hud.covered or hud.screen_open():
+		_striking = 0.0
+		return
+	_striking += delta
+	if _striking > HOLD and _leap_held == 0.0:
+		hero.keep_striking(now)
 
 
 ## Holding the button shows where the leap will end; letting go leaps. Held against a wall, the hero runs up it.

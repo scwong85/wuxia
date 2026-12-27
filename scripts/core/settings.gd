@@ -39,6 +39,7 @@ var pad: Dictionary[String, int] = {}
 ## What the fingers do, written by TouchControls.
 var touch_stick: Vector2 = Vector2.ZERO
 var touch_leap: bool = false
+var touch_light: bool = false
 var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
 var _triggers: Vector2 = Vector2.ZERO  ## how far LT and RT are down
 var _start: Dictionary[String, String] = StartOptions.all()
@@ -94,6 +95,7 @@ func _use(with_pad: bool, with_touch: bool = false) -> void:
 	if touch_before != on_touch:
 		touch_stick = Vector2.ZERO
 		touch_leap = false
+		touch_light = false
 		apply()
 	device_changed.emit()
 
@@ -142,9 +144,21 @@ static func code_of(event: InputEvent) -> int:
 func leap_held() -> bool:
 	if _is_typing() or in_menu:
 		return false
-	var code: int = keys["leap"]
+	return touch_leap or _is_down("leap")
+
+
+## True while a button for the attack is down.
+func light_held() -> bool:
+	if _is_typing() or in_menu:
+		return false
+	return touch_light or _is_down("light") or SECOND.keys().any(func(code: int) -> bool:
+		return SECOND[code] == "light" and keys.find_key(code) == null and Input.is_physical_key_pressed(code as Key))
+
+
+func _is_down(action: String) -> bool:
+	var code: int = keys[action]
 	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton)
-	return down or touch_leap or Input.is_joy_button_pressed(0, pad["leap"] as JoyButton)
+	return down or Input.is_joy_button_pressed(0, pad[action] as JoyButton)
 
 
 func stick() -> Vector2:

@@ -14,7 +14,7 @@ The browser version can be installed: press **Install** on the title screen (on 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Run / aim | WASD / mouse | Left stick / right stick |
-| Attack 攻, and finisher on a broken enemy (破) | Left click or J | X |
+| Attack 攻 (hold it to go on with the chain), and finisher on a broken enemy (破) | Left click or J | X |
 | Strong attack 强, and the answer after a perfect dash | Right click or K | Y |
 | Ultimate 绝 | Q or L | LT + RT |
 | Dash 闪; perfect just before a blow lands | Space | B |

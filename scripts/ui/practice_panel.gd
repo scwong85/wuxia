@@ -232,7 +232,7 @@ func _list_forms() -> void:
 
 func _list_arts(style: Dictionary) -> void:
 	var tier: int = _arena.hero.tier()
-	_entry("Attack", Settings.label("light"), "%d blows. Hits bring 强 and 绝 back sooner." % Kit.chain(style, tier).size(), Kit.chain(style, tier)[0])
+	_entry("Attack", Settings.label("light"), "%d blows. Hold it, and they follow each other. Hits bring 强 and 绝 back sooner." % Kit.chain(style, tier).size(), Kit.chain(style, tier)[0])
 	for one: Array in [["plain", "Strong attack.", 0], ["dash", "Strong attack right after a dash.", 1], ["counter", "Strong attack after a perfect dash. It leaps at whoever struck.", 0]]:
 		var ids: Array = Kit.strong(style, tier, one[0])
 		if ids.is_empty():

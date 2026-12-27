@@ -412,6 +412,10 @@ More martial arts are planned here as well. Tried so far:
 - 双龙出海, twin ink dragons, as another last form for 扫叶棍法. They leave the staff, part, hunt through everybody within 16 m and climb back around the hero. It is the staff's ultimate at the top tier, and one dragon the tier below (`move=saoye.dragons` lets it loose once in the Training ground). The move is `saoye.dragons`; its shape `spirits` names the creature, how many there are and how fast they fly, so another art can let loose another creature built in `art/blender/build_spirits.py`. The 内功 gives the colour.
 - A simpler battle with six buttons: tried in the Training ground, approved, and since version 0.10 the only battle system. See "Six buttons" and "Perfect dash" below. It replaced the parry, the five form buttons and the 真气 cost of forms, which the notes of milestones 1 to 9 above still describe. Saves carry over: practice counts as before, and equipment that made forms cheaper or the parry easier now shortens waits and widens the perfect dash. Teachers sell lessons in place of forms. The strengths are first guesses, checked with a bot against the old system.
 
+### Interface revamp (later)
+
+Wishes for the interface are collected in [docs/interface-revamp.md](docs/interface-revamp.md). Nothing there is being built yet.
+
 ## Design reference
 
 The sections below define the content and rules that the milestones build.

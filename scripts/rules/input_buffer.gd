@@ -23,5 +23,9 @@ func take(now: float, allowed: Callable) -> String:
 	return ""
 
 
+func is_empty() -> bool:
+	return _presses.is_empty()
+
+
 func clear() -> void:
 	_presses.clear()

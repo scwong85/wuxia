@@ -208,9 +208,19 @@ func press(action: String, now: float) -> void:
 	buffer.press(action, now)
 
 
+## The attack button stays down: the next blow of the chain comes as soon as it can. Any other press goes first, and in the
+## air every blow wants a press of its own.
+func keep_striking(now: float) -> void:
+	if buffer.is_empty() and leap == null and not climbing and _allows("light"):
+		buffer.press("light", now)
+
+
+func _allows(wanted: String) -> bool:
+	return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted) or _may_break_off(wanted)
+
+
 func _act(now: float) -> void:
-	var action: String = buffer.take(now, func(wanted: String) -> bool:
-		return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted) or _may_break_off(wanted))
+	var action: String = buffer.take(now, _allows)
 	match action:
 		"":
 			return
