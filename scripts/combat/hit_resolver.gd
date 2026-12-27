@@ -36,6 +36,8 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	if move.has("hold"):
 		power.hold = Power.Hold[str(move["hold"]["by"]).to_upper()]
 		power.hold_ms = float(move["hold"]["ms"])
+	if target.state == Fighter.Kind.HELD:
+		power.damage *= float(move.get("airBonus" if target.hold == Power.Hold.AIR else "heldBonus", 1.0))
 	if attacker.art != null:
 		attacker.art.hit_landing(target, move, power)
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)

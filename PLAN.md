@@ -326,14 +326,24 @@ Decided while building:
 
 ### Milestone 8: schools and full progression
 
-- [ ] Five schools: 拜师, 贡献, teachers and trial dungeons
-- [ ] Rival locks, leaving a school and 偷学
-- [ ] Breakthroughs for higher mastery tiers
-- [ ] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
-- [ ] Cliff monastery theme and a second boss
-- [ ] Balance report for every style with every 内功
+- [x] Five schools: 拜师, 贡献, teachers and trial dungeons
+- [x] Rival locks, leaving a school and 偷学
+- [x] Breakthroughs for higher mastery tiers
+- [x] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
+- [x] Cliff monastery theme and a second boss
+- [x] Balance report for every style with every 内功
 
 **Done when:** two players reach clearly different builds after the same number of runs.
+
+Decided while building:
+
+- The masters of all five schools stand in the village. Go near one and press C.
+- A trial is two rooms and a duel with the school's master, who fights with that school's own style. Each win is worth one breakthrough in an art of that school.
+- A teacher also shows forms early for 贡献, and pages can be bought for silver, so nobody waits for luck.
+- 踏浪腿 throws enemies into the air, where some kicks do more; 牵丝针 ties them up, and 收线 pulls 2.4 times as hard on whoever is tied.
+- The fan's 开扇 waits for a blow or an arrow and answers it by itself.
+- 流岚诀 was ahead of the other 内功 for every style, so its afterimage is weaker now. 朔风刀法 was too strong and 扫叶棍法 too weak at first.
+- The bot wins four journeys in a row with each school it was given, and after four the heroes share neither style nor 内功. It attacks without a pause, so a person needs longer than its two to three minutes.
 
 ### Milestone 9: PC and Android
 

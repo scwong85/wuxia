@@ -379,6 +379,8 @@ func start(id: String, heading: Vector3, dash: float) -> void:
 func _enter(next: Kind) -> void:
 	state = next
 	state_ms = 0.0
+	if next != Kind.HELD:
+		skeleton.position.y = 0.0
 	if climbing:
 		climbing = false
 		rotation.x = 0.0
@@ -444,6 +446,8 @@ func _live(own: float, delta: float, now: float, view: Vector3) -> void:
 			if state_ms >= FightState.BROKEN_MS:
 				_rest()
 		Kind.HELD:
+			if hold == Power.Hold.AIR:
+				skeleton.position.y = sin(clampf(state_ms / _hold_ms, 0.0, 1.0) * PI) * 1.25
 			if state_ms >= _hold_ms:
 				_rest()
 			fade_flash(own)
@@ -794,6 +798,9 @@ func be_held(by: Power.Hold, ms: float) -> void:
 	_enter(Kind.HELD)
 	if by == Power.Hold.FROST:
 		chill = 0.0
+	elif by == Power.Hold.AIR:
+		play("stagger", 0.0, 1.0, 0.05)
+		player.advance(0.05)
 	acted.emit("held", str(int(by)), ms)
 
 

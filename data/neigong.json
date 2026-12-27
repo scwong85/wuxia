@@ -92,9 +92,9 @@
 		"ink": "#6fb98a",
 		"spread": "wind",
 		"about": "You can move on earlier, and an afterimage repeats part of each hit.",
-		"modify": { "speed": 1.04, "cancelEarlyMs": 60, "knockback": 0.8 },
+		"modify": { "speed": 1.04, "cancelEarlyMs": 45, "knockback": 0.8 },
 		"rule": "afterimage",
-		"tiers": [{ "echo": 0.18 }, { "echo": 0.22 }, { "echo": 0.27 }, { "echo": 0.34 }],
+		"tiers": [{ "echo": 0.14 }, { "echo": 0.17 }, { "echo": 0.21 }, { "echo": 0.26 }],
 		"passive": { "leapCost": -0.2 },
 		"passiveText": "轻功 costs 20% less 真气",
 		"moves": {

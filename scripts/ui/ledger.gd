@@ -74,6 +74,8 @@ func _way(hero: HeroRecord) -> void:
 		return
 	for id: String in StyleData.dungeons():
 		var about: Dictionary = StyleData.dungeons()[id]
+		if about.has("school"):
+			continue  # on the page of the schools
 		var card: VBoxContainer = slip(rows, 0.7)
 		words(card, "%s  %s" % [about["name"], about["english"]], 26)
 		words(card, about["about"], 18)
@@ -135,9 +137,9 @@ func _art_card(hero: HeroRecord, id: String) -> VBoxContainer:
 				_changed(), not here and _game.may_change() and (place < hero.hands.size() or not hero.hands.has(id)))
 	if hero.ripe(id):
 		var ways: HBoxContainer = row(card)
-		words(ways, "Practice alone leads no further: 突破 needs a 秘籍 page of this art (you have %d) or its teacher." % hero.pages.get(id, 0), 18, 1.0, PaperTheme.SEAL)
+		words(ways, "Practice alone leads no further: 突破 needs a 秘籍 page of this art (you have %d), its teacher, or a trial won." % hero.pages.get(id, 0), 18, 1.0, PaperTheme.SEAL)
 		for way: String in hero.ways_to_break(id):
-			button(ways, "突破 with a page" if way == "page" else "突破 with the teacher", func() -> void:
+			button(ways, {"page": "突破 with a page", "teacher": "突破 with the teacher", "trial": "突破 from the trial"}[way], func() -> void:
 				hero.break_through(id, way)
 				_game.hud.announce("突破", art_name(id))
 				_changed())
@@ -196,8 +198,78 @@ func _schools(hero: HeroRecord) -> void:
 		_school_body(hero, id, school, card)
 
 
-func _school_body(hero: HeroRecord, id: String, _school: Dictionary, card: VBoxContainer) -> void:
-	words(card, "You belong here." if hero.is_member(id) else "", 18)
+func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxContainer) -> void:
+	var home: bool = not _game.in_run()
+	if not hero.is_member(id):
+		words(card, "%s   ·   %s" % [art_name(school["inner"]), "   ·   ".join(PackedStringArray(school["styles"].map(art_name)))], 17, 0.75)
+		var rival: String = hero.rival_in_the_way(id)
+		if rival != "":
+			words(card, "Closed to you while you belong to %s. Leave it first." % StyleData.schools()[rival]["name"], 18, 1.0, PaperTheme.SEAL)
+		else:
+			button(card, "拜师: join %s" % school["name"], _ask_to_join.bind(id), home)
+		return
+	for style: String in school["styles"]:
+		var line: HBoxContainer = row(card)
+		if hero.art(style).is_empty():
+			words(line, "%s   ·   %s" % [art_name(style), StyleData.load_style(style)["about"]], 18)
+			button(line, "Learn for 贡献 %d" % HeroRecord.STYLE_STANDING, func() -> void:
+				hero.be_taught(style)
+				_changed(), home and hero.can_be_taught(style))
+		else:
+			var known: int = hero.forms_known(style)
+			words(line, "%s   ·   %d of 5 forms" % [art_name(style), known], 18)
+			if known < 5:
+				button(line, "Be shown the next form for 贡献 %d" % (HeroRecord.FORM_STANDING * known), func() -> void:
+					hero.be_shown(style)
+					_changed(), home and hero.can_be_shown(style))
+	var pages: HBoxContainer = row(card, 8)
+	words(pages, "秘籍 pages for %d silver" % HeroRecord.PAGE_PRICE, 18)
+	for art: String in [school["inner"]] + school["styles"]:
+		button(pages, (StyleData.inner(art) if StyleData.inners().has(art) else StyleData.load_style(art))["name"], func() -> void:
+			hero.buy_page(art)
+			_changed(), home and hero.silver >= HeroRecord.PAGE_PRICE)
+	var duel: HBoxContainer = row(card, 8)
+	words(duel, "试炼: win a duel with %s for one 突破%s" % [school["master"]["name"], " (won and unused: %d)" % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
+	var won: int = hero.runs.get("trial_" + id, 0)
+	for tier: int in range(1, 6):
+		button(duel, str(tier) + (" 胜" if tier <= won else ""), func() -> void:
+			close()
+			_game.set_out("trial_" + id, tier), home and _game.shared.keeps() and tier <= won + 1)
+	button(card, "Leave the school", _ask_to_leave.bind(id), home)
+
+
+## Says which door closes before anybody walks through the other one.
+func _ask_to_join(id: String) -> void:
+	var school: Dictionary = StyleData.schools()[id]
+	clear()
+	words(rows, "拜师: %s" % school["name"], 34, 1.0, Color(str(school["ink"])))
+	words(rows, "%s will teach you %s and %s." % [school["master"]["name"], art_name(school["inner"]), art_name(school["styles"][0])], 21)
+	if school["rival"] != "":
+		words(rows, "%s closes to you for as long as you stay." % StyleData.schools()[school["rival"]]["name"], 21, 1.0, PaperTheme.SEAL)
+	else:
+		words(rows, "This school has no rival. No other door closes.", 21)
+	var both: HBoxContainer = row(rows)
+	button(both, "Not now", refresh)
+	button(both, "Become a pupil", func() -> void:
+		_game.record.join(id)
+		_game.hud.announce("拜师", school["name"])
+		_changed())
+	focus_first()
+
+
+func _ask_to_leave(id: String) -> void:
+	var school: Dictionary = StyleData.schools()[id]
+	clear()
+	words(rows, "Leave %s?" % school["name"], 34, 1.0, PaperTheme.SEAL)
+	words(rows, "You keep what you have learned, but it grows at half speed. Your 贡献 of %d is lost, and the trial closes." % _game.record.standing(id), 21)
+	if school["rival"] != "":
+		words(rows, "%s would then take you." % StyleData.schools()[school["rival"]]["name"], 21)
+	var both: HBoxContainer = row(rows)
+	button(both, "Stay", refresh)
+	button(both, "Leave", func() -> void:
+		_game.record.leave(id)
+		_changed())
+	focus_first()
 
 
 # --- Save

@@ -3,7 +3,8 @@ extends Stage
 ## The game itself: a village as home, and runs through chains of rooms. Its plan is {} at home, and on the road
 ## {dungeon, seed, tier, players, past: [room, room, ...]}. Everybody keeps their own hero and finds their own things.
 ##
-## For tests: auto=1 plays a new hero of school=qingyan through dungeon=bamboo with seed=7 and tier=1, and prints RUN_RESULT.
+## For tests: auto=1 plays a new hero of school=qingyan (with xp=0) through dungeon=bamboo with seed=7 and tier=1, and prints RUN_RESULT.
+## runs=4 goes on with the same hero, home=1 stays in the village.
 
 const HOME: String = "village"
 const CLEARED: int = 90  ## the tide once a room is done
@@ -23,10 +24,13 @@ var _at_door: float = 0.0
 var _offers: Array[Callable] = []  ## finds still to be shown
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _log: Array[String] = []
+var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
+var _again: int = 0  ## runs that the bot still has to do
 
 
 func _furnish() -> void:
 	set_place(StyleData.place(HOME))
+	_place_teachers()
 	hero.position = start_place()
 	hero.rises = false
 	hero.visible = false
@@ -36,6 +40,7 @@ func _furnish() -> void:
 
 func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "0.8"))
+	_again = int(options.get("runs", "1")) - 1
 	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), Ledger.new(self), TitlePanel.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
@@ -52,7 +57,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		var made: HeroRecord = HeroRecord.begin("Bot", 0, options.get("school", "qingyan"))
 		made.xp = float(options.get("xp", "0"))
 		_on_chosen(0, made)
-		if options.get("room", "") == "":
+		if options.get("home", "0") == "0" and options.get("room", "") == "":
 			set_out(options.get("dungeon", "bamboo"), int(options.get("tier", "1")), int(options.get("seed", "7")))
 	else:
 		title.show_heroes()
@@ -96,6 +101,29 @@ func wear_record() -> void:
 func save() -> void:
 	if slot > 0:
 		Saves.store(slot, record)
+
+
+## The masters stand in the village and wait for pupils.
+func _place_teachers() -> void:
+	_teachers.clear()
+	var spots: Dictionary = StyleData.place(HOME).get("teachers", {})
+	for id: String in spots:
+		var about: Dictionary = StyleData.enemies()["master_" + id]
+		var one: Person = Person.new(about["body"])
+		scenery.add_child(one)
+		one.wield(StyleData.load_style(about["style"]).get("weapon", {}).get("model", ""))
+		one.position = Vector3(spots[id][0], 0, spots[id][1])
+		one.rotation.y = deg_to_rad(spots[id][2])
+		one.play(StyleData.load_style(about["style"])["stance"])
+		_teachers[id] = one
+
+
+## The master that the hero stands before, or "".
+func teacher_near() -> String:
+	for id: String in _teachers:
+		if _teachers[id].position.distance_to(hero.position) < 2.4:
+			return id
+	return ""
 
 
 func leave_hero() -> void:
@@ -159,6 +187,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	tide = 0
 	fight = null
 	doors.clear()
+	_teachers.clear()  # they go with the scenery
 	_at_door = 0.0
 	if _banner != null:
 		_banner.hide()
@@ -166,6 +195,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 		ledger.close()
 	if not in_run():
 		set_place(StyleData.place(HOME))
+		_place_teachers()
 		_arrive(1.0)
 		if record != null:
 			save()
@@ -310,6 +340,9 @@ func _won() -> void:
 		record.runs[plan["dungeon"]] = maxi(record.runs.get(plan["dungeon"], 0), tier)
 		record.earn_standing(HeroRecord.school_of(record.inner), 20 + tier * 5)
 		record.silver += 40 * tier
+		if dungeon().has("school") and record.is_member(dungeon()["school"]):
+			record.win_trial(dungeon()["school"])
+			hud.toast("试炼: one 突破 in an art of %s." % StyleData.schools()[dungeon()["school"]]["name"], PaperTheme.SEAL)
 		_reward("gear", 0.55)
 		_reward("page", 0.0)
 	save()
@@ -324,6 +357,12 @@ func _lost() -> void:
 
 func _over(won: bool) -> void:
 	_print_result(won)
+	if auto_play and _again > 0 and shared.keeps():
+		_again -= 1
+		_log.clear()
+		_bot_learns()
+		set_out.call_deferred(plan["dungeon"], plan["tier"], int(plan["seed"]) + 1)
+		return
 	var choices: Dictionary[String, Callable] = {}
 	if shared.keeps():
 		choices["Go home"] = go_home
@@ -479,7 +518,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if ledger.visible:
 			ledger.close()
 		elif not title.visible:
-			ledger.open("arts" if in_run() else "way")
+			ledger.open("arts" if in_run() else ("schools" if teacher_near() != "" else "way"))
 		return
 	if ledger != null and (ledger.visible or title.visible or choice.open()):
 		return
@@ -487,6 +526,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	for id: String in _teachers:
+		_teachers[id].tick(delta)
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or title.visible
 		hud.covered = busy
@@ -497,6 +538,11 @@ func _process(delta: float) -> void:
 func signs() -> Array[Dictionary]:
 	var made: Array[Dictionary] = []
 	if not in_run():
+		for id: String in (_teachers if record != null else {} as Dictionary[String, Person]):
+			var far: float = _teachers[id].position.distance_to(hero.position)
+			if far < 9.0:
+				made.append({"at": _teachers[id].position + Vector3(0, 2.5, 0), "seal": str(StyleData.schools()[id]["name"]).left(1), "ink": Color(str(StyleData.schools()[id]["ink"])),
+					"text": StyleData.schools()[id]["master"]["name"] + ("" if far > 2.4 else ": press " + ("Start" if Settings.on_pad else "C"))})
 		return made
 	if tide >= CLEARED:
 		for i: int in doors.size():
@@ -524,6 +570,17 @@ func fill_menu(to: FightHud, corner: Node) -> void:
 
 
 # --- The bot
+
+## Between two runs it spends what it has, as a player would.
+func _bot_learns() -> void:
+	for id: String in record.schools:
+		for art: String in StyleData.schools()[id]["styles"]:
+			record.be_taught(art)
+	for id: String in Array(record.hands) + [record.inner]:
+		for way: String in record.ways_to_break(id):
+			record.break_through(id, way)
+	wear_record()
+
 
 func _lead_the_bot() -> void:
 	bot.errand = Vector3.INF

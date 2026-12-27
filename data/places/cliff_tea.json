@@ -1,0 +1,43 @@
+{
+	"name": "云海茶寮",
+	"english": "Tea above the Clouds",
+	"half": [13, 10.5],
+	"start": [0, 8],
+	"doors": [[-5.5, -8.6], [5.5, -8.6]],
+	"solids": [
+		{ "kind": "deck", "at": [0, -1.4], "size": [7, 5], "top": 0.45 },
+		{ "kind": "house", "at": [0, -3.4], "size": [5.6, 3.2], "top": 2.8, "ridge": 3.9 },
+		{
+			"kind": "pine",
+			"at": [-8.6, -1],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [-8.6, -1],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		}
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Jar", "at": [2.7, 0.4], "height": 0.45 },
+		{ "kind": "Jar", "at": [3.1, -0.2], "height": 0.45 },
+		{ "kind": "Lantern", "at": [-3.9, 1.6] },
+		{ "kind": "Lantern", "at": [3.9, 1.6], "turn": 180 }
+	],
+	"plants": [
+		{ "kind": "Rock", "at": [0, 0], "size": [23, 19], "count": 3 },
+		{ "kind": "Grass", "at": [0, 0], "size": [23, 19], "count": 52 }
+	],
+	"spots": [],
+	"abyss": true,
+	"floors": [{ "at": [0, 0], "size": [23, 19] }],
+	"goal": [0, 0.3]
+}

@@ -50,7 +50,7 @@ Options go after `?` in the browser, or after `--` on the command line:
 - `scene=arena&auto=1&attack=1&seconds=20` lets the arena fight by itself and prints what happened.
 - `scene=village` opens the 轻功 village; with `auto=1` the hero crosses it alone.
 - `scene=trial&fight=raid` starts one fight from `data/encounters.json`.
-- `auto=1&dungeon=bamboo&seed=7` makes a new hero and lets it play a whole run.
+- `auto=1&dungeon=bamboo&seed=7` makes a new hero and lets it play a whole run. `dungeon=cliff` or `trial_qingyan`, `school=`, `tier=` and `runs=4` go with it.
 - `scene=proof&count=30&test=20` opens the speed test from milestone 0.
 
 ## Where things are

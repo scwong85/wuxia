@@ -32,7 +32,7 @@ const page = await browser.newPage(flag('phone')
 	? { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } : { viewport: { width: Number(option('width', 1280)), height: Math.round(Number(option('width', 1280)) * 9 / 16) } });
 const errors = [];
 const scene = option('scene', 'arena');
-const word = scene.toUpperCase();
+const word = scene === 'proof' ? 'PROOF' : 'ARENA';
 let result, ready;
 page.on('pageerror', (error) => errors.push(String(error)));
 page.on('console', (message) => {

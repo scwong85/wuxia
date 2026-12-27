@@ -529,6 +529,214 @@ def body_clips(rig, ready):
                                  (1900, kneel(31, 44), "EASE"), (2700, kneel(26, 38), "EASE")])
 
 
+def wind_clips(rig, ready):
+    """朔风刀法: one hand on the sabre, always going forward, always turning."""
+    k = lambda **a: key(rig, ready, **a)
+    palm = ((-0.55, 0.55, 0.05), (0.05, 0.75, 0.65))
+    base = dict(hips=(0, 0.02, 0.76), yaw=-30, lean=12, right=((0.70, -0.35, -0.35), (0.35, -0.30, 0.75)), blade=(-0.10, -0.85, 0.45), left=palm,
+                fr=(0.17, -0.32), fl=(-0.11, 0.36), toes=(-50, 0), heels=(12, 0))
+    idle = k(**base)
+    calm = k(**{**base, "hips": (0, 0.02, 0.745), "yaw": -33})
+    write_action(rig, "wind_idle", [(0, idle, "EASE"), (650, calm, "EASE"), (1300, idle, "EASE")])
+    s = lambda azimuth, height=0.0, **a: swing(k, azimuth, height, **{**dict(low=0.70, lean=14, ahead=0.08), **a})
+    back = dict(fr=(0.12, -0.40, 0.14), fl=(-0.13, 0.44), toes=(-25, 0), heels=(24, 0))
+    write_action(rig, "wind_cut", [(0, idle, "EASE"), (60, s(125, 0.55, lag=20), "SNAP"), (100, s(15, 0.1, ahead=0.12), "SNAP"), (145, s(-95, -0.35, ahead=0.14, low=0.66), "EASE"),
+                                   (230, s(-110, -0.35, ahead=0.12, low=0.67), "EASE"), (500, idle, "EASE")])
+    write_action(rig, "wind_back", [(0, idle, "EASE"), (55, s(-110, -0.3, feet=back), "SNAP"), (95, s(0, 0.05, lag=-15, feet=back, ahead=0.12), "SNAP"),
+                                    (140, s(108, 0.40, feet=back, ahead=0.14), "EASE"), (230, s(118, 0.45, feet=back, ahead=0.12), "EASE"), (500, idle, "EASE")])
+    narrow = dict(fr=(0.15, 0.10), fl=(-0.15, -0.10), toes=(-10, 15), heels=(14, 24))
+
+    def whirl(start, turns, every=38, height=lambda i: 0.0, low=0.74):
+        return [(start + i * every, s(92, height(i), lag=28, spin=i * 72, feet=narrow, low=low, lean=10), "SNAP") for i in range(1, turns * 5 + 1)]
+    write_action(rig, "wind_turn", [(0, idle, "EASE"), (50, s(110, 0.1, lag=20), "SNAP"), *whirl(50, 1), (290, s(-70, 0.15, spin=360, low=0.68), "EASE"),
+                                    (380, s(-90, 0.2, spin=360, low=0.68), "EASE"), (640, k(**{**base, "spin": 360}), "EASE")])
+    three = [(0, idle, "EASE")]
+    for i in range(3):
+        side = 1 if i % 2 == 0 else -1
+        feet = None if side > 0 else back
+        three += [(55 + i * 130, s(118 * side, 0.4, lag=20 * side, feet=feet), "SNAP"), (98 + i * 130, s(0, 0.05, feet=feet, ahead=0.12), "SNAP"),
+                  (135 + i * 130, s(-108 * side, -0.25, feet=feet, ahead=0.12), "SNAP")]
+    write_action(rig, "wind_rise", [*three, (500, s(-118, -0.25, low=0.66), "EASE"), (780, idle, "EASE")])
+    write_action(rig, "wind_roll", [(0, idle, "EASE"), (60, s(115, 0, lag=20), "SNAP"), *whirl(60, 3, 38, lambda i: 0.25 if i % 5 < 2 else -0.15, 0.68),
+                                    (680, s(-60, -0.2, spin=1080, low=0.62), "EASE"), (780, s(-80, -0.2, spin=1080, low=0.62), "EASE"), (1040, k(**{**base, "spin": 1080}), "EASE")])
+    crouch = dict(low=0.48, lean=24, feet=dict(fr=(0.20, 0.42), fl=(-0.18, -0.42, 0.14), toes=(0, 35), heels=(0, 28)))
+    write_action(rig, "wind_reap", [(0, idle, "EASE"), (95, s(128, -0.45, lag=20, **crouch), "SNAP"), (135, s(30, -0.42, **crouch), "SNAP"), (175, s(-60, -0.40, **crouch), "SNAP"),
+                                    (210, s(-120, -0.30, **crouch), "EASE"), (320, s(-125, -0.30, **crouch), "EASE"), (620, idle, "EASE")])
+    high = lambda spin: k(hips=(0, 0.06, 1.30), lean=20, right=((0.85, 0.2, 0.25), (0.9, 0.1, 0.2)), blade=(1, -0.1, 0.05), left=((-0.8, 0.2, 0.3), (-0.8, 0.3, 0.3)),
+                          fr=(0.14, 0.05, 0.80), fl=(-0.14, -0.35, 0.66), toes=(0, 0), heels=(40, 60), spin=spin)
+    land = s(-70, -0.45, spin=720, low=0.52, lean=30, feet=LUNGE)
+    write_action(rig, "wind_sand", [(0, idle, "EASE"), (100, s(120, -0.2, low=0.58), "EASE"), *[(150 + i * 38, high(i * 90), "SNAP") for i in range(8)], (460, land, "EASE"),
+                                    (600, land, "EASE"), (900, k(**{**base, "spin": 720}), "EASE")])
+    gather = s(125, 0.75, lag=30, low=0.60, lean=4)
+    snow = [(0, idle, "EASE"), (240, gather, "EASE"), (390, gather, "SNAP")]
+    snow += whirl(390, 5, 34, lambda i: 0.10 + 0.30 * math.sin(i * 0.7), 0.70)
+    write_action(rig, "wind_snow", [*snow, (1270, s(-75, -0.35, spin=1800, low=0.56, feet=LUNGE), "EASE"), (1480, s(-85, -0.35, spin=1800, low=0.56, feet=LUNGE), "EASE"),
+                                    (1750, k(**{**base, "spin": 1800}), "EASE")])
+
+
+def kick_clips(rig, plain):
+    """踏浪腿: the hands keep the balance, the feet do the work. Hips stay over the standing leg."""
+    guard_l, guard_r = ((-0.40, 0.65, -0.35), (0.15, 0.60, 0.75)), ((0.45, 0.20, -0.75), (0.05, 0.70, 0.60))
+    k = lambda **a: key(rig, plain, **{**dict(right=guard_r, left=guard_l), **a})
+    base = dict(hips=(0, -0.05, 0.86), yaw=-28, lean=0, fr=(0.13, -0.22), fl=(-0.06, 0.22, 0.13), toes=(-50, 0), heels=(0, 24))
+    idle = k(**base)
+    calm = k(**{**base, "hips": (0, -0.05, 0.84), "fl": (-0.06, 0.24, 0.11)})
+    write_action(rig, "kick_idle", [(0, idle, "EASE"), (550, calm, "EASE"), (1100, idle, "EASE")])
+    wide_l, wide_r = ((-0.85, 0.10, 0.15), (-0.75, 0.30, 0.45)), ((0.85, -0.20, 0.0), (0.75, 0.10, 0.45))
+
+    def kick(right=True, high=1.10, far=0.95, out=0.0, lean=-16, up=0.90, spin=0, yaw=None, ahead=0.02):
+        """One leg stretched towards (out, far) at that height; the other one stands."""
+        sign = 1 if right else -1
+        foot, stand = (0.04 * sign + out, far, high), (-0.06 * sign, 0.0)
+        return k(hips=(-0.04 * sign, ahead, up), yaw=(20 * sign if yaw is None else yaw), lean=lean, spin=spin, right=wide_r, left=wide_l,
+                 **(dict(fr=foot, fl=stand, toes=(0, 35), heels=(-50, 10)) if right else dict(fr=stand, fl=foot, toes=(-35, 0), heels=(10, -50))))
+
+    def chamber(right=True, spin=0, up=0.88):
+        sign = 1 if right else -1
+        foot, stand = (0.10 * sign, 0.26, 0.62), (-0.08 * sign, 0.0)
+        return k(hips=(-0.03 * sign, -0.02, up), yaw=8 * sign, lean=2, spin=spin, right=guard_r, left=guard_l,
+                 **(dict(fr=foot, fl=stand, toes=(0, 25), heels=(40, 0)) if right else dict(fr=stand, fl=foot, toes=(-25, 0), heels=(0, 40))))
+    write_action(rig, "kick_front", [(0, idle, "EASE"), (45, chamber(), "SNAP"), (85, kick(), "EASE"), (150, kick(), "EASE"), (240, chamber(), "EASE"), (420, idle, "EASE")])
+    write_action(rig, "kick_side", [(0, idle, "EASE"), (50, chamber(False), "SNAP"), (90, kick(False, 1.0, 1.0, lean=-24), "EASE"), (165, kick(False, 1.0, 1.0, lean=-24), "EASE"),
+                                    (260, chamber(False), "EASE"), (450, idle, "EASE")])
+
+    def round_kick(spin, high=1.15, up=0.90, right=True):
+        return kick(right, high, 0.90, lean=-10, up=up, spin=spin, yaw=0)
+    write_action(rig, "kick_round", [(0, idle, "EASE"), (55, chamber(True, -90), "SNAP"), (90, round_kick(-50), "SNAP"), (130, round_kick(20), "SNAP"), (170, round_kick(80), "EASE"),
+                                     (250, chamber(True, 110), "EASE"), (520, idle, "EASE")])
+    dip = k(hips=(0, -0.06, 0.64), lean=16, yaw=-10, fr=(0.13, -0.10), fl=(-0.12, 0.16), toes=(-20, 0), heels=(20, 0))
+    hop = k(hips=(0, 0.02, 1.24), yaw=16, lean=-26, right=wide_r, left=wide_l, fr=(0.05, 0.62, 1.82), fl=(-0.08, -0.05, 0.62), toes=(0, 0), heels=(-70, 50))
+    write_action(rig, "kick_touch", [(0, idle, "EASE"), (80, dip, "SNAP"), (125, kick(True, 1.0, 0.8, up=1.0), "SNAP"), (165, hop, "EASE"), (270, hop, "EASE"), (400, dip, "EASE"), (620, idle, "EASE")])
+    chase = [(0, idle, "EASE"), (55, chamber(), "SNAP")]
+    for i in range(3):
+        right = i % 2 == 0
+        chase += [(95 + i * 130, kick(right, 1.05 + 0.08 * i, 0.98, up=0.94, ahead=0.08), "EASE"), (135 + i * 130, kick(right, 1.05 + 0.08 * i, 0.98, up=0.94, ahead=0.08), "SNAP"),
+                  (178 + i * 130, chamber(not right), "SNAP")]
+    write_action(rig, "kick_chase", [*chase[:-1], (520, chamber(), "EASE"), (740, idle, "EASE")])
+
+    def sweep(spin):
+        return k(hips=(-0.10, -0.08, 0.40), lean=22, spin=spin, right=((0.55, 0.45, -0.70), (0.10, 0.40, -0.90)), left=((-0.6, 0.2, -0.6), (-0.3, 0.6, -0.7)),
+                 fr=(0.20, 0.86, 0.14), fl=(-0.12, 0.02), toes=(0, 30), heels=(-10, 34))
+    write_action(rig, "kick_sweep", [(0, idle, "EASE"), (80, sweep(-60), "SNAP"), *[(80 + i * 44, sweep(-60 + i * 72), "SNAP") for i in range(1, 7)], (400, sweep(400), "EASE"),
+                                     (520, k(**{**base, "spin": 360, "hips": (0, 0, 0.66)}), "EASE"), (700, k(**{**base, "spin": 360}), "EASE")])
+    many = [(0, idle, "EASE"), (50, chamber(), "SNAP")]
+    for i in range(6):
+        high = (0.90, 1.25, 1.05, 1.40, 0.80, 1.15)[i]
+        many += [(85 + i * 72, kick(True, high, 0.98, lean=-20), "SNAP"), (118 + i * 72, k(hips=(-0.03, 0, 0.90), yaw=14, lean=-12, right=wide_r, left=wide_l, fr=(0.08, 0.45, high * 0.8),
+                 fl=(-0.08, 0), toes=(0, 30), heels=(10, 0)), "SNAP")]
+    many += [(560, chamber(True, -100), "SNAP"), (610, round_kick(-40, 1.3), "SNAP"), (650, round_kick(40, 1.3), "EASE"), (740, round_kick(60, 1.3), "EASE"), (1000, idle, "EASE")]
+    write_action(rig, "kick_waves", many)
+    air = lambda up, right, spin=0: k(hips=(0, 0.05, up), yaw=12, lean=-20, spin=spin, right=wide_r, left=wide_l,
+                                      **(dict(fr=(0.05, 0.85, up + 0.25), fl=(-0.10, -0.10, up - 0.50)) if right else dict(fr=(0.10, -0.10, up - 0.50), fl=(-0.05, 0.85, up + 0.25))),
+                                      toes=(0, 0), heels=(-50 if right else 50, 50 if right else -50))
+    over = k(hips=(0, 0.05, 1.95), lean=-10, right=wide_r, left=wide_l, fr=(0.05, 0.25, 2.80), fl=(-0.10, 0.0, 1.30), toes=(0, 0), heels=(-80, 40))
+    stamp = k(hips=(0, -0.05, 0.52), lean=22, right=((0.8, -0.4, 0.3), (0.6, -0.5, 0.5)), left=((-0.8, -0.3, 0.3), (-0.6, -0.4, 0.5)), fr=(0.10, 0.52), fl=(-0.14, -0.30, 0.16),
+              toes=(0, 25), heels=(0, 34))
+    write_action(rig, "kick_sky", [(0, idle, "EASE"), (180, dip, "EASE"), (330, dip, "SNAP"), (380, air(1.10, True), "SNAP"), (470, air(1.35, False), "SNAP"), (560, air(1.55, True), "SNAP"),
+                                   (650, air(1.75, False), "SNAP"), (780, over, "EASE"), (870, over, "SNAP"), (940, stamp, "EASE"), (1200, stamp, "EASE"), (1500, idle, "EASE")])
+
+
+def staff_clips(rig, ready):
+    """扫叶棍法: both hands wide on the staff, and every swing takes the whole ground in front."""
+    k = lambda **a: key(rig, ready, **a)
+    h = lambda grip, blade, **a: two_hands(k, grip, blade, **{**dict(other=0.62), **a})
+    front = dict(fr=(0.14, 0.44), fl=(-0.15, -0.42, 0.13), toes=(0, 28), heels=(0, 22))
+    close = dict(fr=(0.16, 0.08), fl=(-0.16, -0.08), toes=(-10, 15), heels=(12, 14))
+    idle = h((0.30, 0.02, 0.92), (-0.55, 0.45, 0.70), turn=-22)
+    calm = h((0.30, 0.02, 0.90), (-0.55, 0.47, 0.68), turn=-24, low=0.745)
+    write_action(rig, "staff_idle", [(0, idle, "EASE"), (900, calm, "EASE"), (1800, idle, "EASE")])
+
+    def side(azimuth, height=0.0, z=1.08, **a):
+        """The staff points to `azimuth`; the hands go around with it."""
+        x, y, _ = way(azimuth)
+        return h((0.10 + x * 0.22, 0.10 + y * 0.24, z), way(azimuth, height), turn=-max(-60, min(60, azimuth * 0.55)), **{**dict(low=0.72, lean=10), **a})
+    write_action(rig, "staff_swing", [(0, idle, "EASE"), (75, side(105, 0.35), "SNAP"), (115, side(20, 0.05, feet=front, ahead=0.08), "SNAP"), (160, side(-80, -0.1, feet=front, ahead=0.10), "EASE"),
+                                      (260, side(-92, -0.1, feet=front, ahead=0.10), "EASE"), (560, idle, "EASE")])
+    write_action(rig, "staff_back", [(0, idle, "EASE"), (75, side(-100, 0.2), "SNAP"), (115, side(-10, 0.05, feet=front, ahead=0.08), "SNAP"), (160, side(88, 0.15, feet=front, ahead=0.10), "EASE"),
+                                     (260, side(98, 0.2, feet=front, ahead=0.10), "EASE"), (580, idle, "EASE")])
+    high = h((0.14, 0.05, 1.70), (0.08, -0.55, 0.85), turn=-14, lean=-10, low=0.88)
+    down = h((0.02, 0.40, 0.86), (0, 0.95, -0.22), lean=30, low=0.62, ahead=0.14, feet=front)
+    write_action(rig, "staff_smash", [(0, idle, "EASE"), (95, high, "SNAP"), (165, down, "EASE"), (300, down, "EASE"), (640, idle, "EASE")])
+    low = dict(z=0.52, low=0.50, lean=26)
+    write_action(rig, "staff_step", [(0, idle, "EASE"), (110, side(115, -0.25, **low), "SNAP"), (155, side(40, -0.28, feet=front, **low), "SNAP"), (200, side(-40, -0.28, feet=front, **low), "SNAP"),
+                                     (245, side(-108, -0.22, feet=front, **low), "EASE"), (370, side(-112, -0.2, feet=front, **low), "EASE"), (700, idle, "EASE")])
+    write_action(rig, "staff_part", [(0, idle, "EASE"), (80, side(110, 0.1), "SNAP"), (125, side(10, 0, ahead=0.08, feet=front), "SNAP"), (175, side(-95, 0.05, ahead=0.08, feet=front), "EASE"),
+                                     (255, side(-105, 0.2, ahead=0.06, feet=front), "SNAP"), (300, side(-10, 0, ahead=0.10, feet=front), "SNAP"), (350, side(95, 0.1, ahead=0.10, feet=front), "EASE"),
+                                     (460, side(100, 0.1, feet=front), "EASE"), (760, idle, "EASE")])
+
+    def whirl(start, turns, every=42, low=0.72, z=1.15, height=0.0):
+        return [(start + i * every, side(80, height, z=z, spin=i * 72, feet=close, low=low), "SNAP") for i in range(1, turns * 5 + 1)]
+    write_action(rig, "staff_whirl", [(0, idle, "EASE"), (100, side(110, 0.1), "SNAP"), *whirl(100, 4, 44), (1040, side(-60, -0.1, spin=1440, low=0.66), "EASE"),
+                                      (1300, h((0.30, 0.02, 0.92), (-0.55, 0.45, 0.70), turn=-22, spin=1440), "EASE")])
+    air = h((0.12, 0.0, 2.25), (0.05, -0.65, 0.75), turn=-8, lean=-14, low=1.40, ahead=0.05, feet=dict(fr=(0.14, -0.05, 0.84), fl=(-0.14, 0.26, 1.00), toes=(-10, 0), heels=(60, 20)))
+    fell = h((0.0, 0.46, 0.60), (0, 0.98, -0.12), lean=40, low=0.50, ahead=0.16, feet=dict(fr=(0.17, 0.44), fl=(-0.17, -0.38, 0.16), toes=(0, 15), heels=(0, 32)))
+    write_action(rig, "staff_fall", [(0, idle, "EASE"), (100, side(40, -0.4, z=0.7, low=0.56), "EASE"), (250, air, "EASE"), (340, air, "SNAP"), (405, fell, "EASE"), (600, fell, "EASE"), (980, idle, "EASE")])
+    still = h((0.16, 0.16, 1.02), (0, 0.10, 1.0), turn=0, lean=0, low=0.86, feet=dict(fr=(0.12, 0.0), fl=(-0.12, 0.0), toes=(-15, 15)))
+    write_action(rig, "staff_autumn", [(0, idle, "EASE"), (240, still, "EASE"), (440, still, "SNAP"), *whirl(440, 5, 34, 0.68), (1330, fell, "EASE"), (1560, fell, "EASE"), (1850, idle, "EASE")])
+    guard = h((0.34, 0.34, 0.92), (-0.55, 0.05, 0.75), turn=-8, lean=0, other=0.70)
+    write_action(rig, "staff_guard", [(0, idle, "SNAP"), (35, guard, "EASE"), (210, guard, "EASE"), (420, idle, "EASE")])
+
+
+def fan_clips(rig, ready):
+    """听松扇法: small, exact and polite, until the fan shuts."""
+    k = lambda **a: key(rig, ready, **a)
+    behind = ((-0.45, -0.45, -0.65), (0.20, -0.75, 0.0))
+    base = dict(hips=(0, -0.02, 0.88), yaw=-16, lean=-2, right=((0.35, 0.30, -0.80), (-0.10, 0.65, 0.65)), blade=(-0.45, 0.25, 0.85), left=behind,
+                fr=(0.11, -0.14), fl=(-0.08, 0.16), toes=(-35, 5))
+    idle = k(**base)
+    calm = k(**{**base, "hips": (0, -0.02, 0.87), "blade": (-0.60, 0.35, 0.75)})
+    write_action(rig, "fan_idle", [(0, idle, "EASE"), (800, calm, "EASE"), (1600, idle, "EASE")])
+    s = lambda azimuth, height=0.0, **a: swing(k, azimuth, height, **{**dict(left=behind, low=0.80, lean=6), **a})
+    write_action(rig, "fan_brush", [(0, idle, "EASE"), (48, s(100, 0.2), "SNAP"), (82, s(0, 0.1, ahead=0.08), "SNAP"), (115, s(-90, 0.05, ahead=0.08), "EASE"), (190, s(-98, 0.05), "EASE"), (400, idle, "EASE")])
+    write_action(rig, "fan_flick", [(0, idle, "EASE"), (48, s(-95, 0.0), "SNAP"), (82, s(0, 0.2, ahead=0.08), "SNAP"), (115, s(92, 0.45, ahead=0.08), "EASE"), (190, s(98, 0.5), "EASE"), (400, idle, "EASE")])
+    reach = (0.02, 1, 0.08)
+    shut = k(hips=(0, -0.06, 0.84), yaw=-34, twist=-18, right=((0.5, -0.75, -0.3), (0.1, 0.8, 0.3)), blade=(0, 1, 0.05), left=((-0.30, 0.85, 0.0), (0.10, 0.80, 0.55)), **STAND)
+    point = k(hips=(0, 0.14, 0.74), yaw=26, twist=20, lean=10, right=(reach, reach), blade=reach, left=behind, **LUNGE)
+    write_action(rig, "fan_point", [(0, idle, "EASE"), (60, shut, "SNAP"), (100, point, "EASE"), (220, point, "EASE"), (460, idle, "EASE")])
+    # 开扇: hidden behind the open fan, which answers whatever strikes it.
+    veil = k(hips=(0, -0.05, 0.82), yaw=-8, lean=2, right=((0.10, 0.85, 0.0), (-0.40, 0.55, 0.60)), blade=(-0.45, 0.10, 0.90), left=behind, **STAND)
+    write_action(rig, "fan_open", [(0, idle, "SNAP"), (45, veil, "EASE"), (440, veil, "SNAP"), (485, s(20, 0.1, ahead=0.10, low=0.74, feet=LUNGE), "SNAP"),
+                                   (530, s(105, 0.25, ahead=0.12, low=0.74, feet=LUNGE), "EASE"), (640, s(108, 0.3, ahead=0.12, low=0.74, feet=LUNGE), "EASE"), (860, idle, "EASE")])
+    write_action(rig, "fan_gale", [(0, veil, "SNAP"), (50, s(-110, -0.1, low=0.70), "SNAP"), (95, s(0, 0.05, ahead=0.14, low=0.68, feet=LUNGE), "SNAP"), (145, s(110, 0.35, ahead=0.16, low=0.70, feet=LUNGE), "EASE"),
+                                   (280, s(112, 0.4, ahead=0.16, low=0.70, feet=LUNGE), "EASE"), (600, idle, "EASE")])
+    narrow = dict(fr=(0.13, 0.08), fl=(-0.13, -0.08), toes=(-10, 15), heels=(16, 20))
+    turn = [(80 + i * 40, s(90, 0.15, lag=20, spin=i * 72, feet=narrow, low=0.84), "SNAP") for i in range(1, 6)]
+    write_action(rig, "fan_dust", [(0, idle, "EASE"), (80, s(100, 0, lag=20), "SNAP"), *turn, (340, s(-70, 0.2, spin=360, ahead=0.08), "EASE"), (440, s(-80, 0.2, spin=360), "EASE"),
+                                   (680, k(**{**base, "spin": 360}), "EASE")])
+    write_action(rig, "fan_shut", [(0, idle, "EASE"), (120, shut, "SNAP"), (175, point, "EASE"), (240, point, "EASE"), (330, s(60, 0.6, low=0.86), "SNAP"),
+                                   (375, k(hips=(0, 0.16, 0.66), yaw=12, lean=24, twist=10, right=((0.1, 0.9, -0.3), (0, 0.9, -0.45)), blade=(0, 0.9, -0.45), left=behind, **LUNGE), "EASE"),
+                                   (520, k(hips=(0, 0.16, 0.66), yaw=12, lean=24, twist=10, right=((0.1, 0.9, -0.3), (0, 0.9, -0.45)), blade=(0, 0.9, -0.45), left=behind, **LUNGE), "EASE"), (820, idle, "EASE")])
+    still = k(hips=(0, 0, 0.92), yaw=0, lean=-6, right=((0.45, 0.35, 0.75), (0.10, 0.20, 0.95)), blade=(-0.2, 0.05, 1), left=((-0.55, 0.45, 0.40), (-0.35, 0.65, 0.50)), fr=(0.09, 0.02), fl=(-0.09, 0), toes=(-12, 12))
+    pines = [(0, idle, "EASE"), (240, still, "EASE"), (400, still, "SNAP")]
+    for i in range(3):
+        side = 1 if i % 2 == 0 else -1
+        pines += [(440 + i * 210, s(105 * side, 0.5, lag=20 * side, low=0.80, feet=narrow), "SNAP"), (490 + i * 210, s(0, 0.1, ahead=0.12, low=0.70, feet=LUNGE), "SNAP"),
+                  (540 + i * 210, s(-108 * side, 0.0, ahead=0.12, low=0.70, feet=LUNGE), "EASE")]
+    write_action(rig, "fan_pines", [*pines, (1130, s(-112, 0.1, low=0.72), "EASE"), (1500, idle, "EASE")])
+
+
+def needle_clips(rig, ready):
+    """牵丝针: one hand throws, the other holds the threads."""
+    k = lambda **a: key(rig, ready, **a)
+    base = dict(hips=(0, -0.02, 0.86), yaw=-22, lean=0, right=((0.45, 0.35, -0.70), (0.05, 0.60, 0.70)), blade=(-0.2, 0.5, 0.8), left=((-0.45, 0.45, -0.60), (0.05, 0.70, 0.60)),
+                fr=(0.11, -0.16), fl=(-0.09, 0.18), toes=(-45, 0))
+    idle = k(**base)
+    calm = k(**{**base, "hips": (0, -0.02, 0.85), "left": ((-0.45, 0.45, -0.55), (0.10, 0.70, 0.65))})
+    write_action(rig, "needle_idle", [(0, idle, "EASE"), (900, calm, "EASE"), (1800, idle, "EASE")])
+    step = dict(fr=(0.13, 0.34), fl=(-0.14, -0.32), toes=(0, 25), heels=(0, 20))
+    out = k(hips=(0, 0.08, 0.76), yaw=8, lean=12, right=((0.15, 1, 0.10), (0.05, 1, 0.10)), blade=(0, 1, 0), left=((-0.15, 1, 0.0), (-0.05, 1, 0.10)), **step)
+    home = k(hips=(0, -0.16, 0.76), yaw=-14, lean=-10, right=((0.75, -0.60, -0.05), (0.15, 0.60, 0.75)), blade=(0, 0.6, 0.8), left=((-0.75, -0.60, -0.05), (-0.15, 0.60, 0.75)),
+             fr=(0.15, -0.40), fl=(-0.11, 0.30), toes=(-45, 0))
+    write_action(rig, "needle_draw", [(0, idle, "EASE"), (70, home, "SNAP"), (115, out, "EASE"), (260, out, "SNAP"), (340, home, "EASE"), (470, home, "EASE"), (700, idle, "EASE")])
+    crossed = k(hips=(0, -0.02, 0.74), lean=12, right=((-0.10, 0.85, -0.10), (-0.70, 0.50, 0.40)), blade=(-0.7, 0.3, 0.6), left=((0.10, 0.85, -0.10), (0.70, 0.50, 0.40)), **STAND)
+    low = k(hips=(0, 0.06, 0.60), lean=26, right=((0.30, 0.80, -0.45), (0.15, 0.80, -0.55)), blade=(0, 0.8, -0.6), left=((-0.30, 0.80, -0.45), (-0.15, 0.80, -0.55)), **step)
+    write_action(rig, "needle_bind", [(0, idle, "EASE"), (110, crossed, "SNAP"), (165, low, "EASE"), (330, low, "EASE"), (480, crossed, "EASE"), (760, idle, "EASE")])
+    write_action(rig, "needle_pull", [(0, idle, "EASE"), (150, out, "EASE"), (240, out, "SNAP"), (300, home, "EASE"), (470, home, "EASE"), (760, idle, "EASE")])
+    wide = k(hips=(0, 0, 0.92), lean=-8, right=((0.75, 0.35, 0.50), (0.60, 0.30, 0.75)), blade=(0.4, 0.2, 0.9), left=((-0.75, 0.35, 0.50), (-0.60, 0.30, 0.75)), fr=(0.12, 0.02), fl=(-0.12, 0), toes=(-15, 15), heels=(16, 16))
+    write_action(rig, "needle_thousand", [(0, idle, "EASE"), (220, crossed, "EASE"), (400, crossed, "SNAP"), (470, wide, "EASE"), (820, wide, "EASE"), (960, wide, "SNAP"), (1040, home, "EASE"),
+                                          (1300, home, "EASE"), (1600, idle, "EASE")])
+
+
 def build(rig, sword_idle, idle):
     ready = pose_at(rig, sword_idle, 0)
     sword_clips(rig, ready)
@@ -541,4 +749,9 @@ def build(rig, sword_idle, idle):
     lamp_clips(rig, ready)
     bow_clips(rig, ready)
     air_clips(rig, ready)
+    wind_clips(rig, ready)
+    kick_clips(rig, pose_at(rig, idle, 0))
+    staff_clips(rig, ready)
+    fan_clips(rig, ready)
+    needle_clips(rig, ready)
     body_clips(rig, ready)

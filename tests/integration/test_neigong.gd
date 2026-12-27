@@ -156,7 +156,7 @@ func test_what_friends_send_is_kept_within_reason() -> void:
 	var power: Power = Power.unpack([1e9, -4, 1, 99, 99, 77, 1e9, 1e9])
 	assert_eq(power.damage, 12.0)
 	assert_eq(power.posture, 0.0)
-	assert_eq(power.hold, Power.Hold.POINT)
+	assert_eq(power.hold, Power.Hold.AIR)
 	assert_eq(Power.unpack([1.0]).damage, 1.0)
 	var build: Build = Build.from_wire({"inner": "nothing", "innerTier": 9, "tiers": {"tingyu": 8, 3: 3}})
 	assert_eq(build.inner, "")

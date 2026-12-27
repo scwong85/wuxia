@@ -17,5 +17,125 @@
 		"boss": "keeper",
 		"boss_room": "bamboo_court",
 		"pages": ["gudeng", "guixu"]
+	},
+	"cliff": {
+		"name": "云台寺",
+		"english": "Cliff Monastery",
+		"about": "A temple hung on a cliff. Its monks let nobody pass, and there is little under your feet.",
+		"needs": "bamboo",
+		"rooms": 7,
+		"rooms_of": {
+			"horde": ["cliff_stairs", "cliff_yard", "cliff_split"],
+			"elite": ["cliff_bell", "cliff_hall"],
+			"crossing": ["cliff_chain", "cliff_pines"],
+			"treasure": ["cliff_cave"],
+			"rest": ["cliff_tea"]
+		},
+		"fodder": ["novice", "novice", "spearman", "archer"],
+		"guards": ["archer", "novice"],
+		"elites": ["guardian", "nightwalker"],
+		"boss": "abbot",
+		"boss_room": "cliff_summit",
+		"pages": ["saoye", "hanyue", "panyue"]
+	},
+	"trial_qingyan": {
+		"name": "青檐阁试炼",
+		"english": "Trial of the Green Eaves Pavilion",
+		"about": "Two rooms, then a duel with Master Wenren. Whoever wins may break through once in an art of this school.",
+		"school": "qingyan",
+		"rooms": 2,
+		"rooms_of": {
+			"horde": ["bamboo_road", "bamboo_stream", "bamboo_yard", "bamboo_quarry"],
+			"elite": ["bamboo_bridge", "bamboo_shrine"],
+			"crossing": ["bamboo_posts", "bamboo_walk"],
+			"treasure": ["bamboo_spring"],
+			"rest": ["bamboo_tea"]
+		},
+		"fodder": ["cutter", "cutter", "spearman", "archer"],
+		"guards": ["archer", "cutter"],
+		"elites": ["brute", "nightwalker"],
+		"boss": "master_qingyan",
+		"boss_room": "trial_hall",
+		"pages": ["tingyu", "caiyun", "tingsong", "liulan"]
+	},
+	"trial_wudeng": {
+		"name": "无灯巷试炼",
+		"english": "Trial of the Lampless Lane",
+		"about": "Two rooms, then a duel with Aunt Jiu. Whoever wins may break through once in an art of this school.",
+		"school": "wudeng",
+		"rooms": 2,
+		"rooms_of": {
+			"horde": ["bamboo_road", "bamboo_stream", "bamboo_yard", "bamboo_quarry"],
+			"elite": ["bamboo_bridge", "bamboo_shrine"],
+			"crossing": ["bamboo_posts", "bamboo_walk"],
+			"treasure": ["bamboo_spring"],
+			"rest": ["bamboo_tea"]
+		},
+		"fodder": ["cutter", "cutter", "spearman", "archer"],
+		"guards": ["archer", "cutter"],
+		"elites": ["brute", "nightwalker"],
+		"boss": "master_wudeng",
+		"boss_room": "trial_hall",
+		"pages": ["cangfeng", "liuying", "gudeng", "guixu"]
+	},
+	"trial_beishuo": {
+		"name": "北朔营试炼",
+		"english": "Trial of the Northern Camp",
+		"about": "Two rooms, then a duel with Captain Huo. Whoever wins may break through once in an art of this school.",
+		"school": "beishuo",
+		"rooms": 2,
+		"rooms_of": {
+			"horde": ["cliff_stairs", "cliff_yard", "cliff_split"],
+			"elite": ["cliff_bell", "cliff_hall"],
+			"crossing": ["cliff_chain", "cliff_pines"],
+			"treasure": ["cliff_cave"],
+			"rest": ["cliff_tea"]
+		},
+		"fodder": ["novice", "novice", "spearman", "archer"],
+		"guards": ["archer", "novice"],
+		"elites": ["guardian", "nightwalker"],
+		"boss": "master_beishuo",
+		"boss_room": "trial_hall",
+		"pages": ["pozhen", "beishuo", "chiyao"]
+	},
+	"trial_hanting": {
+		"name": "寒汀宫试炼",
+		"english": "Trial of the Cold Isle Palace",
+		"about": "Two rooms, then a duel with Mistress Shen. Whoever wins may break through once in an art of this school.",
+		"school": "hanting",
+		"rooms": 2,
+		"rooms_of": {
+			"horde": ["bamboo_road", "bamboo_stream", "bamboo_yard", "bamboo_quarry"],
+			"elite": ["bamboo_bridge", "bamboo_shrine"],
+			"crossing": ["bamboo_posts", "bamboo_walk"],
+			"treasure": ["bamboo_spring"],
+			"rest": ["bamboo_tea"]
+		},
+		"fodder": ["cutter", "cutter", "spearman", "archer"],
+		"guards": ["archer", "cutter"],
+		"elites": ["brute", "nightwalker"],
+		"boss": "master_hanting",
+		"boss_room": "trial_hall",
+		"pages": ["duanjiang", "talang", "qiansi", "hantan"]
+	},
+	"trial_zhenyue": {
+		"name": "镇岳门试炼",
+		"english": "Trial of the Mountain Gate",
+		"about": "Two rooms, then a duel with Elder Shi. Whoever wins may break through once in an art of this school.",
+		"school": "zhenyue",
+		"rooms": 2,
+		"rooms_of": {
+			"horde": ["cliff_stairs", "cliff_yard", "cliff_split"],
+			"elite": ["cliff_bell", "cliff_hall"],
+			"crossing": ["cliff_chain", "cliff_pines"],
+			"treasure": ["cliff_cave"],
+			"rest": ["cliff_tea"]
+		},
+		"fodder": ["novice", "novice", "spearman", "archer"],
+		"guards": ["archer", "novice"],
+		"elites": ["guardian", "nightwalker"],
+		"boss": "master_zhenyue",
+		"boss_room": "trial_hall",
+		"pages": ["hanyue", "saoye", "panyue"]
 	}
 }

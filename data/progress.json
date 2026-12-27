@@ -1,3 +1,17 @@
 {
-	"styles": ["tingyu", "caiyun", "gudeng", "duanjiang", "hanyue", "pozhen", "cangfeng", "liuying"]
+	"styles": [
+		"tingyu",
+		"caiyun",
+		"gudeng",
+		"duanjiang",
+		"beishuo",
+		"hanyue",
+		"talang",
+		"pozhen",
+		"saoye",
+		"cangfeng",
+		"tingsong",
+		"liuying",
+		"qiansi"
+	]
 }

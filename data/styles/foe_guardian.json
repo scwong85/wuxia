@@ -1,0 +1,208 @@
+{
+	"id": "foe_guardian",
+	"name": "金刚",
+	"english": "Guardian",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "fist_idle",
+	"brush": { "split": 0.3, "wash": 0.1, "bump": 0 },
+	"chain": [],
+	"forms": [],
+	"moves": {
+		"foe_guardian.one": {
+			"name": "探手",
+			"clip": "fist_jab",
+			"clipFromMs": 95,
+			"clipSpeed": 1,
+			"lengthMs": 710,
+			"hitWindowsMs": [[390, 440]],
+			"dodgeFromMs": 445,
+			"cancelFromMs": 495,
+			"shape": { "type": "capsule", "length": 1.5, "radius": 0.45 },
+			"damage": 0.6,
+			"posture": 9,
+			"knockback": 0.45,
+			"dash": { "metres": 0.5, "fromMs": 20, "toMs": 420 },
+			"strokes": [
+				{
+					"ms": [40, 440],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.18,
+					"life": 0.28,
+					"reach": 0.3
+				}
+			],
+			"qi": 0,
+			"wait": [48, 378],
+			"trackMs": 295.5
+		},
+		"foe_guardian.two": {
+			"name": "沉拳",
+			"clip": "fist_cross",
+			"clipFromMs": 135,
+			"clipSpeed": 1,
+			"lengthMs": 660,
+			"hitWindowsMs": [[302, 355]],
+			"dodgeFromMs": 360,
+			"cancelFromMs": 420,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.45 },
+			"damage": 0.75,
+			"posture": 12,
+			"knockback": 0.6,
+			"dash": { "metres": 0.5, "fromMs": 20, "toMs": 330 },
+			"strokes": [
+				{
+					"ms": [40, 355],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.22,
+					"life": 0.3,
+					"reach": 0.3
+				}
+			],
+			"qi": 0,
+			"wait": [49, 289],
+			"trackMs": 229
+		},
+		"foe_guardian.three": {
+			"name": "掀山",
+			"clip": "fist_uppercut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 950,
+			"hitWindowsMs": [[418, 480]],
+			"dodgeFromMs": 495,
+			"cancelFromMs": 830,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.55 },
+			"damage": 1.1,
+			"posture": 20,
+			"knockback": 1.3,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 455 },
+			"strokes": [
+				{
+					"ms": [406, 480],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.42,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"qi": 0,
+			"wait": [70, 400],
+			"trackMs": 317.5
+		},
+		"foe_guardian.gate": {
+			"name": "开山门",
+			"clip": "fist_open_gate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1180,
+			"hitWindowsMs": [[635, 705]],
+			"dodgeFromMs": 720,
+			"cancelFromMs": 1060,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 130 },
+			"damage": 1.3,
+			"posture": 26,
+			"knockback": 2.6,
+			"dash": { "metres": 0.9, "fromMs": 70, "toMs": 680 },
+			"strokes": [
+				{
+					"ms": [620, 695],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [620, 695],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"qi": 0,
+			"wait": [92, 612],
+			"trackMs": 482
+		},
+		"foe_guardian.ram": {
+			"name": "撞钟",
+			"clip": "fist_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1225,
+			"hitWindowsMs": [[665, 775]],
+			"dodgeFromMs": 775,
+			"cancelFromMs": 1105,
+			"shape": { "type": "capsule", "length": 1.5, "radius": 0.75 },
+			"damage": 1.4,
+			"posture": 26,
+			"knockback": 2.4,
+			"dash": { "metres": 2.6, "fromMs": 645, "toMs": 775 },
+			"strokes": [
+				{
+					"ms": [652, 770],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.51,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"qi": 0,
+			"wait": [84, 644],
+			"trackMs": 504
+		},
+		"foe_guardian.drop": {
+			"name": "金刚落地",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2070,
+			"hitWindowsMs": [[1195, 1270]],
+			"dodgeFromMs": 1320,
+			"cancelFromMs": 1670,
+			"shape": { "type": "circle", "radius": 3.4, "ahead": 0.3 },
+			"damage": 1.9,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 3,
+			"dash": { "metres": 5, "fromMs": 1000, "toMs": 1190 },
+			"strokes": [],
+			"heavy": true,
+			"shock": 3.2,
+			"wait": [185, 805],
+			"trackMs": 1050
+		},
+		"foe_guardian.bell": {
+			"name": "撞钟",
+			"clip": "fist_slam",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1800,
+			"hitWindowsMs": [[1090, 1170]],
+			"dodgeFromMs": 1460,
+			"cancelFromMs": 1780,
+			"shape": { "type": "circle", "radius": 4, "ahead": 0 },
+			"damage": 1.7,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 3.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"heavy": true,
+			"shock": 3.8,
+			"unparryable": true,
+			"wait": [120, 1020],
+			"trackMs": 795
+		}
+	}
+}

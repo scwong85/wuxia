@@ -1,0 +1,27 @@
+{
+	"name": "钟楼",
+	"english": "Bell Court",
+	"half": [15, 11.5],
+	"start": [0, 9],
+	"doors": [[-8, -8.8], [8, -8.8]],
+	"solids": [
+		{ "kind": "tower", "at": [0, -5.6], "size": [4, 4], "top": 4.4, "base": 4.2 },
+		{ "kind": "rock", "at": [-9.5, 1.4], "size": [3.2, 3.2], "top": 1.1 },
+		{ "kind": "rock", "at": [9.5, 1.4], "size": [3.2, 3.2], "top": 1.1 }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Bell", "at": [0, -5.6] },
+		{ "kind": "StoneLamp", "at": [-3.4, -2.4] },
+		{ "kind": "StoneLamp", "at": [3.4, -2.4] },
+		{ "kind": "Banner", "at": [-9.5, -4.6] },
+		{ "kind": "Banner", "at": [9.5, -4.6] }
+	],
+	"plants": [
+		{ "kind": "Rock", "at": [0, 0], "size": [26, 20], "count": 3 },
+		{ "kind": "Grass", "at": [0, 0], "size": [26, 20], "count": 62 }
+	],
+	"spots": [[0, -1.6], [-5, -1], [5, -1], [-9.5, 1.4, 1.1], [9.5, 1.4, 1.1], [-5, -6], [5, -6]],
+	"abyss": true,
+	"floors": [{ "at": [0, 0], "size": [26, 20] }]
+}

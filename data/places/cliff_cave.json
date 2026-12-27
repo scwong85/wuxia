@@ -1,0 +1,28 @@
+{
+	"name": "面壁洞",
+	"english": "Meditation Cave",
+	"half": [13, 10.5],
+	"start": [0, 8.4],
+	"doors": [[-6, -8.6], [6, -8.6]],
+	"solids": [
+		{ "kind": "rock", "at": [0, -2], "size": [4, 3.4], "top": 1.2 },
+		{ "kind": "rock", "at": [-8, -3], "size": [4, 5], "top": 3.2 },
+		{ "kind": "rock", "at": [8, -3], "size": [4, 5], "top": 3.2 },
+		{ "kind": "rock", "at": [-5, 3], "size": [1.8, 1.8], "top": 0.9, "round": true },
+		{ "kind": "rock", "at": [5.4, 2.4], "size": [2.2, 2.2], "top": 1.2, "round": true }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Chest", "at": [0, -2], "height": 1.2, "size": 1.2 },
+		{ "kind": "StoneLamp", "at": [-3, 0.8] },
+		{ "kind": "StoneLamp", "at": [3, 0.8] }
+	],
+	"plants": [
+		{ "kind": "Rock", "at": [0, 0], "size": [23, 19], "count": 3 },
+		{ "kind": "Grass", "at": [0, 0], "size": [23, 19], "count": 52 }
+	],
+	"spots": [],
+	"abyss": true,
+	"floors": [{ "at": [0, 0], "size": [23, 19] }],
+	"goal": [0, -1.2]
+}

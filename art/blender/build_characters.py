@@ -137,6 +137,18 @@ def lady(s):
     c.face(s)
 
 
+def scholar(s):
+    c.neckband(s, c.PAPER)
+    c.robe(s, c.PAPER, 0.24, 1.1, 18, hem=(c.MOSS, 0.0))
+    c.sleeves(s, c.PAPER, 1.45, 12, trim=(c.MOSS, 0.0))
+    c.mantle(s, c.MOSS, 0.12, 1.0)
+    c.collar(s, c.MOSS)
+    c.sash(s, c.MOSS, 0.0, 16)
+    c.hair(s)
+    c.beard(s, c.INK)
+    c.face(s)
+
+
 def brute(s):
     c.robe(s, c.MOSS, 0.66, 0.9, 12)
     c.mantle(s, c.UMBER, 0.22, 1.25)
@@ -207,6 +219,7 @@ PEOPLE = {
     "Bandit": (1300, dressed(c.UMBER, c.INK, c.TAN), 0.62, bandit, c.sabre),
     "Monk": (2400, dressed(c.OCHRE, c.UMBER, c.TAN, c.UMBER), 0.40, monk, None),
     "Lady": (2400, dressed(c.MAUVE, c.INDIGO, boots=c.INDIGO), 0.42, lady, None),
+    "Scholar": (2400, dressed(c.PAPER, c.SLATE), 0.42, scholar, None),
     "Brute": (2200, dressed(c.MOSS, c.INK, c.TAN, arms=c.TAN), 0.66, brute, None),
     "Soldier": (1300, dressed(c.RUST, c.INK, c.TAN), 0.60, soldier, None),
     "Archer": (1300, dressed(c.MOSS, c.UMBER, c.TAN), 0.60, archer, None),
@@ -217,7 +230,7 @@ PEOPLE = {
 
 
 # Held in the right hand. The game picks one by the style's "weapon".
-WEAPONS = {"Sword": c.sword, "Sabre": c.great_sabre, "Spear": c.spear, "Staff": c.staff, "Dagger": c.dagger, "Fan": c.fan, "Knife": c.knife,
+WEAPONS = {"Sword": c.sword, "Sabre": c.great_sabre, "Dao": c.sabre, "Spear": c.spear, "Staff": c.staff, "Dagger": c.dagger, "Fan": c.fan, "Knife": c.knife,
            "Needle": c.needle, "Bow": c.bow, "Arrow": c.arrow, "Stone": c.stone}
 
 

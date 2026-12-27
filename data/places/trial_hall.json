@@ -1,0 +1,27 @@
+{
+	"name": "试剑堂",
+	"english": "Hall of Trials",
+	"half": [12.5, 9.5],
+	"start": [0, 6.6],
+	"doors": [],
+	"solids": [
+		{ "kind": "wall", "at": [-7, -8.8], "size": [9, 0.7], "top": 2.2 },
+		{ "kind": "wall", "at": [7, -8.8], "size": [9, 0.7], "top": 2.2 }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Banner", "at": [-9.6, -6] },
+		{ "kind": "Banner", "at": [9.6, -6] },
+		{ "kind": "StoneLamp", "at": [-9.6, 4] },
+		{ "kind": "StoneLamp", "at": [9.6, 4] },
+		{ "kind": "Lantern", "at": [-2.6, -8.2] },
+		{ "kind": "Lantern", "at": [2.6, -8.2], "turn": 180 }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [0, -10.7], "size": [29, 2.4], "count": 16, "clump": true },
+		{ "kind": "Bamboo", "at": [-13.9, 0], "size": [2.2, 19], "count": 7, "clump": true },
+		{ "kind": "Bamboo", "at": [13.9, 0], "size": [2.2, 19], "count": 7, "clump": true },
+		{ "kind": "Bamboo", "at": [0, 12.1], "size": [25, 1.6], "count": 5, "clump": true }
+	],
+	"spots": [[0, -4]]
+}

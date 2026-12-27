@@ -7,7 +7,7 @@ const SHAPES: Dictionary[String, PackedStringArray] = {
 	"arc": ["radius", "degrees"], "capsule": ["length", "radius"], "circle": ["radius"], "line": ["length", "width"],
 	"throw": ["count", "spread", "range", "speed", "radius"],
 }
-const POINTS: PackedStringArray = ["weapon", "hand.R", "hand.L"]
+const POINTS: PackedStringArray = ["weapon", "hand.R", "hand.L", "foot.R", "foot.L"]
 
 
 ## `clips` are the animations that exist; leave it empty to skip that check.

@@ -139,10 +139,19 @@ def chest(shape, rng):
     shape.tube([((0, -0.28, z), 0.06, 0.03) for z in (0.36, 0.56)], 6, {}, c.GOLD)
 
 
+def bell(shape, rng):
+    """A bronze bell in a frame of beams."""
+    for x in (-0.95, 0.95):
+        shape.tube([((x, 0, z), 0.09, 0.09) for z in (0, 2.3)], 6, {}, c.RUST)
+    shape.tube([((x, 0, 2.3), 0.10, 0.10) for x in (-1.3, 1.3)], 6, {}, c.RUST, axis="x")
+    shape.tube([((0, 0, z), r, r) for z, r in ((0.62, 0.56), (0.70, 0.55), (0.95, 0.47), (1.45, 0.42), (1.78, 0.33), (1.92, 0.14), (2.2, 0.05))], 12, {}, c.GOLD)
+    shape.tube([((0, 0, z), 0.50, 0.50) for z in (0.98, 1.06)], 12, {}, c.UMBER, cap=False)
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 ink = bpy.data.materials.new("Ink")
 for name, build in (("Bamboo", bamboo), ("Rock", rock), ("Grass", grass), ("Pine", pine), ("Lantern", lantern), ("Banner", banner), ("Jar", jar), ("Boat", boat),
-                    ("StoneLamp", stone_lamp), ("Chest", chest)):
+                    ("StoneLamp", stone_lamp), ("Chest", chest), ("Bell", bell)):
     shape = c.Shape()
     build(shape, random.Random(7))
     obj = shape.build(name)

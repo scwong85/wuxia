@@ -4,7 +4,7 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
-const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "lamp_idle", "bow_idle", "run"]
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "wind_idle", "kick_idle", "staff_idle", "fan_idle", "needle_idle", "lamp_idle", "bow_idle", "run"]
 
 static var _weapons: Dictionary[String, Mesh] = {}
 static var _clips: PackedStringArray = []
@@ -102,13 +102,14 @@ func flash_white() -> void:
 
 
 ## [tip, grip] of what a stroke follows, in world space, for the pose set by the last tick().
-## `point` is "weapon", or "hand.R" or "hand.L" for a fist.
+## `point` is "weapon", or "hand.R", "hand.L", "foot.R" or "foot.L" for an empty hand.
 func line_of(point: String) -> PackedVector3Array:
 	if point == "weapon":
 		var place: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(_grip)
 		return [place * Vector3(0, tip, 0), place.origin]
 	var fist: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("DEF-" + point)).origin
-	var elbow: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("DEF-forearm" + point.right(2))).origin
+	var joint: String = "DEF-shin" if point.begins_with("foot") else "DEF-forearm"
+	var elbow: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(joint + point.right(2))).origin
 	return [fist + (fist - elbow).normalized() * 0.12, elbow]
 
 

@@ -1,0 +1,97 @@
+{
+	"name": "悬松道",
+	"english": "Hanging Pines",
+	"half": [16, 13],
+	"start": [0, 11],
+	"doors": [[-5, -11], [5, -11]],
+	"solids": [
+		{
+			"kind": "pine",
+			"at": [-3.4, 5],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [-3.4, 5],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		},
+		{
+			"kind": "pine",
+			"at": [3.6, 1.4],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [3.6, 1.4],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		},
+		{
+			"kind": "pine",
+			"at": [-4, -2.6],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [-4, -2.6],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		},
+		{ "kind": "deck", "at": [8.6, -2.6], "size": [2.6, 2.4], "top": 2.4, "base": 2.1 },
+		{ "kind": "rock", "at": [-9, 1.4], "size": [3, 3], "top": 1.8 },
+		{ "kind": "rock", "at": [4, -5.4], "size": [2.2, 2.2], "top": 1.4, "round": true }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Lantern", "at": [-6, 9] },
+		{ "kind": "Lantern", "at": [6, 9], "turn": 180 },
+		{ "kind": "Chest", "at": [0, -11] }
+	],
+	"plants": [
+		{ "kind": "Rock", "at": [0, 10.6], "size": [16, 5], "count": 3 },
+		{ "kind": "Rock", "at": [-3.4, 5], "size": [3.2, 3.2], "count": 3 },
+		{ "kind": "Rock", "at": [3.6, 1.4], "size": [3.2, 3.2], "count": 3 },
+		{ "kind": "Rock", "at": [-4, -2.6], "size": [3.2, 3.2], "count": 3 },
+		{ "kind": "Rock", "at": [-9, 1.4], "size": [4, 4], "count": 3 },
+		{ "kind": "Rock", "at": [4, -5.4], "size": [3.4, 3], "count": 3 },
+		{ "kind": "Rock", "at": [0, -10], "size": [20, 5.4], "count": 3 },
+		{ "kind": "Grass", "at": [0, 10.6], "size": [16, 5], "count": 9 },
+		{ "kind": "Grass", "at": [-3.4, 5], "size": [3.2, 3.2], "count": 1 },
+		{ "kind": "Grass", "at": [3.6, 1.4], "size": [3.2, 3.2], "count": 1 },
+		{ "kind": "Grass", "at": [-4, -2.6], "size": [3.2, 3.2], "count": 1 },
+		{ "kind": "Grass", "at": [-9, 1.4], "size": [4, 4], "count": 1 },
+		{ "kind": "Grass", "at": [4, -5.4], "size": [3.4, 3], "count": 1 },
+		{ "kind": "Grass", "at": [0, -10], "size": [20, 5.4], "count": 12 }
+	],
+	"spots": [[-5, -9], [5, -9], [0, -9.6], [-7.6, -9]],
+	"abyss": true,
+	"floors": [
+		{ "at": [0, 10.6], "size": [16, 5] },
+		{ "at": [-3.4, 5], "size": [3.2, 3.2] },
+		{ "at": [3.6, 1.4], "size": [3.2, 3.2] },
+		{ "at": [-4, -2.6], "size": [3.2, 3.2] },
+		{ "at": [-9, 1.4], "size": [4, 4] },
+		{ "at": [4, -5.4], "size": [3.4, 3] },
+		{ "at": [0, -10], "size": [20, 5.4] }
+	],
+	"goal": [0, -9.4]
+}

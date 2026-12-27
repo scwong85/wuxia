@@ -1,0 +1,351 @@
+{
+	"id": "talang",
+	"name": "踏浪腿",
+	"english": "Wave Treader",
+	"about": "Kicks that throw enemies into the air and keep them there.",
+	"family": "fist",
+	"school": "hanting",
+	"stance": "kick_idle",
+	"brush": { "split": 0, "wash": 0.5, "bump": 0 },
+	"chain": ["talang.light1", "talang.light2", "talang.light3"],
+	"forms": ["talang.1", "talang.2", "talang.3", "talang.4", "talang.5"],
+	"counter": "talang.counter",
+	"finisher": "talang.finisher",
+	"moves": {
+		"talang.light1": {
+			"name": "踢水",
+			"clip": "kick_front",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[62, 105]],
+			"dodgeFromMs": 115,
+			"cancelFromMs": 175,
+			"shape": { "type": "capsule", "length": 2, "radius": 0.5 },
+			"damage": 0.7,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.5,
+			"dash": { "metres": 0.7, "fromMs": 20, "toMs": 85 },
+			"strokes": [{ "ms": [48, 112], "kind": "thrust", "from": "foot.R", "width": 0.4, "life": 0.4 }]
+		},
+		"talang.light2": {
+			"name": "分流",
+			"clip": "kick_side",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 400,
+			"hitWindowsMs": [[66, 112]],
+			"dodgeFromMs": 122,
+			"cancelFromMs": 182,
+			"shape": { "type": "capsule", "length": 2.1, "radius": 0.5 },
+			"damage": 0.75,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.7,
+			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 90 },
+			"strokes": [{ "ms": [52, 120], "kind": "thrust", "from": "foot.L", "width": 0.4, "life": 0.4 }]
+		},
+		"talang.light3": {
+			"name": "旋涡",
+			"clip": "kick_round",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[72, 170]],
+			"dodgeFromMs": 180,
+			"cancelFromMs": 275,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 220 },
+			"damage": 1.1,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 2.2,
+			"dash": { "metres": 0.6, "fromMs": 20, "toMs": 130 },
+			"strokes": [{ "ms": [60, 180], "kind": "cut", "from": "foot.R", "width": 0.8, "life": 0.5 }],
+			"heavy": true
+		},
+		"talang.1": {
+			"name": "点水",
+			"clip": "kick_touch",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 600,
+			"hitWindowsMs": [[90, 175]],
+			"dodgeFromMs": 195,
+			"cancelFromMs": 275,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 120 },
+			"damage": 1,
+			"posture": 16,
+			"qi": 10,
+			"knockback": 0.3,
+			"dash": { "metres": 0.9, "fromMs": 60, "toMs": 150 },
+			"strokes": [{ "ms": [82, 175], "kind": "cut", "from": "foot.R", "width": 0.8, "life": 0.55 }],
+			"hold": { "by": "air", "ms": 1050 },
+			"hint": "Kick them off the ground. In the air they cannot defend, and light kicks keep them there."
+		},
+		"talang.2": {
+			"name": "逐波",
+			"clip": "kick_chase",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 720,
+			"hitWindowsMs": [[78, 130], [208, 262], [338, 400]],
+			"dodgeFromMs": 410,
+			"cancelFromMs": 500,
+			"shape": { "type": "line", "length": 2.4, "width": 1.2 },
+			"damage": 0.85,
+			"posture": 10,
+			"qi": 13,
+			"knockback": 0.4,
+			"dash": { "metres": 4.4, "fromMs": 40, "toMs": 380 },
+			"strokes": [
+				{
+					"ms": [62, 138],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.6,
+					"life": 0.5,
+					"reach": 0.5
+				},
+				{
+					"ms": [192, 268],
+					"kind": "thrust",
+					"from": "foot.L",
+					"width": 0.6,
+					"life": 0.5,
+					"reach": 0.5
+				},
+				{
+					"ms": [322, 398],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.6,
+					"life": 0.5,
+					"reach": 0.5
+				}
+			],
+			"airBonus": 1.6,
+			"final": { "damage": 1.5, "posture": 22, "knockback": 3.4, "heavy": true },
+			"hint": "Three flying kicks along a line. Worth much more against somebody in the air."
+		},
+		"talang.3": {
+			"name": "回澜",
+			"clip": "kick_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 680,
+			"hitWindowsMs": [[85, 330]],
+			"dodgeFromMs": 345,
+			"cancelFromMs": 430,
+			"shape": { "type": "circle", "radius": 2.6, "ahead": 0 },
+			"damage": 1.2,
+			"posture": 34,
+			"qi": 14,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [74, 345],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 0.9,
+					"life": 0.55,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"safeMs": [0, 170],
+			"hint": "Drop below the blow and sweep every leg around you."
+		},
+		"talang.4": {
+			"name": "千层浪",
+			"clip": "kick_waves",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1000,
+			"hitWindowsMs": [[70, 105], [142, 177], [214, 249], [286, 321], [358, 393], [430, 465], [585, 665]],
+			"dodgeFromMs": 690,
+			"cancelFromMs": 780,
+			"shape": { "type": "line", "length": 2.5, "width": 1.3 },
+			"damage": 0.48,
+			"posture": 6,
+			"qi": 20,
+			"knockback": 0.2,
+			"dash": { "metres": 1.4, "fromMs": 50, "toMs": 600 },
+			"strokes": [
+				{
+					"ms": [60, 108],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.3
+				},
+				{
+					"ms": [132, 180],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.3
+				},
+				{
+					"ms": [204, 252],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.3
+				},
+				{
+					"ms": [276, 324],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.3
+				},
+				{
+					"ms": [348, 396],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.3
+				},
+				{
+					"ms": [420, 468],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.3
+				},
+				{
+					"ms": [570, 670],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1,
+					"life": 0.6,
+					"reach": 0.4
+				}
+			],
+			"airBonus": 1.5,
+			"final": { "damage": 1.6, "posture": 24, "knockback": 4, "heavy": true },
+			"hint": "Wave upon wave from one leg. The last one breaks."
+		},
+		"talang.5": {
+			"name": "踏浪登天",
+			"clip": "kick_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1450,
+			"hitWindowsMs": [[345, 400], [440, 490], [530, 580], [620, 670], [890, 960]],
+			"dodgeFromMs": 1080,
+			"cancelFromMs": 1200,
+			"shape": { "type": "circle", "radius": 3, "ahead": 0.6 },
+			"damage": 0.9,
+			"posture": 10,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 1.6, "fromMs": 330, "toMs": 660 },
+			"strokes": [
+				{
+					"ms": [335, 410],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.8
+				},
+				{
+					"ms": [425, 500],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.8
+				},
+				{
+					"ms": [515, 590],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.8
+				},
+				{
+					"ms": [605, 680],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.8
+				},
+				{
+					"ms": [870, 955],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 1.4
+				}
+			],
+			"safeMs": [330, 900],
+			"hold": { "by": "air", "ms": 700 },
+			"shock": 3.2,
+			"hitStopMs": 130,
+			"airBonus": 1.2,
+			"final": { "damage": 3, "posture": 60, "knockback": 3.6, "heavy": true },
+			"hint": "Walk up the wave with everybody in it, and come down with the sea."
+		},
+		"talang.counter": {
+			"name": "卸浪",
+			"clip": "kick_round",
+			"clipFromMs": 34,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[40, 135]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 215,
+			"shape": { "type": "arc", "radius": 2.4, "degrees": 220 },
+			"damage": 1.2,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 80 },
+			"strokes": [{ "ms": [26, 145], "kind": "cut", "from": "foot.R", "width": 0.9, "life": 0.55 }],
+			"heavy": true
+		},
+		"talang.finisher": {
+			"name": "沉波",
+			"clip": "kick_sky",
+			"clipFromMs": 770,
+			"clipSpeed": 1,
+			"lengthMs": 800,
+			"hitWindowsMs": [[120, 190]],
+			"dodgeFromMs": 420,
+			"cancelFromMs": 540,
+			"shape": { "type": "circle", "radius": 2, "ahead": 0.8 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 1.6, "fromMs": 0, "toMs": 110 },
+			"strokes": [
+				{
+					"ms": [95, 185],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.6,
+					"life": 1.1,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 210,
+			"finisher": true,
+			"shock": 2.4
+		}
+	}
+}

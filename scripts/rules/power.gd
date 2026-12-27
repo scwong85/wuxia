@@ -1,7 +1,7 @@
 class_name Power
 ## What an attacker adds to a move: more damage, frost, a pull. It travels with every hit to the game that keeps the enemies.
 
-enum Hold { NONE, FROST, THREAD, POINT }
+enum Hold { NONE, FROST, THREAD, POINT, AIR }
 
 var damage: float = 1.0
 var posture: float = 1.0
@@ -27,7 +27,7 @@ static func unpack(numbers: PackedFloat32Array) -> Power:
 	made.knock = clampf(numbers[2], 0.0, 4.0)
 	made.chill = clampf(numbers[3], 0.0, 3.0)
 	made.pull = clampf(numbers[4], 0.0, 4.0)
-	made.hold = clampi(int(numbers[5]), 0, Hold.POINT) as Hold
+	made.hold = clampi(int(numbers[5]), 0, Hold.AIR) as Hold
 	made.hold_ms = clampf(numbers[6], 0.0, 4000.0)
 	made.bleed = clampf(numbers[7], 0.0, 200.0)
 	return made

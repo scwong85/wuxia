@@ -4,7 +4,7 @@ extends Node3D
 ## can walk come from the same numbers.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bamboo", "Rock", "Grass"]
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass"]
 
 var terrain: Terrain
 var _spots: Dictionary[String, Array] = {}

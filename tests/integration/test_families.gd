@@ -148,3 +148,39 @@ func test_behind_and_bleeding() -> void:
 	var before: float = foe.health
 	_run(0.5)
 	assert_lt(foe.health, before)
+
+
+func _hurt_by(move: String, held: Power.Hold) -> float:
+	foe.rise()
+	foe.health = foe.most_health
+	foe.position = Vector3(0, 0, 1.5)
+	if held != Power.Hold.NONE:
+		foe.be_held(held, 2000.0)
+	var move_of_it: Dictionary = StyleData.find_move(move)
+	HitResolver.land(hero, foe, move_of_it, Vector3(0, 0, 1), true, move, 0)
+	return foe.most_health - foe.health
+
+
+func test_threads_and_the_air_make_the_right_forms_stronger() -> void:
+	assert_almost_eq(_hurt_by("qiansi.4", Power.Hold.THREAD) / _hurt_by("qiansi.4", Power.Hold.NONE), 2.4, 0.05)
+	assert_almost_eq(_hurt_by("talang.4", Power.Hold.AIR) / _hurt_by("talang.4", Power.Hold.NONE), 1.5, 0.05)
+	assert_almost_eq(_hurt_by("talang.4", Power.Hold.THREAD) / _hurt_by("talang.4", Power.Hold.NONE), 1.0, 0.05)
+
+
+func test_a_kick_throws_into_the_air_and_down_again() -> void:
+	hero.arm(0, "talang")
+	foe.position = Vector3(0, 0, 1.4)
+	hero.start("talang.1", Vector3(0, 0, 1), 0.0)
+	_run(0.7)
+	assert_eq(foe.hold, Power.Hold.AIR)
+	assert_gt(foe.skeleton.position.y, 0.6)
+	_run(1.4)
+	assert_eq(foe.skeleton.position.y, 0.0)
+
+
+func test_the_open_fan_answers() -> void:
+	hero.arm(0, "tingsong")
+	hero.start("tingsong.1", Vector3(0, 0, 1), 0.0)
+	_run(0.1)
+	assert_eq(hero.receive(foe, foe.style()["moves"]["dummy_sabre.chop"], Vector3(0, 0, -1)), "parry")
+	assert_eq(hero.running_move()["name"], "还风")

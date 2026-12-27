@@ -1,0 +1,30 @@
+{
+	"name": "云顶讲坛",
+	"english": "Summit Court",
+	"half": [14, 10.5],
+	"start": [0, 7.4],
+	"doors": [],
+	"solids": [
+		{ "kind": "rock", "at": [-10.8, -6], "size": [2.6, 2.6], "top": 1.2 },
+		{ "kind": "rock", "at": [10.8, -6], "size": [2.6, 2.6], "top": 1.2 },
+		{ "kind": "rock", "at": [-10.8, 5.4], "size": [2.6, 2.6], "top": 1 },
+		{ "kind": "rock", "at": [10.8, 5.4], "size": [2.6, 2.6], "top": 1 }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Bell", "at": [0, -8.4] },
+		{ "kind": "Banner", "at": [-5, -8.4] },
+		{ "kind": "Banner", "at": [5, -8.4] },
+		{ "kind": "StoneLamp", "at": [-7.6, -3] },
+		{ "kind": "StoneLamp", "at": [7.6, -3] },
+		{ "kind": "StoneLamp", "at": [-7.6, 4] },
+		{ "kind": "StoneLamp", "at": [7.6, 4] }
+	],
+	"plants": [
+		{ "kind": "Rock", "at": [0, 0], "size": [27, 19], "count": 3 },
+		{ "kind": "Grass", "at": [0, 0], "size": [27, 19], "count": 61 }
+	],
+	"spots": [[0, -4]],
+	"abyss": true,
+	"floors": [{ "at": [0, 0], "size": [27, 19] }]
+}

@@ -56,6 +56,12 @@ func play(_delta: float) -> void:
 	if near == null or errand != Vector3.INF and near.position.distance_to(hero.position) > 9.0:
 		_run_errand(hero)
 		return
+	if near.position.distance_to(hero.position) > 3.0 and not Fighter.land.clear(Fighter.flat(hero.position), Fighter.flat(near.position), hero.position.y):
+		var before: Vector3 = errand
+		errand = near.position
+		_run_errand(hero)
+		errand = before
+		return
 	var way: Vector3 = near.position - hero.position
 	way.y = 0.0
 	hero.aim = way

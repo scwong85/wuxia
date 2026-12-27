@@ -1,0 +1,290 @@
+{
+	"id": "saoye",
+	"name": "扫叶棍法",
+	"english": "Leaf Sweeper",
+	"about": "Wide sweeps that decide who stands where.",
+	"family": "long",
+	"school": "zhenyue",
+	"stance": "staff_idle",
+	"brush": { "split": 0.25, "wash": 0.2, "bump": 0.2 },
+	"chain": ["saoye.light1", "saoye.light2", "saoye.light3"],
+	"forms": ["saoye.1", "saoye.2", "saoye.3", "saoye.4", "saoye.5"],
+	"counter": "saoye.counter",
+	"finisher": "saoye.finisher",
+	"weapon": { "model": "Staff", "tip": 1.16 },
+	"moves": {
+		"saoye.light1": {
+			"name": "左扫",
+			"clip": "staff_swing",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[88, 165]],
+			"dodgeFromMs": 175,
+			"cancelFromMs": 265,
+			"shape": { "type": "arc", "radius": 2.9, "degrees": 180 },
+			"damage": 0.7,
+			"posture": 10,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.6, "fromMs": 30, "toMs": 140 },
+			"strokes": [{ "ms": [76, 175], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+		},
+		"saoye.light2": {
+			"name": "右扫",
+			"clip": "staff_back",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 540,
+			"hitWindowsMs": [[88, 165]],
+			"dodgeFromMs": 175,
+			"cancelFromMs": 270,
+			"shape": { "type": "arc", "radius": 2.9, "degrees": 180 },
+			"damage": 0.7,
+			"posture": 10,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.6, "fromMs": 30, "toMs": 140 },
+			"strokes": [{ "ms": [76, 175], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+		},
+		"saoye.light3": {
+			"name": "敲钟",
+			"clip": "staff_smash",
+			"clipFromMs": 0,
+			"clipSpeed": 1.26,
+			"lengthMs": 620,
+			"hitWindowsMs": [[96, 145]],
+			"dodgeFromMs": 160,
+			"cancelFromMs": 290,
+			"shape": { "type": "capsule", "length": 3, "radius": 0.6 },
+			"damage": 1.4,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 0.8, "fromMs": 40, "toMs": 130 },
+			"strokes": [{ "ms": [82, 150], "kind": "cut", "from": "weapon", "width": 0.9, "life": 0.5 }],
+			"heavy": true,
+			"shock": 1
+		},
+		"saoye.1": {
+			"name": "扫阶",
+			"clip": "staff_step",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 700,
+			"hitWindowsMs": [[118, 250]],
+			"dodgeFromMs": 265,
+			"cancelFromMs": 370,
+			"shape": { "type": "arc", "radius": 3.6, "degrees": 240 },
+			"damage": 1.7,
+			"posture": 44,
+			"qi": 10,
+			"knockback": 0.6,
+			"dash": { "metres": 0.8, "fromMs": 40, "toMs": 200 },
+			"strokes": [
+				{
+					"ms": [105, 255],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.1,
+					"life": 0.6,
+					"reach": 0.4
+				}
+			],
+			"heavy": true,
+			"hint": "Sweep the temple steps: low, wide, and hard on posture."
+		},
+		"saoye.2": {
+			"name": "拨叶",
+			"clip": "staff_part",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[95, 180], [270, 355]],
+			"dodgeFromMs": 370,
+			"cancelFromMs": 460,
+			"shape": { "type": "arc", "radius": 3.6, "degrees": 220 },
+			"damage": 1.05,
+			"posture": 14,
+			"qi": 13,
+			"knockback": 0.4,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 300 },
+			"strokes": [
+				{
+					"ms": [82, 185],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 0.5,
+					"reach": 0.3
+				},
+				{
+					"ms": [258, 360],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"pull": 2.2,
+			"hint": "Two sweeps that brush everybody together in front of you."
+		},
+		"saoye.3": {
+			"name": "旋风",
+			"clip": "staff_whirl",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1250,
+			"hitWindowsMs": [[125, 215], [345, 435], [565, 655], [785, 875], [960, 1040]],
+			"dodgeFromMs": 1060,
+			"cancelFromMs": 1140,
+			"shape": { "type": "circle", "radius": 3.4, "ahead": 0 },
+			"damage": 1.15,
+			"posture": 14,
+			"qi": 16,
+			"knockback": 1.6,
+			"dash": { "metres": 3.6, "fromMs": 120, "toMs": 980 },
+			"strokes": [
+				{
+					"ms": [110, 1040],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"steady": true,
+			"final": { "damage": 2.2, "posture": 30, "knockback": 4.6, "heavy": true },
+			"hint": "A slow whirlwind that nobody gets through."
+		},
+		"saoye.4": {
+			"name": "落木",
+			"clip": "staff_fall",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[360, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "line", "length": 4.4, "width": 1.6 },
+			"damage": 2.4,
+			"posture": 42,
+			"qi": 20,
+			"knockback": 1.8,
+			"dash": { "metres": 2.8, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [342, 425],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.5,
+					"life": 0.8,
+					"reach": 0.8
+				}
+			],
+			"heavy": true,
+			"shock": 2.6,
+			"safeMs": [150, 330],
+			"hint": "Come down like a tree: a long line, and little posture left."
+		},
+		"saoye.5": {
+			"name": "满山秋",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560], [625, 730], [795, 900], [965, 1070], [1135, 1240], [1340, 1420]],
+			"dodgeFromMs": 1500,
+			"cancelFromMs": 1620,
+			"shape": { "type": "circle", "radius": 5.2, "ahead": 0 },
+			"damage": 0.75,
+			"posture": 12,
+			"qi": 40,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [444, 1310],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 2.4
+				},
+				{
+					"ms": [1300, 1400],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 1.6
+				}
+			],
+			"steady": true,
+			"pull": 1.4,
+			"shock": 4,
+			"hitStopMs": 110,
+			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
+			"hint": "All the leaves of the mountain turn around you, and then all of them fall."
+		},
+		"saoye.counter": {
+			"name": "回帚",
+			"clip": "staff_back",
+			"clipFromMs": 48,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[45, 135]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 230,
+			"shape": { "type": "arc", "radius": 3.6, "degrees": 220 },
+			"damage": 0.8,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [30, 145],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"saoye.finisher": {
+			"name": "叶落归根",
+			"clip": "staff_fall",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 920,
+			"hitWindowsMs": [[360, 440]],
+			"dodgeFromMs": 540,
+			"cancelFromMs": 640,
+			"shape": { "type": "circle", "radius": 2.2, "ahead": 1.4 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2.2,
+			"dash": { "metres": 2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [342, 425],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 1.1,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 220,
+			"finisher": true,
+			"shock": 2.6
+		}
+	}
+}

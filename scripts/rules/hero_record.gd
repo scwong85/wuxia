@@ -23,7 +23,7 @@ var inner: String = ""
 var gear: Array[Dictionary] = []
 var worn: Dictionary[String, Dictionary] = {}  ## slot -> item
 var pages: Dictionary[String, int] = {}  ## style or 内功 -> 秘籍 pages
-var schools: Dictionary[String, Dictionary] = {}  ## id -> {member, standing, trials}
+var schools: Dictionary[String, Dictionary] = {}  ## id -> {member, standing, trials: won and not used yet}
 var runs: Dictionary[String, int] = {}  ## dungeon -> highest tier won
 var count: int = 0  ## runs begun
 
@@ -138,7 +138,7 @@ func ripe(id: String) -> bool:
 	return not art(id).is_empty() and Mastery.ripe(art(id)["points"], art(id)["opened"])
 
 
-## How a breakthrough can be had now: "page", "teacher", or "" with neither.
+## How a breakthrough can be had now: "page", "teacher" or "trial" (won against the master of its school).
 func ways_to_break(id: String) -> PackedStringArray:
 	var ways: PackedStringArray = []
 	if not ripe(id):
@@ -148,6 +148,8 @@ func ways_to_break(id: String) -> PackedStringArray:
 	var school: String = school_of(id)
 	if is_member(school) and standing(school) >= BREAK_STANDING[int(art(id)["opened"])]:
 		ways.append("teacher")
+	if is_member(school) and int(schools[school]["trials"]) > 0:
+		ways.append("trial")
 	return ways
 
 
@@ -156,6 +158,8 @@ func break_through(id: String, way: String) -> bool:
 		return false
 	if way == "page":
 		pages[id] -= 1
+	elif way == "trial":
+		schools[school_of(id)]["trials"] -= 1
 	else:
 		schools[school_of(id)]["standing"] -= BREAK_STANDING[int(art(id)["opened"])]
 	art(id)["opened"] = int(art(id)["opened"]) + 1
@@ -226,6 +230,11 @@ func leave(school: String) -> bool:
 func earn_standing(school: String, amount: int) -> void:
 	if is_member(school):
 		schools[school]["standing"] = standing(school) + amount
+
+
+func win_trial(school: String) -> void:
+	if is_member(school):
+		schools[school]["trials"] = mini(int(schools[school]["trials"]) + 1, 5)
 
 
 func can_be_taught(id: String) -> bool:

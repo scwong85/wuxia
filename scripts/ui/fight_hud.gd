@@ -227,7 +227,7 @@ func _draw_bars() -> void:
 		for layer: int in roundi(dummy.chill):
 			_bars.draw_circle(at + Vector2(-28 + layer * 11, 18), 4.0, Color(0.20, 0.42, 0.62))
 		if dummy.state == Fighter.Kind.HELD:
-			_seal(at - Vector2(0, 24), "冰" if dummy.hold == Power.Hold.FROST else "定", Color(0.20, 0.42, 0.62))
+			_seal(at - Vector2(0, 24), {Power.Hold.FROST: "冰", Power.Hold.THREAD: "缚", Power.Hold.AIR: "空"}.get(dummy.hold, "定"), Color(0.20, 0.42, 0.62))
 		if dummy.state == Fighter.Kind.BROKEN:
 			_seal(at - Vector2(0, 24), "破")
 		elif dummy.winding_up():

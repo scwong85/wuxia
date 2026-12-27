@@ -201,5 +201,405 @@
 		"weight": 0.85,
 		"xp": 220,
 		"leaps": true
+	},
+	"master_qingyan": {
+		"name": "闻人先生",
+		"english": "Master Wenren",
+		"body": "Scholar",
+		"style": "master_qingyan",
+		"rank": "boss",
+		"health": 2300,
+		"posture": 470,
+		"speed": 0.68,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["master_qingyan.one", "master_qingyan.two", "master_qingyan.three"],
+				"reach": [0, 3],
+				"weight": 4,
+				"rest": [1, 1.6]
+			},
+			{
+				"moves": ["master_qingyan.one", "master_qingyan.slow"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.1, 1.7]
+			},
+			{ "moves": ["master_qingyan.f3"], "reach": [1, 4.6], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["master_qingyan.f4"], "reach": [0, 4.2], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["master_qingyan.f2"], "reach": [0, 3], "weight": 2, "rest": [1.2, 1.8] },
+			{
+				"moves": ["master_qingyan.last"],
+				"reach": [1.5, 6.5],
+				"weight": 2,
+				"rest": [2, 2.6],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.45,
+				"enter": "master_qingyan.stand",
+				"says": "且听松声",
+				"rest": 0.78,
+				"speed": 0.08,
+				"gloom": 0.35
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.75,
+		"weight": 0.7,
+		"xp": 130,
+		"leaps": true
+	},
+	"master_wudeng": {
+		"name": "九姨",
+		"english": "Aunt Jiu",
+		"body": "Assassin",
+		"style": "master_wudeng",
+		"rank": "boss",
+		"health": 2300,
+		"posture": 470,
+		"speed": 0.68,
+		"keep": [2.8, 5],
+		"attacks": [
+			{
+				"moves": ["master_wudeng.one", "master_wudeng.two", "master_wudeng.three"],
+				"reach": [0, 2.8],
+				"weight": 4,
+				"rest": [1, 1.6]
+			},
+			{
+				"moves": ["master_wudeng.one", "master_wudeng.slow"],
+				"reach": [0, 2.8],
+				"weight": 2,
+				"rest": [1.1, 1.7]
+			},
+			{ "moves": ["master_wudeng.f2"], "reach": [2, 5.4], "weight": 4, "rest": [1.2, 1.8] },
+			{ "moves": ["master_wudeng.f1"], "reach": [0, 3], "weight": 2, "rest": [1.2, 1.8] },
+			{ "moves": ["master_wudeng.f3"], "reach": [0, 2.2], "weight": 2, "rest": [1.2, 1.8] },
+			{
+				"moves": ["master_wudeng.f4"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.2, 1.8],
+				"phase": 2
+			},
+			{
+				"moves": ["master_wudeng.last"],
+				"reach": [1, 5],
+				"weight": 2,
+				"rest": [2, 2.6],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.45,
+				"enter": "master_wudeng.stand",
+				"says": "灯灭了",
+				"rest": 0.78,
+				"speed": 0.08,
+				"gloom": 0.35
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.75,
+		"weight": 0.7,
+		"xp": 130,
+		"leaps": true
+	},
+	"master_beishuo": {
+		"name": "霍校尉",
+		"english": "Captain Huo",
+		"body": "Soldier",
+		"style": "master_beishuo",
+		"rank": "boss",
+		"health": 2300,
+		"posture": 470,
+		"speed": 0.68,
+		"keep": [3.6, 5.4],
+		"attacks": [
+			{
+				"moves": ["master_beishuo.one", "master_beishuo.two", "master_beishuo.three"],
+				"reach": [0, 4.2],
+				"weight": 4,
+				"rest": [1, 1.6]
+			},
+			{
+				"moves": ["master_beishuo.one", "master_beishuo.slow"],
+				"reach": [0, 4.2],
+				"weight": 2,
+				"rest": [1.1, 1.7]
+			},
+			{ "moves": ["master_beishuo.f1"], "reach": [3, 7.6], "weight": 4, "rest": [1.2, 1.8] },
+			{ "moves": ["master_beishuo.f3"], "reach": [0, 3.2], "weight": 2, "rest": [1.2, 1.8] },
+			{ "moves": ["master_beishuo.f4"], "reach": [1, 5], "weight": 3, "rest": [1.2, 1.8] },
+			{
+				"moves": ["master_beishuo.last"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [2, 2.6],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.45,
+				"enter": "master_beishuo.stand",
+				"says": "破阵！",
+				"rest": 0.78,
+				"speed": 0.08,
+				"gloom": 0.35
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.75,
+		"weight": 0.7,
+		"xp": 130,
+		"leaps": true
+	},
+	"master_hanting": {
+		"name": "沈宫主",
+		"english": "Mistress Shen",
+		"body": "Lady",
+		"style": "master_hanting",
+		"rank": "boss",
+		"health": 2300,
+		"posture": 470,
+		"speed": 0.68,
+		"keep": [2.6, 4.6],
+		"attacks": [
+			{
+				"moves": ["master_hanting.one", "master_hanting.two", "master_hanting.three"],
+				"reach": [0, 2.8],
+				"weight": 4,
+				"rest": [1, 1.6]
+			},
+			{
+				"moves": ["master_hanting.one", "master_hanting.slow"],
+				"reach": [0, 2.8],
+				"weight": 2,
+				"rest": [1.1, 1.7]
+			},
+			{ "moves": ["master_hanting.f2"], "reach": [2, 5.6], "weight": 4, "rest": [1.2, 1.8] },
+			{ "moves": ["master_hanting.f3"], "reach": [0, 2.6], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["master_hanting.f1"], "reach": [0, 2.8], "weight": 2, "rest": [1.2, 1.8] },
+			{
+				"moves": ["master_hanting.f4"],
+				"reach": [0, 3.4],
+				"weight": 2,
+				"rest": [1.2, 1.8],
+				"phase": 2
+			},
+			{
+				"moves": ["master_hanting.last"],
+				"reach": [0, 4],
+				"weight": 2,
+				"rest": [2, 2.6],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.45,
+				"enter": "master_hanting.stand",
+				"says": "潮来了",
+				"rest": 0.78,
+				"speed": 0.08,
+				"gloom": 0.35
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.75,
+		"weight": 0.7,
+		"xp": 130,
+		"leaps": true
+	},
+	"master_zhenyue": {
+		"name": "石长老",
+		"english": "Elder Shi",
+		"body": "Monk",
+		"style": "master_zhenyue",
+		"rank": "boss",
+		"health": 2600,
+		"posture": 470,
+		"speed": 0.56,
+		"keep": [2.6, 4.4],
+		"attacks": [
+			{
+				"moves": ["master_zhenyue.one", "master_zhenyue.two", "master_zhenyue.three"],
+				"reach": [0, 2.8],
+				"weight": 4,
+				"rest": [1, 1.6]
+			},
+			{
+				"moves": ["master_zhenyue.one", "master_zhenyue.slow"],
+				"reach": [0, 2.8],
+				"weight": 2,
+				"rest": [1.1, 1.7]
+			},
+			{ "moves": ["master_zhenyue.f1"], "reach": [0, 3.4], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["master_zhenyue.f2"], "reach": [2, 5.6], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["master_zhenyue.f3"], "reach": [0, 3.4], "weight": 3, "rest": [1.2, 1.8] },
+			{
+				"moves": ["master_zhenyue.f4"],
+				"reach": [0, 3.2],
+				"weight": 2,
+				"rest": [1.2, 1.8],
+				"phase": 2
+			},
+			{
+				"moves": ["master_zhenyue.last"],
+				"reach": [0, 5],
+				"weight": 2,
+				"rest": [2, 2.6],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.45,
+				"enter": "master_zhenyue.stand",
+				"says": "山不动",
+				"rest": 0.78,
+				"speed": 0.08,
+				"gloom": 0.35
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.75,
+		"weight": 0.7,
+		"xp": 130,
+		"leaps": true,
+		"size": 1.08
+	},
+	"novice": {
+		"name": "武僧",
+		"english": "Staff Monk",
+		"body": "Monk",
+		"style": "foe_staff",
+		"rank": "fodder",
+		"health": 74,
+		"posture": 64,
+		"speed": 0.6,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3.3],
+				"weight": 3,
+				"rest": [1.8, 2.8]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.4], "weight": 2, "rest": [1.8, 3] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"xp": 9
+	},
+	"guardian": {
+		"name": "金刚",
+		"english": "Guardian",
+		"body": "Monk",
+		"style": "foe_guardian",
+		"rank": "elite",
+		"health": 980,
+		"posture": 340,
+		"speed": 0.6,
+		"keep": [2.8, 4.2],
+		"attacks": [
+			{
+				"moves": ["foe_guardian.one", "foe_guardian.two", "foe_guardian.three"],
+				"reach": [0, 2.8],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_guardian.gate"], "reach": [0, 3.2], "weight": 2, "rest": [1.4, 2] },
+			{ "moves": ["foe_guardian.ram"], "reach": [2, 5.4], "weight": 2, "rest": [1.4, 2] },
+			{ "moves": ["foe_guardian.drop"], "reach": [3, 7.5], "weight": 3, "rest": [1.6, 2.2] },
+			{ "moves": ["foe_guardian.bell"], "reach": [0, 3.4], "weight": 2, "rest": [1.9, 2.5] }
+		],
+		"size": 1.22,
+		"poise": "light",
+		"resist": 0.5,
+		"weight": 0.65,
+		"xp": 55,
+		"leaps": true
+	},
+	"abbot": {
+		"name": "空明方丈",
+		"english": "Abbot Kongming",
+		"body": "Abbot",
+		"style": "abbot",
+		"rank": "boss",
+		"health": 3900,
+		"posture": 640,
+		"speed": 0.55,
+		"keep": [3.2, 4.8],
+		"attacks": [
+			{
+				"moves": ["abbot.one", "abbot.two", "abbot.three"],
+				"reach": [0, 3.6],
+				"weight": 4,
+				"rest": [1, 1.5]
+			},
+			{
+				"moves": ["abbot.one", "abbot.slow"],
+				"reach": [0, 3.6],
+				"weight": 2,
+				"rest": [1.1, 1.6]
+			},
+			{ "moves": ["abbot.step"], "reach": [0, 4], "weight": 2, "rest": [1.1, 1.6] },
+			{
+				"moves": ["abbot.part", "abbot.gate"],
+				"reach": [0, 4.2],
+				"weight": 3,
+				"rest": [1.3, 1.9]
+			},
+			{ "moves": ["abbot.fall"], "reach": [3.4, 8], "weight": 4, "rest": [1.2, 1.8] },
+			{ "moves": ["abbot.bell"], "reach": [0, 3.8], "weight": 2, "rest": [1.6, 2.2] },
+			{
+				"moves": ["abbot.whirl"],
+				"reach": [0, 5],
+				"weight": 3,
+				"rest": [1.6, 2.2],
+				"phase": 2
+			},
+			{
+				"moves": ["abbot.dusk"],
+				"reach": [0, 6],
+				"weight": 2,
+				"rest": [1.9, 2.5],
+				"phase": 2
+			},
+			{
+				"moves": ["abbot.autumn"],
+				"reach": [0, 5.5],
+				"weight": 2,
+				"rest": [2.2, 2.8],
+				"phase": 2
+			}
+		],
+		"phases": [
+			{
+				"below": 0.5,
+				"enter": "abbot.stand",
+				"says": "山雨欲来",
+				"rest": 0.78,
+				"speed": 0.12,
+				"gloom": 0.45
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.82,
+		"weight": 0.9,
+		"size": 1.06,
+		"xp": 260,
+		"leaps": true
 	}
 }

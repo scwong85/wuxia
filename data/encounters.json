@@ -21,5 +21,16 @@
 	},
 	"tower": { "name": "铁塔", "english": "Iron Tower", "waves": [{ "brute": 1, "cutter": 2 }] },
 	"nightwalker": { "name": "夜行人", "english": "Night Walker", "waves": [{ "cutter": 3 }, { "nightwalker": 1 }] },
-	"keeper": { "name": "守灯人", "english": "Keeper of the Lamp", "waves": [{ "keeper": 1 }] }
+	"keeper": { "name": "守灯人", "english": "Keeper of the Lamp", "waves": [{ "keeper": 1 }] },
+	"abbot": { "name": "空明方丈", "english": "Abbot Kongming", "waves": [{ "abbot": 1 }] },
+	"monks": {
+		"name": "罗汉阵",
+		"english": "Monks",
+		"waves": [{ "novice": 4 }, { "guardian": 1, "novice": 2 }]
+	},
+	"master_qingyan": { "name": "闻人先生", "english": "Master Wenren", "waves": [{ "master_qingyan": 1 }] },
+	"master_wudeng": { "name": "九姨", "english": "Aunt Jiu", "waves": [{ "master_wudeng": 1 }] },
+	"master_beishuo": { "name": "霍校尉", "english": "Captain Huo", "waves": [{ "master_beishuo": 1 }] },
+	"master_hanting": { "name": "沈宫主", "english": "Mistress Shen", "waves": [{ "master_hanting": 1 }] },
+	"master_zhenyue": { "name": "石长老", "english": "Elder Shi", "waves": [{ "master_zhenyue": 1 }] }
 }

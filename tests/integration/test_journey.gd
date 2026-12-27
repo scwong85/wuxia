@@ -117,3 +117,32 @@ func test_every_page_of_the_book_opens() -> void:
 	game.title.show_heroes()
 	game.title._make(1)
 	assert_true(game.title.visible)
+
+
+func test_a_trial_won_is_a_breakthrough() -> void:
+	game.set_out("trial_qingyan", 1, 4)
+	assert_eq(game._teachers.size(), 0)
+	while game.room()["kind"] != "boss":
+		_clear_room()
+		while game.choice.open():
+			game.choice.pick(0)
+			await wait_physics_frames(1)
+		game.hero.position = game.door_spot(0)
+		_run(0.6)
+	_clear_room()
+	assert_eq(int(game.record.schools["qingyan"]["trials"]), 1)
+	game.record.styles["tingyu"]["points"] = 120.0
+	assert_has(Array(game.record.ways_to_break("tingyu")), "trial")
+	assert_true(game.record.break_through("tingyu", "trial"))
+	assert_eq(int(game.record.schools["qingyan"]["trials"]), 0)
+	game._finish_offers()
+
+
+func test_the_masters_wait_at_home() -> void:
+	assert_eq(game._teachers.size(), 5)
+	game.hero.position = game._teachers["zhenyue"].position + Vector3(1.4, 0, 0)
+	assert_eq(game.teacher_near(), "zhenyue")
+	game.ledger.open("schools")
+	game.ledger._ask_to_join("zhenyue")
+	game.ledger._ask_to_leave("qingyan")
+	game.ledger.close()
