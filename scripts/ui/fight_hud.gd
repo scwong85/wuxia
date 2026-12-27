@@ -13,6 +13,7 @@ const PULSE: float = 0.45
 static var _met: Dictionary[Damage.Ward, bool] = {}  ## the wards that have been explained
 
 var party: PartyPanel
+var small_map: MiniMap
 var _arena: Stage
 var settings: SettingsPanel
 var _corner_rows: VBoxContainer
@@ -63,6 +64,8 @@ func _ready() -> void:
 	_side.add_child(_forms)
 
 	add_child(TouchControls.new(_arena))
+	small_map = MiniMap.new(_arena)
+	add_child(small_map)
 	var top: PanelContainer = _panel(Control.PRESET_TOP_RIGHT)
 	_corner = top
 	var rows: VBoxContainer = VBoxContainer.new()
@@ -217,12 +220,17 @@ func _process(delta: float) -> void:
 	_news_left = maxf(_news_left - delta, 0.0)
 	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch
 	_corner.visible = not covered and not settings.visible
+	small_map.visible = _arena.ready_to_play and _arena.shows_map() and Settings.kept("small_map", true) and not covered and not settings.visible and not (Settings.on_touch and _menu_open)
+	small_map.position = Vector2(_bars.size.x - MiniMap.SIDE - 16.0, _corner.position.y + _corner.size.y + 8.0)
+	small_map.scale = Vector2.ONE * (0.8 if Settings.on_touch else 1.0)
+	if Settings.on_touch:
+		small_map.position.x += MiniMap.SIDE * 0.2
 	_menu.text = "Close" if _arena.practice.visible or _arena.tuning.visible else "Menu"
 	_tally.visible = _arena.shows_tally() and not Settings.on_touch
 	_tally.text = Words.say("Hits %d   Perfect dashes %d\nBreaks %d   Finishers %d") % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
-	var showing: String = str(style["id"], _arena.hero.build.inner, _arena.hero.styles.size(), _arena.hero.tier())
+	var showing: String = str(style["id"], _arena.hero.build.inner, _arena.hero.styles.size(), _arena.hero.tier(), _arena.remedy().get("id", ""))
 	if _shown == showing:
 		return
 	_shown = showing
@@ -244,11 +252,14 @@ func _list_arts(style: Dictionary) -> void:
 	_row(moves[Kit.ultimate(style, tier)]["name"], Settings.label("ultimate"))
 	_row("Dash", Settings.label("dodge"))
 	_row("轻功", Settings.label("leap"))
+	if not _arena.remedy().is_empty():
+		_row(Craft.about(_arena.remedy()["id"])["name"], Settings.label("remedy"))
 
 
 ## What is ready, for those without buttons on the screen: the weapon in hand large, the other small.
 func _draw_arts(hero: Fighter) -> void:
 	var middle: Vector2 = Vector2(_bars.size.x * 0.5, _bars.size.y - 52.0)
+	_draw_remedy(middle + Vector2(-104, 8))
 	for i: int in hero.styles.size():
 		var style: Dictionary = hero.styles[(hero.slot + i) % hero.styles.size()]
 		var r: float = 30.0 if i == 0 else 18.0
@@ -264,6 +275,19 @@ func _draw_arts(hero: Fighter) -> void:
 			var text: String = Words.say(Settings.TOUCH_LABELS[button]) if wait <= 0.0 else str(ceili(wait))
 			var size: int = roundi(r * (0.95 if text.length() < 3 else 0.7))
 			_bars.draw_string(PaperTheme.font(), at + Vector2(-r, size * 0.36), text, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size, Color(ink, 1.0 if wait <= 0.0 else 0.6))
+
+
+## The medicine beside them.
+func _draw_remedy(middle: Vector2) -> void:
+	var it: Dictionary = _arena.remedy()
+	if it.is_empty():
+		return
+	var ready: bool = it["left"] > 0 and it["wait"] <= 0.0
+	var ink: Color = Color(PaperTheme.GOOD, 1.0 if ready else 0.45)
+	_bars.draw_circle(middle, 22.0, Color(PaperTheme.PAPER, 0.85), true, -1.0, true)
+	_bars.draw_arc(middle, 22.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - it["wait"]), 32, ink, 4.0, true)
+	_bars.draw_string(PaperTheme.font(), middle + Vector2(-22, 7), Words.say("药"), HORIZONTAL_ALIGNMENT_CENTER, 44, 20 if Words.language == "zh" else 14, ink)
+	_bars.draw_string(PaperTheme.font(), middle + Vector2(12, 24), str(it["left"]), HORIZONTAL_ALIGNMENT_CENTER, 20, 16, PaperTheme.INK)
 
 
 func _row(text: String, button: String, size: int = 17, there: float = 1.0) -> void:

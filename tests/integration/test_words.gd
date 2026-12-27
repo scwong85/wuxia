@@ -86,11 +86,25 @@ func test_no_page_mixes_the_languages() -> void:
 			game.hud.settings.open(tab)
 			_look_at(game.hud.settings, tab)
 		game.hud.settings.close()
-		for who: String in ["peddler", "smith"]:
+		game.record.pouch.assign({"iron": 3, "salve": 2, "stew": 1, "lode": 1})
+		game.ledger.bag.kind = BagPage.POUCH
+		for id: String in game.record.pouch:
+			game.ledger.open("gear")
+			game.ledger.bag._pouch._chosen = id
+			game.ledger.refresh()
+			_look_at(game.ledger, "pouch, " + id)
+		game.ledger.bag.kind = ""
+		game.ledger.close()
+		game.record.bounties.assign([{"kind": "bandits", "ease": 1, "tier": 1, "count": 99}, {"kind": "medicine", "ease": 0, "tier": 2, "count": 0}])
+		game.board.open()
+		_look_at(game.board, "board")
+		game.board.close()
+		for who: String in ["peddler", "smith", "innkeeper"]:
 			game.shop.open(who)
 			_look_at(game.shop, who)
-			game.shop._turn("sell" if who == "smith" else "temper")
-			_look_at(game.shop, who + ", the other side")
+			for side: String in ["sell", "temper"]:
+				game.shop._turn(side)
+				_look_at(game.shop, who + ", " + side)
 		game.shop.close()
 		game.title.show_heroes()
 		_look_at(game.title, "title")

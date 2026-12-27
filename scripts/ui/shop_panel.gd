@@ -6,6 +6,7 @@ var game: Journey
 var person: String = ""
 var _side: String = "sell"
 var _said: String = ""
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _init(journey: Journey) -> void:
@@ -17,7 +18,7 @@ func _init(journey: Journey) -> void:
 func open(id: String) -> void:
 	person = id
 	_said = ""
-	_side = "temper" if Shop.about(id).get("tempers", false) else "sell"
+	_side = "make" if Shop.about(id).has("crafts") else "temper" if Shop.about(id).get("tempers", false) else "sell"
 	visible = true
 	refresh()
 
@@ -52,11 +53,15 @@ func refresh() -> void:
 		words(left, "Nothing for sale here, only good work.", 18, 0.75)
 	var right: VBoxContainer = column(both, 1.0, 8)
 	var sides: HBoxContainer = row(right, 6)
+	if shop.has("crafts"):
+		option(sides, "Make", _turn.bind("make"), _side == "make")
 	if shop.get("buys", false):
 		option(sides, "Sell", _turn.bind("sell"), _side == "sell")
 	if shop.get("tempers", false):
 		option(sides, "Temper", _turn.bind("temper"), _side == "temper")
-	if _side == "sell":
+	if _side == "make":
+		_making(right, hero, shop["crafts"])
+	elif _side == "sell":
 		_selling(right, hero)
 	else:
 		_tempering(right, hero)
@@ -90,6 +95,9 @@ func _offer(left: Node, hero: HeroRecord, one: Dictionary, index: int) -> void:
 		"thing":
 			words(about, World.thing(one["id"])["name"], 21)
 			words(about, World.thing(one["id"])["about"], 16, 0.8)
+		"supply":
+			words(about, "%s ×%d" % [Craft.about(one["id"])["name"], hero.pouch.get(one["id"], 0)] if hero.pouch.has(one["id"]) else str(Craft.about(one["id"])["name"]), 21)
+			words(about, Craft.about(one["id"])["about"], 16, 0.8)
 	button(line, "Sold" if one["gone"] else Words.say("Buy for %d") % one["price"], _buy.bind(index), Shop.can_buy(one, hero))
 
 
@@ -116,7 +124,55 @@ func _selling(right: Node, hero: HeroRecord) -> void:
 		var here: HBoxContainer = row(slip(right), 8)
 		KindIcon.put(here, Loot.slot_of(item), 18.0)
 		words(here, "%s · %d" % [Loot.title(item), int(item["tier"])], 18, 1.0, grade_ink(item))
+		if Shop.about(person).get("breaks", false):
+			button(here, "Take apart", _break_up.bind(i)).tooltip_text = pieces_text(Craft.remains(item))
 		button(here, Words.say("Sell for %d") % Loot.price(item), _sell.bind(i))
+
+
+static func pieces_text(what: Dictionary) -> String:
+	return Words.say(", ").join(what.keys().map(func(id: String) -> String: return "%s ×%d" % [Craft.about(id)["name"], int(what[id])]))
+
+
+func _break_up(index: int) -> void:
+	if index < game.record.gear.size():
+		_said = Words.say("Left of it: %s") % pieces_text(Craft.break_up(index, game.record))
+		game.traded([])
+	refresh()
+
+
+## What this person can make, with what it takes. Missing materials stand in red.
+func _making(right: Node, hero: HeroRecord, recipes: Array) -> void:
+	for id: String in recipes:
+		var one: Dictionary = Craft.recipe(id)
+		var gear: bool = str(one["makes"]).begins_with("gear:")
+		var line: HBoxContainer = row(slip(right), 10)
+		var about: VBoxContainer = VBoxContainer.new()
+		about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		about.add_theme_constant_override("separation", 1)
+		line.add_child(about)
+		if gear:
+			words(about, BagPage.kind_name(one["makes"].get_slice(":", 1)), 21)
+			words(about, "A new piece, better than most that lie on the road.", 16, 0.8)
+		else:
+			words(about, str(Craft.about(one["makes"])["name"]) + (" ×%d" % int(one["count"]) if int(one["count"]) > 1 else ""), 21)
+			words(about, Craft.about(one["makes"])["about"], 16, 0.8)
+		var needs: HFlowContainer = HFlowContainer.new()
+		needs.add_theme_constant_override("h_separation", 12)
+		about.add_child(needs)
+		for need: String in one["needs"]:
+			var have: int = hero.pouch.get(need, 0)
+			plain(needs, "%s %d/%d" % [Craft.about(need)["name"], have, int(one["needs"][need])], 16, 1.0, PaperTheme.GOOD if have >= int(one["needs"][need]) else PaperTheme.BAD)
+		button(line, Words.say("Make for %d") % int(one["silver"]), _make.bind(id), Craft.can_make(id, hero))
+
+
+func _make(id: String) -> void:
+	var made: Dictionary = Craft.make(id, game.record, _rng)
+	if made.has("base"):
+		_said = Words.say("Made: %s") % Loot.title(made)
+	elif not made.is_empty():
+		_said = Words.say("Made: %s") % Craft.about(made["supply"])["name"]
+	game.traded([])
+	refresh()
 
 
 func _sell(index: int) -> void:

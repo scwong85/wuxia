@@ -6,7 +6,10 @@
 			"english": "Creekside",
 			"place": "village",
 			"map": [0.12, 0.6],
-			"exits": [{ "to": "tea", "at": [25.6, 1.5] }]
+			"exits": [{ "to": "tea", "at": [25.6, 1.5] }],
+			"board": { "at": [-20.5, -0.6], "turn": 20 },
+			"music": "calm",
+			"air": "water"
 		},
 		"tea": {
 			"name": "三岔茶亭",
@@ -22,7 +25,10 @@
 					"needs": ["won:bamboo"],
 					"closed": "The mountain road is closed while bandits hold the valley."
 				}
-			]
+			],
+			"board": { "at": [8.6, 1.2], "turn": -30 },
+			"music": "calm",
+			"air": "birds"
 		},
 		"valley": {
 			"name": "幽篁谷口",
@@ -37,9 +43,15 @@
 					"at": [13, 4],
 					"roam": 2.5,
 					"tier": 1,
-					"gives": ["silver:12"]
+					"gives": ["silver:12", "stuff:cloth:1"]
 				}
-			]
+			],
+			"finds": [
+				{ "stuff": "leaf", "prop": "Grass", "at": [-11, 7.5], "grows": true },
+				{ "stuff": "leaf", "prop": "Grass", "at": [4.5, 1.5], "grows": true }
+			],
+			"music": "road",
+			"air": "wind"
 		},
 		"mountain": {
 			"name": "云台山脚",
@@ -54,9 +66,12 @@
 					"at": [7, -6.8],
 					"roam": 2,
 					"tier": 3,
-					"gives": ["silver:24"]
+					"gives": ["silver:24", "stuff:cloth:2"]
 				}
-			]
+			],
+			"finds": [{ "stuff": "leaf", "prop": "Grass", "at": [-6, 6], "grows": true }],
+			"music": "road",
+			"air": "wind"
 		},
 		"grove": {
 			"name": "竹海",
@@ -70,7 +85,7 @@
 					"at": [-2, -8],
 					"roam": 3.5,
 					"tier": 2,
-					"gives": ["silver:18"],
+					"gives": ["silver:18", "stuff:iron:1"],
 					"if": ["!flag:spared"]
 				},
 				{
@@ -80,15 +95,20 @@
 					"sight": 6,
 					"tier": 2,
 					"back": 180,
-					"gives": ["silver:30"]
+					"gives": ["silver:30", "stuff:jade:1"]
 				}
 			],
 			"finds": [
 				{ "thing": "herb", "prop": "Grass", "at": [-9, 3], "if": ["task:herbs"] },
 				{ "thing": "herb", "prop": "Grass", "at": [-15, -9], "if": ["task:herbs"] },
 				{ "thing": "herb", "prop": "Grass", "at": [8, -11], "if": ["task:herbs"] },
-				{ "thing": "herb", "prop": "Grass", "at": [16, 9], "if": ["task:herbs"] }
-			]
+				{ "thing": "herb", "prop": "Grass", "at": [16, 9], "if": ["task:herbs"] },
+				{ "stuff": "leaf", "prop": "Grass", "at": [-4, 4], "grows": true },
+				{ "stuff": "leaf", "prop": "Grass", "at": [10, -4], "grows": true },
+				{ "stuff": "leaf", "prop": "Grass", "at": [-18, 6], "grows": true }
+			],
+			"music": "road",
+			"air": "bamboo"
 		}
 	},
 	"people": {
@@ -187,7 +207,11 @@
 						{ "text": "Another time." }
 					]
 				}
-			]
+			],
+			"shop": {
+				"supplies": ["salve", "tea", "stew", "wine"],
+				"crafts": ["salve", "clear", "steady", "tea", "stew", "wine"]
+			}
 		},
 		"monk": {
 			"name": "扫阶僧",
@@ -245,7 +269,13 @@
 			"at": [6.4, 4.6],
 			"turn": -60,
 			"talk": [{ "text": "Everything here has a story, and I sell the story for nothing." }],
-			"shop": { "gear": 4, "pages": 2, "goods": { "herb": 25 }, "buys": true }
+			"shop": {
+				"gear": 4,
+				"pages": 2,
+				"goods": { "herb": 25 },
+				"buys": true,
+				"supplies": ["salve", "clear", "cloth", "jade"]
+			}
 		},
 		"smith": {
 			"name": "铁匠",
@@ -255,7 +285,26 @@
 			"at": [6.4, 1.2],
 			"turn": -40,
 			"talk": [{ "text": "Bring me what you wear, not what you wish for." }],
-			"shop": { "gear": 2, "slots": ["weapon"], "tempers": true, "buys": true }
+			"shop": {
+				"gear": 2,
+				"slots": ["weapon"],
+				"tempers": true,
+				"buys": true,
+				"supplies": ["iron"],
+				"crafts": [
+					"weapon",
+					"robe",
+					"shoes",
+					"pendant",
+					"frost",
+					"lode",
+					"thunder",
+					"wind",
+					"echo",
+					"fall"
+				],
+				"breaks": true
+			}
 		},
 		"scholar": {
 			"name": "迷路书生",
@@ -397,6 +446,62 @@
 			"name": "七叶兰",
 			"english": "Seven-Leaf Orchid",
 			"about": "Grows in the shade of old bamboo."
+		}
+	},
+	"bounties": {
+		"bandits": {
+			"name": "清剿",
+			"english": "Clearing the Roads",
+			"about": "Whoever makes the roads safer is paid.",
+			"text": "Defeat enemies",
+			"goal": "fell:any",
+			"count": [8, 14, 22],
+			"silver": [30, 60, 110]
+		},
+		"roamers": {
+			"name": "巡山",
+			"english": "Hunting Party",
+			"about": "Bands roam outside the village.",
+			"text": "Beat roaming bands",
+			"goal": "band:any",
+			"count": [1, 2, 4],
+			"silver": [25, 55, 120]
+		},
+		"strong": {
+			"name": "悬首",
+			"english": "The Strong Ones",
+			"about": "Some of them do not fall to the first blow.",
+			"text": "Defeat elite enemies",
+			"goal": "elite:any",
+			"count": [1, 2, 4],
+			"silver": [35, 70, 140]
+		},
+		"timber": {
+			"name": "征竹",
+			"english": "Bamboo Wanted",
+			"about": "The bridge needs mending again.",
+			"text": "Hand over cut bamboo",
+			"goal": "pay:bamboo",
+			"count": [4, 8, 14],
+			"silver": [25, 50, 95]
+		},
+		"medicine": {
+			"name": "征药",
+			"english": "Herbs Wanted",
+			"about": "The healer has empty shelves.",
+			"text": "Hand over healing herbs",
+			"goal": "pay:leaf",
+			"count": [3, 6, 10],
+			"silver": [30, 60, 110]
+		},
+		"valley": {
+			"name": "平寇",
+			"english": "The Bamboo Valley",
+			"about": "The bandits have a new leader every month.",
+			"text": "Win through the bamboo valley",
+			"goal": "win:bamboo",
+			"count": [1, 1, 1],
+			"silver": [60, 100, 160]
 		}
 	}
 }

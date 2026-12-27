@@ -94,6 +94,8 @@ func hints() -> PackedStringArray:
 		return []
 	if tab == "self" and not _spends:
 		return ["X attribute points"]
+	if tab == "gear" and bag.kind == BagPage.POUCH:
+		return ["LT RT kind"]
 	return ["X sell", "Y sort", "LT RT kind"] if tab == "gear" else PackedStringArray()
 
 

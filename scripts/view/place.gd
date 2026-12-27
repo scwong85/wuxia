@@ -141,6 +141,21 @@ static func _crate() -> Mesh:
 
 
 ## One prop by itself, for something that comes and goes.
+## A board for notices, between two posts under a small roof.
+static func notices() -> MeshInstance3D:
+	var paint: Brushwork = Brushwork.new()
+	paint.box(Vector3(-0.95, 0, -0.06), Vector3(-0.8, 2.0, 0.08), Brushwork.WOOD)
+	paint.box(Vector3(0.8, 0, -0.06), Vector3(0.95, 2.0, 0.08), Brushwork.WOOD)
+	paint.box(Vector3(-0.8, 0.8, -0.03), Vector3(0.8, 1.8, 0.05), Brushwork.PLANK)
+	paint.box(Vector3(-1.15, 2.0, -0.28), Vector3(1.15, 2.12, 0.3), Brushwork.TILE)
+	for one: Array in [[-0.62, 1.05, 0.4, 0.55], [-0.1, 0.95, 0.36, 0.7], [0.36, 1.12, 0.34, 0.5]]:
+		paint.box(Vector3(one[0], one[1], 0.05), Vector3(one[0] + one[2], one[1] + one[3], 0.07), Brushwork.WALL, 0.4)
+	var made: MeshInstance3D = MeshInstance3D.new()
+	made.mesh = paint.mesh()
+	made.material_override = Ink.material("scenery")
+	return made
+
+
 static func single(kind: String) -> MeshInstance3D:
 	var source: Node = SCENERY.instantiate()
 	var made: MeshInstance3D = MeshInstance3D.new()

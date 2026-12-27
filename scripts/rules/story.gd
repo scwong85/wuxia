@@ -3,13 +3,13 @@ class_name Story
 ## Data speaks to it in short words. Conditions: "flag:x", "task:x" (under way), "task:x=2" (at that step, from 0), "done:x",
 ## "seen:area", "won:dungeon", "member:school", "level:8", "has:letter" or "has:herb:3", each also with "!" before it for the opposite.
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
-## "item:letter" or "item:herb:2", "lose:letter", "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
+## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them). A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead"]
 const MOST: int = 500  ## of each kind in a save
 
@@ -71,6 +71,9 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				items[what] = items.get(what, 0) + _amount(effect)
 				news.append(Words.say("You have: %s") % World.thing(what)["name"])
 				news.append_array(happened("item", what, hero))
+			"stuff":
+				Craft.give(hero, what, _amount(effect))
+				news.append("+%d %s" % [_amount(effect), Craft.about(what)["name"]])
 			"lose":
 				_lose(what, _amount(effect))
 			"step":
@@ -127,6 +130,12 @@ func happened(kind: String, what: String, hero: HeroRecord) -> PackedStringArray
 			tasks[id] = {"step": int(tasks[id]["step"]) + 1, "count": 0}
 			news.append_array(_go_on(id, hero))
 	return news
+
+
+## What grows by the road can be picked again after each journey.
+func grow_back() -> void:
+	flags = PackedStringArray(Array(flags).filter(func(one: String) -> bool:
+		return not one.begins_with("found/") or not World.find(one.get_slice("/", 1), int(one.get_slice("/", 2))).get("grows", false)))
 
 
 ## The number at the end of a word, or 1.

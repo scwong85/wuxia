@@ -17,6 +17,7 @@ var camera: FightCamera
 var missiles: Missiles
 var warnings: Warnings
 var impact: Impact
+var music: Music
 var marker: LeapMarker
 var scenery: Node3D
 var start_at: Vector3 = Vector3.ZERO
@@ -74,6 +75,8 @@ func _ready() -> void:
 	hero.report = shared.report
 	var sound: FightSound = FightSound.new()
 	add_child(sound)
+	music = Music.new()
+	add_child(music)
 	impact = Impact.new(marks, camera, sound, hero)
 	add_child(impact)
 	_furnish()
@@ -177,6 +180,37 @@ func signs() -> Array[Dictionary]:
 	return []
 
 
+## Marks for the small map: {at, kind}, see MiniMap.
+func map_points() -> Array[Dictionary]:
+	var made: Array[Dictionary] = []
+	for foe: Foe in foes:
+		if foe.alive() and not foe.waiting and foe.visible:
+			made.append({"at": foe.position, "kind": "foe"})
+	for ally: Ally in shared.allies.values():
+		made.append({"at": ally.position, "kind": "friend"})
+	return made
+
+
+## The page with the map, where there is one.
+func open_map() -> void:
+	pass
+
+
+## The medicine under its button: {id, count, left, wait: 0 to 1}, or {} where there is none.
+func remedy() -> Dictionary:
+	return {}
+
+
+func use_remedy() -> void:
+	pass
+
+
+## The piece of music and the sound of the place that fit now.
+func mood() -> PackedStringArray:
+	var danger: bool = foes.any(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting and foe.rank() == "boss")
+	return ["boss" if danger else "fight", "wind"]
+
+
 ## A line at the top of the screen.
 func status() -> String:
 	return ""
@@ -235,6 +269,11 @@ func put_away() -> void:
 ## Whether the tuning and training screens make sense here, with their numbers.
 func shows_tally() -> bool:
 	return true
+
+
+## Whether the small map belongs here.
+func shows_map() -> bool:
+	return false
 
 
 ## What a test wants to know at the end.
@@ -429,7 +468,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func act(action: String) -> void:
-	if ready_to_play and not auto_play:
+	if ready_to_play and not auto_play and action == "remedy":
+		use_remedy()
+	elif ready_to_play and not auto_play:
 		hero.press(action, now)
 		if action == "light":
 			_striking = 0.001
@@ -449,6 +490,8 @@ func _process(delta: float) -> void:
 	if not ready_to_play:
 		return
 	stats.add(delta * 1000.0)
+	var fits: PackedStringArray = mood()
+	music.want(fits[0], fits[1])
 	if rests():
 		return
 	delta = minf(delta, 0.1)

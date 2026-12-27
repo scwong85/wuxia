@@ -861,34 +861,22 @@ Built as a framework. The areas, people and tasks in it are placeholders; the re
 - Decided after play testing 0.15.0: journeys become dungeon runs that are entered at their gates. Starting them from the book as well is only for now and does not matter until the world is planned.
 - The exits between areas are placeholders too. Their look and places change once the world is planned; what stays is that areas are joined by gates.
 - Tested by the user: cutting bamboo and breaking small things is smooth on a computer (a phone has not been tried), and 顿悟 do change how a style is played, for example leaping into a crowd to strike it.
-- Still open: day and night.
 
-### Still missing in the framework
+### Supplies, bounties, small map and music
 
-None of these is built or decided yet.
+Built in version 0.17.0. Numbers and texts are samples, like the rest of the content.
 
-| System | What is there today | What is missing |
-| --- | --- | --- |
-| Small map | The map page shows areas and how they are joined | A corner map of the present area with people, exits, tasks and enemies; bigger areas will need it |
-| Bounties | Tasks with steps, goals, rewards and endings, each once | A board with tasks that come anew, made from the goals that exist, with rewards by difficulty |
-| Medicine | Nothing can be used up; health returns by resting and between areas | A few carried remedies with a button, a limit for each journey, and dishes or teas that last one journey |
-| Materials | `things` of the story can be carried and counted | Ore, herbs and wood from enemies, bamboo and finds, kept apart from the things of the story |
-| Crafting | The smith tempers worn pieces for silver | Recipes: materials and silver make equipment, medicine or stones |
-| Stones in weapons | Equipment has traits that are rolled once | Sockets, and stones that add an effect in the way 顿悟 and 变招 do |
+- **Pouch** (`scripts/rules/craft.gd`, `data/craft.json`): what is counted and not worn, on its own page of the bag. There are materials, medicine, meals and stones.
+- **Materials** come from enemies (`drops` by rank), from bamboo, banners and crates (`yields` in `data/breakables.json`), from herbs by the road (`finds` with `stuff`; those with `grows` are back after each journey), from bands (`stuff:iron:2` as an effect) and from equipment that the smith takes apart. In a party everybody finds their own.
+- **Medicine** has one button: E, LB, or 药 on a touch screen. Three can be taken on one journey, eight seconds apart (`remedies`). In the world the count begins anew in every peaceful area. Which one lies under the button is chosen in the pouch.
+- **Meals** are eaten between journeys, one at a time, and last until the next journey ends.
+- **Crafting:** a person makes the `crafts` of their shop out of materials and silver. The smith makes equipment and stones, the tea keeper medicine and meals. Made equipment costs more than it sells for (tested).
+- **Stones** sit in weapons: one in each, two in the best grade. They are written like a 顿悟 and run through the same code, so a stone changes how blows behave and new ones need only data. They can be taken out at no cost and come back when the weapon is sold.
+- **Bounties** (`scripts/rules/bounties.gd`, `bounties` in `data/world.json`): boards in the village and at the teahouse show three notices, easy, usual and hard, made from the kinds in the data. Three can be under way at once. Goals are enemies, strong enemies, roaming bands, a dungeon, or materials to hand over. They are paid at any board, in silver and jade dust. New notices come after each journey and each payment.
+- **Small map** (`scripts/ui/mini_map.gd`): ground, water and houses around the hero, with people, tasks, exits, gates, herbs, boards, friends and enemies. News, exits and gates stand at its edge when they are far away. A press on it, or M, opens the map page. It can be turned off.
+- **Music** (`scripts/view/music.gd`, `assets/music`, made by `art/make_music.py`): `music` and `air` of an area or a dungeon name the piece and the sound of the place. A fight and a boss have pieces of their own, and everything fades over. It has its own volume. The pieces are generated placeholders until real music is chosen.
 
-### Breaking things
-
-Whole things stay in one batch. `MeshCutter` cuts a mesh once, when the place is built, and closes the cut; `Debris` moves the pieces without a physics engine, draws all pieces of a shape at once, and lets those at rest cost nothing. At most four things break in one frame, the others follow like a wave. Each game of a party breaks what it sees being struck, so nothing is sent.
-
-`?scene=breaking` is the test ground. Measured in a browser on a machine without a graphics card, so the times are only good for comparing:
-
-| Test | Work for blows and pieces, average | Worst frame |
-| --- | --- | --- |
-| The hero cuts a way through the grove (307 stalks) | 0.35 ms | 3.2 ms |
-| 60 things break at once, every second | 1.2 ms | 4.5 ms |
-| 119 of 1000 stalks cut within 9 s | 2.4 ms | 7.5 ms |
-
-A frame at 60 fps has 16.7 ms. What does cost is how many stalks stand: drawing the grove took 45 ms where a room with 162 stalks took 32 ms, cut or not. So a forest should stay near 300 stalks until it has been tried on a phone.
+Still open: day and night, more boards and recipes once the world is planned, and whether stones may also sit in other equipment.
 
 ## Story
 

@@ -40,7 +40,7 @@ func show_in(hero: HeroRecord) -> void:
 			PaperTheme.main(at)
 		sheet.places.append([at, Terrain.pair(areas[id]["map"])])
 	var list: VBoxContainer = Screen.column(both, 1.0, 8)
-	if hero.story.tasks.is_empty():
+	if hero.story.tasks.is_empty() and hero.bounties.is_empty():
 		Screen.words(list, "No task. People with a red sign have something to say.", 19, 0.8)
 	for id: String in hero.story.tasks:
 		var about: Dictionary = World.task(id)
@@ -48,6 +48,10 @@ func show_in(hero: HeroRecord) -> void:
 		Screen.words(card, about["name"], 23, 1.0, PaperTheme.SEAL if about.get("story", false) else PaperTheme.INK)
 		Screen.words(card, about["about"], 17, 0.8)
 		Screen.words(card, hero.story.step_text(id), 19)
+	for one: Dictionary in hero.bounties:
+		var card: VBoxContainer = Screen.slip(list, 0.7)
+		Screen.words(card, "%s · %s" % [Words.say("Bounty"), Bounties.about(one["kind"])["name"]], 21)
+		Screen.words(card, Bounties.text(one, hero) if not Bounties.ready(one, hero) else "Done. Any notice board pays you.", 18, 1.0, PaperTheme.GOOD if Bounties.ready(one, hero) else PaperTheme.INK)
 	if not hero.story.items.is_empty():
 		Screen.words(list, Words.say("You carry: %s") % Words.say(", ").join(hero.story.items.keys().map(func(id: String) -> String: return "%s ×%d" % [World.thing(id)["name"], hero.story.items[id]])), 17)
 	if not hero.story.done.is_empty():

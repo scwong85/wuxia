@@ -16,7 +16,9 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "keeper",
 		"boss_room": "bamboo_court",
-		"pages": ["gudeng", "guixu"]
+		"pages": ["gudeng", "guixu"],
+		"music": "road",
+		"air": "bamboo"
 	},
 	"cliff": {
 		"name": "云台寺",
@@ -36,7 +38,9 @@
 		"elites": ["guardian", "nightwalker"],
 		"boss": "abbot",
 		"boss_room": "cliff_summit",
-		"pages": ["saoye", "hanyue", "panyue"]
+		"pages": ["saoye", "hanyue", "panyue"],
+		"music": "road",
+		"air": "wind"
 	},
 	"trial_qingyan": {
 		"name": "青檐阁试炼",
@@ -56,7 +60,9 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "master_qingyan",
 		"boss_room": "trial_hall",
-		"pages": ["tingyu", "caiyun", "tingsong", "liulan"]
+		"pages": ["tingyu", "caiyun", "tingsong", "liulan"],
+		"music": "road",
+		"air": "wind"
 	},
 	"trial_wudeng": {
 		"name": "无灯巷试炼",
@@ -76,7 +82,9 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "master_wudeng",
 		"boss_room": "trial_hall",
-		"pages": ["cangfeng", "liuying", "gudeng", "guixu"]
+		"pages": ["cangfeng", "liuying", "gudeng", "guixu"],
+		"music": "road",
+		"air": "wind"
 	},
 	"trial_beishuo": {
 		"name": "北朔营试炼",
@@ -96,7 +104,9 @@
 		"elites": ["guardian", "nightwalker"],
 		"boss": "master_beishuo",
 		"boss_room": "trial_hall",
-		"pages": ["pozhen", "beishuo", "chiyao"]
+		"pages": ["pozhen", "beishuo", "chiyao"],
+		"music": "road",
+		"air": "wind"
 	},
 	"trial_hanting": {
 		"name": "寒汀宫试炼",
@@ -116,7 +126,9 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "master_hanting",
 		"boss_room": "trial_hall",
-		"pages": ["duanjiang", "talang", "qiansi", "hantan"]
+		"pages": ["duanjiang", "talang", "qiansi", "hantan"],
+		"music": "road",
+		"air": "wind"
 	},
 	"trial_zhenyue": {
 		"name": "镇岳门试炼",
@@ -136,6 +148,8 @@
 		"elites": ["guardian", "nightwalker"],
 		"boss": "master_zhenyue",
 		"boss_room": "trial_hall",
-		"pages": ["hanyue", "saoye", "panyue"]
+		"pages": ["hanyue", "saoye", "panyue"],
+		"music": "road",
+		"air": "wind"
 	}
 }

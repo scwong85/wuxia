@@ -1,0 +1,168 @@
+{
+	"remedies": { "each_journey": 3, "wait": 8 },
+	"supplies": {
+		"iron": {
+			"kind": "stuff",
+			"name": "生铁",
+			"english": "Raw Iron",
+			"about": "From broken blades. The smith never has enough.",
+			"price": 6
+		},
+		"bamboo": {
+			"kind": "stuff",
+			"name": "竹材",
+			"english": "Cut Bamboo",
+			"about": "Straight, dry and light.",
+			"price": 2
+		},
+		"leaf": {
+			"kind": "stuff",
+			"name": "草药",
+			"english": "Healing Herb",
+			"about": "Bitter, which is a good sign.",
+			"price": 4
+		},
+		"cloth": {
+			"kind": "stuff",
+			"name": "布帛",
+			"english": "Cloth",
+			"about": "Good for a robe, or for a wound.",
+			"price": 4
+		},
+		"jade": {
+			"kind": "stuff",
+			"name": "玉屑",
+			"english": "Jade Dust",
+			"about": "Strong enemies carry it. Stones are ground with it.",
+			"price": 20
+		},
+		"salve": {
+			"kind": "remedy",
+			"name": "金疮药",
+			"english": "Wound Salve",
+			"about": "Gives back 40% of your health.",
+			"price": 18,
+			"heal": 0.4
+		},
+		"clear": {
+			"kind": "remedy",
+			"name": "清气散",
+			"english": "Clear Breath Powder",
+			"about": "Fills your 真气, and gives back a little health.",
+			"price": 16,
+			"qi": 1,
+			"heal": 0.12
+		},
+		"steady": {
+			"kind": "remedy",
+			"name": "定神丸",
+			"english": "Steady Mind Pill",
+			"about": "Restores your posture, and 强 and 绝 are ready at once.",
+			"price": 30,
+			"posture": 1,
+			"ready": true
+		},
+		"tea": {
+			"kind": "meal",
+			"name": "雨前茶",
+			"english": "Early Spring Tea",
+			"about": "真气 returns faster until your next journey ends.",
+			"price": 20,
+			"extra": { "qiGain": 0.25 }
+		},
+		"stew": {
+			"kind": "meal",
+			"name": "笋煨肉",
+			"english": "Bamboo Shoot Stew",
+			"about": "More health until your next journey ends.",
+			"price": 24,
+			"extra": { "life": 0.15 }
+		},
+		"wine": {
+			"kind": "meal",
+			"name": "虎骨酒",
+			"english": "Strong Wine",
+			"about": "More damage, but you also take a little more, until your next journey ends.",
+			"price": 24,
+			"extra": { "damage": 0.1, "harm": 0.05 }
+		},
+		"frost": {
+			"kind": "stone",
+			"name": "寒玉",
+			"english": "Frost Jade",
+			"about": "攻 leaves a little frost.",
+			"price": 60,
+			"part": "basic",
+			"chill": 0.4
+		},
+		"lode": {
+			"kind": "stone",
+			"name": "磁石",
+			"english": "Lodestone",
+			"about": "强 pulls enemies in.",
+			"price": 60,
+			"part": "strong",
+			"pull": 1.2
+		},
+		"thunder": {
+			"kind": "stone",
+			"name": "雷击石",
+			"english": "Thunder Stone",
+			"about": "The last touch of 绝 is followed by another.",
+			"price": 80,
+			"part": "ultimate",
+			"again": { "count": 1, "share": 0.35 }
+		},
+		"wind": {
+			"kind": "stone",
+			"name": "风眼石",
+			"english": "Eye of the Wind",
+			"about": "A dash strikes whoever you pass.",
+			"price": 70,
+			"part": "dash",
+			"strike": { "radius": 1.4, "share": 0.45 }
+		},
+		"echo": {
+			"kind": "stone",
+			"name": "回音石",
+			"english": "Echo Stone",
+			"about": "Changing the weapon strikes everybody near.",
+			"price": 70,
+			"part": "swap",
+			"strike": { "radius": 2.4, "share": 0.45 }
+		},
+		"fall": {
+			"kind": "stone",
+			"name": "陨星石",
+			"english": "Fallen Star",
+			"about": "Landing from 轻功 shakes everybody near.",
+			"price": 70,
+			"part": "land",
+			"strike": { "radius": 2.6, "share": 0.6 }
+		}
+	},
+	"recipes": {
+		"salve": { "makes": "salve", "count": 2, "needs": { "leaf": 3, "cloth": 1 }, "silver": 4 },
+		"clear": { "makes": "clear", "count": 2, "needs": { "leaf": 3, "bamboo": 2 }, "silver": 4 },
+		"steady": { "makes": "steady", "count": 1, "needs": { "leaf": 3, "jade": 1 }, "silver": 6 },
+		"tea": { "makes": "tea", "count": 1, "needs": { "leaf": 2, "bamboo": 1 }, "silver": 5 },
+		"stew": { "makes": "stew", "count": 1, "needs": { "bamboo": 5 }, "silver": 8 },
+		"wine": { "makes": "wine", "count": 1, "needs": { "leaf": 4 }, "silver": 10 },
+		"weapon": { "makes": "gear:weapon", "needs": { "iron": 8, "bamboo": 4 }, "silver": 60 },
+		"robe": { "makes": "gear:robe", "needs": { "cloth": 8, "leaf": 2 }, "silver": 80 },
+		"shoes": { "makes": "gear:shoes", "needs": { "cloth": 5, "bamboo": 4 }, "silver": 90 },
+		"pendant": { "makes": "gear:jade", "needs": { "jade": 2, "cloth": 2 }, "silver": 70 },
+		"frost": { "makes": "frost", "count": 1, "needs": { "jade": 4, "iron": 4 }, "silver": 60 },
+		"lode": { "makes": "lode", "count": 1, "needs": { "jade": 3, "iron": 10 }, "silver": 60 },
+		"thunder": { "makes": "thunder", "count": 1, "needs": { "jade": 5, "bamboo": 8 }, "silver": 80 },
+		"wind": { "makes": "wind", "count": 1, "needs": { "jade": 4, "cloth": 6 }, "silver": 70 },
+		"echo": { "makes": "echo", "count": 1, "needs": { "jade": 4, "iron": 6 }, "silver": 70 },
+		"fall": { "makes": "fall", "count": 1, "needs": { "jade": 5, "iron": 6 }, "silver": 70 }
+	},
+	"drops": {
+		"fodder": { "iron": 0.16, "cloth": 0.14, "leaf": 0.1 },
+		"elite": { "iron": 1, "cloth": 0.7, "jade": 0.6 },
+		"boss": { "iron": 3, "jade": 3 }
+	},
+	"broken_up": { "weapon": "iron", "robe": "cloth", "shoes": "cloth", "jade": "jade" }
+}

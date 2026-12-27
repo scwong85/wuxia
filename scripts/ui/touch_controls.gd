@@ -34,7 +34,7 @@ func arrange() -> void:
 	pads.clear()
 	var hit: Vector2 = size - Vector2(EDGE + 62.0, EDGE + 62.0) * big
 	_pad("light", hit, 58.0 * big)
-	for one: Array in [["dodge", 171.0, 156.0, 42.0], ["strong", 217.0, 156.0, 46.0], ["ultimate", 264.0, 152.0, 40.0], ["leap", 192.0, 250.0, 38.0], ["swap", 240.0, 250.0, 36.0]]:
+	for one: Array in [["dodge", 171.0, 156.0, 42.0], ["strong", 217.0, 156.0, 46.0], ["ultimate", 264.0, 152.0, 40.0], ["leap", 192.0, 250.0, 38.0], ["swap", 240.0, 250.0, 36.0], ["remedy", 271.0, 233.0, 32.0]]:
 		_pad(one[0], hit + Vector2.from_angle(deg_to_rad(one[1])) * float(one[2]) * big, float(one[3]) * big)
 	home = Vector2(EDGE + (STICK + 14.0) * big, size.y - EDGE - (STICK + 6.0) * big)
 	pads["near"] = {"at": Vector2(size.x * 0.5, size.y - 120.0), "r": 30.0}
@@ -147,7 +147,7 @@ func _pad_at(at: Vector2) -> String:
 	var best: String = ""
 	var closest: float = 1.18  # a little beside a button still counts
 	for id: String in pads:
-		if id == "near" and _near.is_empty():
+		if id == "near" and _near.is_empty() or id == "remedy" and _stage.remedy().is_empty():
 			continue
 		var far: float = at.distance_to(pads[id]["at"]) / float(pads[id]["r"])
 		if id == "near":
@@ -180,6 +180,9 @@ func _draw() -> void:
 		if id in ["strong", "ultimate"]:
 			_art(id, hero)
 			continue
+		if id == "remedy":
+			_remedy(pads[id]["at"], pads[id]["r"])
+			continue
 		_seal(pads[id]["at"], pads[id]["r"], glyph, ink, there, _fingers.values().has(id))
 		if id == "swap" and hero.styles.size() > 1:
 			# Two dots: what the other weapon has ready.
@@ -204,6 +207,19 @@ func _art(id: String, hero: Fighter) -> void:
 	_seal(at, r, Words.say(Settings.TOUCH_LABELS[id]) if wait <= 0.0 else str(ceili(wait)), ink, 0.95 if wait <= 0.0 else 0.5, _fingers.values().has(id))
 	if wait > 0.0:
 		draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / hero.kit.whole(hero.style(), id)), 36, ink, 5.0, true)
+
+
+## The medicine, with how many are left for this journey.
+func _remedy(at: Vector2, r: float) -> void:
+	var it: Dictionary = _stage.remedy()
+	if it.is_empty():
+		return
+	var ready: bool = it["left"] > 0 and it["wait"] <= 0.0
+	_seal(at, r, Words.say("药"), PaperTheme.GOOD, 0.95 if ready else 0.4, _fingers.values().has("remedy"))
+	if it["wait"] > 0.0:
+		draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - it["wait"]), 30, PaperTheme.GOOD, 5.0, true)
+	draw_circle(at + Vector2(r, -r) * 0.72, 11.0, PaperTheme.PAPER, true, -1.0, true)
+	draw_string(PaperTheme.font(), at + Vector2(r, -r) * 0.72 + Vector2(-11, 5), str(it["left"]), HORIZONTAL_ALIGNMENT_CENTER, 22, 15, PaperTheme.INK)
 
 
 func _seal(at: Vector2, r: float, glyph: String, ink: Color, there: float, down: bool) -> void:

@@ -12,6 +12,7 @@ static var _enemies: Dictionary = {}
 static var _world: Dictionary = {}
 static var _breakables: Dictionary = {}
 static var _epiphanies: Dictionary = {}
+static var _craft: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
 static var _looks: Dictionary = {}
@@ -157,6 +158,15 @@ static func epiphanies() -> Dictionary:
 		problems.append_array(DataCheck.epiphanies("data/epiphanies.json", _epiphanies))
 		Words.teach(_epiphanies)
 	return _epiphanies
+
+
+## data/craft.json: what fills the pouch and what is made of it, see Craft.
+static func craft() -> Dictionary:
+	if _craft.is_empty():
+		_craft = read("res://data/craft.json")
+		problems.append_array(DataCheck.craft("data/craft.json", _craft))
+		Words.teach(_craft)
+	return _craft
 
 
 static func dungeons() -> Dictionary:

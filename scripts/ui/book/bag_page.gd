@@ -4,6 +4,7 @@ extends RefCounted
 ## with what is worn in its place.
 
 const ORDERS: Dictionary[String, String] = {"new": "Newest", "grade": "Best grade", "tier": "Highest tier", "kind": "Kind"}
+const POUCH: String = "pouch"  ## what is counted and not worn
 const TILE: Vector2 = Vector2(150, 88)
 
 var kind: String = ""  ## only this place, or "" for all
@@ -12,10 +13,12 @@ var _book: Ledger
 var _chosen: Dictionary = {}  ## the item that is looked at
 var _look: VBoxContainer
 var _tiles: Dictionary[Button, Dictionary] = {}
+var _pouch: PouchPage
 
 
 func _init(book: Ledger) -> void:
 	_book = book
+	_pouch = PouchPage.new(book)
 
 
 static func kind_name(slot: String) -> String:
@@ -38,6 +41,11 @@ func show_in(hero: HeroRecord) -> void:
 	middle.add_theme_constant_override("separation", 8)
 	all.add_child(middle)
 	_filters(middle, hero)
+	if kind == POUCH:
+		_chosen = {}
+		_tiles.clear()
+		_pouch.show_in(hero, middle, all)
+		return
 	var list: Array[Dictionary] = _worn(hero)
 	for i: int in Loot.sorted(hero.gear, order, kind):
 		list.append(hero.gear[i])
@@ -78,6 +86,14 @@ func _filters(middle: Node, hero: HeroRecord) -> void:
 		chip.name = "Kind_" + slot
 		chip.set_meta("tab", true)
 		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var pouch: Button = Screen.option(line, "%s %d" % [Words.say("Pouch"), Craft.carried(hero).size()], func() -> void:
+		kind = POUCH
+		_book.refresh(), kind == POUCH)
+	pouch.name = "Kind_pouch"
+	pouch.set_meta("tab", true)
+	pouch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if kind == POUCH:
+		return
 	var below: HBoxContainer = Screen.row(middle)
 	Screen.words(below, Words.say("In the bag: %d of %d") % [hero.gear.size(), Loot.MOST], 17, 0.75)
 	Screen.button(below, Words.say("Sort: %s") % Words.say(ORDERS[order]), next_order).set_meta("tab", true)
@@ -149,6 +165,7 @@ func _show_chosen() -> void:
 		Screen.plain(line, one["value"], 18)
 		if one["by"] != "":
 			Screen.plain(line, Words.say("better %s" if one["good"] > 0 else "worse %s") % one["by"], 16, 1.0, PaperTheme.GOOD if one["good"] > 0 else PaperTheme.BAD)
+	_stones(card, hero)
 	if not is_worn:
 		Screen.words(_look, Words.say("Compared with %s, which you wear.") % Loot.about(worn)["name"] if not worn.is_empty() else "You wear nothing there yet.", 16, 0.75)
 	for line: Array in _feats_lines(hero, slot, is_worn):
@@ -159,6 +176,22 @@ func _show_chosen() -> void:
 		Screen.button(both, Words.say("Sell for %d") % Loot.price(_chosen), sell)
 	if not _book.game.may_change():
 		Screen.words(_look, "Not in the middle of a fight.", 16, 0.75)
+
+
+## The stones in a weapon, and the room that is left.
+func _stones(card: Node, hero: HeroRecord) -> void:
+	if Craft.holes(_chosen) == 0:
+		return
+	card.add_child(HSeparator.new())
+	for id: String in Craft.stones_in(_chosen):
+		var line: HBoxContainer = Screen.row(card, 6)
+		Screen.words(line, "%s: %s" % [Craft.about(id)["name"], Craft.about(id)["about"]], 16, 1.0, PaperTheme.GOOD)
+		Screen.button(line, "Take out", func() -> void:
+			Craft.take_stone(id, _chosen, hero)
+			_book.changed(), _book.game.may_change())
+	var free: int = Craft.holes(_chosen) - Craft.stones_in(_chosen).size()
+	if free > 0:
+		Screen.words(card, Words.say("Room for %d stones. They lie in the pouch.") % free if free > 1 else "Room for a stone. They lie in the pouch.", 16, 0.75)
 
 
 ## What wearing it would bring or cost of the feats of the attributes: [text, ink].
@@ -217,6 +250,6 @@ func next_order() -> void:
 
 
 func next_kind(by: int) -> void:
-	var all: Array = [""] + Array(Loot.SLOTS)
+	var all: Array = [""] + Array(Loot.SLOTS) + [POUCH]
 	kind = all[posmod(all.find(kind) + by, all.size())]
 	_book.refresh()

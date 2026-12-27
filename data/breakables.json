@@ -5,9 +5,18 @@
 		"reach": 0.3,
 		"leaves": 6,
 		"leaf": "#7d9457",
-		"sound": "contact_pole"
+		"sound": "contact_pole",
+		"yields": { "bamboo": 0.22 }
 	},
-	"Banner": { "how": "cut", "at": 1, "reach": 0.3, "leaves": 0, "leaf": "#8a6c52", "sound": "contact_pole" },
+	"Banner": {
+		"how": "cut",
+		"at": 1,
+		"reach": 0.3,
+		"leaves": 0,
+		"leaf": "#8a6c52",
+		"sound": "contact_pole",
+		"yields": { "cloth": 0.5 }
+	},
 	"Lantern": {
 		"how": "cut",
 		"at": 0.9,
@@ -30,7 +39,8 @@
 		"dust": "#b59a74",
 		"sound": "contact_pole",
 		"gives": ["silver:3"],
-		"chance": 0.35
+		"chance": 0.35,
+		"yields": { "iron": 0.2 }
 	},
 	"StoneLamp": { "how": "shatter", "reach": 0.5, "hits": 3, "dust": "#8f938d", "sound": "break" }
 }

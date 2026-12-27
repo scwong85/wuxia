@@ -46,6 +46,16 @@ static func finds_in(id: String, hero: HeroRecord) -> Dictionary[int, Dictionary
 	return made
 
 
+static func find(id: String, index: int) -> Dictionary:
+	var all: Array = area(id).get("finds", [])
+	return all[index] if index in range(all.size()) else {}
+
+
+## What it is: something of the story, or something for the pouch.
+static func find_name(one: Dictionary) -> String:
+	return Craft.about(one["stuff"])["name"] if one.has("stuff") else thing(one["thing"])["name"]
+
+
 ## The flag that remembers it.
 static func found(id: String, index: int) -> String:
 	return "found/%s/%d" % [id, index]

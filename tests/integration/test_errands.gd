@@ -55,7 +55,7 @@ func test_the_goods_stay_until_the_next_journey() -> void:
 	var hero: HeroRecord = game.record
 	hero.silver = 5000
 	var first: Array[Dictionary] = Shop.stock("peddler", hero)
-	assert_eq(first.size(), 7)
+	assert_eq(first.size(), 11)
 	assert_eq(str(Shop.stock("peddler", hero)), str(first))
 	var bag: int = hero.gear.size() + hero.worn.size()
 	assert_not_null(Shop.buy("peddler", 0, hero))
@@ -130,19 +130,20 @@ func test_a_letter_is_carried() -> void:
 
 func test_orchids_are_found_or_bought() -> void:
 	game.walk_to("grove")
-	assert_eq(game._finds.size(), 0, "nobody looks for them yet")
+	var plain: int = game._finds.size()  # herbs that anybody can pick
+	assert_false(game._finds.has(0), "nobody looks for them yet")
 	story.start("herbs", game.record)
 	game.walk_to("grove")
-	assert_eq(game._finds.size(), 4)
+	assert_eq(game._finds.size(), plain + 4)
 	game.hero.position = game._finds[0].position
 	assert_eq(game.find_near(), 0)
 	(game.nearby()["call"] as Callable).call()
-	assert_eq(game._finds.size(), 3)
+	assert_eq(game._finds.size(), plain + 3)
 	game.pick_up(1)
 	assert_string_contains(story.step_text("herbs"), "2/3")
 	game.record.silver = 100
 	var goods: Array[Dictionary] = Shop.stock("peddler", game.record)
-	Shop.buy("peddler", goods.size() - 1, game.record)
+	Shop.buy("peddler", goods.find_custom(func(one: Dictionary) -> bool: return one["what"] == "thing"), game.record)
 	assert_eq(int(story.tasks["herbs"]["step"]), 1)
 	game.walk_to("tea")
 	await _say("innkeeper")

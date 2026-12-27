@@ -7,12 +7,13 @@ class_name Epiphanies
 
 const MOMENTS: PackedStringArray = ["dash", "swap", "land"]
 const ANY: String = "any"
-const OWN: PackedStringArray = ["name", "english", "about", "part", "needs", "families", "most", "borrow", "strike"]
+const OWN: PackedStringArray = ["name", "english", "about", "part", "needs", "families", "most", "borrow", "strike", "kind", "price"]
 const MOST: int = 24  ## that one hero can carry
 
 
+## Stones in a weapon are written the same way and do the same, see Craft.
 static func about(id: String) -> Dictionary:
-	return StyleData.epiphanies().get(id, {})
+	return StyleData.epiphanies().get(id, Craft.about(id) if Craft.kind_of(id) == "stone" else {})
 
 
 ## Whether it does something for this style.
@@ -91,6 +92,6 @@ static func tidy(raw: Variant) -> PackedStringArray:
 	var made: PackedStringArray = []
 	if raw is Array or raw is PackedStringArray:
 		for id: Variant in raw:
-			if id is String and StyleData.epiphanies().has(id) and made.size() < MOST:
+			if id is String and not about(id).is_empty() and made.size() < MOST:
 				made.append(id)
 	return made
