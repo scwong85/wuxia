@@ -107,7 +107,7 @@ jobs:
           name: wuxia-windows
       - shell: bash
         run: |
-          unzip -q wuxia-windows.zip -d game
+          powershell -Command "Expand-Archive wuxia-windows.zip game"
           hero="$(cygpath -w "$PWD/web/hero.json")"
           timeout 120 game/Wuxia.exe --headless --log-file "$(cygpath -w "$PWD/log.txt")" --quit-after 600 -- scene=journey "load=$hero" || true
           cat log.txt

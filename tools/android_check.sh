@@ -5,6 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 hero="$1"; out=build/android_check; tools="$ANDROID_HOME/cmdline-tools/latest/bin"; adb="$ANDROID_HOME/platform-tools/adb"
 mkdir -p "$out"; touch build/.gdignore
+export ANDROID_AVD_HOME="$HOME/.android/avd"  # or the two tools below look in different places
+mkdir -p "$ANDROID_AVD_HOME"
+trap 'tail -25 "$out/emulator.txt"' EXIT
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 image="system-images;android-34;default;x86_64"
@@ -17,7 +20,7 @@ sed -i 's|architectures/x86_64=false|architectures/x86_64=true|; s|architectures
 sed -i '/^architectures\/x86_64=true/a command_line/extra_args="-- scene=journey load=res://data/carried_hero.json"' export_presets.cfg
 godot --headless --import
 tools/package.sh android
-timeout 400 "$adb" wait-for-device
+timeout 180 "$adb" wait-for-device
 for _ in $(seq 150); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 "$adb" install -r build/android/wuxia-android.apk
 "$adb" logcat -c
@@ -25,5 +28,7 @@ for _ in $(seq 150); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null
 for _ in $(seq 60); do "$adb" logcat -d -s godot > "$out/log.txt"; grep -q HERO_READ "$out/log.txt" && break; sleep 2; done
 sleep 5; "$adb" exec-out screencap -p > "$out/screen.png"
 "$adb" emu kill || true
+# The picture as text, so that the log alone shows whether the game draws: base64 -d turns it back.
+convert "$out/screen.png" -resize 600x600 -quality 55 jpg:- | base64 -w 0 | sed 's/^/SCREEN /'; echo
 grep -E "HERO_READ|ERROR" "$out/log.txt" || tail -40 "$out/log.txt"
 grep -q "HERO_READ $(cat "$hero.sum")" "$out/log.txt"
