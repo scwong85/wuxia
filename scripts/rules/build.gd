@@ -22,6 +22,7 @@ var levels: Dictionary[String, int] = {}  ## 1 to 10 for styles and 内功; what
 var ways: Dictionary[String, Array] = {}  ## style -> the 变招 chosen at each breakthrough, see Ways
 var inner_way: int = Ways.NONE
 var extra: Dictionary[String, float] = {}  ## from equipment and level
+var epiphanies: PackedStringArray = []  ## what has come on this journey, see Epiphanies
 var feats: PackedStringArray = []  ## what the attributes have brought, see FeatArt
 
 
@@ -41,9 +42,10 @@ func level_of(id: String) -> int:
 	return levels.get(id, Mastery.level_of(inner_tier if id == inner else tier_of(id)))
 
 
-## The 变招 that changes this move, or {}.
+## What changes this move, or {}: the 变招 that was chosen, with everything that has come on the road.
 func way_for(style: Dictionary, id: String) -> Dictionary:
-	return Ways.for_move(style, ways[style["id"]], tier_of(style["id"]), id) if ways.has(style.get("id", "")) else {}
+	var own: Dictionary = Ways.for_move(style, ways[style["id"]], tier_of(style["id"]), id) if ways.has(style.get("id", "")) else {}
+	return own if epiphanies.is_empty() else Epiphanies.on_top(own, epiphanies, style, Ways.part(style, id))
 
 
 ## Everything that multiplies `key`, such as "damage", "posture", "speed", "wait", "mostPosture" or "reach".
@@ -156,7 +158,7 @@ func _strokes(plain: Array, tier: int, reach: float) -> Array:
 
 ## What friends have to know to show this fighter as it is.
 func to_wire() -> Dictionary:
-	return {"inner": inner, "innerTier": inner_tier, "tiers": style_tiers.duplicate(), "ways": ways.duplicate(true), "speed": snappedf(factor("speed"), 0.01)}
+	return {"inner": inner, "innerTier": inner_tier, "tiers": style_tiers.duplicate(), "ways": ways.duplicate(true), "epiphanies": Array(epiphanies), "speed": snappedf(factor("speed"), 0.01)}
 
 
 static func from_wire(about_it: Dictionary) -> Build:
@@ -173,4 +175,5 @@ static func from_wire(about_it: Dictionary) -> Build:
 		for id: Variant in about_it["ways"]:
 			if id is String and made.ways.size() < 20:
 				made.ways[id] = Ways.tidy(about_it["ways"][id])
+	made.epiphanies = Epiphanies.tidy(about_it.get("epiphanies"))
 	return made

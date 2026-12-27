@@ -757,7 +757,25 @@
 		"It brings %s: %s": "穿上得%s：%s",
 		"Without it %s is gone.": "脱下将失去%s。",
 		"It costs %s.": "穿上将失去%s。",
-		"%+d worn": "装备 %+d"
+		"%+d worn": "装备 %+d",
+		"The last touch of every 攻 is followed by another.": "每一记攻的末一下，都会再补一击。",
+		"Two more touches follow every 攻.": "每一记攻之后，再多一击。",
+		"Every 攻 sweeps all around you.": "每一记攻都横扫四周。",
+		"攻 leaves frost and slows.": "攻带寒霜，使敌迟缓。",
+		"强 passes on to everybody beside its target.": "强的力道会传给目标身旁的人。",
+		"强 pulls enemies in, and is stronger in a crowd.": "强把敌人拉近，敌众时更强。",
+		"强 leaves a field that goes on striking.": "强留下一片余劲，持续伤敌。",
+		"强 is followed by the 强 of your other weapon.": "强之后，接上另一件兵器的强。",
+		"The answer after a perfect dash holds its target still.": "完美闪避后的反击会定住目标。",
+		"绝 goes on around you and walks with you.": "绝的余威环绕周身，随你而行。",
+		"Whatever you throw comes in greater number and goes through.": "暗器更多，并能穿透。",
+		"A dash strikes everybody you pass.": "闪身时，击中沿途的敌人。",
+		"A swap strikes everybody around you.": "换兵器时，击中四周的敌人。",
+		"Landing from a leap strikes everybody around you.": "轻功落地时，击中四周的敌人。",
+		"Every attack": "所有招式",
+		"It stays with you until this journey ends.": "此行结束之前，一直伴你左右。",
+		"顿悟, until this journey ends:": "顿悟（此行结束即散）：",
+		"顿悟: %s": "顿悟：%s"
 	},
 	"en": {
 		"刀手": "Swordsman",
@@ -1020,7 +1038,9 @@
 		"身法 +%d": "Agility +%d",
 		"根骨 +%d": "Constitution +%d",
 		"内息 +%d": "Breath +%d",
-		"悟性 +%d": "Insight +%d"
+		"悟性 +%d": "Insight +%d",
+		"顿悟, until this journey ends:": "Epiphanies, until this journey ends:",
+		"顿悟: %s": "Epiphany: %s"
 	},
 	"glossary": {
 		"初窥门径": "First Glimpse",
@@ -1050,6 +1070,9 @@
 		"外功": "outer force",
 		"内劲": "inner force",
 		"甲": "armour",
-		"罡": "guard"
+		"罡": "guard",
+		"顿悟": "epiphany",
+		"连环": "Linked Blows",
+		"环环相扣": "Unbroken Chain"
 	}
 }

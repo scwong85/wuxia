@@ -1,0 +1,105 @@
+{
+	"chain": {
+		"name": "连环",
+		"english": "Linked Blows",
+		"part": "basic",
+		"about": "The last touch of every 攻 is followed by another.",
+		"again": { "count": 1, "share": 0.4 }
+	},
+	"chain2": {
+		"name": "环环相扣",
+		"english": "Unbroken Chain",
+		"part": "basic",
+		"about": "Two more touches follow every 攻.",
+		"again": { "count": 1, "share": 0.4 },
+		"needs": "chain"
+	},
+	"whirl": {
+		"name": "回风",
+		"english": "Whirling Wind",
+		"part": "basic",
+		"about": "Every 攻 sweeps all around you.",
+		"around": true,
+		"damage": 0.85
+	},
+	"cold": {
+		"name": "寒意",
+		"english": "Chill",
+		"part": "basic",
+		"about": "攻 leaves frost and slows.",
+		"chill": 1
+	},
+	"spill": {
+		"name": "裂帛",
+		"english": "Torn Silk",
+		"part": "strong",
+		"about": "强 passes on to everybody beside its target.",
+		"splash": { "radius": 3.2, "share": 0.6 }
+	},
+	"draw": {
+		"name": "引潮",
+		"english": "Drawing Tide",
+		"part": "strong",
+		"about": "强 pulls enemies in, and is stronger in a crowd.",
+		"pull": 1.6,
+		"crowd": 0.3
+	},
+	"embers": {
+		"name": "余烬",
+		"english": "Embers",
+		"part": "strong",
+		"about": "强 leaves a field that goes on striking.",
+		"linger": { "seconds": 3, "every": 0.5, "radius": 2.2, "share": 0.18 }
+	},
+	"borrow": {
+		"name": "借势",
+		"english": "Borrowed Force",
+		"part": "strong",
+		"about": "强 is followed by the 强 of your other weapon.",
+		"borrow": true
+	},
+	"seal": {
+		"name": "封脉",
+		"english": "Sealed Meridians",
+		"part": "answer",
+		"about": "The answer after a perfect dash holds its target still.",
+		"hold": 1200
+	},
+	"storm": {
+		"name": "化雨",
+		"english": "Gathering Storm",
+		"part": "ultimate",
+		"about": "绝 goes on around you and walks with you.",
+		"linger": { "seconds": 3, "every": 0.5, "radius": 3, "share": 0.25, "follows": true }
+	},
+	"scatter": {
+		"name": "散花",
+		"english": "Scattered Petals",
+		"part": "any",
+		"about": "Whatever you throw comes in greater number and goes through.",
+		"count": 2,
+		"pierce": true,
+		"families": ["hidden"]
+	},
+	"trail": {
+		"name": "掠影",
+		"english": "Passing Shadow",
+		"part": "dash",
+		"about": "A dash strikes everybody you pass.",
+		"strike": { "radius": 1.6, "share": 0.8 }
+	},
+	"draw_new": {
+		"name": "换锋",
+		"english": "New Edge",
+		"part": "swap",
+		"about": "A swap strikes everybody around you.",
+		"strike": { "radius": 2.6, "share": 0.7 }
+	},
+	"meteor": {
+		"name": "落星",
+		"english": "Falling Star",
+		"part": "land",
+		"about": "Landing from a leap strikes everybody around you.",
+		"strike": { "radius": 2.8, "share": 1 }
+	}
+}

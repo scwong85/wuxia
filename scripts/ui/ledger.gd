@@ -251,6 +251,18 @@ func _way(hero: HeroRecord) -> void:
 	if game.in_run():
 		words(rows, Words.say("On the road: %s") % game.status(), 24)
 		words(rows, "What you have found stays yours, even when you turn back.")
+		if not game.epiphanies.is_empty():
+			words(rows, "顿悟, until this journey ends:", 22, 1.0, PaperTheme.SEAL)
+			var both: HBoxContainer = row(rows, 12)
+			for side: int in 2:
+				var list: VBoxContainer = VBoxContainer.new()
+				list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				both.add_child(list)
+				for i: int in range(side, game.epiphanies.size(), 2):
+					var about: Dictionary = Epiphanies.about(game.epiphanies[i])
+					var card: VBoxContainer = slip(list, 0.7)
+					words(card, "%s · %s" % [Words.say(Journey.PARTS[about["part"]]), about["name"]], 20)
+					words(card, about["about"], 17, 0.85)
 		button(rows, "Turn back", func() -> void:
 			close()
 			game.go_home(), game.shared.keeps())

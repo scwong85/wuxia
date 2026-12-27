@@ -14,6 +14,8 @@ var who: Fighter
 var _coming: Array[Dictionary] = []
 var _fields: Array[Dictionary] = []
 var _last: Fighter
+var _struck: Array[Fighter] = []  ## in this dash
+var _pass_in: float = 0.0
 var _row: int = 0  ## hits on _last without another in between
 var _done: Dictionary[Fighter, FormClock] = {}  ## for whom this form has already had its extra blows
 
@@ -100,6 +102,7 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 
 
 func tick(delta: float) -> void:
+	_pass_by(delta)
 	for one: Dictionary in _coming.duplicate():
 		one["in"] -= delta
 		if one["in"] <= 0.0:
@@ -123,6 +126,29 @@ func tick(delta: float) -> void:
 		var power: Power = who.build.power(who.style()["id"], "ultimate")
 		for foe: Fighter in near(field["at"], float(about["radius"])):
 			touch(foe, foe.position - field["at"], power.damage * float(about["share"]), power.inner, field["way"])
+
+
+## A dash, a swap or a landing. What has come on the road may make a blow of it.
+func moment(what: String) -> void:
+	for one: Dictionary in Epiphanies.at(what, who.build.epiphanies):
+		var about: Dictionary = one["strike"]
+		var power: Power = who.build.power(who.style()["id"])
+		who.show_art("sweep" if what != "land" else "wave", who.position, who.facing(), float(about["radius"]))
+		for foe: Fighter in near(who.position, float(about["radius"])):
+			if not _struck.has(foe) or what != "dash":
+				_struck.append(foe)
+				touch(foe, foe.position - who.position, power.damage * float(about["share"]), power.inner, one)
+
+
+## Along the way of a dash.
+func _pass_by(delta: float) -> void:
+	if who.state != Fighter.Kind.DODGE:
+		_struck.clear()
+		return
+	_pass_in -= delta
+	if _pass_in <= 0.0 and not Epiphanies.at("dash", who.build.epiphanies).is_empty():
+		_pass_in = 0.07
+		moment("dash")
 
 
 func going() -> bool:

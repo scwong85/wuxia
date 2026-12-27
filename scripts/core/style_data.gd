@@ -9,6 +9,7 @@ static var _weapons: Dictionary = {}
 static var _attributes: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
+static var _epiphanies: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
 static var _looks: Dictionary = {}
@@ -123,6 +124,15 @@ static func schools() -> Dictionary:
 	if _schools.is_empty():
 		_schools = told("res://data/schools.json")
 	return _schools
+
+
+## What can come to a hero on the road, see Epiphanies.
+static func epiphanies() -> Dictionary:
+	if _epiphanies.is_empty():
+		_epiphanies = read("res://data/epiphanies.json")
+		problems.append_array(DataCheck.epiphanies("data/epiphanies.json", _epiphanies))
+		Words.teach(_epiphanies)
+	return _epiphanies
 
 
 static func dungeons() -> Dictionary:

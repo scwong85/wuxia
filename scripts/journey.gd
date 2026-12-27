@@ -11,6 +11,8 @@ const HOME: String = "village"
 const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
 const CLEARED: int = 90  ## the tide once a room is done
 const DOOR_REACH: float = 1.5
+## What an epiphany changes, on its card.
+const PARTS: Dictionary[String, String] = {"basic": "攻", "strong": "强", "answer": "Perfect dash", "ultimate": "绝", "any": "Every attack", "dash": "闪", "swap": "换", "land": "轻功"}
 
 var record: HeroRecord
 var slot: int = 0  ## of the save; 0 is not saved
@@ -19,6 +21,7 @@ var ledger: Ledger
 var title: TitlePanel
 var choice: ChoicePanel
 var doors: Array[Dictionary] = []  ## what lies behind them, once the room is done
+var epiphanies: PackedStringArray = []  ## what has come to this hero on the present journey
 var chances: int = 1  ## times that a lone hero gets up again
 var spent: float = 0.0
 var _banner: BannerPanel
@@ -133,8 +136,14 @@ func wear_record() -> void:
 		hero.take_up(record.hands)
 	hero.appearance = record.appearance
 	hero.shown = Appearance.shown(record.worn)
-	hero.learn(record.build(), record.life())
+	hero.learn(_build(), record.life())
 	present()
+
+
+func _build() -> Build:
+	var made: Build = record.build()
+	made.epiphanies = epiphanies
+	return made
 
 
 func save() -> void:
@@ -249,6 +258,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 		_banner.hide()
 	if ledger != null:
 		ledger.close()
+	if not in_run() or plan["past"].size() == 1:
+		_forget()
 	if not in_run():
 		set_place(StyleData.place(HOME))
 		_place_teachers()
@@ -278,6 +289,15 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 		for line: String in first_lesson():
 			hud.toast(line, PaperTheme.INK, 14.0)
 		_hint_in = 14.0  # one thing at a time
+
+
+## The road is over, and with it what it taught.
+func _forget() -> void:
+	if epiphanies.is_empty():
+		return
+	epiphanies = []
+	if record != null:
+		wear_record()
 
 
 ## What the red button at home leads to.
@@ -514,6 +534,8 @@ func _reward(what: String, luck: float) -> void:
 			hud.toast(Words.say("贡献 +%d") % (10 + 4 * tier))
 		"rest":
 			_offers.append(_offer_rest)
+		"epiphany":
+			_offers.append(_offer_epiphany)
 		"gear":
 			var items: Array[Dictionary] = []
 			for i: int in 2:
@@ -550,7 +572,7 @@ func _finish_offers() -> void:
 			choice.settle()
 		elif _offers.size() > 0:
 			var next: Callable = _offers.pop_front()
-			if next.get_method() in ["_offer_gear", "_offer_pages", "_offer_rest"]:
+			if next.get_method() in ["_offer_gear", "_offer_pages", "_offer_rest", "_offer_epiphany"]:
 				next.call()
 
 
@@ -576,6 +598,21 @@ func _offer_pages(ids: Array[String], count: int) -> void:
 			_log.append(id + " page")
 			_taken(Words.say("A page of %s") % Screen.art_name(id))})
 	choice.offer("秘籍", "One of these is yours.", cards)
+
+
+## Three to choose from, for the weapons in hand.
+func _offer_epiphany() -> void:
+	var cards: Array[Dictionary] = []
+	for id: String in Epiphanies.offer(_rng, epiphanies, hero.styles):
+		var about: Dictionary = Epiphanies.about(id)
+		cards.append({"title": about["name"], "ink": PaperTheme.SEAL, "lines": PackedStringArray([Words.say(PARTS[about["part"]]), about["about"]]), "take": func() -> void:
+			epiphanies.append(id)
+			_log.append(id)
+			_taken(Words.say("顿悟: %s") % about["name"])})
+	if cards.is_empty():
+		_next_offer.call_deferred()
+		return
+	choice.offer("顿悟", "It stays with you until this journey ends.", cards)
 
 
 func _offer_rest() -> void:
@@ -638,7 +675,7 @@ func _practise(id: String, gain: float) -> void:
 	match record.practise(id, gain):
 		"level":
 			hud.toast("%s: %s" % [Screen.art_name(id), Mastery.name_of(record.level_in(id))], PaperTheme.SEAL)
-			hero.learn(record.build(), record.life())
+			hero.learn(_build(), record.life())
 		"ripe":
 			hud.toast(Words.say("%s needs a 突破 to go on. Look at its 经脉图 in your book.") % Screen.art_name(id), PaperTheme.SEAL)
 

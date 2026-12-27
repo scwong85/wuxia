@@ -66,12 +66,39 @@ static func _ways(all: Variant, id: String, moves: Dictionary, say: Callable) ->
 			for move: Variant in way.get("moves", []):
 				if not moves.has("%s.%s" % [id, move]):
 					say.call(here + "moves", "names %s, which is not in moves" % move)
-			if way.has("again"):
-				_numbers(here + "again.", _object(way["again"]), ["count", "share"], say)
-			if way.has("splash"):
-				_numbers(here + "splash.", _object(way["splash"]), ["radius", "share"], say)
-			if way.has("linger"):
-				_numbers(here + "linger.", _object(way["linger"]), ["seconds", "every", "radius", "share"], say)
+			_change(here, way, say)
+
+
+## The numbers of a change to a style, in a 变招 or an epiphany.
+static func _change(here: String, way: Dictionary, say: Callable) -> void:
+	if way.has("again"):
+		_numbers(here + "again.", _object(way["again"]), ["count", "share"], say)
+	if way.has("splash"):
+		_numbers(here + "splash.", _object(way["splash"]), ["radius", "share"], say)
+	if way.has("linger"):
+		_numbers(here + "linger.", _object(way["linger"]), ["seconds", "every", "radius", "share"], say)
+
+
+static func epiphanies(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for id: String in data:
+		var one: Dictionary = _object(data[id])
+		for field: String in ["name", "english", "about"]:
+			if not one.get(field) is String:
+				say.call("%s.%s" % [id, field], "must be a text")
+		var part: String = str(one.get("part"))
+		if not part in Ways.PARTS and not part in Epiphanies.MOMENTS and part != Epiphanies.ANY:
+			say.call(id + ".part", "must be a part of a style, a moment or any")
+		for key: String in one:
+			if not Epiphanies.OWN.has(key) and not Ways.EFFECTS.has(key):
+				say.call("%s.%s" % [id, key], "is not something that an epiphany can do")
+		if one.has("needs") and not data.has(one["needs"]):
+			say.call(id + ".needs", "names %s, which does not exist" % one["needs"])
+		if Epiphanies.MOMENTS.has(part):
+			_numbers(id + ".strike.", _object(one.get("strike")), ["radius", "share"], say)
+		_change(id + ".", one, say)
+	return found
 
 
 ## "arts": what the six buttons do, see scripts/rules/kit.gd.

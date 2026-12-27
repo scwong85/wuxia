@@ -150,12 +150,29 @@ func test_a_whole_run() -> void:
 
 func test_leaving_without_choosing_still_gives_something() -> void:
 	game.set_out("bamboo", 1, 7)
+	game.plan["past"][0]["reward"] = "gear"
 	_clear_room()
 	assert_true(game.choice.open())
 	var had: int = game.record.worn.size() + game.record.gear.size()
 	game.go_home()
 	assert_gt(game.record.worn.size() + game.record.gear.size(), had)
 	assert_false(game.choice.open())
+
+
+func test_an_epiphany_lasts_one_journey() -> void:
+	game.set_out("bamboo", 1, 7)
+	_clear_room()
+	assert_eq(game.choice._choices.size(), 3)
+	game.choice.pick(0)
+	assert_eq(game.epiphanies.size(), 1)
+	assert_eq(game.hero.build.epiphanies, game.epiphanies)
+	game.wear_record()
+	assert_eq(game.hero.build.epiphanies.size(), 1, "a change of clothes keeps it")
+	game.ledger.open("way")
+	game.ledger.close()
+	game.go_home()
+	assert_eq(game.epiphanies.size(), 0)
+	assert_eq(game.hero.build.epiphanies.size(), 0)
 
 
 func test_one_second_chance() -> void:

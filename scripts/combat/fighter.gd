@@ -298,6 +298,8 @@ func _strike_hard() -> void:
 		moves = Kit.strong(style(), tier())
 	kit.spend(style(), "strong")
 	chain = 0
+	if styles.size() > 1 and Array(build.epiphanies).any(func(id: String) -> bool: return Epiphanies.about(id).get("borrow", false)):
+		moves = moves + [Kit.strong(styles[(slot + 1) % styles.size()], 0)[0]]
 	if countering:
 		_counter(_opener, moves[0])
 	else:
@@ -437,6 +439,7 @@ func swap() -> void:
 			_fresh *= 1.6
 			_fresh_hits = 3
 		feat_art.swapped()
+		way_art.moment("swap")
 	acted.emit("swap", "", 0.0)
 	_show_weapon()
 	_enter(Kind.FREE)
@@ -649,8 +652,11 @@ func _drop(speed: Vector3) -> Leap:
 
 
 func _touch_down() -> void:
+	var high: bool = leap.high > 0.0
 	position = leap.to
 	leap = null
+	if way_art != null and high:
+		way_art.moment("land")
 	Events.landed.emit(self)
 	if state == Kind.LEAP:
 		_enter(Kind.FREE)
