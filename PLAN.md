@@ -858,7 +858,23 @@ Built as a framework. The areas, people and tasks in it are placeholders; the re
 - **Choices that last:** answers set flags; `moves` lets a person live elsewhere afterwards, `here` and `if` make people, bands and finds come or go, and `endings` close a task in different ways. The young bandit in the valley is the sample: spared, he works at the teahouse and a band leaves the forest; handed over, the village pays.
 - Alone, the world waits while the hero's book, a conversation or a shop is open.
 - Bamboo, banners, lanterns, jars, crates and stone lamps break in every place, by any blow, missile or enemy (`data/breakables.json`). A task can count them (`broke:Bamboo:20`), and on a journey jars and crates sometimes hold silver. They stand again when the area is entered anew.
-- Still open: day and night, and whether journeys should start only at their gates. For now the book starts them from anywhere.
+- Decided after play testing 0.15.0: journeys become dungeon runs that are entered at their gates. Starting them from the book as well is only for now and does not matter until the world is planned.
+- The exits between areas are placeholders too. Their look and places change once the world is planned; what stays is that areas are joined by gates.
+- Tested by the user: cutting bamboo and breaking small things is smooth on a computer (a phone has not been tried), and 顿悟 do change how a style is played, for example leaping into a crowd to strike it.
+- Still open: day and night.
+
+### Still missing in the framework
+
+None of these is built or decided yet.
+
+| System | What is there today | What is missing |
+| --- | --- | --- |
+| Small map | The map page shows areas and how they are joined | A corner map of the present area with people, exits, tasks and enemies; bigger areas will need it |
+| Bounties | Tasks with steps, goals, rewards and endings, each once | A board with tasks that come anew, made from the goals that exist, with rewards by difficulty |
+| Medicine | Nothing can be used up; health returns by resting and between areas | A few carried remedies with a button, a limit for each journey, and dishes or teas that last one journey |
+| Materials | `things` of the story can be carried and counted | Ore, herbs and wood from enemies, bamboo and finds, kept apart from the things of the story |
+| Crafting | The smith tempers worn pieces for silver | Recipes: materials and silver make equipment, medicine or stones |
+| Stones in weapons | Equipment has traits that are rolled once | Sockets, and stones that add an effect in the way 顿悟 and 变招 do |
 
 ### Breaking things
 
