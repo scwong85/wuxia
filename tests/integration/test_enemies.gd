@@ -96,6 +96,7 @@ func _duel(kind: String) -> Foe:
 
 func test_what_is_crimson_does_not_stumble() -> void:
 	var foe: Foe = _duel("brute")
+	foe.position = hero.position + Vector3(0, 0, -2)  # from afar nobody stumbles
 	var quake: Dictionary = StyleData.find_move("foe_brute.quake")
 	hero.press("dodge", trial.now)
 	hero.advance(STEP, trial.now, Vector3.UP)

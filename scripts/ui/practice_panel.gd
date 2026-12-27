@@ -194,7 +194,8 @@ func _list_arts(style: Dictionary) -> void:
 
 func _entry(name_of_it: String, button: String, hint: String, move: String = "") -> void:
 	var row: HBoxContainer = HBoxContainer.new()
-	for part: Array in [[name_of_it, 170, 1.0], [button, 84, 0.65]]:
+	var narrow: bool = Settings.on_touch and get_viewport_rect().size.x < 1150.0
+	for part: Array in [[name_of_it, 112 if narrow else 170, 1.0], [button, 28 if narrow else 84, 0.65]]:
 		var words: Label = Label.new()
 		words.text = part[0]
 		words.custom_minimum_size.x = part[1]

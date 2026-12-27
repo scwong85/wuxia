@@ -277,9 +277,9 @@ func first_lesson() -> PackedStringArray:
 	var strong: Dictionary = hero.style()["moves"][Kit.strong(hero.style(), hero.tier())[0]]
 	return [
 		"%s: strike. Again and again makes a chain." % Settings.label("light"),
-		"%s: dash as the ring closes. The enemy stumbles, and %s glows: answer with it." % [Settings.label("dodge"), "强" if Settings.on_touch else Settings.label("strong")],
+		"%s: dash as the ring closes, then answer with %s." % [Settings.label("dodge"), "强" if Settings.on_touch else Settings.label("strong")],
 		how_to_leap(),
-		"%s: %s, your strong attack. %s: the ultimate. Hits bring them back sooner." % [Settings.label("strong"), strong["name"], Settings.label("ultimate")],
+		"%s: %s. %s: the ultimate. Hits shorten the wait." % [Settings.label("strong"), strong["name"], Settings.label("ultimate")],
 		"Practice makes every attack of a style richer.",
 	]
 
