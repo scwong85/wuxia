@@ -362,6 +362,36 @@ Decided while building:
 - The build server took a hero out of the browser build as a file and had the PC game, the Windows download on a real Windows, and an Android emulator read it. The last two checks are switched off for now, with the downloads; `tools/android_check.sh` is still there. The hero must be the same to the letter. On Android it also played a fight.
 - Credits are data, shown in the game with their licence texts. A test fails for any file in assets or addons without an entry.
 
+### Milestone 10: attributes and two kinds of damage
+
+**Status: design written, waiting for review. Nothing is built yet.** The design is in "Progression" below. It comes before the world and more enemies, because the strength of enemies, equipment and areas depends on it. Each step can be played and merged by itself.
+
+**Step 1: attributes**
+
+- [ ] `data/attributes.json` and `scripts/rules/attributes.gd`: five attributes, what a point gives, limits
+- [ ] Two points for each level, kept in the save; heroes from older versions get all their points at once
+- [ ] A page 属性 in the hero's book, made for a phone: spend, take back, and see what changes before confirming
+- [ ] Level and attributes can be set freely in the Training ground
+- **Done when:** two heroes of the same level and style feel different to play.
+
+**Step 2: 外功 and 内劲**
+
+- [ ] Every style says how its damage is shared and which attribute raises its 外功
+- [ ] Enemies can resist one kind and be weak to the other, with a sign at their health bar
+- [ ] The two kinds travel with every hit in co-op
+- **Done when:** changing the weapon for an armoured enemy is clearly better, and staying with the wrong one is still possible.
+
+**Step 3: milestones of the attributes**
+
+- [ ] Three milestones for each attribute, each with an effect that can be seen
+- **Done when:** you can tell from watching a fight what a hero has specialised in.
+
+**Step 4: equipment and balance**
+
+- [ ] Equipment that gives attributes, and a comparison with what is worn
+- [ ] The bot fights with five typical heroes at levels 1, 10, 20 and 30, and the results stay within the targets below
+- **Done when:** no attribute is a must and none is useless.
+
 ### After milestone 9
 
 Plan the story, towns and characters, using the finished combat and schools as the base.
@@ -583,13 +613,114 @@ Each school teaches one 内功 and two or three styles. You can join several sch
 
 | Layer | How it grows | What it gives |
 | --- | --- | --- |
-| Character level | Fighting | Health, 真气 and modest stats |
+| Character level | Fighting | A little health and damage, and two attribute points (milestone 10) |
+| Attributes | Spending points | The kind of fighter: see "Attributes" below |
 | Style mastery | Using that style | Longer chains, more stages, greater ultimates |
 | 内功 mastery | Fighting with it active | Its rule improves; its passive stays forever |
 | 秘籍 | Dungeons, bosses, schools | New styles, 内功 and mastery breakthroughs |
 | Equipment | Dungeons and bosses | Numbers and traits, such as a wider strong attack |
 
 Higher mastery tiers need a breakthrough as well as practice: a 秘籍 page, a teacher or a duel. Repeating easy fights is then never the best route.
+
+What each layer decides, so that they do not do each other's work: **style** the moves, **内功** the added effect, **attributes** the strengths of the body, **equipment** the fine tuning.
+
+### Attributes
+
+*Design for milestone 10, not built yet. All numbers are first guesses.*
+
+A level gives two points, so a hero of level 30 has spent 58. One attribute takes at most 40, so everybody chooses at least two.
+
+| Attribute | Each point gives | At 40 points |
+| --- | --- | --- |
+| **力道** Force | 外功 of heavy weapons +1%, posture damage +0.8% | +40%, +32% |
+| **身法** Agility | 外功 of light weapons +1%, perfect dash window +0.75 ms, attack speed +0.15%, 轻功 cost −0.75% | +40%, 180 → 210 ms, +6%, −30% |
+| **根骨** Constitution | Health +1.5%, own posture +1%, damage taken −0.3% | +60%, +40%, −12% |
+| **内息** Breath | 内劲 +1%, most 真气 +1, 真气 recovery +1% | +40%, 100 → 140, +40% |
+| **悟性** Insight | Waits of 强 and 绝 −0.4%, damage of 绝 +0.8% | −16%, +32% |
+
+A level by itself gives damage +1% and health +2%, in place of today's +2%, +3.5% and 真气 recovery +1%. The rest now comes from points.
+
+**Rules**
+
+- **No luck in avoidance.** No attribute, 内功 or equipment gives a chance to dodge. 身法 makes the perfect dash easier, and the player still has to do it. For the same reason there are no random critical hits: 破, the answer and the finisher are the critical hits of this game.
+- **真气 stays only for 轻功.** 内息 lets a hero leap further and more often, and strengthens 内劲; no attack costs 真气.
+- **Shares add up, they do not multiply.** Level, attributes and equipment go into the same sum (`Build.extra`), so no lucky combination runs away.
+- **Limits for the whole hero,** whatever the source: perfect dash window 215 ms (an ordinary dash protects for 230 ms, and must stay different from a perfect one), waits −35%, attack speed +20%, damage taken −40%.
+- **Points can be taken back** in the village, free of charge while the game is being built. Later perhaps for silver.
+- **Nobody has to choose.** A button "Suggested" spends the points to suit the weapons in hand.
+
+Four heroes of level 30 without equipment, compared with today (damage ×1.58, health ×2.02 for everybody):
+
+| Hero | Points | Damage | Health | Also |
+| --- | --- | --- | --- | --- |
+| Heavy sabre | 力道 40, 根骨 18 | ×1.65 | ×1.85 | Posture damage +32% |
+| Swift dagger | 身法 40, 悟性 18 | ×1.61 | ×1.58 | Window 210 ms, waits −7% |
+| Silent needle | 内息 40, 身法 18 | ×1.62 | ×1.58 | 140 真气, 轻功 −13% |
+| A bit of all, with a sword | 12 · 12 · 12 · 11 · 11 | ×1.40 | ×1.76 | Window 189 ms, waits −4% |
+
+### 外功 and 内劲
+
+Every blow is partly 外功, the weapon, and partly 内劲, the inner force. The style decides the shares; the family decides which attribute raises its 外功.
+
+| Family | 外功 / 内劲 | 外功 grows with | Styles that differ |
+| --- | --- | --- | --- |
+| 刀 | 90 / 10 | 力道 | |
+| 长兵器 | 80 / 20 | 力道 | |
+| 拳脚 | 60 / 40 | 力道 | 撼岳拳 80 / 20 |
+| 剑 | 50 / 50 | 身法 | 孤灯剑法 40 / 60 |
+| 短兵器 | 80 / 20 | 身法 | 听松扇法 50 / 50 |
+| 暗器 | 60 / 40 | 身法 | 牵丝针 30 / 70 |
+
+- What a 内功 adds, such as a burst, a shattering or a shockwave, is all 内劲.
+- An enemy can be **armoured (甲)**, which takes 30% off 外功, or **guarded (罡)**, which takes 30% off 内劲. Such an enemy takes 15% more from the other kind. Most enemies are neither.
+- Nobody is immune, and posture damage is never resisted: breaking posture always works, and a broken enemy loses its protection until it recovers.
+- A small seal beside the health bar shows it. First candidates: 铁塔 and 金刚 armoured, 武僧 and 空明方丈 guarded. A boss may change from one to the other with its phase.
+- Later, not now: the natures 阴 and 阳 of the 内功 against each other.
+
+### Milestones of the attributes
+
+As with 内功, growth should be seen and not only counted. The third milestone needs most of a hero's points. First ideas:
+
+| Attribute | 10 points | 20 points | 35 points |
+| --- | --- | --- | --- |
+| 力道 | A finisher also strikes everybody near | Enemies thrown into others knock them over | Breaking a posture sends out a shockwave |
+| 身法 | The first blow after landing is a heavy one | A dash leaves an image that enemies strike at | A perfect dash slows everybody near for a second |
+| 根骨 | A finisher gives back some health | Every 8 s one small hit does not interrupt | Once in each room, a deadly blow leaves 1 health |
+| 内息 | 内劲 +10% while 真气 is above half | A swap lets off the effect of the 内功 | The last blow of 绝 carries that effect twice |
+| 悟性 | A finisher makes 强 ready | The bonus after a swap counts for three hits | A perfect dash also readies the other weapon's 强 |
+
+### Equipment
+
+- Each piece can favour an attribute, such as +3 身法, up to +10 for one attribute from everything worn. These points count towards milestones and may pass the limit of 40.
+- The present traits stay. A robe is the place for resisting what enemies do.
+- Before wearing, the book shows what changes, in the words of the buttons: 强 +6%, health −20.
+
+### Targets for the balance
+
+Measured with the bot, at the level that an area is meant for:
+
+| Fight | Target |
+| --- | --- |
+| Ordinary enemy | 2 to 4 hits |
+| Elite | 8 to 15 seconds |
+| Boss | 35 to 50 seconds |
+| Best against worst sensible hero | At most 25% apart in time |
+| Right against wrong kind of damage | About 30% faster, never a must |
+
+A difficulty should first add behaviour, then protection of one kind, and health last.
+
+### How it is built
+
+- `HeroRecord` keeps the points spent, and works out the free ones from the level. Old saves load as they are.
+- `Attributes` turns points into the names that `Build.extra` already knows (`posture`, `perfectMs`, `speed`, `leapCost`, `life`, `mostPosture`, `harm`, `qiGain`, `wait`, `ultimate.damage`). New are only `outer`, `inner` and `mostQi`.
+- `Power` carries the share of 内劲 beside the damage, and `Damage.health` asks the target for its protection. Hits sent to friends grow by one number, so all players need the same version, as now.
+- Milestones of the attributes hook into the same five moments as the rules of the 内功.
+
+### Open questions
+
+1. Are five attributes right on a phone, or would three (力, 身, 气) be clearer?
+2. May points be moved freely for good, or should a choice weigh something later?
+3. Are 甲 and 罡 enough for now, or should 阴 and 阳 come with them?
 
 ## Dungeons
 
