@@ -1,7 +1,7 @@
 class_name Arena
 extends Stage
 ## A place to hit dummies, alone or with up to three friends. attack=1 lets the dummies attack, panel=1 opens the training screen,
-## dragons=1 lets the twin dragons loose once, six=1 begins with the six buttons on trial.
+## move=saoye.dragons shows one move at the start.
 
 const CAST: Array[Array] = [
 	["Bandit", "dummy_sabre", "", Vector3(0.0, 0, -2.6), 1.0],
@@ -18,7 +18,6 @@ var attacks: bool:
 
 var _turn: int = 0
 var _switch: CheckButton
-var _six: CheckButton
 
 
 func _furnish() -> void:
@@ -32,26 +31,10 @@ func _furnish() -> void:
 
 func _begin_play(options: Dictionary[String, String]) -> void:
 	set_tide(int(options.get("attack", "0") == "1"))
-	if options.get("dragons", "0") == "1":
-		hero.arm(hero.slot, "saoye")
-		get_tree().create_timer(0.5).timeout.connect(func() -> void: hero.begin("saoye.dragons", hero.aim))
-	if options.get("six", "0") == "1":
-		try_six(true)
-
-
-## The six buttons, here and only here: 听雨剑法 and 扫叶棍法 have moves made for them, the others lend their forms.
-func try_six(on: bool) -> void:
-	hero.kit = Kit.new() if on else null
-	hero.buffer.clear()
-	Settings.six = on
-	if on:
-		hero.arm(0, "tingyu")
-		hero.arm(1, "saoye")
-		present()
-
-
-func _exit_tree() -> void:
-	Settings.six = false
+	var shown: String = options.get("move", "")
+	if StyleData.player_styles().has(shown.get_slice(".", 0)):
+		hero.arm(hero.slot, shown.get_slice(".", 0))
+		get_tree().create_timer(0.5).timeout.connect(func() -> void: hero.begin(shown, hero.aim))
 
 
 func set_attacks(on: bool) -> void:
@@ -99,7 +82,6 @@ func can_practise() -> bool:
 func fill_menu(to: FightHud, rows: Node) -> void:
 	to.button(rows, "内功 and styles (G)", func() -> void: practice.visible = not practice.visible)
 	_switch = to.switch(rows, "Dummies attack", set_attacks, attacks)
-	_six = to.switch(rows, "New battle: six buttons", try_six, hero.kit != null)
 	to.switch(rows, "Colour", Ink.show_pigment, true)
 	to.button(rows, "Change character", next_look)
 	to.button(rows, "Tuning (T)", func() -> void: tuning.visible = not tuning.visible)
@@ -111,4 +93,3 @@ func _process(delta: float) -> void:
 	super(delta)
 	if _switch != null:
 		_switch.set_pressed_no_signal(attacks)
-		_six.set_pressed_no_signal(hero.kit != null)

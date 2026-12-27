@@ -4,7 +4,6 @@
 	"family": "sword",
 	"stance": "sword_idle",
 	"chain": [],
-	"forms": [],
 	"moves": {
 		"air.slash": {
 			"name": "回燕",

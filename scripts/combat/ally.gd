@@ -63,11 +63,6 @@ func hear_act(what: String, id: String, place: Vector3, heading: Vector3, weapon
 		"dodge":
 			wish = heading
 			_dodge()
-		"parry":
-			_leave()
-			_enter(Kind.PARRY)
-			face(heading)
-			play(StyleData.family(family())["parryClip"], 0.02)
 		"swap":
 			_leave()
 			_rest()

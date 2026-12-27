@@ -1,10 +1,11 @@
 class_name Kit
-## The six buttons on trial: a basic attack, a strong one and an ultimate for each weapon, with waiting times instead
-## of 真气, and a dash that turns a blow away when it comes at the right moment. A fighter without a kit fights the old way.
+## The six buttons of a hero: a basic attack, a strong one and an ultimate for each weapon, with waiting times, a dash
+## that turns a blow away when it comes at the right moment, 轻功 and the swap. 真气 is only for 轻功.
 ##
 ## A style says in "arts" which of its moves these are, and from which tier on:
-##   "chain": [{tier, moves}], "strong": {seconds, moves: [{when, tier, move}]}, "ultimate": {seconds, moves: [{tier, move}]}
-## `when` is plain, dash (right after a dash), hold (the button stays down) or counter (after a perfect dash).
+##   "chain": [{tier, moves}], "strong": {seconds, moves: [{when, tier, moves}]}, "ultimate": {seconds, moves: [{tier, move}]}
+## `when` is plain, dash (right after a dash) or counter (after a perfect dash). The moves of a strong attack follow each
+## other by themselves.
 
 const PERFECT_MS: float = 180.0  ## a blow that lands this soon after the press is turned away
 const OPENING: float = 1.3  ## seconds in which the strong attack is a counter
@@ -14,9 +15,10 @@ const SOON: float = 0.15  ## a press this early waits
 const HIT_BACK: Dictionary[String, float] = {"strong": 0.35, "ultimate": 0.6}  ## seconds that a hit takes off
 const HIT_APART: float = 0.1  ## a crowd hit at once counts as one
 const PERFECT_BACK: float = 4.0  ## and what a perfect dash takes off the ultimate
-const WHENS: PackedStringArray = ["plain", "dash", "hold", "counter"]
+const WHENS: PackedStringArray = ["plain", "dash", "counter"]
 
 var free: bool = false  ## no waiting at all, for practice
+var pace: float = 1.0  ## equipment shortens the waits
 var dash_wait: float = 0.0
 var opening: float = 0.0
 var since_dash: float = INF
@@ -24,47 +26,64 @@ var _waits: Dictionary[String, float] = {}
 var _since_hit: float = INF
 
 
-## What a style does with the buttons. Those without "arts" lend their forms.
-static func arts(style: Dictionary) -> Dictionary:
-	if style.has("arts"):
-		return style["arts"]
-	var forms: Array = style["forms"]
-	return {
-		"chain": [{"tier": 0.0, "moves": style["chain"]}],
-		"strong": {"seconds": 7.0, "moves": [
-			{"when": "plain", "tier": 0.0, "move": forms[1]}, {"when": "dash", "tier": 1.0, "move": forms[0]},
-			{"when": "hold", "tier": 2.0, "move": forms[3]}, {"when": "counter", "tier": 0.0, "move": style.get("counter", forms[0])}]},
-		"ultimate": {"seconds": 50.0, "moves": [{"tier": 0.0, "move": forms[4]}]},
-	}
-
+# --- What a style does with the buttons
 
 static func chain(style: Dictionary, tier: int) -> Array:
-	var best: Array = style["chain"]
-	for one: Dictionary in arts(style)["chain"]:
-		if tier >= int(one["tier"]):
-			best = one["moves"]
-	return best
+	return _last(style["arts"]["chain"], tier).get("moves", [])
 
 
-## The strong move for this moment, or "" when the style has none for it yet.
-static func strong(style: Dictionary, tier: int, when: String) -> String:
-	return _last(arts(style)["strong"]["moves"].filter(func(one: Dictionary) -> bool: return one["when"] == when), tier)
+## The moves of a strong attack at this moment, one after another; empty when the style has none for it yet.
+static func strong(style: Dictionary, tier: int, when: String = "plain") -> Array:
+	return _last(style["arts"]["strong"]["moves"].filter(func(one: Dictionary) -> bool: return one["when"] == when), tier).get("moves", [])
 
 
 static func ultimate(style: Dictionary, tier: int) -> String:
-	return _last(arts(style)["ultimate"]["moves"], tier)
+	return _last(style["arts"]["ultimate"]["moves"], tier)["move"]
 
 
-static func _last(moves: Array, tier: int) -> String:
-	var found: String = ""
-	for one: Dictionary in moves:
+static func _last(entries: Array, tier: int) -> Dictionary:
+	var found: Dictionary = {}
+	for one: Dictionary in entries:
 		if tier >= int(one["tier"]):
-			found = one["move"]
+			found = one
 	return found
 
 
-static func seconds(style: Dictionary, button: String) -> float:
-	return float(arts(style)[button]["seconds"])
+## Which button a move belongs to: "basic", "strong", "ultimate" or "".
+static func part(style: Dictionary, id: String) -> String:
+	if not style.has("arts"):
+		return ""
+	for one: Dictionary in style["arts"]["chain"]:
+		if id in one["moves"]:
+			return "basic"
+	for one: Dictionary in style["arts"]["strong"]["moves"]:
+		if id in one["moves"]:
+			return "strong"
+	for one: Dictionary in style["arts"]["ultimate"]["moves"]:
+		if id == one["move"]:
+			return "ultimate"
+	return ""
+
+
+## What this tier of a style brings, in words.
+static func news(style: Dictionary, tier: int) -> PackedStringArray:
+	var moves: Dictionary = style["moves"]
+	var found: PackedStringArray = []
+	var titles: Callable = func(ids: Array) -> String: return " → ".join(PackedStringArray(ids.map(func(id: String) -> String: return moves[id]["name"])))
+	var starts: Callable = func(one: Dictionary) -> bool: return int(one["tier"]) == tier
+	for one: Dictionary in style["arts"]["chain"].filter(starts):
+		found.append("攻: a chain of %d" % one["moves"].size())
+	for one: Dictionary in style["arts"]["strong"]["moves"].filter(starts):
+		found.append("%s: %s" % [{"plain": "强", "dash": "强 after a dash", "counter": "强 after a perfect dash"}[one["when"]], titles.call(one["moves"])])
+	for one: Dictionary in style["arts"]["ultimate"]["moves"].filter(starts):
+		found.append("绝: %s" % moves[one["move"]]["name"])
+	return found
+
+
+# --- Waiting
+
+func whole(style: Dictionary, button: String) -> float:
+	return float(style["arts"][button]["seconds"]) * pace
 
 
 ## Seconds until the strong attack or the ultimate of this style is ready.
@@ -73,7 +92,7 @@ func wait(style: Dictionary, button: String) -> float:
 
 
 func spend(style: Dictionary, button: String) -> void:
-	_waits[_key(style, button)] = seconds(style, button)
+	_waits[_key(style, button)] = whole(style, button)
 
 
 func _key(style: Dictionary, button: String) -> String:

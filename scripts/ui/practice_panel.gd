@@ -1,6 +1,6 @@
 class_name PracticePanel
 extends PanelContainer
-## For the training ground: choose 内功, mastery and both styles freely, and read what every form does and how to do it.
+## For the training ground: choose 内功, both styles and the mastery of each freely, and read what every attack does and how to do it.
 
 var _arena: Stage
 var _scroll: ScrollContainer = ScrollContainer.new()
@@ -69,6 +69,7 @@ func _fit() -> void:
 	if not is_inside_tree():
 		return
 	position = Vector2(16, 8 if Settings.on_touch else 90)
+	_list.custom_minimum_size.x = clampf(get_viewport_rect().size.x - 560.0, 330.0, 620.0)
 	var wanted: Vector2 = _both.get_combined_minimum_size()
 	_scroll.custom_minimum_size = Vector2(wanted.x + 14.0, minf(wanted.y, get_viewport_rect().size.y - position.y - 104.0))
 	reset_size.call_deferred()
@@ -82,7 +83,7 @@ func _refresh() -> void:
 	var inners: Array = [""] + StyleData.inners().keys()
 	_choice("内功", inners.map(func(id: String) -> String: return "none" if id == "" else "%s  %s" % [StyleData.inner(id)["name"], StyleData.inner(id)["english"]]),
 		inners.find(hero.build.inner), func(i: int) -> void: change(inners[i], hero.build.inner_tier))
-	_choice("Mastery", Array(Build.TIERS), hero.build.inner_tier, func(i: int) -> void: change(hero.build.inner, i))
+	_choice("", Array(Build.TIERS), hero.build.inner_tier, func(i: int) -> void: change(hero.build.inner, i))
 	var styles: Array = Array(StyleData.player_styles())
 	for place: int in 2:
 		_choice("Weapon %d" % (place + 1), styles.map(func(id: String) -> String:
@@ -91,19 +92,22 @@ func _refresh() -> void:
 				hero.arm(place, styles[i])
 				_arena.present()
 				_refresh())
-	if hero.kit != null:
-		var free: CheckButton = CheckButton.new()
-		free.text = "No waiting for 强 and 绝"
-		free.focus_mode = Control.FOCUS_NONE
-		free.button_pressed = hero.kit.free
-		free.toggled.connect(func(on: bool) -> void: hero.kit.free = on)
-		_pages.add_child(free)
+		var id: String = hero.styles[place]["id"]
+		_choice("", Array(Build.TIERS), hero.build.tier_of(id), func(i: int) -> void: train(id, i))
+	var free: CheckButton = CheckButton.new()
+	free.text = "No waiting for 强 and 绝"
+	free.focus_mode = Control.FOCUS_NONE
+	free.button_pressed = hero.kit.free
+	free.toggled.connect(func(on: bool) -> void: hero.kit.free = on)
+	_pages.add_child(free)
 	_about = Label.new()
 	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_about.custom_minimum_size.x = 340
 	var lines: PackedStringArray = []
 	if hero.build.inner != "":
 		lines.append(hero.build.about()["about"])
+		for i: int in hero.build.inner_tier + 1:
+			lines.append("%s: %s" % [Build.TIERS[i], hero.build.about()["milestones"][i]])
 		lines.append("Mastered: " + str(hero.build.about()["passiveText"]))
 	for style: Dictionary in hero.styles:
 		lines.append("%s: %s" % [style["name"], style["about"]])
@@ -113,12 +117,12 @@ func _refresh() -> void:
 	_fit.call_deferred()
 
 
+## Another 内功, or another tier of it. The styles stay as they are.
 func change(inner: String, tier: int) -> void:
 	var build: Build = Build.new()
 	build.inner = inner
 	build.inner_tier = tier
-	for id: String in StyleData.player_styles():
-		build.style_tiers[id] = tier
+	build.style_tiers = _arena.hero.build.style_tiers
 	if tier == Build.TOP and inner != "":
 		build.mastered = [inner]
 	_arena.hero.learn(build)
@@ -126,10 +130,17 @@ func change(inner: String, tier: int) -> void:
 	_refresh()
 
 
+func train(style: String, tier: int) -> void:
+	_arena.hero.build.style_tiers[style] = tier
+	_arena.hero.learn(_arena.hero.build)
+	_arena.present()
+	_refresh()
+
+
 func _choice(text: String, options: Array, chosen: int, pick: Callable) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	var words: Label = Label.new()
-	words.text = text
+	words.text = text if text != "" else "  mastery"
 	words.custom_minimum_size.x = 90
 	row.add_child(words)
 	var list: OptionButton = OptionButton.new()
@@ -160,30 +171,22 @@ func _list_forms() -> void:
 			_list_forms(), CONNECT_DEFERRED)
 		tabs.add_child(tab)
 	var style: Dictionary = _arena.hero.styles[_shown]
-	if _arena.hero.kit != null:
-		_list_arts(style)
-		return
-	_entry("Light chain", Settings.label("light"), "Three quick hits. The chain goes on through a swap, and every hit returns 真气.", style["chain"][0])
-	for i: int in style["forms"].size():
-		var move: Dictionary = style["moves"][style["forms"][i]]
-		_entry("%s   %d 真气" % [move["name"], roundi(move["qi"])], Settings.label("form_%d" % (i + 1)), move.get("hint", ""), style["forms"][i])
-	_entry("Parry", Settings.label("parry"), "Press as the ring closes. %s." % StyleData.family(style["family"])["parryText"])
-	_entry("Dodge", Settings.label("dodge"), "Cuts short most recoveries. Nothing touches you at its start.")
-	_entry("Swap weapon", Settings.label("swap"), "Your first hit after a swap is 30% stronger.")
-	_entry("Finisher", Settings.label("light"), "When an enemy shows 破, strike it from close by.", style.get("finisher", ""))
+	_list_arts(style)
 
 
 func _list_arts(style: Dictionary) -> void:
 	var tier: int = _arena.hero.tier()
 	_entry("Attack", Settings.label("light"), "%d blows. Hits bring 强 and 绝 back sooner." % Kit.chain(style, tier).size(), Kit.chain(style, tier)[0])
-	for one: Array in [["plain", "Strong attack.", 0], ["dash", "Strong attack right after a dash.", 1], ["hold", "Keep 强 down and the strong attack goes on.", 2], ["counter", "Strong attack after a perfect dash. It leaps at whoever struck.", 0]]:
-		var id: String = Kit.strong(style, tier, one[0])
-		if id == "":
+	for one: Array in [["plain", "Strong attack.", 0], ["dash", "Strong attack right after a dash.", 1], ["counter", "Strong attack after a perfect dash. It leaps at whoever struck.", 0]]:
+		var ids: Array = Kit.strong(style, tier, one[0])
+		if ids.is_empty():
 			_entry("·", "", "%s From %s on." % [one[1], Build.TIERS[one[2]]])
-		else:
-			_entry(style["moves"][id]["name"], Settings.label("strong"), "%s %s" % [one[1], style["moves"][id].get("hint", "")], id)
+			continue
+		var names: Array = ids.map(func(id: String) -> String: return style["moves"][id]["name"])
+		var hint: String = style["moves"][ids[0]].get("hint", "") if ids.size() == 1 else "One press: %s." % " → ".join(PackedStringArray(names))
+		_entry(names[0], Settings.label("strong"), "%s %s" % [one[1], hint], ids[0])
 	var last: String = Kit.ultimate(style, tier)
-	_entry(style["moves"][last]["name"], Settings.label("ultimate"), "The ultimate, every %d seconds. %s" % [roundi(Kit.seconds(style, "ultimate")), style["moves"][last].get("hint", "")], last)
+	_entry(style["moves"][last]["name"], Settings.label("ultimate"), "The ultimate, every %d seconds. %s" % [roundi(_arena.hero.kit.whole(style, "ultimate")), style["moves"][last].get("hint", "")], last)
 	_entry("Perfect dash", Settings.label("dodge"), "Dash as the ring closes. The enemy stumbles, and 强 is ready at once.")
 	_entry("Swap weapon", Settings.label("swap"), "The other weapon has its own 强 and 绝. Your first hit after a swap is 30% stronger.")
 	_entry("Finisher", Settings.label("light"), "When an enemy shows 破, strike it from close by.", style.get("finisher", ""))

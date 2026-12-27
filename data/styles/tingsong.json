@@ -8,7 +8,6 @@
 	"stance": "fan_idle",
 	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
 	"chain": ["tingsong.light1", "tingsong.light2", "tingsong.light3"],
-	"forms": ["tingsong.1", "tingsong.2", "tingsong.3", "tingsong.4", "tingsong.5"],
 	"counter": "tingsong.counter",
 	"finisher": "tingsong.finisher",
 	"weapon": { "model": "Fan", "tip": 0.42 },
@@ -303,6 +302,229 @@
 			"hitStopMs": 210,
 			"finisher": true,
 			"shock": 1
+		},
+		"tingsong.light4": {
+			"name": "叠扇",
+			"clip": "fan_brush",
+			"clipFromMs": 22,
+			"clipSpeed": 1,
+			"lengthMs": 360,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 115,
+			"cancelFromMs": 170,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 170 },
+			"damage": 0.98,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 0.4, "fromMs": 0, "toMs": 60 },
+			"strokes": [{ "ms": [26, 105], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
+			"heavy": true
+		},
+		"tingsong.counter2": {
+			"name": "回扇",
+			"clip": "fan_brush",
+			"clipFromMs": 22,
+			"clipSpeed": 1,
+			"lengthMs": 360,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 115,
+			"cancelFromMs": 170,
+			"shape": { "type": "arc", "radius": 2.75, "degrees": 170 },
+			"damage": 1.73,
+			"posture": 32.4,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 0.4, "fromMs": 0, "toMs": 60 },
+			"strokes": [
+				{
+					"ms": [26, 105],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.92,
+					"life": 0.5,
+					"reach": 0.6
+				}
+			],
+			"heavy": true,
+			"hold": { "by": "point", "ms": 700 },
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+		},
+		"tingsong.5b": {
+			"name": "松涛",
+			"clip": "fan_pines",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[455, 545], [665, 755], [875, 970]],
+			"dodgeFromMs": 1000,
+			"cancelFromMs": 1140,
+			"shape": { "type": "arc", "radius": 7.5, "degrees": 200 },
+			"damage": 1.43,
+			"posture": 20,
+			"qi": 40,
+			"knockback": 1.4,
+			"dash": { "metres": 1, "fromMs": 440, "toMs": 900 },
+			"strokes": [
+				{
+					"ms": [445, 550],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.95,
+					"life": 1,
+					"reach": 3
+				},
+				{
+					"ms": [655, 760],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.95,
+					"life": 1,
+					"reach": 3
+				},
+				{
+					"ms": [865, 970],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.95,
+					"life": 1,
+					"reach": 3
+				}
+			],
+			"shock": 1.8,
+			"hitStopMs": 110,
+			"answer": { "ms": [100, 430], "move": "tingsong.gale" },
+			"final": { "damage": 2.4, "posture": 40, "knockback": 4.4, "heavy": true },
+			"hint": "Three waves of wind through the pines, each as wide as the room.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"tingsong.great": {
+			"name": "万壑松风",
+			"clip": "fan_pines",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1770,
+			"hitWindowsMs": [[455, 545], [665, 755], [875, 970], [1055, 1105], [1190, 1240]],
+			"dodgeFromMs": 1270,
+			"cancelFromMs": 1410,
+			"shape": { "type": "arc", "radius": 8.4, "degrees": 200 },
+			"damage": 1.02,
+			"posture": 13,
+			"qi": 40,
+			"knockback": 1.4,
+			"dash": { "metres": 1, "fromMs": 440, "toMs": 900 },
+			"strokes": [
+				{
+					"ms": [445, 550],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.11,
+					"life": 1,
+					"reach": 3.36
+				},
+				{
+					"ms": [655, 760],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.11,
+					"life": 1,
+					"reach": 3.36
+				},
+				{
+					"ms": [865, 970],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.11,
+					"life": 1,
+					"reach": 3.36
+				}
+			],
+			"shock": 1.8,
+			"hitStopMs": 110,
+			"answer": { "ms": [100, 430], "move": "tingsong.gale" },
+			"final": { "damage": 2.4, "posture": 40, "knockback": 4.4, "heavy": true },
+			"hint": "Every pine on the mountain answers.",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"tingsong.great2": {
+			"name": "万壑松风",
+			"clip": "fan_pines",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1875,
+			"hitWindowsMs": [[455, 545], [665, 755], [875, 970], [1045, 1095], [1170, 1220], [1295, 1345]],
+			"dodgeFromMs": 1375,
+			"cancelFromMs": 1515,
+			"shape": { "type": "arc", "radius": 9.6, "degrees": 200 },
+			"damage": 1.07,
+			"posture": 12.8,
+			"qi": 40,
+			"knockback": 1.4,
+			"dash": { "metres": 1, "fromMs": 440, "toMs": 900 },
+			"strokes": [
+				{
+					"ms": [445, 550],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.31,
+					"life": 1,
+					"reach": 3.84
+				},
+				{
+					"ms": [655, 760],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.31,
+					"life": 1,
+					"reach": 3.84
+				},
+				{
+					"ms": [865, 970],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.31,
+					"life": 1,
+					"reach": 3.84
+				}
+			],
+			"shock": 1.8,
+			"hitStopMs": 110,
+			"answer": { "ms": [100, 430], "move": "tingsong.gale" },
+			"final": { "damage": 2.4, "posture": 40, "knockback": 4.4, "heavy": true },
+			"hint": "Every pine on the mountain answers.",
+			"glyph": "松",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["tingsong.light1", "tingsong.light2", "tingsong.light3"] },
+			{
+				"tier": 2,
+				"moves": ["tingsong.light1", "tingsong.light2", "tingsong.light3", "tingsong.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["tingsong.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["tingsong.2"] },
+				{ "when": "plain", "tier": 2, "moves": ["tingsong.1", "tingsong.3"] },
+				{ "when": "plain", "tier": 3, "moves": ["tingsong.1", "tingsong.3", "tingsong.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["tingsong.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["tingsong.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "tingsong.5" },
+				{ "tier": 1, "move": "tingsong.5b" },
+				{ "tier": 2, "move": "tingsong.great" },
+				{ "tier": 3, "move": "tingsong.great2" }
+			]
 		}
 	}
 }

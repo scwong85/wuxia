@@ -177,8 +177,23 @@ func _paint_more(who: Fighter, move: Dictionary) -> void:
 		return
 	var count: int = roundi(float(about["count"]) * (0.55 if Settings.low_detail() else 1.0) * lerpf(0.4, 1.0, who.faint))
 	var middle: Vector3 = who.position + who.heading() * minf(who.form.dash, 2.0) if who.form != null else who.position
-	for spot: Vector3 in rain.fall(middle, float(about["radius"]), count, now, who.tint, who.faint):
+	for spot: Vector3 in rain.fall(middle, float(about["radius"]), count, now, who.tint, who.faint, str(about.get("kind", "rain"))):
 		_later.append({"at": now + 0.15, "do": func() -> void: marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(who.tint, 0.8), 0.22 * who.faint)})
+
+
+## Behind the loading screen, so the first rain and the first landing do not stutter.
+func rehearse() -> void:
+	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0)
+	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0, "flakes")
+	rain.tick(0.1)
+	glyph.write("雨", Vector3.ZERO, 0.0, Color.WHITE)
+	glyph.tick(0.1)
+	marks.stain(Vector3(2, 0, 1), 0.7, 0.0, Color.WHITE, InkMarks.Mark.RING)
+
+
+func end_rehearsal() -> void:
+	rain.clear()
+	glyph.visible = false
 
 
 ## Decibels to take off for a friend, so the own hits stay clear.

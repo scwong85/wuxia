@@ -8,7 +8,6 @@
 	"stance": "fan_idle",
 	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
 	"chain": [],
-	"forms": [],
 	"weapon": { "model": "Fan", "tip": 0.42 },
 	"moves": {
 		"master_qingyan.one": {

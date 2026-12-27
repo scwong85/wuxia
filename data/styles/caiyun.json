@@ -9,7 +9,6 @@
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0, "wash": 0.75, "bump": 0.8 },
 	"chain": ["caiyun.light1", "caiyun.light2", "caiyun.light3"],
-	"forms": ["caiyun.1", "caiyun.2", "caiyun.3", "caiyun.4", "caiyun.5"],
 	"counter": "caiyun.counter",
 	"finisher": "caiyun.finisher",
 	"moves": {
@@ -282,6 +281,210 @@
 			"hitStopMs": 190,
 			"finisher": true,
 			"shock": 1.4
+		},
+		"caiyun.light4": {
+			"name": "余霞",
+			"clip": "cloud_line",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 330,
+			"shape": { "type": "arc", "radius": 3.6, "degrees": 170 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 1.2, "fromMs": 80, "toMs": 190 },
+			"strokes": [
+				{
+					"ms": [95, 235],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.8,
+					"reach": 0.9
+				}
+			],
+			"heavy": true
+		},
+		"caiyun.counter2": {
+			"name": "送客",
+			"clip": "cloud_back",
+			"clipFromMs": 55,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[40, 140]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 230,
+			"shape": { "type": "arc", "radius": 3.62, "degrees": 240 },
+			"damage": 1.65,
+			"posture": 35.1,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 0.4, "fromMs": 10, "toMs": 90 },
+			"strokes": [
+				{
+					"ms": [20, 175],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.49,
+					"life": 0.7,
+					"reach": 0.6
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"caiyun.5b": {
+			"name": "云散月明",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[500, 600], [620, 740]],
+			"dodgeFromMs": 820,
+			"cancelFromMs": 980,
+			"shape": { "type": "circle", "radius": 6.5, "ahead": 0 },
+			"damage": 1.54,
+			"posture": 24,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.76,
+					"life": 1.3,
+					"reach": 2.8
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.3,
+					"life": 1.3,
+					"reach": 2
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"hint": "A full moon around you, twice.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"caiyun.great": {
+			"name": "云海倾月",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1770,
+			"hitWindowsMs": [[500, 600], [620, 740], [825, 875], [960, 1010]],
+			"dodgeFromMs": 1090,
+			"cancelFromMs": 1250,
+			"shape": { "type": "circle", "radius": 7.28, "ahead": 0 },
+			"damage": 0.89,
+			"posture": 11,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.98,
+					"life": 1.3,
+					"reach": 3.16
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.48,
+					"life": 1.3,
+					"reach": 2.36
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"hint": "The moon turns, and the clouds come down with it.",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"caiyun.great2": {
+			"name": "云海倾月",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1875,
+			"hitWindowsMs": [[500, 600], [620, 740], [815, 865], [940, 990], [1065, 1115]],
+			"dodgeFromMs": 1195,
+			"cancelFromMs": 1355,
+			"shape": { "type": "circle", "radius": 8.32, "ahead": 0 },
+			"damage": 0.93,
+			"posture": 10.5,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.26,
+					"life": 1.3,
+					"reach": 3.64
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.72,
+					"life": 1.3,
+					"reach": 2.84
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"hint": "The moon turns, and the clouds come down with it.",
+			"glyph": "云",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["caiyun.light1", "caiyun.light2", "caiyun.light3"] },
+			{
+				"tier": 2,
+				"moves": ["caiyun.light1", "caiyun.light2", "caiyun.light3", "caiyun.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 8,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["caiyun.2"] },
+				{ "when": "dash", "tier": 1, "moves": ["caiyun.1"] },
+				{ "when": "plain", "tier": 2, "moves": ["caiyun.2", "caiyun.3"] },
+				{ "when": "plain", "tier": 3, "moves": ["caiyun.2", "caiyun.3", "caiyun.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["caiyun.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["caiyun.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "caiyun.5" },
+				{ "tier": 1, "move": "caiyun.5b" },
+				{ "tier": 2, "move": "caiyun.great" },
+				{ "tier": 3, "move": "caiyun.great2" }
+			]
 		}
 	}
 }

@@ -122,9 +122,6 @@ func _show_the_way() -> void:
 
 ## The hero in the fight becomes what the record says.
 func wear_record() -> void:
-	hero.known.clear()
-	for id: String in record.styles:
-		hero.known[id] = record.forms_known(id)
 	if Array(record.hands) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
 		hero.take_up(record.hands)
 	hero.learn(record.build(), record.life())
@@ -277,13 +274,13 @@ func _on_struck(from: Fighter, window: Dictionary) -> void:
 
 ## What a hero must know on the first journey.
 func first_lesson() -> PackedStringArray:
-	var form: Dictionary = hero.style()["moves"][hero.style()["forms"][0]]
+	var strong: Dictionary = hero.style()["moves"][Kit.strong(hero.style(), hero.tier())[0]]
 	return [
 		"%s: strike. Again and again makes a chain." % Settings.label("light"),
-		"%s: parry as an amber ring closes." % Settings.label("parry"),
-		"%s: dodge. Crimson cannot be parried." % Settings.label("dodge"),
+		"%s: dash as the ring closes. The enemy stumbles, and %s glows: answer with it." % [Settings.label("dodge"), "强" if Settings.on_touch else Settings.label("strong")],
 		how_to_leap(),
-		"%s: %s, your first form. Practice opens more." % [str(form["name"]).left(1) if Settings.on_touch else Settings.label("form_1"), form["name"]],
+		"%s: %s, your strong attack. %s: the ultimate. Hits bring them back sooner." % [Settings.label("strong"), strong["name"], Settings.label("ultimate")],
+		"Practice makes every attack of a style richer.",
 	]
 
 
@@ -454,7 +451,7 @@ func _over(won: bool) -> void:
 		choices["Set out again"] = func() -> void: set_out(plan["dungeon"], plan["tier"])
 	var line: String = "%s   ·   %d:%02d" % [dungeon()["name"], int(spent) / 60, int(spent) % 60]
 	if not won and not last_blow.is_empty():
-		line = "%s ended it. %s" % [last_blow["name"], "Crimson cannot be parried: dodge, or be elsewhere." if last_blow.get("unparryable", false) else "Amber can be parried: press as the ring closes."]
+		line = "%s ended it. %s" % [last_blow["name"], "Crimson does not stumble when you dash past it: answer, and get away." if last_blow.get("unparryable", false) else "Dash as the ring closes, and it stumbles."]
 	_banner.open("胜" if won else "败", line + "\nWhat you found and practised stays yours.", choices)
 
 
@@ -581,16 +578,18 @@ func _on_felled(who: Fighter) -> void:
 
 func _practise(id: String, gain: float) -> void:
 	match record.practise(id, gain):
-		"form":
-			var style: Dictionary = StyleData.load_style(id)
-			var place_of_it: int = record.forms_known(id)
-			hud.toast("%s: %s (%s)" % [style["name"], style["moves"][style["forms"][place_of_it - 1]]["name"], Settings.label("form_%d" % place_of_it)], PaperTheme.SEAL)
-			hero.known[id] = place_of_it
 		"tier":
 			hud.toast("%s: %s" % [Screen.art_name(id), Build.TIERS[record.tier(id)]], PaperTheme.SEAL)
 			hero.learn(record.build(), record.life())
+			_tell_news(id)
 		"ripe":
 			hud.toast("%s needs a 突破 to go on. Look into your book." % Screen.art_name(id), PaperTheme.SEAL)
+
+
+## What an art can do since it reached its tier.
+func _tell_news(id: String) -> void:
+	for line: String in Kit.news(StyleData.load_style(id), record.tier(id)) if record.styles.has(id) else PackedStringArray([str(StyleData.inner(id)["milestones"][record.tier(id)])]):
+		hud.toast(line, PaperTheme.INK, 7.0)
 
 
 # --- Screens
@@ -740,7 +739,7 @@ func _print_result(won: bool) -> void:
 	if not auto_play:
 		return
 	print("RUN_RESULT ", JSON.stringify({"won": won, "rooms": plan["past"].map(func(one: Dictionary) -> String: return "%s/%s" % [one["room"], one["reward"]]), "seconds": roundi(spent), "level": record.level(),
-		"silver": record.silver, "standing": record.standing(HeroRecord.school_of(record.inner)), "arts": record.styles.keys().map(func(id: String) -> String: return "%s %d %d" % [id, roundi(record.styles[id]["points"]), record.forms_known(id)]),
+		"silver": record.silver, "standing": record.standing(HeroRecord.school_of(record.inner)), "arts": record.styles.keys().map(func(id: String) -> String: return "%s %d %d" % [id, roundi(record.styles[id]["points"]), record.tier(id)]),
 		"inner": roundi(record.inners[record.inner]["points"]), "found": _log, "chances": chances}))
 
 

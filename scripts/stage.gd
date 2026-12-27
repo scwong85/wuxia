@@ -61,6 +61,7 @@ func _ready() -> void:
 	add_child(missiles)
 	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
 	hero.endless_qi = false
+	hero.kit = Kit.new()
 	hero.swims = true
 	add_child(hero)
 	missiles.crowd = hero.foes
@@ -217,9 +218,9 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	var build: Build = Build.new()
 	if StyleData.inners().has(options.get("inner", "")):
 		build.inner = options["inner"]
-	build.inner_tier = clampi(int(options.get("tier", "0")), 0, Build.TOP)
+	build.inner_tier = clampi(int(options.get("inner_tier", options.get("tier", "0"))), 0, Build.TOP)
 	for id: String in StyleData.player_styles():
-		build.style_tiers[id] = build.inner_tier
+		build.style_tiers[id] = clampi(int(options.get("tier", "0")), 0, Build.TOP)
 	hero.learn(build)
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")
@@ -235,9 +236,13 @@ func _warm_up(options: Dictionary[String, String]) -> void:
 		strokes.append_array(who.strokes)
 	var warm_up: WarmUp = WarmUp.new(marks, people, strokes, camera.basis.z)
 	add_child(warm_up)
+	marker.show_it(Vector3(-2, 0, 0), Vector3(2, 0, 0), 0.0)
+	impact.rehearse()
 	missiles.spirits.rehearse(camera.position - camera.basis.z * 14.0)
 	await warm_up.done
 	missiles.spirits.end_rehearsal()
+	marker.hide_it()
+	impact.end_rehearsal()
 	for who: Fighter in everyone:
 		who.rise()
 	now = 10.0
@@ -373,7 +378,6 @@ func _process(delta: float) -> void:
 	stats.add(delta * 1000.0)
 	delta = minf(delta, 0.1)
 	now += delta
-	hero.strong_held = bot.holds if auto_play else Settings.strong_held()
 	if auto_play:
 		bot.play(delta)
 	else:

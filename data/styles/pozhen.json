@@ -8,7 +8,6 @@
 	"stance": "spear_idle",
 	"brush": { "split": 0.35, "wash": 0, "bump": 0 },
 	"chain": ["pozhen.light1", "pozhen.light2", "pozhen.light3"],
-	"forms": ["pozhen.1", "pozhen.2", "pozhen.3", "pozhen.4", "pozhen.5"],
 	"counter": "pozhen.counter",
 	"finisher": "pozhen.finisher",
 	"weapon": { "model": "Spear", "tip": 1.66 },
@@ -295,6 +294,184 @@
 			"hitStopMs": 210,
 			"finisher": true,
 			"shock": 1.4
+		},
+		"pozhen.light4": {
+			"name": "压阵",
+			"clip": "spear_lift",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 660,
+			"hitWindowsMs": [[135, 215]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 330,
+			"shape": { "type": "line", "length": 3.2, "width": 1.6 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1, "fromMs": 40, "toMs": 180 },
+			"strokes": [{ "ms": [125, 225], "kind": "cut", "from": "weapon", "width": 1, "life": 0.6 }],
+			"heavy": true
+		},
+		"pozhen.counter2": {
+			"name": "推门",
+			"clip": "spear_sweep",
+			"clipFromMs": 55,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[50, 150]],
+			"dodgeFromMs": 170,
+			"cancelFromMs": 250,
+			"shape": { "type": "arc", "radius": 4.75, "degrees": 200 },
+			"damage": 1.05,
+			"posture": 27,
+			"qi": 0,
+			"knockback": 5.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [30, 165],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.26,
+					"life": 0.6,
+					"reach": 0.9
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"pozhen.5b": {
+			"name": "破阵",
+			"clip": "spear_charge",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1360,
+			"hitWindowsMs": [[430, 520], [520, 610], [610, 780]],
+			"dodgeFromMs": 880,
+			"cancelFromMs": 1000,
+			"shape": { "type": "line", "length": 4.25, "width": 2.75 },
+			"damage": 1.65,
+			"posture": 24,
+			"qi": 40,
+			"knockback": 1.4,
+			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
+			"strokes": [
+				{
+					"ms": [424, 790],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 1.72,
+					"life": 1.2,
+					"reach": 1.5
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"through": true,
+			"hitStopMs": 110,
+			"shock": 1.8,
+			"final": { "damage": 2.6, "posture": 40, "knockback": 4.4 },
+			"hint": "Charge straight through their line.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"pozhen.great": {
+			"name": "千军辟易",
+			"clip": "spear_charge",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1630,
+			"hitWindowsMs": [[430, 520], [520, 610], [610, 780], [865, 915], [1000, 1050]],
+			"dodgeFromMs": 1150,
+			"cancelFromMs": 1270,
+			"shape": { "type": "line", "length": 4.76, "width": 4.4 },
+			"damage": 1.17,
+			"posture": 15.3,
+			"qi": 40,
+			"knockback": 1.4,
+			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
+			"strokes": [
+				{
+					"ms": [424, 790],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 1.86,
+					"life": 1.2,
+					"reach": 1.86
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"through": true,
+			"hitStopMs": 110,
+			"shock": 1.8,
+			"final": { "damage": 2.6, "posture": 40, "knockback": 4.4, "heavy": true },
+			"hint": "One spear, and an army gives way.",
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"pozhen.great2": {
+			"name": "千军辟易",
+			"clip": "spear_charge",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1735,
+			"hitWindowsMs": [[430, 520], [520, 610], [610, 780], [855, 905], [980, 1030], [1105, 1155]],
+			"dodgeFromMs": 1255,
+			"cancelFromMs": 1375,
+			"shape": { "type": "line", "length": 5.44, "width": 5.72 },
+			"damage": 1.22,
+			"posture": 14.88,
+			"qi": 40,
+			"knockback": 1.4,
+			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
+			"strokes": [
+				{
+					"ms": [424, 790],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 2.04,
+					"life": 1.2,
+					"reach": 2.34
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"through": true,
+			"hitStopMs": 110,
+			"shock": 1.8,
+			"final": { "damage": 2.6, "posture": 40, "knockback": 4.4, "heavy": true },
+			"hint": "One spear, and an army gives way.",
+			"glyph": "阵",
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["pozhen.light1", "pozhen.light2", "pozhen.light3"] },
+			{
+				"tier": 2,
+				"moves": ["pozhen.light1", "pozhen.light2", "pozhen.light3", "pozhen.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 8,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["pozhen.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["pozhen.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["pozhen.1", "pozhen.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["pozhen.1", "pozhen.2", "pozhen.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["pozhen.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["pozhen.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "pozhen.5" },
+				{ "tier": 1, "move": "pozhen.5b" },
+				{ "tier": 2, "move": "pozhen.great" },
+				{ "tier": 3, "move": "pozhen.great2" }
+			]
 		}
 	}
 }

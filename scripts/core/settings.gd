@@ -1,24 +1,21 @@
 extends Node
 ## What the player prefers on this device, and how keys, mouse buttons, controller buttons and fingers become the actions
-## of a fight. Holding RT gives the controller's buttons their form, as in PLAN.md.
+## of a fight. The ultimate of a controller is always LT and RT together.
 
 ## A number above 0 is a key, one below 0 a mouse button.
 const KEYS: Dictionary[String, int] = {
-	"light": -MOUSE_BUTTON_LEFT, "form_1": KEY_Q, "form_2": KEY_E, "form_3": KEY_R, "form_4": KEY_F, "form_5": KEY_V,
-	"parry": -MOUSE_BUTTON_RIGHT, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT,
+	"light": -MOUSE_BUTTON_LEFT, "strong": -MOUSE_BUTTON_RIGHT, "ultimate": KEY_Q, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT,
 	"up": KEY_W, "left": KEY_A, "down": KEY_S, "right": KEY_D,
 }
 const PAD: Dictionary[String, int] = {
-	"light": JOY_BUTTON_X, "parry": JOY_BUTTON_LEFT_SHOULDER, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_Y, "leap": JOY_BUTTON_A,
-	"form_1": JOY_BUTTON_A, "form_2": JOY_BUTTON_B, "form_3": JOY_BUTTON_X, "form_4": JOY_BUTTON_Y, "form_5": JOY_BUTTON_RIGHT_SHOULDER,
+	"light": JOY_BUTTON_X, "strong": JOY_BUTTON_Y, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_RIGHT_SHOULDER, "leap": JOY_BUTTON_A,
 }
 const NAMES: Dictionary[String, String] = {
-	"light": "Light attack", "form_1": "Form 1", "form_2": "Form 2", "form_3": "Form 3", "form_4": "Form 4", "form_5": "绝招",
-	"parry": "Parry", "dodge": "Dodge", "swap": "Swap weapon", "leap": "轻功 (hold)",
+	"light": "Attack", "strong": "Strong attack", "ultimate": "Ultimate", "dodge": "Dash", "swap": "Swap weapon", "leap": "轻功 (hold)",
 	"up": "Run up", "left": "Run left", "down": "Run down", "right": "Run right",
 }
 ## These work as well, unless the player gave them another task.
-const SECOND: Dictionary[int, String] = {KEY_J: "light", KEY_K: "parry"}
+const SECOND: Dictionary[int, String] = {KEY_J: "light", KEY_K: "strong", KEY_L: "ultimate"}
 ## The game's own keys, which cannot be given away.
 const TAKEN: PackedInt32Array = [KEY_ESCAPE, KEY_ENTER, KEY_C, KEY_P, KEY_G, KEY_T, KEY_O]
 const PAD_NAMES: Dictionary[int, String] = {
@@ -27,22 +24,13 @@ const PAD_NAMES: Dictionary[int, String] = {
 	JOY_BUTTON_DPAD_LEFT: "left", JOY_BUTTON_DPAD_RIGHT: "right",
 }
 const TOUCH_LABELS: Dictionary[String, String] = {
-	"light": "攻", "form_1": "一", "form_2": "二", "form_3": "三", "form_4": "四", "form_5": "绝",
-	"strong": "强", "ultimate": "绝", "parry": "挡", "dodge": "闪", "swap": "换", "leap": "hold 轻",
+	"light": "攻", "strong": "强", "ultimate": "绝", "dodge": "闪", "swap": "换", "leap": "hold 轻",
 }
-## The six buttons on trial (scripts/rules/kit.gd). The strong attack takes the place of the parry.
-const SIX_KEYS: Dictionary[String, String] = {"parry": "strong", "form_1": "ultimate", "form_5": "ultimate", "light": "light", "dodge": "dodge", "swap": "swap"}
-const SIX_PAD: Dictionary[int, String] = {JOY_BUTTON_X: "light", JOY_BUTTON_Y: "strong", JOY_BUTTON_B: "dodge", JOY_BUTTON_RIGHT_SHOULDER: "swap"}
 const FILE: String = "user://settings.cfg"
 
 signal device_changed
 signal view_changed  ## detail, text size, or how touch works
 
-var six: bool = false:  ## the hero fights with six buttons
-	set(on):
-		six = on
-		device_changed.emit()
-		view_changed.emit()
 var on_pad: bool = false
 var on_touch: bool = false
 var keys: Dictionary[String, int] = {}
@@ -50,9 +38,7 @@ var pad: Dictionary[String, int] = {}
 ## What the fingers do, written by TouchControls.
 var touch_stick: Vector2 = Vector2.ZERO
 var touch_leap: bool = false
-var touch_strong: bool = false
 var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
-var _forms_held: bool = false
 var _triggers: Vector2 = Vector2.ZERO  ## how far LT and RT are down
 var _start: Dictionary[String, String] = StartOptions.all()
 var _kept: ConfigFile = ConfigFile.new()
@@ -102,21 +88,18 @@ func action_of(event: InputEvent) -> String:
 	if motion != null:
 		var both: bool = minf(_triggers.x, _triggers.y) > 0.4
 		if motion.axis == JOY_AXIS_TRIGGER_RIGHT:
-			_forms_held = motion.axis_value > 0.4 and not six
 			_triggers.y = motion.axis_value
 		elif motion.axis == JOY_AXIS_TRIGGER_LEFT:
 			_triggers.x = motion.axis_value
 		if absf(motion.axis_value) > 0.4:
 			_use(true)
-		return "ultimate" if six and not both and minf(_triggers.x, _triggers.y) > 0.4 else ""
+		return "ultimate" if not both and minf(_triggers.x, _triggers.y) > 0.4 else ""
 	if not event.is_pressed() or event.is_echo() or event.device == InputEvent.DEVICE_ID_EMULATION:
 		return ""  # a finger also sends a click
 	if event is InputEventJoypadButton:
 		_use(true)
-		if six:
-			return SIX_PAD.get((event as InputEventJoypadButton).button_index, "")
 		for action: String in pad:
-			if pad[action] == (event as InputEventJoypadButton).button_index and action.begins_with("form_") == _forms_held and action != "leap":
+			if pad[action] == (event as InputEventJoypadButton).button_index and action != "leap":
 				return action
 		return ""
 	var code: int = code_of(event)
@@ -126,8 +109,6 @@ func action_of(event: InputEvent) -> String:
 	var found: Variant = keys.find_key(code)
 	if found == null:
 		found = SECOND.get(code, "")
-	if six:
-		return SIX_KEYS.get(found, "")
 	return "" if found in ["up", "left", "down", "right", "leap"] else found
 
 
@@ -145,16 +126,7 @@ func leap_held() -> bool:
 		return false
 	var code: int = keys["leap"]
 	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton)
-	return down or touch_leap or not _forms_held and Input.is_joy_button_pressed(0, pad["leap"] as JoyButton)
-
-
-## True while the button of the strong attack is down, which lets it go on.
-func strong_held() -> bool:
-	if not six or _is_typing():
-		return false
-	var code: int = keys["parry"]
-	return touch_strong or Input.is_joy_button_pressed(0, JOY_BUTTON_Y) \
-			or (Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton))
+	return down or touch_leap or Input.is_joy_button_pressed(0, pad["leap"] as JoyButton)
 
 
 func stick() -> Vector2:
@@ -177,10 +149,6 @@ func _is_typing() -> bool:
 func label(action: String) -> String:
 	if on_touch:
 		return TOUCH_LABELS.get(action, "")
-	if six and action in ["light", "strong", "ultimate", "dodge", "swap"]:
-		if on_pad:
-			return "LT+RT" if action == "ultimate" else str(PAD_NAMES[SIX_PAD.find_key(action)])
-		return key_name(SIX_KEYS.find_key(action))
 	return ("hold " if action == "leap" else "") + (pad_name(action) if on_pad else key_name(action))
 
 
@@ -192,7 +160,7 @@ func key_name(action: String) -> String:
 
 
 func pad_name(action: String) -> String:
-	return ("RT+" if action.begins_with("form_") else "") + PAD_NAMES.get(pad.get(action, -1), "button %d" % pad.get(action, -1))
+	return "LT+RT" if action == "ultimate" else PAD_NAMES.get(pad.get(action, -1), "button %d" % pad.get(action, -1))
 
 
 # --- Changing the controls
@@ -204,7 +172,7 @@ func load_controls() -> void:
 		var code: Variant = _kept.get_value("keys", action, KEYS[action])
 		keys[action] = code if code is int else KEYS[action]
 	for action: String in PAD:
-		var button: Variant = _kept.get_value("pad", action, PAD[action])
+		var button: Variant = _kept.get_value("pad_six", action, PAD[action])
 		pad[action] = button if button is int else PAD[action]
 	_tell_input_map()
 
@@ -225,7 +193,7 @@ func bind_pad(action: String, button: int) -> bool:
 	if not PAD_NAMES.has(button):
 		return false
 	for other: String in pad:
-		if other != action and pad[other] == button and other.begins_with("form_") == action.begins_with("form_"):
+		if other != action and pad[other] == button:
 			pad[other] = pad[action]
 	pad[action] = button
 	_keep_controls()
@@ -242,7 +210,7 @@ func _keep_controls() -> void:
 	for action: String in keys:
 		_kept.set_value("keys", action, keys[action])
 	for action: String in pad:
-		_kept.set_value("pad", action, pad[action])
+		_kept.set_value("pad_six", action, pad[action])
 	_kept.save(FILE)
 	_tell_input_map()
 	device_changed.emit()

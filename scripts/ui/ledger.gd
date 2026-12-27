@@ -115,15 +115,16 @@ func _arts(hero: HeroRecord) -> void:
 	for id: String in hero.inners:
 		var card: VBoxContainer = _art_card(hero, id)
 		words(card, StyleData.inner(id)["about"], 18)
+		for i: int in Build.TIERS.size():
+			words(card, "%s   %s" % [Build.TIERS[i], StyleData.inner(id)["milestones"][i]], 17, 1.0 if i <= hero.tier(id) else 0.5)
 		words(card, "When mastered: " + str(StyleData.inner(id)["passiveText"]), 17, 0.75)
 	words(rows, "Styles: two weapons at most.", 18, 0.75)
 	for id: String in hero.styles:
 		var card: VBoxContainer = _art_card(hero, id)
 		var style: Dictionary = StyleData.load_style(id)
-		var forms: PackedStringArray = []
-		for i: int in style["forms"].size():
-			forms.append(style["moves"][style["forms"][i]]["name"] if i < hero.forms_known(id) else "·")
-		words(card, "%s   ·   %s" % [style["about"], "  ".join(forms)], 18)
+		words(card, style["about"], 18)
+		for i: int in Build.TIERS.size():
+			words(card, "%s   %s" % [Build.TIERS[i], "   ·   ".join(Kit.news(style, i))], 17, 1.0 if i <= hero.tier(id) else 0.5)
 	var loose: PackedStringArray = []
 	for id: String in hero.pages:
 		if hero.pages[id] > 0 and hero.art(id).is_empty():
@@ -235,12 +236,13 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 				hero.be_taught(style)
 				_changed(), home and hero.can_be_taught(style))
 		else:
-			var known: int = hero.forms_known(style)
-			words(line, "%s   ·   %d of 5 forms" % [art_name(style), known], 18)
-			if known < 5:
-				button(line, "Be shown the next form for 贡献 %d" % (HeroRecord.FORM_STANDING * known), func() -> void:
-					hero.be_shown(style)
-					_changed(), home and hero.can_be_shown(style))
+			words(line, "%s   ·   %s" % [art_name(style), Build.TIERS[hero.tier(style)]], 18)
+			if hero.ripe(style):
+				words(line, "ready for a 突破", 18, 1.0, PaperTheme.SEAL)
+			elif hero.tier(style) < Build.TOP:
+				button(line, "A lesson for 贡献 %d" % hero.lesson_price(style), func() -> void:
+					hero.have_lesson(style)
+					_changed(), home and hero.can_have_lesson(style))
 	var pages: HBoxContainer = row(card, 8)
 	words(pages, "秘籍 pages for %d silver" % HeroRecord.PAGE_PRICE, 18)
 	for art: String in [school["inner"]] + school["styles"]:

@@ -31,19 +31,14 @@
 			"english": "Iron Soles",
 			"stats": { "mostPosture": 0.08 }
 		},
-		"clear_jade": { "slot": "jade", "name": "清玉", "english": "Clear Jade", "stats": { "qiCost": -0.06 } },
+		"clear_jade": { "slot": "jade", "name": "清玉", "english": "Clear Jade", "stats": { "wait": -0.06 } },
 		"tiger": {
 			"slot": "jade",
 			"name": "虎牙",
 			"english": "Tiger Tooth",
 			"stats": { "knockback": 0.1, "damage": 0.03 }
 		},
-		"bead": {
-			"slot": "jade",
-			"name": "佛珠",
-			"english": "Prayer Beads",
-			"stats": { "parryWindowMs": 12 }
-		}
+		"bead": { "slot": "jade", "name": "佛珠", "english": "Prayer Beads", "stats": { "perfectMs": 12 } }
 	},
 	"traits": {
 		"keen": { "text": "Damage +%d%%", "low": 4, "high": 9, "key": "damage" },
@@ -53,14 +48,14 @@
 		"stout": { "text": "Damage taken -%d%%", "low": 3, "high": 8, "key": "harm", "sign": -1 },
 		"calm": { "text": "Posture +%d%%", "low": 6, "high": 14, "key": "mostPosture" },
 		"deep": { "text": "真气 returns %d%% faster", "low": 6, "high": 15, "key": "qiGain" },
-		"thrift": { "text": "Forms cost %d%% less", "low": 4, "high": 10, "key": "qiCost", "sign": -1 },
+		"thrift": { "text": "强 and 绝 wait %d%% less", "low": 4, "high": 10, "key": "wait", "sign": -1 },
 		"light": { "text": "轻功 costs %d%% less", "low": 8, "high": 18, "key": "leapCost", "sign": -1 },
-		"swift": { "text": "Forms are %d%% faster", "low": 2, "high": 5, "key": "speed" },
+		"swift": { "text": "Attacks are %d%% faster", "low": 2, "high": 5, "key": "speed" },
 		"ward": {
-			"text": "Parry window +%d ms",
+			"text": "Perfect dash window +%d ms",
 			"low": 10,
 			"high": 28,
-			"key": "parryWindowMs",
+			"key": "perfectMs",
 			"plain": true
 		},
 		"slip": {
@@ -77,16 +72,16 @@
 			"high": 80,
 			"key": "swapLonger"
 		},
-		"first": { "text": "First form: damage +%d%%", "low": 15, "high": 30, "key": "form1.damage" },
-		"second": {
-			"text": "Second form: posture damage +%d%%",
-			"low": 18,
+		"first": { "text": "攻: damage +%d%%", "low": 6, "high": 14, "key": "basic.damage" },
+		"second": { "text": "强: posture damage +%d%%", "low": 18, "high": 35, "key": "strong.posture" },
+		"third": { "text": "强: %d%% wider", "low": 15, "high": 30, "key": "strong.reach" },
+		"fourth": { "text": "强: damage +%d%%", "low": 12, "high": 25, "key": "strong.damage" },
+		"last": { "text": "绝: damage +%d%%", "low": 12, "high": 25, "key": "ultimate.damage" },
+		"thorn": {
+			"text": "Perfect dashes take %d%% more posture",
+			"low": 15,
 			"high": 35,
-			"key": "form2.posture"
-		},
-		"third": { "text": "Third form: %d%% wider", "low": 15, "high": 30, "key": "form3.reach" },
-		"fourth": { "text": "Fourth form: damage +%d%%", "low": 15, "high": 30, "key": "form4.damage" },
-		"last": { "text": "绝招: damage +%d%%", "low": 12, "high": 25, "key": "form5.damage" },
-		"thorn": { "text": "Parries take %d%% more posture", "low": 15, "high": 35, "key": "parryPosture" }
+			"key": "parryPosture"
+		}
 	}
 }

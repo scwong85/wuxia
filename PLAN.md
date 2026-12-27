@@ -10,10 +10,10 @@ A fixed-camera action RPG in a grounded 武侠 world drawn in ink wash. You cut 
 
 | Area | Decision |
 | --- | --- |
-| Fights | Hordes, plus duel-like bosses with parry and posture (架势) |
+| Fights | Hordes, plus duel-like bosses with a perfect dash and posture (架势) |
 | Character | No classes; the equipped weapon decides which styles you can use |
 | 内功 | Five at first; one active at a time, all can be mastered |
-| Martial arts | Six weapon families, 13 styles, five forms (招式) per style |
+| Martial arts | Six weapon families, 13 styles, each with a basic attack, a strong attack and an ultimate that grow with mastery |
 | Movement | Real 轻功 across rooftops, walls and water |
 | Players | Solo, or online co-op for up to 4 |
 | Platforms | Browser and PC, with Android later |
@@ -65,11 +65,11 @@ Godot web builds use [WebGL 2 and the Compatibility renderer only](https://githu
 ```text
 data/
   weapons.json  neigong.json  schools.json  enemies.json  rooms.json
-  styles/        one file per style, holding its five forms
+  styles/        one file per style, holding its moves and what the buttons do
 scripts/
   core/          events, data loading, settings, saves
   rules/         damage, posture, qi, mastery (no nodes)
-  combat/        fighter, form runner, hit checks, hit-stop, parry
+  combat/        fighter, form runner, hit checks, hit-stop
   neigong/       one small script per special rule
   enemies/       behaviour, attack turns, bosses
   movement/      running, dodge, 轻功
@@ -94,9 +94,8 @@ Players, elites and bosses share one `Fighter`, so any style can also be given t
 | State | Can change to |
 | --- | --- |
 | Free | Everything |
-| Attack | Next form, dodge, parry or weapon swap, once the cancel time is reached |
-| Parry | Counter on success, short recovery on failure |
-| Dodge | Attack or 轻功 near the end |
+| Attack | Next attack, dash or weapon swap, once the cancel time is reached |
+| Dash | Attack near the end; the answer at once after a perfect dash |
 | 轻功 | Air attack or landing |
 | Hurt / broken | Free when finished; a broken fighter can receive a finisher |
 | Down | Free when revived |
@@ -104,7 +103,7 @@ Players, elites and bosses share one `Fighter`, so any style can also be given t
 ### What happens on a hit
 
 1. The form runner opens the hit window and tests its shape against nearby fighters. Each target can be hit once per window.
-2. The target checks dodge first, then parry.
+2. The target checks its dash: perfect, ordinary or none.
 3. The rules calculate damage and posture from the form, equipment and mastery.
 4. The active 内功 applies its rule, such as frost or a pull.
 5. The target takes the result and starts its reaction.
@@ -146,20 +145,19 @@ A 内功 changes numbers and names one special rule:
 }
 ```
 
-Rules may only act at five moments: form start, hit landed, hit taken, dodge or parry, and kill. This keeps every 内功 compatible with every style.
+Rules may only act at five moments: form start, hit landed, hit taken, dash or answer, and kill. This keeps every 内功 compatible with every style.
 
 ### Default controls
 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Move / aim | WASD / mouse | Left stick / right stick |
-| Light attack | Left click | X |
-| Forms 1–4 | Q, E, R, F | Hold RT + A, B, X, Y |
-| 绝招 | V | Hold RT + RB |
-| Parry | Right click | LB |
-| Dodge | Space | B |
+| Attack 攻 | Left click | X |
+| Strong attack 强 | Right click | Y |
+| Ultimate 绝 | Q | LT + RT |
+| Dash 闪 | Space | B |
 | 轻功 | Hold Shift | Hold A |
-| Swap weapon | Tab | Y |
+| Swap weapon 换 | Tab | RB |
 
 ## Implementation milestones
 
@@ -370,8 +368,8 @@ Plan the story, towns and characters, using the finished combat and schools as t
 
 More martial arts are planned here as well. Tried so far:
 
-- 双龙出海, twin ink dragons, as another last form for 扫叶棍法. They leave the staff, part, hunt through everybody within 16 m and climb back around the hero. It is not in the game yet: it is the staff's ultimate in the battle on trial below (`dragons=1` lets it loose once), and its strength is a first guess. The move is `saoye.dragons`; its shape `spirits` names the creature, how many there are and how fast they fly, so another art can let loose another creature built in `art/blender/build_spirits.py`. The 内功 gives the colour.
-- A simpler battle with six buttons, on trial: attack 攻, strong 强, dash 闪, 轻功 轻, swap 换, ultimate 绝. The strong attack and the ultimate wait for time instead of 真气, and hits shorten the wait. The parry is gone: a dash within 180 ms of a blow is perfect, throws the attacker off as a parry did, and makes the strong attack an answer. Each weapon keeps its own waits. What a button does grows with the tier of the style. It is a switch in the Training ground (`six=1`); the game itself is unchanged until it has been played and approved. Rules in `scripts/rules/kit.gd`, moves in the "arts" of `tingyu.json` and `saoye.json`; the other styles lend their forms. Numbers are first guesses. Still to do after approval: arts for the other 11 styles, 孤灯 挑灯 and 听松 开扇 as blocking strong attacks, equipment and 秘籍 that speak of 真气 cost and parry, first lessons, balance.
+- 双龙出海, twin ink dragons, as another last form for 扫叶棍法. They leave the staff, part, hunt through everybody within 16 m and climb back around the hero. It is the staff's ultimate at the top tier, and one dragon the tier below (`move=saoye.dragons` lets it loose once in the Training ground). The move is `saoye.dragons`; its shape `spirits` names the creature, how many there are and how fast they fly, so another art can let loose another creature built in `art/blender/build_spirits.py`. The 内功 gives the colour.
+- A simpler battle with six buttons: tried in the Training ground, approved, and since version 0.10 the only battle system. See "Six buttons" and "Perfect dash" below. It replaced the parry, the five form buttons and the 真气 cost of forms, which the notes of milestones 1 to 9 above still describe. Saves carry over: practice counts as before, and equipment that made forms cheaper or the parry easier now shortens waits and widens the perfect dash. Teachers sell lessons in place of forms. The strengths are first guesses, checked with a bot against the old system.
 
 ## Design reference
 
@@ -398,9 +396,18 @@ Every attack is built from three layers: the form supplies the move, the style s
 }
 ```
 
-**Controls:** light attack plays the style’s basic chain. The five forms sit on their own buttons, with the fifth as the 绝招. Dodge, parry and 轻功 work with every weapon.
+**Six buttons:** attack plays the style’s chain. The strong attack waits 6 to 8 seconds and the ultimate 45 to 55; every hit makes both waits shorter, and each weapon keeps its own. 真气 is only for 轻功. One press of the strong attack plays every stage that the tier of the style has opened; a dash cuts it short.
 
-**Weapon slots:** every character carries two weapons and can swap mid-combo, once a form reaches its cancel time. The combo continues with the new weapon’s style, and only the weapon in hand can use its forms.
+| Tier of the style | What it adds |
+| --- | --- |
+| 初窥门径 | A chain of three, a strong attack, an ultimate, and an answer after a perfect dash |
+| 登堂入室 | Another strong attack right after a dash, and a wider ultimate |
+| 炉火纯青 | A fourth blow, a longer strong attack, and an ultimate that fills the field |
+| 登峰造极 | The full strong attack, a stronger answer, and the ultimate at its height |
+
+The rules are in `scripts/rules/kit.gd`; each style says in `"arts"` which moves it uses.
+
+**Weapon slots:** every character carries two weapons and can swap mid-combo, once a form reaches its cancel time. The combo continues with the new weapon’s style, and only the weapon in hand can use its attacks.
 
 ### 打击感 starting values
 
@@ -424,11 +431,11 @@ Each hit plays together: hit-stop, white-ink flash, directional knockback, small
 - Turn attacks gently towards the nearest target in the aimed direction.
 - Start light attacks within about 100 ms of the button press.
 
-### Parry
+### Perfect dash
 
-Every weapon can parry with the same 150 ms starting window. Only the reward differs, so timing learned with one weapon works with all.
+There is no parry. A blow that lands within 180 ms of the dash does no harm and makes the attacker stumble, and for 1.3 seconds the strong attack is a free answer. The timing is the same with every weapon; only the reward differs. The answer stays a press of its own, so that the player chooses between striking back and getting away.
 
-| Family | Successful parry |
+| Family | Reward |
 | --- | --- |
 | 拳脚 | Redirects the attacker and opens a throw |
 | 刀 | Heavy posture damage |
@@ -437,13 +444,13 @@ Every weapon can parry with the same 150 ms starting window. Only the reward dif
 | 短兵器 | Slips behind the attacker |
 | 暗器 | Knocks projectiles back; melee attackers are pinned briefly |
 
-孤灯剑法 and 听松扇法 are the parry specialists: their forms give extra rewards, not a wider window. Some boss attacks cannot be parried and use a distinct warning colour.
+孤灯剑法 and 听松扇法 wait for the blow: their strong attack answers it by itself. Crimson attacks can be dashed past and answered, but the attacker does not stumble.
 
 ### Enemies
 
 - **Fodder:** one or two hits, exaggerated reactions, and only a few attack at once.
 - **Elites:** a posture bar and one attack worth learning.
-- **Bosses:** weapon users with readable forms, parry windows and a phase change. Breaking posture opens a finisher.
+- **Bosses:** weapon users with readable attacks and a phase change. Breaking posture opens a finisher.
 
 ## Five 内功
 
@@ -455,16 +462,25 @@ Each 内功 changes a few numbers, adds one rule and recolours the ink. The move
 | 寒潭心法 | 阴, cold (deep blue) | Hits slow; five stacks freeze, and the next heavy hit shatters | Leaves a line of frost on the ground | Longer dodge window |
 | 磐岳功 | Heavy, steady (ochre) | Slower attacks that small hits cannot interrupt; heavy hits send a shockwave | Becomes a slow lunge that pushes a crowd | Maximum posture +5% |
 | 流岚诀 | Light, swift (pale green) | Earlier cancels, and an afterimage repeats part of each hit | Dash through, and the afterimage thrusts again | 轻功 costs less 真气 |
-| 归墟诀 | Drawing inward (violet black) | Hits pull enemies closer; damage taken charges the next form | Drags the target onto the blade | Recover a little 真气 on kills |
+| 归墟诀 | Drawing inward (violet black) | Hits pull enemies closer; damage taken charges the next strong attack or ultimate | Drags the target onto the blade | Recover a little 真气 on kills |
 
 - Only one 内功 is active, but every mastered one keeps its passive.
 - Changing 内功 takes a moment outside combat, so it is a build choice and not another combo button.
-- Each 内功 has four mastery tiers. The last strengthens its one rule rather than adding a second.
+- Mastery of a 内功 changes only its rule, never the moves; those belong to the style. Each tier is a milestone (`milestones` in `data/neigong.json`):
+
+| 内功 | 登堂入室 | 炉火纯青 | 登峰造极 |
+| --- | --- | --- | --- |
+| 赤曜诀 | Bigger bursts | Bursts leave burning ink | A burst on what burns sets off another |
+| 寒潭心法 | Ice holds longer | Shattering chills everybody near | Four layers freeze |
+| 磐岳功 | A wider wave | A strong attack shields for a moment | Nothing interrupts the ultimate |
+| 流岚诀 | A stronger afterimage | A perfect dash returns 真气 | Two afterimages |
+| 归墟诀 | A stronger pull | Hits return 真气 | The ultimate lets go of nearly twice what is stored |
+
 - Opposing natures and 走火入魔 can come later, once these five are fun.
 
 ## Martial styles and forms
 
-The full set is 13 styles with five forms each: 65 forms. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
+The full set is 13 styles with five named forms each. Forms 1–4 are the stages of the strong attack, and the 绝招 is the first step of the ultimate. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
 
 ### 剑
 
@@ -558,7 +574,7 @@ Each school teaches one 内功 and two or three styles. You can join several sch
 | 镇岳门 | Mountain monks and labourers | 磐岳功 | 撼岳拳, 扫叶棍法 | None |
 
 - **拜师:** joining gives cheaper training and the school’s trial dungeon. The game names the rival that will close before you confirm.
-- **贡献:** dungeon goals earn standing, which unlocks forms.
+- **贡献:** dungeon goals earn standing, which pays for styles, lessons and breakthroughs.
 - **Leaving:** you keep what you learned but lose your standing and access to the trial. You can then join the rival.
 - **偷学:** 秘籍 pages found in dungeons teach a rival’s forms without joining, but mastery grows more slowly.
 - **Co-op:** friends from rival schools can still play together.
@@ -568,10 +584,10 @@ Each school teaches one 内功 and two or three styles. You can join several sch
 | Layer | How it grows | What it gives |
 | --- | --- | --- |
 | Character level | Fighting | Health, 真气 and modest stats |
-| Style mastery | Using that style | New forms, then stronger effects |
+| Style mastery | Using that style | Longer chains, more stages, greater ultimates |
 | 内功 mastery | Fighting with it active | Its rule improves; its passive stays forever |
 | 秘籍 | Dungeons, bosses, schools | New styles, 内功 and mastery breakthroughs |
-| Equipment | Dungeons and bosses | Numbers and traits, such as a wider third form |
+| Equipment | Dungeons and bosses | Numbers and traits, such as a wider strong attack |
 
 Higher mastery tiers need a breakthrough as well as practice: a 秘籍 page, a teacher or a duel. Repeating easy fights is then never the best route.
 

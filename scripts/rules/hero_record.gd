@@ -5,18 +5,18 @@ extends RefCounted
 const VERSION: int = 1
 const TOP_LEVEL: int = 30
 const LIFE: float = 200.0
-const FORMS: PackedFloat32Array = [0.0, 25.0, 70.0, 150.0, 260.0]  ## practice that opens each form
 const STOLEN: float = 0.5  ## share of practice that counts for a style without a teacher
 const PAGES_TO_LEARN: int = 3
 const BREAK_STANDING: PackedInt32Array = [60, 140, 260]  ## what a teacher asks for each breakthrough
 const STYLE_STANDING: int = 40  ## for each further style of a school
-const FORM_STANDING: int = 15
+const LESSON_STANDING: int = 15  ## times the tier that is being learned
+const LESSONS: PackedFloat32Array = [30.0, 60.0, 110.0]  ## the practice that a lesson is worth
 
 var name: String = ""
 var look: int = 0
 var xp: float = 0.0
 var silver: int = 0
-var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened, taught: forms a teacher has shown}
+var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
 var inners: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
 var hands: PackedStringArray = []  ## one or two styles
 var inner: String = ""
@@ -99,13 +99,6 @@ func tier(id: String) -> int:
 	return Mastery.tier(one["points"], one["opened"]) if not one.is_empty() else 0
 
 
-func forms_known(id: String) -> int:
-	var known: int = 0
-	for need: float in FORMS:
-		known += int(styles[id]["points"] >= need)
-	return clampi(maxi(known, int(styles[id]["taught"])), 1, 5)
-
-
 func learn(id: String) -> void:
 	if StyleData.inners().has(id):
 		if not inners.has(id):
@@ -113,17 +106,16 @@ func learn(id: String) -> void:
 		if inner == "":
 			inner = id
 	elif not styles.has(id):
-		styles[id] = {"points": 0.0, "opened": 0, "taught": 1}
+		styles[id] = {"points": 0.0, "opened": 0}
 		if hands.size() < 2:
 			hands.append(id)
 
 
-## Practice from a hit or a kill. Returns what is new: "", "form", "tier" or "ripe".
+## Practice from a hit or a kill. Returns what is new: "", "tier" or "ripe".
 func practise(id: String, gain: float) -> String:
 	var one: Dictionary = art(id)
 	if one.is_empty():
 		return ""
-	var forms: int = forms_known(id) if styles.has(id) else 0
 	var before: int = tier(id)
 	var was_ripe: bool = Mastery.ripe(one["points"], one["opened"])
 	one["points"] = Mastery.practise(one["points"], one["opened"], gain, 1.0 if is_member(school_of(id)) else STOLEN)
@@ -131,7 +123,7 @@ func practise(id: String, gain: float) -> String:
 		return "tier"
 	if Mastery.ripe(one["points"], one["opened"]) and not was_ripe:
 		return "ripe"
-	return "form" if styles.has(id) and forms_known(id) > forms else ""
+	return ""
 
 
 func ripe(id: String) -> bool:
@@ -249,16 +241,20 @@ func be_taught(id: String) -> bool:
 	return true
 
 
-## A teacher shows the next form before practice opens it.
-func can_be_shown(id: String) -> bool:
-	return styles.has(id) and forms_known(id) < 5 and is_member(school_of(id)) and standing(school_of(id)) >= FORM_STANDING * forms_known(id)
+func lesson_price(id: String) -> int:
+	return LESSON_STANDING * (tier(id) + 1)
 
 
-func be_shown(id: String) -> bool:
-	if not can_be_shown(id):
+## A teacher corrects what a pupil does, which is worth many fights.
+func can_have_lesson(id: String) -> bool:
+	return styles.has(id) and tier(id) < Build.TOP and not ripe(id) and is_member(school_of(id)) and standing(school_of(id)) >= lesson_price(id)
+
+
+func have_lesson(id: String) -> bool:
+	if not can_have_lesson(id):
 		return false
-	schools[school_of(id)]["standing"] -= FORM_STANDING * forms_known(id)
-	styles[id]["taught"] = forms_known(id) + 1
+	schools[school_of(id)]["standing"] -= lesson_price(id)
+	practise(id, LESSONS[tier(id)])
 	return true
 
 
@@ -327,7 +323,6 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	for id: String in _table(raw.get("styles")):
 		if StyleData.player_styles().has(id):
 			made.styles[id] = _art(raw["styles"][id])
-			made.styles[id]["taught"] = clampi(int(Loot._number(_table(raw["styles"][id]).get("taught"))), 1, 5)
 	for id: String in _table(raw.get("inners")):
 		if StyleData.inners().has(id):
 			made.inners[id] = _art(raw["inners"][id])

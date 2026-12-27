@@ -1,6 +1,6 @@
 class_name FormTitle
 extends Control
-## The name of a great form, written beside whoever performs it: for every 绝招, and for every form of a master.
+## The name of a great form, written beside whoever performs it: for every ultimate, and for every strong attack of a master.
 
 const LIFE: float = 1.1
 

@@ -1,16 +1,12 @@
 class_name Bot
 extends RefCounted
-## Plays the hero for tests and films: it parries what comes, dodges what cannot be parried, finishes what is broken and
-## shows every form. `skill` is the share of attacks it answers in time.
+## Plays the hero for tests and films: it dashes away from what comes at the last moment, answers, finishes what is broken and
+## uses every button. `skill` is the share of attacks it answers in time.
 
-const PLAN: PackedStringArray = ["light", "light", "light", "form_1", "light", "form_2", "light", "form_3", "light", "light", "form_4",
-	"swap", "light", "form_5"]
-
-const SIX: PackedStringArray = ["light", "light", "light", "light", "strong", "light", "light", "light", "ultimate", "light", "light", "dodge", "strong",
+const PLAN: PackedStringArray = ["light", "light", "light", "light", "strong", "light", "light", "light", "ultimate", "light", "light", "dodge", "strong",
 	"light", "swap"]
 
 var skill: float = 1.0
-var holds: bool = true  ## keeps the strong button down, so its attack goes on
 var errand: Vector3 = Vector3.INF  ## where to go when nobody is left to fight
 var _stage: Stage
 var _next: float = 0.0
@@ -47,7 +43,7 @@ func play(_delta: float) -> void:
 				hero.aim = foe.position - hero.position
 				if hard:
 					hero.wish = hero.position - foe.position
-				hero.press("dodge" if hard or hero.kit != null else "parry", _stage.now)
+				hero.press("dodge", _stage.now)
 			if left < (650.0 if hard else 500.0):
 				if hard and left > 130.0:
 					hero.wish = (hero.position - foe.position).normalized()
@@ -77,17 +73,13 @@ func play(_delta: float) -> void:
 		return
 	if way.length() > 2.0 and hero.state == Fighter.Kind.FREE:
 		hero.wish = way.normalized()
-	if hero.kit != null and hero.kit.opening > 0.0:
+	if hero.kit.opening > 0.0:
 		hero.press("strong", _stage.now)
 	if _stage.now < _next or way.length() > 2.6:
 		return
-	hero.press("light" if near.state == Fighter.Kind.BROKEN else _plan(hero)[_count % _plan(hero).size()], _stage.now)
+	hero.press("light" if near.state == Fighter.Kind.BROKEN else PLAN[_count % PLAN.size()], _stage.now)
 	_next = _stage.now + 0.3
 	_count += 1
-
-
-func _plan(hero: Fighter) -> PackedStringArray:
-	return PLAN if hero.kit == null else SIX
 
 
 ## Walks there, or leaps to whatever lies nearest to it.

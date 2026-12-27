@@ -8,7 +8,6 @@
 	"stance": "knife_idle",
 	"brush": { "split": 0.2, "wash": 0.2, "bump": 0 },
 	"chain": ["liuying.light1", "liuying.light2", "liuying.light3"],
-	"forms": ["liuying.1", "liuying.2", "liuying.3", "liuying.4", "liuying.5"],
 	"counter": "liuying.counter",
 	"finisher": "liuying.finisher",
 	"weapon": { "model": "Knife", "tip": 0.24 },
@@ -241,6 +240,176 @@
 			"hitStopMs": 170,
 			"finisher": true,
 			"shock": 0.9
+		},
+		"liuying.light4": {
+			"name": "三萤",
+			"clip": "knife_fan",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[115, 150]],
+			"dodgeFromMs": 170,
+			"cancelFromMs": 260,
+			"shape": {
+				"type": "throw",
+				"count": 3,
+				"spread": 46,
+				"range": 8,
+				"speed": 16,
+				"radius": 0.5,
+				"returns": true,
+				"pierce": true,
+				"curve": true
+			},
+			"damage": 0.39,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"liuying.counter2": {
+			"name": "还礼",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 160,
+			"shape": { "type": "throw", "count": 5, "spread": 24, "range": 10, "speed": 20, "radius": 0.4 },
+			"damage": 1.05,
+			"posture": 10.8,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"liuying.5b": {
+			"name": "满天流萤",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1420,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1040,
+			"shape": {
+				"type": "throw",
+				"count": 12,
+				"spread": 360,
+				"range": 10.62,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true
+			},
+			"damage": 0.6,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6,
+			"hint": "The sky fills with fireflies, three swarms of nine.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"liuying.great": {
+			"name": "星河落",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1690,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800], [885, 935], [1020, 1070]],
+			"dodgeFromMs": 1170,
+			"cancelFromMs": 1310,
+			"shape": {
+				"type": "throw",
+				"count": 13,
+				"spread": 360,
+				"range": 11.9,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true
+			},
+			"damage": 0.6,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6,
+			"hint": "Swarm after swarm, until the sky is empty.",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"liuying.great2": {
+			"name": "星河落",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1795,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800], [875, 925], [1000, 1050], [1125, 1175]],
+			"dodgeFromMs": 1275,
+			"cancelFromMs": 1415,
+			"shape": {
+				"type": "throw",
+				"count": 16,
+				"spread": 360,
+				"range": 12,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true
+			},
+			"damage": 0.6,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6,
+			"hint": "Swarm after swarm, until the sky is empty.",
+			"glyph": "萤",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["liuying.light1", "liuying.light2", "liuying.light3"] },
+			{
+				"tier": 2,
+				"moves": ["liuying.light1", "liuying.light2", "liuying.light3", "liuying.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["liuying.2"] },
+				{ "when": "dash", "tier": 1, "moves": ["liuying.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["liuying.2", "liuying.1"] },
+				{ "when": "plain", "tier": 3, "moves": ["liuying.2", "liuying.1", "liuying.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["liuying.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["liuying.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "liuying.5" },
+				{ "tier": 1, "move": "liuying.5b" },
+				{ "tier": 2, "move": "liuying.great" },
+				{ "tier": 3, "move": "liuying.great2" }
+			]
 		}
 	}
 }

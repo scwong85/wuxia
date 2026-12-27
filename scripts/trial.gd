@@ -48,6 +48,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	put_foes(fight.foes)
 	hero.position = start_place()
 	hero.rise()
+	hero.kit.reset()
 	hero.qi = Fighter.QI
 	hud.announce(about["name"], about["english"])
 
@@ -107,8 +108,8 @@ func _advice() -> String:
 	if last_blow.is_empty():
 		return ""
 	if last_blow.get("unparryable", false):
-		return "%s ended it. Crimson cannot be parried: dodge through it or stand elsewhere." % last_blow["name"]
-	return "%s ended it. Amber can be parried: press as the ring closes." % last_blow["name"]
+		return "%s ended it. Crimson does not stumble when you dash past it: dash, answer, and get away." % last_blow["name"]
+	return "%s ended it. Dash as the ring closes, and it stumbles." % last_blow["name"]
 
 
 func _choose() -> void:

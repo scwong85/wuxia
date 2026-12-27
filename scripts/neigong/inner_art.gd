@@ -56,6 +56,16 @@ func steady() -> bool:
 	return false
 
 
+## True while not even heavy blows can.
+func unshaken() -> bool:
+	return false
+
+
+## A last word about a hit of the rule itself.
+func _season(_move: String, _target: Fighter, _power: Power) -> void:
+	pass
+
+
 ## What the rule has saved up, 0 to 1, for the ring around its seal.
 func stored() -> float:
 	return 0.0
@@ -80,4 +90,5 @@ func strike(move: String, target: Fighter, direction: Vector3, share: float) -> 
 	var power: Power = who.build.power(who.style()["id"])
 	power.damage *= share
 	power.posture *= share
+	_season(move, target, power)
 	HitResolver.extra(who, target, "%s.%s" % [id, move], direction, power)

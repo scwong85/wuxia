@@ -14,6 +14,7 @@ var now: float = 0.0
 
 func _ready() -> void:
 	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
+	hero.kit = Kit.new()
 	add_child(hero)
 	add_child(missiles)
 	hero.struck.connect(func(who: Fighter, window: Dictionary) -> void: missiles.handle(who, window, who.foes))
@@ -67,18 +68,24 @@ func measure(style: String, inner: String, tier: int, move: String) -> Dictionar
 	return sum
 
 
-## One row for each form. `chain` forms are the three light attacks together.
+## One row for each move that this tier of a style uses.
 func table(styles: PackedStringArray, inners: PackedStringArray, tier: int) -> Array[Dictionary]:
 	var rows: Array[Dictionary] = []
 	for style: String in styles:
 		var data: Dictionary = StyleData.load_style(style)
 		for inner: String in inners:
-			for id: String in data["chain"] + data["forms"]:
+			for id: String in used(data, tier):
 				var row: Dictionary = measure(style, inner, tier, id)
-				var qi: float = data["moves"][id]["qi"]
-				row.merge({"style": style, "inner": inner, "move": id, "qi": qi, "rate": row["damage"] / maxf(row["seconds"], 0.1)})
+				row.merge({"style": style, "inner": inner, "move": id, "part": Kit.part(data, id), "rate": row["damage"] / maxf(row["seconds"], 0.1)})
 				rows.append(row)
 	return rows
+
+
+static func used(style: Dictionary, tier: int) -> Array:
+	var ids: Array = Kit.chain(style, tier).duplicate()
+	for when: String in Kit.WHENS:
+		ids.append_array(Kit.strong(style, tier, when).filter(func(id: String) -> bool: return not id in ids))
+	return ids + [Kit.ultimate(style, tier)]
 
 
 ## Prints the table; the options are described in tools/balance.gd.
@@ -125,4 +132,4 @@ static func extremes(rows: Array[Dictionary], most: float = 3.0, least: float = 
 
 
 static func _kind(row: Dictionary) -> String:
-	return "light attack" if row["qi"] == 0.0 else ("绝招" if row["qi"] >= 40.0 else "form")
+	return row["part"]

@@ -6,7 +6,7 @@ const TIERS: PackedStringArray = ["初窥门径", "登堂入室", "炉火纯青"
 const TOP: int = 3
 const DAMAGE: PackedFloat32Array = [1.0, 1.07, 1.15, 1.25]
 const POSTURE: PackedFloat32Array = [1.0, 1.05, 1.1, 1.18]
-const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "parryWindowMs"]
+const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs"]
 const WIDTHS: PackedFloat32Array = [0.72, 0.95, 1.05, 1.2]  ## how thick each tier paints
 
 var inner: String = ""  ## the active 内功, or "" for none
@@ -28,7 +28,7 @@ func tier_of(style: String) -> int:
 	return clampi(style_tiers.get(style, 0), 0, TOP)
 
 
-## Everything that multiplies `key`, such as "damage", "posture", "speed", "qiCost", "mostPosture" or "reach".
+## Everything that multiplies `key`, such as "damage", "posture", "speed", "wait", "mostPosture" or "reach".
 func factor(key: String) -> float:
 	var own: float = float(about().get("modify", {}).get(key, 1.0)) if inner != "" else 1.0
 	return own * maxf(1.0 + _added(key), 0.1)
@@ -52,25 +52,25 @@ func rule() -> Dictionary:
 	return about()["tiers"][clampi(inner_tier, 0, TOP)]
 
 
-## What this build does to a hit before the rule of its 内功 has a say. `place` is the form's place, 1 to 5, or 0.
-func power(style: String, place: int = 0) -> Power:
+## What this build does to a hit before the rule of its 内功 has a say. `part` is the button of the move, see Kit.part.
+func power(style: String, part: String = "") -> Power:
 	var made: Power = Power.new()
 	var tier: int = tier_of(style)
-	made.damage = DAMAGE[tier] * factor("damage") * (1.0 + extra.get("form%d.damage" % place, 0.0))
-	made.posture = POSTURE[tier] * factor("posture") * (1.0 + extra.get("form%d.posture" % place, 0.0))
+	made.damage = DAMAGE[tier] * factor("damage") * (1.0 + extra.get(part + ".damage", 0.0))
+	made.posture = POSTURE[tier] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
 	made.knock = factor("knockback")
 	return made
 
 
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.
-func tune(move: Dictionary, style: String, place: int = 0) -> Dictionary:
+func tune(move: Dictionary, style: String, part: String = "") -> Dictionary:
 	var made: Dictionary = move.duplicate()
 	var early: float = minf(plus("cancelEarlyMs"), float(move["cancelFromMs"]) * 0.2)  # quick moves gain less
 	if early > 0.0:
 		var last: float = float(move["hitWindowsMs"][-1][1])
 		made["cancelFromMs"] = maxf(float(move["cancelFromMs"]) - early, last)
 		made["dodgeFromMs"] = minf(maxf(float(move["dodgeFromMs"]) - early, last), made["cancelFromMs"])
-	var reach: float = factor("reach") * (1.0 + extra.get("form%d.reach" % place, 0.0))
+	var reach: float = factor("reach") * (1.0 + extra.get(part + ".reach", 0.0))
 	if reach != 1.0:
 		var shape: Dictionary = move["shape"].duplicate()
 		for size: String in ["radius", "length", "width", "range"]:

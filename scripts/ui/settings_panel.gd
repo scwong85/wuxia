@@ -145,7 +145,7 @@ func _touch() -> void:
 	_choice("Buttons on the screen", "touch", "auto", {"Automatic": "auto", "Always": "on", "Never": "off"}, "Automatic shows them as soon as a finger touches the screen, and hides them when a key is pressed.")
 	_choice("Size", "touch_size", 1.0, {"Small": 0.85, "Normal": 1.0, "Large": 1.15})
 	_choice("Stick", "touch_swap", false, {"Left": false, "Right": true})
-	words(rows, "Run with the stick. 攻 attacks, 挡 parries, 闪 dodges, 换 changes the weapon, and the five seals around 攻 are your forms.", 18)
+	words(rows, "Run with the stick. 攻 attacks, 强 is your strong attack, 绝 the ultimate, 闪 dashes, and 换 changes the weapon.", 18)
 	words(rows, "轻功: hold 轻, draw your finger to where you want to land, and let go. Against a wall, just hold it.", 18)
 
 

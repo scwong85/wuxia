@@ -117,17 +117,100 @@ func test_the_void_pulls_and_pays_back() -> void:
 	assert_gt(plain, 0.0)
 
 
-func test_forms_cost_qi_and_light_hits_bring_it_back() -> void:
+func test_only_lightness_costs_qi() -> void:
 	hero.endless_qi = false
 	hero.qi = 5.0
-	hero.press("form_1", ground.now)
+	hero.press("strong", ground.now)
 	_run(0.05)
-	assert_eq(hero.state, K.FREE)
+	assert_eq(hero.running_move()["name"], "疏雨敲竹")
+	_run(1.5)
+	assert_gte(hero.qi, 5.0)
+	hero.qi = 5.0
+	hero.leap_goal = Vector3(4, 0, 0)
+	hero.press("leap", ground.now)
+	_run(0.05)
+	assert_null(hero.leap)
+
+
+# --- Milestones: what the tiers of a 内功 add
+
+func test_shattering_ice_chills_the_neighbours() -> void:
+	_learn("hantan", 2)
+	ground.targets[1].position = Vector3(1.0, 0, 1.6)
+	foe.be_held(Power.Hold.FROST, 2000.0)
+	ground.targets[1].chill = 0.0
+	hero.start("tingyu.counter", Vector3(0, 0, 1), 0.0)
+	HitResolver.land(hero, foe, StyleData.find_move("tingyu.1"), Vector3(0, 0, 1), true, "tingyu.1", 0)
+	assert_eq(ground.targets[1].chill, 2.0)
+
+
+func test_a_burst_sets_off_what_burns() -> void:
+	_learn("chiyao", 3)
+	ground.targets[1].position = Vector3(40, 0, 0)
+	ground.targets[2].position = Vector3(40, 0, 3)
+	var seen: Array[int] = [0]
+	var look: Callable = func(_who: Fighter, what: String, _at: Vector3, _way: Vector3, _size: float) -> void: seen[0] += int(what == "burst")
+	Events.art_shown.connect(look)
+	_light(3)
+	assert_gt(foe.bleed, 0.0, "it burns")
+	assert_eq(seen[0], 1)
+	seen[0] = 0
+	foe.bleed = 30.0
+	_light(3)
+	assert_gt(seen[0], 1)
+	Events.art_shown.disconnect(look)
+
+
+func test_a_strong_attack_shields_who_knows_the_mountain() -> void:
+	var blow: Dictionary = foe.style()["moves"]["dummy_sabre.chop"]
+	_learn("panyue", 1)
+	hero.press("strong", ground.now)
+	_run(0.05)
+	hero.receive(foe, blow, Vector3(0, 0, -1))
+	var plain: float = hero.most_health - hero.health
+	_learn("panyue", 2)
+	_run(9.0)
+	hero.health = hero.most_health
+	hero.press("strong", ground.now)
+	_run(0.05)
+	hero.receive(foe, blow, Vector3(0, 0, -1))
+	assert_almost_eq(hero.most_health - hero.health, plain * 0.5, 0.01)
+
+
+func test_nothing_stops_the_ultimate_of_the_mountain() -> void:
+	for tier: int in [2, 3]:
+		_learn("panyue", tier)
+		hero.kit.reset()
+		hero.press("ultimate", ground.now)
+		_run(0.05)
+		hero.receive(foe, StyleData.find_move("dummy_fist.punch"), Vector3(0, 0, -1))
+		assert_eq(hero.state, K.ATTACK if tier == 3 else K.HURT)
+		_run(4.0)
+
+
+func test_mist_breathes_and_follows_twice() -> void:
+	_learn("liulan", 3)
+	hero.endless_qi = false
+	hero.qi = 10.0
+	hero.art.turned_away("parry")
+	assert_almost_eq(hero.qi, 35.0, 0.01)
+	var hits: Array[int] = [0]
+	var count: Callable = func(hit: Dictionary) -> void: hits[0] += int(hit["target"] == foe)
+	Events.hit_landed.connect(count)
 	_light()
-	assert_gt(hero.qi, 12.0)
-	hero.press("form_1", ground.now)
-	_run(0.05)
-	assert_eq(hero.state, K.ATTACK)
+	assert_eq(hits[0], 3)
+	Events.hit_landed.disconnect(count)
+
+
+func test_the_void_lets_go_in_the_ultimate() -> void:
+	_learn("guixu", 3)
+	for button: String in ["strong", "ultimate"]:
+		hero.kit.reset()
+		hero.art.charge = 0.5
+		hero.press(button, ground.now)
+		_run(0.02)
+		assert_almost_eq(float(hero.art._bonus), 0.5 if button == "strong" else 0.9, 0.001)
+		_run(4.0)
 
 
 func test_passives_stay_without_their_inner_art() -> void:

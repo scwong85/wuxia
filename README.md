@@ -14,20 +14,19 @@ The browser version can be installed: press **Install** on the title screen (on 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Run / aim | WASD / mouse | Left stick / right stick |
-| Light chain, and finisher on a broken enemy (破) | Left click or J | X |
-| Forms 1–4 | Q, E, R, F | RT + A, B, X, Y |
-| 绝招 | V | RT + RB |
-| Parry | Right click or K | LB |
-| Dodge | Space | B |
-| Swap weapon | Tab | Y |
+| Attack 攻, and finisher on a broken enemy (破) | Left click or J | X |
+| Strong attack 强, and the answer after a perfect dash | Right click or K | Y |
+| Ultimate 绝 | Q or L | LT + RT |
+| Dash 闪; perfect just before a blow lands | Space | B |
+| Swap weapon 换 | Tab | RB |
 | 轻功: hold, aim, let go. Against a wall: run up it | Shift | A |
 | The hero's book: journeys, arts, equipment, schools, save | C | Start |
 | Tuning panel (training ground) | T | – |
 | Play together | P | – |
 | Settings: display, sound, controls, credits | O | Back |
-| Training screen: 内功, styles and every form | G | – |
+| Training screen: 内功, styles, their mastery and every attack | G | – |
 
-Keys and controller buttons can be changed in the settings. On a phone, buttons appear on the screen: a stick to run, 攻 to attack, 挡 parry, 闪 dodge, 换 swap, 轻 to hold and draw towards where you want to land, and the five forms around 攻.
+Keys and controller buttons can be changed in the settings. On a phone, buttons appear on the screen: a stick to run, 攻 attack, 强 strong attack, 绝 ultimate, 闪 dash, 换 swap, and 轻 to hold and draw towards where you want to land.
 
 The tuning panel changes a move while you play. Run from the project folder (`godot`), **Save** writes `data/styles/*.json`. In a browser it is **Copy JSON** instead; paste the text over the file.
 

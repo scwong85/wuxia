@@ -12,9 +12,9 @@
 		"rule": "ember_burst",
 		"tiers": [
 			{ "every": 3, "size": 1.5, "share": 0.5 },
-			{ "every": 3, "size": 1.8, "share": 0.65 },
-			{ "every": 3, "size": 2, "share": 0.8 },
-			{ "every": 3, "size": 2.4, "share": 1.05 }
+			{ "every": 3, "size": 2, "share": 0.75 },
+			{ "every": 3, "size": 2.1, "share": 0.85, "burn": 1 },
+			{ "every": 3, "size": 2.4, "share": 0.95, "burn": 1.1, "chain": true }
 		],
 		"passive": { "posture": 0.05 },
 		"passiveText": "Posture damage +5%",
@@ -25,7 +25,13 @@
 				"posture": 9,
 				"knockback": 1.2
 			}
-		}
+		},
+		"milestones": [
+			"Every third hit bursts",
+			"Bursts reach further and hit harder",
+			"Bursts leave burning ink",
+			"A burst on something that burns sets off another"
+		]
 	},
 	"hantan": {
 		"id": "hantan",
@@ -40,9 +46,9 @@
 		"rule": "frost_layers",
 		"tiers": [
 			{ "layers": 5, "freezeMs": 1500, "shatter": 1.6 },
-			{ "layers": 5, "freezeMs": 1900, "shatter": 1.8 },
-			{ "layers": 4, "freezeMs": 1900, "shatter": 2 },
-			{ "layers": 4, "freezeMs": 2200, "shatter": 2.2, "shatterArea": 1 }
+			{ "layers": 5, "freezeMs": 2200, "shatter": 1.8 },
+			{ "layers": 5, "freezeMs": 2200, "shatter": 2, "shatterArea": 0.8, "shardChill": 2 },
+			{ "layers": 4, "freezeMs": 2400, "shatter": 2.2, "shatterArea": 1, "shardChill": 2 }
 		],
 		"passive": { "dodgeWindowMs": 20 },
 		"passiveText": "Dodges protect 20 ms longer",
@@ -53,7 +59,13 @@
 				"posture": 16,
 				"knockback": 1.6
 			}
-		}
+		},
+		"milestones": [
+			"Five layers of frost freeze",
+			"Ice holds longer",
+			"Shattering ice cuts and chills everybody near",
+			"Four layers are enough"
+		]
 	},
 	"panyue": {
 		"id": "panyue",
@@ -63,14 +75,14 @@
 		"nature": "Steady",
 		"ink": "#b07a2a",
 		"spread": "earth",
-		"about": "Slower, but small hits cannot stop your forms. Heavy hits send a shockwave.",
+		"about": "Slower, but small hits cannot stop your attacks. Heavy hits send a shockwave.",
 		"modify": { "speed": 0.88, "damage": 1.18, "mostPosture": 1.1 },
 		"rule": "mountain",
 		"tiers": [
 			{ "size": 2, "share": 0.8 },
-			{ "size": 2.3, "share": 1 },
-			{ "size": 2.6, "share": 1.25 },
-			{ "size": 3, "share": 1.6 }
+			{ "size": 2.6, "share": 1.05 },
+			{ "size": 2.6, "share": 1.25, "shield": 2.5 },
+			{ "size": 3, "share": 1.5, "shield": 3, "unshaken": true }
 		],
 		"passive": { "mostPosture": 0.05 },
 		"passiveText": "Maximum posture +5%",
@@ -81,7 +93,13 @@
 				"posture": 18,
 				"knockback": 2.4
 			}
-		}
+		},
+		"milestones": [
+			"Heavy hits send a shockwave",
+			"The wave is wider and stronger",
+			"A strong attack shields you: half the harm for a moment",
+			"Nothing interrupts your ultimate"
+		]
 	},
 	"liulan": {
 		"id": "liulan",
@@ -94,7 +112,12 @@
 		"about": "You can move on earlier, and an afterimage repeats part of each hit.",
 		"modify": { "speed": 1.04, "cancelEarlyMs": 45, "knockback": 0.8 },
 		"rule": "afterimage",
-		"tiers": [{ "echo": 0.14 }, { "echo": 0.17 }, { "echo": 0.21 }, { "echo": 0.26 }],
+		"tiers": [
+			{ "echo": 0.14 },
+			{ "echo": 0.2 },
+			{ "echo": 0.21, "breath": 20 },
+			{ "echo": 0.16, "breath": 25, "images": 2 }
+		],
 		"passive": { "leapCost": -0.2 },
 		"passiveText": "轻功 costs 20% less 真气",
 		"moves": {
@@ -104,7 +127,13 @@
 				"posture": 3,
 				"knockback": 0.2
 			}
-		}
+		},
+		"milestones": [
+			"An afterimage repeats part of each hit",
+			"The afterimage hits harder",
+			"A perfect dash returns 真气",
+			"Two afterimages follow you"
+		]
 	},
 	"guixu": {
 		"id": "guixu",
@@ -114,17 +143,23 @@
 		"nature": "Inward",
 		"ink": "#4a2a66",
 		"spread": "void",
-		"about": "Hits drag enemies closer. Damage you take charges your next form.",
-		"modify": { "damage": 1.1, "qiCost": 0.95 },
+		"about": "Hits drag enemies closer. Damage you take charges your next strong attack.",
+		"modify": { "damage": 1.1, "wait": 0.95 },
 		"rule": "void_pull",
 		"tiers": [
 			{ "pull": 0.7, "charge": 0.6 },
-			{ "pull": 0.9, "charge": 0.8 },
-			{ "pull": 1.1, "charge": 1 },
-			{ "pull": 1.3, "charge": 1.4 }
+			{ "pull": 1.1, "charge": 0.8 },
+			{ "pull": 1.1, "charge": 1, "breath": 1.5 },
+			{ "pull": 1.3, "charge": 1.2, "breath": 2, "release": 1.8 }
 		],
 		"passive": { "qiOnKill": 4 },
 		"passiveText": "Every kill returns 4 真气",
-		"moves": {}
+		"moves": {},
+		"milestones": [
+			"Hits pull, and harm you take is stored",
+			"The pull is stronger, and more is stored",
+			"Every hit returns a little 真气",
+			"The ultimate lets go of nearly twice what is stored"
+		]
 	}
 }

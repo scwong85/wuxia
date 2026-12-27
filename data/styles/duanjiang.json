@@ -8,7 +8,6 @@
 	"stance": "sabre_idle",
 	"brush": { "split": 0.1, "wash": 0, "bump": 0 },
 	"chain": ["duanjiang.light1", "duanjiang.light2", "duanjiang.light3"],
-	"forms": ["duanjiang.1", "duanjiang.2", "duanjiang.3", "duanjiang.4", "duanjiang.5"],
 	"finisher": "duanjiang.finisher",
 	"weapon": { "model": "Sabre", "tip": 1.04 },
 	"moves": {
@@ -239,6 +238,229 @@
 			"hitStopMs": 230,
 			"finisher": true,
 			"shock": 2.6
+		},
+		"duanjiang.counter": {
+			"name": "回流",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.6 },
+			"damage": 1.9,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.4, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"duanjiang.light4": {
+			"name": "断浪",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.6 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.2, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"duanjiang.counter2": {
+			"name": "回流",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 3.5, "radius": 0.75 },
+			"damage": 2.85,
+			"posture": 54,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.4, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.49,
+					"life": 0.6,
+					"reach": 0.9
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+		},
+		"duanjiang.5b": {
+			"name": "一刀断江",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1620,
+			"hitWindowsMs": [[770, 880]],
+			"dodgeFromMs": 1060,
+			"cancelFromMs": 1220,
+			"shape": { "type": "line", "length": 9.5, "width": 3 },
+			"damage": 6.6,
+			"posture": 110,
+			"qi": 40,
+			"knockback": 3,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.99,
+					"life": 1.5,
+					"reach": 3.2
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"hitStopMs": 190,
+			"shock": 3.4,
+			"hint": "Everything in one cut: a line nearly ten metres long.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"duanjiang.great": {
+			"name": "大江倒流",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2160,
+			"hitWindowsMs": [[770, 880], [965, 1015], [1100, 1150], [1235, 1285], [1370, 1420]],
+			"dodgeFromMs": 1600,
+			"cancelFromMs": 1760,
+			"shape": { "type": "line", "length": 9.5, "width": 4.8 },
+			"damage": 1.4,
+			"posture": 22.62,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.22,
+					"life": 1.5,
+					"reach": 3.56
+				}
+			],
+			"heavy": false,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 3.4,
+			"hint": "The cut lands, and the river comes back over it.",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"duanjiang.great2": {
+			"name": "大江倒流",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2370,
+			"hitWindowsMs": [
+				[770, 880],
+				[955, 1005],
+				[1080, 1130],
+				[1205, 1255],
+				[1330, 1380],
+				[1455, 1505],
+				[1580, 1630]
+			],
+			"dodgeFromMs": 1810,
+			"cancelFromMs": 1970,
+			"shape": { "type": "line", "length": 9.5, "width": 6.24 },
+			"damage": 1.18,
+			"posture": 17.83,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.54,
+					"life": 1.5,
+					"reach": 4.04
+				}
+			],
+			"heavy": false,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 3.4,
+			"hint": "The cut lands, and the river comes back over it.",
+			"glyph": "江",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"counter": "duanjiang.counter",
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["duanjiang.light1", "duanjiang.light2", "duanjiang.light3"] },
+			{
+				"tier": 2,
+				"moves": ["duanjiang.light1", "duanjiang.light2", "duanjiang.light3", "duanjiang.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 8,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["duanjiang.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["duanjiang.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["duanjiang.1", "duanjiang.2"] },
+				{
+					"when": "plain",
+					"tier": 3,
+					"moves": ["duanjiang.1", "duanjiang.2", "duanjiang.4"]
+				},
+				{ "when": "counter", "tier": 0, "moves": ["duanjiang.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["duanjiang.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 55,
+			"moves": [
+				{ "tier": 0, "move": "duanjiang.5" },
+				{ "tier": 1, "move": "duanjiang.5b" },
+				{ "tier": 2, "move": "duanjiang.great" },
+				{ "tier": 3, "move": "duanjiang.great2" }
+			]
 		}
 	}
 }

@@ -94,14 +94,16 @@ func _duel(kind: String) -> Foe:
 	return foe
 
 
-func test_what_is_crimson_cannot_be_parried() -> void:
+func test_what_is_crimson_does_not_stumble() -> void:
 	var foe: Foe = _duel("brute")
 	var quake: Dictionary = StyleData.find_move("foe_brute.quake")
-	hero.press("parry", trial.now)
+	hero.press("dodge", trial.now)
 	hero.advance(STEP, trial.now, Vector3.UP)
-	assert_eq(hero.receive(foe, quake, Vector3.BACK), "hit")
+	assert_eq(hero.receive(foe, quake, Vector3.BACK), "dodge")
+	assert_gt(hero.kit.opening, 0.0, "but it can be answered")
+	hero._safe = 0.0
 	hero.rise()
-	hero.press("parry", trial.now)
+	hero.press("dodge", trial.now)
 	hero.advance(STEP, trial.now, Vector3.UP)
 	assert_eq(hero.receive(foe, StyleData.find_move("foe_brute.split"), Vector3.BACK), "parry")
 	assert_eq(Warnings.colour(quake), Warnings.CRIMSON)

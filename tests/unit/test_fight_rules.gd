@@ -10,7 +10,7 @@ const MOVE: Dictionary = {
 func test_attack_cancels() -> void:
 	assert_false(FightState.allows(K.ATTACK, 159.0, "dodge", MOVE))
 	assert_true(FightState.allows(K.ATTACK, 160.0, "dodge", MOVE), "dodge cancels recovery early")
-	for action: String in ["light", "form_1", "parry", "swap"]:
+	for action: String in ["light", "strong", "ultimate", "swap"]:
 		assert_false(FightState.allows(K.ATTACK, 229.0, action, MOVE), action)
 		assert_true(FightState.allows(K.ATTACK, 230.0, action, MOVE), action)
 
@@ -20,11 +20,7 @@ func test_nothing_cancels_being_hurt() -> void:
 		assert_false(FightState.allows(state, 9999.0, "dodge"))
 
 
-func test_parry_and_dodge_windows() -> void:
-	assert_true(FightState.parries(K.PARRY, 0.0))
-	assert_true(FightState.parries(K.PARRY, 150.0))
-	assert_false(FightState.parries(K.PARRY, 151.0))
-	assert_false(FightState.parries(K.FREE, 0.0))
+func test_dodge_window() -> void:
 	assert_true(FightState.evades(K.DODGE, 100.0))
 	assert_false(FightState.evades(K.DODGE, FightState.DODGE_SAFE_MS + 1.0))
 

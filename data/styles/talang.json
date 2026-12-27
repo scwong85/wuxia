@@ -8,7 +8,6 @@
 	"stance": "kick_idle",
 	"brush": { "split": 0, "wash": 0.5, "bump": 0 },
 	"chain": ["talang.light1", "talang.light2", "talang.light3"],
-	"forms": ["talang.1", "talang.2", "talang.3", "talang.4", "talang.5"],
 	"counter": "talang.counter",
 	"finisher": "talang.finisher",
 	"moves": {
@@ -346,6 +345,300 @@
 			"hitStopMs": 210,
 			"finisher": true,
 			"shock": 2.4
+		},
+		"talang.light4": {
+			"name": "回涌",
+			"clip": "kick_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 680,
+			"hitWindowsMs": [[85, 330]],
+			"dodgeFromMs": 345,
+			"cancelFromMs": 430,
+			"shape": { "type": "circle", "radius": 2.6, "ahead": 0 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [74, 345],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 0.9,
+					"life": 0.55,
+					"reach": 0.5
+				}
+			],
+			"heavy": true
+		},
+		"talang.counter2": {
+			"name": "卸浪",
+			"clip": "kick_round",
+			"clipFromMs": 34,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[40, 135]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 215,
+			"shape": { "type": "arc", "radius": 3, "degrees": 220 },
+			"damage": 1.8,
+			"posture": 29.7,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 80 },
+			"strokes": [
+				{
+					"ms": [26, 145],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.03,
+					"life": 0.55,
+					"reach": 0.6
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+		},
+		"talang.5b": {
+			"name": "踏浪登天",
+			"clip": "kick_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1450,
+			"hitWindowsMs": [[345, 400], [440, 490], [530, 580], [620, 670], [890, 960]],
+			"dodgeFromMs": 1080,
+			"cancelFromMs": 1200,
+			"shape": { "type": "circle", "radius": 3.75, "ahead": 0.6 },
+			"damage": 0.99,
+			"posture": 10,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 1.6, "fromMs": 330, "toMs": 660 },
+			"strokes": [
+				{
+					"ms": [335, 410],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.15,
+					"life": 0.7,
+					"reach": 1.4
+				},
+				{
+					"ms": [425, 500],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1.15,
+					"life": 0.7,
+					"reach": 1.4
+				},
+				{
+					"ms": [515, 590],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.15,
+					"life": 0.7,
+					"reach": 1.4
+				},
+				{
+					"ms": [605, 680],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1.15,
+					"life": 0.7,
+					"reach": 1.4
+				},
+				{
+					"ms": [870, 955],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 2.18,
+					"life": 1.2,
+					"reach": 2
+				}
+			],
+			"safeMs": [330, 900],
+			"hold": { "by": "air", "ms": 700 },
+			"shock": 3.2,
+			"hitStopMs": 130,
+			"airBonus": 1.2,
+			"final": { "damage": 3, "posture": 60, "knockback": 3.6, "heavy": true },
+			"hint": "Walk up the wave with everybody in it, and come down with the sea.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"talang.great": {
+			"name": "沧海横流",
+			"clip": "kick_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1720,
+			"hitWindowsMs": [[345, 400], [440, 490], [530, 580], [620, 670], [890, 960], [1045, 1095], [1180, 1230]],
+			"dodgeFromMs": 1350,
+			"cancelFromMs": 1470,
+			"shape": { "type": "circle", "radius": 4.2, "ahead": 0.6 },
+			"damage": 0.93,
+			"posture": 9.17,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 1.6, "fromMs": 330, "toMs": 660 },
+			"strokes": [
+				{
+					"ms": [335, 410],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.24,
+					"life": 0.7,
+					"reach": 1.76
+				},
+				{
+					"ms": [425, 500],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1.24,
+					"life": 0.7,
+					"reach": 1.76
+				},
+				{
+					"ms": [515, 590],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.24,
+					"life": 0.7,
+					"reach": 1.76
+				},
+				{
+					"ms": [605, 680],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1.24,
+					"life": 0.7,
+					"reach": 1.76
+				},
+				{
+					"ms": [870, 955],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 2.36,
+					"life": 1.2,
+					"reach": 2.36
+				}
+			],
+			"safeMs": [330, 900],
+			"hold": { "by": "air", "ms": 700 },
+			"shock": 3.2,
+			"hitStopMs": 130,
+			"airBonus": 1.2,
+			"final": { "damage": 3, "posture": 60, "knockback": 3.6, "heavy": true },
+			"hint": "The whole sea stands up and falls.",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"talang.great2": {
+			"name": "沧海横流",
+			"clip": "kick_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1825,
+			"hitWindowsMs": [
+				[345, 400],
+				[440, 490],
+				[530, 580],
+				[620, 670],
+				[890, 960],
+				[1035, 1085],
+				[1160, 1210],
+				[1285, 1335]
+			],
+			"dodgeFromMs": 1455,
+			"cancelFromMs": 1575,
+			"shape": { "type": "circle", "radius": 4.8, "ahead": 0.6 },
+			"damage": 1.03,
+			"posture": 10,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 1.6, "fromMs": 330, "toMs": 660 },
+			"strokes": [
+				{
+					"ms": [335, 410],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.36,
+					"life": 0.7,
+					"reach": 2.24
+				},
+				{
+					"ms": [425, 500],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1.36,
+					"life": 0.7,
+					"reach": 2.24
+				},
+				{
+					"ms": [515, 590],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 1.36,
+					"life": 0.7,
+					"reach": 2.24
+				},
+				{
+					"ms": [605, 680],
+					"kind": "cut",
+					"from": "foot.L",
+					"width": 1.36,
+					"life": 0.7,
+					"reach": 2.24
+				},
+				{
+					"ms": [870, 955],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 2.58,
+					"life": 1.2,
+					"reach": 2.84
+				}
+			],
+			"safeMs": [330, 900],
+			"hold": { "by": "air", "ms": 700 },
+			"shock": 3.2,
+			"hitStopMs": 130,
+			"airBonus": 1.2,
+			"final": { "damage": 3, "posture": 60, "knockback": 3.6, "heavy": true },
+			"hint": "The whole sea stands up and falls.",
+			"glyph": "浪",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["talang.light1", "talang.light2", "talang.light3"] },
+			{
+				"tier": 2,
+				"moves": ["talang.light1", "talang.light2", "talang.light3", "talang.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["talang.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["talang.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["talang.1", "talang.4"] },
+				{ "when": "plain", "tier": 3, "moves": ["talang.1", "talang.4", "talang.2"] },
+				{ "when": "counter", "tier": 0, "moves": ["talang.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["talang.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "talang.5" },
+				{ "tier": 1, "move": "talang.5b" },
+				{ "tier": 2, "move": "talang.great" },
+				{ "tier": 3, "move": "talang.great2" }
+			]
 		}
 	}
 }

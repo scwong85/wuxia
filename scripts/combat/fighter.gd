@@ -37,7 +37,6 @@ static var land: Terrain = Terrain.new()  ## the place everybody is in
 var styles: Array[Dictionary] = []
 var leap: Leap  ## the running leap or fall, or null
 var leap_goal: Vector3 = Vector3.INF  ## where the next leap goes
-var known: Dictionary[String, int] = {}  ## style -> how many forms it can use; all five when it is not listed
 var climbs: bool = false  ## runs up the wall in its way
 var climbing: bool = false
 var swims: bool = false  ## runs over water, and may fall off a roof
@@ -56,8 +55,8 @@ var look: Vector3 = Vector3.ZERO  ## where it faces while walking, if not where 
 var wish: Vector3 = Vector3.ZERO  ## where the player wants to walk, up to length 1
 var build: Build = Build.new()
 var art: InnerArt  ## the rule of the active 内功, only for the fighter this game decides about
-var kit: Kit  ## the six buttons on trial, or null for the five forms
-var strong_held: bool = false  ## the button of the strong attack is still down
+var kit: Kit  ## what the six buttons of a hero do, or null for everybody else
+var shield: float = 0.0  ## seconds in which blows do half their harm
 var qi: float = QI
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
@@ -78,7 +77,8 @@ var _heading: Vector3 = Vector3(0, 0, 1)
 var _drawing: Dictionary[int, RibbonStroke] = {}
 var _dashed_from: Vector3 = Vector3.ZERO
 var _opener: Fighter  ## whose blow the last perfect dash turned away
-var _goes_on: String = ""  ## the move that follows while the strong button stays down
+var _goes_on: Array = []  ## the moves of the strong attack that still follow
+var _later_stage: bool = false  ## the running move followed another by itself
 var _leaps: int = 0  ## in this chain
 var _dry: float = 0.0  ## seconds on firm ground
 var _sinking: float = 0.0
@@ -112,10 +112,6 @@ func style() -> Dictionary:
 	return styles[slot]
 
 
-func forms_known() -> int:
-	return mini(known.get(style()["id"], 5), (style()["forms"] as Array).size())
-
-
 func family() -> String:
 	return style()["family"]
 
@@ -133,6 +129,8 @@ func learn(next: Build, life: float = 0.0) -> void:
 		health = life * health / most_health
 		most_health = life
 	posture.most = 100.0 * build.factor("mostPosture")
+	if kit != null:
+		kit.pace = build.factor("wait")
 
 
 ## Changes a weapon slot.
@@ -155,13 +153,13 @@ func take_up(ids: PackedStringArray) -> void:
 		_rest()
 
 
-## The place of a move among the forms, 1 to 5, or 0.
-func place_of(id: String) -> int:
-	return (style()["forms"] as Array).find(id) + 1
+## The button that a move belongs to, for equipment and 内功.
+func part_of(id: String) -> String:
+	return Kit.part(style(), id)
 
 
 func power() -> Power:
-	var made: Power = build.power(style()["id"], place_of(form.id) if form != null else 0)
+	var made: Power = build.power(style()["id"], part_of(form.id) if form != null else "")
 	if _fresh > 0.0:
 		made.damage *= SWAP_BONUS
 		made.posture *= SWAP_BONUS
@@ -205,7 +203,7 @@ func press(action: String, now: float) -> void:
 
 func _act(now: float) -> void:
 	var action: String = buffer.take(now, func(wanted: String) -> bool:
-		return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted))
+		return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted) or _may_break_off(wanted))
 	match action:
 		"":
 			return
@@ -213,12 +211,6 @@ func _act(now: float) -> void:
 			_light()
 		"dodge":
 			_dodge()
-		"parry":
-			_leave()
-			_enter(Kind.PARRY)
-			face(aim)
-			play(StyleData.family(family())["parryClip"], 0.02)
-			acted.emit("parry", "", 0.0)
 		"swap":
 			swap()
 		"leap":
@@ -227,18 +219,14 @@ func _act(now: float) -> void:
 			_strike_hard()
 		"ultimate":
 			_unleash()
-		_:
-			var forms: Array = style()["forms"]
-			var number: int = int(action.trim_prefix("form_")) - 1
-			if number < forms_known() and _pay(float(style()["moves"][forms[number]]["qi"])):
-				chain = 0
-				begin(forms[number], aim)
 
 
 ## With the six buttons a press may wait for its art, and dashes keep a little apart.
 func _may(wanted: String) -> bool:
 	if kit == null:
 		return true
+	if not _goes_on.is_empty() and wanted in ["light", "strong", "ultimate"]:
+		return false  # the strong attack comes to its end first; only a dash, a leap or a swap cuts it short
 	if wanted == "dodge":
 		return kit.dash_wait <= 0.0
 	if wanted in ["strong", "ultimate"]:
@@ -252,6 +240,11 @@ func _may_counter(wanted: String) -> bool:
 	return kit != null and wanted == "strong" and kit.opening > 0.0 and state == Kind.DODGE
 
 
+## The later stages of a strong attack come by themselves, so a dash may end them at any time.
+func _may_break_off(wanted: String) -> bool:
+	return _later_stage and wanted == "dodge" and state == Kind.ATTACK and kit.dash_wait <= 0.0
+
+
 func tier() -> int:
 	return build.tier_of(style()["id"])
 
@@ -263,25 +256,18 @@ func _strike_hard() -> void:
 		Events.not_ready.emit(self)
 		return
 	var countering: bool = kit.opening > 0.0 and is_instance_valid(_opener) and _opener.alive()
-	var id: String = Kit.strong(style(), tier(), "counter") if countering else ""
-	if id == "" and (state == Kind.DODGE or kit.since_dash < Kit.AFTER_DASH):
-		id = Kit.strong(style(), tier(), "dash")
-	var follow: String = ""
-	if id == "":
-		id = Kit.strong(style(), tier(), "plain")
-		follow = Kit.strong(style(), tier(), "hold")
+	var moves: Array = Kit.strong(style(), tier(), "counter") if countering else []
+	if moves.is_empty() and (state == Kind.DODGE or kit.since_dash < Kit.AFTER_DASH):
+		moves = Kit.strong(style(), tier(), "dash")
+	if moves.is_empty():
+		moves = Kit.strong(style(), tier())
 	kit.spend(style(), "strong")
 	chain = 0
 	if countering:
-		kit.opening = 0.0
-		var way: Vector3 = _opener.position - position
-		way.y = 0.0
-		var dash: float = clampf(way.length() - TOUCH, 0.0, 5.5)
-		start(id, way.normalized() if way.length() > 0.01 else facing(), dash)
-		acted.emit("move", id, dash)
+		_counter(_opener, moves[0])
 	else:
-		_begin(id, aim)
-	_goes_on = follow
+		_begin(moves[0], aim)
+	_goes_on = moves.slice(1)
 
 
 func _unleash() -> void:
@@ -312,11 +298,10 @@ func stands_at() -> Vector3:
 
 
 func _dashes_perfectly() -> bool:
-	return kit != null and state == Kind.DODGE and state_ms <= Kit.PERFECT_MS + build.plus("parryWindowMs")
+	return kit != null and state == Kind.DODGE and state_ms <= Kit.PERFECT_MS + build.plus("perfectMs")
 
 
 func _pay(cost: float) -> bool:
-	cost *= build.factor("qiCost")
 	if endless_qi:
 		return true
 	if qi < cost:
@@ -340,7 +325,7 @@ func _light() -> void:
 		return
 	if _since_chain > CHAIN_MEMORY:
 		chain = 0
-	var moves: Array = style()["chain"] if kit == null else Kit.chain(style(), tier())
+	var moves: Array = Kit.chain(style(), tier())
 	begin(moves[chain % moves.size()], aim)
 	chain += 1
 	_since_chain = 0.0
@@ -453,7 +438,7 @@ func move_of(id: String) -> Dictionary:
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = build.tune(move_of(id), style()["id"], place_of(id))
+	var move: Dictionary = build.tune(move_of(id), style()["id"], part_of(id))
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
@@ -484,7 +469,8 @@ func _enter(next: Kind) -> void:
 ## Ends the running move and lets its strokes dry.
 func _leave() -> void:
 	form = null
-	_goes_on = ""
+	_goes_on = []
+	_later_stage = false
 	for i: int in _drawing:
 		_drawing[i].finish_now()
 	_drawing.clear()
@@ -502,6 +488,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	if kit != null:
 		kit.tick(delta)
 	_safe = maxf(_safe - own, 0.0)
+	shield = maxf(shield - own, 0.0)
 	_fresh = maxf(_fresh - own, 0.0)
 	if form == null:
 		_since_chain += own
@@ -530,9 +517,6 @@ func _live(own: float, delta: float, now: float, view: Vector3) -> void:
 			var share: Callable = func(ms: float) -> float: return sin(minf(ms / 260.0, 1.0) * PI * 0.5)
 			position += _heading * DODGE_METRES * (share.call(state_ms) - share.call(before))
 			if state_ms >= FightState.DODGE_MS:
-				_rest()
-		Kind.PARRY:
-			if state_ms >= FightState.PARRY_MS:
 				_rest()
 		Kind.HURT:
 			if state_ms >= _hurt_ms:
@@ -713,8 +697,11 @@ func _attack(delta: float, now: float, view: Vector3) -> void:
 		_drawing[i].draw(view)
 	if form == null or state != Kind.ATTACK:
 		return
-	if _goes_on != "" and strong_held and form.ms >= float(form.move["cancelFromMs"]):
-		_begin(_goes_on, aim)
+	if not _goes_on.is_empty() and form.ms >= float(form.move["cancelFromMs"]):
+		var rest: Array = _goes_on.slice(1)
+		_begin(_goes_on[0], aim)
+		_goes_on = rest
+		_later_stage = true
 		return
 	if form.over() or (wish.length() > 0.1 and not busy()):
 		_leave()
@@ -796,14 +783,9 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		_turned_away("parry")
 		_answer(attacker)
 		return "parry"
-	if FightState.parries(state, state_ms, build.plus("parryWindowMs")) and not move.get("unparryable", false):
-		gain_qi(QI_PARRY)
-		_turned_away("parry")
-		_counter(attacker)
-		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
 	var heavy: bool = move.get("heavy", false)
-	var lost: float = Damage.health(move, was_broken, power) * build.factor("harm")
+	var lost: float = Damage.health(move, was_broken, power) * build.factor("harm") * (0.5 if shield > 0.0 else 1.0)
 	health = maxf(health - lost, 0.0)
 	var breaks: bool = posture.add(Damage.posture(move, was_broken, power))
 	_feel(attacker, move, direction, power)
@@ -830,7 +812,7 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 
 
 func _gives_way(heavy: bool) -> bool:
-	return heavy or not steady()
+	return not steady() or heavy and not (art != null and art.unshaken())
 
 
 func _turned_away(what: String) -> void:
@@ -850,7 +832,7 @@ func _answers(move: Dictionary) -> bool:
 	if form == null or not form.move.has("answer") or move.get("unparryable", false):
 		return false
 	var span: Array = form.move["answer"]["ms"]
-	return form.ms >= float(span[0]) and form.ms <= float(span[1]) + build.plus("parryWindowMs")
+	return form.ms >= float(span[0]) and form.ms <= float(span[1]) + build.plus("perfectMs")
 
 
 func _answer(attacker: Fighter) -> void:
@@ -866,7 +848,7 @@ func deflects(at: Vector3) -> bool:
 		_dash_perfectly(self, {})
 		Events.deflected.emit(self, at)
 		return true
-	if not FightState.parries(state, state_ms, build.plus("parryWindowMs")) and not _answers({}):
+	if not _answers({}):
 		return false
 	gain_qi(QI_PARRY)
 	_turned_away("parry")
@@ -877,7 +859,7 @@ func deflects(at: Vector3) -> bool:
 
 ## True while small hits do not interrupt this fighter.
 func steady() -> bool:
-	return state == Kind.ATTACK and (art != null and art.steady() or form != null and form.move.get("steady", false))
+	return shield > 0.0 or state == Kind.ATTACK and (art != null and art.steady() or form != null and form.move.get("steady", false))
 
 
 ## Knockback, frost, wounds and the white flash: everything a blow does besides health and posture.
@@ -927,16 +909,21 @@ func break_open() -> void:
 	acted.emit("broken", "", 0.0)
 
 
-func _counter(attacker: Fighter) -> void:
+## The answer to a turned blow: a leap back at whoever struck, or to its back with a short weapon.
+func _counter(attacker: Fighter, id: String) -> void:
+	kit.opening = 0.0
 	_safe = 0.35
-	if StyleData.family(family())["parry"]["effect"] == "behind":
-		var way: Vector3 = attacker.position - position
-		way.y = 0.0
-		position = attacker.position + way.normalized() * 1.25
-		show_art("slip", position, way.normalized(), 0.8)
-	if style().has("counter"):
-		_enter(Kind.FREE)
-		_begin(style()["counter"], attacker.position - position)
+	var way: Vector3 = attacker.position - position
+	way.y = 0.0
+	var dash: float = clampf(way.length() - TOUCH, 0.0, 5.5)
+	way = way.normalized() if way.length() > 0.01 else facing()
+	if StyleData.family(family())["parry"]["effect"] == "behind" and way != Vector3.ZERO and attacker.position.distance_to(position) < 6.0:
+		position = attacker.position + way * 1.25
+		show_art("slip", position, way, 0.8)
+		way = -way
+		dash = 0.0
+	start(id, way, dash)
+	acted.emit("move", id, dash)
 
 
 ## This hero's attack was parried by a master: a short stumble and lost posture. True when that breaks it.

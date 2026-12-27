@@ -22,7 +22,7 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 		say.call("moves", "is missing")
 		return found
 	var moves: Dictionary = data["moves"]
-	for field: String in ["chain", "forms"]:
+	for field: String in ["chain"]:
 		if not data.get(field) is Array:
 			say.call(field, "must be a list")
 			continue
@@ -56,7 +56,7 @@ static func _arts(arts: Dictionary, moves: Dictionary, say: Callable) -> void:
 			_numbers("arts.%s.moves." % button, _object(one), ["tier"], say)
 			if button == "strong" and not Kit.WHENS.has(str(_object(one).get("when"))):
 				say.call("arts.strong.moves.when", "must be one of %s" % ", ".join(Kit.WHENS))
-			all.append(_object(one).get("move", ""))
+			all.append_array(_object(one).get("moves", []) if button == "strong" else [_object(one).get("move", "")])
 		if not art.get("moves", []).any(func(one: Variant) -> bool: return _object(one).get("tier") == 0.0):
 			say.call("arts.%s.moves" % button, "needs one from tier 0 on")
 	for id: Variant in all:
@@ -138,6 +138,8 @@ static func inners(file: String, data: Dictionary) -> PackedStringArray:
 			say.call(id + ".rule", "must be one of %s" % ", ".join(InnerArt.RULES.keys()))
 		if not one.get("tiers") is Array or one["tiers"].size() != 4:
 			say.call(id + ".tiers", "needs four entries")
+		if not one.get("milestones") is Array or one["milestones"].size() != 4:
+			say.call(id + ".milestones", "needs four lines")
 		for move: String in _object(one.get("moves")):
 			var here: String = "%s.moves.%s." % [id, move]
 			_numbers(here, one["moves"][move], ["damage", "posture", "knockback"], say)

@@ -90,7 +90,6 @@ func test_a_screen_takes_the_buttons_away() -> void:
 
 
 func test_the_panel_of_styles_can_always_be_closed() -> void:
-	arena.try_six(true)
 	var done: Button = arena.practice.find_child("Done", true, false)
 	for way: Callable in [func() -> void: done.pressed.emit(), func() -> void: arena.back(), func() -> void: arena.hud._menu.pressed.emit()]:
 		arena.practice.visible = true

@@ -8,7 +8,6 @@
 	"stance": "sword_idle",
 	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
 	"chain": [],
-	"forms": [],
 	"moves": {
 		"foe_sabre.cut": {
 			"name": "劈",

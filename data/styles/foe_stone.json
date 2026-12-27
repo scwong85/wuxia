@@ -4,7 +4,6 @@
 	"family": "fist",
 	"stance": "idle",
 	"chain": [],
-	"forms": [],
 	"moves": {
 		"foe_stone.throw": {
 			"name": "投石",

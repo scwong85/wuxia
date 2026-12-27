@@ -4,7 +4,6 @@
 	"family": "fist",
 	"stance": "fist_idle",
 	"chain": ["dummy_fist.punch"],
-	"forms": [],
 	"moves": {
 		"dummy_fist.punch": {
 			"name": "冲",

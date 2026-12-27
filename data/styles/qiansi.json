@@ -8,7 +8,6 @@
 	"stance": "needle_idle",
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
 	"chain": ["qiansi.light1", "qiansi.light2", "qiansi.light3"],
-	"forms": ["qiansi.1", "qiansi.2", "qiansi.3", "qiansi.4", "qiansi.5"],
 	"counter": "qiansi.counter",
 	"finisher": "qiansi.finisher",
 	"weapon": { "model": "Needle", "tip": 0.3 },
@@ -305,6 +304,246 @@
 			"hitStopMs": 180,
 			"finisher": true,
 			"shock": 0.9
+		},
+		"qiansi.light4": {
+			"name": "余线",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 440,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 155,
+			"shape": { "type": "throw", "count": 3, "spread": 30, "range": 8, "speed": 22, "radius": 0.4 },
+			"damage": 0.36,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"qiansi.counter2": {
+			"name": "还针",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 440,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 155,
+			"shape": { "type": "throw", "count": 6, "spread": 30, "range": 10, "speed": 22, "radius": 0.4 },
+			"damage": 0.83,
+			"posture": 10.8,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hold": { "by": "thread", "ms": 700 },
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+		},
+		"qiansi.5b": {
+			"name": "千丝",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1560,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060]],
+			"dodgeFromMs": 1120,
+			"cancelFromMs": 1240,
+			"shape": { "type": "circle", "radius": 8, "ahead": 0 },
+			"damage": 1.1,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.61,
+					"life": 1.2,
+					"reach": 5.6
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.61,
+					"life": 1.2,
+					"reach": 5.6
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.61,
+					"life": 1,
+					"reach": 4.6
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.61,
+					"life": 1,
+					"reach": 4.6
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 2,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 },
+			"hint": "A thousand threads hold the whole room still. Then you pull.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"qiansi.great": {
+			"name": "天罗地网",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1830,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060], [1145, 1195], [1280, 1330]],
+			"dodgeFromMs": 1390,
+			"cancelFromMs": 1510,
+			"shape": { "type": "circle", "radius": 8.96, "ahead": 0 },
+			"damage": 0.89,
+			"posture": 9.92,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.74,
+					"life": 1.2,
+					"reach": 5.96
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.74,
+					"life": 1.2,
+					"reach": 5.96
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.74,
+					"life": 1,
+					"reach": 4.96
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.74,
+					"life": 1,
+					"reach": 4.96
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 2,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
+			"hint": "The net closes over everybody, and then you pull.",
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"qiansi.great2": {
+			"name": "天罗地网",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1935,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060], [1135, 1185], [1260, 1310], [1385, 1435]],
+			"dodgeFromMs": 1495,
+			"cancelFromMs": 1615,
+			"shape": { "type": "circle", "radius": 10.24, "ahead": 0 },
+			"damage": 0.97,
+			"posture": 10.28,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 6.44
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 6.44
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.9,
+					"life": 1,
+					"reach": 5.44
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.9,
+					"life": 1,
+					"reach": 5.44
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 2,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
+			"hint": "The net closes over everybody, and then you pull.",
+			"glyph": "丝",
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["qiansi.light1", "qiansi.light2", "qiansi.light3"] },
+			{
+				"tier": 2,
+				"moves": ["qiansi.light1", "qiansi.light2", "qiansi.light3", "qiansi.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 8,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["qiansi.2"] },
+				{ "when": "dash", "tier": 1, "moves": ["qiansi.1"] },
+				{ "when": "plain", "tier": 2, "moves": ["qiansi.2", "qiansi.3"] },
+				{ "when": "plain", "tier": 3, "moves": ["qiansi.2", "qiansi.3", "qiansi.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["qiansi.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["qiansi.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 55,
+			"moves": [
+				{ "tier": 0, "move": "qiansi.5" },
+				{ "tier": 1, "move": "qiansi.5b" },
+				{ "tier": 2, "move": "qiansi.great" },
+				{ "tier": 3, "move": "qiansi.great2" }
+			]
 		}
 	}
 }

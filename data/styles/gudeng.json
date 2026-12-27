@@ -8,7 +8,6 @@
 	"stance": "lamp_idle",
 	"brush": { "split": 0.45, "wash": 0.35, "bump": 0 },
 	"chain": ["gudeng.light1", "gudeng.light2", "gudeng.light3"],
-	"forms": ["gudeng.1", "gudeng.2", "gudeng.3", "gudeng.4", "gudeng.5"],
 	"counter": "gudeng.counter",
 	"finisher": "gudeng.finisher",
 	"weapon": { "model": "Sword", "tip": 0.98 },
@@ -303,6 +302,198 @@
 			"hitStopMs": 230,
 			"finisher": true,
 			"shock": 0.9
+		},
+		"gudeng.light4": {
+			"name": "残焰",
+			"clip": "lamp_rise",
+			"clipFromMs": 38,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 105]],
+			"dodgeFromMs": 130,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 140 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 70 },
+			"strokes": [{ "ms": [28, 112], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.55 }],
+			"heavy": true
+		},
+		"gudeng.counter2": {
+			"name": "还灯",
+			"clip": "lamp_rise",
+			"clipFromMs": 38,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 105]],
+			"dodgeFromMs": 130,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 3.25, "degrees": 140 },
+			"damage": 1.99,
+			"posture": 32.4,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 70 },
+			"strokes": [
+				{
+					"ms": [28, 112],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.92,
+					"life": 0.55,
+					"reach": 0.6
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"gudeng.5b": {
+			"name": "长夜独明",
+			"clip": "lamp_night",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1900,
+			"hitWindowsMs": [[925, 1010]],
+			"dodgeFromMs": 1200,
+			"cancelFromMs": 1420,
+			"shape": { "type": "line", "length": 8.5, "width": 3.25 },
+			"damage": 6.82,
+			"posture": 90,
+			"qi": 40,
+			"knockback": 1.6,
+			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
+			"strokes": [
+				{
+					"ms": [905, 1000],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.18,
+					"life": 1.7,
+					"reach": 3.6
+				}
+			],
+			"heavy": true,
+			"through": true,
+			"steady": true,
+			"hitStopMs": 200,
+			"shock": 1.2,
+			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
+			"hint": "The night grows dark, and one line of light ends it. A blow that comes meanwhile brings the light at once.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"gudeng.great": {
+			"name": "万家灯火",
+			"clip": "lamp_night",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2440,
+			"hitWindowsMs": [[925, 1010], [1095, 1145], [1230, 1280], [1365, 1415], [1500, 1550]],
+			"dodgeFromMs": 1740,
+			"cancelFromMs": 1960,
+			"shape": { "type": "line", "length": 8.5, "width": 5.2 },
+			"damage": 1.47,
+			"posture": 16.87,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
+			"strokes": [
+				{
+					"ms": [905, 1000],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.36,
+					"life": 1.7,
+					"reach": 3.96
+				}
+			],
+			"heavy": false,
+			"through": true,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 1.2,
+			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
+			"hint": "One line of light, and then a thousand lamps.",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"gudeng.great2": {
+			"name": "万家灯火",
+			"clip": "lamp_night",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2650,
+			"hitWindowsMs": [
+				[925, 1010],
+				[1085, 1135],
+				[1210, 1260],
+				[1335, 1385],
+				[1460, 1510],
+				[1585, 1635],
+				[1710, 1760]
+			],
+			"dodgeFromMs": 1950,
+			"cancelFromMs": 2170,
+			"shape": { "type": "line", "length": 8.5, "width": 6.76 },
+			"damage": 1.24,
+			"posture": 13.5,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
+			"strokes": [
+				{
+					"ms": [905, 1000],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.58,
+					"life": 1.7,
+					"reach": 4.44
+				}
+			],
+			"heavy": false,
+			"through": true,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 1.2,
+			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
+			"hint": "One line of light, and then a thousand lamps.",
+			"glyph": "灯",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["gudeng.light1", "gudeng.light2", "gudeng.light3"] },
+			{
+				"tier": 2,
+				"moves": ["gudeng.light1", "gudeng.light2", "gudeng.light3", "gudeng.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["gudeng.1", "gudeng.2"] },
+				{ "when": "dash", "tier": 1, "moves": ["gudeng.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["gudeng.1", "gudeng.2", "gudeng.4"] },
+				{
+					"when": "plain",
+					"tier": 3,
+					"moves": ["gudeng.1", "gudeng.2", "gudeng.3", "gudeng.4"]
+				},
+				{ "when": "counter", "tier": 0, "moves": ["gudeng.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["gudeng.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "gudeng.5" },
+				{ "tier": 1, "move": "gudeng.5b" },
+				{ "tier": 2, "move": "gudeng.great" },
+				{ "tier": 3, "move": "gudeng.great2" }
+			]
 		}
 	}
 }

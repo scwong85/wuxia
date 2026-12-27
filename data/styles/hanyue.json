@@ -8,7 +8,6 @@
 	"stance": "fist_idle",
 	"brush": { "split": 0, "wash": 0, "bump": 0.25 },
 	"chain": ["hanyue.light1", "hanyue.light2", "hanyue.light3"],
-	"forms": ["hanyue.1", "hanyue.2", "hanyue.3", "hanyue.4", "hanyue.5"],
 	"counter": "hanyue.counter",
 	"finisher": "hanyue.finisher",
 	"moves": {
@@ -346,6 +345,212 @@
 			"hitStopMs": 200,
 			"finisher": true,
 			"shock": 2
+		},
+		"hanyue.light4": {
+			"name": "叩岳",
+			"clip": "fist_open_gate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[115, 185]],
+			"dodgeFromMs": 200,
+			"cancelFromMs": 280,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 130 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.9, "fromMs": 70, "toMs": 160 },
+			"strokes": [
+				{
+					"ms": [100, 175],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [100, 175],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"hanyue.counter2": {
+			"name": "顺水推山",
+			"clip": "fist_open_gate",
+			"clipFromMs": 75,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[45, 110]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 200,
+			"shape": { "type": "capsule", "length": 2.38, "radius": 1 },
+			"damage": 1.5,
+			"posture": 40.5,
+			"qi": 0,
+			"knockback": 4.2,
+			"dash": { "metres": 0.5, "fromMs": 10, "toMs": 80 },
+			"strokes": [
+				{
+					"ms": [20, 100],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.34,
+					"life": 0.45,
+					"reach": 0.9
+				},
+				{
+					"ms": [20, 100],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.34,
+					"life": 0.45,
+					"reach": 0.9
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"hanyue.5b": {
+			"name": "山河倾",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1350,
+			"hitWindowsMs": [[555, 640]],
+			"dodgeFromMs": 760,
+			"cancelFromMs": 900,
+			"shape": { "type": "circle", "radius": 5.75, "ahead": 0.6 },
+			"damage": 4.62,
+			"posture": 80,
+			"qi": 40,
+			"knockback": 2.6,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.83,
+					"life": 0.9,
+					"reach": 0.9
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 160,
+			"shock": 4.2,
+			"hint": "Leap and bring the mountain down.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"hanyue.great": {
+			"name": "五岳齐崩",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1890,
+			"hitWindowsMs": [[555, 640], [725, 775], [860, 910], [995, 1045], [1130, 1180]],
+			"dodgeFromMs": 1300,
+			"cancelFromMs": 1440,
+			"shape": { "type": "circle", "radius": 6.44, "ahead": 0.6 },
+			"damage": 0.82,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.89,
+					"life": 0.9,
+					"reach": 1.26
+				}
+			],
+			"heavy": false,
+			"hitStopMs": 45,
+			"shock": 4.2,
+			"hint": "One mountain falls, and four more follow.",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"hanyue.great2": {
+			"name": "五岳齐崩",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2100,
+			"hitWindowsMs": [
+				[555, 640],
+				[715, 765],
+				[840, 890],
+				[965, 1015],
+				[1090, 1140],
+				[1215, 1265],
+				[1340, 1390]
+			],
+			"dodgeFromMs": 1510,
+			"cancelFromMs": 1650,
+			"shape": { "type": "circle", "radius": 7.36, "ahead": 0.6 },
+			"damage": 0.72,
+			"posture": 11.33,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.98,
+					"life": 0.9,
+					"reach": 1.74
+				}
+			],
+			"heavy": false,
+			"hitStopMs": 45,
+			"shock": 4.2,
+			"hint": "One mountain falls, and four more follow.",
+			"glyph": "山",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["hanyue.light1", "hanyue.light2", "hanyue.light3"] },
+			{
+				"tier": 2,
+				"moves": ["hanyue.light1", "hanyue.light2", "hanyue.light3", "hanyue.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["hanyue.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["hanyue.2"] },
+				{ "when": "plain", "tier": 2, "moves": ["hanyue.1", "hanyue.3"] },
+				{ "when": "plain", "tier": 3, "moves": ["hanyue.1", "hanyue.3", "hanyue.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["hanyue.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["hanyue.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "hanyue.5" },
+				{ "tier": 1, "move": "hanyue.5b" },
+				{ "tier": 2, "move": "hanyue.great" },
+				{ "tier": 3, "move": "hanyue.great2" }
+			]
 		}
 	}
 }

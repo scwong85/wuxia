@@ -19,3 +19,8 @@ func hit_landed(hit: Dictionary) -> void:
 		who.show_art("shatter", hit["target"].position, hit["direction"], 1.6)
 		if rule.has("shatterArea"):
 			burst("shards", hit["target"].position, hit["direction"], float(rule["shatterArea"]), hit["target"])
+
+
+## The shards chill whom they cut.
+func _season(_move: String, _target: Fighter, power: Power) -> void:
+	power.chill = float(rule.get("shardChill", 0.0))

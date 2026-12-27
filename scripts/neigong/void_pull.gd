@@ -1,5 +1,5 @@
 extends InnerArt
-## 归墟诀: hits drag enemies closer. Damage taken charges the next form.
+## 归墟诀: hits drag enemies closer. Damage taken charges the next strong attack or ultimate.
 
 const FULL: float = 0.4  ## losing this share of health charges completely
 
@@ -10,10 +10,11 @@ var _bonus: float = 0.0
 
 func form_started(form: FormClock) -> void:
 	_spending = null
-	if charge < 0.05 or float(form.move["qi"]) <= 0.0:
+	var part: String = who.part_of(form.id)
+	if charge < 0.05 or not part in ["strong", "ultimate"]:
 		return
 	_spending = form
-	_bonus = charge
+	_bonus = charge * (float(rule.get("release", 1.0)) if part == "ultimate" else 1.0)
 	who.show_art("charge", who.position, who.facing(), 1.0 + charge)
 	charge = 0.0
 
@@ -27,6 +28,7 @@ func hit_landing(target: Fighter, _move: Dictionary, power: Power) -> void:
 
 
 func hit_landed(hit: Dictionary) -> void:
+	who.gain_qi(float(rule.get("breath", 0.0)))
 	who.show_art("pull", hit["target"].position, -hit["direction"], 0.8)
 
 

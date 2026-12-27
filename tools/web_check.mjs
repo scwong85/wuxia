@@ -1,5 +1,5 @@
 // Opens build/web in a real browser, lets a scene test itself and reports errors and frame times.
-// Usage: node tools/web_check.mjs [--scene arena|proof] [--seconds 15] [--count 30] [--width 1280] [--picture file.png] [--also dragons=1] [--phone] [--need60]
+// Usage: node tools/web_check.mjs [--scene arena|proof] [--seconds 15] [--count 30] [--width 1280] [--picture file.png] [--also move=saoye.dragons] [--phone] [--need60]
 // A machine without a graphics card draws in software, so only --need60 makes slow frames a failure.
 // Needs playwright or playwright-core; CHROME can name the browser to use.
 import { createRequire } from 'node:module';

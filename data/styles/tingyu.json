@@ -9,7 +9,6 @@
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
 	"chain": ["tingyu.light1", "tingyu.light2", "tingyu.light3"],
-	"forms": ["tingyu.1", "tingyu.2", "tingyu.3", "tingyu.4", "tingyu.5"],
 	"counter": "tingyu.counter",
 	"finisher": "tingyu.finisher",
 	"moves": {
@@ -381,11 +380,12 @@
 		"strong": {
 			"seconds": 7,
 			"moves": [
-				{ "when": "plain", "tier": 0, "move": "tingyu.2" },
-				{ "when": "dash", "tier": 1, "move": "tingyu.3" },
-				{ "when": "hold", "tier": 2, "move": "tingyu.4" },
-				{ "when": "counter", "tier": 0, "move": "tingyu.counter" },
-				{ "when": "counter", "tier": 3, "move": "tingyu.counter2" }
+				{ "when": "plain", "tier": 0, "moves": ["tingyu.2"] },
+				{ "when": "dash", "tier": 1, "moves": ["tingyu.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["tingyu.2", "tingyu.4"] },
+				{ "when": "plain", "tier": 3, "moves": ["tingyu.2", "tingyu.4", "tingyu.1"] },
+				{ "when": "counter", "tier": 0, "moves": ["tingyu.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["tingyu.counter2"] }
 			]
 		},
 		"ultimate": {

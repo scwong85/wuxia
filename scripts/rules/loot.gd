@@ -48,7 +48,7 @@ static func extra(item: Dictionary) -> Dictionary[String, float]:
 
 const WORDS: Dictionary[String, String] = {
 	"damage": "Damage", "posture": "Posture damage", "reach": "Reach", "life": "Health", "harm": "Damage taken", "qiGain": "真气 return", "leapCost": "轻功 cost",
-	"speed": "Form speed", "mostPosture": "Posture", "qiCost": "Form cost", "knockback": "Knockback", "parryWindowMs": "Parry window",
+	"speed": "Attack speed", "mostPosture": "Posture", "wait": "Waiting time", "knockback": "Knockback", "perfectMs": "Perfect dash",
 }
 
 

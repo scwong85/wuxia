@@ -1,5 +1,5 @@
 extends GutTest
-## The six weapon families: parry rewards, missiles, swap attacks and forms that carry their own dodge.
+## The six weapon families: what a perfect dash earns, missiles, swap attacks and forms that carry their own dodge.
 
 const K := FightState.Kind
 const STEP: float = 1.0 / 60.0
@@ -28,12 +28,17 @@ func _run(seconds: float) -> void:
 			target.advance(STEP, ground.now, Vector3.UP)
 
 
+## A perfect dash, and the answer.
 func _parry_with(style: String) -> void:
 	hero.arm(0, style)
-	hero.press("parry", ground.now)
+	hero.wish = Vector3(0, 0, -1)
+	hero.press("dodge", ground.now)
 	_run(STEP)
+	hero.wish = Vector3.ZERO
 	foe.start("dummy_sabre.chop", Vector3(0, 0, -1), 0.0)
 	assert_eq(HitResolver.settle(foe, hero, foe.running_move(), Vector3(0, 0, -1), true)["result"], "parry")
+	hero.press("strong", ground.now)
+	_run(STEP)
 
 
 func test_each_family_has_its_own_reward() -> void:
@@ -99,7 +104,7 @@ func test_a_plain_knife_stops_at_the_first() -> void:
 	assert_eq(ground.targets[1].health, ground.targets[1].most_health)
 
 
-func test_missiles_can_be_parried_and_thrown_back() -> void:
+func test_missiles_can_be_dashed_past_and_thrown_back() -> void:
 	foe.arm(0, "liuying")
 	foe.position = Vector3(0, 0, 6)
 	hero.arm(0, "liuying")
@@ -108,7 +113,7 @@ func test_missiles_can_be_parried_and_thrown_back() -> void:
 	var targets: Array[Fighter] = [hero]
 	ground.missiles.launch(foe, window, targets)
 	_run(0.2)
-	hero.press("parry", ground.now)
+	hero.press("dodge", ground.now)
 	_run(1.0)
 	assert_eq(hero.health, hero.most_health)
 	assert_lt(foe.health, foe.most_health)

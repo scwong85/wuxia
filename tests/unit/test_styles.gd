@@ -15,7 +15,7 @@ func test_styles_have_no_mistakes() -> void:
 func test_player_styles_are_complete() -> void:
 	for id: String in StyleData.player_styles():
 		var style: Dictionary = StyleData.load_style(id)
-		assert_eq(style["forms"].size(), 5)
+		assert_true(style.has("arts"))
 		assert_eq(style["chain"].size(), 3)
 		assert_true(style["moves"][style["finisher"]]["finisher"])
 		for light: String in style["chain"]:

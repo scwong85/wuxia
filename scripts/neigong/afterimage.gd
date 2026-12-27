@@ -7,7 +7,13 @@ var _coming: Array[Dictionary] = []
 
 
 func hit_landed(hit: Dictionary) -> void:
-	_coming.append({"in": AFTER, "target": hit["target"], "direction": hit["direction"], "share": float(hit["move"]["damage"]) * float(rule["echo"])})
+	for i: int in int(rule.get("images", 1)):
+		_coming.append({"in": AFTER * (i + 1), "target": hit["target"], "direction": hit["direction"], "share": float(hit["move"]["damage"]) * float(rule["echo"])})
+
+
+func turned_away(what: String) -> void:
+	if what == "parry":
+		who.gain_qi(float(rule.get("breath", 0.0)))
 
 
 func tick(delta: float) -> void:

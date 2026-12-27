@@ -8,7 +8,6 @@
 	"stance": "wind_idle",
 	"brush": { "split": 0.6, "wash": 0, "bump": 0 },
 	"chain": ["beishuo.light1", "beishuo.light2", "beishuo.light3"],
-	"forms": ["beishuo.1", "beishuo.2", "beishuo.3", "beishuo.4", "beishuo.5"],
 	"counter": "beishuo.counter",
 	"finisher": "beishuo.finisher",
 	"weapon": { "model": "Dao", "tip": 0.84 },
@@ -226,6 +225,199 @@
 			"hitStopMs": 210,
 			"finisher": true,
 			"shock": 2
+		},
+		"beishuo.light4": {
+			"name": "扫雪",
+			"clip": "wind_reap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 320,
+			"shape": { "type": "arc", "radius": 3, "degrees": 220 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 170 },
+			"strokes": [{ "ms": [92, 220], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
+			"heavy": true
+		},
+		"beishuo.counter2": {
+			"name": "截风",
+			"clip": "wind_reap",
+			"clipFromMs": 62,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[45, 125]],
+			"dodgeFromMs": 140,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 3.5, "degrees": 200 },
+			"damage": 1.91,
+			"posture": 27,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 80 },
+			"strokes": [
+				{
+					"ms": [30, 135],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.15,
+					"life": 0.55,
+					"reach": 0.6
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"beishuo.5b": {
+			"name": "万里雪",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1700,
+			"hitWindowsMs": [[410, 500], [532, 622], [654, 744], [776, 866], [898, 988], [1020, 1110], [1142, 1232]],
+			"dodgeFromMs": 1290,
+			"cancelFromMs": 1400,
+			"shape": { "type": "circle", "radius": 4.25, "ahead": 0.4 },
+			"damage": 0.94,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.84,
+					"life": 0.9,
+					"reach": 1.8
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
+			"hint": "A snowstorm eight metres long, with you in the middle.",
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"beishuo.great": {
+			"name": "雪满天山",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1970,
+			"hitWindowsMs": [
+				[410, 500],
+				[532, 622],
+				[654, 744],
+				[776, 866],
+				[898, 988],
+				[1020, 1110],
+				[1142, 1232],
+				[1317, 1367],
+				[1452, 1502]
+			],
+			"dodgeFromMs": 1560,
+			"cancelFromMs": 1670,
+			"shape": { "type": "circle", "radius": 4.76, "ahead": 0.4 },
+			"damage": 0.93,
+			"posture": 8.59,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.98,
+					"life": 0.9,
+					"reach": 2.16
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
+			"hint": "The snowstorm fills the whole field.",
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"beishuo.great2": {
+			"name": "雪满天山",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2075,
+			"hitWindowsMs": [
+				[410, 500],
+				[532, 622],
+				[654, 744],
+				[776, 866],
+				[898, 988],
+				[1020, 1110],
+				[1142, 1232],
+				[1307, 1357],
+				[1432, 1482],
+				[1557, 1607]
+			],
+			"dodgeFromMs": 1665,
+			"cancelFromMs": 1775,
+			"shape": { "type": "circle", "radius": 5.44, "ahead": 0.4 },
+			"damage": 1.04,
+			"posture": 9.27,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.18,
+					"life": 0.9,
+					"reach": 2.64
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
+			"hint": "The snowstorm fills the whole field.",
+			"glyph": "雪",
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["beishuo.light1", "beishuo.light2", "beishuo.light3"] },
+			{
+				"tier": 2,
+				"moves": ["beishuo.light1", "beishuo.light2", "beishuo.light3", "beishuo.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["beishuo.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["beishuo.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["beishuo.1", "beishuo.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["beishuo.1", "beishuo.2", "beishuo.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["beishuo.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["beishuo.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "beishuo.5" },
+				{ "tier": 1, "move": "beishuo.5b" },
+				{ "tier": 2, "move": "beishuo.great" },
+				{ "tier": 3, "move": "beishuo.great2" }
+			]
 		}
 	}
 }

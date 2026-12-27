@@ -8,7 +8,6 @@
 	"stance": "kick_idle",
 	"brush": { "split": 0, "wash": 0.5, "bump": 0 },
 	"chain": [],
-	"forms": [],
 	"moves": {
 		"master_hanting.one": {
 			"name": "踢水",

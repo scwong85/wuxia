@@ -1,5 +1,5 @@
 extends GutTest
-## The battle with six buttons, on trial in the training ground.
+## The six buttons: waits, tiers, the strong attack that goes on by itself, and the perfect dash.
 
 const K := FightState.Kind
 const STEP: float = 1.0 / 60.0
@@ -22,12 +22,14 @@ func before_each() -> void:
 	dummy.position = Vector3(0, 0, 1.5)
 	hero.aim = Vector3(0, 0, 1)
 	hero.face(hero.aim)
-	arena.try_six(true)
+	hero.arm(1, "saoye")
 	_level(0)
 
 
 func _level(tier: int) -> void:
-	arena.practice.change("", tier)
+	for id: String in StyleData.player_styles():
+		hero.build.style_tiers[id] = tier
+	hero.learn(hero.build)
 
 
 func _run(seconds: float) -> void:
@@ -77,17 +79,52 @@ func test_a_higher_level_changes_the_moves() -> void:
 	assert_eq(_press("strong"), "tingyu.3")
 
 
-func test_the_strong_attack_goes_on_while_held() -> void:
-	_level(2)
-	hero.strong_held = true
-	assert_eq(_press("strong"), "tingyu.2")
-	_run(0.45)
-	assert_eq(hero.form.id, "tingyu.4")
-	hero.strong_held = false
-	_run(8.0)
-	assert_eq(_press("strong"), "tingyu.2")
-	_run(0.45)
-	assert_true(hero.form == null or hero.form.id == "tingyu.2", "a tap does not")
+func test_one_press_plays_every_stage() -> void:
+	_level(3)
+	dummy.position = Vector3(30, 0, 0)
+	_press("strong")
+	var seen: PackedStringArray = []
+	for i: int in 240:
+		if hero.form != null and (seen.is_empty() or seen[-1] != hero.form.id):
+			seen.append(hero.form.id)
+		if i == 20:
+			hero.press("light", arena.now)
+		_run(STEP)
+	assert_eq(seen, PackedStringArray(["tingyu.2", "tingyu.4", "tingyu.1"]), "and an attack pressed too early does not cut it short")
+
+
+func test_a_dash_cuts_the_strong_attack_short() -> void:
+	_level(3)
+	_press("strong")
+	_run(0.4)
+	assert_false(hero._goes_on.is_empty())
+	hero.press("dodge", arena.now)
+	_run(0.15)
+	assert_eq(hero.state, K.DODGE)
+	_run(1.0)
+	assert_null(hero.form, "nothing follows")
+
+
+func test_mastery_of_a_style_and_of_an_inner_art_are_two_things() -> void:
+	arena.practice.change("hantan", 3)
+	assert_eq(hero.tier(), 0)
+	arena.practice.train("tingyu", 2)
+	assert_eq(hero.build.inner_tier, 3)
+	assert_eq(hero.tier(), 2)
+	arena.practice.change("chiyao", 1)
+	assert_eq(hero.tier(), 2)
+
+
+func test_equipment_speaks_of_the_buttons() -> void:
+	hero.build.extra["strong.damage"] = 0.5
+	hero.build.extra["wait"] = -0.2
+	hero.learn(hero.build)
+	assert_almost_eq(hero.kit.whole(hero.style(), "strong"), 5.6, 0.001)
+	_press("strong")
+	assert_almost_eq(hero.power().damage, 1.5, 0.001)
+	_run(2.0)
+	_press("light")
+	assert_almost_eq(hero.power().damage, 1.0, 0.001)
 
 
 func test_a_dash_in_the_last_moment_opens_the_enemy() -> void:
@@ -141,24 +178,16 @@ func test_each_weapon_has_its_own_waits() -> void:
 	assert_eq(_press("strong"), "saoye.1")
 
 
-func test_every_style_can_be_tried() -> void:
-	hero.kit.free = true
-	for tier: int in 4:
-		_level(tier)
-		for id: String in StyleData.player_styles():
-			var style: Dictionary = StyleData.load_style(id)
-			for move: String in Kit.chain(style, tier) + [Kit.strong(style, tier, "plain"), Kit.strong(style, tier, "counter"), Kit.ultimate(style, tier)]:
-				assert_has(style["moves"], move, id)
-
-
-func test_the_old_way_is_untouched() -> void:
-	arena.try_six(false)
-	assert_false(Settings.six)
-	assert_null(hero.kit)
-	hero.arm(0, "tingyu")
-	hero.slot = 0
-	assert_eq(_press("form_3"), "tingyu.3")
-	_run(2.0)
-	hero.press("parry", arena.now)
-	_run(0.03)
-	assert_eq(hero.state, K.PARRY)
+func test_every_style_has_its_own_arts_at_every_tier() -> void:
+	for id: String in StyleData.player_styles():
+		var style: Dictionary = StyleData.load_style(id)
+		for tier: int in 4:
+			assert_false(Kit.news(style, tier).is_empty(), "%s brings something at %d" % [id, tier])
+			assert_eq(Kit.chain(style, tier).size(), 3 if tier < 2 else 4)
+			assert_eq(Kit.strong(style, tier, "dash").size(), int(tier > 0))
+			assert_eq(Kit.strong(style, tier, "counter").size(), 1)
+		assert_gt(Kit.strong(style, 3).size(), Kit.strong(style, 2).size())
+		assert_gt(Kit.strong(style, 2).size(), Kit.strong(style, 0).size())
+		var last: Array = range(4).map(func(tier: int) -> String: return Kit.ultimate(style, tier))
+		for one: String in last:
+			assert_eq(last.count(one), 1, "each tier has its own ultimate")

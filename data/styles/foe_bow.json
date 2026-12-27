@@ -8,7 +8,6 @@
 	"stance": "bow_idle",
 	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
 	"chain": [],
-	"forms": [],
 	"weapon": { "model": "Bow", "tip": 0.2 },
 	"moves": {
 		"foe_bow.shoot": {

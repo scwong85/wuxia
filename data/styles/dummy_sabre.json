@@ -4,7 +4,6 @@
 	"family": "sword",
 	"stance": "sword_idle",
 	"chain": ["dummy_sabre.chop"],
-	"forms": [],
 	"moves": {
 		"dummy_sabre.chop": {
 			"name": "劈",

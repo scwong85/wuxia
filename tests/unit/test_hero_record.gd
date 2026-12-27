@@ -17,14 +17,13 @@ func test_a_new_hero() -> void:
 	assert_eq(hero.hands, PackedStringArray(["tingyu"]))
 	assert_eq(hero.inner, "liulan")
 	assert_eq(hero.level(), 1)
-	assert_eq(hero.forms_known("tingyu"), 1)
+	assert_eq(hero.tier("tingyu"), 0)
 	assert_eq(hero.build().factor("damage"), 1.0)
 
 
-func test_practice_opens_forms_and_then_waits_for_a_breakthrough() -> void:
+func test_practice_grows_and_then_waits_for_a_breakthrough() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
-	assert_eq(hero.practise("tingyu", 30.0), "form")
-	assert_eq(hero.forms_known("tingyu"), 2)
+	assert_eq(hero.practise("tingyu", 30.0), "")
 	assert_eq(hero.practise("tingyu", 500.0), "ripe")
 	assert_eq(hero.tier("tingyu"), 0)
 	assert_eq(hero.styles["tingyu"]["points"], 120.0)
@@ -38,7 +37,18 @@ func test_practice_opens_forms_and_then_waits_for_a_breakthrough() -> void:
 	assert_eq(Array(hero.ways_to_break("tingyu")), ["teacher"])
 	assert_true(hero.break_through("tingyu", "teacher"))
 	assert_eq(hero.standing("qingyan"), 60)
-	assert_eq(hero.forms_known("tingyu"), 5)
+
+
+func test_a_teacher_gives_lessons() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	assert_false(hero.have_lesson("tingyu"), "not without 贡献")
+	hero.earn_standing("qingyan", 100)
+	var before: int = hero.standing("qingyan")
+	assert_true(hero.have_lesson("tingyu"))
+	assert_eq(hero.styles["tingyu"]["points"], 30.0)
+	assert_eq(hero.standing("qingyan"), before - 15)
+	hero.practise("tingyu", 500.0)
+	assert_false(hero.can_have_lesson("tingyu"), "now only a breakthrough helps")
 
 
 func test_rivals_close_each_other() -> void:
@@ -69,8 +79,8 @@ func test_gear_adds_up() -> void:
 	assert_true(hero.take(item))
 	assert_eq(hero.worn["weapon"], item, "worn at once when the place is empty")
 	var build: Build = hero.build()
-	assert_almost_eq(build.extra["form3.reach"], 0.25, 0.001)
-	assert_eq(build.plus("parryWindowMs"), 20.0)
+	assert_almost_eq(build.extra["strong.reach"], 0.25, 0.001)
+	assert_eq(build.plus("perfectMs"), 20.0)
 	assert_gt(build.factor("damage"), 1.05)
 	assert_eq(Loot.lines(item).size(), 3)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()

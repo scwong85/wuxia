@@ -8,7 +8,6 @@
 	"stance": "staff_idle",
 	"brush": { "split": 0.25, "wash": 0.2, "bump": 0.2 },
 	"chain": ["saoye.light1", "saoye.light2", "saoye.light3"],
-	"forms": ["saoye.1", "saoye.2", "saoye.3", "saoye.4", "saoye.5"],
 	"counter": "saoye.counter",
 	"finisher": "saoye.finisher",
 	"weapon": { "model": "Staff", "tip": 1.16 },
@@ -323,7 +322,8 @@
 			"hitStopMs": 45,
 			"hint": "The ink of the staff becomes two dragons that hunt through the whole field.",
 			"heavy": true,
-			"glyph": "龙"
+			"glyph": "龙",
+			"rain": { "tier": 2, "radius": 9, "count": 50, "kind": "flakes" }
 		},
 		"saoye.light4": {
 			"name": "回风",
@@ -426,7 +426,8 @@
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"hint": "All the leaves of the mountain turn around you, and then all of them fall."
+			"hint": "All the leaves of the mountain turn around you, and then all of them fall.",
+			"rain": { "tier": 1, "radius": 6, "count": 50, "kind": "flakes" }
 		},
 		"saoye.dragon": {
 			"name": "游龙出海",
@@ -464,7 +465,8 @@
 			"shock": 2.4,
 			"hitStopMs": 45,
 			"hint": "The ink of the staff becomes a dragon that hunts through the whole field.",
-			"heavy": true
+			"heavy": true,
+			"rain": { "tier": 2, "radius": 9, "count": 40, "kind": "flakes" }
 		}
 	},
 	"arts": {
@@ -475,11 +477,12 @@
 		"strong": {
 			"seconds": 8,
 			"moves": [
-				{ "when": "plain", "tier": 0, "move": "saoye.1" },
-				{ "when": "dash", "tier": 1, "move": "saoye.4" },
-				{ "when": "hold", "tier": 2, "move": "saoye.3" },
-				{ "when": "counter", "tier": 0, "move": "saoye.counter" },
-				{ "when": "counter", "tier": 3, "move": "saoye.counter2" }
+				{ "when": "plain", "tier": 0, "moves": ["saoye.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["saoye.4"] },
+				{ "when": "plain", "tier": 2, "moves": ["saoye.1", "saoye.3"] },
+				{ "when": "plain", "tier": 3, "moves": ["saoye.1", "saoye.3", "saoye.2"] },
+				{ "when": "counter", "tier": 0, "moves": ["saoye.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["saoye.counter2"] }
 			]
 		},
 		"ultimate": {

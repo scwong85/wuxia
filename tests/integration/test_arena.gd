@@ -62,14 +62,14 @@ func test_a_window_hits_once_and_triple_stab_three_times() -> void:
 	assert_eq(hits[0], 1)
 	hits[0] = 0
 	dummy.position = hero.position + Vector3(0, 0, 1.5)
-	hero.press("form_2", arena.now)
+	hero.press("strong", arena.now)
 	_run(1.2)
 	assert_eq(hits[0], 3)
 	Events.hit_landed.disconnect(count)
 
 
 func test_hit_stop_holds_only_the_two_fighters() -> void:
-	hero.press("form_1", arena.now)
+	hero.begin("tingyu.1", hero.aim)
 	_run(0.02)
 	while dummy.health == dummy.most_health and hero.state == K.ATTACK:
 		_run(STEP)
@@ -82,7 +82,7 @@ func test_hit_stop_holds_only_the_two_fighters() -> void:
 
 
 func test_a_flurry_flows_and_the_target_gives_way_at_once() -> void:
-	hero.press("form_4", arena.now)
+	hero.begin("tingyu.4", hero.aim)
 	_run(0.02)
 	while dummy.health == dummy.most_health and hero.state == K.ATTACK:
 		_run(STEP)
@@ -116,34 +116,8 @@ func test_dodge_cancels_recovery_and_avoids_a_blow() -> void:
 	hero.press("dodge", arena.now)
 	_run(0.02)
 	assert_eq(hero.state, K.DODGE)
-	assert_eq(hero.receive(dummy, dummy.style()["moves"]["dummy_sabre.chop"], Vector3.FORWARD), "dodge")
+	assert_eq(hero.receive(dummy, dummy.style()["moves"]["dummy_sabre.chop"], Vector3.FORWARD), "parry")
 	assert_eq(hero.health, hero.most_health)
-
-
-func _let_dummy_strike(parry_before: float) -> void:
-	dummy.position = Vector3(0, 0, 1.6)
-	dummy.begin("dummy_sabre.chop", -dummy.position)
-	var pressed: bool = false
-	while dummy.state == K.ATTACK and dummy.form.ms < 1000.0:
-		if not pressed and float(dummy.form.windows[0]["from"]) - dummy.form.ms <= parry_before:
-			hero.press("parry", arena.now)
-			pressed = true
-		_run(STEP)
-
-
-func test_parry_in_time_answers_with_a_thrust() -> void:
-	_let_dummy_strike(100.0)
-	assert_eq(hero.health, hero.most_health)
-	assert_gt(dummy.posture.value, 20.0)
-	assert_eq(hero.running_move().get("name"), "听雨还剑")
-	_run(0.5)
-	assert_lt(dummy.health, dummy.most_health, "the counter hits")
-
-
-func test_parry_too_early_fails() -> void:
-	_let_dummy_strike(260.0)
-	assert_lt(hero.health, hero.most_health)
-	assert_eq(dummy.posture.value, 0.0)
 
 
 func test_broken_posture_opens_a_finisher() -> void:
@@ -163,19 +137,19 @@ func test_broken_posture_opens_a_finisher() -> void:
 	assert_eq(dummy.health, dummy.most_health)
 
 
-func test_every_form_of_both_styles_hits_a_target_in_front() -> void:
+func test_every_button_of_both_styles_hits_a_target_in_front() -> void:
 	for family: String in ["sword", "fist"]:
 		while hero.family() != family:
 			hero.swap()
-		for i: int in range(1, 6):
+		for button: String in ["light", "strong", "ultimate"]:
 			hero.position = Vector3.ZERO
 			hero.push = Vector3.ZERO
 			dummy.rise()
 			dummy.position = Vector3(0, 0, 1.5)
 			hero.aim = Vector3(0, 0, 1)
-			hero.press("form_%d" % i, arena.now)
+			hero.press(button, arena.now)
 			_run(1.6)
-			assert_lt(dummy.health, dummy.most_health, "%s form %d" % [family, i])
+			assert_lt(dummy.health, dummy.most_health, "%s %s" % [family, button])
 			_run(3.0)
 
 
