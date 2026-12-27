@@ -30,11 +30,24 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 
 
+func cancel() -> void:
+	if _chart != "":
+		_chart = ""
+		refresh()
+	else:
+		close()
+
+
+func turn(by: int) -> void:
+	open(TABS.keys()[posmod(TABS.keys().find(tab) + by, TABS.size())])
+
+
 func refresh() -> void:
 	clear()
 	var top: HBoxContainer = row(rows, 8)
 	for id: String in TABS:
 		var here: Button = button(top, TABS[id], open.bind(id))
+		here.set_meta("tab", true)
 		here.modulate.a = 1.0 if id == tab else 0.55
 		if id == "self" and _game.record != null and _game.record.points_left() > 0:
 			here.text += " •"
@@ -45,13 +58,12 @@ func refresh() -> void:
 	var space: Control = Control.new()
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(space)
-	button(top, "Close", close)
+	button(top, "Close", close).set_meta("tab", true)
 	var hero: HeroRecord = _game.record
 	if hero == null:
 		return
 	if tab == "arts" and not hero.art(_chart).is_empty():
 		_chart_page(hero, _chart)  # it needs the whole page
-		focus_first()
 		return
 	var line: HBoxContainer = row(rows)
 	words(line, "%s   ·   level %d   ·   health %d   ·   %d silver" % [hero.name, hero.level(), roundi(hero.life()), hero.silver], 21)
@@ -69,7 +81,6 @@ func refresh() -> void:
 			_schools(hero)
 		"save":
 			_save(hero)
-	focus_first()
 
 
 ## Something in the arts waits for a decision.
@@ -504,7 +515,6 @@ func _ask_to_join(id: String) -> void:
 		_game.record.join(id)
 		_game.hud.announce("拜师", school["name"])
 		_changed())
-	focus_first()
 
 
 func _ask_to_leave(id: String) -> void:
@@ -519,7 +529,6 @@ func _ask_to_leave(id: String) -> void:
 	button(both, "Leave", func() -> void:
 		_game.record.leave(id)
 		_changed())
-	focus_first()
 
 
 # --- Save

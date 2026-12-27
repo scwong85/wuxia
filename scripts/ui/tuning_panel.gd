@@ -22,6 +22,7 @@ var _style: String = ""
 func _init(hero: Fighter) -> void:
 	_hero = hero
 	visible = false
+	add_to_group("menus")
 
 
 func _ready() -> void:
@@ -47,6 +48,10 @@ func _ready() -> void:
 	_note = Label.new()
 	column.add_child(_note)
 	visibility_changed.connect(_refresh)
+
+
+func cancel() -> void:
+	visible = false
 
 
 func _process(_delta: float) -> void:

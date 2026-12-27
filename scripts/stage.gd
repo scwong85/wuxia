@@ -202,6 +202,22 @@ func close_panels() -> bool:
 	return open
 
 
+## What the Start button does, in a word.
+func start_means() -> String:
+	return "this menu"
+
+
+## What becomes of the present game when the player leaves for the main menu.
+func leaving() -> String:
+	return ""
+
+
+## Before another stage opens.
+func put_away() -> void:
+	if Party.together():
+		Party.leave()
+
+
 ## Whether the tuning and training screens make sense here, with their numbers.
 func shows_tally() -> bool:
 	return true
@@ -363,6 +379,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			hud.settings.open()
 		return
 	if hud.settings.visible:
+		return
+	if pad != null and pad.pressed and pad.button_index == JOY_BUTTON_START:
+		if not back():
+			hud.pad_menu = not hud.pad_menu
 		return
 	if event is InputEventMouseButton:
 		get_viewport().gui_release_focus()  # done typing

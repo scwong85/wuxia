@@ -26,6 +26,8 @@ func _ready() -> void:
 	for at: int in range(1, Mastery.TOP + 1):
 		var point: Button = _spot(place_of(at), Vector2(64, STEP - 2.0))
 		point.name = "Point%d" % at
+		if at == chosen:
+			point.set_meta("first", true)
 		point.pressed.connect(func() -> void: touched.emit(at), CONNECT_DEFERRED)
 	for at: int in forks:
 		for pick: int in 2:

@@ -13,6 +13,7 @@ func _init(size_wanted: Vector2 = Vector2(980, 600)) -> void:
 	visible = false
 	add_to_group("screens")
 	add_to_group("over")
+	add_to_group("menus")
 
 
 ## Empties the sheet. What is added afterwards scrolls when it is too long.
@@ -23,6 +24,7 @@ func clear() -> VBoxContainer:
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.custom_minimum_size = _size
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
 	add_child(scroll)
 	rows = VBoxContainer.new()
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -99,16 +101,6 @@ static func bar(parent: Node, share: float, ink: Color = PaperTheme.SEAL) -> voi
 	empty.bg_color = Color(PaperTheme.INK, 0.15)
 	made.add_theme_stylebox_override("background", empty)
 	parent.add_child(made)
-
-
-## Puts the controller on the first button.
-func focus_first() -> void:
-	if not Settings.on_pad:
-		return
-	for one: Node in find_children("*", "Button", true, false):
-		if not (one as Button).disabled:
-			(one as Button).grab_focus()
-			return
 
 
 static func grade_ink(item: Dictionary) -> Color:

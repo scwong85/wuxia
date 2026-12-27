@@ -33,6 +33,7 @@ signal view_changed  ## detail, text size, or how touch works
 
 var on_pad: bool = false
 var on_touch: bool = false
+var in_menu: bool = false  ## the controller moves through a panel and not the hero; written by PadFocus
 var keys: Dictionary[String, int] = {}
 var pad: Dictionary[String, int] = {}
 ## What the fingers do, written by TouchControls.
@@ -48,6 +49,11 @@ func _ready() -> void:
 	_kept.load(FILE)
 	for way: Array in [["left", JOY_AXIS_LEFT_X, -1.0], ["right", JOY_AXIS_LEFT_X, 1.0], ["up", JOY_AXIS_LEFT_Y, -1.0], ["down", JOY_AXIS_LEFT_Y, 1.0]]:
 		InputMap.add_action(way[0], 0.25)
+	for press: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
+		var button: InputEventJoypadButton = InputEventJoypadButton.new()
+		button.button_index = press[1]
+		button.device = -1
+		InputMap.action_add_event(press[0], button)
 	load_controls()
 	on_touch = kept("touch", "auto") == "on" or kept("touch", "auto") == "auto" and is_phone()
 	apply()
@@ -62,6 +68,18 @@ static func is_phone() -> bool:
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch and kept("touch", "auto") != "off":
 		_use(false, true)
+		return
+	# Here and not in action_of, because open screens keep their presses to themselves.
+	var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
+	if event is InputEventJoypadButton and event.is_pressed() or motion != null and absf(motion.axis_value) > 0.5:
+		_use(true)
+	elif on_pad and event.is_pressed() and event.device != InputEvent.DEVICE_ID_EMULATION and (event is InputEventKey or event is InputEventMouseButton):
+		_use(false)
+	if motion != null and motion.axis_value < 0.2:
+		if motion.axis == JOY_AXIS_TRIGGER_LEFT:
+			_triggers.x = motion.axis_value
+		elif motion.axis == JOY_AXIS_TRIGGER_RIGHT:
+			_triggers.y = motion.axis_value
 
 
 ## Somebody plays with something else now, and the labels on the screen follow.
@@ -122,7 +140,7 @@ static func code_of(event: InputEvent) -> int:
 
 ## True while the button for 轻功 is down.
 func leap_held() -> bool:
-	if _is_typing():
+	if _is_typing() or in_menu:
 		return false
 	var code: int = keys["leap"]
 	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton)
@@ -130,7 +148,7 @@ func leap_held() -> bool:
 
 
 func stick() -> Vector2:
-	if _is_typing():
+	if _is_typing() or in_menu:
 		return Vector2.ZERO
 	return touch_stick if on_touch and touch_stick != Vector2.ZERO else Input.get_vector("left", "right", "up", "down")
 

@@ -164,6 +164,22 @@ func teacher_near() -> String:
 	return ""
 
 
+func start_means() -> String:
+	return "the hero's book"
+
+
+func leaving() -> String:
+	if record == null:
+		return ""
+	return "Your hero is saved. This run ends, but what you found and practised stays yours." if in_run() else "Your hero is saved."
+
+
+func put_away() -> void:
+	if record != null:
+		save()
+	super()
+
+
 func leave_hero() -> void:
 	save()
 	record = null

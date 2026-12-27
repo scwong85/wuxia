@@ -14,13 +14,15 @@ static func make(size: int = 19) -> Theme:
 			look.set_color(state, kind, INK)
 	for kind: String in ["Button", "OptionButton"]:
 		look.set_color("font_disabled_color", kind, Color(INK, 0.42))
-		for state: String in ["normal", "hover", "pressed", "focus"]:
+		for state: String in ["normal", "hover", "pressed"]:
 			look.set_stylebox(state, kind, card(0.95 if state == "hover" else 0.8))
+		look.set_stylebox("focus", kind, ring())
 		look.set_stylebox("disabled", kind, card(0.4))
-	for state: String in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
 		look.set_stylebox(state, "CheckButton", StyleBoxEmpty.new())
-	for state: String in ["normal", "focus"]:
-		look.set_stylebox(state, "LineEdit", card(1.0))
+	look.set_stylebox("normal", "LineEdit", card(1.0))
+	for kind: String in ["CheckButton", "LineEdit", "HSlider"]:
+		look.set_stylebox("focus", kind, ring())
 	look.set_color("caret_color", "LineEdit", INK)
 	look.set_color("font_placeholder_color", "LineEdit", Color(INK, 0.45))
 	look.set_stylebox("panel", "PanelContainer", card(0.85))
@@ -40,9 +42,20 @@ static func card(solid: float) -> StyleBoxFlat:
 	return made
 
 
+## Around what the controller is on.
+static func ring() -> StyleBoxFlat:
+	var made: StyleBoxFlat = StyleBoxFlat.new()
+	made.draw_center = false
+	made.border_color = Color(0.10, 0.36, 0.38)
+	made.set_border_width_all(3)
+	made.set_corner_radius_all(8)
+	made.set_expand_margin_all(3)
+	return made
+
+
 ## The one button that matters most: red like a seal.
 static func stand_out(one: Button) -> void:
-	for state: String in ["normal", "hover", "pressed", "focus"]:
+	for state: String in ["normal", "hover", "pressed"]:
 		var look: StyleBoxFlat = card(1.0)
 		look.bg_color = SEAL.lightened(0.12 if state == "hover" else 0.0)
 		one.add_theme_stylebox_override(state, look)

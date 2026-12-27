@@ -16,6 +16,7 @@ var _points: Dictionary[String, int] = {}
 func _init(arena: Stage) -> void:
 	_arena = arena
 	visible = false
+	add_to_group("menus")
 
 
 func _ready() -> void:
@@ -77,7 +78,14 @@ func _fit() -> void:
 	reset_size.call_deferred()
 
 
+func cancel() -> void:
+	visible = false
+
+
+## Only while it can be seen: a hero on a journey may carry one weapon, and none of this is for them.
 func _refresh() -> void:
+	if not visible:
+		return
 	for old: Node in _pages.get_children():
 		_pages.remove_child(old)
 		old.queue_free()
@@ -91,7 +99,7 @@ func _refresh() -> void:
 			hero.build.inner_way = i - 1
 			_relearn())
 	var styles: Array = Array(StyleData.player_styles())
-	for place: int in 2:
+	for place: int in hero.styles.size():
 		_choice("Weapon %d" % (place + 1), styles.map(func(id: String) -> String:
 			return "%s  %s" % [StyleData.load_style(id)["name"], StyleData.load_style(id)["english"]]),
 			styles.find(hero.styles[place]["id"]), func(i: int) -> void:
@@ -194,6 +202,8 @@ func _choice(text: String, options: Array, chosen: int, pick: Callable) -> void:
 	for option: Variant in options:
 		list.add_item(str(option))
 	list.select(chosen)
+	if text == "内功":
+		list.set_meta("first", true)
 	# The list is rebuilt after a choice, so it has to finish its own signal first.
 	list.item_selected.connect(pick, CONNECT_DEFERRED)
 	row.add_child(list)
@@ -206,7 +216,8 @@ func _list_forms() -> void:
 		old.queue_free()
 	var tabs: HBoxContainer = HBoxContainer.new()
 	_list.add_child(tabs)
-	for place: int in 2:
+	_shown = mini(_shown, _arena.hero.styles.size() - 1)
+	for place: int in _arena.hero.styles.size():
 		var tab: Button = Button.new()
 		tab.text = _arena.hero.styles[place]["name"]
 		tab.focus_mode = Control.FOCUS_NONE
