@@ -13,15 +13,20 @@ echo no | "$tools/avdmanager" create avd --force --name check --package "$image"
 sed -i 's|architectures/x86_64=false|architectures/x86_64=true|; s|architectures/arm64-v8a=true|architectures/arm64-v8a=false|' export_presets.cfg
 cp export_presets.cfg /tmp/presets
 godot --headless --import > /dev/null 2>&1
-timeout 180 "$adb" wait-for-device
-for _ in $(seq 90); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
-"$adb" shell settings put secure immersive_mode_confirmations confirmed
 n=0
 for args in "scene=arena auto=1 detail=low" "scene=arena auto=1 detail=high" "scene=journey detail=low" "scene=journey detail=high"; do
 	n=$((n+1)); cp /tmp/presets export_presets.cfg
 	sed -i "/^architectures\/x86_64=true/a command_line/extra_args=\"-- $args\"" export_presets.cfg
 	tools/package.sh android > /dev/null 2>&1
-	"$adb" install -r build/android/wuxia-android.apk > /dev/null
+	mv build/android/wuxia-android.apk build/p/$n.apk
+done
+sleep 3; "$adb" start-server
+timeout 180 "$adb" wait-for-device
+for _ in $(seq 90); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+"$adb" shell settings put secure immersive_mode_confirmations confirmed
+n=0
+for args in "scene=arena auto=1 detail=low" "scene=arena auto=1 detail=high" "scene=journey detail=low" "scene=journey detail=high"; do
+	n=$((n+1)); "$adb" wait-for-device; "$adb" install -r build/p/$n.apk | tail -1
 	"$adb" logcat -c; "$adb" shell monkey -p io.github.scwong85.wuxia -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
 	for _ in $(seq 40); do "$adb" logcat -d -s godot > log.txt; grep -q ARENA_READY log.txt && break; sleep 2; done
 	sleep 8; "$adb" exec-out screencap -p > s.png; "$adb" logcat -d -s godot > log.txt
