@@ -8,7 +8,7 @@ const NONE: int = -1
 const INNER_TIER: int = 2  ## a 内功 has its one choice at this tier
 const PARTS: PackedStringArray = ["basic", "strong", "answer", "ultimate"]
 const EFFECTS: PackedStringArray = [
-	"moves", "damage", "posture", "knock", "reach", "around", "degrees", "count", "pierce", "again", "splash", "same", "alone", "crowd", "low",
+	"moves", "damage", "posture", "knock", "reach", "wide", "around", "degrees", "count", "pierce", "again", "splash", "same", "alone", "crowd", "low",
 	"focus", "bleed", "chill", "pull", "hold", "ready", "linger",
 ]
 
@@ -57,6 +57,10 @@ static func shape(plain: Dictionary, way: Dictionary) -> Dictionary:
 		made = {"type": "circle", "radius": float(plain.get("radius", plain.get("length", 2.5))) if plain["type"] == "arc" else float(plain["length"]) * 0.85, "ahead": 0.0}
 	if way.has("degrees") and made["type"] == "arc":
 		made["degrees"] = maxf(float(made["degrees"]), float(way["degrees"]))
+	if way.has("wide"):
+		var side: String = {"capsule": "radius", "line": "width"}.get(made["type"], "")
+		if side != "":
+			made[side] = float(made[side]) * float(way["wide"])
 	if made["type"] in ["throw", "spirits"]:
 		if way.has("count"):
 			made["count"] = float(made["count"]) + float(way["count"])

@@ -394,7 +394,7 @@ Decided while building:
 
 ### Milestone 11: growing in a style and a 内功
 
-**Status: built and tested in version 0.12.0, waits for your play test.** The design is in "Growth of styles and 内功" below.
+**Status: built in version 0.12.0 and played: the pace of the levels, the chart and the duel for level 10 are approved. 密雨 and 斜雨 looked alike; since 0.12.3 one drums on a single enemy and the other falls as a wide curtain.** The design is in "Growth of styles and 内功" below.
 
 - [x] Ten levels (重) in place of the bare four tiers; old saves keep exactly what they have
 - [x] Practice for fighting well, a reserve in place of lost practice, and faster growth once one art is mastered
@@ -707,7 +707,7 @@ One way is for duels, the other for crowds or movement, so neither is simply bet
 
 | At | For duels | For crowds |
 | --- | --- | --- |
-| 4: 强 | 密雨: more thrusts, all at one enemy | 斜雨: reaches further and passes on to those beside |
+| 4: 强 | 密雨: after the thrusts, five quick drops at one enemy | 斜雨: a wide curtain of rain that reaches further and passes on to those beside |
 | 7: 攻 | 滴水穿石: each blow at the same enemy is stronger than the last | 连雨: the fourth blow sweeps all around |
 | 10: 绝 | 倾盆: half as strong again on the strongest enemy, weaker on the others | 满城: the rain follows the hero for a few seconds |
 

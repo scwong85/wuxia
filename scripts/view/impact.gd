@@ -104,8 +104,28 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 		"spill":  # a blow passes on to the neighbours
 			marks.stain(at, wide, now, Color(ink, 0.6), InkMarks.Mark.RING)
 			marks.splash(at + Vector3(0, 0.9, 0), direction, now, ink, 0.8 * who.faint)
+		"again":  # one more blow at the same enemy: thin needles, all on one spot
+			if _rains(who):
+				rain.fall(at, 0.3, roundi(8 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint)
+			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.7 * who.faint)
+			marks.stain(at, 0.8 * who.faint, now, Color(ink, 0.8), InkMarks.Mark.RING)
+		"pass":  # the ink runs on from the target to a neighbour
+			for i: int in 4:
+				var step: Vector3 = at + direction * size * (i + 1) / 4.0
+				_later.append({"at": now + 0.035 * i, "do": func() -> void:
+					if _rains(who):
+						rain.fall(step, 0.4, roundi(6 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint)
+					marks.splash(step + Vector3(0, 0.9 if i == 3 else 0.4, 0), direction, now, ink, (0.9 if i == 3 else 0.35) * who.faint)})
+		"curtain":  # a thrust that has become a wide front
+			var side: Vector3 = direction.cross(Vector3.UP).normalized()
+			for i: int in 5:
+				var row: Vector3 = at + direction * size * (0.35 + 0.16 * i)
+				_later.append({"at": now + 0.05 + 0.04 * i, "do": func() -> void:
+					for across: float in [-1.1, -0.4, 0.4, 1.1]:
+						for spot: Vector3 in rain.fall(row + side * across, 0.35, roundi(4 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint):
+							marks.splash(spot + Vector3(0, 0.15, 0), direction, now, ink, 0.25 * who.faint)})
 		"fall":  # what goes on after an ultimate
-			var kind: String = "rain" if who.style()["id"] in ["tingyu", "duanjiang", "talang"] else "flakes"
+			var kind: String = "rain" if _rains(who) or who.style()["id"] in ["duanjiang", "talang"] else "flakes"
 			var drops: int = roundi((26.0 if Settings.low_detail() else 44.0) * lerpf(0.4, 1.0, who.faint))
 			for spot: Vector3 in rain.fall(at, size, drops, now, who.tint, who.faint, kind):
 				marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(ink, 0.8), 0.25 * who.faint)
@@ -176,6 +196,11 @@ func _on_swung(who: Fighter, move: Dictionary) -> void:
 			sound.play("body_heavy", 1.0 + _quiet(who), 0.8)
 			if who == watched:
 				camera.kick(Vector3.DOWN, 0.9)})
+
+
+## Needles suit the sword of rain and what flies.
+static func _rains(who: Fighter) -> bool:
+	return who.style()["id"] in ["tingyu", "liuying", "qiansi"]
 
 
 ## What only a high tier brings: rain over the field, and a character under it all.
