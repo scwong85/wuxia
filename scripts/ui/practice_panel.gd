@@ -9,6 +9,8 @@ var _pages: VBoxContainer
 var _list: VBoxContainer
 var _shown: int = 0  ## the weapon whose forms are listed
 var _about: Label
+var _level: int = 1
+var _points: Dictionary[String, int] = {}
 
 
 func _init(arena: Stage) -> void:
@@ -94,6 +96,14 @@ func _refresh() -> void:
 				_refresh())
 		var id: String = hero.styles[place]["id"]
 		_choice("", Array(Build.TIERS), hero.build.tier_of(id), func(i: int) -> void: train(id, i))
+	var levels: Array = [1, 10, 20, 30]
+	_choice("Level", levels, levels.find(_level), func(i: int) -> void: grow(levels[i], _points))
+	var steps: Array = [0, 10, 20, 30, 40]
+	for id: String in Attributes.ids():
+		_choice(StyleData.attributes()[id]["name"], steps, steps.find(_points.get(id, 0)), func(i: int) -> void:
+			var next: Dictionary[String, int] = _points.duplicate()
+			next[id] = steps[i]
+			grow(_level, next))
 	var free: CheckButton = CheckButton.new()
 	free.text = "No waiting for 强 and 绝"
 	free.focus_mode = Control.FOCUS_NONE
@@ -123,9 +133,21 @@ func change(inner: String, tier: int) -> void:
 	build.inner = inner
 	build.inner_tier = tier
 	build.style_tiers = _arena.hero.build.style_tiers
+	build.extra = _arena.hero.build.extra
 	if tier == Build.TOP and inner != "":
 		build.mastered = [inner]
 	_arena.hero.learn(build)
+	_arena.present()
+	_refresh()
+
+
+## Another level and other attributes, as many as you like.
+func grow(level: int, points: Dictionary[String, int]) -> void:
+	_level = level
+	_points = points
+	var build: Build = _arena.hero.build
+	build.extra = Attributes.gives(level, points)
+	_arena.hero.learn(build, Attributes.life(build.extra))
 	_arena.present()
 	_refresh()
 
@@ -146,8 +168,8 @@ func _choice(text: String, options: Array, chosen: int, pick: Callable) -> void:
 	var list: OptionButton = OptionButton.new()
 	list.focus_mode = Control.FOCUS_NONE
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for option: String in options:
-		list.add_item(option)
+	for option: Variant in options:
+		list.add_item(str(option))
 	list.select(chosen)
 	# The list is rebuilt after a choice, so it has to finish its own signal first.
 	list.item_selected.connect(pick, CONNECT_DEFERRED)

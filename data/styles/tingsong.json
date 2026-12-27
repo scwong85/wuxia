@@ -526,5 +526,6 @@
 				{ "tier": 3, "move": "tingsong.great2" }
 			]
 		}
-	}
+	},
+	"outer": 0.5
 }

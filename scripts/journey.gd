@@ -109,7 +109,9 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	hero.visible = true
 	wear_record()
 	hero.rise()
-	hero.qi = Fighter.QI
+	hero.qi = hero.most_qi
+	if record.points_left() > 0:
+		hud.toast("属性: %d points to spend, in your book." % record.points_left(), PaperTheme.SEAL, 6.0)
 	if place == 0 and shared.keeps():
 		shared.travel({})
 
@@ -539,7 +541,7 @@ func _offer_rest() -> void:
 	choice.offer("茶亭", "There is time for one thing.", [
 		{"title": "Rest", "lines": PackedStringArray(["Health and 真气 return in full."]), "take": func() -> void:
 			hero.health = hero.most_health
-			hero.qi = Fighter.QI
+			hero.qi = hero.most_qi
 			_taken("Rested.")},
 		{"title": "Practise", "lines": PackedStringArray(["Every art you use gains practice."]), "take": func() -> void:
 			for id: String in Array(record.hands) + [record.inner]:
@@ -572,7 +574,7 @@ func _on_felled(who: Fighter) -> void:
 	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (int(plan["tier"]) - 1))
 	_practise(hero.style()["id"], Mastery.KILL * 0.5)
 	if record.level() > before:
-		hud.toast("Level %d" % record.level(), PaperTheme.SEAL)
+		hud.toast("Level %d. 属性: %d points to spend, in your book." % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
 
 
@@ -718,6 +720,7 @@ func _bot_learns() -> void:
 	for id: String in Array(record.hands) + [record.inner]:
 		for way: String in record.ways_to_break(id):
 			record.break_through(id, way)
+	record.spread(Attributes.suggest(record.level(), record.hands))
 	wear_record()
 
 

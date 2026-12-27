@@ -6,7 +6,10 @@ const TIERS: PackedStringArray = ["初窥门径", "登堂入室", "炉火纯青"
 const TOP: int = 3
 const DAMAGE: PackedFloat32Array = [1.0, 1.07, 1.15, 1.25]
 const POSTURE: PackedFloat32Array = [1.0, 1.05, 1.1, 1.18]
-const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs"]
+const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs", "mostQi"]
+## No sum of 内功, level, attributes and equipment goes past these.
+const LIMITS: Dictionary[String, Vector2] = {"wait": Vector2(0.65, 9.0), "speed": Vector2(0.1, 1.2), "harm": Vector2(0.6, 9.0), "leapCost": Vector2(0.5, 9.0)}
+const MOST_PERFECT_MS: float = 35.0  ## more, or an ordinary dash (230 ms) would always be a perfect one
 const WIDTHS: PackedFloat32Array = [0.72, 0.95, 1.05, 1.2]  ## how thick each tier paints
 
 var inner: String = ""  ## the active 内功, or "" for none
@@ -31,13 +34,15 @@ func tier_of(style: String) -> int:
 ## Everything that multiplies `key`, such as "damage", "posture", "speed", "wait", "mostPosture" or "reach".
 func factor(key: String) -> float:
 	var own: float = float(about().get("modify", {}).get(key, 1.0)) if inner != "" else 1.0
-	return own * maxf(1.0 + _added(key), 0.1)
+	var all: float = own * maxf(1.0 + _added(key), 0.1)
+	return clampf(all, LIMITS[key].x, LIMITS[key].y) if LIMITS.has(key) else all
 
 
 ## Everything that adds to `key`, for the names in PLAIN.
 func plus(key: String) -> float:
 	var own: float = float(about().get("modify", {}).get(key, 0.0)) if inner != "" else 0.0
-	return own + _added(key)
+	var all: float = own + _added(key)
+	return minf(all, MOST_PERFECT_MS) if key == "perfectMs" else all
 
 
 func _added(key: String) -> float:
@@ -56,10 +61,20 @@ func rule() -> Dictionary:
 func power(style: String, part: String = "") -> Power:
 	var made: Power = Power.new()
 	var tier: int = tier_of(style)
-	made.damage = DAMAGE[tier] * factor("damage") * (1.0 + extra.get(part + ".damage", 0.0))
+	made.damage = DAMAGE[tier] * factor("damage") * _schooled(style) * (1.0 + extra.get(part + ".damage", 0.0))
 	made.posture = POSTURE[tier] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
 	made.knock = factor("knockback")
 	return made
+
+
+## What the attributes add for a style, by its shares of 外功 and 内劲. All shares of a hero add up, so this comes on top
+## of "damage" as if it stood in the same sum.
+func _schooled(style: String) -> float:
+	if style == "" or not extra.has("outer.force") and not extra.has("outer.agility") and not extra.has("inner"):
+		return 1.0
+	var share: Vector2 = StyleData.shares(style)
+	var more: float = share.x * extra.get("outer." + StyleData.drives(style), 0.0) + share.y * extra.get("inner", 0.0)
+	return 1.0 + more / (1.0 + _added("damage"))
 
 
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.

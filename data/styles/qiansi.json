@@ -545,5 +545,6 @@
 				{ "tier": 3, "move": "qiansi.great2" }
 			]
 		}
-	}
+	},
+	"outer": 0.3
 }

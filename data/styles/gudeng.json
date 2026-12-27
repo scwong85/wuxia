@@ -495,5 +495,6 @@
 				{ "tier": 3, "move": "gudeng.great2" }
 			]
 		}
-	}
+	},
+	"outer": 0.4
 }

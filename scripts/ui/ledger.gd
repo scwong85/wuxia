@@ -2,9 +2,10 @@ class_name Ledger
 extends Screen
 ## The hero's own book: arts, equipment, schools, journeys and the save.
 
-const TABS: Dictionary[String, String] = {"way": "出行 Journey", "arts": "武学 Arts", "gear": "行囊 Equipment", "schools": "门派 Schools", "save": "存档 Save"}
+const TABS: Dictionary[String, String] = {"way": "出行 Journey", "self": "属性 Attributes", "arts": "武学 Arts", "gear": "行囊 Equipment", "schools": "门派 Schools", "save": "存档 Save"}
 
 var tab: String = "way"
+var _draft: Dictionary[String, int] = {}  ## the points on the page, before they are confirmed
 var _game: Journey
 
 
@@ -15,6 +16,8 @@ func _init(game: Journey) -> void:
 
 func open(which: String = tab) -> void:
 	tab = which
+	if _game.record != null:
+		_draft = _game.record.points.duplicate()
 	visible = true
 	refresh()
 
@@ -28,7 +31,11 @@ func refresh() -> void:
 	clear()
 	var top: HBoxContainer = row(rows, 8)
 	for id: String in TABS:
-		button(top, TABS[id], open.bind(id)).modulate.a = 1.0 if id == tab else 0.55
+		var here: Button = button(top, TABS[id], open.bind(id))
+		here.modulate.a = 1.0 if id == tab else 0.55
+		if id == "self" and _game.record != null and _game.record.points_left() > 0:
+			here.text += " •"
+			here.modulate.a = 1.0
 	var space: Control = Control.new()
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(space)
@@ -42,6 +49,8 @@ func refresh() -> void:
 	match tab:
 		"way":
 			_way(hero)
+		"self":
+			_attributes(hero)
 		"arts":
 			_arts(hero)
 		"gear":
@@ -106,6 +115,82 @@ static func _tier_button(parent: Node, tier: int, won: int, action: Callable, op
 	go.custom_minimum_size = Vector2(76, 48)
 	if tier == won + 1 and open_now:
 		PaperTheme.stand_out(go)
+
+
+# --- Attributes
+
+func _attributes(hero: HeroRecord) -> void:
+	var left: int = Attributes.earned(hero.level()) - Attributes.spent(_draft)
+	var free: bool = _game.may_change()
+	var top: HBoxContainer = row(rows, 8)
+	words(top, "%d points to spend. Every level brings %d; one attribute takes at most %d." % [left, Attributes.EACH_LEVEL, Attributes.MOST], 19, 1.0, PaperTheme.SEAL if left > 0 else PaperTheme.INK)
+	button(top, "Suggested", func() -> void:
+		_draft = Attributes.suggest(hero.level(), hero.hands)
+		refresh(), free and hero.level() > 1)
+	button(top, "All back", func() -> void:
+		_draft = {}
+		refresh(), free and not _draft.is_empty())
+	var keep: Button = button(top, "Confirm", func() -> void:
+		hero.spread(_draft)
+		_changed(), free and not _same(_draft, hero.points))
+	if not keep.disabled:
+		PaperTheme.stand_out(keep)
+	if not free:
+		words(rows, "Not in the middle of a fight.", 18, 0.75)
+	var both: HBoxContainer = row(rows, 18)
+	var list: VBoxContainer = VBoxContainer.new()
+	list.custom_minimum_size.x = 590
+	list.add_theme_constant_override("separation", 6)
+	both.add_child(list)
+	for id: String in Attributes.ids():
+		_attribute(list, id, left, free)
+	_compare(both, hero)
+
+
+func _attribute(list: Node, id: String, left: int, free: bool) -> void:
+	var about: Dictionary = StyleData.attributes()[id]
+	var line: HBoxContainer = row(slip(list, 0.7), 6)
+	var texts: VBoxContainer = VBoxContainer.new()
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.add_theme_constant_override("separation", 0)
+	line.add_child(texts)
+	words(texts, "%s  %s" % [about["name"], about["english"]], 21)
+	words(texts, about["about"], 16, 0.75)
+	var now: int = _draft.get(id, 0)
+	for step: int in [-5, -1, 0, 1, 5]:
+		if step == 0:
+			var number: Label = words(line, str(now), 25)
+			number.custom_minimum_size.x = 38
+			number.size_flags_horizontal = Control.SIZE_FILL
+			number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			continue
+		var by: int = maxi(step, -now) if step < 0 else mini(step, mini(left, Attributes.MOST - now))
+		button(line, "%+d" % step, func() -> void:
+			_draft[id] = now + by
+			if _draft[id] == 0:
+				_draft.erase(id)
+			refresh(), free and by != 0).custom_minimum_size.x = 48
+
+
+## What the hero can do now, and what the points on the page would make of it.
+func _compare(parent: Node, hero: HeroRecord) -> void:
+	var kept: Dictionary[String, int] = hero.points
+	var before: Array[Array] = Attributes.sheet(hero.build(), hero.hands)
+	hero.points = _draft
+	var after: Array[Array] = Attributes.sheet(hero.build(), hero.hands)
+	hero.points = kept
+	var card: VBoxContainer = slip(parent, 0.5)
+	for i: int in before.size():
+		var line: HBoxContainer = row(card, 6)
+		words(line, before[i][0], 17, 0.8)
+		var other: bool = before[i][1] != after[i][1]
+		var value: Label = words(line, ("%d → %d%s" % [before[i][1], after[i][1], after[i][2]]) if other else "%d%s" % [before[i][1], before[i][2]], 17, 1.0, PaperTheme.SEAL if other else PaperTheme.INK)
+		value.autowrap_mode = TextServer.AUTOWRAP_OFF
+		value.size_flags_horizontal = Control.SIZE_FILL
+
+
+static func _same(one: Dictionary, other: Dictionary) -> bool:
+	return Attributes.ids().all(func(id: String) -> bool: return int(one.get(id, 0)) == int(other.get(id, 0)))
 
 
 # --- Arts

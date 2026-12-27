@@ -149,6 +149,21 @@ static func inners(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
+static func attributes(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for id: String in data:
+		var one: Dictionary = _object(data[id])
+		for field: String in ["name", "english", "about"]:
+			if not one.get(field) is String:
+				say.call("%s.%s" % [id, field], "must be a text")
+		var gives: Dictionary = _object(one.get("gives"))
+		if gives.is_empty():
+			say.call(id + ".gives", "is missing")
+		_numbers(id + ".gives.", gives, PackedStringArray(gives.keys()), say)
+	return found
+
+
 static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: Callable) -> void:
 	var before: int = 0
 	for field: String in NUMBERS:

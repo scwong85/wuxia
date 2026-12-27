@@ -49,7 +49,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	hero.position = start_place()
 	hero.rise()
 	hero.kit.reset()
-	hero.qi = Fighter.QI
+	hero.qi = hero.most_qi
 	hud.announce(about["name"], about["english"])
 
 

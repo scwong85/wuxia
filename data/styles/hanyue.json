@@ -552,5 +552,6 @@
 				{ "tier": 3, "move": "hanyue.great2" }
 			]
 		}
-	}
+	},
+	"outer": 0.8
 }

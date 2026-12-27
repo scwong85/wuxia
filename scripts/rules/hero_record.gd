@@ -4,7 +4,6 @@ extends RefCounted
 
 const VERSION: int = 1
 const TOP_LEVEL: int = 30
-const LIFE: float = 200.0
 const STOLEN: float = 0.5  ## share of practice that counts for a style without a teacher
 const PAGES_TO_LEARN: int = 3
 const BREAK_STANDING: PackedInt32Array = [60, 140, 260]  ## what a teacher asks for each breakthrough
@@ -14,7 +13,9 @@ const LESSONS: PackedFloat32Array = [30.0, 60.0, 110.0]  ## the practice that a 
 
 var name: String = ""
 var look: int = 0
-var xp: float = 0.0
+var xp: float = 0.0:  ## in tenths, as it is saved, so that nobody comes back a level lower
+	set(value):
+		xp = snappedf(value, 0.1)
 var silver: int = 0
 var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
 var inners: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
@@ -26,6 +27,7 @@ var pages: Dictionary[String, int] = {}  ## style or 内功 -> 秘籍 pages
 var schools: Dictionary[String, Dictionary] = {}  ## id -> {member, standing, trials: won and not used yet}
 var runs: Dictionary[String, int] = {}  ## dungeon -> highest tier won
 var count: int = 0  ## runs begun
+var points: Dictionary[String, int] = {}  ## attribute -> points spent
 
 
 static func school_of(art: String) -> String:
@@ -48,7 +50,7 @@ static func begin(new_name: String, new_look: int, school: String) -> HeroRecord
 # --- Level
 
 static func xp_for(level_wanted: int) -> float:
-	return 40.0 * pow(level_wanted - 1, 1.65)
+	return snappedf(40.0 * pow(level_wanted - 1, 1.65), 0.1)
 
 
 func level() -> int:
@@ -75,8 +77,7 @@ func build() -> Build:
 	for id: String in inners:
 		if tier(id) >= Build.TOP:
 			made.mastered.append(id)
-	made.extra["damage"] = 0.02 * (level() - 1)
-	made.extra["qiGain"] = 0.01 * (level() - 1)
+	made.extra = Attributes.gives(level(), points)
 	for slot: String in worn:
 		var more: Dictionary[String, float] = Loot.extra(worn[slot])
 		for key: String in more:
@@ -85,7 +86,21 @@ func build() -> Build:
 
 
 func life() -> float:
-	return LIFE * (1.0 + 0.035 * (level() - 1)) * (1.0 + build().extra.get("life", 0.0))
+	return Attributes.life(build().extra)
+
+
+## Attribute points that wait to be spent.
+func points_left() -> int:
+	return Attributes.earned(level()) - Attributes.spent(points)
+
+
+## Takes on a new spread of points. False when it costs more than there is.
+func spread(wanted: Dictionary) -> bool:
+	var clean: Dictionary[String, int] = Attributes.tidy(wanted, level())
+	if Attributes.spent(clean) != Attributes.spent(wanted):
+		return false
+	points = clean
+	return true
 
 
 # --- Arts
@@ -303,9 +318,9 @@ func buy_page(id: String) -> bool:
 # --- Saving
 
 func to_data() -> Dictionary:
-	return {"version": VERSION, "name": name, "look": look, "xp": snappedf(xp, 0.1), "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
+	return {"version": VERSION, "name": name, "look": look, "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
 		"hands": Array(hands), "inner": inner, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
-		"runs": runs.duplicate(), "count": count}
+		"runs": runs.duplicate(), "count": count, "points": points.duplicate()}
 
 
 ## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
@@ -351,6 +366,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 			made.schools[id] = {"member": one.get("member") is bool and one["member"] and made.rival_in_the_way(id) == "", "standing": clampi(int(Loot._number(one.get("standing"))), 0, 99999), "trials": clampi(int(Loot._number(one.get("trials"))), 0, 5)}
 	for id: String in _table(raw.get("runs")):
 		made.runs[id] = clampi(int(Loot._number(raw["runs"][id])), 0, 5)
+	made.points = Attributes.tidy(_table(raw.get("points")), made.level())
 	return made
 
 

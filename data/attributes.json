@@ -1,0 +1,32 @@
+{
+	"force": {
+		"name": "力道",
+		"english": "Force",
+		"about": "The weight behind a blow: sabres, long weapons and fists.",
+		"gives": { "outer.force": 0.01, "posture": 0.008 }
+	},
+	"agility": {
+		"name": "身法",
+		"english": "Agility",
+		"about": "Quick hands and feet: swords, short and hidden weapons.",
+		"gives": { "outer.agility": 0.01, "perfectMs": 0.75, "speed": 0.002, "leapCost": -0.007 }
+	},
+	"body": {
+		"name": "根骨",
+		"english": "Constitution",
+		"about": "A body that stands firm.",
+		"gives": { "life": 0.015, "mostPosture": 0.01, "harm": -0.003 }
+	},
+	"breath": {
+		"name": "内息",
+		"english": "Breath",
+		"about": "Inner force, and 真气 for longer 轻功.",
+		"gives": { "inner": 0.01, "mostQi": 1, "qiGain": 0.01 }
+	},
+	"insight": {
+		"name": "悟性",
+		"english": "Insight",
+		"about": "强 and 绝 return sooner, and 绝 strikes harder.",
+		"gives": { "wait": -0.004, "ultimate.damage": 0.008 }
+	}
+}

@@ -42,6 +42,32 @@ func test_home_comes_first() -> void:
 	assert_eq(game.hero.slot, 0)
 
 
+func test_points_are_spent_in_the_book() -> void:
+	game.record.xp = HeroRecord.xp_for(10)
+	game.wear_record()
+	game.ledger.open("self")
+	var press: Callable = func(text: String) -> void:
+		for one: Button in game.ledger.find_children("*", "Button", true, false):
+			if one.text == text and not one.disabled:
+				one.pressed.emit()
+				await wait_process_frames(2)
+				return
+		fail_test("no button %s" % text)
+	await press.call("+5")
+	assert_eq(game.record.points_left(), 18, "nothing counts before it is confirmed")
+	await press.call("Confirm")
+	assert_eq(game.record.points_left(), 13)
+	await press.call("Suggested")
+	await press.call("Confirm")
+	assert_eq(game.record.points_left(), 0)
+	assert_almost_eq(game.hero.most_health, game.record.life(), 0.01)
+	assert_gt(game.hero.most_qi, 100.0)
+	await press.call("All back")
+	await press.call("Confirm")
+	assert_eq(game.record.points_left(), 18)
+	assert_eq(game.hero.most_qi, 100.0)
+
+
 func test_a_whole_run() -> void:
 	game.set_out("bamboo", 1, 7)
 	assert_eq(game.foes.size() > 3, true)

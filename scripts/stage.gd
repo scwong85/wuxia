@@ -221,7 +221,11 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	build.inner_tier = clampi(int(options.get("inner_tier", options.get("tier", "0"))), 0, Build.TOP)
 	for id: String in StyleData.player_styles():
 		build.style_tiers[id] = clampi(int(options.get("tier", "0")), 0, Build.TOP)
-	hero.learn(build)
+	var points: Dictionary = {}
+	for id: String in Attributes.ids():
+		points[id] = float(options.get(id, "0"))
+	build.extra = Attributes.gives(int(options.get("level", "1")), Attributes.tidy(points, 99))
+	hero.learn(build, Attributes.life(build.extra))
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")
 		if StyleData.player_styles().has(wanted):

@@ -7,7 +7,9 @@
 		"parryClip": "sword_parry",
 		"parry": { "posture": 26, "effect": "none" },
 		"parryText": "Answers with an instant thrust",
-		"sound": "blade"
+		"sound": "blade",
+		"outer": 0.5,
+		"grows": "agility"
 	},
 	"fist": {
 		"name": "拳脚",
@@ -17,7 +19,9 @@
 		"parryClip": "fist_parry",
 		"parry": { "posture": 26, "effect": "redirect" },
 		"parryText": "Redirects the attacker past you and opens a throw",
-		"sound": "fist"
+		"sound": "fist",
+		"outer": 0.6,
+		"grows": "force"
 	},
 	"sabre": {
 		"name": "刀",
@@ -27,7 +31,9 @@
 		"parryClip": "sabre_parry",
 		"parry": { "posture": 58, "effect": "none" },
 		"parryText": "Heavy posture damage",
-		"sound": "blade"
+		"sound": "blade",
+		"outer": 0.9,
+		"grows": "force"
 	},
 	"long": {
 		"name": "长兵器",
@@ -37,7 +43,9 @@
 		"parryClip": "spear_parry",
 		"parry": { "posture": 26, "effect": "none" },
 		"parryText": "Pushes back everyone in front",
-		"sound": "pole"
+		"sound": "pole",
+		"outer": 0.8,
+		"grows": "force"
 	},
 	"short": {
 		"name": "短兵器",
@@ -47,7 +55,9 @@
 		"parryClip": "dagger_parry",
 		"parry": { "posture": 26, "effect": "behind" },
 		"parryText": "Slips behind the attacker",
-		"sound": "blade"
+		"sound": "blade",
+		"outer": 0.8,
+		"grows": "agility"
 	},
 	"hidden": {
 		"name": "暗器",
@@ -57,6 +67,8 @@
 		"parryClip": "knife_parry",
 		"parry": { "posture": 22, "effect": "pin" },
 		"parryText": "Pins the attacker, and sends missiles back",
-		"sound": "needle"
+		"sound": "needle",
+		"outer": 0.6,
+		"grows": "agility"
 	}
 }

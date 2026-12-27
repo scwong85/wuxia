@@ -243,7 +243,7 @@ func _draw_bars() -> void:
 	_bar(Vector2(24, 24), Vector2(300, 14), hero.health / hero.most_health, PaperTheme.INK)
 	_bar(Vector2(24, 44), Vector2(220, 7), hero.posture.value / hero.posture.most, Color(0.80, 0.56, 0.20))
 	var breath: Color = Color(0.25, 0.47, 0.55) if _lack <= 0.0 or fmod(_lack, 0.2) < 0.1 else PaperTheme.SEAL
-	_bar(Vector2(24, 57), Vector2(260, 9), hero.qi / Fighter.QI, breath)
+	_bar(Vector2(24, 57), Vector2(260, 9), hero.qi / hero.most_qi, breath)
 	if hero.build.inner != "":
 		_seal(Vector2(352, 40), str(hero.build.about()["name"]).left(1), hero.build.inner_ink())
 		if hero.art.stored() > 0.0:

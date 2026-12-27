@@ -96,7 +96,7 @@ func test_level() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "beishuo")
 	hero.xp = HeroRecord.xp_for(10)
 	assert_eq(hero.level(), 10)
-	assert_gt(hero.life(), 250.0)
+	assert_almost_eq(hero.life(), 236.0, 0.01)
 
 
 func test_a_save_comes_back_the_same() -> void:

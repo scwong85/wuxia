@@ -6,6 +6,7 @@ const PATH: String = "res://data/styles/%s.json"
 static var problems: PackedStringArray = []
 static var _styles: Dictionary[String, Dictionary] = {}
 static var _weapons: Dictionary = {}
+static var _attributes: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
 static var _encounters: Dictionary = {}
@@ -80,6 +81,25 @@ static func gear() -> Dictionary:
 	if _gear.is_empty():
 		_gear = read("res://data/gear.json")
 	return _gear
+
+
+static func attributes() -> Dictionary:
+	if _attributes.is_empty():
+		_attributes = read("res://data/attributes.json")
+		problems.append_array(DataCheck.attributes("data/attributes.json", _attributes))
+	return _attributes
+
+
+## How the damage of a style is shared between 外功 (x) and 内劲 (y).
+static func shares(style: String) -> Vector2:
+	var about: Dictionary = load_style(style)
+	var outer: float = float(about.get("outer", family(about["family"]).get("outer", 1.0)))
+	return Vector2(outer, 1.0 - outer)
+
+
+## The attribute that makes its 外功 stronger.
+static func drives(style: String) -> String:
+	return family(load_style(style)["family"])["grows"]
 
 
 static func schools() -> Dictionary:

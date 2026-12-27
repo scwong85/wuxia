@@ -364,19 +364,19 @@ Decided while building:
 
 ### Milestone 10: attributes and two kinds of damage
 
-**Status: design written, waiting for review. Nothing is built yet.** The design is in "Progression" below. It comes before the world and more enemies, because the strength of enemies, equipment and areas depends on it. Each step can be played and merged by itself.
+**Status: step 1 is built and waits for your play test. Steps 2 to 4 are not built.** The design is in "Progression" below. It comes before the world and more enemies, because the strength of enemies, equipment and areas depends on it. Each step can be played and merged by itself.
 
 **Step 1: attributes**
 
-- [ ] `data/attributes.json` and `scripts/rules/attributes.gd`: five attributes, what a point gives, limits
-- [ ] Two points for each level, kept in the save; heroes from older versions get all their points at once
-- [ ] A page 属性 in the hero's book, made for a phone: spend, take back, and see what changes before confirming
-- [ ] Level and attributes can be set freely in the Training ground
+- [x] `data/attributes.json` and `scripts/rules/attributes.gd`: five attributes, what a point gives, limits
+- [x] Two points for each level, kept in the save; heroes from older versions get all their points at once
+- [x] A page 属性 in the hero's book, made for a phone: spend, take back, and see what changes before confirming
+- [x] Level and attributes can be set freely in the Training ground
 - **Done when:** two heroes of the same level and style feel different to play.
 
 **Step 2: 外功 and 内劲**
 
-- [ ] Every style says how its damage is shared and which attribute raises its 外功
+- [x] Every style says how its damage is shared and which attribute raises its 外功 (built with step 1, which needs it)
 - [ ] Enemies can resist one kind and be weak to the other, with a sign at their health bar
 - [ ] The two kinds travel with every hit in co-op
 - **Done when:** changing the weapon for an armoured enemy is clearly better, and staying with the wrong one is still possible.
@@ -637,7 +637,7 @@ What each layer decides, so that they do not do each other's work: **style** the
 
 ### Attributes
 
-*Design for milestone 10, not built yet. All numbers are first guesses.*
+*Milestone 10, step 1 is built. All numbers are first guesses.*
 
 A level gives two points, so a hero of level 30 has spent 58. One attribute takes at most 40, so everybody chooses at least two.
 
@@ -649,18 +649,18 @@ A level gives two points, so a hero of level 30 has spent 58. One attribute take
 | **内息** Breath | 内劲 +1%, most 真气 +1, 真气 recovery +1% | +40%, 100 → 140, +40% |
 | **悟性** Insight | Waits of 强 and 绝 −0.4%, damage of 绝 +0.8% | −16%, +32% |
 
-A level by itself gives damage +1% and health +2%, in place of today's +2%, +3.5% and 真气 recovery +1%. The rest now comes from points.
+A level by itself gives damage +1% and health +2%, in place of +2%, +3.5% and 真气 recovery +1% up to version 0.10. The rest now comes from points.
 
 **Rules**
 
 - **No luck in avoidance.** No attribute, 内功 or equipment gives a chance to dodge. 身法 makes the perfect dash easier, and the player still has to do it. For the same reason there are no random critical hits: 破, the answer and the finisher are the critical hits of this game.
 - **真气 stays only for 轻功.** 内息 lets a hero leap further and more often, and strengthens 内劲; no attack costs 真气.
 - **Shares add up, they do not multiply.** Level, attributes and equipment go into the same sum (`Build.extra`), so no lucky combination runs away.
-- **Limits for the whole hero,** whatever the source: perfect dash window 215 ms (an ordinary dash protects for 230 ms, and must stay different from a perfect one), waits −35%, attack speed +20%, damage taken −40%.
+- **Limits for the whole hero,** whatever the source: perfect dash window 215 ms (an ordinary dash protects for 230 ms, and must stay different from a perfect one), waits −35%, attack speed +20%, damage taken −40%, 轻功 cost −50%.
 - **Points can be taken back** in the village, free of charge while the game is being built. Later perhaps for silver.
 - **Nobody has to choose.** A button "Suggested" spends the points to suit the weapons in hand.
 
-Four heroes of level 30 without equipment, compared with today (damage ×1.58, health ×2.02 for everybody):
+Four heroes of level 30 without equipment, compared with version 0.10 (damage ×1.58, health ×2.02 for everybody):
 
 | Hero | Points | Damage | Health | Also |
 | --- | --- | --- | --- | --- |

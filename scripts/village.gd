@@ -30,7 +30,7 @@ func _again() -> void:
 	_banner.hide()
 	hero.position = start_place()
 	hero.rise()
-	hero.qi = Fighter.QI
+	hero.qi = hero.most_qi
 	running = -1.0
 	touches = 0
 	_next = 0

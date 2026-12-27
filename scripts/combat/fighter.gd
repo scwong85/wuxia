@@ -58,6 +58,7 @@ var art: InnerArt  ## the rule of the active 内功, only for the fighter this g
 var kit: Kit  ## what the six buttons of a hero do, or null for everybody else
 var shield: float = 0.0  ## seconds in which blows do half their harm
 var qi: float = QI
+var most_qi: float = QI
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
 var hold: Power.Hold = Power.Hold.NONE
@@ -129,6 +130,8 @@ func learn(next: Build, life: float = 0.0) -> void:
 		health = life * health / most_health
 		most_health = life
 	posture.most = 100.0 * build.factor("mostPosture")
+	most_qi = QI + build.plus("mostQi")
+	qi = minf(qi, most_qi)
 	if kit != null:
 		kit.pace = build.factor("wait")
 
@@ -312,7 +315,7 @@ func _pay(cost: float) -> bool:
 
 
 func gain_qi(amount: float) -> void:
-	qi = clampf(qi + amount * build.factor("qiGain"), 0.0, QI)
+	qi = clampf(qi + amount * build.factor("qiGain"), 0.0, most_qi)
 
 
 func _light() -> void:
@@ -961,7 +964,7 @@ func rise(share: float = 1.0) -> void:
 	_sinking = 0.0
 	_leaps = 0
 	_firm = position
-	qi = maxf(qi, QI * 0.5)
+	qi = maxf(qi, most_qi * 0.5)
 	buffer.clear()
 	_rest()
 	acted.emit("rise", "", 0.0)

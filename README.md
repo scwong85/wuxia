@@ -20,11 +20,11 @@ The browser version can be installed: press **Install** on the title screen (on 
 | Dash 闪; perfect just before a blow lands | Space | B |
 | Swap weapon 换 | Tab | RB |
 | 轻功: hold, aim, let go. Against a wall: run up it | Shift | A |
-| The hero's book: journeys, arts, equipment, schools, save | C | Start |
+| The hero's book: journeys, attributes, arts, equipment, schools, save | C | Start |
 | Tuning panel (training ground) | T | – |
 | Play together | P | – |
 | Settings: display, sound, controls, credits | O | Back |
-| Training screen: 内功, styles, their mastery and every attack | G | – |
+| Training screen: 内功, styles, their mastery, level, attributes and every attack | G | – |
 
 Keys and controller buttons can be changed in the settings. On a phone, buttons appear on the screen: a stick to run, 攻 attack, 强 strong attack, 绝 ultimate, 闪 dash, 换 swap, and 轻 to hold and draw towards where you want to land.
 
