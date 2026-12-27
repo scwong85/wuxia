@@ -3,6 +3,7 @@ extends Label
 ## Lets a controller use every panel: it keeps the focus inside the one on top, finds the place again when a panel builds
 ## itself anew, and gives B, LB, RB and the right stick their meaning. As a label it says which button does what.
 ## Panels are in the group "menus". They may have cancel() for B and turn(by) for LB and RB.
+## They may also have press_x(), press_y(), press_trigger(by) and hints(), which says what those do.
 ## Buttons with the meta "tab" are not where a panel begins; the one with the meta "first" is.
 
 const HOLD: float = 0.42  ## seconds until a held direction goes on by itself
@@ -16,6 +17,7 @@ var _texts: PackedStringArray = []  ## what stood on the buttons, to know a page
 var _text: String = ""  ## of the button that had the focus
 var _spot: Vector2
 var _held: float = 0.0
+var _pulled: Dictionary[int, bool] = {}  ## the triggers
 var _settling: int = 0  ## frames until a new page knows its size
 
 
@@ -86,12 +88,22 @@ func _input(event: InputEvent) -> void:
 						_panel.call("cancel")
 					elif _panel == _hud.corner_menu():
 						_hud.pad_menu = false
+				JOY_BUTTON_X:
+					if _panel.has_method("press_x"):
+						_panel.call("press_x")
+				JOY_BUTTON_Y:
+					if _panel.has_method("press_y"):
+						_panel.call("press_y")
 				JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER:
 					if _panel.has_method("turn"):
 						_texts.clear()
 						_panel.call("turn", 1 if press.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1)
 		get_viewport().set_input_as_handled()
 	elif motion != null and motion.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+		var down: bool = motion.axis_value > 0.6
+		if down and not _pulled.get(motion.axis, false) and _panel.has_method("press_trigger"):
+			_panel.call("press_trigger", 1 if motion.axis == JOY_AXIS_TRIGGER_RIGHT else -1)
+		_pulled[motion.axis] = down
 		get_viewport().set_input_as_handled()
 
 
@@ -208,8 +220,10 @@ func _say() -> void:
 		parts.append("B back")
 	if _panel.has_method("turn"):
 		parts.append("LB RB pages")
+	if _panel.has_method("hints"):
+		parts.append_array(_panel.call("hints"))
 	parts.append("right stick scrolls")
-	text = "   ·   ".join(parts)
+	text = "   ·   ".join(PackedStringArray(Array(parts).map(Words.say)))
 	reset_size()
 	var view: Vector2 = get_viewport_rect().size
 	position = Vector2((view.x - size.x) * 0.5, view.y - size.y - 6.0).floor()

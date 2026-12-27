@@ -74,6 +74,8 @@ var push: Vector3 = Vector3.ZERO
 var mine: bool = true  ## false when another game moves this fighter
 var rises: bool = true  ## gets up again without help
 var own_tint: Color = Color(0.36, 0.62, 0.50)  ## ink without a 内功
+var appearance: Dictionary = {}  ## see Appearance; empty for everybody who is not a hero
+var shown: Dictionary = {}
 var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
@@ -130,6 +132,8 @@ func learn(next: Build, life: float = 0.0) -> void:
 	if mine and kit != null and way_art == null:
 		way_art = WayArt.new(self)
 	tint = build.inner_ink() if build.inner != "" else own_tint
+	if not appearance.is_empty():
+		dress_up(appearance, shown)
 	if life > 0.0:
 		health = life * health / most_health
 		most_health = life
@@ -138,6 +142,13 @@ func learn(next: Build, life: float = 0.0) -> void:
 	qi = minf(qi, most_qi)
 	if kit != null:
 		kit.pace = build.factor("wait")
+
+
+## A look of one's own, and the equipment that can be seen on it. The sash has the colour of the 内功.
+func dress_up(new_look: Dictionary, equipment: Dictionary) -> void:
+	appearance = new_look
+	shown = equipment
+	dress(appearance, shown, tint)
 
 
 ## Changes a weapon slot.

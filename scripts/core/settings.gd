@@ -55,6 +55,8 @@ func _ready() -> void:
 		button.button_index = press[1]
 		button.device = -1
 		InputMap.action_add_event(press[0], button)
+	Words.use(_start.get("lang", kept("language", "zh")))
+	get_window().title = Words.say("Wuxia")
 	load_controls()
 	on_touch = kept("touch", "auto") == "on" or kept("touch", "auto") == "auto" and is_phone()
 	apply()
@@ -177,22 +179,31 @@ func _is_typing() -> bool:
 	return get_viewport().gui_get_focus_owner() is LineEdit
 
 
+## Changes the language of everything, at once.
+func speak(which: String) -> void:
+	keep("language", which)
+	Words.use(which)
+	get_window().title = Words.say("Wuxia")
+	view_changed.emit()
+
+
 ## What to press for an action, in words.
 func label(action: String) -> String:
 	if on_touch:
-		return TOUCH_LABELS.get(action, "")
-	return ("hold " if action == "leap" else "") + (pad_name(action) if on_pad else key_name(action))
+		return Words.say(TOUCH_LABELS.get(action, ""))
+	var button: String = pad_name(action) if on_pad else key_name(action)
+	return Words.say("hold %s") % button if action == "leap" else button
 
 
 func key_name(action: String) -> String:
 	var code: int = keys.get(action, 0)
 	if code < 0:
-		return {-MOUSE_BUTTON_LEFT: "click", -MOUSE_BUTTON_RIGHT: "right click", -MOUSE_BUTTON_MIDDLE: "middle click"}.get(code, "mouse %d" % -code)
+		return Words.say({-MOUSE_BUTTON_LEFT: "click", -MOUSE_BUTTON_RIGHT: "right click", -MOUSE_BUTTON_MIDDLE: "middle click"}.get(code, "")) if code >= -3 else Words.say("mouse %d") % -code
 	return OS.get_keycode_string(code as Key)
 
 
 func pad_name(action: String) -> String:
-	return "LT+RT" if action == "ultimate" else PAD_NAMES.get(pad.get(action, -1), "button %d" % pad.get(action, -1))
+	return "LT+RT" if action == "ultimate" else Words.say(PAD_NAMES[pad[action]]) if PAD_NAMES.has(pad.get(action, -1)) else Words.say("button %d") % pad.get(action, -1)
 
 
 # --- Changing the controls

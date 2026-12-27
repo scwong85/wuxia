@@ -3,7 +3,7 @@ class_name WayArt
 ## adds are the plain move "air.touch" with their strength in the Power, so friends need no more than that.
 
 const TOUCH: String = "air.touch"
-const PAUSE: float = 0.11
+const PAUSE: float = 0.08
 const ALONE: float = 4.0
 const CROWD: float = 5.0
 const LOW: float = 0.35
@@ -31,9 +31,15 @@ func form_started(form: FormClock) -> void:
 	var here: Dictionary = way(form.id)
 	if here.get("around", false):
 		who.show_art("sweep", who.position, who.facing(), minf(float(form.move["shape"].get("radius", 2.5)), 4.0))
+	if here.has("wide") and form.move["shape"].has("length"):
+		who.show_art("curtain", who.position, form_way(), minf(float(form.move["shape"]["length"]), 4.0))
 	if here.has("linger"):
 		var about: Dictionary = here["linger"]
 		_fields.append({"in": float(form.move["hitWindowsMs"][-1][0]) / 1000.0, "left": float(about["seconds"]), "at": who.position, "about": about, "way": here})
+
+
+func form_way() -> Vector3:
+	return who.heading() if who.heading().length() > 0.05 else who.facing()
 
 
 ## A hit is about to land. `power` may still be changed.
@@ -87,6 +93,8 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 			who.show_art("spill", target.position, hit["direction"], float(here["splash"]["radius"]) * 0.8)
 		for foe: Fighter in others:
 			if foe != target:
+				var over: Vector3 = foe.position - target.position
+				who.show_art("pass", target.position, over.normalized() if over.length() > 0.05 else who.facing(), minf(over.length(), 4.0))
 				_touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]))
 
 
@@ -96,7 +104,7 @@ func tick(delta: float) -> void:
 		if one["in"] <= 0.0:
 			_coming.erase(one)
 			if is_instance_valid(one["target"]) and one["target"].alive():
-				who.show_art("echo", one["target"].position, one["way"], 0.9)
+				who.show_art("again", one["target"].position, one["way"], 1.0)
 				_touch(one["target"], one["way"], one["strength"])
 	for field: Dictionary in _fields.duplicate():
 		field["in"] -= delta

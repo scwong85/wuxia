@@ -45,7 +45,7 @@ func test_home_comes_first() -> void:
 func test_points_are_spent_in_the_book() -> void:
 	game.record.xp = HeroRecord.xp_for(10)
 	game.wear_record()
-	game.ledger.open("self")
+	game.ledger.open("points")
 	var press: Callable = func(text: String) -> void:
 		for one: Button in game.ledger.find_children("*", "Button", true, false):
 			if one.text == text and not one.disabled:
@@ -66,6 +66,56 @@ func test_points_are_spent_in_the_book() -> void:
 	await press.call("Confirm")
 	assert_eq(game.record.points_left(), 18)
 	assert_eq(game.hero.most_qi, 100.0)
+
+
+func test_the_bag() -> void:
+	for i: int in 14:
+		game.record.take(Loot.roll(game._rng, 1 + i % 5, 0.2))
+	var bag: BagPage = game.ledger.bag
+	game.ledger.open("gear")
+	assert_eq(bag._tiles.size(), game.record.gear.size() + game.record.worn.size())
+	bag.next_kind(1)
+	assert_eq(bag.kind, "weapon")
+	for item: Dictionary in bag._tiles.values():
+		assert_eq(Loot.slot_of(item), "weapon")
+	bag.kind = Loot.slot_of(game.record.gear[0])
+	game.ledger.refresh()
+	bag._choose(game.record.gear[0])
+	var wanted: Dictionary = game.record.gear[0]
+	bag.wear()
+	assert_true(is_same(game.record.worn[Loot.slot_of(wanted)], wanted))
+	bag.wear()
+	assert_false(game.record.worn.has(Loot.slot_of(wanted)), "a second time takes it off")
+	var had: int = game.record.gear.size()
+	bag.sell()
+	assert_eq(game.record.gear.size(), had - 1)
+	assert_gt(game.record.silver, 0)
+	game.ledger.close()
+
+
+func test_red_numbers_count_what_waits() -> void:
+	assert_eq(game.waiting(), 0)
+	game.record.xp = HeroRecord.xp_for(3)
+	assert_eq(game.waiting(), 4)
+	game.record.styles["tingyu"]["points"] = 120.0
+	game.record.pages["tingyu"] = 1
+	assert_eq(game.waiting(), 5, "a breakthrough waits as well")
+	game.ledger.open("self")
+	assert_eq(game.ledger.find_children("*", "Badge", true, false).filter(func(one: Badge) -> bool: return one.number > 0).size(), 0 if not game.ledger.visible else 2)
+	game.ledger.close()
+
+
+func test_another_art_is_taken_up() -> void:
+	game.record.learn("duanjiang")
+	game.record.learn("pozhen")
+	game.ledger.open("arts")
+	game.ledger.arts._place = 0
+	game.ledger.refresh()
+	game.ledger.arts._take(game.record, "pozhen")
+	assert_eq(game.record.hands[0], "pozhen")
+	assert_eq(game.hero.styles[0]["id"], "pozhen")
+	assert_eq(game.ledger.arts._place, -1)
+	game.ledger.close()
 
 
 func test_a_whole_run() -> void:
@@ -136,7 +186,9 @@ func test_every_page_of_the_book_opens() -> void:
 	for tab: String in Ledger.TABS:
 		game.ledger.open(tab)
 		assert_gt(game.ledger.find_children("*", "Button", true, false).size(), 5, tab)
+		assert_true(game.get_viewport().disable_3d, "the world behind the book is not drawn")
 	game.ledger.close()
+	assert_false(game.get_viewport().disable_3d)
 	game.title.show_heroes()
 	game.title._make(1)
 	assert_true(game.title.visible)
@@ -166,8 +218,8 @@ func test_the_masters_wait_at_home() -> void:
 	game.hero.position = game._teachers["zhenyue"].position + Vector3(1.4, 0, 0)
 	assert_eq(game.teacher_near(), "zhenyue")
 	game.ledger.open("schools")
-	game.ledger._ask_to_join("zhenyue")
-	game.ledger._ask_to_leave("qingyan")
+	game.ledger.school._ask_to_join("zhenyue")
+	game.ledger.school._ask_to_leave("qingyan")
 	game.ledger.close()
 
 
@@ -195,16 +247,16 @@ func test_a_master_at_home_says_where_to_fight_him() -> void:
 	var master: Person = game._teachers["qingyan"]
 	game.hero.position = master.position + Vector3(1.0, 0, 0)
 	_run(0.1)
-	assert_string_contains(game._set_out.text, "Challenge")
+	assert_string_contains(game._set_out.text, "挑战")
 	game.hero.press("light", game.now)
 	_run(1.0)
-	assert_string_contains(game.hud._news[1], "Challenge me")
+	assert_string_contains(game.hud._news[1], "要比试")
 	game._set_out.pressed.emit()
 	assert_eq(game.ledger.tab, "schools")
 	game.ledger.close()
 	game.hero.position = game._teachers["wudeng"].position + Vector3(1.0, 0, 0)
 	_run(0.1)
-	assert_string_contains(game._set_out.text, "Speak")
+	assert_string_contains(game._set_out.text, "拜访")
 
 
 func test_every_boss_can_be_seen_and_hit() -> void:
@@ -267,3 +319,36 @@ func test_somebody_on_a_roof_is_pointed_out() -> void:
 		game.hero.health = game.hero.most_health
 		_run(0.1)
 	assert_lt(foe.position.y, Encounter.HIGH, "and he comes down")
+
+
+func test_alone_the_settings_stop_the_fight() -> void:
+	game.set_out("bamboo", 1)
+	_run(0.5)
+	game.hud.settings.open("game")
+	var then: float = game.now
+	_run(1.0)
+	assert_eq(game.now, then, "nothing moves")
+	Party.members = {0: {}, 7: {}}
+	_run(0.2)
+	assert_gt(game.now, then, "friends do not wait")
+	Party.members = {}
+	game.hud.settings.close()
+	then = game.now
+	_run(0.2)
+	assert_gt(game.now, then)
+
+
+func test_drifting_mist_shows_its_afterimage() -> void:
+	game.set_out("bamboo", 1)
+	_run(0.3)
+	assert_eq(game.hero.build.inner, "liulan")
+	Events.swung.emit(game.hero, {})
+	var seen: Callable = func() -> int: return game.impact._shadows.filter(func(one: Afterimage) -> bool: return one.visible).size()
+	assert_eq(seen.call(), 0)
+	for i: int in 2:  # one blow that hit two enemies
+		game.hero.show_art("echo", game.hero.position + Vector3(0, 0, 1.5), Vector3(0, 0, 1), 0.7)
+	assert_eq(seen.call(), 1)
+	_run(0.2)
+	assert_gt(game.impact._shadows[0].position.distance_to(game.hero.position), 0.5, "beside the hero")
+	_run(Afterimage.LIFE)
+	assert_eq(seen.call(), 0)

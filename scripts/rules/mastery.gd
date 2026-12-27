@@ -38,7 +38,7 @@ static func tier(points: float, opened: int) -> int:
 
 
 static func name_of(at_level: int) -> String:
-	return "第%s重" % WORDS[at_level]
+	return Words.say("第%s重") % (WORDS[at_level] if Words.language == "zh" else str(at_level))
 
 
 ## True when only a breakthrough is missing.

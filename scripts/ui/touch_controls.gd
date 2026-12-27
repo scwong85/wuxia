@@ -174,7 +174,7 @@ func _draw() -> void:
 			continue
 		var there: float = 0.9
 		var ink: Color = PaperTheme.INK
-		var glyph: String = Settings.TOUCH_LABELS[id].right(1)
+		var glyph: String = Words.say(Settings.TOUCH_LABELS[id].right(1))
 		if id == "swap" and hero.styles.size() < 2:
 			there = 0.28
 		if id in ["strong", "ultimate"]:
@@ -191,7 +191,7 @@ func _draw() -> void:
 	if not _near.is_empty():
 		var at: Vector2 = pads["near"]["at"]
 		draw_style_box(PaperTheme.card(0.95), Rect2(at - Vector2(110, 28), Vector2(220, 56)))
-		draw_string(PaperTheme.font(), at + Vector2(-105, 8), _near["text"], HORIZONTAL_ALIGNMENT_CENTER, 210, 21, PaperTheme.INK)
+		draw_string(PaperTheme.font(), at + Vector2(-105, 8), Words.say(_near["text"]), HORIZONTAL_ALIGNMENT_CENTER, 210, 21, PaperTheme.INK)
 
 
 func _art(id: String, hero: Fighter) -> void:
@@ -201,7 +201,7 @@ func _art(id: String, hero: Fighter) -> void:
 	var ink: Color = PaperTheme.SEAL if id == "ultimate" else hero.build.inner_ink() if hero.build.inner != "" else PaperTheme.INK
 	if id == "strong" and hero.kit.opening > 0.0:
 		draw_circle(at, r + 9.0, Color(0.93, 0.70, 0.22, 0.55 + 0.35 * sin(hero.kit.opening * 24.0)), true, -1.0, true)
-	_seal(at, r, Settings.TOUCH_LABELS[id] if wait <= 0.0 else str(ceili(wait)), ink, 0.95 if wait <= 0.0 else 0.5, _fingers.values().has(id))
+	_seal(at, r, Words.say(Settings.TOUCH_LABELS[id]) if wait <= 0.0 else str(ceili(wait)), ink, 0.95 if wait <= 0.0 else 0.5, _fingers.values().has(id))
 	if wait > 0.0:
 		draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / hero.kit.whole(hero.style(), id)), 36, ink, 5.0, true)
 
@@ -209,5 +209,5 @@ func _art(id: String, hero: Fighter) -> void:
 func _seal(at: Vector2, r: float, glyph: String, ink: Color, there: float, down: bool) -> void:
 	draw_circle(at, r, Color(ink, 0.95 * there) if down else Color(PaperTheme.PAPER, 0.8 * there), true, -1.0, true)
 	draw_arc(at, r, 0.0, TAU, 36, Color(ink, there), 3.0, true)
-	var size_of_it: int = roundi(r * 0.95)
+	var size_of_it: int = roundi(r * (0.95 if glyph.length() < 3 else 0.7))
 	draw_string(PaperTheme.font(), at + Vector2(-r, size_of_it * 0.36), glyph, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size_of_it, Color(PaperTheme.PAPER if down else ink, there))

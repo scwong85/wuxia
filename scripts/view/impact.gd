@@ -12,6 +12,8 @@ var glyph: GroundGlyph = GroundGlyph.new()
 var now: float = 0.0
 var _rained: Dictionary[Fighter, FormClock] = {}  ## whose running form has brought its rain
 var _later: Array[Dictionary] = []
+var _shadows: Array[Afterimage] = []
+var _strokes: Dictionary[Fighter, Dictionary] = {}  ## the last stroke of whoever leaves afterimages: {clip, at, speed}
 
 
 func _init(ink: InkMarks, eye: FightCamera, ear: FightSound, hero: Fighter) -> void:
@@ -52,6 +54,8 @@ func _ready() -> void:
 
 
 func tick(time: float) -> void:
+	for one: Afterimage in _shadows:
+		one.tick(time - now)
 	now = time
 	rain.tick(time)
 	glyph.tick(time)
@@ -104,14 +108,35 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 		"spill":  # a blow passes on to the neighbours
 			marks.stain(at, wide, now, Color(ink, 0.6), InkMarks.Mark.RING)
 			marks.splash(at + Vector3(0, 0.9, 0), direction, now, ink, 0.8 * who.faint)
+		"again":  # one more blow at the same enemy: thin needles, all on one spot
+			if _rains(who):
+				rain.fall(at, 0.3, roundi(8 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint)
+			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.7 * who.faint)
+			marks.stain(at, 0.8 * who.faint, now, Color(ink, 0.8), InkMarks.Mark.RING)
+		"pass":  # the ink runs on from the target to a neighbour
+			for i: int in 4:
+				var step: Vector3 = at + direction * size * (i + 1) / 4.0
+				_later.append({"at": now + 0.035 * i, "do": func() -> void:
+					if _rains(who):
+						rain.fall(step, 0.4, roundi(6 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint)
+					marks.splash(step + Vector3(0, 0.9 if i == 3 else 0.4, 0), direction, now, ink, (0.9 if i == 3 else 0.35) * who.faint)})
+		"curtain":  # a thrust that has become a wide front
+			var side: Vector3 = direction.cross(Vector3.UP).normalized()
+			for i: int in 5:
+				var row: Vector3 = at + direction * size * (0.35 + 0.16 * i)
+				_later.append({"at": now + 0.05 + 0.04 * i, "do": func() -> void:
+					for across: float in [-1.1, -0.4, 0.4, 1.1]:
+						for spot: Vector3 in rain.fall(row + side * across, 0.35, roundi(4 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint):
+							marks.splash(spot + Vector3(0, 0.15, 0), direction, now, ink, 0.25 * who.faint)})
 		"fall":  # what goes on after an ultimate
-			var kind: String = "rain" if who.style()["id"] in ["tingyu", "duanjiang", "talang"] else "flakes"
+			var kind: String = "rain" if _rains(who) or who.style()["id"] in ["duanjiang", "talang"] else "flakes"
 			var drops: int = roundi((26.0 if Settings.low_detail() else 44.0) * lerpf(0.4, 1.0, who.faint))
 			for spot: Vector3 in rain.fall(at, size, drops, now, who.tint, who.faint, kind):
 				marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(ink, 0.8), 0.25 * who.faint)
 			marks.stain(at, minf(size * 0.8, 3.6) * who.faint, now, Color(ink, 0.3), InkMarks.Mark.RING)
 		"echo":
-			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.45 * who.faint)
+			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.6 * who.faint)
+			_step_out(who, at)
 		"enter":
 			marks.gather(at, wide, now, Color(ink, 0.3))
 			marks.stain(at, wide, now, Color(0, 0, 0, 0))
@@ -167,6 +192,8 @@ func _on_finished(hit: Dictionary) -> void:
 
 func _on_swung(who: Fighter, move: Dictionary) -> void:
 	var heavy: bool = move.get("heavy", false)
+	if who.build.inner != "" and StyleData.inner(who.build.inner)["rule"] == "afterimage":
+		_strokes[who] = {"clip": who.player.current_animation, "at": who.player.current_animation_position, "speed": who.player.get_playing_speed()}
 	sound.play("swing_" + str(StyleData.family(who.family())["sound"]) + ("_heavy" if heavy else ""), -2.0 if who == watched else -8.0)
 	_paint_more(who, move)
 	if move.has("shock"):
@@ -176,6 +203,21 @@ func _on_swung(who: Fighter, move: Dictionary) -> void:
 			sound.play("body_heavy", 1.0 + _quiet(who), 0.8)
 			if who == watched:
 				camera.kick(Vector3.DOWN, 0.9)})
+
+
+## The afterimage of 流岚诀: a double of mist leaves the hero and repeats the last stroke at the same enemy.
+func _step_out(who: Fighter, at: Vector3) -> void:
+	if not _strokes.has(who) or _shadows.any(func(one: Afterimage) -> bool: return one.of == who and one.age < 0.1):
+		return  # one is enough for a blow that hit several
+	var free: Array[Afterimage] = _shadows.filter(func(one: Afterimage) -> bool: return not one.visible)
+	if free.is_empty():
+		return
+	free[0].step_out(who, at, _strokes[who])
+
+
+## Needles suit the sword of rain and what flies.
+static func _rains(who: Fighter) -> bool:
+	return who.style()["id"] in ["tingyu", "liuying", "qiansi"]
 
 
 ## What only a high tier brings: rain over the field, and a character under it all.
@@ -195,6 +237,10 @@ func _paint_more(who: Fighter, move: Dictionary) -> void:
 
 ## Behind the loading screen, so the first rain and the first landing do not stutter.
 func rehearse() -> void:
+	for i: int in 2 if Settings.low_detail() else 4:
+		_shadows.append(Afterimage.new())
+		add_child(_shadows[i])
+	_shadows[0].rehearse(watched)
 	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0)
 	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0, "flakes")
 	rain.tick(0.1)
@@ -204,6 +250,7 @@ func rehearse() -> void:
 
 
 func end_rehearsal() -> void:
+	_shadows[0].visible = false
 	rain.clear()
 	glyph.visible = false
 

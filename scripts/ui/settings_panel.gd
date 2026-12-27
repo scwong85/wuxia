@@ -55,15 +55,7 @@ func waits() -> bool:
 
 func refresh() -> void:
 	clear()
-	var top: HBoxContainer = row(rows, 8)
-	for id: String in TABS:
-		var here: Button = button(top, TABS[id], open.bind(id))
-		here.modulate.a = 1.0 if id == tab else 0.55
-		here.set_meta("tab", true)
-	var space: Control = Control.new()
-	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(space)
-	button(top, "Close", close).set_meta("tab", true)
+	tab_bar(TABS, tab, open, close)
 	match tab:
 		"game":
 			_game()
@@ -87,10 +79,9 @@ func _choice(title: String, key: String, usual: Variant, values: Dictionary, abo
 	if about != "":
 		words(text, about, 16, 0.75)
 	for name_of_it: String in values:
-		var pick: Button = button(line, name_of_it, func() -> void:
+		option(line, name_of_it, func() -> void:
 			Settings.change(key, values[name_of_it])
-			refresh())
-		pick.modulate.a = 1.0 if Settings.kept(key, usual) == values[name_of_it] else 0.5
+			refresh(), Settings.kept(key, usual) == values[name_of_it])
 
 
 ## Where to go from here.
@@ -100,10 +91,11 @@ func _game() -> void:
 	column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_theme_constant_override("separation", 8)
 	rows.add_child(column)
-	button(column, "Go on", close)
+	main_button(column, "Go on", close)
 	button(column, "Play together", func() -> void:
 		close()
 		_stage.hud.party.show())
+	_stage.fill_pause(column)
 	if _stage.leaving() != "":
 		words(column, _stage.leaving(), 18, 0.75)
 	button(column, "Main menu", _go.bind("journey"))
@@ -121,6 +113,12 @@ func _go(where: String) -> void:
 
 
 func _view() -> void:
+	var tongue: HBoxContainer = row(slip(rows, 0.7), 8)
+	words(tongue, "Language", 21)
+	for which: String in Words.LANGUAGES:
+		option(tongue, Words.LANGUAGES[which], func() -> void:
+			Settings.speak(which)
+			refresh(), Words.language == which)
 	if OS.has_feature("pc"):
 		_choice("Full screen", "fullscreen", false, {"On": true, "Off": false})
 		_choice("V-sync", "vsync", true, {"On": true, "Off": false}, "Off reacts a little sooner, but the picture may tear.")
@@ -196,13 +194,13 @@ func _touch() -> void:
 
 func _credits() -> void:
 	var all: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
-	words(rows, "Wuxia %s" % ProjectSettings.get_setting("application/config/version"), 26)
+	words(rows, Words.say("Wuxia %s") % ProjectSettings.get_setting("application/config/version"), 26)
 	for one: Dictionary in all["entries"]:
 		var card: VBoxContainer = slip(rows, 0.7)
 		words(card, one["what"], 20)
-		words(card, "%s   ·   %s" % [one["by"], one["licence"]], 17, 0.8)
+		words(card, "%s   ·   %s" % [Words.say(one["by"]), Words.say(one["licence"])], 17, 0.8)
 		for file: String in one.get("texts", []):
-			button(card, "Read " + file.get_file(), _read.bind(file))
+			button(card, Words.say("Read %s") % file.get_file(), _read.bind(file))
 	button(rows, "Read the licences of the Godot Engine", _read.bind(""))
 
 

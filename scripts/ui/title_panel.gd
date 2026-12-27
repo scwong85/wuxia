@@ -6,8 +6,7 @@ signal chosen(slot: int, hero: HeroRecord)
 signal wants_settings(tab: String)
 
 var _slot: int = 0
-var _name: String = ""
-var _look: int = 0
+var _maker: LookPage
 var _why: String = ""
 var _install: Button
 var _update: Button
@@ -15,11 +14,16 @@ var _look_again: float = 0.0
 
 
 func cancel() -> void:
-	show_heroes()
+	if _maker != null and _maker.step != "body":
+		_maker.turn(-1)
+	else:
+		show_heroes()
 
 
 func show_heroes() -> void:
 	visible = true
+	_maker = null
+	full = false
 	clear()
 	words(rows, "武侠", 72, 1.0, PaperTheme.SEAL).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if _why != "":
@@ -32,12 +36,12 @@ func show_heroes() -> void:
 		var hero: HeroRecord = Saves.load_slot(slot)
 		if hero != null:
 			words(card, hero.name if hero.name != "" else "Nameless", 28)
-			words(card, "Level %d   ·   %d journeys" % [hero.level(), hero.count])
+			words(card, Words.say("Level %d   ·   %d journeys") % [hero.level(), hero.count])
 			for id: String in hero.hands:
-				words(card, "%s   %s" % [art_name(id), Build.TIERS[hero.tier(id)]], 18)
+				words(card, "%s   %s" % [art_name(id), Words.say(Build.TIERS[hero.tier(id)])], 18)
 			if hero.inner != "":
 				words(card, art_name(hero.inner), 18)
-			button(card, "Play", func() -> void: _choose(slot, hero))
+			main_button(card, "Play", func() -> void: _choose(slot, hero))
 			button(card, "Take off the list", _ask_removal.bind(slot, hero))
 		elif Saves.is_free(slot):
 			words(card, "Empty", 28, 0.5)
@@ -51,8 +55,13 @@ func show_heroes() -> void:
 	button(more, "Training ground", func() -> void: Main.open("arena"))
 	button(more, "Single fights", func() -> void: Main.open("trial"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
+	for which: String in Words.LANGUAGES:
+		if which != Words.language:
+			button(more, Words.LANGUAGES[which], func() -> void:
+				Settings.speak(which)
+				show_heroes())
 	button(more, "Credits", func() -> void: wants_settings.emit("credits"))
-	words(rows, "version %s" % ProjectSettings.get_setting("application/config/version"), 16, 0.6).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words(rows, Words.say("version %s") % ProjectSettings.get_setting("application/config/version"), 16, 0.6).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_update = button(more, "Get the new version", WebApp.update)
 	_install = button(more, "Install", func() -> void:
 		if WebApp.can_install():
@@ -87,7 +96,7 @@ func _choose(slot: int, hero: HeroRecord) -> void:
 
 func _ask_removal(slot: int, hero: HeroRecord) -> void:
 	clear()
-	words(rows, "Take %s off the list?" % hero.name, 30)
+	words(rows, Words.say("Take %s off the list?") % hero.name, 30)
 	words(rows, "The hero's file stays on this device, but only by hand can it be brought back. Save a copy first if you are not sure.")
 	var both: HBoxContainer = row(rows)
 	button(both, "Keep", show_heroes)
@@ -120,34 +129,19 @@ func _paste(slot: int) -> void:
 
 func _make(slot: int) -> void:
 	_slot = slot
-	clear()
-	words(rows, "A new hero", 32)
-	var top: HBoxContainer = row(rows)
-	var field: LineEdit = LineEdit.new()
-	field.placeholder_text = "Name"
-	field.text = _name
-	field.max_length = 14
-	field.custom_minimum_size.x = 260
-	field.text_changed.connect(func(text: String) -> void: _name = text)
-	top.add_child(field)
-	for i: int in Stage.LOOKS.size():
-		var pick: Button = button(top, ["Robe and topknot", "Long robe", "Monk"][i], func() -> void:
-			_look = i
-			_make(_slot))
-		pick.modulate.a = 1.0 if _look == i else 0.55
-	button(top, "Back", show_heroes)
-	words(rows, "拜师: choose your first school. It teaches you its 内功 and a weapon. Others can follow, but never two rivals.")
-	for id: String in StyleData.schools():
-		var school: Dictionary = StyleData.schools()[id]
-		var line: HBoxContainer = row(slip(rows, 0.7))
-		var text: VBoxContainer = VBoxContainer.new()
-		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(text)
-		words(text, "%s  %s" % [school["name"], school["english"]], 23, 1.0, Color(str(school["ink"])))
-		words(text, school["about"], 18)
-		words(text, "%s   ·   %s%s" % [art_name(school["inner"]), art_name(school["styles"][0]),
-			"   ·   rival: " + str(StyleData.schools()[school["rival"]]["name"]) if school["rival"] != "" else ""], 17, 0.75)
-		button(line, "Join", func() -> void:
-			var hero: HeroRecord = HeroRecord.begin(_name.strip_edges() if _name.strip_edges() != "" else "无名", _look, id)
-			Saves.store(_slot, hero)
-			_choose(_slot, hero))
+	_maker = LookPage.new(self)
+	_maker.wants_away.connect(show_heroes)
+	_maker.is_done.connect(func() -> void:
+		var wanted: String = _maker.name.strip_edges()
+		var hero: HeroRecord = HeroRecord.begin(wanted if wanted != "" else Words.say("Nameless"), 0, _maker.school)
+		hero.appearance = _maker.look
+		hero.look = int(_maker.look["outfit"])  # for friends with an older game
+		Saves.store(_slot, hero)
+		_choose(_slot, hero))
+	_maker.open("body")
+
+
+## LB and RB turn the pages while a hero is being made.
+func turn(by: int) -> void:
+	if _maker != null:
+		_maker.turn(by)

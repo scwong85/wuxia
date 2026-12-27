@@ -50,7 +50,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	hero.rise()
 	hero.kit.reset()
 	hero.qi = hero.most_qi
-	hud.announce(about["name"], about["english"])
+	hud.announce(about["name"])
 
 
 func set_tide(level: int) -> void:
@@ -100,7 +100,7 @@ func _end(won: bool) -> void:
 		choices["Again" if won else "Try again"] = start.bind(plan["fight"])
 		choices["Another fight"] = _choose
 		choices["Training ground"] = func() -> void: Main.open("arena")
-	_banner.open("胜" if won else "败", "%s · %d seconds" % [about["english"], roundi(spent)] if won else _advice(), choices)
+	_banner.open("胜" if won else "败", Words.say("%s · %d seconds") % [about["name"], roundi(spent)] if won else _advice(), choices)
 
 
 ## Names the attack that hurt last, so a defeat teaches something.
@@ -108,15 +108,15 @@ func _advice() -> String:
 	if last_blow.is_empty():
 		return ""
 	if last_blow.get("unparryable", false):
-		return "%s ended it. Crimson does not stumble when you dash past it: dash, answer, and get away." % last_blow["name"]
-	return "%s ended it. Dash as the ring closes, and it stumbles." % last_blow["name"]
+		return Words.say("%s ended it. Crimson does not stumble when you dash past it: dash, answer, and get away.") % last_blow["name"]
+	return Words.say("%s ended it. Dash as the ring closes, and it stumbles.") % last_blow["name"]
 
 
 func _choose() -> void:
 	var choices: Dictionary[String, Callable] = {}
 	for id: String in StyleData.encounters():
 		var about: Dictionary = StyleData.encounters()[id]
-		choices["%s  %s" % [about["name"], about["english"]]] = start.bind(id)
+		choices[str(about["name"])] = start.bind(id)
 	choices["Training ground"] = func() -> void: Main.open("arena")
 	_banner.open("比武", "Choose a fight", choices)
 

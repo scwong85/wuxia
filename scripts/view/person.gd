@@ -19,6 +19,8 @@ var flash: float = 0.0
 var _glazed: float = 0.0
 var _waiting: float = 0.0
 var _grip: int
+var _weapon: String = ""
+var _shown: Dictionary = {}  ## the equipment that can be seen
 
 
 ## `kind` is a mesh in people.glb.
@@ -51,8 +53,9 @@ func _init(kind: String, weapon: String = "") -> void:
 func wield(weapon: String, length: float = 0.98) -> void:
 	held.visible = weapon != ""
 	tip = length
+	_weapon = weapon
 	if weapon != "":
-		held.mesh = weapon_mesh(weapon)
+		held.mesh = Outfit.weapon(weapon, _shown)
 
 
 static func weapon_mesh(kind: String) -> Mesh:
@@ -120,6 +123,14 @@ func wear(kind: String) -> void:
 	body.mesh = other.mesh
 	body.skin = other.skin
 	model.free()
+
+
+## Puts on a hero of one's own, see Appearance and Outfit.
+func dress(look: Dictionary, shown: Dictionary, sash: Color) -> void:
+	body.mesh = Outfit.mesh(look, shown, sash)
+	body.skin = Outfit.skin
+	_shown = shown
+	wield(_weapon, tip)
 
 
 ## The names of all animations.

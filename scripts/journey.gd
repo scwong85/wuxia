@@ -70,7 +70,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	_set_out.pressed.connect(func() -> void: ledger.open("way" if teacher_near() == "" else "schools"))
 	hud.add_child(_set_out)
 	hud.move_child(_set_out, 2)  # over the signs, under every screen
-	PaperTheme.stand_out(_set_out)
+	PaperTheme.main(_set_out)
 	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
@@ -89,13 +89,13 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	if options.has("load") and not OS.has_feature("web"):
 		var read: HeroRecord = Saves.read(FileAccess.get_file_as_string(options["load"]))
 		print("HERO_READ ", hash(Saves.write(read)) if read != null else 0, " %s, level %d" % [read.name, read.level()] if read != null else "")
-	# For pictures: page=new, view, controls, touch, credits, arts, gear, schools, way or save.
+	# For pictures: page=new, view, controls, touch, credits, self, points, arts, gear, schools or way.
 	if options.get("page", "") == "new":
 		title._make(1)
 		title.visible = true
 	elif SettingsPanel.TABS.has(options.get("page", "")):
 		hud.settings.open(options["page"])
-	elif Ledger.TABS.has(options.get("page", "")):
+	elif options.has("page"):
 		for i: int in 5:
 			record.take(Loot.roll(_rng, 3, 0.4))
 		record.pages["gudeng"] = 2
@@ -108,16 +108,15 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	Party.look = record.look
 	if slot > 0:
 		Settings.keep("name", record.name)
-	hero.wear(LOOKS[record.look % LOOKS.size()])
 	hero.visible = true
 	wear_record()
 	hero.rise()
 	hero.qi = hero.most_qi
 	if record.points_left() > 0:
-		hud.toast("属性: %d points to spend, in your book." % record.points_left(), PaperTheme.SEAL, 6.0)
+		hud.toast(Words.say("属性: %d points to spend, in your book.") % record.points_left(), PaperTheme.SEAL, 6.0)
 	for id: String in Array(record.hands) + [record.inner]:
 		if not record.ways_unpicked(id).is_empty():
-			hud.toast("%s: a 变招 to choose, in your book." % Screen.art_name(id), PaperTheme.SEAL, 6.0)
+			hud.toast(Words.say("%s: a 变招 to choose, in your book.") % Screen.art_name(id), PaperTheme.SEAL, 6.0)
 	if place == 0 and shared.keeps():
 		shared.travel({})
 
@@ -132,6 +131,8 @@ func _show_the_way() -> void:
 func wear_record() -> void:
 	if Array(record.hands) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
 		hero.take_up(record.hands)
+	hero.appearance = record.appearance
+	hero.shown = Appearance.shown(record.worn)
 	hero.learn(record.build(), record.life())
 	present()
 
@@ -272,7 +273,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	put_foes(fight.foes)
 	_arrive(1.0 if step == 0 else 0.0)
 	var about: Dictionary = StyleData.place(room()["room"])
-	hud.announce(about["name"], about["english"])
+	hud.announce(about["name"])
 	if record != null and record.count == 1 and step == 0:
 		for line: String in first_lesson():
 			hud.toast(line, PaperTheme.INK, 14.0)
@@ -283,8 +284,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 func _next_step() -> String:
 	var id: String = teacher_near()
 	if id == "":
-		return "出行: Set out"
-	return ("试炼: Challenge " if record.is_member(id) else "Speak to ") + str(StyleData.schools()[id]["master"]["name"])
+		return Words.say("出行: Set out")
+	return Words.say("试炼: Challenge %s" if record.is_member(id) else "Speak to %s") % StyleData.schools()[id]["master"]["name"]
 
 
 ## The masters stand at home as teachers. Striking one gets an answer instead of nothing.
@@ -294,17 +295,17 @@ func _on_struck(from: Fighter, window: Dictionary) -> void:
 	if id != "" and now > _answered + 4.0:
 		_answered = now
 		var about: Dictionary = StyleData.schools()[id]
-		hud.announce(about["master"]["name"], "Not in the village. %s" % ("Challenge me with the red button." if record.is_member(id) else "Only my pupils may challenge me."))
+		hud.announce(about["master"]["name"], Words.say("Not in the village. %s") % Words.say("Challenge me with the red button." if record.is_member(id) else "Only my pupils may challenge me."))
 
 
 ## What a hero must know on the first journey.
 func first_lesson() -> PackedStringArray:
 	var strong: Dictionary = hero.style()["moves"][Kit.strong(hero.style(), hero.tier())[0]]
 	return [
-		"%s: strike. Again and again makes a chain." % Settings.label("light"),
-		"%s: dash as the ring closes, then answer with %s." % [Settings.label("dodge"), "强" if Settings.on_touch else Settings.label("strong")],
+		Words.say("%s: strike. Again and again makes a chain.") % Settings.label("light"),
+		Words.say("%s: dash as the ring closes, then answer with %s.") % [Settings.label("dodge"), Words.say("强") if Settings.on_touch else Settings.label("strong")],
 		how_to_leap(),
-		"%s: %s. %s: the ultimate. Hits shorten the wait." % [Settings.label("strong"), strong["name"], Settings.label("ultimate")],
+		Words.say("%s: %s. %s: the ultimate. Hits shorten the wait.") % [Settings.label("strong"), strong["name"], Settings.label("ultimate")],
 		"Practice makes every attack of a style richer.",
 	]
 
@@ -312,7 +313,7 @@ func first_lesson() -> PackedStringArray:
 static func how_to_leap() -> String:
 	if Settings.on_touch:
 		return "轻: hold it, draw towards a roof or over water, and let go."
-	return "%s and let go: leap onto a roof or over water." % Settings.label("leap")
+	return Words.say("%s and let go: leap onto a roof or over water.") % Settings.label("leap")
 
 
 ## Tells a hero who never leaps how to reach somebody above.
@@ -451,9 +452,9 @@ func _won() -> void:
 		record.silver += 40 * tier
 		if dungeon().has("school") and record.is_member(dungeon()["school"]):
 			for id: String in record.prove(dungeon()["school"]):
-				hud.toast("%s has proved itself: its last 突破 is open." % Screen.art_name(id), PaperTheme.SEAL, 6.0)
+				hud.toast(Words.say("%s has proved itself: its last 突破 is open.") % Screen.art_name(id), PaperTheme.SEAL, 6.0)
 			record.win_trial(dungeon()["school"])
-			hud.toast("试炼: one 突破 in an art of %s." % StyleData.schools()[dungeon()["school"]]["name"], PaperTheme.SEAL)
+			hud.toast(Words.say("试炼: one 突破 in an art of %s.") % StyleData.schools()[dungeon()["school"]]["name"], PaperTheme.SEAL)
 		_reward("gear", 0.55)
 		_reward("page", 0.0)
 	save()
@@ -480,8 +481,21 @@ func _over(won: bool) -> void:
 		choices["Set out again"] = func() -> void: set_out(plan["dungeon"], plan["tier"])
 	var line: String = "%s   ·   %d:%02d" % [dungeon()["name"], int(spent) / 60, int(spent) % 60]
 	if not won and not last_blow.is_empty():
-		line = "%s ended it. %s" % [last_blow["name"], "Crimson does not stumble when you dash past it: answer, and get away." if last_blow.get("unparryable", false) else "Dash as the ring closes, and it stumbles."]
-	_banner.open("胜" if won else "败", line + "\nWhat you found and practised stays yours.", choices)
+		line = Words.say("%s ended it. %s") % [last_blow["name"], Words.say("Crimson does not stumble when you dash past it: answer, and get away." if last_blow.get("unparryable", false) else "Dash as the ring closes, and it stumbles.")]
+	_say_the_end("胜" if won else "败", line + "\n" + Words.say("What you found and practised stays yours."), choices)
+
+
+## The points of a new level are offered here, where nobody is fighting. The banner comes back once the book is closed.
+func _say_the_end(word: String, line: String, choices: Dictionary[String, Callable]) -> void:
+	var all: Dictionary[String, Callable] = choices.duplicate()
+	var here: int = place
+	if record.points_left() > 0:
+		all[Words.say("Spend %d attribute points") % record.points_left()] = func() -> void:
+			ledger.open("points")
+			ledger.visibility_changed.connect(func() -> void:
+				if place == here and in_run() and not ledger.visible:
+					_say_the_end(word, line, choices), CONNECT_ONE_SHOT)
+	_banner.open(word, line, all)
 
 
 func _reward(what: String, luck: float) -> void:
@@ -490,14 +504,14 @@ func _reward(what: String, luck: float) -> void:
 		"silver":
 			var found: int = _rng.randi_range(25, 45) * tier
 			record.silver += found
-			hud.toast("+%d silver" % found)
+			hud.toast(Words.say("+%d silver") % found)
 		"insight":
 			for id: String in Array(record.hands) + [record.inner]:
 				_practise(id, 24.0 + 6.0 * tier)
 			hud.toast("What you saw here sharpens every art you use.")
 		"standing":
 			record.earn_standing(HeroRecord.school_of(record.inner), 10 + 4 * tier)
-			hud.toast("贡献 +%d" % (10 + 4 * tier))
+			hud.toast(Words.say("贡献 +%d") % (10 + 4 * tier))
 		"rest":
 			_offers.append(_offer_rest)
 		"gear":
@@ -545,22 +559,22 @@ func _offer_gear(items: Array[Dictionary]) -> void:
 	for item: Dictionary in items:
 		var worn: Dictionary = record.worn.get(Loot.slot_of(item), {})
 		var lines: PackedStringArray = Loot.lines(item)
-		lines.append("now: " + (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else "nothing worn"))
-		cards.append({"title": "%s  %s" % [Loot.title(item), Loot.about(item)["english"]], "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
+		lines.append(Words.say("now: %s") % (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else Words.say("nothing worn")))
+		cards.append({"title": Loot.title(item), "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
 			record.take(item)
 			_log.append(Loot.title(item))
-			_taken("%s goes into the bag." % Loot.title(item))})
+			_taken(Words.say("%s goes into the bag.") % Loot.title(item))})
 	choice.offer("Equipment", "One of these is yours.", cards)
 
 
 func _offer_pages(ids: Array[String], count: int) -> void:
 	var cards: Array[Dictionary] = []
 	for id: String in ids:
-		var line: String = "Opens the next 突破 of an art you know." if not record.art(id).is_empty() else "%d of %d pages to learn it yourself." % [record.pages.get(id, 0) + count, HeroRecord.PAGES_TO_LEARN]
-		cards.append({"title": Screen.art_name(id), "lines": PackedStringArray(["秘籍 page" + (" ×%d" % count if count > 1 else ""), line]), "take": func() -> void:
+		var line: String = "Opens the next 突破 of an art you know." if not record.art(id).is_empty() else Words.say("%d of %d pages to learn it yourself.") % [record.pages.get(id, 0) + count, HeroRecord.PAGES_TO_LEARN]
+		cards.append({"title": Screen.art_name(id), "lines": PackedStringArray([Words.say("秘籍 page ×%d") % count if count > 1 else "秘籍 page", line]), "take": func() -> void:
 			record.pages[id] = record.pages.get(id, 0) + count
 			_log.append(id + " page")
-			_taken("A page of %s" % Screen.art_name(id))})
+			_taken(Words.say("A page of %s") % Screen.art_name(id))})
 	choice.offer("秘籍", "One of these is yours.", cards)
 
 
@@ -616,7 +630,7 @@ func _on_felled(who: Fighter) -> void:
 	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (int(plan["tier"]) - 1))
 	_practise(hero.style()["id"], Mastery.KILL * 0.5 * _worthy())
 	if record.level() > before:
-		hud.toast("Level %d. 属性: %d points to spend, in your book." % [record.level(), record.points_left()], PaperTheme.SEAL)
+		hud.toast(Words.say("Level %d. 属性: %d points to spend, in your book.") % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
 
 
@@ -626,7 +640,7 @@ func _practise(id: String, gain: float) -> void:
 			hud.toast("%s: %s" % [Screen.art_name(id), Mastery.name_of(record.level_in(id))], PaperTheme.SEAL)
 			hero.learn(record.build(), record.life())
 		"ripe":
-			hud.toast("%s needs a 突破 to go on. Look at its 经脉图 in your book." % Screen.art_name(id), PaperTheme.SEAL)
+			hud.toast(Words.say("%s needs a 突破 to go on. Look at its 经脉图 in your book.") % Screen.art_name(id), PaperTheme.SEAL)
 
 
 ## A room in which nobody touched the hero.
@@ -647,7 +661,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if ledger.visible:
 			ledger.close()
 		elif not title.visible:
-			ledger.open("arts" if in_run() else ("schools" if teacher_near() != "" else "way"))
+			ledger.open("schools" if teacher_near() != "" else "self")
 		return
 	if ledger != null and (ledger.visible or title.visible or choice.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return
@@ -667,7 +681,7 @@ func back() -> bool:
 	elif title.visible:
 		return not Settings.is_phone()  # leaves the game there
 	elif record != null and not choice.open():
-		ledger.open("arts" if in_run() else "way")
+		ledger.open("self")
 	return true
 
 
@@ -675,7 +689,7 @@ func nearby() -> Dictionary:
 	var id: String = teacher_near()
 	if id == "" or record == null or in_run():
 		return {}
-	return {"text": "Speak to " + str(StyleData.schools()[id]["master"]["name"]), "call": func() -> void: ledger.open("schools")}
+	return {"text": Words.say("Speak to %s") % StyleData.schools()[id]["master"]["name"], "call": func() -> void: ledger.open("schools")}
 
 
 ## A phone may never come back to a game it has put aside.
@@ -696,7 +710,7 @@ func _process(delta: float) -> void:
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
 	super(delta)
-	if ready_to_play:
+	if ready_to_play and not rests():
 		_hint_at_heights(delta)
 	if _tells:
 		_tell(delta)
@@ -726,12 +740,12 @@ func signs() -> Array[Dictionary]:
 			var far: float = _teachers[id].position.distance_to(hero.position)
 			if far < 9.0:
 				made.append({"at": _teachers[id].position + Vector3(0, 2.5, 0), "seal": str(StyleData.schools()[id]["name"]).left(1), "ink": Color(str(StyleData.schools()[id]["ink"])),
-					"text": StyleData.schools()[id]["master"]["name"] + ("" if far > 2.4 or Settings.on_touch else ": press " + ("Start" if Settings.on_pad else "C"))})
+					"text": StyleData.schools()[id]["master"]["name"] if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [StyleData.schools()[id]["master"]["name"], "Start" if Settings.on_pad else "C"]})
 		return made
 	if tide >= CLEARED:
 		for i: int in doors.size():
 			made.append({"at": door_spot(i) + Vector3(0, 3.6, 0), "seal": RunPlan.REWARDS[doors[i]["reward"]] if doors[i]["kind"] != "boss" else "战", "ink": PaperTheme.SEAL,
-				"text": "%s: %s" % [RunPlan.KINDS[doors[i]["kind"]], RunPlan.HINTS[doors[i]["reward"]]] if doors[i]["kind"] != "boss" else "The duel"})
+				"text": "%s: %s" % [Words.say(RunPlan.KINDS[doors[i]["kind"]]), Words.say(RunPlan.HINTS[doors[i]["reward"]])] if doors[i]["kind"] != "boss" else "The duel"})
 	elif _has_goal() and tide >= 0:
 		made.append({"at": goal() + Vector3(0, 2.2, 0), "seal": RunPlan.REWARDS[room()["reward"]], "ink": Color(0.10, 0.36, 0.38), "text": "Get here"})
 	return made
@@ -740,7 +754,7 @@ func signs() -> Array[Dictionary]:
 func status() -> String:
 	if not in_run():
 		return "溪边村" if record != null else ""
-	return "%s   ·   difficulty %d   ·   %d of %d" % [dungeon()["name"], plan["tier"], plan["past"].size(), int(dungeon()["rooms"]) + 1]
+	return Words.say("%s   ·   difficulty %d   ·   %d of %d") % [dungeon()["name"], plan["tier"], plan["past"].size(), int(dungeon()["rooms"]) + 1]
 
 
 func shows_tally() -> bool:
@@ -750,7 +764,27 @@ func shows_tally() -> bool:
 func fill_menu(to: FightHud, corner: Node) -> void:
 	to.button(corner, "Hero (C)", func() -> void:
 		if record != null and not title.visible:
-			ledger.open("arts" if in_run() else "way"))
+			ledger.open("self"))
+
+
+func waiting() -> int:
+	return record.points_left() + record.arts_calling() if record != null else 0
+
+
+func fill_pause(column: Node) -> void:
+	if record == null:
+		return
+	var both: HBoxContainer = Screen.row(column, 8)
+	for one: Button in [Screen.button(both, "Save as a file", func() -> void: Saves.give_file(hud.settings, record)), Screen.button(both, "Copy as text", func() -> void:
+			DisplayServer.clipboard_set(Saves.code(record))
+			hud.toast("The hero's text is copied."))]:
+		one.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Screen.words(column, "The game saves by itself, on this device only. A file or the text takes the hero to another one.", 16, 0.75)
+	if not in_run():
+		Screen.button(column, "Other heroes", func() -> void:
+			hud.settings.close()
+			ledger.close()
+			leave_hero())
 
 
 # --- The bot

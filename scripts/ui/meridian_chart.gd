@@ -34,9 +34,11 @@ func _ready() -> void:
 			var node: Button = _spot(_end(at, pick), Vector2(104, 42))
 			node.name = "Fork%d_%d" % [at, pick]
 			node.text = forks[at][pick]
+			if Words.language != "zh":
+				node.add_theme_font_size_override("font_size", 14)
 			node.modulate.a = 1.0 if at <= level else 0.5
 			if at <= level and int(forks[at][2]) == pick:
-				PaperTheme.stand_out(node)
+				PaperTheme.main(node)
 			node.pressed.connect(func() -> void: wants.emit(Mastery.tier_of(at) - 1, pick), CONNECT_DEFERRED)
 
 
@@ -71,7 +73,7 @@ func _draw() -> void:
 			var line: PackedVector2Array = []
 			for i: int in 13:
 				line.append(from.bezier_interpolate(from + Vector2((to.x - from.x) * 0.5, 0), Vector2((from.x + to.x) * 0.5, to.y), to, i / 12.0))
-			draw_polyline(line, Color(PaperTheme.SEAL if taken else PaperTheme.INK, 0.9 if taken else 0.25), 4.0 if taken else 2.0, true)
+			draw_polyline(line, Color(PaperTheme.INK, 0.9 if taken else 0.25), 4.0 if taken else 2.0, true)
 	for at: int in range(1, Mastery.TOP):
 		var from: Vector2 = place_of(at)
 		var to: Vector2 = place_of(at + 1)

@@ -75,14 +75,14 @@ static func suggest(level: int, styles: PackedStringArray) -> Dictionary[String,
 static func sheet(build: Build, styles: PackedStringArray) -> Array[Array]:
 	var made: Array[Array] = []
 	for id: String in styles:
-		made.append(["%s: damage" % StyleData.load_style(id)["name"], roundi(build.power(id).damage * 100.0), "%"])
+		made.append([Words.say("%s: damage") % StyleData.load_style(id)["name"], roundi(build.power(id).damage * 100.0), "%"])
 	made.append(["绝: damage", roundi((1.0 + build.extra.get("ultimate.damage", 0.0)) * 100.0), "%"])
 	made.append(["Posture damage", roundi(build.factor("posture") * 100.0), "%"])
 	made.append(["Health", roundi(life(build.extra)), ""])
 	made.append(["Own posture", roundi(build.factor("mostPosture") * 100.0), ""])
 	made.append(["Damage taken", roundi(build.factor("harm") * 100.0), "%"])
 	made.append(["Attack speed", roundi(build.factor("speed") * 100.0), "%"])
-	made.append(["Perfect dash", roundi(Kit.PERFECT_MS + build.plus("perfectMs")), " ms"])
+	made.append(["Perfect dash", roundi(Kit.PERFECT_MS + build.plus("perfectMs")), Words.say(" ms")])
 	made.append(["Waits of 强 and 绝", roundi(build.factor("wait") * 100.0), "%"])
 	made.append(["真气", roundi(Fighter.QI + build.plus("mostQi")), ""])
 	made.append(["真气 returns", roundi(build.factor("qiGain") * 100.0), "%"])

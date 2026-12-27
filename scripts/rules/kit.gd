@@ -72,11 +72,11 @@ static func news(style: Dictionary, tier: int) -> PackedStringArray:
 	var titles: Callable = func(ids: Array) -> String: return " → ".join(PackedStringArray(ids.map(func(id: String) -> String: return moves[id]["name"])))
 	var starts: Callable = func(one: Dictionary) -> bool: return int(one["tier"]) == tier
 	for one: Dictionary in style["arts"]["chain"].filter(starts):
-		found.append("攻: a chain of %d" % one["moves"].size())
+		found.append(Words.say("攻: a chain of %d") % one["moves"].size())
 	for one: Dictionary in style["arts"]["strong"]["moves"].filter(starts):
-		found.append("%s: %s" % [{"plain": "强", "dash": "强 after a dash", "counter": "强 after a perfect dash"}[one["when"]], titles.call(one["moves"])])
+		found.append("%s: %s" % [Words.say({"plain": "强", "dash": "强 after a dash", "counter": "强 after a perfect dash"}[one["when"]]), titles.call(one["moves"])])
 	for one: Dictionary in style["arts"]["ultimate"]["moves"].filter(starts):
-		found.append("绝: %s" % moves[one["move"]]["name"])
+		found.append(Words.say("绝: %s") % moves[one["move"]]["name"])
 	return found
 
 

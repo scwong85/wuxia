@@ -39,6 +39,11 @@ func _draw() -> void:
 		var size: int = 44 if one["big"] else 28
 		var text: String = one["text"]
 		var shown: float = one["age"] / LIFE
+		if Words.language != "zh":  # letters stand beside each other
+			var seen: float = clampf(shown * 14.0, 0.0, 1.0) * (1.0 - smoothstep(0.65, 1.0, shown)) * who.faint
+			draw_string_outline(PaperTheme.font(), at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(size * 0.7), 8, Color(PaperTheme.PAPER, seen * 0.8))
+			draw_string(PaperTheme.font(), at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(size * 0.7), Color(who.tint.lerp(PaperTheme.INK, 0.55), seen))
+			continue
 		for i: int in text.length():
 			# The characters appear one after another, as if written, and fade together.
 			var there: float = clampf((shown - i * 0.05) * 14.0, 0.0, 1.0) * (1.0 - smoothstep(0.65, 1.0, shown)) * who.faint

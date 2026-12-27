@@ -13,6 +13,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import costume as c  # noqa: E402
 import forms  # noqa: E402
+import heads  # noqa: E402
+import heroes  # noqa: E402
 import rig as r  # noqa: E402
 
 SOURCE = HERE.parent / "source/ual1/AnimationLibrary_Godot_Standard.gltf"
@@ -21,10 +23,10 @@ CLIPS = {"Idle_Loop": "idle", "Sword_Idle": "sword_idle", "Jog_Fwd_Loop": "run",
          "Hit_Chest": "hit", "Death01": "death", "Punch_Jab": "fist_jab", "Punch_Cross": "fist_cross"}
 
 
-def body_part(source, triangles, tone, robe_hem):
+def body_part(source, triangles, tone, robe_hem, off=None):
     """A lighter copy of the mannequin, painted: `tone(point)` gives the pigment.
 
-    What the robe always hides is cut away, so a thigh cannot poke through the cloth."""
+    What the robe always hides is cut away, so a thigh cannot poke through the cloth; `off(point)` names more of it."""
     obj = source.copy()
     obj.data = source.data.copy()
     bpy.context.scene.collection.objects.link(obj)
@@ -37,7 +39,7 @@ def body_part(source, triangles, tone, robe_hem):
     bpy.ops.object.modifier_apply(modifier="less")
     hidden = bmesh.new()
     hidden.from_mesh(obj.data)
-    under = [f for f in hidden.faces if all(abs(v.co.x) < 0.3 and robe_hem + 0.16 < v.co.z < 1.10 for v in f.verts)]
+    under = [f for f in hidden.faces if all(abs(v.co.x) < 0.3 and robe_hem + 0.16 < v.co.z < 1.10 for v in f.verts) or off and any(off(v.co) for v in f.verts)]
     bmesh.ops.delete(hidden, geom=under, context="FACES")
     hidden.to_mesh(obj.data)
     hidden.free()
@@ -52,7 +54,7 @@ def body_part(source, triangles, tone, robe_hem):
 
 def dressed(coat, trousers, skin=c.SKIN, boots=c.INK, arms=None):
     def tone(p):
-        if abs(p.x) > 0.70 or p.z > 1.53:
+        if abs(p.x) > 0.70:
             return skin
         if arms and abs(p.x) > 0.24 and p.z > 1.2:
             return arms
@@ -91,6 +93,7 @@ def costume(build, rig, weapon=None):
         grip = rig.data.bones[r.WEAPON].matrix_local
         base = len(shape.points)
         shape.points += [grip @ p for p in held.points]
+        shape.open += [tuple(i + base for i in f) for f in held.open]
         shape.faces += [tuple(i + base for i in f) for f in held.faces]
         shape.weights += held.weights
         shape.paint += held.paint
@@ -103,8 +106,6 @@ def hero(s):
     c.sleeves(s, c.MOON, 1.15, 12, trim=(c.MID, 1.0))
     c.collar(s, c.INDIGO, 0.8)
     c.sash(s, c.MID, 1.0, 18)
-    c.hair(s)
-    c.face(s)
 
 
 def bandit(s):
@@ -122,8 +123,6 @@ def monk(s):
     c.shoulder_cloth(s, c.RUST)
     c.sash(s, c.UMBER, 0.0, 12)
     c.beads(s, c.INK)
-    c.beard(s, c.LIGHT)
-    c.face(s)
 
 
 def lady(s):
@@ -133,8 +132,6 @@ def lady(s):
     c.sleeves(s, c.MAUVE, 1.5, 12, trim=(c.INDIGO, 0.0))
     c.collar(s, c.MOON)
     c.sash(s, c.GOLD, 0.0, 16)
-    c.long_hair(s)
-    c.face(s)
 
 
 def scholar(s):
@@ -144,18 +141,13 @@ def scholar(s):
     c.mantle(s, c.MOSS, 0.12, 1.0)
     c.collar(s, c.MOSS)
     c.sash(s, c.MOSS, 0.0, 16)
-    c.hair(s)
-    c.beard(s, c.INK)
-    c.face(s)
 
 
 def brute(s):
     c.robe(s, c.MOSS, 0.66, 0.9, 12)
     c.mantle(s, c.UMBER, 0.22, 1.25)
     c.sash(s, c.RUST, 0.0, 12)
-    c.beard(s, c.INK)
     c.head_scarf(s, c.RUST)
-    c.face(s)
 
 
 def soldier(s):
@@ -197,8 +189,6 @@ def lamp_keeper(s):
     c.mantle(s, c.INK, 0.14, 1.12)
     c.collar(s, c.PAPER)
     c.sash(s, c.GOLD, 0.0, 16)
-    c.old_hair(s, c.PAPER)
-    c.face(s)
 
 
 def abbot(s):
@@ -209,23 +199,69 @@ def abbot(s):
     c.shoulder_cloth(s, c.GOLD)
     c.sash(s, c.GOLD, 0.0, 14)
     c.beads(s, c.INK)
-    c.beard(s, c.PAPER)
-    c.face(s)
+
+
+# --- Heads: (face, eyes, skin, hair, "how the hair is worn", beard, simple)
+
+def head(about):
+    face, eyes, skin, hair, worn, beard, plain = about
+
+    def make(s):
+        one = heads.Head({**heads.FACES.get(face, {}), **OWN.get(face, {})})
+        one.build(s, skin, plain=plain)
+        lip = tuple(a * 0.5 + b * 0.5 for a, b in zip(skin, c.rgb("#b04a42")))
+        brow = c.INK if hair == c.INK else tuple(v * 0.8 for v in hair)
+        tones = {"white": c.rgb("#f7f2e8"), "iris": c.rgb("#33282a"), "ink": c.rgb("#2b2729"), "brow": brow, "lip": lip}
+        (one.plain_marks if plain else one.marks)(s, tones)
+        one.eyes(s, tones, eyes, plain)
+        heads.neck(s, skin, 0.84 if face[0] == "w" else 1.15 if face == "brute" else 1.0)
+        if worn:
+            one.cap(s, hair)
+        if worn == "knot":
+            heroes.bun(s, tone=hair, band=c.MID)
+            heroes.fall(s, [((0, 0.095, 1.74), 0.03, 0.02), ((0, 0.140, 1.62), 0.055, 0.028), ((0, 0.165, 1.45), 0.050, 0.026), ((0, 0.178, 1.24), 0.012, 0.010)], 8, hair)
+        elif worn == "open":
+            heroes.bun(s, tone=hair, band=c.GOLD)
+            heroes.fall(s, [((0, 0.09, 1.76), 0.075, 0.03), ((0, 0.13, 1.60), 0.10, 0.035), ((0, 0.160, 1.40), 0.105, 0.03), ((0, 0.178, 1.18), 0.03, 0.012)], 9, hair)
+        elif worn == "loops":
+            c.long_hair(s)
+        if beard:
+            one.moustache(s, hair)
+            one.goatee(s, hair, beard == "long")
+    return make
+
+
+# Faces that heroes cannot have.
+OWN = {"old": {"cheek": 1.9, "jaw": 0.96, "ridge": 1.3, "brow": 0.0085, "brow_tilt": -0.003, "brow_arch": 0.004, "brow_high": 1.7290},
+       "brute": {"wide": 1.06, "jaw": 1.22, "chin": 1.6, "ridge": 2.2, "nose": 1.3, "brow": 0.0105, "brow_tilt": 0.0045, "brow_arch": 0.0, "brow_high": 1.7270}}
+HEADS = {
+    "Hero": ("m0", "Almond", c.SKIN, c.INK, "knot", "", False),
+    "Bandit": ("m1", "Hooded", c.TAN, c.INK, "", "", True),
+    "Monk": ("m3", "Drooping", c.TAN, c.LIGHT, "", "short", False),
+    "Lady": ("w1", "Large", c.SKIN, c.INK, "loops", "", False),
+    "Scholar": ("m2", "Almond", c.SKIN, c.INK, "knot", "long", False),
+    "Brute": ("brute", "Round", c.TAN, c.INK, "", "short", False),
+    "Soldier": ("m1", "Deep", c.TAN, c.INK, "", "", True),
+    "Archer": ("m2", "Round", c.TAN, c.INK, "", "", True),
+    "Assassin": ("w3", "Round", c.SKIN, c.INK, "", "", True),
+    "Keeper": ("old", "Drooping", c.SKIN, c.PAPER, "open", "long", False),
+    "Abbot": ("old", "Hooded", c.TAN, c.PAPER, "", "long", False),
+}
 
 
 # name: (body triangles, body paint, robe hem, clothes, weapon worn as part of the body)
 PEOPLE = {
-    "Hero": (3600, dressed(c.MOON, c.SLATE), 0.42, hero, None),
-    "Bandit": (1300, dressed(c.UMBER, c.INK, c.TAN), 0.62, bandit, c.sabre),
-    "Monk": (2400, dressed(c.OCHRE, c.UMBER, c.TAN, c.UMBER), 0.40, monk, None),
-    "Lady": (2400, dressed(c.MAUVE, c.INDIGO, boots=c.INDIGO), 0.42, lady, None),
-    "Scholar": (2400, dressed(c.PAPER, c.SLATE), 0.42, scholar, None),
-    "Brute": (2200, dressed(c.MOSS, c.INK, c.TAN, arms=c.TAN), 0.66, brute, None),
-    "Soldier": (1300, dressed(c.RUST, c.INK, c.TAN), 0.60, soldier, None),
-    "Archer": (1300, dressed(c.MOSS, c.UMBER, c.TAN), 0.60, archer, None),
-    "Assassin": (2000, dressed(c.DARK, c.INK, boots=c.INK), 0.68, assassin, None),
-    "Keeper": (2400, dressed(c.DARK, c.INK), 0.42, lamp_keeper, None),
-    "Abbot": (2400, dressed(c.RUST, c.UMBER, c.TAN), 0.40, abbot, None),
+    "Hero": (2600, dressed(c.MOON, c.SLATE), 0.42, hero, None),
+    "Bandit": (1100, dressed(c.UMBER, c.INK, c.TAN), 0.62, bandit, c.sabre),
+    "Monk": (2100, dressed(c.OCHRE, c.UMBER, c.TAN, c.UMBER), 0.40, monk, None),
+    "Lady": (2100, dressed(c.MAUVE, c.INDIGO, boots=c.INDIGO), 0.42, lady, None),
+    "Scholar": (2100, dressed(c.PAPER, c.SLATE), 0.42, scholar, None),
+    "Brute": (2000, dressed(c.MOSS, c.INK, c.TAN, arms=c.TAN), 0.66, brute, None),
+    "Soldier": (1100, dressed(c.RUST, c.INK, c.TAN), 0.60, soldier, None),
+    "Archer": (1100, dressed(c.MOSS, c.UMBER, c.TAN), 0.60, archer, None),
+    "Assassin": (1700, dressed(c.DARK, c.INK, boots=c.INK), 0.68, assassin, None),
+    "Keeper": (2100, dressed(c.DARK, c.INK), 0.42, lamp_keeper, None),
+    "Abbot": (2100, dressed(c.RUST, c.UMBER, c.TAN), 0.40, abbot, None),
 }
 
 
@@ -245,8 +281,9 @@ def main():
         clip[old].name = new
 
     ink = bpy.data.materials.new("Ink")
+    heroes.parts(body, body_part, lambda name, made: person(name, rig, made, ink), lambda make: costume(make, rig))
     for name, (triangles, paint, hem, clothes, weapon) in PEOPLE.items():
-        person(name, rig, [body_part(body, triangles, paint, hem), costume(clothes, rig, weapon)], ink)
+        person(name, rig, [body_part(body, triangles, paint, hem, lambda v: v.z > 1.575 and abs(v.x) < 0.2), costume(clothes, rig, weapon), costume(head(HEADS[name]), rig)], ink)
     for name, build in WEAPONS.items():
         held = c.Shape()
         build(held)
