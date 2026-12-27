@@ -53,6 +53,7 @@ static func school_of(art: String) -> String:
 static func begin(new_name: String, new_look: int, school: String) -> HeroRecord:
 	var made: HeroRecord = HeroRecord.new()
 	made.name = new_name
+	World.forget(new_name)
 	made.look = new_look
 	made.appearance = Appearance.usual(new_look)
 	made.join(school)

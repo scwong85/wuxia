@@ -33,9 +33,11 @@ static func notices(hero: HeroRecord) -> Array[Dictionary]:
 	var kinds: Array = StyleData.world()["bounties"].keys().filter(func(kind: String) -> bool: return Story.all_hold(about(kind).get("if", []), hero))
 	var made: Array[Dictionary] = []
 	for ease_of_it: int in 3:
-		if kinds.is_empty():
-			break
-		made.append({"kind": kinds.pop_at(rng.randi() % kinds.size()), "ease": ease_of_it, "tier": Shop.tier_for(hero), "count": 0})
+		while not kinds.is_empty():
+			var one: Dictionary = {"kind": kinds.pop_at(rng.randi() % kinds.size()), "ease": ease_of_it, "tier": Shop.tier_for(hero), "count": 0}
+			if goal(one)[0] != "band" or needed(one) <= World.bands_left(goal(one)[1], hero):  # beaten bands do not come back
+				made.append(one)
+				break
 	return made
 
 

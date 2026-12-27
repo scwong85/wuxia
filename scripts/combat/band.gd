@@ -1,12 +1,11 @@
 class_name Band
 extends RefCounted
 ## A group of enemies that is at home somewhere in the world, from "bands" of an area in data/world.json. It strolls around its
-## place, goes for a hero whom it notices, gives up when the hero is far away, and comes back some time after a defeat.
+## place, goes for a hero whom it notices, gives up when the hero is far away, and once beaten stays away until the game is started again.
 ## Every game of a party builds the same bands and follows their mood; only the keeper moves them.
 
 enum Mood { AWAY, CALM, FIGHT, BACK }
 
-const AWAY_FOR: float = 90.0  ## seconds after a defeat
 const SIGHT: float = 7.5
 const BEHIND: float = 0.45  ## how much of its sight it has at its back
 const FOLLOWS: float = 9.0  ## metres that it goes beyond its own ground
@@ -19,7 +18,7 @@ var tier: int
 var foes: Array[Foe] = []
 var mood: Mood = Mood.AWAY
 var since: float = INF  ## seconds in this mood
-var away: float = 0.0  ## seconds until it comes; INF when the story keeps it away
+var gone: bool = false  ## beaten since the game was started, or kept away by the story
 var paid: bool = false  ## its defeat has been counted in this game
 var _fight: Encounter = Encounter.new()
 var _lost: float = 0.0
@@ -64,9 +63,8 @@ func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) 
 	if not up():
 		if mood != Mood.AWAY:
 			_be(Mood.AWAY)
-			away = float(about.get("back", AWAY_FOR))
-		away -= delta
-		if leads and away <= 0.0 and (since == INF or not _near(heroes, spot, 13.0)):
+			gone = true
+		elif leads and not gone:
 			_come()
 		return
 	match mood:
@@ -105,11 +103,7 @@ func _be(next: Mood) -> void:
 
 func _come() -> void:
 	for foe: Foe in foes:
-		if foe.waiting:
-			foe.enter()
-		else:
-			foe.rise()
-			foe.show_art("enter", foe.position, foe.facing(), 1.0)
+		foe.enter()
 
 
 func _notices(heroes: Array[Fighter]) -> bool:

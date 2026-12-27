@@ -6,6 +6,8 @@ class_name World
 
 const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
 
+static var _beaten: Dictionary[String, bool] = {}  ## "area:number:hero" of the bands that are beaten
+
 
 static func home() -> String:
 	return StyleData.world()["home"]
@@ -92,6 +94,33 @@ static func plan_to(id: String, from: String = "", players: int = 1) -> Dictiona
 	if players > 1:
 		made["players"] = players
 	return made
+
+
+## This hero has beaten a band. It stays away until the game is started again, so this is not saved.
+static func beat(id: String, index: int, hero: HeroRecord) -> void:
+	_beaten["%s:%d:%s" % [id, index, hero.name]] = true
+
+
+## Whether a band of this area is there for this hero.
+static func roams(id: String, index: int, hero: HeroRecord) -> bool:
+	return not _beaten.has("%s:%d:%s" % [id, index, hero.name]) and Story.all_hold(area(id)["bands"][index].get("if", []), hero)
+
+
+## How many bands are left to beat, in one area or in "any".
+static func bands_left(where: String, hero: HeroRecord) -> int:
+	var count: int = 0
+	for id: String in StyleData.world()["areas"]:
+		if where in [id, "any"]:
+			for i: int in area(id).get("bands", []).size():
+				count += int(roams(id, i, hero))
+	return count
+
+
+## A new hero finds the world as it was, even with the name of an earlier one.
+static func forget(name: String) -> void:
+	for one: String in _beaten.keys():
+		if one.split(":", true, 2)[2] == name:
+			_beaten.erase(one)
 
 
 ## Nobody attacks here.

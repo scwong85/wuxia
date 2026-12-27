@@ -1,5 +1,5 @@
 extends GutTest
-## Enemies that roam the world: they stroll, notice, fight, give up, and come back.
+## Enemies that roam the world: they stroll, notice, fight, give up, and stay away once beaten.
 
 const STEP: float = 1.0 / 60.0
 
@@ -90,7 +90,7 @@ func test_they_give_up_and_recover() -> void:
 	assert_eq(band.foes[0].health, band.foes[0].most_health)
 
 
-func test_a_beaten_band_pays_once_and_comes_back() -> void:
+func test_a_beaten_band_pays_once_and_stays_away() -> void:
 	var band: Band = game.bands[0]
 	_run(0.2)
 	var silver: int = game.record.silver
@@ -103,23 +103,61 @@ func test_a_beaten_band_pays_once_and_comes_back() -> void:
 	_run(3.0)
 	assert_false(band.up())
 	assert_false(band.foes[0].visible)
-	# Leaving and coming back does not bring them back at once.
+	# Neither time, nor another area, nor a journey, nor a defeat brings them back.
+	game.hero.position = Vector3(-10, 0, 0)
+	_run(100.0)
+	assert_false(band.up())
 	game.walk_to("tea")
 	assert_true(game.bands.is_empty())
 	game.walk_to("valley")
-	band = game.bands[0]
 	_run(1.0)
-	assert_false(band.up())
-	band.away = 0.5
+	assert_false(game.bands[0].up())
+	game.set_out("bamboo", 1, 7)
+	game.go_home()
 	_run(1.0)
-	assert_true(band.up())
-	_beat(band)
-	_run(0.1)
-	assert_eq(game.record.silver, silver + 24)
-	band.away = 0.0
-	band.since = 5.0
+	assert_false(game.bands[0].up())
+	game.walk_to("grove")
 	_run(0.2)
-	assert_true(band.foes.all(func(foe: Foe) -> bool: return foe.alive() and foe.visible), "the same ones rise again")
+	assert_true(game.bands[0].up(), "the others are still there")
+
+
+func test_the_main_menu_does_not_bring_them_back() -> void:
+	_run(0.2)
+	_beat(game.bands[0])
+	var hero: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(game.record.to_data())))
+	game.queue_free()
+	await wait_process_frames(2)
+	game = (load("res://scenes/journey.tscn") as PackedScene).instantiate()
+	add_child_autofree(game)
+	await wait_until(func() -> bool: return game.ready_to_play, 5.0)
+	game.set_process(false)
+	game._on_chosen(0, hero)
+	game.walk_to("tea")
+	game.walk_to("valley")
+	_run(1.0)
+	assert_false(game.bands[0].up())
+	assert_true(World.roams("valley", 0, HeroRecord.begin("Test", 0, "qingyan")), "a new hero meets them")
+
+
+func test_the_boards_ask_only_for_bands_that_are_left() -> void:
+	var hero: HeroRecord = game.record
+	var seen: int = 0
+	for left: int in [4, 1, 0]:
+		assert_eq(World.bands_left("any", hero), left)
+		for i: int in 60:
+			hero.paid = i
+			var all: Array[Dictionary] = Bounties.notices(hero)
+			assert_eq(all.size(), 3)
+			for one: Dictionary in all:
+				if one["kind"] == "roamers":
+					seen += 1
+					assert_lte(Bounties.needed(one), left)
+		if left == 4:
+			for where: String in ["valley", "mountain", "grove"]:
+				World.beat(where, 0, hero)
+		elif left == 1:
+			World.beat("grove", 1, hero)
+	assert_gt(seen, 0)
 
 
 func test_who_falls_wakes_up_in_a_peaceful_place() -> void:

@@ -94,7 +94,6 @@
 					"roam": 2.5,
 					"sight": 6,
 					"tier": 2,
-					"back": 180,
 					"gives": ["silver:30", "stuff:jade:1"]
 				}
 			],

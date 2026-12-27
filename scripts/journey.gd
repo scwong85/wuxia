@@ -37,7 +37,6 @@ var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
 var _people: Dictionary[String, Person] = {}  ## who stands in this area, see World
 var _finds: Dictionary[int, Node3D] = {}  ## what lies here to be picked up, see World
 var _standing: String = ""  ## who and what is here, to notice when the story changes it
-var _beaten: Dictionary[String, float] = {}  ## "area:number" of a band -> when it may be back
 var _shelter: String = World.home()  ## the last peaceful area, where somebody brings a hero who was struck down
 var _may_leave: bool = false  ## everybody has stepped away from the exits since the party came here
 var _board: Node3D
@@ -413,9 +412,7 @@ func _place_bands() -> void:
 	for i: int in World.area(area()).get("bands", []).size():
 		var about: Dictionary = World.area(area())["bands"][i]
 		var band: Band = Band.make(about, clampi(int(plan.get("players", 1)), 1, Party.PLAYERS))
-		band.away = maxf(float(_beaten.get("%s:%d" % [area(), i], 0.0)) - now, 0.0)
-		if record == null or not Story.all_hold(about.get("if", []), record):
-			band.away = INF
+		band.gone = record == null or not World.roams(area(), i, record)
 		bands.append(band)
 		all.append_array(band.foes)
 	put_foes(all)
@@ -436,7 +433,7 @@ func _on_band_beaten(band: Band) -> void:
 	if band.paid or band.up():
 		return
 	band.paid = true
-	_beaten["%s:%d" % [area(), bands.find(band)]] = now + float(band.about.get("back", Band.AWAY_FOR))
+	World.beat(area(), bands.find(band), record)
 	_tell_news(record.story.act(band.about.get("gives", []), record))
 	_tell_news(Bounties.happened("band", area(), record))
 	save()
