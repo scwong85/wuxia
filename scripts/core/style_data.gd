@@ -11,6 +11,7 @@ static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
+static var _looks: Dictionary = {}
 static var _schools: Dictionary = {}
 static var _dungeons: Dictionary = {}
 static var _places: Dictionary[String, Dictionary] = {}
@@ -81,6 +82,13 @@ static func gear() -> Dictionary:
 	if _gear.is_empty():
 		_gear = read("res://data/gear.json")
 	return _gear
+
+
+## data/looks.json: what a hero can look like, and how equipment shows on them.
+static func looks() -> Dictionary:
+	if _looks.is_empty():
+		_looks = read("res://data/looks.json")
+	return _looks
 
 
 static func attributes() -> Dictionary:

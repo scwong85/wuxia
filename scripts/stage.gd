@@ -8,7 +8,6 @@ extends Node3D
 ## style1=caiyun and style2=... choose the build. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
 
 const HOLD: float = 0.25  ## seconds after which a press of the attack counts as held
-const LOOKS: PackedStringArray = ["Hero", "Lady", "Monk"]
 
 var hero: Fighter
 var foes: Array[Foe] = []
@@ -62,6 +61,7 @@ func _ready() -> void:
 	missiles = Missiles.new()
 	add_child(missiles)
 	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
+	hero.appearance = Appearance.usual(Party.look)
 	hero.endless_qi = false
 	hero.kit = Kit.new()
 	hero.swims = true
@@ -356,14 +356,14 @@ func farewell(ally: Ally) -> void:
 
 ## The hero's build or styles have changed: friends must know.
 func present() -> void:
-	Party.about_me = {"build": hero.build.to_wire(), "styles": hero.styles.map(func(style: Dictionary) -> String: return style["id"])}
+	Party.about_me = {"appearance": hero.appearance, "shown": hero.shown, "build": hero.build.to_wire(), "styles": hero.styles.map(func(style: Dictionary) -> String: return style["id"])}
 	Party.introduce()
 
 
 func next_look() -> void:
-	Party.look = (Party.look + 1) % LOOKS.size()
-	hero.wear(LOOKS[Party.look])
-	Party.introduce()
+	Party.look = (Party.look + 1) % Appearance.lists()["usual"].size()
+	hero.dress_up(Appearance.usual(Party.look), hero.shown)
+	present()
 
 
 # --- Every frame

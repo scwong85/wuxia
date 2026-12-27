@@ -29,7 +29,7 @@ static func grade_name(item: Dictionary) -> String:
 
 func show_in(hero: HeroRecord) -> void:
 	var all: HBoxContainer = _book.columns(14)
-	var stand: HeroStand = HeroStand.new(hero)
+	var stand: HeroStand = HeroStand.of(hero)
 	stand.size_flags_stretch_ratio = 0.62
 	all.add_child(stand)
 	var middle: VBoxContainer = VBoxContainer.new()

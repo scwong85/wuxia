@@ -1,0 +1,174 @@
+{
+	"genders": [{ "name": "男", "english": "Man" }, { "name": "女", "english": "Woman" }],
+	"faces": [
+		[
+			{ "english": "Even" },
+			{ "english": "Strong" },
+			{ "english": "Slim" },
+			{ "english": "Broad" }
+		],
+		[
+			{ "english": "Oval" },
+			{ "english": "Angular" },
+			{ "english": "Round" },
+			{ "english": "Strong" }
+		]
+	],
+	"skins": [
+		{ "english": "Fair", "ink": "#f0d6b8" },
+		{ "english": "Warm", "ink": "#e0b98f" },
+		{ "english": "Tan", "ink": "#c4936a" },
+		{ "english": "Dark", "ink": "#946844" },
+		{ "english": "Deep", "ink": "#6b4630" }
+	],
+	"hairs": [
+		{ "english": "Topknot", "part": "Topknot" },
+		{ "english": "Long, with a pin", "part": "Pinned" },
+		{ "english": "Ponytail", "part": "Ponytail" },
+		{ "english": "Loose", "part": "Loose" },
+		{ "english": "Shaved", "part": "" }
+	],
+	"hair_colours": [
+		{ "english": "Black", "ink": "#38353a" },
+		{ "english": "Brown", "ink": "#6e4c36" },
+		{ "english": "Grey", "ink": "#9b968e" },
+		{ "english": "White", "ink": "#e8e1d2" }
+	],
+	"beards": [
+		{ "english": "None", "part": "" },
+		{ "english": "Short", "part": "Short" },
+		{ "english": "Long", "part": "Pointed" }
+	],
+	"outfits": [
+		{ "name": "短袍", "english": "Short robe", "part": "Robe" },
+		{ "name": "长衫", "english": "Long gown", "part": "Gown" },
+		{ "name": "僧衣", "english": "Monk's robe", "part": "Monk" }
+	],
+	"dyes": [
+		{
+			"name": "月白",
+			"english": "Moon",
+			"cloth": "#dde0d6",
+			"second": "#9fb0b4",
+			"trim": "#56708a",
+			"legs": "#6d7f86"
+		},
+		{
+			"name": "花青",
+			"english": "Indigo",
+			"cloth": "#5f7d9c",
+			"second": "#3d4f66",
+			"trim": "#dfe3dc",
+			"legs": "#46505c"
+		},
+		{
+			"name": "藕荷",
+			"english": "Mauve",
+			"cloth": "#b896b0",
+			"second": "#6a5a80",
+			"trim": "#e8dfe0",
+			"legs": "#5a5266"
+		},
+		{
+			"name": "朱砂",
+			"english": "Cinnabar",
+			"cloth": "#b4523f",
+			"second": "#5a3a38",
+			"trim": "#e2c078",
+			"legs": "#4c4246"
+		},
+		{
+			"name": "赭石",
+			"english": "Ochre",
+			"cloth": "#cf9544",
+			"second": "#8a4f38",
+			"trim": "#f0e2c0",
+			"legs": "#6b5546"
+		},
+		{
+			"name": "竹青",
+			"english": "Bamboo",
+			"cloth": "#7f9a6c",
+			"second": "#47604e",
+			"trim": "#e4e2c8",
+			"legs": "#56604f"
+		},
+		{
+			"name": "玄",
+			"english": "Black",
+			"cloth": "#57535a",
+			"second": "#3a373d",
+			"trim": "#b0483a",
+			"legs": "#3f3c42"
+		}
+	],
+	"usual": [
+		{
+			"gender": 0,
+			"face": 0,
+			"skin": 0,
+			"hair": 0,
+			"hair_colour": 0,
+			"beard": 0,
+			"outfit": 0,
+			"dye": 0,
+			"eyes": 0,
+			"eye_colour": 0
+		},
+		{
+			"gender": 1,
+			"face": 0,
+			"skin": 0,
+			"hair": 1,
+			"hair_colour": 0,
+			"beard": 0,
+			"outfit": 1,
+			"dye": 2,
+			"eyes": 2,
+			"eye_colour": 0
+		},
+		{
+			"gender": 0,
+			"face": 3,
+			"skin": 2,
+			"hair": 4,
+			"hair_colour": 0,
+			"beard": 2,
+			"outfit": 2,
+			"dye": 4,
+			"eyes": 4,
+			"eye_colour": 0
+		}
+	],
+	"worn": {
+		"hemp": { "part": "Hemp", "cloth": "#cdb283", "second": "#8d7350", "legs": "#6b5f50" },
+		"quilted": { "part": "Quilted", "cloth": "#8d6f57", "second": "#54433c", "legs": "#4a4244" },
+		"scholar": { "part": "Scholar", "cloth": "#86adb0", "second": "#4d7480", "legs": "#4f5f68" },
+		"straw": { "boot": "#d3b173", "sole": "#a98850" },
+		"cloud": { "boot": "#e9ebe4", "sole": "#4f719c" },
+		"iron_sole": { "boot": "#5a5058", "sole": "#c3cacd" },
+		"clear_jade": { "part": "Ring", "thing": "#8fd0a8", "cord": "#3f7a5a" },
+		"tiger": { "part": "Tooth", "thing": "#f0e8d4", "cord": "#96523c" },
+		"bead": { "part": "Beads", "thing": "#7a3b2a", "cord": "#7a3b2a" },
+		"cold_iron": { "blade": "#a5c8e4" },
+		"tassel": { "tassel": "#cf3022" },
+		"whetstone": { "blade": "#ffffff" }
+	},
+	"grades": ["#a89f8c", "#5c9a75", "#4f80b8", "#c04c36"],
+	"eyes": [
+		{ "english": "Almond", "part": "Almond" },
+		{ "english": "Round", "part": "Round" },
+		{ "english": "Large", "part": "Large" },
+		{ "english": "Hooded", "part": "Hooded" },
+		{ "english": "Drooping", "part": "Drooping" },
+		{ "english": "Deep-set", "part": "Deep" }
+	],
+	"eye_colours": [
+		{ "english": "Dark brown", "ink": "#33282a" },
+		{ "english": "Brown", "ink": "#6b4327" },
+		{ "english": "Amber", "ink": "#a8712c" },
+		{ "english": "Grey", "ink": "#6f7d86" },
+		{ "english": "Green", "ink": "#4f7a55" },
+		{ "english": "Blue", "ink": "#3f6f9e" }
+	]
+}

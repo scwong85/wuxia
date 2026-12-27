@@ -10,6 +10,7 @@ var arts: ArtsPage
 var bag: BagPage
 var school: SchoolPage
 var game: Journey
+var _looks: LookPage  ## the page where the hero's look is changed
 var _spends: bool = false  ## the page of the points is open
 var _draft: Dictionary[String, int] = {}  ## the points on the page, before they are confirmed
 
@@ -30,6 +31,7 @@ func _init(journey: Journey) -> void:
 
 ## `which` may also be "points", the page where attribute points are spent.
 func open(which: String = tab) -> void:
+	_looks = null
 	_spends = which == "points"
 	tab = "self" if _spends else which
 	arts.leave()
@@ -45,7 +47,9 @@ func close() -> void:
 
 
 func cancel() -> void:
-	if tab == "arts" and arts.back():
+	if _looks != null:
+		open("self")
+	elif tab == "arts" and arts.back():
 		refresh()
 	elif _spends:
 		open("self")
@@ -54,12 +58,17 @@ func cancel() -> void:
 
 
 func turn(by: int) -> void:
+	if _looks != null:
+		_looks.turn(by)
+		return
 	open(TABS.keys()[posmod(TABS.keys().find(tab) + by, TABS.size())])
 
 
 # --- More buttons of a controller: X, Y and the two triggers
 
 func press_x() -> void:
+	if _looks != null:
+		return
 	if tab == "self" and not _spends:
 		open("points")
 	elif tab == "gear":
@@ -77,6 +86,8 @@ func press_trigger(by: int) -> void:
 
 
 func hints() -> PackedStringArray:
+	if _looks != null:
+		return []
 	if tab == "self" and not _spends:
 		return ["X attribute points"]
 	return ["X sell", "Y sort", "LT RT kind"] if tab == "gear" else PackedStringArray()
@@ -124,7 +135,7 @@ func _hero(hero: HeroRecord) -> void:
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.size_flags_stretch_ratio = 0.95
 	both.add_child(left)
-	var stand: HeroStand = HeroStand.new(hero)
+	var stand: HeroStand = HeroStand.of(hero)
 	stand.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	left.add_child(stand)
 	var who: VBoxContainer = VBoxContainer.new()
@@ -138,6 +149,8 @@ func _hero(hero: HeroRecord) -> void:
 			plain(who, StyleData.schools()[id]["name"], 17, 0.9, Color(str(StyleData.schools()[id]["ink"])))
 	for slot: String in Loot.SLOTS:
 		_place(left, hero, slot)
+	var change: Button = button(left, "Change look", _change_look.bind(hero), game.may_change())
+	change.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE)
 	var side: VBoxContainer = column(both, 1.05, 12)
 	_points_block(side, hero)
 	var fights: VBoxContainer = slip(side)
@@ -151,6 +164,19 @@ func _hero(hero: HeroRecord) -> void:
 	plain(line, "%d health" % roundi(hero.life()), 17, 0.75)
 	plain(line, "%d of %d to level %d" % [int(hero.xp - HeroRecord.xp_for(hero.level())), int(HeroRecord.xp_for(hero.level() + 1) - HeroRecord.xp_for(hero.level())), hero.level() + 1] if hero.level() < HeroRecord.TOP_LEVEL else "the highest", 17, 0.75)
 	bar(level, hero.level_share(), PaperTheme.INK)
+
+
+func _change_look(hero: HeroRecord) -> void:
+	_looks = LookPage.new(self)
+	_looks.fresh = false
+	_looks.look = hero.appearance.duplicate()
+	_looks.shown = Appearance.shown(hero.worn)
+	_looks.wants_away.connect(open.bind("self"))
+	_looks.is_done.connect(func() -> void:
+		hero.appearance = _looks.look
+		_looks = null
+		changed())
+	_looks.open("body")
 
 
 ## A place for equipment, beside the part of the body where it is worn.

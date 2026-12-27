@@ -171,6 +171,8 @@ static func tidy(about: Dictionary, number: int = 0) -> Dictionary:
 		clean["name"] = "Player %d" % number if number > 0 else "Friend"
 	if about.get("look") is int:
 		clean["look"] = clampi(about["look"], 0, 9)
+	clean["appearance"] = Appearance.tidy(about.get("appearance"), clean["look"])
+	clean["shown"] = Appearance.tidy_shown(about.get("shown"))
 	clean["direct"] = about.get("direct") is bool and about["direct"]
 	clean["build"] = Build.from_wire(about["build"]).to_wire() if about.get("build") is Dictionary else {}
 	clean["styles"] = []

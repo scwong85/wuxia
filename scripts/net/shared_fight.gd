@@ -148,12 +148,12 @@ func _on_left(id: int) -> void:
 
 func _dress(id: int) -> void:
 	allies[id].label = Party.members[id]["name"]
+	allies[id].dress_up(Party.members[id]["appearance"], Party.members[id]["shown"])
 	allies[id].learn(Build.from_wire(Party.members[id]["build"]))
 	var styles: Array = Party.members[id]["styles"]
 	for i: int in styles.size():
 		if allies[id].styles[i]["id"] != styles[i]:
 			allies[id].arm(i, styles[i])
-	allies[id].wear(Stage.LOOKS[Party.members[id]["look"] % Stage.LOOKS.size()])
 
 
 func _hand_over() -> void:

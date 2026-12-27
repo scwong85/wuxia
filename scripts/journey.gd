@@ -108,7 +108,6 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	Party.look = record.look
 	if slot > 0:
 		Settings.keep("name", record.name)
-	hero.wear(LOOKS[record.look % LOOKS.size()])
 	hero.visible = true
 	wear_record()
 	hero.rise()
@@ -132,6 +131,8 @@ func _show_the_way() -> void:
 func wear_record() -> void:
 	if Array(record.hands) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
 		hero.take_up(record.hands)
+	hero.appearance = record.appearance
+	hero.shown = Appearance.shown(record.worn)
 	hero.learn(record.build(), record.life())
 	present()
 

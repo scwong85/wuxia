@@ -5,12 +5,12 @@ takes the 内功 colour and UV.y as the outline thickness.
 """
 import math
 
+import bmesh
 import bpy
 from mathutils import Vector
 
 from rig import WEAPON
 
-FACE = -0.111  # how far the face reaches forward
 
 
 def rgb(text):
@@ -32,11 +32,16 @@ def smooth(low, high, x):
     return t * t * (3 - 2 * t)
 
 
+def bump(value, middle, wide):
+    return math.exp(-((value - middle) / wide) ** 2)
+
+
 class Shape:
     """Collects vertices with weights and paint, then becomes one mesh object."""
 
     def __init__(self):
         self.points, self.faces, self.weights, self.paint = [], [], [], []
+        self.open = []  # flat strokes, which already look to the front
 
     def add(self, point, weights, tone, accent=0.0, line=1.0):
         self.points.append(Vector(point))
@@ -70,7 +75,7 @@ class Shape:
 
     def build(self, name):
         mesh = bpy.data.meshes.new(name)
-        mesh.from_pydata(self.points, [], self.faces)
+        mesh.from_pydata(self.points, [], self.faces + self.open)
         paint(mesh, self.paint)
         mesh.shade_smooth()
         obj = bpy.data.objects.new(name, mesh)
@@ -83,10 +88,37 @@ class Shape:
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.select_mode(type="FACE")
+        bpy.ops.mesh.select_all(action="DESELECT")
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for i, face in enumerate(mesh.polygons):
+            face.select = i < len(self.faces)
+        bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.normals_make_consistent(inside=False)
         bpy.ops.object.mode_set(mode="OBJECT")
+        turn_outside(mesh)
         return obj
+
+
+def turn_outside(mesh):
+    """Blender guesses wrong for a few bent bands; a closed piece with a negative volume is inside out."""
+    whole = bmesh.new()
+    whole.from_mesh(mesh)
+    left = set(whole.faces)
+    while left:
+        piece, edge = set(), [left.pop()]
+        while edge:
+            face = edge.pop()
+            piece.add(face)
+            for near in {f for e in face.edges for f in e.link_faces} & left:
+                left.discard(near)
+                edge.append(near)
+        if all(len(e.link_faces) == 2 for f in piece for e in f.edges):
+            volume = sum(f.calc_center_median().dot(f.normal) * f.calc_area() for f in piece)
+            if volume < 0:
+                bmesh.ops.reverse_faces(whole, faces=list(piece))
+    whole.to_mesh(mesh)
+    whole.free()
 
 
 def paint(mesh, colours):
@@ -171,22 +203,6 @@ def collar(shape, tone, accent=0.0):
         shape.loft(rows)
 
 
-def face(shape):
-    """Brows and eyes as four brush marks, enough to tell which way somebody looks."""
-    for sign in (-1, 1):
-        for z, tilt, w, h in ((1.738, 0.007, 0.026, 0.006), (1.712, 0.003, 0.019, 0.008)):
-            x = sign * 0.036
-            front = [shape.add((x + dx * w, FACE, z + dz * h + sign * dx * tilt), "DEF-head", INK, 0.0, 0.0)
-                     for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            back = [shape.add((shape.points[i].x, FACE + 0.02, shape.points[i].z), "DEF-head", INK, 0.0, 0.0) for i in front]
-            shape.loft([front, back])
-
-
-def beard(shape, tone):
-    shape.tube([((0, -0.055, 1.665), 0.060, 0.042), ((0, -0.075, 1.625), 0.056, 0.036), ((0, -0.085, 1.56), 0.03, 0.02),
-                ((0, -0.085, 1.51), 0.006, 0.005)], 8, "DEF-head", tone)
-
-
 def beads(shape, tone):
     for i in range(12):
         turn = math.tau * i / 12
@@ -214,15 +230,8 @@ def shoulder_cloth(shape, tone):
     shape.loft(rows)
 
 
-def hair_cap(shape):
-    head = "DEF-head"
-    shape.tube([((0, 0.055, 1.61), 0.088, 0.070), ((0, 0.050, 1.70), 0.100, 0.078), ((0, 0.040, 1.775), 0.098, 0.082)], 12, head, INK)
-    shape.tube([((0, 0.002, 1.758), 0.098, 0.124), ((0, 0.002, 1.795), 0.096, 0.112), ((0, 0.004, 1.835), 0.058, 0.068)], 12, head, INK)
-
-
 def long_hair(shape):
     head, z = "DEF-head", 1.70
-    hair_cap(shape)
 
     def fall(p):
         up, low = smooth(1.42, 1.64, p.z), smooth(1.30, 1.05, p.z)
@@ -234,18 +243,6 @@ def long_hair(shape):
                    7, head, INK)
     shape.tube([((x, 0.045, z + 0.148), r, r) for x, r in ((-0.13, 0.006), (0.12, 0.006), (0.13, 0.018), (0.15, 0.004))],
                6, head, GOLD, 0.0, 0.6, axis="x")
-
-
-def hair(shape):
-    head, z = "DEF-head", 1.70
-    hair_cap(shape)
-    shape.tube([((0, 0.05, z + d), r, r) for d, r in ((0.11, 0.020), (0.135, 0.042), (0.17, 0.046), (0.20, 0.022))],
-               8, head, INK)
-    shape.tube([((0, 0.05, z + d), 0.036, 0.036) for d in (0.112, 0.130)], 8, head, MID, 1.0)
-    tail = lambda p: {"DEF-head": smooth(1.40, 1.62, p.z), "DEF-spine.003": 1 - smooth(1.40, 1.62, p.z)}
-    shape.tube([((0, 0.150 + d, h), a, b) for d, h, a, b in
-                ((-0.03, 1.76, 0.03, 0.02), (0.0, 1.62, 0.055, 0.03), (0.02, 1.45, 0.05, 0.026), (0.03, 1.24, 0.012, 0.01))],
-               8, tail, INK)
 
 
 def straw_hat(shape):
@@ -397,15 +394,3 @@ def armour(shape, tone, edge):
         shape.tube([((0, 0.02, z), 0.176 - i * 0.004, 0.150), ((0, 0.02, z - 0.085), 0.184 - i * 0.004, 0.158)], 14, "DEF-spine.003" if i < 2 else "DEF-spine.002", tone if i % 2 else edge, cap=False)
     for side, sign in ((".R", -1), (".L", 1)):
         shape.tube([((sign * x, 0.066, 1.455), r, r * 1.1) for x, r in ((0.17, 0.075), (0.24, 0.105), (0.34, 0.110), (0.36, 0.10))], 9, "DEF-upper_arm" + side, tone, axis="x")
-
-
-def old_hair(shape, tone):
-    """White hair, loose at the back, and a thin beard."""
-    head, z = "DEF-head", 1.70
-    for z0, ry, rz, r2 in ((1.61, 0.055, 0.088, 0.070),):
-        shape.tube([((0, ry, z0), rz, r2), ((0, 0.050, 1.70), 0.102, 0.080), ((0, 0.040, 1.775), 0.100, 0.084)], 12, head, tone)
-    shape.tube([((0, 0.002, 1.760), 0.100, 0.126), ((0, 0.002, 1.797), 0.098, 0.114), ((0, 0.004, 1.838), 0.060, 0.070)], 12, head, tone)
-    shape.tube([((0, 0.05, z + d), r, r) for d, r in ((0.12, 0.022), (0.145, 0.036), (0.175, 0.036), (0.195, 0.014))], 8, head, tone)
-    fall = lambda p: {"DEF-head": smooth(1.42, 1.64, p.z), "DEF-spine.003": 1 - smooth(1.42, 1.64, p.z)}
-    shape.tube([((0, 0.10, 1.76), 0.075, 0.03), ((0, 0.14, 1.60), 0.10, 0.035), ((0, 0.165, 1.40), 0.105, 0.03), ((0, 0.18, 1.18), 0.03, 0.012)], 9, fall, tone)
-    beard(shape, tone)
