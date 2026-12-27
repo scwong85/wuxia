@@ -389,7 +389,7 @@ Decided while building:
 **Step 4: equipment and balance**
 
 - [x] Equipment that gives attributes, and a comparison with what is worn
-- [x] The bot fights with five typical heroes at levels 1, 10, 20 and 30, measured against the targets below; the five heroes are still up to 1.6 times apart (see "Measured balance")
+- [x] The bot fights with five typical heroes at levels 1, 10, 20 and 30, measured against the targets below; the five heroes are within about 1.25 times of each other against the boss, further apart in short fights (see "Measured balance")
 - **Done when:** no attribute is a must and none is useless.
 
 ### Milestone 11: growing in a style and a 内功
@@ -816,7 +816,13 @@ A difficulty should first add behaviour, then protection of one kind, and health
 
 ### Measured balance
 
-`tools/heroes.py` plays five typical heroes at levels 1, 10, 20 and 30 against bandits, an elite and a boss; `styles` and `inners` compare every style and every 内功. Each style has a `might` in its file (0.6 to 1.6) that evens out what those fights show. Against the boss at level 20 the fastest and slowest style took 23 and 84 s before, and roughly 28 and 46 s after. The five heroes take 27 to 43 s; the slowest needs 1.3 times as long as the fastest at levels 1 to 20 and 1.6 times at level 30, so the target of 25% is not reached yet. The bot plays hidden weapons badly, so 牵丝 may be stronger in good hands than it measures.
+`tools/heroes.py` plays five typical heroes at levels 1, 10, 20 and 30 against bandits, an elite and a boss; `styles` and `inners` compare every style and every 内功. Each style has a `might` in its file (0.6 to 1.6) that evens out what those fights show. Against the boss at level 20 the fastest and slowest style took 23 and 84 s before any of this, and roughly 28 and 46 s after.
+
+The five heroes against the boss, slowest divided by fastest (target 1.25), as measured in version 0.16.0 with 3 to 5 fights each: 1.25 at level 1, 1.22 at level 10, 1.27 at level 20 and 1.25 at level 30. It was up to 1.6 before. One fight varies by a few seconds, so these numbers are good to about 0.1.
+
+Short fights still differ more: 1.4 to 2.8 against the elite and 1.7 to 2.3 against bandits, with only two fights each. The heavy sabre is slow against the armoured elite at low levels, and running from one enemy to the next counts for much. Weapons are meant to differ in a crowd, so this is left until enemies and styles are final. The bot plays hidden weapons badly, so 牵丝 may be stronger in good hands than it measures.
+
+`tools/heroes.py insights` measures the 顿悟. Against the boss one alone changes the time by at most a sixth, and eight together shorten it by about a third, so stacking does not run away.
 
 ## Dungeons
 
