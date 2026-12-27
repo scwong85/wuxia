@@ -9,6 +9,9 @@ var rest: float = 0.8  ## seconds until it wants to attack again
 var plan: Array = []  ## moves still to come in the running combination
 var choice: Dictionary = {}  ## the attack it walks up for
 var granted: bool = false
+var _apart: bool = false  ## it cannot simply walk to the hero
+var _look_in: float = 0.0
+var _lost: float = 0.0  ## seconds apart
 var _side: float = 1.0
 var _turn_in: float = 1.0
 var _patience: float = 0.0
@@ -48,6 +51,7 @@ func think(delta: float, hero: Fighter) -> void:
 	foe.look = Vector3.ZERO
 	if hero == null or not foe.alive():
 		return
+	_look(delta, hero)
 	rest -= delta * (1.0 if foe.state == Fighter.Kind.FREE else 0.0)
 	var way: Vector3 = hero.position - foe.position
 	way.y = 0.0
@@ -61,9 +65,15 @@ func think(delta: float, hero: Fighter) -> void:
 	if not hero.alive():
 		foe.wish = -way.normalized() * 0.3 if far < 3.0 else Vector3.ZERO
 		return
+	if _apart and _follow(delta, hero):
+		return
 	if granted and rest <= 0.0:
 		if choice.is_empty():
 			choice = _choose(far)
+			if choice.is_empty():  # nothing reaches the hero up there
+				granted = false
+				rest = 0.6
+				return
 			_patience = 2.5
 		_patience -= delta
 		var reach: Array = choice["reach"]
@@ -74,7 +84,7 @@ func think(delta: float, hero: Fighter) -> void:
 		if _patience <= 0.0:
 			choice = {}  # the hero keeps away; think of something else
 			return
-		foe.wish = way.normalized() * (1.0 if far > float(reach[1]) else -1.0) * _pace() * 1.25
+		foe.wish = _around(way.normalized() * (1.0 if far > float(reach[1]) else -1.0)) * _pace() * 1.25
 		return
 	_hover(delta, way, far)
 
@@ -105,7 +115,45 @@ func _hover(delta: float, way: Vector3, far: float) -> void:
 		wish += to
 	elif far < float(keep[0]):
 		wish -= to * 0.8
-	foe.wish = wish.limit_length(1.0) * _pace()
+	foe.wish = _around(wish.limit_length(1.0)) * _pace()
+
+
+## Notices now and then whether a wall, a height or water lies between them.
+func _look(delta: float, hero: Fighter) -> void:
+	_look_in -= delta
+	if _look_in <= 0.0 and hero.leap == null:
+		_look_in = _rng.randf_range(0.2, 0.35)
+		_apart = Fighter.land.solids.size() + Fighter.land.waters.size() > 0 and (absf(hero.position.y - foe.position.y) > 1.0
+				or not Fighter.land.clear(Fighter.flat(foe.position), Fighter.flat(hero.position), foe.position.y))
+		if not choice.is_empty() and _apart != (choice.has("far")) and _apart:
+			choice = {}
+	_lost = _lost + delta if _apart else 0.0
+
+
+## Leaps after the hero if it can. The others throw what they have, see "far" in their attacks. True when it leaps.
+func _follow(_delta: float, hero: Fighter) -> bool:
+	if not foe.about.get("leaps", false) or _lost < 1.0 or foe.leap != null:
+		return false
+	_lost = -_rng.randf_range(0.6, 1.6)
+	var back: Vector3 = (foe.position - hero.position) * Vector3(1, 0, 1)
+	var goal: Vector3 = Fighter.land.landing(foe.position, hero.position + back.normalized() * 1.5)
+	if goal == Vector3.INF or Fighter.land.wet(Fighter.flat(goal), goal.y):
+		return false
+	foe.leap_to(goal)
+	return true
+
+
+## Turns the way aside where a wall, an edge or water would stop it.
+func _around(wish: Vector3) -> Vector3:
+	if wish.length() < 0.1 or Fighter.land.solids.is_empty() and Fighter.land.waters.is_empty() and not Fighter.land.abyss:
+		return wish
+	var at: Vector2 = Fighter.flat(foe.position)
+	var step: Vector2 = Fighter.flat(wish).normalized() * 0.7
+	for turn: float in [0.0, 0.6, 1.1, 1.6, 2.2]:
+		for side: float in ([_side if _side != 0.0 else 1.0, -(_side if _side != 0.0 else 1.0)] if turn > 0.0 else [1.0]):
+			if Fighter.land.open(at, step.rotated(turn * side), foe.position.y):
+				return wish.rotated(Vector3.UP, -turn * side)
+	return Vector3.ZERO
 
 
 func _pace() -> float:
@@ -116,17 +164,24 @@ func _calmness() -> float:
 	return float(foe.about["phases"][foe.phase - 2].get("rest", 1.0)) if foe.phase > 1 else 1.0
 
 
+## "far" says that an attack reaches over walls and up to roofs: "also", or "only" when nothing else would.
+func _fits(one: Dictionary) -> bool:
+	return one.has("far") if _apart else str(one.get("far", "")) != "only"
+
+
 ## Weighs the attacks. Those that reach from here count double.
 func _choose(far: float) -> Dictionary:
 	var sum: float = 0.0
 	var weights: PackedFloat32Array = []
 	var attacks: Array = foe.about["attacks"]
 	for one: Dictionary in attacks:
-		var weight: float = float(one["weight"]) if foe.phase >= int(one.get("phase", 1)) else 0.0
+		var weight: float = float(one["weight"]) if foe.phase >= int(one.get("phase", 1)) and _fits(one) else 0.0
 		if far >= float(one["reach"][0]) and far <= float(one["reach"][1]):
 			weight *= 3.0
 		weights.append(weight)
 		sum += weight
+	if sum <= 0.0:
+		return {}
 	var pick: float = _rng.randf() * sum
 	for i: int in attacks.size():
 		pick -= weights[i]

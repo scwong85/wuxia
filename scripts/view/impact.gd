@@ -33,6 +33,16 @@ func _ready() -> void:
 		marks.shock(who.position, 3.2, now, Color(who.tint, 0.5))
 		camera.kick(Vector3.DOWN, 1.0))
 	Events.dodged.connect(func(who: Fighter) -> void: sound.play("dodge", _quiet(who)))
+	Events.leapt.connect(func(who: Fighter) -> void:
+		sound.play("dodge", _quiet(who) - 1.0, 0.75)
+		marks.stain(who.position, 0.7, now, Color(who.tint, 0.4), InkMarks.Mark.RING))
+	Events.landed.connect(func(who: Fighter) -> void:
+		var wet: bool = Fighter.land.wet(Fighter.flat(who.position), who.position.y)
+		sound.play("splash" if wet else "land", _quiet(who) - (6.0 if who == watched else 10.0))
+		marks.stain(who.position, 0.9 if wet else 0.55, now, Color(0.75, 0.86, 0.9, 0.8) if wet else Color(who.tint, 0.2), InkMarks.Mark.RING))
+	Events.sank.connect(func(who: Fighter) -> void:
+		sound.play("splash", _quiet(who))
+		marks.sparks(who.position, 1.0, now, Color(0.55, 0.70, 0.76, 1.0)))
 	Events.swapped.connect(func(who: Fighter) -> void: sound.play("swap", _quiet(who)))
 
 

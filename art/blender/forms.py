@@ -488,6 +488,31 @@ def bow_clips(rig, ready):
     write_action(rig, "bow_shoot", [(0, idle, "EASE"), (220, nocked, "EASE"), (560, drawn, "EASE"), (880, drawn, "SNAP"), (910, loose, "EASE"), (1080, loose, "EASE"), (1400, idle, "EASE")])
 
 
+def air_clips(rig, ready):
+    """轻功, for every weapon."""
+    k = lambda **a: key(rig, ready, **a)
+    crouch = k(hips=(0, 0.04, 0.56), lean=26, right=((0.45, -0.70, -0.55), (0.25, -0.85, -0.3)), blade=(0.2, -1, 0.0), left=((-0.45, -0.70, -0.55), (-0.25, -0.85, -0.2)))
+    soar = k(hips=(0, 0.10, 0.98), lean=20, right=((0.75, -0.62, 0.05), (0.60, -0.78, 0.10)), blade=(0.35, -0.95, 0.12), left=((-0.45, 0.62, 0.45), (-0.30, 0.85, 0.40)),
+             fr=(0.10, 0.34, 0.62), fl=(-0.10, -0.66, 0.42), toes=(0, 0), heels=(10, 62))
+    glide = k(hips=(0, 0.06, 0.96), lean=12, right=((0.90, -0.40, 0.10), (0.85, -0.45, 0.20)), blade=(0.6, -0.8, 0.2), left=((-0.90, 0.10, 0.25), (-0.90, 0.25, 0.30)),
+              fr=(0.10, 0.22, 0.44), fl=(-0.10, -0.50, 0.30), toes=(0, 0), heels=(10, 50))
+    write_action(rig, "leap", [(0, crouch, "EASE"), (110, soar, "EASE"), (520, glide, "EASE"), (900, glide, "EASE")])
+    write_action(rig, "land", [(0, glide, "SNAP"), (60, crouch, "EASE"), (150, crouch, "EASE"), (330, ready, "EASE")])
+    high = dict(hips=(0, 0.04, 0.98), fr=(0.12, 0.24, 0.60), fl=(-0.12, -0.48, 0.40), toes=(0, 0), heels=(10, 55))
+    wind = k(**{**high, "yaw": -40}, twist=-30, lean=6, right=((-0.55, 0.55, 0.10), (-0.80, 0.30, 0.10)), blade=(-0.95, -0.2, 0.1), left=((-0.6, -0.5, 0.1), (-0.5, -0.8, 0.2)))
+    past = k(**{**high, "yaw": 50}, twist=40, lean=14, right=((0.90, 0.15, 0.0), (0.98, -0.10, 0.0)), blade=(0.96, -0.25, 0.0), left=((-0.75, -0.45, 0.3), (-0.8, -0.5, 0.3)))
+    write_action(rig, "air_cut", [(0, soar, "EASE"), (70, wind, "SNAP"), (190, past, "EASE"), (300, past, "EASE"), (420, glide, "EASE")])
+    raised = k(hips=(0, -0.04, 0.98), lean=-14, right=((0.25, 0.20, 0.95), (0.05, -0.30, 0.95)), blade=(0, -0.6, 0.8), left=((-0.35, 0.15, 0.90), (0.0, -0.25, 0.95)),
+               fr=(0.12, 0.10, 0.52), fl=(-0.12, -0.36, 0.42), toes=(0, 0), heels=(0, 55))
+    struck = k(hips=(0, 0.10, 0.50), lean=34, right=((0.18, 0.85, -0.50), (0.02, 0.85, -0.55)), blade=(0, 0.95, -0.30), left=((-0.75, -0.50, 0.25), (-0.65, -0.70, 0.35)),
+               fr=(0.18, 0.42), fl=(-0.16, -0.46, 0.16), toes=(-10, 20), heels=(0, 40))
+    write_action(rig, "plunge", [(0, soar, "EASE"), (90, raised, "EASE"), (150, raised, "SNAP"), (225, struck, "EASE"), (430, struck, "EASE"), (620, ready, "EASE")])
+    stoop = k(hips=(0, 0.10, 0.50), lean=48, right=((0.22, 0.65, -0.75), (0.05, 0.45, -0.90)), blade=(0, 0.5, -0.8), left=((-0.4, -0.3, -0.8), (-0.3, 0.1, -0.9)))
+    back = k(hips=(0, -0.10, 0.80), yaw=45, twist=30, lean=-16, right=((0.55, -0.70, 0.45), (0.25, -0.45, 0.85)), blade=(0.2, -0.6, 0.7), left=((-0.35, 0.90, 0.25), (-0.15, 0.95, 0.25)))
+    out = k(hips=(0, 0.14, 0.76), yaw=-30, twist=-20, lean=24, right=((0.10, 0.95, 0.10), (-0.05, 0.98, -0.15)), blade=(0, 1, -0.2), left=((-0.55, -0.60, -0.4), (-0.4, -0.8, -0.3)))
+    write_action(rig, "lob", [(0, ready, "EASE"), (260, stoop, "EASE"), (520, back, "EASE"), (680, back, "SNAP"), (745, out, "EASE"), (900, out, "EASE"), (1250, ready, "EASE")])
+
+
 def body_clips(rig, ready):
     k = lambda **a: key(rig, ready, **a)
     trail = dict(right=((0.35, -0.85, -0.25), (0.15, -0.95, 0.0)), left=((-0.35, -0.85, -0.25), (-0.15, -0.95, 0.1)))
@@ -515,4 +540,5 @@ def build(rig, sword_idle, idle):
     thrown_clips(rig, ready)
     lamp_clips(rig, ready)
     bow_clips(rig, ready)
+    air_clips(rig, ready)
     body_clips(rig, ready)

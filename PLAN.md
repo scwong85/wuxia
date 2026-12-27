@@ -285,14 +285,24 @@ Decided while building:
 
 ### Milestone 6: 轻功
 
-- [ ] Landing marker, leap and chained leaps
-- [ ] Water running, wall running and safe return points
-- [ ] Air attacks and landing attacks
-- [ ] Roof and tree fading
-- [ ] Enemy jump links, plus ranged behaviour for those that cannot follow
-- [ ] A small test village
+- [x] Landing marker, leap and chained leaps
+- [x] Water running, wall running and safe return points
+- [x] Air attacks and landing attacks
+- [x] Roof and tree fading
+- [x] Enemy jump links, plus ranged behaviour for those that cannot follow
+- [x] A small test village
 
 **Done when:** you cross the village without touching the ground or fighting the camera.
+
+Decided while building:
+
+- Heights are plain numbers in `scripts/rules/terrain.gd`; layouts in `data/places` build both the picture and the ground one walks on. No physics engine is involved.
+- Hold Shift or A for the marker, let go to leap. The marker snaps to the nearest spot that carries a person, up to 8.5 m away and 7 m up.
+- Holding the button while running against a wall runs up it. Running onto water simply works while 真气 lasts; standing still sinks.
+- In the air, light attack cuts all around on the way up and dives as a heavy blow on the way down.
+- Blows only touch people within 1.7 m of height. Arrows and knives climb towards their target and stop at walls.
+- Bladesmen, the Night Walker and the Keeper leap after you. Spearmen and the Iron Tower pick up stones instead.
+- Attacks and knockback never carry anybody over an edge or into water; walking and dodging can.
 
 ### Milestone 7: dungeon loop
 

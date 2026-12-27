@@ -17,6 +17,9 @@ var camera: FightCamera
 var missiles: Missiles
 var warnings: Warnings
 var impact: Impact
+var marker: LeapMarker
+var scenery: Node3D
+var start_at: Vector3 = Vector3.ZERO
 var hud: FightHud
 var shared: SharedFight
 var tuning: TuningPanel
@@ -33,11 +36,13 @@ var last_blow: Dictionary = {}  ## the move that hit the hero last
 var stats: FrameStats = FrameStats.new(100000)
 var seconds: float = -1.0
 var fought: float = 0.0
+var _leap_held: float = 0.0  ## seconds
 var _players: int = 1
 var _next_result: float = 0.0
 
 
 func _ready() -> void:
+	Fighter.land = Terrain.new()
 	var world: WorldEnvironment = WorldEnvironment.new()
 	world.environment = Environment.new()
 	world.environment.background_mode = Environment.BG_COLOR
@@ -50,10 +55,13 @@ func _ready() -> void:
 	add_child(marks)
 	warnings = Warnings.new()
 	add_child(warnings)
+	marker = LeapMarker.new()
+	add_child(marker)
 	missiles = Missiles.new()
 	add_child(missiles)
 	hero = Fighter.new("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
 	hero.endless_qi = false
+	hero.swims = true
 	add_child(hero)
 	everyone.append(hero)
 	hero.struck.connect(_on_struck)
@@ -86,6 +94,30 @@ func _ready() -> void:
 	seconds = float(options.get("seconds", "-1"))
 	_players = int(options.get("players", "1"))
 	_warm_up(options)
+
+
+## Builds the scenery of a layout, or the bare clearing for {}.
+func set_place(layout: Dictionary) -> void:
+	if scenery != null:
+		remove_child(scenery)
+		scenery.queue_free()
+	if layout.is_empty():
+		scenery = Grove.new()
+		Fighter.land = Terrain.new()
+	else:
+		scenery = Place.new(layout)
+		Fighter.land = (scenery as Place).terrain
+	add_child(scenery)
+	var from: Array = layout.get("start", [0.0, 0.0])
+	start_at = Vector3(from[0], 0, from[1])
+	marks.clear()
+	if ready_to_play:
+		camera.jump_to(start_at)
+
+
+## Where this player begins.
+func start_place(id: int = Party.me) -> Vector3:
+	return start_at + SharedFight.STARTS[maxi(id - 1, 0) % SharedFight.STARTS.size()]
 
 
 # --- What each stage does its own way
@@ -282,6 +314,7 @@ func _process(delta: float) -> void:
 		var stick: Vector2 = Settings.stick()
 		hero.wish = Vector3(stick.x, 0, stick.y)
 		hero.aim = _aim()
+		_aim_leap(delta)
 	# The hero goes first, so a parry pressed now meets a blow that lands in this frame.
 	hero.advance(delta, now, camera.basis.z)
 	for ally: Ally in shared.allies.values():
@@ -294,12 +327,16 @@ func _process(delta: float) -> void:
 	for who: Fighter in everyone:
 		who.tick_strokes(now)
 		if who.visible:
-			places.append(who.position)
+			var below: float = who.position.y
+			if who.leap != null or who.climbing:
+				below = maxf(Fighter.land.surface(Fighter.flat(who.position), below), 0.0)
+			places.append(Vector3(who.position.x, below, who.position.z))
 	marks.shadows(places)
 	marks.tick(now)
 	warnings.show_all(foes)
 	impact.tick(now)
 	camera.follow(hero.position, delta)
+	Ink.look_at(hero.position)
 	_report(delta)
 
 
@@ -346,6 +383,8 @@ func _keep_apart() -> void:
 					or b.running_move().get("through", false):
 				continue
 			var gap: Vector3 = b.position - a.position
+			if absf(gap.y) > 1.4:
+				continue
 			gap.y = 0.0
 			var close: float = Fighter.RADIUS * 1.9 - gap.length()
 			if close > 0.0:
@@ -357,6 +396,32 @@ func _keep_apart() -> void:
 					a.position -= way * close * (0.3 if b.mine else 0.7)
 
 
+## Holding the button shows where the leap will end; letting go leaps. Held against a wall, the hero runs up it.
+func _aim_leap(delta: float) -> void:
+	if not Settings.leap_held():
+		if _leap_held > 0.0 and hero.climbs and hero.leap_goal != Vector3.INF:
+			hero.press("leap", now)
+		_leap_held = 0.0
+		hero.climbs = false
+		marker.hide_it()
+		return
+	if _leap_held == 0.0:
+		hero.climbs = true
+	_leap_held += delta
+	if not hero.alive() or not hero.climbs:
+		marker.hide_it()
+		return
+	if Settings.on_pad:
+		var stick: Vector2 = Settings.stick()
+		var way: Vector3 = Vector3(stick.x, 0, stick.y) if stick.length() > 0.2 else hero.facing()
+		hero.leap_goal = Fighter.land.landing(hero.position, hero.position + way.normalized() * minf(3.5 + _leap_held * 10.0, Leap.REACH), true)
+	else:
+		var mouse: Vector2 = get_viewport().get_mouse_position()
+		var from: Vector3 = camera.project_ray_origin(mouse)
+		hero.leap_goal = Fighter.land.landing(hero.position, Fighter.land.ray(from, camera.project_ray_normal(mouse)))
+	marker.show_it(hero.position, hero.leap_goal, now)
+
+
 func _aim() -> Vector3:
 	if Settings.on_pad:
 		var stick: Vector2 = Settings.aim_stick()
@@ -364,7 +429,7 @@ func _aim() -> Vector3:
 			stick = Settings.stick()
 		return Vector3(stick.x, 0, stick.y) if stick.length() > 0.2 else hero.facing()
 	var mouse: Vector2 = get_viewport().get_mouse_position()
-	var spot: Variant = Plane.PLANE_XZ.intersects_ray(camera.project_ray_origin(mouse), camera.project_ray_normal(mouse))
+	var spot: Variant = Plane(Vector3.UP, hero.position.y).intersects_ray(camera.project_ray_origin(mouse), camera.project_ray_normal(mouse))
 	if spot is Vector3 and hero.position.distance_to(spot) > 0.2:
 		return spot - hero.position
 	return hero.facing()

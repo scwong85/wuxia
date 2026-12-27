@@ -35,6 +35,7 @@ static func plan(waves_of: Array, seed_of_it: int, players_now: int, level: int 
 			foe.home = centre + Vector3(sin(turn), 0, cos(turn)) * far
 			if not spots.is_empty():
 				foe.home = spots[(i + number * 3) % spots.size()]
+			foe.home = Fighter.land.footing(Fighter.flat(foe.home), foe.home.y)
 			foe.position = foe.home
 			foe.wait()
 			made.foes.append(foe)

@@ -21,7 +21,7 @@ play() {
 	local round=$1 direct=1 count=4 room="" bad=0
 	[[ $round == direct ]] || direct=0
 	local scene=arena; [[ $round == trial ]] && scene=trial
-	copy "$round" 1 scene=$scene fight=patrol host=1 direct=$direct
+	copy "$round" 1 scene=$scene fight=raid host=1 direct=$direct
 	local keeper=$!
 	for _ in $(seq 60); do
 		room="$(sed -n 's/^PARTY_ROOM //p' "$work/${round}1.log")"

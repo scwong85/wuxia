@@ -327,6 +327,11 @@ def knife(shape):
     blade(shape, [(0.02, 0.012, 0.007, 0), (0.10, 0.022, 0.006, 0), (0.24, 0.002, 0.002, 0)], STEEL, line=1.0)
 
 
+def stone(shape):
+    """Whatever lay on the ground."""
+    shape.tube([((0, 0, z), r, r * 0.8) for z, r in ((-0.09, 0.03), (-0.05, 0.08), (0.02, 0.10), (0.08, 0.06), (0.10, 0.02))], 7, {}, rgb("#8c8f8a"))
+
+
 def needle(shape):
     """针, with a thread behind it."""
     blade(shape, [(-0.04, 0.004, 0.004, 0), (0.05, 0.007, 0.007, 0), (0.30, 0.001, 0.001, 0)], STEEL, line=1.0)

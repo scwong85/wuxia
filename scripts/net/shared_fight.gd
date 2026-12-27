@@ -106,7 +106,7 @@ func _on_began() -> void:
 	if first:
 		keeper = Party.me
 	else:
-		_stage.hero.position = STARTS[(Party.me - 1) % STARTS.size()]
+		_stage.hero.position = _stage.start_place()
 	for id: int in Party.friends():
 		_on_came(id)
 	_hand_over()
@@ -127,7 +127,7 @@ func _on_came(id: int) -> void:
 	if allies.has(id):
 		return
 	var ally: Ally = Ally.new(id)
-	ally.position = STARTS[(id - 1) % STARTS.size()]
+	ally.position = _stage.start_place(id)
 	ally.guide.hear(ally.position, Vector3(0, 0, 1), Vector3.ZERO)
 	allies[id] = ally
 	_dress(id)
@@ -225,18 +225,18 @@ func _send_move() -> void:
 	var way: Vector3 = hero.facing()
 	_sent += 1
 	Party.send("move", [_sent, PackedFloat32Array([hero.position.x, hero.position.z, way.x, way.z, pace.x, pace.z, hero.health,
-		float(not hero.alive()), hero.slot, help])])
+		float(not hero.alive()), hero.slot, help, hero.position.y, hero.rotation.x])])
 
 
 func _send_snap() -> void:
 	var all: PackedFloat32Array = []
 	for foe: Foe in _stage.foes:
 		if foe.waiting:
-			all.append_array([foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0])
+			all.append_array([foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0, foe.home.y])
 			continue
 		var pace: Vector3 = foe.wish.limit_length(1.0) * Fighter.SPEED if foe.state == Fighter.Kind.FREE else Vector3.ZERO
 		var way: Vector3 = foe.facing()
-		all.append_array([foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill])
+		all.append_array([foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill, foe.position.y])
 	_sent += 1
 	Party.send("snap", [term, _sent, _stage.place, _stage.tide, all])
 
@@ -266,13 +266,13 @@ func _watch_for_the_end(delta: float) -> void:
 
 func _on_hero_acted(what: String, id: String, dash: float) -> void:
 	var hero: Fighter = _stage.hero
-	Party.send("act", [what, id, Fighter.flat(hero.position), Fighter.flat(hero.facing()), hero.slot, dash])
+	Party.send("act", [what, id, hero.position, hero.leap.to if what in ["leap", "fall"] else hero.facing(), hero.slot, dash])
 
 
 func _on_foe_acted(what: String, id: String, dash: float, foe: int) -> void:
-	if what == "move" and keeps() and Party.together():
+	if what in ["move", "leap"] and keeps() and Party.together():
 		var who: Foe = _stage.foes[foe]
-		Party.send("foe", [term, foe, who.life, id, Fighter.flat(who.position), Fighter.flat(who.facing()), dash])
+		Party.send("foe", [term, foe, who.life, id if what == "move" else "leap", who.position, who.facing() if what == "move" else who.leap.to, dash])
 
 
 func set_attacks(on: bool) -> void:
@@ -357,7 +357,7 @@ static func _knows(id: String, window: int) -> bool:
 	if id.begins_with("parry:"):
 		return window == 0 and StyleData.families().has(id.trim_prefix("parry:"))
 	var owner: String = id.get_slice(".", 0)
-	if not StyleData.player_styles().has(owner) and not StyleData.inners().has(owner):
+	if owner != "air" and not StyleData.player_styles().has(owner) and not StyleData.inners().has(owner):
 		return false
 	var move: Dictionary = StyleData.find_move(id)
 	return not move.is_empty() and window >= 0 and window < move.get("hitWindowsMs", [0]).size()
@@ -375,9 +375,9 @@ func _on_heard(from: int, message: Array) -> void:
 				_heard[from] = message[1]
 				var at: PackedFloat32Array = message[2]
 				ally.help = clampf(at[9], 0.0, 1.0)
-				ally.hear_move(Wire.place(at, 0), Wire.place(at, 2), Wire.place(at, 4), at[6], at[7] > 0.5, int(at[8]))
+				ally.hear_move(Vector3(at[0], at[10], at[1]), Wire.place(at, 2), Wire.place(at, 4), at[6], at[7] > 0.5, int(at[8]), at[11])
 		"act":
-			ally.hear_act(message[1], message[2], _deep(message[3]), _deep(message[4]), message[5], message[6])
+			ally.hear_act(message[1], message[2], message[3], message[4], message[5], message[6])
 		"art":
 			Events.art_shown.emit(ally, message[1], _deep(message[2]), _deep(message[3]), clampf(message[4], 0.0, 4.0))
 		"hit":
@@ -440,13 +440,17 @@ func _hear_foe(from: int, message: Array) -> void:
 	if not _follow(from, message[1]) or not message[2] in range(_stage.foes.size()):
 		return
 	var who: Foe = _stage.foes[message[2]]
-	if who.life != message[3] or not who.alive() or not who.style()["moves"].has(message[4]):
+	if who.life != message[3] or not who.alive() or message[4] != "leap" and StyleData.find_move(message[4]).is_empty():
 		return
 	# This game has just hit it. The keeper will hear of that and stop the attack too.
 	if _claims.values().any(func(claim: Dictionary) -> bool: return claim["foe"] == message[2] and claim["damage"] > 0.0):
 		return
-	who.guide.hear(_deep(message[5]), _deep(message[6]), Vector3.ZERO)
-	who.start(message[4], _deep(message[6]), clampf(message[7], 0.0, 6.0))
+	if message[4] == "leap":
+		who.guide.hear(message[6], Vector3.ZERO, Vector3.ZERO)
+		who.fly(Leap.between(message[5], message[6]))
+		return
+	who.guide.hear(message[5], message[6], Vector3.ZERO)
+	who.start(message[4], message[6], clampf(message[7], 0.0, 6.0))
 
 
 func _hear_snap(from: int, message: Array) -> void:
@@ -460,12 +464,12 @@ func _hear_snap(from: int, message: Array) -> void:
 		var who: Foe = _stage.foes[i]
 		if who.waiting or int(all[at + 8]) == Foe.WAITING:
 			continue
-		var state: FightState.Kind = clampi(int(all[at + 8]), 0, FightState.Kind.HELD) as FightState.Kind
+		var state: FightState.Kind = clampi(int(all[at + 8]), 0, FightState.Kind.LEAP) as FightState.Kind
 		if all[at + 9] > who.life and who.life > _stage.place * Foe.PLACE and _heard.has(-1):
 			_note_death(i, int(all[at + 9]) - 1)
 		if state == FightState.Kind.DOWN:
 			_note_death(i, int(all[at + 9]))
-		who.hear(Wire.place(all, at), Wire.place(all, at + 2), Wire.place(all, at + 4), state, int(all[at + 9]))
+		who.hear(Vector3(all[at], all[at + 11], all[at + 1]), Wire.place(all, at + 2), Wire.place(all, at + 4), state, int(all[at + 9]))
 		_health[i] = all[at + 6]
 		who.hear_health(all[at + 6])
 		who.chill = clampf(all[at + 10], 0.0, 9.0)

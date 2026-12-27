@@ -112,6 +112,6 @@ func stain(at: Vector3, size: float, time: float, tint: Color = Color.TRANSPAREN
 func shadows(places: PackedVector3Array) -> void:
 	_shadows.visible_instance_count = mini(places.size(), SHADOWS)
 	for i: int in _shadows.visible_instance_count:
-		_shadows.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(0.62, 1, 0.5)), Vector3(places[i].x, 0.008, places[i].z)))
+		_shadows.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(0.62, 1, 0.5)), places[i] + Vector3(0, 0.008, 0)))
 		_shadows.set_instance_color(i, Color.TRANSPARENT)
 		_shadows.set_instance_custom_data(i, Color(0, 0, i % 7, 0.42))

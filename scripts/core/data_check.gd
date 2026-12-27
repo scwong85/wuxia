@@ -71,6 +71,31 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
+const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump"]
+
+
+static func place(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for kind: String in ["solids", "water", "floors", "props", "plants"]:
+		var list: Array = data.get(kind, [])
+		for i: int in list.size():
+			var one: Dictionary = _object(list[i])
+			var here: String = "%s[%d]." % [kind, i]
+			for pair: String in (["at"] if kind == "props" else ["at", "size"]):
+				if not one.get(pair) is Array or one[pair].size() != 2 or not one[pair].all(func(part: Variant) -> bool: return part is float):
+					say.call(here + pair, "must be two numbers")
+			if kind == "solids":
+				_numbers(here, one, ["top"], say)
+				if not SOLIDS.has(str(one.get("kind"))):
+					say.call(here + "kind", "must be one of %s" % ", ".join(SOLIDS))
+				if one.get("kind") == "house":
+					_numbers(here, one, ["ridge"], say)
+			elif kind in ["props", "plants"] and not Place.PROPS.has(str(one.get("kind"))):
+				say.call(here + "kind", "must be one of %s" % ", ".join(Place.PROPS))
+	return found
+
+
 const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void"]
 
 

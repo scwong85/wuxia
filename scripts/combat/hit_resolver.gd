@@ -9,6 +9,8 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 	for target: Fighter in targets:
 		if target == attacker or window["touched"].has(target) or not target.alive():
 			continue
+		if absf(target.position.y - attacker.position.y) > float(move.get("tall", Fighter.HEIGHT_REACH)):
+			continue
 		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), Fighter.flat(target.position), Fighter.RADIUS):
 			continue
 		var away: Vector3 = target.position - attacker.position

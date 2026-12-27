@@ -1,7 +1,7 @@
 class_name FightState
 ## What a fighter can be doing, and what may interrupt it.
 
-enum Kind { FREE, ATTACK, PARRY, DODGE, HURT, BROKEN, DOWN, HELD }
+enum Kind { FREE, ATTACK, PARRY, DODGE, HURT, BROKEN, DOWN, HELD, LEAP }
 
 const PARRY_WINDOW_MS: float = 150.0
 const PARRY_MS: float = 380.0
@@ -22,6 +22,8 @@ static func allows(kind: Kind, ms: float, action: String, move: Dictionary = {})
 			return ms >= PARRY_MS
 		Kind.DODGE:
 			return ms >= (DODGE_MS if action == "dodge" else DODGE_CANCEL_MS)
+		Kind.LEAP:
+			return action == "light" and ms >= 80.0 or action == "leap" and ms >= 220.0
 	return false
 
 

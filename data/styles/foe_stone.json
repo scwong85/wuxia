@@ -1,0 +1,36 @@
+{
+	"id": "foe_stone",
+	"name": "投石",
+	"family": "fist",
+	"stance": "idle",
+	"chain": [],
+	"forms": [],
+	"moves": {
+		"foe_stone.throw": {
+			"name": "投石",
+			"clip": "lob",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1250,
+			"hitWindowsMs": [[720, 760]],
+			"dodgeFromMs": 1100,
+			"cancelFromMs": 1150,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 14,
+				"speed": 15,
+				"radius": 0.35,
+				"model": "Stone"
+			},
+			"damage": 0.8,
+			"posture": 10,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 10 },
+			"strokes": [],
+			"trackMs": 560
+		}
+	}
+}

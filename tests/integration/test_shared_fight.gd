@@ -165,7 +165,7 @@ func test_everybody_down_starts_again() -> void:
 	_sit_down(1, [])
 	Party._on_peer_joined(2)
 	hero.fall()
-	Party._hear(2, ["act", "down", "", Vector2.ZERO, Vector2(0, 1), 0, 0.0])
+	Party._hear(2, ["act", "down", "", Vector3.ZERO, Vector3(0, 0, 1), 0, 0.0])
 	_run(2.2)
 	assert_true(hero.alive())
 	assert_eq(_kinds("reset").size(), 1)
@@ -177,11 +177,11 @@ func test_friends_are_shown() -> void:
 	Party._hear(2, ["who", {"name": "Ann\n", "look": 1, "direct": false}])
 	var ally: Ally = arena.shared.allies[2]
 	assert_eq(ally.label, "Ann")
-	Party._hear(2, ["act", "move", "hanyue.1", Vector2(1, 1), Vector2(1, 0), 1, 0.5])
+	Party._hear(2, ["act", "move", "hanyue.1", Vector3(1, 0, 1), Vector3(1, 0, 0), 1, 0.5])
 	assert_eq(ally.running_move()["name"], "开山门")
 	assert_false(ally.held.visible)
 	assert_lt(ally.faint, 1.0)
-	Party._hear(2, ["act", "move", "no.such", Vector2(1, 1), Vector2(1, 0), 1, 0.5])
+	Party._hear(2, ["act", "move", "no.such", Vector3(1, 0, 1), Vector3(1, 0, 0), 1, 0.5])
 	assert_eq(ally.running_move()["name"], "开山门")
 
 

@@ -1,4 +1,14 @@
 {
+	"raid": {
+		"name": "夜袭村庄",
+		"english": "Village Raid",
+		"place": "village",
+		"waves": [
+			{ "cutter": 4, "archer": 1 },
+			{ "spearman": 2, "archer": 2, "cutter": 2 },
+			{ "nightwalker": 1, "cutter": 2 }
+		]
+	},
 	"bandits": {
 		"name": "山贼",
 		"english": "Bandits",

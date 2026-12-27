@@ -1,0 +1,66 @@
+{
+	"id": "air",
+	"name": "轻功",
+	"family": "sword",
+	"stance": "sword_idle",
+	"chain": [],
+	"forms": [],
+	"moves": {
+		"air.slash": {
+			"name": "回燕",
+			"clip": "air_cut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 420,
+			"hitWindowsMs": [[80, 190]],
+			"dodgeFromMs": 200,
+			"cancelFromMs": 230,
+			"shape": { "type": "circle", "radius": 2.1 },
+			"damage": 0.8,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 10 },
+			"strokes": [
+				{
+					"ms": [70, 230],
+					"from": "weapon",
+					"kind": "cut",
+					"width": 0.8,
+					"life": 0.5,
+					"reach": 0.4
+				}
+			],
+			"tall": 2.8
+		},
+		"air.plunge": {
+			"name": "落鹰",
+			"clip": "plunge",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[220, 290]],
+			"dodgeFromMs": 330,
+			"cancelFromMs": 380,
+			"shape": { "type": "circle", "radius": 2.2 },
+			"damage": 1.35,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1.1,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 10 },
+			"strokes": [
+				{
+					"ms": [120, 240],
+					"from": "weapon",
+					"kind": "cut",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 1.5,
+			"tall": 2.2
+		}
+	}
+}

@@ -6,7 +6,7 @@ extends Fighter
 const LATE_FINISHER: float = 0.4  ## a friend's finisher still counts this long after the posture has recovered
 const GONE_AFTER_MS: float = 1900.0
 const PLACE: int = 1000  ## lives of the enemies in place n start at n * PLACE, so news about another place is recognised
-const WAITING: int = 8  ## how SharedFight writes that an enemy has not come yet; one more than the last state
+const WAITING: int = 9  ## how SharedFight writes that an enemy has not come yet; one more than the last state
 
 var about: Dictionary = {}  ## its entry in data/enemies.json
 var wave: int = 0
@@ -181,6 +181,12 @@ func _next_phase() -> void:
 	_begin_phase(next)
 	start(next["enter"], facing(), 0.0)
 	acted.emit("move", next["enter"], 0.0)
+
+
+## Follows somebody up or down.
+func leap_to(goal: Vector3) -> void:
+	leap_goal = goal
+	_spring()
 
 
 func _begin_phase(next: Dictionary) -> void:

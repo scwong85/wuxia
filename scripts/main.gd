@@ -2,7 +2,7 @@ class_name Main
 extends Node
 ## Opens the scene named by ?scene=, or the arena, and changes from one to another.
 
-const SCENES: Dictionary[String, String] = {"arena": "res://scenes/arena.tscn", "trial": "res://scenes/trial.tscn", "proof": "res://scenes/proof.tscn",
+const SCENES: Dictionary[String, String] = {"arena": "res://scenes/arena.tscn", "trial": "res://scenes/trial.tscn", "village": "res://scenes/village.tscn", "proof": "res://scenes/proof.tscn",
 	"poses": "res://scenes/poses.tscn"}
 
 static var _now: Main

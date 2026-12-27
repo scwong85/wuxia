@@ -1,0 +1,80 @@
+extends GutTest
+## Heights, walls, water and leaps, as numbers only.
+
+const LAYOUT: Dictionary = {
+	"half": [20, 20],
+	"solids": [
+		{"kind": "house", "at": [5, 0], "size": [6, 4], "top": 3.0, "ridge": 4.5},
+		{"kind": "branch", "at": [-6, 0], "size": [3, 3], "round": true, "top": 4.0, "base": 3.8},
+		{"kind": "bridge", "at": [0, 8], "size": [2, 6], "top": 0.3},
+		{"kind": "house", "at": [-6, 8], "size": [6, 2], "turn": 45, "top": 2.0},
+	],
+	"water": [{"at": [0, 8], "size": [40, 4]}],
+}
+
+var land: Terrain
+
+
+func before_each() -> void:
+	land = Terrain.from_layout(LAYOUT)
+
+
+func test_roofs_rise_to_the_ridge() -> void:
+	assert_almost_eq(land.surface(Vector2(5, 1.99)), 3.0, 0.05)
+	assert_almost_eq(land.surface(Vector2(5, 0)), 4.5, 0.01)
+	assert_eq(land.surface(Vector2(5, 0), 0.0), 0.0, "from below a roof is no floor")
+	assert_eq(land.surface(Vector2(12, 0)), 0.0)
+
+
+func test_walls_push_out_but_one_walks_under_branches() -> void:
+	assert_almost_eq(land.push_out(Vector2(5, 1.8), 0.0, 0.4).y, 2.4, 0.01)
+	assert_eq(land.push_out(Vector2(-6, 0), 0.0, 0.4), Vector2(-6, 0))
+	assert_eq(land.push_out(Vector2(5, 1), 4.0, 0.4), Vector2(5, 1), "on top nothing pushes")
+	assert_eq(land.push_out(Vector2(50, 0), 0.0, 0.4), Vector2(20, 0))
+	var out: Vector2 = land.push_out(Vector2(-6, 8), 0.0, 0.4)
+	assert_false(Terrain.covers(land.solids[3], out, 0.39), "turned houses too")
+
+
+func test_water_and_bridge() -> void:
+	assert_true(land.wet(Vector2(6, 8), 0.0))
+	assert_false(land.wet(Vector2(0, 8), 0.3), "on the bridge")
+	assert_false(land.wet(Vector2(6, 8), 3.0), "above it")
+	assert_gt(absf(land.push_out(Vector2(6, 9), 0.0, 0.4).y - 8.0), 2.0)
+
+
+func test_walls_to_run_up() -> void:
+	var found: Dictionary = land.wall(Vector2(5, 2.45), 0.0, Vector2(0, -1), 0.4)
+	assert_almost_eq((found["out"] as Vector2).y, 1.0, 0.01)
+	assert_true(land.wall(Vector2(5, 2.45), 0.0, Vector2(0, 1), 0.4).is_empty(), "not when running away from it")
+
+
+func test_a_ray_finds_the_roof_before_the_ground() -> void:
+	var hit: Vector3 = land.ray(Vector3(5, 14, 9), Vector3(0, -14, -10.0).normalized())
+	assert_gt(hit.y, 2.9)
+	hit = land.ray(Vector3(12, 14, 10), Vector3(0, -14, -10.0).normalized())
+	assert_almost_eq(hit.y, 0.0, 0.01)
+
+
+func test_the_way_is_clear_or_not() -> void:
+	assert_false(land.clear(Vector2(5, 6), Vector2(5, -6), 0.0))
+	assert_true(land.clear(Vector2(12, 4), Vector2(12, -6), 0.0))
+	assert_true(land.clear(Vector2(0, 4), Vector2(0, 12), 0.0), "over the bridge")
+	assert_false(land.clear(Vector2(8, 4), Vector2(8, 12), 0.0), "not through the water")
+
+
+func test_an_abyss_has_ground_only_on_its_floors() -> void:
+	var cliff: Terrain = Terrain.from_layout({"half": [30, 30], "abyss": true, "floors": [{"at": [0, 0], "size": [10, 10]}], "solids": []})
+	assert_eq(cliff.surface(Vector2(4, 4)), 0.0)
+	assert_eq(cliff.surface(Vector2(9, 0)), Terrain.NOTHING)
+
+
+func test_leaps() -> void:
+	var up: Leap = Leap.between(Vector3.ZERO, Vector3(6, 3, 0))
+	var top: float = 0.0
+	while not up.over():
+		top = maxf(top, up.advance(0.02).y)
+	assert_gt(top, 3.5)
+	assert_eq(up.at(9.0), Vector3(6, 3, 0))
+	assert_lt(Leap.between(Vector3.ZERO, Vector3(2, 0, 0)).seconds, up.seconds)
+	var down: Leap = Leap.fall(Vector3(0, 4, 0), 0.0)
+	assert_lt(down.at(down.seconds * 0.5).y, 4.0)

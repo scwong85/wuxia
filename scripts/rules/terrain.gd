@@ -1,0 +1,216 @@
+class_name Terrain
+extends RefCounted
+## The shape of a place as plain numbers: solids to stand on, water to run over, and where the ground ends.
+## Heights are metres; ground is 0. Built from a layout in data/places (see PLAN.md, "Places").
+
+const STEP: float = 0.5  ## a height that people simply walk up
+const NOTHING: float = -1000.0  ## there is no ground here
+const DEEP: float = -9.0  ## falling below this height ends in the abyss
+const TALL: float = 1.8
+
+## Each: at (Vector2), half (Vector2), turn (radians), round, base, top, and ridge for a roof whose top is at the middle.
+var solids: Array[Dictionary] = []
+var waters: Array[Dictionary] = []
+var floors: Array[Dictionary] = []  ## with an abyss: the only places that have ground
+var abyss: bool = false
+var half: Vector2 = Vector2(INF, INF)  ## nobody leaves this rectangle
+
+
+static func from_layout(layout: Dictionary) -> Terrain:
+	var made: Terrain = Terrain.new()
+	made.half = pair(layout["half"]) if layout.has("half") else Vector2(INF, INF)
+	made.abyss = layout.get("abyss", false)
+	for one: Dictionary in layout.get("solids", []):
+		var solid: Dictionary = _shape(one)
+		solid["top"] = float(one["top"])
+		solid["base"] = float(one.get("base", NOTHING))
+		if one.has("ridge"):
+			solid["ridge"] = float(one["ridge"])
+		if one.has("climb"):
+			solid["climb"] = one["climb"]
+		made.solids.append(solid)
+	for one: Dictionary in layout.get("water", []):
+		made.waters.append(_shape(one))
+	for one: Dictionary in layout.get("floors", []):
+		made.floors.append(_shape(one))
+	return made
+
+
+static func pair(list: Array) -> Vector2:
+	return Vector2(float(list[0]), float(list[1]))
+
+
+static func _shape(one: Dictionary) -> Dictionary:
+	return {"at": pair(one["at"]), "half": pair(one["size"]) * 0.5, "turn": deg_to_rad(float(one.get("turn", 0.0))), "round": one.get("round", false)}
+
+
+static func _local(shape: Dictionary, p: Vector2) -> Vector2:
+	return (p - (shape["at"] as Vector2)).rotated(shape["turn"])
+
+
+static func _world(shape: Dictionary, p: Vector2) -> Vector2:
+	return p.rotated(-float(shape["turn"])) + (shape["at"] as Vector2)
+
+
+static func covers(shape: Dictionary, p: Vector2, more: float = 0.0) -> bool:
+	var at: Vector2 = _local(shape, p)
+	var size: Vector2 = shape["half"]
+	if shape["round"]:
+		return at.length() <= size.x + more
+	return absf(at.x) <= size.x + more and absf(at.y) <= size.y + more
+
+
+## The height of a solid's top at this spot. Roofs rise towards the ridge, which runs along the local x axis, and curl at the eaves.
+static func top_of(solid: Dictionary, p: Vector2) -> float:
+	if not solid.has("ridge"):
+		return solid["top"]
+	var share: float = clampf(1.0 - absf(_local(solid, p).y) / (solid["half"] as Vector2).y, 0.0, 1.0)
+	return lerpf(solid["top"], solid["ridge"], share ** 1.35)
+
+
+func ground(p: Vector2) -> float:
+	return 0.0 if not abyss or floors.any(func(one: Dictionary) -> bool: return covers(one, p)) else NOTHING
+
+
+## What somebody at height `y` stands on, or would fall to.
+func surface(p: Vector2, y: float = INF) -> float:
+	var best: float = ground(p)
+	for solid: Dictionary in solids:
+		if covers(solid, p):
+			var top: float = top_of(solid, p)
+			if top > best and top <= y + STEP:
+				best = top
+	return best
+
+
+## True on open water, not on a bridge or a boat over it.
+func wet(p: Vector2, y: float) -> bool:
+	return y < 0.4 and waters.any(func(one: Dictionary) -> bool: return covers(one, p)) and surface(p, y) <= 0.01
+
+
+## Moves a point out of everything too high to walk up, out of water and back inside the bounds.
+func push_out(p: Vector2, y: float, radius: float, dry: bool = true) -> Vector2:
+	for turn: int in 2:
+		for solid: Dictionary in solids:
+			if y + STEP < top_of(solid, p) and y + TALL > float(solid["base"]) and covers(solid, p, radius):
+				p = _out_of(solid, p, radius)
+	if dry and y < 0.4:
+		for water: Dictionary in waters:
+			if covers(water, p, 0.1) and surface(p, y) <= 0.01:
+				p = _out_of(water, p, 0.12)
+	return p.clamp(-half, half)
+
+
+static func _out_of(shape: Dictionary, p: Vector2, radius: float) -> Vector2:
+	var at: Vector2 = _local(shape, p)
+	var size: Vector2 = shape["half"]
+	if shape["round"]:
+		return _world(shape, (at.normalized() if at != Vector2.ZERO else Vector2.RIGHT) * (size.x + radius))
+	var left: Vector2 = size + Vector2(radius, radius) - at.abs()
+	if left.x < left.y:
+		at.x = (size.x + radius) * (1.0 if at.x >= 0.0 else -1.0)
+	else:
+		at.y = (size.y + radius) * (1.0 if at.y >= 0.0 else -1.0)
+	return _world(shape, at)
+
+
+## The wall that somebody at `p` runs against when moving `way`, or an empty dictionary: {"out": direction away from it, "solid"}.
+func wall(p: Vector2, y: float, way: Vector2, radius: float) -> Dictionary:
+	for solid: Dictionary in solids:
+		if y + STEP >= top_of(solid, p) or y + 0.6 < float(solid["base"]) or not covers(solid, p, radius + 0.12):
+			continue
+		var out: Vector2 = (p - _nearest_inside(solid, p))
+		if out.length() < 0.001:
+			continue
+		out = out.normalized()
+		if way.normalized().dot(-out) > 0.35:
+			return {"out": out, "solid": solid}
+	return {}
+
+
+static func _nearest_inside(shape: Dictionary, p: Vector2) -> Vector2:
+	var at: Vector2 = _local(shape, p)
+	var size: Vector2 = shape["half"]
+	if shape["round"]:
+		return shape["at"]
+	return _world(shape, at.clamp(-size, size))
+
+
+## Where a line from the camera meets the place first: a roof, a branch or the ground.
+func ray(from: Vector3, way: Vector3) -> Vector3:
+	var best: Vector3 = from + way * (-from.y / way.y) if way.y < -0.001 else from
+	# Walking down the line is exact enough for a marker, and works for curved roofs too.
+	var at: Vector3 = from
+	var step: Vector3 = way.normalized() * 0.25
+	for i: int in 240:
+		at += step
+		if at.y <= 0.0:
+			break
+		for solid: Dictionary in solids:
+			var p: Vector2 = Vector2(at.x, at.z)
+			if covers(solid, p):
+				var top: float = top_of(solid, p)
+				if at.y <= top and at.y - step.y >= top - 0.05:
+					return Vector3(at.x, top, at.z)
+	return best
+
+
+## Where a leap towards `wanted` comes down: the spot itself or the nearest one that carries a person.
+## Vector3.INF when there is none. `any_height` takes the highest place there instead of the height aimed at.
+func landing(from: Vector3, wanted: Vector3, any_height: bool = false) -> Vector3:
+	var start: Vector2 = Vector2(from.x, from.z)
+	var aim: Vector2 = start + (Vector2(wanted.x, wanted.z) - start).limit_length(Leap.REACH)
+	var highest: float = from.y + Leap.CLIMB
+	if not any_height:
+		highest = minf(highest, wanted.y + STEP * 0.5)
+	for ring: int in 6:
+		for i: int in (1 if ring == 0 else 10):
+			var p: Vector2 = aim + Vector2.RIGHT.rotated(TAU * i / 10.0) * ring * 0.45
+			var height: float = surface(p, highest - STEP)
+			if height <= NOTHING or start.distance_to(p) > Leap.REACH + 0.5:
+				continue
+			if push_out(p, height, 0.3, false).distance_to(p) < 0.02:
+				return Vector3(p.x, height, p.y)
+	return Vector3.INF
+
+
+## Whether something solid is at this point, so a missile stops there.
+func blocks(at: Vector3) -> bool:
+	var p: Vector2 = Vector2(at.x, at.z)
+	return solids.any(func(one: Dictionary) -> bool: return at.y > float(one["base"]) and covers(one, p, -0.1) and at.y < top_of(one, p) - 0.1)
+
+
+## Whether one step this way stays on the level and dry.
+func open(p: Vector2, step: Vector2, y: float) -> bool:
+	var there: Vector2 = p + step
+	return absf(surface(there, y) - y) <= STEP and not wet(there, y) and push_out(there, y, 0.35).distance_to(there) < 0.05
+
+
+## Whether somebody can walk straight from one spot to another at this height.
+func clear(from: Vector2, to: Vector2, y: float) -> bool:
+	var way: Vector2 = to - from
+	var steps: int = ceili(way.length() / 0.5)
+	var level: float = y
+	for i: int in range(1, steps + 1):
+		var p: Vector2 = from + way * i / steps
+		var next: float = surface(p, level)
+		if absf(next - level) > STEP or wet(p, level):
+			return false
+		for solid: Dictionary in solids:
+			if covers(solid, p, 0.3) and top_of(solid, p) > level + STEP and float(solid["base"]) < level + TALL:
+				return false
+		level = next
+	return true
+
+
+## A dry spot near `p` where somebody can stand, preferring the same height.
+func footing(p: Vector2, y: float) -> Vector3:
+	for ring: int in 6:
+		for i: int in 8:
+			var there: Vector2 = p + Vector2.RIGHT.rotated(TAU * i / 8.0) * ring * 0.7
+			var height: float = surface(there, y + 0.6)
+			if height > NOTHING and not wet(there, height) and push_out(there, height, 0.35) == there:
+				return Vector3(there.x, height, there.y)
+			if ring == 0:
+				break
+	return Vector3(p.x, maxf(surface(p, y), 0.0), p.y)

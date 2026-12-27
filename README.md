@@ -15,6 +15,7 @@ Now: **milestone 1**, an arena for hitting dummies until it feels good. [Play it
 | Parry | Right click or K | LB |
 | Dodge | Space | B |
 | Swap weapon | Tab | Y |
+| 轻功: hold, aim, let go. Against a wall: run up it | Shift | A |
 | Tuning panel | T | – |
 | Play together | P | – |
 | Training screen: 内功, styles and every form | G | – |
@@ -45,6 +46,8 @@ server has to wake up. Everybody needs the same version of the game.
 Options go after `?` in the browser, or after `--` on the command line:
 
 - `auto=1&attack=1&seconds=20` lets the arena fight by itself and prints what happened.
+- `scene=village` opens the 轻功 village; with `auto=1` the hero crosses it alone.
+- `scene=trial&fight=raid` starts one fight from `data/encounters.json`.
 - `scene=proof&count=30&test=20` opens the speed test from milestone 0.
 
 ## Where things are
@@ -52,6 +55,7 @@ Options go after `?` in the browser, or after `--` on the command line:
 | Folder | Holds |
 | --- | --- |
 | `data` | Every move and weapon. Mistakes are shown in the arena with file and field |
+| `data/places` | Layouts of places: houses, water, plants |
 | `scripts/rules` | Combat rules without any scene, so tests can run them alone |
 | `scripts/combat` | `Fighter`, hits, soft aim, dummies. They send `Events` |
 | `scripts/neigong` | One small script for the rule of each 内功; the numbers are in `data/neigong.json` |

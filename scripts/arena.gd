@@ -19,7 +19,7 @@ var _switch: CheckButton
 
 
 func _furnish() -> void:
-	add_child(Grove.new())
+	set_place({})
 	for one: Array in CAST:
 		dummies.append(Dummy.new(one[0], one[1], one[2], one[3], one[4]))
 	var all: Array[Foe] = []
@@ -65,7 +65,7 @@ func all_down() -> void:
 
 
 func start_again() -> void:
-	hero.position = SharedFight.STARTS[maxi(Party.me - 1, 0) % SharedFight.STARTS.size()]
+	hero.position = start_place()
 	hero.rise()
 
 
@@ -79,6 +79,7 @@ func fill_menu(to: FightHud, rows: Node) -> void:
 	to.switch(rows, "Colour", Ink.show_pigment, true)
 	to.button(rows, "Change character", next_look)
 	to.button(rows, "Tuning (T)", func() -> void: tuning.visible = not tuning.visible)
+	to.button(rows, "Village (轻功)", func() -> void: Main.open("village"))
 	to.button(rows, "Fight for real", func() -> void: Main.open("trial"))
 
 

@@ -3,7 +3,7 @@ extends SceneTree
 
 
 func _init() -> void:
-	for folder: String in ["res://data", "res://data/styles"]:
+	for folder: String in ["res://data", "res://data/styles", "res://data/places"]:
 		for file: String in DirAccess.get_files_at(folder):
 			var path: String = folder.path_join(file)
 			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))

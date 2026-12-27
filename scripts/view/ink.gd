@@ -13,6 +13,8 @@ static func material(kind: String) -> ShaderMaterial:
 		_materials[kind] = made
 		if kind == "ink":
 			made.next_pass = material("outline")
+		elif kind == "scenery":
+			made.next_pass = material("outline_scenery")
 	return _materials[kind]
 
 
@@ -20,7 +22,13 @@ static func show_outlines(on: bool) -> void:
 	material("ink").next_pass = material("outline") if on else null
 
 
+## Scenery in front of this spot opens up.
+static func look_at(hero: Vector3) -> void:
+	for kind: String in ["scenery", "outline_scenery"]:
+		material(kind).set_shader_parameter("hero_at", hero + Vector3(0, 1, 0))
+
+
 ## False paints everything in plain ink.
 static func show_pigment(on: bool) -> void:
-	for kind: String in ["ink", "ground"]:
+	for kind: String in ["ink", "ground", "scenery", "water"]:
 		material(kind).set_shader_parameter("pigment", 1.0 if on else 0.0)

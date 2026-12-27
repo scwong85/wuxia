@@ -30,8 +30,10 @@ func was_parried(_by: Fighter, _amount: float) -> bool:
 	return false
 
 
-func hear_move(place: Vector3, heading: Vector3, pace: Vector3, life: float, is_down: bool, weapon: int) -> void:
+func hear_move(place: Vector3, heading: Vector3, pace: Vector3, life: float, is_down: bool, weapon: int, lean: float) -> void:
 	guide.hear(place, heading, pace)
+	if leap == null:
+		rotation.x = clampf(lean, -1.2, 0.0)
 	health = clampf(life, 0.0, most_health)
 	if is_down == (state == Kind.DOWN):
 		_wrong = 0.0
@@ -45,12 +47,18 @@ func hear_move(place: Vector3, heading: Vector3, pace: Vector3, life: float, is_
 
 
 func hear_act(what: String, id: String, place: Vector3, heading: Vector3, weapon: int, dash: float) -> void:
-	guide.hear(place, heading, Vector3.ZERO)
+	guide.hear(place, heading if what not in ["leap", "fall"] else Vector3.ZERO, Vector3.ZERO)
 	if weapon != slot:
 		_take(weapon)
 	match what:
+		"leap":
+			_leave()
+			fly(Leap.between(place, heading))
+		"fall":
+			_leave()
+			fly(Leap.dive(place, heading, Leap.fall(place, heading.y).seconds))
 		"move":
-			if style()["moves"].has(id):
+			if not move_of(id).is_empty():
 				start(id, heading, clampf(dash, 0.0, 6.0))
 		"dodge":
 			wish = heading

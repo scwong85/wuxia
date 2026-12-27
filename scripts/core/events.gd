@@ -14,5 +14,8 @@ signal swung(who: Fighter, move: Dictionary)
 signal dodged(who: Fighter)
 signal swapped(who: Fighter)
 signal began_form(who: Fighter, move: Dictionary)
+signal leapt(who: Fighter)
+signal landed(who: Fighter)
+signal sank(who: Fighter)  ## ran out of breath on the water and is back on dry land
 signal short_of_qi(who: Fighter)
 signal art_shown(who: Fighter, what: String, at: Vector3, direction: Vector3, size: float)  ## a 内功 did something

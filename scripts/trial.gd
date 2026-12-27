@@ -11,7 +11,7 @@ var _told: bool = false
 
 
 func _furnish() -> void:
-	add_child(Grove.new())
+	set_place({})
 	hero.rises = false
 
 
@@ -43,9 +43,10 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	_told = false
 	_banner.hide()
 	var about: Dictionary = StyleData.encounters()[plan["fight"]]
-	fight = Encounter.plan(about["waves"], int(plan.get("seed", 0)), clampi(int(plan.get("players", 1)), 1, Party.PLAYERS))
+	set_place(StyleData.place(about.get("place", "")))
+	fight = Encounter.plan(about["waves"], int(plan.get("seed", 0)), clampi(int(plan.get("players", 1)), 1, Party.PLAYERS), 0, start_at)
 	put_foes(fight.foes)
-	hero.position = SharedFight.STARTS[maxi(Party.me - 1, 0) % SharedFight.STARTS.size()]
+	hero.position = start_place()
 	hero.rise()
 	hero.qi = Fighter.QI
 	hud.announce(about["name"], about["english"])

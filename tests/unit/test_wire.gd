@@ -3,8 +3,8 @@ extends GutTest
 
 func test_only_messages_that_fit() -> void:
 	assert_true(Wire.fits(["keep", 3]))
-	assert_true(Wire.fits(["act", "dodge", "", Vector2.ZERO, Vector2.ONE, 0, 0.0]))
-	for wrong: Array in [[], [7], ["nothing"], ["keep"], ["keep", 3, 4], ["keep", "3"], ["act", "dodge", "", Vector2(NAN, 0), Vector2.ONE, 0, 0.0],
+	assert_true(Wire.fits(["act", "dodge", "", Vector3.ZERO, Vector3.ONE, 0, 0.0]))
+	for wrong: Array in [[], [7], ["nothing"], ["keep"], ["keep", 3, 4], ["keep", "3"], ["act", "dodge", "", Vector3(NAN, 0, 0), Vector3.ONE, 0, 0.0],
 			["move", 1, PackedFloat32Array([1, 2])], ["snap", 1, 1, false, PackedFloat32Array([INF])]]:
 		assert_false(Wire.fits(wrong), str(wrong))
 

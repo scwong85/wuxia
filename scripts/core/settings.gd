@@ -16,11 +16,11 @@ const PAD_FORMS: Dictionary[JoyButton, String] = {
 }
 const LABELS: Dictionary[String, String] = {
 	"light": "click", "form_1": "Q", "form_2": "E", "form_3": "R", "form_4": "F", "form_5": "V",
-	"parry": "right click", "dodge": "Space", "swap": "Tab",
+	"parry": "right click", "dodge": "Space", "swap": "Tab", "leap": "hold Shift",
 }
 const PAD_LABELS: Dictionary[String, String] = {
 	"light": "X", "form_1": "RT+A", "form_2": "RT+B", "form_3": "RT+X", "form_4": "RT+Y", "form_5": "RT+RB",
-	"parry": "LB", "dodge": "B", "swap": "Y",
+	"parry": "LB", "dodge": "B", "swap": "Y", "leap": "hold A",
 }
 
 const FILE: String = "user://settings.cfg"
@@ -70,6 +70,13 @@ func action_of(event: InputEvent) -> String:
 		var key: InputEventKey = event
 		return KEYS.get(key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode, "")
 	return ""
+
+
+## True while the button for 轻功 is down.
+func leap_held() -> bool:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return false
+	return Input.is_physical_key_pressed(KEY_SHIFT) or not _forms_held and Input.is_joy_button_pressed(0, JOY_BUTTON_A)
 
 
 func label(action: String) -> String:

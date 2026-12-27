@@ -25,9 +25,21 @@ const CHILL_SLOWS: float = 0.06  ## per layer
 const BLEED_TIME: float = 3.0
 const SWAP_TIME: float = 1.6
 const SWAP_BONUS: float = 1.3
+const CLIMB_SPEED: float = 4.6
+const WATER_QI: float = 13.0  ## every second
+const WALL_QI: float = 18.0
+const SINKS_AFTER: float = 0.55  ## seconds without running on the water
+const HEIGHT_REACH: float = 1.7  ## a blow touches nobody further above or below
 const TOUCH: float = 1.05  ## a dash stops this far from the target it aims at
 
+static var land: Terrain = Terrain.new()  ## the place everybody is in
+
 var styles: Array[Dictionary] = []
+var leap: Leap  ## the running leap or fall, or null
+var leap_goal: Vector3 = Vector3.INF  ## where the next leap goes
+var climbs: bool = false  ## runs up the wall in its way
+var climbing: bool = false
+var swims: bool = false  ## runs over water, and may fall off a roof
 var slot: int = 0
 var state: Kind = Kind.FREE
 var state_ms: float = 0.0
@@ -61,6 +73,11 @@ var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
 var _drawing: Dictionary[int, RibbonStroke] = {}
+var _leaps: int = 0  ## in this chain
+var _dry: float = 0.0  ## seconds on firm ground
+var _sinking: float = 0.0
+var _firm: Vector3 = Vector3.ZERO  ## the last safe place
+var _stood: Vector3 = Vector3.ZERO  ## the place at the start of this frame
 var _since_chain: float = INF
 var _hurt_ms: float = 0.0
 var _own_weapon: String  ## for a style that names none
@@ -182,6 +199,8 @@ func _act(now: float) -> void:
 			acted.emit("parry", "", 0.0)
 		"swap":
 			swap()
+		"leap":
+			_spring()
 		_:
 			var forms: Array = style()["forms"]
 			var number: int = int(action.trim_prefix("form_")) - 1
@@ -206,6 +225,9 @@ func gain_qi(amount: float) -> void:
 
 
 func _light() -> void:
+	if leap != null:
+		_strike_from_above()
+		return
 	var broken: Fighter = _broken_foe()
 	if broken != null and style().has("finisher"):
 		begin(style()["finisher"], broken.position - position)
@@ -218,9 +240,43 @@ func _light() -> void:
 	_since_chain = 0.0
 
 
+## On the way up a cut all around; on the way down a dive that lands as a heavy blow.
+func _strike_from_above() -> void:
+	var id: String = "air.slash" if leap.share() < 0.5 else "air.plunge"
+	chain = 0
+	start(id, facing(), 0.0)
+	acted.emit("move", id, 0.0)
+
+
+func _spring() -> void:
+	if leap_goal == Vector3.INF:
+		return
+	if not _pay((Leap.COST + Leap.MORE * _leaps) * build.factor("leapCost")):
+		return
+	_leaps += 1
+	_leave()
+	chain = 0
+	fly(Leap.between(position, leap_goal))
+	acted.emit("leap", "", 0.0)
+
+
+## Takes off, or falls.
+func fly(way: Leap) -> void:
+	climbing = false
+	rotation.x = 0.0
+	leap = null
+	if state != Kind.ATTACK or way.high > 0.0:
+		_enter(Kind.LEAP)
+		play("leap", 0.05, 1.0 if way.high > 0.0 else 0.6)
+	leap = way
+	if way.high > 0.0:
+		face(Vector3(way.to.x - way.from.x, 0, way.to.z - way.from.z))
+		Events.leapt.emit(self)
+
+
 func _broken_foe() -> Fighter:
 	for foe: Fighter in foes:
-		if foe.state == Kind.BROKEN and foe.position.distance_to(position) < FINISHER_REACH:
+		if foe.state == Kind.BROKEN and absf(foe.position.y - position.y) < HEIGHT_REACH and foe.position.distance_to(position) < FINISHER_REACH:
 			return foe
 	return null
 
@@ -265,10 +321,10 @@ func begin(id: String, direction: Vector3) -> bool:
 
 
 func _begin(id: String, direction: Vector3) -> void:
-	var move: Dictionary = style()["moves"][id]
+	var move: Dictionary = move_of(id)
 	var spots: PackedVector2Array = []
 	for foe: Fighter in foes:
-		if foe.alive():
+		if foe.alive() and absf(foe.position.y - position.y) < HEIGHT_REACH:
 			spots.append(flat(foe.position))
 	if direction.length_squared() < 0.0001:
 		direction = facing()
@@ -280,15 +336,22 @@ func _begin(id: String, direction: Vector3) -> void:
 	acted.emit("move", id, dash)
 
 
+func move_of(id: String) -> Dictionary:
+	var moves: Dictionary = style()["moves"]
+	return moves[id] if moves.has(id) else StyleData.find_move(id)
+
+
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = build.tune(style()["moves"][id], style()["id"], place_of(id))
+	var move: Dictionary = build.tune(move_of(id), style()["id"], place_of(id))
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
 	form.dash = dash
 	_enter(Kind.ATTACK)
+	if id == "air.plunge" and leap != null:
+		leap = Leap.dive(position, leap.to, float(move["hitWindowsMs"][0][0]) / 1000.0)
 	face(_heading)
 	play(str(move["clip"]), BLEND, float(move["clipSpeed"]), float(move["clipFromMs"]) / 1000.0)
 	Events.began_form.emit(self, move)
@@ -299,6 +362,12 @@ func start(id: String, heading: Vector3, dash: float) -> void:
 func _enter(next: Kind) -> void:
 	state = next
 	state_ms = 0.0
+	if climbing:
+		climbing = false
+		rotation.x = 0.0
+	# Struck out of the air.
+	if leap != null and leap.high > 0.0 and next in [Kind.HURT, Kind.BROKEN, Kind.HELD, Kind.DOWN, Kind.DODGE]:
+		leap = _drop(Vector3.ZERO)
 
 
 ## Ends the running move and lets its strokes dry.
@@ -322,9 +391,16 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	_fresh = maxf(_fresh - own, 0.0)
 	if form == null:
 		_since_chain += own
-	gain_qi(own * QI_BACK)
+	if not climbing and _sinking <= 0.0 and leap == null:
+		gain_qi(own * QI_BACK)
 	if state != Kind.BROKEN:
 		posture.recover(own)
+	_stood = position
+	_live(own, delta, now, view)
+	_settle(own)
+
+
+func _live(own: float, delta: float, now: float, view: Vector3) -> void:
 	# Knockback ignores hit-stop, so a struck fighter gives way at once.
 	position += push * delta
 	push = push.move_toward(Vector3.ZERO, delta * 24.0)
@@ -376,11 +452,126 @@ func _suffer(delta: float) -> void:
 
 func _rest() -> void:
 	hold = Power.Hold.NONE
+	if leap != null:
+		_enter(Kind.LEAP)
+		play("leap", 0.1, 1.0, 0.2)
+		return
 	_enter(Kind.FREE)
 	play(stance(), 0.15)
 
 
+## Puts it on the ground it has come to: over steps and roofs, around walls, off an edge, across water.
+func _settle(delta: float) -> void:
+	if leap != null:
+		position = leap.advance(delta)
+		if leap.over():
+			_touch_down()
+		return
+	if not mine or climbing:
+		return
+	var free: bool = swims and state in [Kind.FREE, Kind.DODGE]
+	var wet: bool = land.wet(flat(position), position.y)
+	var p: Vector2 = land.push_out(flat(position), position.y, RADIUS * 0.8, not free and not (swims and _sinking > 0.0))
+	var floor_height: float = land.surface(p, position.y)
+	if floor_height < position.y - Terrain.STEP:
+		if floor_height > Terrain.NOTHING and free:
+			leap = _drop((position - _stood) / maxf(delta, 0.001) * 0.7)
+			acted.emit("fall", "", 0.0)
+			fly(leap)
+			return
+		p = flat(_stood)  # nobody is pushed or lunges over an edge
+		floor_height = land.surface(p, _stood.y)
+		if floor_height < _stood.y - Terrain.STEP - 0.01:
+			floor_height = maxf(floor_height, 0.0)
+	position = Vector3(p.x, move_toward(position.y, floor_height, delta * 9.0), p.y)
+	if swims:
+		_tread(delta, wet)
+
+
+func _drop(speed: Vector3) -> Leap:
+	var down: Leap = Leap.fall(position, maxf(land.surface(flat(position), position.y), 0.0), speed.limit_length(SPEED))
+	var p: Vector2 = land.push_out(flat(down.to), 0.0 if down.to.y < 0.5 else down.to.y, RADIUS, false)
+	var height: float = land.surface(p, position.y)
+	down.to = Vector3(p.x, height, p.y) if height > Terrain.NOTHING else Vector3(position.x, maxf(land.surface(flat(position), position.y), 0.0), position.z)
+	return down
+
+
+func _touch_down() -> void:
+	position = leap.to
+	leap = null
+	Events.landed.emit(self)
+	if state == Kind.LEAP:
+		_enter(Kind.FREE)
+		play("land", 0.04)
+	if mine and swims and land.surface(flat(position), position.y) <= Terrain.NOTHING:
+		go_back()
+
+
+## Water carries whoever runs and has breath left. Then it is back to the last dry place, without harm.
+func _tread(delta: float, wet: bool) -> void:
+	if not wet:
+		_sinking = 0.0
+		_dry = _dry + delta if state == Kind.FREE else 0.0
+		if _dry > 0.35:
+			_leaps = 0
+			_firm = position
+		return
+	_dry = 0.0
+	var runs: bool = state == Kind.FREE and wish.length() > 0.3 and (qi > 0.0 or endless_qi)
+	if not endless_qi:
+		qi = maxf(qi - WATER_QI * build.factor("leapCost") * delta, 0.0)
+	_sinking = 0.01 if runs else _sinking + delta
+	if _sinking > SINKS_AFTER:
+		go_back()
+
+
+func go_back() -> void:
+	Events.sank.emit(self)
+	_sinking = 0.0
+	position = _firm
+	push = Vector3.ZERO
+	if state != Kind.DOWN:
+		_leave()
+		_rest()
+	Events.landed.emit(self)
+
+
+## Runs up what stands in the way. At the top it steps over.
+func _climb(delta: float) -> bool:
+	if not climbs or wish.length() < 0.3 or qi <= 0.0 and not endless_qi:
+		return false
+	var found: Dictionary = land.wall(flat(position), position.y, flat(wish), RADIUS)
+	if found.is_empty() or found["solid"].get("climb", true) == false:
+		return false
+	var into: Vector2 = -(found["out"] as Vector2)
+	if not climbing:
+		climbing = true
+		Events.leapt.emit(self)
+	if not endless_qi:
+		qi = maxf(qi - WALL_QI * build.factor("leapCost") * delta, 0.0)
+	var along: Vector2 = flat(wish) - into * flat(wish).dot(into)
+	position += Vector3(along.x * 3.0, CLIMB_SPEED, along.y * 3.0) * delta
+	face(Vector3(into.x, 0, into.y))
+	rotation.x = -1.05
+	if player.current_animation != "run":
+		play("run", 0.05, 1.5)
+	var over: Vector2 = flat(position) + into * (RADIUS + 0.75)
+	var top: float = land.surface(over, position.y + 0.7)
+	if top > position.y - 0.3 and top > 0.1:
+		fly(Leap.between(position, Vector3(over.x, top, over.y)))
+		acted.emit("leap", "", 0.0)
+		climbs = false  # until the button is pressed again
+	return true
+
+
 func _walk(delta: float) -> void:
+	if _climb(delta):
+		return
+	if climbing:  # let go, or out of breath
+		leap = _drop(-facing() * 2.0)
+		acted.emit("fall", "", 0.0)
+		fly(leap)
+		return
 	if wish.length() > 0.1:
 		position += wish.limit_length(1.0) * SPEED * delta
 		face(look if look != Vector3.ZERO else wish)
@@ -390,7 +581,7 @@ func _walk(delta: float) -> void:
 		player.speed_scale = maxf(wish.length(), 0.45) * (-1.0 if look != Vector3.ZERO and wish.dot(look) < -0.1 else 1.0)
 	else:
 		player.speed_scale = 1.0
-		if player.current_animation != stance():
+		if player.current_animation != stance() and not (player.current_animation == "land" and state_ms < 200.0):
 			play(stance(), 0.18)
 		if look != Vector3.ZERO:
 			face(look)
@@ -429,7 +620,8 @@ func _step(delta: float, time: float) -> void:
 		tick(delta)
 	else:
 		fade_flash(delta)
-	position += _heading * running.dash_between(before, running.ms)
+	if leap == null:
+		position += _heading * running.dash_between(before, running.ms)
 	var turn_at: float = running.move.get("turnMs", INF)
 	if before < turn_at and running.ms >= turn_at:
 		face(-_heading)  # past the enemy, and round to its back
@@ -454,7 +646,7 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 				strokes.append(fresh)
 				fresh.start(look, tint, faint, style().get("brush", {}), str(build.about().get("spread", "")))
 				_drawing[i] = fresh
-			var line: PackedVector3Array = line_of(look["from"])
+			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" else str(look["from"]))
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
 			var beyond: Vector3 = (line[0] - line[1]).normalized() * float(look.get("reach", 0.0))
 			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time + float(look.get("late", 0.0)))
@@ -650,6 +842,10 @@ func rise(share: float = 1.0) -> void:
 	health = most_health * share
 	posture = Posture.new(posture.most)
 	push = Vector3.ZERO
+	leap = null
+	_sinking = 0.0
+	_leaps = 0
+	_firm = position
 	qi = maxf(qi, QI * 0.5)
 	buffer.clear()
 	_rest()

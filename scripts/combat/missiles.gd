@@ -46,7 +46,7 @@ func _fly(from: Fighter, window: Dictionary, targets: Array[Fighter], turn: floa
 	one.merge({
 		"from": from, "targets": targets, "window": window, "id": from.form.id if from.form != null else "", "shape": shape,
 		"at": from.position + Vector3(0, HEIGHT, 0) + from.facing() * 0.5, "facing": from.facing(), "turn": turn,
-		"gone": 0.0, "home": false, "touched": {}, "paid": false,
+		"gone": 0.0, "home": false, "touched": {}, "paid": false, "rise": _rise(from, targets, float(shape["range"])),
 	}, true)
 	var node: MeshInstance3D = one["node"]
 	node.mesh = Person.weapon_mesh(str(shape.get("model", from.style().get("weapon", {}).get("model", "Knife"))))
@@ -54,6 +54,21 @@ func _fly(from: Fighter, window: Dictionary, targets: Array[Fighter], turn: floa
 	(one["stroke"] as RibbonStroke).start({"kind": "thrust", "width": 0.16, "life": 0.3}, from.tint, from.faint, from.style().get("brush", {}),
 		str(from.build.about().get("spread", "")))
 	_flying.append(one)
+
+
+## How steeply it has to climb or fall to meet the target it is thrown at.
+func _rise(from: Fighter, targets: Array[Fighter], far: float) -> float:
+	var best: float = INF
+	var rise: float = 0.0
+	for target: Fighter in targets:
+		var way: Vector3 = target.position - from.position
+		var height: float = way.y
+		way.y = 0.0
+		var length: float = way.length()
+		if target.alive() and length < far + 2.0 and length > 0.5 and length < best and way.normalized().dot(from.facing()) > 0.8:
+			best = length
+			rise = clampf(height / length, -1.6, 1.6)
+	return rise
 
 
 func _make() -> Dictionary:
@@ -116,12 +131,17 @@ func _move(one: Dictionary, delta: float, time: float) -> void:
 		way = (one["facing"] as Vector3).rotated(Vector3.UP, turn)
 		# It slows down before it turns back.
 		speed *= 1.0 - 0.55 * share * share if shape.get("returns", false) else 1.0
+	if not one["home"] and one["rise"] != 0.0:
+		way = (way + Vector3(0, one["rise"], 0)).normalized()
 	one["at"] += way * speed * delta
 	one["gone"] += speed * delta
 	var node: MeshInstance3D = one["node"]
 	node.position = one["at"]
 	node.basis = Basis(Quaternion(Vector3.UP, way)).scaled(Vector3.ONE * 1.5)
 	(one["stroke"] as RibbonStroke).add(one["at"], one["at"] - way * 0.3, time)
+	if not one["home"] and Fighter.land.blocks(one["at"]):
+		_land(one)
+		return
 	_touch(one, way)
 	if _flying.has(one) and not one["home"] and one["gone"] >= float(shape["range"]):
 		if shape.get("returns", false):
@@ -169,6 +189,6 @@ func _send_back(one: Dictionary, by: Fighter) -> void:
 	var way: Vector3 = shooter.position - by.position
 	way.y = 0.0
 	var back: Array[Fighter] = [shooter]
-	one.merge({"from": by, "targets": back, "facing": way.normalized(), "turn": 0.0, "gone": 0.0, "home": false, "touched": {},
+	one.merge({"from": by, "targets": back, "facing": way.normalized(), "turn": 0.0, "gone": 0.0, "home": false, "rise": 0.0, "touched": {},
 		"window": {"move": StyleData.find_move("liuying.3"), "index": 0}, "id": "liuying.3",
 		"shape": {"type": "throw", "count": 1, "spread": 0, "range": 16.0, "speed": 24.0, "radius": 0.5}}, true)

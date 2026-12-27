@@ -9,6 +9,7 @@ static var _weapons: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
 static var _encounters: Dictionary = {}
+static var _places: Dictionary[String, Dictionary] = {}
 static var _inners: Dictionary = {}
 
 
@@ -69,6 +70,16 @@ static func encounters() -> Dictionary:
 					if not enemies().has(kind):
 						problems.append("data/encounters.json: %s names %s, which is not in enemies.json" % [id, kind])
 	return _encounters
+
+
+## The layout of data/places/<id>.json, or {} for "".
+static func place(id: String) -> Dictionary:
+	if id == "":
+		return {}
+	if not _places.has(id):
+		_places[id] = read("res://data/places/%s.json" % id)
+		problems.append_array(DataCheck.place("data/places/%s.json" % id, _places[id]))
+	return _places[id]
 
 
 static func find_move(id: String) -> Dictionary:

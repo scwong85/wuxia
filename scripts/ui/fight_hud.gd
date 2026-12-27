@@ -144,6 +144,7 @@ func _process(delta: float) -> void:
 		_row("%s  %d" % [move["name"], roundi(float(move["qi"]) * _arena.hero.build.factor("qiCost"))], Settings.label("form_%d" % (i + 1)))
 	_row("Parry", Settings.label("parry"))
 	_row("Dodge", Settings.label("dodge"))
+	_row("轻功", Settings.label("leap"))
 
 
 func _row(text: String, button: String, size: int = 17) -> void:

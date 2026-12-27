@@ -25,7 +25,8 @@ func steer(who: Fighter, delta: float) -> void:
 	calm = maxf(calm - delta, 0.0)
 	who.wish = (pace / Fighter.SPEED).limit_length(1.0)
 	var gap: Vector3 = place + pace * minf(_age, AHEAD) - who.position
-	gap.y = 0.0
+	if who.leap != null:
+		return
 	if gap.length() > JUMP:
 		who.position += gap
 		return

@@ -59,6 +59,10 @@ func play(_delta: float) -> void:
 	hero.aim = way
 	if near._answers({}) and _rng.randf() < skill:
 		return
+	if absf(near.position.y - hero.position.y) > 1.0 and hero.leap == null and near.leap == null and not hero.busy():
+		hero.leap_goal = Fighter.land.landing(hero.position, near.position)
+		hero.press("leap", _stage.now)
+		return
 	if way.length() > 2.0 and hero.state == Fighter.Kind.FREE:
 		hero.wish = way.normalized()
 	if _stage.now < _next or way.length() > 2.6:
