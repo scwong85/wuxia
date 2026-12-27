@@ -880,7 +880,7 @@ Still open: day and night, more boards and recipes once the world is planned, an
 
 ## Story
 
-A draft that grew out of the idea below is in [docs/world-design.md](docs/world-design.md) and is not decided yet. The idea: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
+The draft of the world and its story, built on reflections in still water, is in [docs/world-design.md](docs/world-design.md) and is not decided yet. It grew out of an earlier idea: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
 
 ## Co-op for up to 4
 
