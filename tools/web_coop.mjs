@@ -45,6 +45,9 @@ await wait(() => first.room, 60);
 const second = await open(`room=${first.room}`);
 await wait(() => first.result && second.result, 180);
 await new Promise((go) => setTimeout(go, 4000));
+// A slow machine can lose the direct line for a moment. The games then talk over the relay and must find it again.
+await wait(() => first.result?.direct === 1 && second.result?.direct === 1, 60);
+await new Promise((go) => setTimeout(go, 1500));
 if (args('picture')) await second.page.screenshot({ path: args('picture') });
 function args(name) { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : ''; }
 const [a, b] = [first.result, second.result];
