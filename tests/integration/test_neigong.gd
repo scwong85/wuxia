@@ -117,6 +117,29 @@ func test_the_void_pulls_and_pays_back() -> void:
 	assert_gt(plain, 0.0)
 
 
+func test_a_guard_keeps_what_the_void_has_stored() -> void:
+	_learn("guixu")
+	hero.take_up(["gudeng"])
+	hero.art.charge = 0.5
+	hero.start("gudeng.1", Vector3(0, 0, 1), 0.0)
+	assert_eq(hero.art.charge, 0.5)
+	hero.start("gudeng.2", Vector3(0, 0, 1), 0.0)
+	assert_eq(hero.art.charge, 0.0)
+
+
+func test_wider_milestones_reach_further() -> void:
+	for id: String in ["chiyao", "panyue"]:
+		var build: Build = Build.new()
+		build.inner = id
+		assert_false(build.rule().has("wide"))
+		build.inner_tier = 1
+		assert_gt(float(build.rule()["wide"]), 1.1, id)
+		build.inner_tier = 2
+		var plain: float = build.rule()["wide"]
+		build.inner_way = 0
+		assert_almost_eq(float(build.rule()["wide"]), plain * 1.45, 0.001, id)
+
+
 func test_only_lightness_costs_qi() -> void:
 	hero.endless_qi = false
 	hero.qi = 5.0

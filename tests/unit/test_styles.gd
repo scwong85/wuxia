@@ -30,9 +30,11 @@ func test_mistakes_name_file_and_field() -> void:
 	broken["moves"]["tingyu.4"]["strokes"][0]["from"] = "nose"
 	broken["moves"]["tingyu.5"]["hitWindowsMs"] = [[300.0, 200.0]]
 	broken["chain"].append("tingyu.9")
+	broken["moves"]["tingyu.4"]["stedy"] = true
+	broken["moves"]["tingyu.4"]["hold"] = {"by": "rope", "ms": 500.0, "for": 1.0}
 	var found: String = "\n".join(DataCheck.style("x.json", broken, Person.clips()))
 	for wanted: String in ["x.json: moves.tingyu.3.cancelFromMs is missing", "moves.tingyu.1.shape.type", "moves.tingyu.2.clip names nothing",
-			"moves.tingyu.4.strokes[0].from", "moves.tingyu.5.hitWindowsMs[0]", "chain names tingyu.9"]:
+			"moves.tingyu.4.strokes[0].from", "moves.tingyu.5.hitWindowsMs[0]", "moves.tingyu.4.stedy", "moves.tingyu.4.hold.by", "moves.tingyu.4.hold.for", "chain names tingyu.9"]:
 		assert_string_contains(found, wanted)
 	assert_gt(DataCheck.style("x.json", {}).size(), 3, "an empty file is no crash")
 

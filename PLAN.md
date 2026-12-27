@@ -648,7 +648,7 @@ A level gives two points, so a hero of level 30 has spent 58. One attribute take
 | Attribute | Each point gives | At 40 points |
 | --- | --- | --- |
 | **力道** Force | 外功 of heavy weapons +1%, posture damage +0.8% | +40%, +32% |
-| **身法** Agility | 外功 of light weapons +1%, perfect dash window +0.75 ms, attack speed +0.15%, 轻功 cost −0.75% | +40%, 180 → 210 ms, +6%, −30% |
+| **身法** Agility | 外功 of light weapons +1%, perfect dash window +0.75 ms, attack speed +0.2%, 轻功 cost −0.7% | +40%, 180 → 210 ms, +8%, −28% |
 | **根骨** Constitution | Health +1.5%, own posture +1%, damage taken −0.3% | +60%, +40%, −12% |
 | **内息** Breath | 内劲 +1%, most 真气 +1, 真气 recovery +1% | +40%, 100 → 140, +40% |
 | **悟性** Insight | Waits of 强 and 绝 −0.4%, damage of 绝 +0.8% | −16%, +32% |

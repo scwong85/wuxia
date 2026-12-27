@@ -70,9 +70,10 @@ func hit_landing(target: Fighter, power: Power, id: String) -> void:
 	power.bleed += float(here.get("bleed", 0.0)) * Damage.BASE
 	power.chill += float(here.get("chill", 0.0))
 	power.pull = maxf(power.pull, float(here.get("pull", 0.0)))
-	if here.has("hold") and power.hold == Power.Hold.NONE:
-		power.hold = Power.Hold.POINT
-		power.hold_ms = float(here["hold"])
+	if here.has("hold"):
+		if power.hold == Power.Hold.NONE:
+			power.hold = Power.Hold.POINT
+		power.hold_ms = maxf(power.hold_ms, float(here["hold"]))
 
 
 func hit_landed(hit: Dictionary, id: String) -> void:

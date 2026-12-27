@@ -83,7 +83,7 @@ func rule() -> Dictionary:
 		var factors: Dictionary = about()["ways"][inner_way]["factors"]
 		for key: String in factors:
 			if key in ["wide", "windborne"]:
-				made[key] = float(factors[key])
+				made[key] = float(made.get(key, 1.0)) * float(factors[key])
 			elif made.has(key):
 				made[key] = float(made[key]) * float(factors[key])
 	return made

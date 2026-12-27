@@ -2,7 +2,7 @@
 
 For planning new styles. Part 1 to 4 list everything that takes part in a fight today. Part 5 says what a new style can do with data alone. Part 6 lists gaps and ideas.
 
-The tables are made from the files in `data/` by a script, as they stood in version 0.16.0. When a number here and a number in `data/` differ, `data/` is right. Remedies, meals, and stones set into weapons were being built while this was written, so they are not in it. Chinese names come first, English names after them, and ids in `code`.
+The tables are made from the files in `data/` by a script, as they stood in version 0.17.2. When a number here and a number in `data/` differ, `data/` is right. Stones in weapons, medicine and meals are in `data/craft.json` and in part 4. Chinese names come first, English names after them, and ids in `code`.
 
 **Contents:** [1 How combat works](#1-how-combat-works) · [2 Styles](#2-styles) · [3 内功](#3-内功-inner-arts) · [4 Everything else in a fight](#4-everything-else-in-a-fight) · [5 Design toolbox](#5-design-toolbox) · [6 Gaps and ideas](#6-gaps-and-ideas)
 
@@ -395,8 +395,8 @@ Sweeps gather or spread the crowd. From level 7 the ultimate changes kind: ink d
 | answer (level 10) | 回帚 Returning Broom | 27 | 29 | all around, 4.4 m | 0.23 s | heavy, throws far back |
 | 绝 | 满山秋 Autumn on the Mountain | 111 in 6 hits | 99 | all around, 5.2 m | 1.62 s | last hit heavy, small hits do not stop you, pulls 1.4 m |
 | 绝 (level 4) | 满山秋 Autumn on the Mountain | 120 in 6 hits | 99 | all around, 6.6 m | 1.62 s | last hit heavy, small hits do not stop you, pulls 1.4 m |
-| 绝 (level 7) | 游龙出海 The Dragon Rises | 58 per dragon | 32 each | 1 ink dragon hunting everybody within 16 m | 1.3 s | heavy, small hits do not stop you |
-| 绝 (level 10) | 双龙出海 Two Dragons Rise | 44 per dragon | 26 each | 2 ink dragons hunting everybody within 16 m | 1.3 s | heavy, small hits do not stop you |
+| 绝 (level 7) | 游龙出海 The Dragon Rises | 123 per dragon | 76 each | 1 ink dragon hunting everybody within 16 m | 1.3 s | heavy, small hits do not stop you |
+| 绝 (level 10) | 双龙出海 Two Dragons Rise | 71 per dragon | 48 each | 2 ink dragons hunting everybody within 16 m | 1.3 s | heavy, small hits do not stop you |
 | finisher | 叶落归根 Leaves to the Root | 85 | 0 | circle of 2.2 m, set 1.4 m ahead | 0.64 s | heavy, 2 m forward |
 
 **变招**
@@ -425,8 +425,8 @@ Must stand close, but has several moments when nothing touches it. 贴影 after 
 | 强 (level 7) | 连环 Linked Stabs | 93 in 8 hits | 59 | narrow, 1.8 m ahead, 1.1 m wide | 0.73 s | last hit heavy, wound of 16 health, 1.6 m forward |
 | 强 (level 10) | 错身 Slip Past | 36 in 2 hits | 20 | all around, 2.1 m | 0.32 s | nothing touches you 0–0.22 s, 1.6 m back |
 | 强 after a dash (level 4) | 贴影 Close as a Shadow | 43 | 20 | narrow, 2 m ahead, 1.4 m wide | 0.36 s | heavy, nothing touches you 0.05–0.19 s, passes through and turns round behind the enemy, 3.4 m forward |
-| answer | 背刺 Backstab | 43 | 27 | narrow, 2 m ahead, 1.2 m wide | 0.17 s | heavy, wound of 24 health |
-| answer (level 10) | 背刺 Backstab | 32 | 36 | narrow, 2.5 m ahead, 1.5 m wide | 0.17 s | heavy, wound of 24 health |
+| answer | 背刺 Backstab | 35 | 27 | narrow, 2 m ahead, 1.2 m wide | 0.17 s | heavy, wound of 24 health |
+| answer (level 10) | 背刺 Backstab | 36 | 36 | narrow, 2.5 m ahead, 1.5 m wide | 0.17 s | heavy, wound of 24 health |
 | 绝 | 藏锋 Hidden Edge | 125 in 5 hits | 90 | all around, 3.4 m | 1.05 s | last hit heavy, nothing touches you 0.08–0.8 s, wound of 40 health |
 | 绝 (level 4) | 藏锋 Hidden Edge | 133 in 5 hits | 90 | all around, 4.25 m | 1.05 s | last hit heavy, nothing touches you 0.08–0.8 s, wound of 40 health |
 | 绝 (level 7) | 十面无影 Ten Sides, No Shadow | 163 in 7 hits | 103 | all around, 4.76 m | 1.32 s | last hit heavy, small hits do not stop you, nothing touches you 0.08–0.8 s, wound of 40 health |
@@ -541,10 +541,10 @@ The most 内劲 of all. 引丝 pulls the crowd together, 缠结 ties it, 收线 
 | At | One way | The other way |
 | --- | --- | --- |
 | Level 4 | **绞丝 Tightened Thread** (强). 强 leaves its target bleeding. *damage ×1.08; wound of 6 health.* | **结网 Woven Net** (强). 强 passes on to those beside the target. *34% to others within 2.6 m of the target.* |
-| Level 7 | **锁心 Locked Heart** (answer). The answer holds its target for longer. *damage ×1.15; posture damage ×1.3.* | **连针 Paired Needles** (攻). 攻 throws one more needle. *damage ×0.85; +1 missile.* |
+| Level 7 | **锁心 Locked Heart** (answer). The answer holds its target for longer. *damage ×1.15; posture damage ×1.3; holds 1.3 s.* | **连针 Paired Needles** (攻). 攻 throws one more needle. *damage ×0.85; +1 missile.* |
 | Level 10 | **一线牵 A Single Thread** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **蛛网 Spider Web** (绝). After 绝 the web goes on drawing enemies in. *pulls 0.8 m; field of 6 m for 3 s, 27% every 0.5 s, follows you.* |
 
-**Two 变招 do less than they say today.** 封脉 of 听松扇法 promises a longer hold, but the answer already holds for 0.7 s and that shorter hold wins, so only the damage grows. 锁心 of 牵丝针 promises the same and has no hold in its data. For the same reason the 顿悟 封脉 does not lengthen the answers of these two styles.
+When a move holds already and a 变招 or 顿悟 holds as well, the longer hold counts.
 
 Finishers kill whoever is broken, so their damage only counts for bosses with a phase left, which it does not kill.
 
@@ -565,9 +565,9 @@ One 内功 is active. It acts on every hit of every style, and it colours the in
 | Level | Milestone | In numbers |
 | --- | --- | --- |
 | 1 | Every third hit bursts | every 3rd hit bursts with 25.2% of a plain blow, over 1.8 m |
-| 4 | Bursts reach further and hit harder | every 3rd hit bursts with 37.2% of a plain blow, over 1.8 m |
-| 7 | Bursts leave burning ink | every 3rd hit bursts with 42% of a plain blow, over 1.8 m; leaves a wound of 20 health |
-| 10 | A burst on something that burns sets off another | every 3rd hit bursts with 34.8% of a plain blow, over 1.8 m; leaves a wound of 22 health; a burst on something that burns sets off up to three more |
+| 4 | Bursts reach further and hit harder | every 3rd hit bursts with 37.2% of a plain blow, over 2.2 m |
+| 7 | Bursts leave burning ink | every 3rd hit bursts with 42% of a plain blow, over 2.2 m; leaves a wound of 20 health |
+| 10 | A burst on something that burns sets off another | every 3rd hit bursts with 34.8% of a plain blow, over 2.3 m; leaves a wound of 22 health; a burst on something that burns sets off up to three more |
 
 **Choice at level 7:** 燎原 Prairie Fire: Bursts are much wider. (reach of its effect ×1.45) **or** 焚心 Burning Heart: Bursts are stronger and burn deeper. (strength ×1.15, wound ×1.6)
 
@@ -591,9 +591,9 @@ One 内功 is active. It acts on every hit of every style, and it colours the in
 | Level | Milestone | In numbers |
 | --- | --- | --- |
 | 1 | Heavy hits send a shockwave | a heavy hit sends a wave of 44% of a plain blow, 4.6 × 2.2 m, once for each move |
-| 4 | The wave is wider and stronger | a heavy hit sends a wave of 57.8% of a plain blow, 4.6 × 2.2 m, once for each move |
-| 7 | A strong attack shields you: half the harm for a moment | a heavy hit sends a wave of 68.8% of a plain blow, 4.6 × 2.2 m, once for each move; 强 halves harm for 2.5 s |
-| 10 | Nothing interrupts your ultimate | a heavy hit sends a wave of 92.4% of a plain blow, 4.6 × 2.2 m, once for each move; 强 halves harm for 3 s; nothing interrupts 绝 |
+| 4 | The wave is wider and stronger | a heavy hit sends a wave of 57.8% of a plain blow, 5.8 × 2.8 m, once for each move |
+| 7 | A strong attack shields you: half the harm for a moment | a heavy hit sends a wave of 68.8% of a plain blow, 5.8 × 2.8 m, once for each move; 强 halves harm for 2.5 s |
+| 10 | Nothing interrupts your ultimate | a heavy hit sends a wave of 92.4% of a plain blow, 6.2 × 3 m, once for each move; 强 halves harm for 3 s; nothing interrupts 绝 |
 
 **Choice at level 7:** 地裂 Split Earth: The wave runs further and wider. (reach of its effect ×1.45) **or** 不动 Immovable: The shield lasts much longer. (time of the shield ×1.8)
 
@@ -620,6 +620,8 @@ One 内功 is active. It acts on every hit of every style, and it colours the in
 | 4 | The pull is stronger, and more is stored | hits pull 1.1 m; harm taken is stored, up to +80% for the next 强 or 绝 (full after losing 40% of your health) |
 | 7 | Every hit returns a little 真气 | hits pull 1.1 m; harm taken is stored, up to +100% for the next 强 or 绝 (full after losing 40% of your health); each hit returns 1.5 真气 |
 | 10 | The ultimate lets go of nearly twice what is stored | hits pull 1.3 m; harm taken is stored, up to +120% for the next 强 or 绝 (full after losing 40% of your health); each hit returns 2 真气; 绝 lets go of ×1.8 |
+
+A stage that is only a guard, such as 挑灯 of 孤灯剑法, keeps what is stored for the stage after it.
 
 **Choice at level 7:** 吞海 Swallow the Sea: Hits pull from much further. (pull ×1.6) **or** 反噬 Turned Back: Harm you take is stored faster, and more of it. (most that can be stored ×1.4)
 
@@ -665,7 +667,7 @@ Found on a journey, gone at its end. Each works with every style unless it says 
 | 顿悟 | Id | Changes | What it does | In numbers |
 | --- | --- | --- | --- | --- |
 | 连环 Linked Blows | `chain` | 攻 | The last touch of every 攻 is followed by another. | 1 more touch of 40% |
-| 环环相扣 Unbroken Chain | `chain2` | 攻 | Two more touches follow every 攻. | 1 more touch of 40%; needs 连环 |
+| 环环相扣 Unbroken Chain | `chain2` | 攻 | One more touch follows every 攻. | 1 more touch of 40%; needs 连环 |
 | 回风 Whirling Wind | `whirl` | 攻 | Every 攻 sweeps all around you. | damage ×0.85; hits all around |
 | 寒意 Chill | `cold` | 攻 | 攻 leaves frost and slows. | 1 layer of frost |
 | 裂帛 Torn Silk | `spill` | 强 | 强 passes on to everybody beside its target. | 60% to others within 3.2 m of the target |
@@ -786,6 +788,27 @@ Health above is for the first difficulty and one player. The five difficulties a
 
 Other files in `data/styles/` that no hero learns: `dummy_fist` and `dummy_sabre` (practice dummies), `foe_stone` (a thrown stone that several enemies share), and `air` (the two leap attacks, and the plain touches that 变招, 顿悟 and milestones use).
 
+### Stones, medicine and meals
+
+A weapon holds one stone, or two in the best grade. A stone is written like a 顿悟 and always acts while the weapon is worn.
+
+| Kind | Name | What it does |
+| --- | --- | --- |
+| Stone | 寒玉 Frost Jade | 攻 leaves a little frost. |
+| Stone | 磁石 Lodestone | 强 pulls enemies in. |
+| Stone | 雷击石 Thunder Stone | The last touch of 绝 is followed by another. |
+| Stone | 风眼石 Eye of the Wind | A dash strikes whoever you pass. |
+| Stone | 回音石 Echo Stone | Changing the weapon strikes everybody near. |
+| Stone | 陨星石 Fallen Star | Landing from 轻功 shakes everybody near. |
+| Medicine | 金疮药 Wound Salve | Gives back 40% of your health. |
+| Medicine | 清气散 Clear Breath Powder | Fills your 真气, and gives back a little health. |
+| Medicine | 定神丸 Steady Mind Pill | Restores your posture, and 强 and 绝 are ready at once. |
+| Meal | 雨前茶 Early Spring Tea | 真气 returns faster until your next journey ends. |
+| Meal | 笋煨肉 Bamboo Shoot Stew | More health until your next journey ends. |
+| Meal | 虎骨酒 Strong Wine | More damage, but you also take a little more, until your next journey ends. |
+
+Three medicines can be taken on one journey, 8 s apart. One meal at a time lasts until the next journey ends.
+
 ## 5. Design toolbox
 
 Everything in this part exists already. "Data" means: write it into a file in `data/`, no code.
@@ -875,7 +898,7 @@ Fields: `name`, `english`, `about`, `part` (`basic`, `strong`, `answer`, `ultima
 | `bleed` | A wound | 灯会, 见血, 绞丝 |
 | `chill` | Layers of frost | 风雪 |
 | `pull` | Pulls, metres | 层云, 云海, 风卷 and 2 more |
-| `hold` | Holds, ms. Does nothing if the move holds already | 云手, 点睛, 封脉 |
+| `hold` | Holds, ms. If the move holds already, the longer time counts | 云手, 点睛, 封脉 |
 | `ready` | Each hit takes so many more seconds off 强 and 绝 | 不息, 穿花 |
 | `linger` | A field after the move: `seconds`, `every`, `radius`, `share`, `follows` | all but 扫叶棍法, on 绝 |
 
@@ -968,8 +991,7 @@ The whole file, without `ways`, passes the data check of the game, and all its m
 - a `might` outside 0.6 to 1.6
 - a 强 or 绝 without an entry for tier 0, or a `when` other than `plain`, `dash`, `counter`
 - `ways` that are not none or three pairs, a `part` that does not exist, or a word that no 变招 knows
-
-**It does not notice** a misspelt or unknown field in a move (it is ignored in silence), nor what stands inside `hold`, `answer`, `final` or `rain`. So look twice at those.
+- a word that no move knows, also inside `hold`, `answer`, `final`, `rain` and `dash`. A new word has to be added to `MOVE` or `INSIDE` in that file
 
 **The tests** also ask that: the first hit of 攻 lands within 0.1 s (0.13 s for a sabre); no move does more than 3 times or less than 0.3 times the usual rate for its button; a 变招 changes the measured damage by ×0.84 to ×1.75; and no two 变招 have the same name.
 

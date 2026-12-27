@@ -241,6 +241,19 @@ static func attributes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
+## All that a move may say, so that a misspelt word does not go unnoticed; what stands inside some of them; and who holds.
+const MOVE: PackedStringArray = ["name", "clip", "shape", "hitWindowsMs", "strokes", "dash", "hint", "heavy", "unparryable", "finisher", "steady", "through", "tall", "final", "rain", "glyph",
+	"safeMs", "answer", "wait", "trackMs", "turnMs", "hitStopMs", "shock", "pull", "bleed", "hold", "heldBonus", "airBonus"]
+const HOLDS: PackedStringArray = ["frost", "thread", "point", "air"]  ## as in Power.Hold
+const INSIDE: Dictionary[String, PackedStringArray] = {
+	"final": ["damage", "posture", "knockback", "heavy", "pull", "heldBonus"],
+	"rain": ["tier", "radius", "count", "kind", "each"],
+	"answer": ["ms", "move"],
+	"hold": ["by", "ms"],
+	"dash": ["metres", "fromMs", "toMs"],
+}
+
+
 static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: Callable) -> void:
 	var before: int = 0
 	for field: String in NUMBERS:
@@ -250,6 +263,15 @@ static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: C
 		elif not move[field] is float or move[field] < 0.0:
 			say.call(at + field, "must be a number of 0 or more")
 			before += 1
+	for field: String in move:
+		if not MOVE.has(field) and not NUMBERS.has(field):
+			say.call(at + field, "is not something that a move can say")
+	for field: String in INSIDE:
+		_known(at + field + ".", _object(move.get(field)), INSIDE[field], say)
+	if move.has("hold"):
+		_numbers(at + "hold.", _object(move["hold"]), ["ms"], say)
+		if not HOLDS.has(str(_object(move["hold"]).get("by"))):
+			say.call(at + "hold.by", "must be one of %s" % ", ".join(HOLDS))
 	if not move.get("name") is String:
 		say.call(at + "name", "must be a text")
 	if not clips.is_empty() and not clips.has(str(move.get("clip"))):
@@ -290,6 +312,12 @@ static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: C
 			say.call(at + "cancelFromMs", "must lie between dodgeFromMs and lengthMs")
 		if last > move["cancelFromMs"] and not move.has("answer"):  # waiting may end early
 			say.call(at + "cancelFromMs", "comes before the last hit window ends")
+
+
+static func _known(at: String, data: Dictionary, fields: PackedStringArray, say: Callable) -> void:
+	for field: Variant in data:
+		if not fields.has(str(field)):
+			say.call(at + str(field), "is not known here")
 
 
 static func _is_span(value: Variant) -> bool:

@@ -314,7 +314,7 @@
 			"strokes": [],
 			"hitStopMs": 50,
 			"shock": 1.6,
-			"hint": "The sky fills with fireflies, three swarms of nine.",
+			"hint": "The sky fills with fireflies, three swarms of twelve.",
 			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
 		},
 		"liuying.great": {

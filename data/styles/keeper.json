@@ -215,7 +215,6 @@
 			],
 			"heavy": true,
 			"shock": 1.8,
-			"safeMs": [0, 0.1],
 			"wait": [500, 760],
 			"trackMs": 600
 		},

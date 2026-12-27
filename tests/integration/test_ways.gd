@@ -45,6 +45,22 @@ func test_all_of_them() -> void:
 	assert_eq(StyleData.problems, PackedStringArray())
 
 
+func test_a_longer_hold_is_longer() -> void:
+	for one: Array in [["tingsong", "tingsong.counter"], ["qiansi", "qiansi.counter"]]:
+		var hero: Fighter = ground.hero
+		hero.take_up([one[0]])
+		var build: Build = Build.new()
+		build.style_tiers[one[0]] = 3
+		build.ways[one[0]] = [-1, 0, -1]
+		hero.learn(build, 1.0)
+		var power: Power = Power.new()
+		power.hold = Power.Hold.THREAD
+		power.hold_ms = 700.0
+		hero.way_art.hit_landing(ground.targets[0], power, one[1])
+		assert_eq(power.hold_ms, 1300.0, one[0])
+		assert_eq(power.hold, Power.Hold.THREAD, "as the style holds")
+
+
 func test_a_way_needs_its_breakthrough() -> void:
 	var build: Build = Build.new()
 	build.ways["tingyu"] = [0, 0, 0]

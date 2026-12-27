@@ -302,8 +302,8 @@
 				"speed": 18,
 				"radius": 1.1
 			},
-			"damage": 2.6,
-			"posture": 30,
+			"damage": 4.2,
+			"posture": 55,
 			"qi": 40,
 			"knockback": 0.9,
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
@@ -446,8 +446,8 @@
 				"speed": 18,
 				"radius": 1.1
 			},
-			"damage": 3.4,
-			"posture": 38,
+			"damage": 7.2,
+			"posture": 90,
 			"qi": 40,
 			"knockback": 0.9,
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },

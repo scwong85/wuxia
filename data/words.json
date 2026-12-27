@@ -632,6 +632,7 @@
 		"Hop back out of danger and throw three at once.": "后跃避险，三刀齐发。",
 		"A ring of knives goes out and comes home.": "一圈飞刀散出，又尽数归来。",
 		"The sky fills with fireflies, three swarms of nine.": "流萤满天，三群各九。",
+		"The sky fills with fireflies, three swarms of twelve.": "流萤满天，三群各十二。",
 		"Swarm after swarm, until the sky is empty.": "一群接一群，直到夜空散尽。",
 		"Knives of 强 hit the same enemy once more.": "强的飞刀对同一敌人再击一次。",
 		"强 throws two more knives.": "强多掷两柄飞刀。",
@@ -759,7 +760,7 @@
 		"It costs %s.": "穿上将失去%s。",
 		"%+d worn": "装备 %+d",
 		"The last touch of every 攻 is followed by another.": "每一记攻的末一下，都会再补一击。",
-		"Two more touches follow every 攻.": "每一记攻之后，再多一击。",
+		"One more touch follows every 攻.": "每一记攻之后，再多一击。",
 		"Every 攻 sweeps all around you.": "每一记攻都横扫四周。",
 		"攻 leaves frost and slows.": "攻带寒霜，使敌迟缓。",
 		"强 passes on to everybody beside its target.": "强的力道会传给目标身旁的人。",
@@ -958,7 +959,7 @@
 		"I will do it": "我来办"
 	},
 	"en": {
-		"刀手": "Swordsman",
+		"刀手": "Bladesman",
 		"长夜将至": "The long night is coming",
 		"且听松声": "Listen to the pines",
 		"灯灭了": "The lamp is out",
