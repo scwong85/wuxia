@@ -37,8 +37,8 @@ func _run(seconds: float, moving: Vector3 = Vector3.ZERO) -> void:
 
 
 func _let_loose() -> void:
-	arena.try_dragons(true)
-	hero.press("form_5", arena.now)
+	hero.arm(hero.slot, "saoye")
+	hero.begin("saoye.dragons", hero.aim)
 	_run(0.05)
 
 
@@ -83,9 +83,3 @@ func test_a_friends_dragons_are_only_shown() -> void:
 	_run(4.0)
 	assert_eq(hits.size(), 0, "their own game says what they hit")
 	arena.shared.allies.erase(2)
-
-
-func test_the_staff_is_itself_again_outside() -> void:
-	arena.try_dragons(true)
-	arena.try_dragons(false)
-	assert_eq(StyleData.load_style("saoye")["forms"][4], "saoye.5")

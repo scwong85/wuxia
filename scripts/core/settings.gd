@@ -28,13 +28,21 @@ const PAD_NAMES: Dictionary[int, String] = {
 }
 const TOUCH_LABELS: Dictionary[String, String] = {
 	"light": "攻", "form_1": "一", "form_2": "二", "form_3": "三", "form_4": "四", "form_5": "绝",
-	"parry": "挡", "dodge": "闪", "swap": "换", "leap": "hold 轻",
+	"strong": "强", "ultimate": "绝", "parry": "挡", "dodge": "闪", "swap": "换", "leap": "hold 轻",
 }
+## The six buttons on trial (scripts/rules/kit.gd). The strong attack takes the place of the parry.
+const SIX_KEYS: Dictionary[String, String] = {"parry": "strong", "form_1": "ultimate", "form_5": "ultimate", "light": "light", "dodge": "dodge", "swap": "swap"}
+const SIX_PAD: Dictionary[int, String] = {JOY_BUTTON_X: "light", JOY_BUTTON_Y: "strong", JOY_BUTTON_B: "dodge", JOY_BUTTON_RIGHT_SHOULDER: "swap"}
 const FILE: String = "user://settings.cfg"
 
 signal device_changed
 signal view_changed  ## detail, text size, or how touch works
 
+var six: bool = false:  ## the hero fights with six buttons
+	set(on):
+		six = on
+		device_changed.emit()
+		view_changed.emit()
 var on_pad: bool = false
 var on_touch: bool = false
 var keys: Dictionary[String, int] = {}
@@ -42,8 +50,10 @@ var pad: Dictionary[String, int] = {}
 ## What the fingers do, written by TouchControls.
 var touch_stick: Vector2 = Vector2.ZERO
 var touch_leap: bool = false
+var touch_strong: bool = false
 var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
 var _forms_held: bool = false
+var _triggers: Vector2 = Vector2.ZERO  ## how far LT and RT are down
 var _start: Dictionary[String, String] = StartOptions.all()
 var _kept: ConfigFile = ConfigFile.new()
 
@@ -90,15 +100,21 @@ func _use(with_pad: bool, with_touch: bool = false) -> void:
 func action_of(event: InputEvent) -> String:
 	var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
 	if motion != null:
+		var both: bool = minf(_triggers.x, _triggers.y) > 0.4
 		if motion.axis == JOY_AXIS_TRIGGER_RIGHT:
-			_forms_held = motion.axis_value > 0.4
+			_forms_held = motion.axis_value > 0.4 and not six
+			_triggers.y = motion.axis_value
+		elif motion.axis == JOY_AXIS_TRIGGER_LEFT:
+			_triggers.x = motion.axis_value
 		if absf(motion.axis_value) > 0.4:
 			_use(true)
-		return ""
+		return "ultimate" if six and not both and minf(_triggers.x, _triggers.y) > 0.4 else ""
 	if not event.is_pressed() or event.is_echo() or event.device == InputEvent.DEVICE_ID_EMULATION:
 		return ""  # a finger also sends a click
 	if event is InputEventJoypadButton:
 		_use(true)
+		if six:
+			return SIX_PAD.get((event as InputEventJoypadButton).button_index, "")
 		for action: String in pad:
 			if pad[action] == (event as InputEventJoypadButton).button_index and action.begins_with("form_") == _forms_held and action != "leap":
 				return action
@@ -110,6 +126,8 @@ func action_of(event: InputEvent) -> String:
 	var found: Variant = keys.find_key(code)
 	if found == null:
 		found = SECOND.get(code, "")
+	if six:
+		return SIX_KEYS.get(found, "")
 	return "" if found in ["up", "left", "down", "right", "leap"] else found
 
 
@@ -128,6 +146,15 @@ func leap_held() -> bool:
 	var code: int = keys["leap"]
 	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton)
 	return down or touch_leap or not _forms_held and Input.is_joy_button_pressed(0, pad["leap"] as JoyButton)
+
+
+## True while the button of the strong attack is down, which lets it go on.
+func strong_held() -> bool:
+	if not six or _is_typing():
+		return false
+	var code: int = keys["parry"]
+	return touch_strong or Input.is_joy_button_pressed(0, JOY_BUTTON_Y) \
+			or (Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton))
 
 
 func stick() -> Vector2:
@@ -150,6 +177,10 @@ func _is_typing() -> bool:
 func label(action: String) -> String:
 	if on_touch:
 		return TOUCH_LABELS.get(action, "")
+	if six and action in ["light", "strong", "ultimate", "dodge", "swap"]:
+		if on_pad:
+			return "LT+RT" if action == "ultimate" else str(PAD_NAMES[SIX_PAD.find_key(action)])
+		return key_name(SIX_KEYS.find_key(action))
 	return ("hold " if action == "leap" else "") + (pad_name(action) if on_pad else key_name(action))
 
 

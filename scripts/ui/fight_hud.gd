@@ -82,6 +82,9 @@ func _ready() -> void:
 		if who == _arena.hero:
 			_lack = 0.5
 			_arena.impact.sound.play("dry"))
+	Events.not_ready.connect(func(who: Fighter) -> void:
+		if who == _arena.hero:
+			_arena.impact.sound.play("dry"))
 	Events.phase_begun.connect(func(_who: Foe, phase: Dictionary) -> void: announce(str(phase.get("says", ""))))
 	Settings.device_changed.connect(func() -> void:
 		_shown = ""
@@ -167,16 +170,19 @@ func _process(delta: float) -> void:
 	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch
 	_corner.visible = not covered and not settings.visible
 	_tally.visible = _arena.shows_tally() and not Settings.on_touch
-	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
+	_tally.text = "Hits %d   %s %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], "Parries" if _arena.hero.kit == null else "Perfect dashes", _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
-	var showing: String = str(style["id"], style["forms"][-1] if not style["forms"].is_empty() else "", _arena.hero.build.inner, _arena.hero.forms_known(), _arena.hero.styles.size())
+	var showing: String = str(style["id"], style["forms"][-1] if not style["forms"].is_empty() else "", _arena.hero.build.inner, _arena.hero.forms_known(), _arena.hero.styles.size(), _arena.hero.kit != null, _arena.hero.tier())
 	if _shown == showing:
 		return
 	_shown = showing
 	for old: Node in _forms.get_children():
 		old.queue_free()
 	_row(style["name"], Settings.label("swap") + " to swap" if _arena.hero.styles.size() > 1 else "", 23)
+	if _arena.hero.kit != null:
+		_list_arts(style)
+		return
 	_row("Light chain", Settings.label("light"))
 	for i: int in style["forms"].size():
 		var move: Dictionary = style["moves"][style["forms"][i]]
@@ -187,6 +193,40 @@ func _process(delta: float) -> void:
 	_row("Parry", Settings.label("parry"))
 	_row("Dodge", Settings.label("dodge"))
 	_row("轻功", Settings.label("leap"))
+
+
+func _list_arts(style: Dictionary) -> void:
+	var moves: Dictionary = style["moves"]
+	var tier: int = _arena.hero.tier()
+	_row(Build.TIERS[tier], "", 17, 0.6)
+	_row("Attack", Settings.label("light"))
+	for when: String in ["plain", "dash", "hold", "counter"]:
+		var id: String = Kit.strong(style, tier, when)
+		if id != "":
+			_row(moves[id]["name"], {"plain": "", "dash": "dash, ", "hold": "hold ", "counter": "perfect dash, "}[when] + Settings.label("strong"))
+	_row(moves[Kit.ultimate(style, tier)]["name"], Settings.label("ultimate"))
+	_row("Dash", Settings.label("dodge"))
+	_row("轻功", Settings.label("leap"))
+
+
+## What is ready, for those without buttons on the screen: the weapon in hand large, the other small.
+func _draw_arts(hero: Fighter) -> void:
+	var middle: Vector2 = Vector2(_bars.size.x * 0.5, _bars.size.y - 52.0)
+	for i: int in hero.styles.size():
+		var style: Dictionary = hero.styles[(hero.slot + i) % hero.styles.size()]
+		var r: float = 30.0 if i == 0 else 18.0
+		for j: int in 2:
+			var button: String = ["strong", "ultimate"][j]
+			var at: Vector2 = middle + Vector2(-38 + j * 76, 0) if i == 0 else middle + Vector2(118 + j * 44, 8)
+			var wait: float = hero.kit.wait(style, button)
+			var ink: Color = PaperTheme.INK if j == 0 else PaperTheme.SEAL
+			if i == 0 and j == 0 and hero.kit.opening > 0.0:
+				_bars.draw_circle(at, r + 8.0, Color(0.93, 0.70, 0.22, 0.55 + 0.35 * sin(hero.kit.opening * 24.0)), true, -1.0, true)
+			_bars.draw_circle(at, r, Color(PaperTheme.PAPER, 0.85), true, -1.0, true)
+			_bars.draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / Kit.seconds(style, button)), 40, Color(ink, 1.0 if wait <= 0.0 else 0.6), 4.0, true)
+			var size: int = roundi(r * 0.95)
+			var text: String = Settings.TOUCH_LABELS[button] if wait <= 0.0 else str(ceili(wait))
+			_bars.draw_string(PaperTheme.font(), at + Vector2(-r, size * 0.36), text, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size, Color(ink, 1.0 if wait <= 0.0 else 0.6))
 
 
 func _row(text: String, button: String, size: int = 17, there: float = 1.0) -> void:
@@ -218,6 +258,8 @@ func _draw_bars() -> void:
 		_seal(Vector2(352, 40), str(hero.build.about()["name"]).left(1), hero.build.inner_ink())
 		if hero.art.stored() > 0.0:
 			_bars.draw_arc(Vector2(352, 40), 21.0, -PI * 0.5, -PI * 0.5 + TAU * hero.art.stored(), 24, hero.tint, 4.0, true)
+	if hero.kit != null and not Settings.on_touch:
+		_draw_arts(hero)
 	if not hero.alive() and Party.together():
 		_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.3), "You are down. A friend can stand next to you to help.", 24)
 		_help_ring(hero, _arena.shared.help)
@@ -256,7 +298,7 @@ func _draw_bars() -> void:
 			# The ring closes as the blow comes down. Parry when it meets the dot.
 			var left: float = 1.0 - dummy.form.ms / float(dummy.form.windows[0]["from"])
 			var ink: Color = Warnings.colour(dummy.form.move)
-			if dummy.form.move.get("unparryable", false):
+			if dummy.form.move.get("unparryable", false) and hero.kit == null:
 				_seal(at - Vector2(0, 24), "危", ink)
 				continue
 			_bars.draw_circle(at - Vector2(0, 22), 6.0, ink)

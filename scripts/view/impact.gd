@@ -7,7 +7,10 @@ var marks: InkMarks
 var camera: FightCamera
 var sound: FightSound
 var watched: Fighter  ## the camera only answers to this fighter's fights
+var rain: InkRain = InkRain.new()
+var glyph: GroundGlyph = GroundGlyph.new()
 var now: float = 0.0
+var _rained: Dictionary[Fighter, FormClock] = {}  ## whose running form has brought its rain
 var _later: Array[Dictionary] = []
 
 
@@ -19,6 +22,8 @@ func _init(ink: InkMarks, eye: FightCamera, ear: FightSound, hero: Fighter) -> v
 
 
 func _ready() -> void:
+	add_child(rain)
+	add_child(glyph)
 	Events.hit_landed.connect(_on_hit)
 	Events.parried.connect(_on_parried)
 	Events.posture_broken.connect(_on_broken)
@@ -48,6 +53,8 @@ func _ready() -> void:
 
 func tick(time: float) -> void:
 	now = time
+	rain.tick(time)
+	glyph.tick(time)
 	for i: int in range(_later.size() - 1, -1, -1):
 		if time >= _later[i]["at"]:
 			(_later[i]["do"] as Callable).call()
@@ -104,6 +111,13 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 		"fresh":
 			marks.sparks(at + Vector3(0, 1.0, 0), wide * 0.7, now, Color(0.93, 0.78, 0.40, 1.0))
 			sound.play("swap", _quiet(who), 1.25)
+		"perfect":
+			marks.gather(at, 1.5, now, Color(0.93, 0.78, 0.40, 1.0))
+			marks.stain(at, 2.0 * who.faint, now, Color(0.93, 0.78, 0.40, 0.9), InkMarks.Mark.RING)
+			sound.play("parry", _quiet(who) + 1.0, 1.25)
+			sound.play("charge", _quiet(who) - 3.0, 1.5)
+			if who == watched:
+				camera.kick(-direction, 0.7)
 		"spirits":
 			marks.gather(at, 2.6, now, ink)
 			marks.shock(at, 2.2 * who.faint, now, Color(ink, 0.8))
@@ -142,6 +156,7 @@ func _on_finished(hit: Dictionary) -> void:
 func _on_swung(who: Fighter, move: Dictionary) -> void:
 	var heavy: bool = move.get("heavy", false)
 	sound.play("swing_" + str(StyleData.family(who.family())["sound"]) + ("_heavy" if heavy else ""), -2.0 if who == watched else -8.0)
+	_paint_more(who, move)
 	if move.has("shock"):
 		# The ground answers when the blow lands, 45 ms after the swing starts.
 		_later.append({"at": now + 0.045, "do": func() -> void:
@@ -149,6 +164,21 @@ func _on_swung(who: Fighter, move: Dictionary) -> void:
 			sound.play("body_heavy", 1.0 + _quiet(who), 0.8)
 			if who == watched:
 				camera.kick(Vector3.DOWN, 0.9)})
+
+
+## What only a high tier brings: rain over the field, and a character under it all.
+func _paint_more(who: Fighter, move: Dictionary) -> void:
+	var first: bool = _rained.get(who) != who.form
+	_rained[who] = who.form
+	if first and move.has("glyph"):
+		glyph.write(move["glyph"], who.position, now, who.tint)
+	var about: Dictionary = move.get("rain", {})
+	if about.is_empty() or who.tier() < int(about["tier"]) or not first and not about.get("each", false):
+		return
+	var count: int = roundi(float(about["count"]) * (0.55 if Settings.low_detail() else 1.0) * lerpf(0.4, 1.0, who.faint))
+	var middle: Vector3 = who.position + who.heading() * minf(who.form.dash, 2.0) if who.form != null else who.position
+	for spot: Vector3 in rain.fall(middle, float(about["radius"]), count, now, who.tint, who.faint):
+		_later.append({"at": now + 0.15, "do": func() -> void: marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(who.tint, 0.8), 0.22 * who.faint)})
 
 
 ## Decibels to take off for a friend, so the own hits stay clear.

@@ -365,6 +365,7 @@ func _process(delta: float) -> void:
 	stats.add(delta * 1000.0)
 	delta = minf(delta, 0.1)
 	now += delta
+	hero.strong_held = bot.holds if auto_play else Settings.strong_held()
 	if auto_play:
 		bot.play(delta)
 	else:

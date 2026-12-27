@@ -56,6 +56,8 @@ var look: Vector3 = Vector3.ZERO  ## where it faces while walking, if not where 
 var wish: Vector3 = Vector3.ZERO  ## where the player wants to walk, up to length 1
 var build: Build = Build.new()
 var art: InnerArt  ## the rule of the active 内功, only for the fighter this game decides about
+var kit: Kit  ## the six buttons on trial, or null for the five forms
+var strong_held: bool = false  ## the button of the strong attack is still down
 var qi: float = QI
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
@@ -74,6 +76,9 @@ var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
 var _drawing: Dictionary[int, RibbonStroke] = {}
+var _dashed_from: Vector3 = Vector3.ZERO
+var _opener: Fighter  ## whose blow the last perfect dash turned away
+var _goes_on: String = ""  ## the move that follows while the strong button stays down
 var _leaps: int = 0  ## in this chain
 var _dry: float = 0.0  ## seconds on firm ground
 var _sinking: float = 0.0
@@ -200,7 +205,7 @@ func press(action: String, now: float) -> void:
 
 func _act(now: float) -> void:
 	var action: String = buffer.take(now, func(wanted: String) -> bool:
-		return FightState.allows(state, state_ms, wanted, running_move()))
+		return _may(wanted) and FightState.allows(state, state_ms, wanted, running_move()) or _may_counter(wanted))
 	match action:
 		"":
 			return
@@ -218,12 +223,96 @@ func _act(now: float) -> void:
 			swap()
 		"leap":
 			_spring()
+		"strong":
+			_strike_hard()
+		"ultimate":
+			_unleash()
 		_:
 			var forms: Array = style()["forms"]
 			var number: int = int(action.trim_prefix("form_")) - 1
 			if number < forms_known() and _pay(float(style()["moves"][forms[number]]["qi"])):
 				chain = 0
 				begin(forms[number], aim)
+
+
+## With the six buttons a press may wait for its art, and dashes keep a little apart.
+func _may(wanted: String) -> bool:
+	if kit == null:
+		return true
+	if wanted == "dodge":
+		return kit.dash_wait <= 0.0
+	if wanted in ["strong", "ultimate"]:
+		var left: float = kit.wait(style(), wanted)
+		return left <= 0.0 or left > Kit.SOON
+	return true
+
+
+## The answer to a turned blow need not wait for the end of the dash.
+func _may_counter(wanted: String) -> bool:
+	return kit != null and wanted == "strong" and kit.opening > 0.0 and state == Kind.DODGE
+
+
+func tier() -> int:
+	return build.tier_of(style()["id"])
+
+
+func _strike_hard() -> void:
+	if kit == null:
+		return
+	if kit.wait(style(), "strong") > 0.0:
+		Events.not_ready.emit(self)
+		return
+	var countering: bool = kit.opening > 0.0 and is_instance_valid(_opener) and _opener.alive()
+	var id: String = Kit.strong(style(), tier(), "counter") if countering else ""
+	if id == "" and (state == Kind.DODGE or kit.since_dash < Kit.AFTER_DASH):
+		id = Kit.strong(style(), tier(), "dash")
+	var follow: String = ""
+	if id == "":
+		id = Kit.strong(style(), tier(), "plain")
+		follow = Kit.strong(style(), tier(), "hold")
+	kit.spend(style(), "strong")
+	chain = 0
+	if countering:
+		kit.opening = 0.0
+		var way: Vector3 = _opener.position - position
+		way.y = 0.0
+		var dash: float = clampf(way.length() - TOUCH, 0.0, 5.5)
+		start(id, way.normalized() if way.length() > 0.01 else facing(), dash)
+		acted.emit("move", id, dash)
+	else:
+		_begin(id, aim)
+	_goes_on = follow
+
+
+func _unleash() -> void:
+	if kit == null:
+		return
+	if kit.wait(style(), "ultimate") > 0.0:
+		Events.not_ready.emit(self)
+		return
+	kit.spend(style(), "ultimate")
+	chain = 0
+	_begin(Kit.ultimate(style(), tier()), aim)
+
+
+## A dash in the last moment. True when the blow came from close enough to throw the attacker off as well.
+func _dash_perfectly(attacker: Fighter, move: Dictionary) -> bool:
+	gain_qi(QI_PARRY)
+	_turned_away("parry")
+	_safe = 0.35
+	_opener = attacker
+	kit.perfect(style())
+	show_art("perfect", position, facing(), 1.0)
+	return not move.get("unparryable", false) and attacker.position.distance_to(position) < 5.0
+
+
+## Where a blow finds this fighter. A dash leaves before the blow lands, so for its first moment it counts where it began.
+func stands_at() -> Vector3:
+	return _dashed_from if _dashes_perfectly() else position
+
+
+func _dashes_perfectly() -> bool:
+	return kit != null and state == Kind.DODGE and state_ms <= Kit.PERFECT_MS + build.plus("parryWindowMs")
 
 
 func _pay(cost: float) -> bool:
@@ -251,7 +340,7 @@ func _light() -> void:
 		return
 	if _since_chain > CHAIN_MEMORY:
 		chain = 0
-	var moves: Array = style()["chain"]
+	var moves: Array = style()["chain"] if kit == null else Kit.chain(style(), tier())
 	begin(moves[chain % moves.size()], aim)
 	chain += 1
 	_since_chain = 0.0
@@ -305,6 +394,9 @@ func _dodge() -> void:
 	_heading = (wish if wish.length() > 0.1 else facing()).normalized()
 	face(_heading)
 	play("dodge", 0.03, 1.1)
+	if kit != null:
+		kit.dashed()
+		_dashed_from = position
 	Events.dodged.emit(self)
 	acted.emit("dodge", "", 0.0)
 
@@ -392,6 +484,7 @@ func _enter(next: Kind) -> void:
 ## Ends the running move and lets its strokes dry.
 func _leave() -> void:
 	form = null
+	_goes_on = ""
 	for i: int in _drawing:
 		_drawing[i].finish_now()
 	_drawing.clear()
@@ -406,6 +499,8 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	var own: float = clock.take(delta) * (1.0 - minf(chill * CHILL_SLOWS, 0.45))
 	if art != null:
 		art.tick(delta)
+	if kit != null:
+		kit.tick(delta)
 	_safe = maxf(_safe - own, 0.0)
 	_fresh = maxf(_fresh - own, 0.0)
 	if form == null:
@@ -618,6 +713,9 @@ func _attack(delta: float, now: float, view: Vector3) -> void:
 		_drawing[i].draw(view)
 	if form == null or state != Kind.ATTACK:
 		return
+	if _goes_on != "" and strong_held and form.ms >= float(form.move["cancelFromMs"]):
+		_begin(_goes_on, aim)
+		return
 	if form.over() or (wish.length() > 0.1 and not busy()):
 		_leave()
 		_rest()
@@ -688,6 +786,8 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		return "miss"
 	if _slips_away():
 		return "dodge"
+	if _dashes_perfectly():
+		return "parry" if _dash_perfectly(attacker, move) else "dodge"
 	if FightState.evades(state, state_ms, build.plus("dodgeWindowMs")):
 		_turned_away("dodge")
 		return "dodge"
@@ -762,6 +862,10 @@ func _answer(attacker: Fighter) -> void:
 
 ## A missile arrives. True when it is parried out of the air.
 func deflects(at: Vector3) -> bool:
+	if _dashes_perfectly():
+		_dash_perfectly(self, {})
+		Events.deflected.emit(self, at)
+		return true
 	if not FightState.parries(state, state_ms, build.plus("parryWindowMs")) and not _answers({}):
 		return false
 	gain_qi(QI_PARRY)

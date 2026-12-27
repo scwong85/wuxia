@@ -24,5 +24,7 @@ func _ready() -> void:
 
 
 func _check() -> void:
+	if not is_inside_tree():
+		return
 	var room: Vector2 = get_viewport().get_visible_rect().size
 	_cover.visible = Settings.on_touch and room.y > room.x * 1.05

@@ -151,7 +151,8 @@
 				{ "ms": [500, 600], "kind": "cut", "from": "weapon", "width": 0.9, "life": 0.5 }
 			],
 			"final": { "damage": 1.2, "posture": 16, "knockback": 2.6, "heavy": true },
-			"hint": "Spin through the crowd with six cuts."
+			"hint": "Spin through the crowd with six cuts.",
+			"rain": { "tier": 3, "radius": 3.2, "count": 40 }
 		},
 		"tingyu.5": {
 			"name": "雨歇天青",
@@ -221,6 +222,180 @@
 			"hitStopMs": 190,
 			"finisher": true,
 			"shock": 1.2
+		},
+		"tingyu.light4": {
+			"name": "滴石",
+			"clip": "sword_drop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[130, 190]],
+			"dodgeFromMs": 210,
+			"cancelFromMs": 290,
+			"shape": { "type": "circle", "radius": 1.1, "ahead": 1.5 },
+			"damage": 1.2,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 0.5,
+			"dash": { "metres": 1.2, "fromMs": 60, "toMs": 165 },
+			"strokes": [{ "ms": [112, 190], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.5 }],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 1.6, "count": 16 }
+		},
+		"tingyu.counter2": {
+			"name": "听雨还剑",
+			"clip": "sword_dash_thrust",
+			"clipFromMs": 70,
+			"clipSpeed": 1,
+			"lengthMs": 420,
+			"hitWindowsMs": [[45, 115]],
+			"dodgeFromMs": 130,
+			"cancelFromMs": 200,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.6 },
+			"damage": 2.2,
+			"posture": 34,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.9, "fromMs": 10, "toMs": 90 },
+			"strokes": [{ "ms": [20, 120], "kind": "thrust", "from": "weapon", "width": 0.32, "life": 0.45 }],
+			"heavy": true,
+			"through": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 26 }
+		},
+		"tingyu.5b": {
+			"name": "雨歇天青",
+			"clip": "sword_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1350,
+			"hitWindowsMs": [[545, 630]],
+			"dodgeFromMs": 760,
+			"cancelFromMs": 900,
+			"shape": { "type": "arc", "radius": 6.5, "degrees": 270 },
+			"damage": 4.4,
+			"posture": 55,
+			"qi": 40,
+			"knockback": 3.2,
+			"dash": { "metres": 1.4, "fromMs": 520, "toMs": 600 },
+			"strokes": [
+				{
+					"ms": [532, 640],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.6,
+					"life": 1.1,
+					"reach": 3.8
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 140,
+			"shock": 1.6,
+			"hint": "Stillness, then one enormous cut.",
+			"rain": { "tier": 1, "radius": 5, "count": 60 }
+		},
+		"tingyu.storm": {
+			"name": "满城风雨",
+			"clip": "sword_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1900,
+			"hitWindowsMs": [[545, 630], [760, 810], [915, 965], [1070, 1120], [1225, 1275]],
+			"dodgeFromMs": 1450,
+			"cancelFromMs": 1500,
+			"shape": { "type": "circle", "radius": 10, "ahead": 0 },
+			"damage": 1.3,
+			"posture": 11,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 1.4, "fromMs": 520, "toMs": 600 },
+			"strokes": [
+				{
+					"ms": [532, 640],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.6,
+					"life": 1.1,
+					"reach": 3.8
+				}
+			],
+			"heavy": false,
+			"hitStopMs": 40,
+			"shock": 1.6,
+			"hint": "One cut, and the rain comes down on everybody in sight.",
+			"rain": { "tier": 2, "radius": 10, "count": 70, "each": true },
+			"steady": true,
+			"final": { "damage": 2.4, "posture": 40, "knockback": 2.4, "heavy": true }
+		},
+		"tingyu.storm2": {
+			"name": "满城风雨",
+			"clip": "sword_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1900,
+			"hitWindowsMs": [
+				[545, 630],
+				[760, 810],
+				[848, 898],
+				[936, 986],
+				[1024, 1074],
+				[1112, 1162],
+				[1200, 1250],
+				[1288, 1338]
+			],
+			"dodgeFromMs": 1450,
+			"cancelFromMs": 1500,
+			"shape": { "type": "circle", "radius": 10, "ahead": 0 },
+			"damage": 1.1,
+			"posture": 11,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 1.4, "fromMs": 520, "toMs": 600 },
+			"strokes": [
+				{
+					"ms": [532, 640],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.6,
+					"life": 1.1,
+					"reach": 3.8
+				}
+			],
+			"heavy": false,
+			"hitStopMs": 40,
+			"shock": 1.6,
+			"hint": "One cut, and the rain comes down on everybody in sight.",
+			"rain": { "tier": 2, "radius": 10, "count": 90, "each": true },
+			"steady": true,
+			"final": { "damage": 2.4, "posture": 40, "knockback": 2.4, "heavy": true },
+			"glyph": "雨"
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["tingyu.light1", "tingyu.light2", "tingyu.light3"] },
+			{
+				"tier": 2,
+				"moves": ["tingyu.light1", "tingyu.light2", "tingyu.light3", "tingyu.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "move": "tingyu.2" },
+				{ "when": "dash", "tier": 1, "move": "tingyu.3" },
+				{ "when": "hold", "tier": 2, "move": "tingyu.4" },
+				{ "when": "counter", "tier": 0, "move": "tingyu.counter" },
+				{ "when": "counter", "tier": 3, "move": "tingyu.counter2" }
+			]
+		},
+		"ultimate": {
+			"seconds": 45,
+			"moves": [
+				{ "tier": 0, "move": "tingyu.5" },
+				{ "tier": 1, "move": "tingyu.5b" },
+				{ "tier": 2, "move": "tingyu.storm" },
+				{ "tier": 3, "move": "tingyu.storm2" }
+			]
 		}
 	}
 }

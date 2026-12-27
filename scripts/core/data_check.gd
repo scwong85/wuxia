@@ -32,12 +32,36 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	for field: String in ["counter", "finisher"]:
 		if data.has(field) and not moves.has(data[field]):
 			say.call(field, "names %s, which is not in moves" % data[field])
+	_arts(_object(data.get("arts")), moves, say)
 	for id: String in moves:
 		if moves[id] is Dictionary:
 			_move("moves.%s." % id, moves[id], clips, say)
 		else:
 			say.call("moves.%s" % id, "must be an object")
 	return found
+
+
+## "arts": what the six buttons do, see scripts/rules/kit.gd.
+static func _arts(arts: Dictionary, moves: Dictionary, say: Callable) -> void:
+	if arts.is_empty():
+		return
+	var all: Array = []
+	for one: Variant in arts.get("chain", []):
+		_numbers("arts.chain.", _object(one), ["tier"], say)
+		all.append_array(_object(one).get("moves", []))
+	for button: String in ["strong", "ultimate"]:
+		var art: Dictionary = _object(arts.get(button))
+		_numbers("arts.%s." % button, art, ["seconds"], say)
+		for one: Variant in art.get("moves", []):
+			_numbers("arts.%s.moves." % button, _object(one), ["tier"], say)
+			if button == "strong" and not Kit.WHENS.has(str(_object(one).get("when"))):
+				say.call("arts.strong.moves.when", "must be one of %s" % ", ".join(Kit.WHENS))
+			all.append(_object(one).get("move", ""))
+		if not art.get("moves", []).any(func(one: Variant) -> bool: return _object(one).get("tier") == 0.0):
+			say.call("arts.%s.moves" % button, "needs one from tier 0 on")
+	for id: Variant in all:
+		if not moves.has(id):
+			say.call("arts", "names %s, which is not in moves" % id)
 
 
 const RANKS: PackedStringArray = ["fodder", "elite", "boss"]

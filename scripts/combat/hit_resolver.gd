@@ -9,9 +9,10 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 	for target: Fighter in targets:
 		if target == attacker or window["touched"].has(target) or not target.alive():
 			continue
-		if absf(target.position.y - attacker.position.y) > float(move.get("tall", Fighter.HEIGHT_REACH)):
+		var there: Vector3 = target.stands_at()
+		if absf(there.y - attacker.position.y) > float(move.get("tall", Fighter.HEIGHT_REACH)):
 			continue
-		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), Fighter.flat(target.position), Fighter.RADIUS):
+		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), Fighter.flat(there), Fighter.RADIUS):
 			continue
 		var away: Vector3 = target.position - attacker.position
 		away.y = 0.0
@@ -43,6 +44,8 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)
 	if not hit["result"] in ["miss", "dodge", "parry"] and attacker.spend_swap():
 		attacker.show_art("fresh", target.position, away, 0.9)
+	if attacker.kit != null and not hit["result"] in ["miss", "dodge", "parry"]:
+		attacker.kit.struck(attacker.style())
 	_tell(attacker, target, hit, id, window)
 	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.art.hit_landed(hit)
@@ -114,7 +117,7 @@ static func parry(attacker: Fighter, target: Fighter, hit: Dictionary = {}, fami
 	var reward: Dictionary = StyleData.family(family)["parry"]
 	hit.merge({"attacker": attacker, "target": target, "direction": (target.position - attacker.position).normalized(), "result": "parry"})
 	hit["at"] = (attacker.position + target.position) * 0.5 + Vector3(0, 1.3, 0)
-	attacker.clock.stop(110.0)
+	attacker.clock.stop(110.0 if target.kit == null else 260.0)  # a moment to see it, and to answer
 	target.clock.stop(70.0)
 	hit["broke"] = attacker.was_parried(target, float(reward["posture"]))
 	if not hit["broke"]:

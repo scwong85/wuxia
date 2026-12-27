@@ -3,6 +3,8 @@ extends PanelContainer
 ## For the training ground: choose 内功, mastery and both styles freely, and read what every form does and how to do it.
 
 var _arena: Stage
+var _scroll: ScrollContainer = ScrollContainer.new()
+var _both: HBoxContainer = HBoxContainer.new()
 var _pages: VBoxContainer
 var _list: VBoxContainer
 var _shown: int = 0  ## the weapon whose forms are listed
@@ -17,20 +19,32 @@ func _init(arena: Stage) -> void:
 func _ready() -> void:
 	theme = PaperTheme.make(17)
 	add_theme_stylebox_override("panel", PaperTheme.card(0.95))
-	position = Vector2(16, 90)
-	var both: HBoxContainer = HBoxContainer.new()
-	both.add_theme_constant_override("separation", 26)
-	add_child(both)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(_scroll)
+	_both.add_theme_constant_override("separation", 26)
+	_scroll.add_child(_both)
+	_both.minimum_size_changed.connect(_fit, CONNECT_DEFERRED)
+	get_viewport().size_changed.connect(_fit)
 	_pages = VBoxContainer.new()
 	_pages.custom_minimum_size.x = 340
-	both.add_child(_pages)
+	_both.add_child(_pages)
 	_list = VBoxContainer.new()
 	_list.custom_minimum_size.x = 620
 	_list.add_theme_constant_override("separation", 3)
-	both.add_child(_list)
+	_both.add_child(_list)
 	Settings.device_changed.connect(_refresh)
 	visibility_changed.connect(_refresh)
 	_refresh()
+
+
+## As high as its content, or as the screen; then it scrolls.
+func _fit() -> void:
+	if not is_inside_tree():
+		return
+	position = Vector2(16, 8 if Settings.on_touch else 90)
+	var wanted: Vector2 = _both.get_combined_minimum_size()
+	_scroll.custom_minimum_size = Vector2(wanted.x + 14.0, minf(wanted.y, get_viewport_rect().size.y - position.y - 56.0))
+	reset_size.call_deferred()
 
 
 func _refresh() -> void:
@@ -50,6 +64,18 @@ func _refresh() -> void:
 				hero.arm(place, styles[i])
 				_arena.present()
 				_refresh())
+	if hero.kit != null:
+		var free: CheckButton = CheckButton.new()
+		free.text = "No waiting for 强 and 绝"
+		free.focus_mode = Control.FOCUS_NONE
+		free.button_pressed = hero.kit.free
+		free.toggled.connect(func(on: bool) -> void: hero.kit.free = on)
+		_pages.add_child(free)
+	var close: Button = Button.new()
+	close.text = "Close"
+	close.focus_mode = Control.FOCUS_NONE
+	close.pressed.connect(func() -> void: visible = false)
+	_pages.add_child(close)
 	_about = Label.new()
 	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_about.custom_minimum_size.x = 340
@@ -62,6 +88,7 @@ func _refresh() -> void:
 	_about.text = "\n".join(lines)
 	_pages.add_child(_about)
 	_list_forms()
+	_fit.call_deferred()
 
 
 func change(inner: String, tier: int) -> void:
@@ -111,6 +138,9 @@ func _list_forms() -> void:
 			_list_forms(), CONNECT_DEFERRED)
 		tabs.add_child(tab)
 	var style: Dictionary = _arena.hero.styles[_shown]
+	if _arena.hero.kit != null:
+		_list_arts(style)
+		return
 	_entry("Light chain", Settings.label("light"), "Three quick hits. The chain goes on through a swap, and every hit returns 真气.", style["chain"][0])
 	for i: int in style["forms"].size():
 		var move: Dictionary = style["moves"][style["forms"][i]]
@@ -118,6 +148,22 @@ func _list_forms() -> void:
 	_entry("Parry", Settings.label("parry"), "Press as the ring closes. %s." % StyleData.family(style["family"])["parryText"])
 	_entry("Dodge", Settings.label("dodge"), "Cuts short most recoveries. Nothing touches you at its start.")
 	_entry("Swap weapon", Settings.label("swap"), "Your first hit after a swap is 30% stronger.")
+	_entry("Finisher", Settings.label("light"), "When an enemy shows 破, strike it from close by.", style.get("finisher", ""))
+
+
+func _list_arts(style: Dictionary) -> void:
+	var tier: int = _arena.hero.tier()
+	_entry("Attack", Settings.label("light"), "%d blows. Hits bring 强 and 绝 back sooner." % Kit.chain(style, tier).size(), Kit.chain(style, tier)[0])
+	for one: Array in [["plain", "Strong attack.", 0], ["dash", "Strong attack right after a dash.", 1], ["hold", "Keep 强 down and the strong attack goes on.", 2], ["counter", "Strong attack after a perfect dash. It leaps at whoever struck.", 0]]:
+		var id: String = Kit.strong(style, tier, one[0])
+		if id == "":
+			_entry("·", "", "%s From %s on." % [one[1], Build.TIERS[one[2]]])
+		else:
+			_entry(style["moves"][id]["name"], Settings.label("strong"), "%s %s" % [one[1], style["moves"][id].get("hint", "")], id)
+	var last: String = Kit.ultimate(style, tier)
+	_entry(style["moves"][last]["name"], Settings.label("ultimate"), "The ultimate, every %d seconds. %s" % [roundi(Kit.seconds(style, "ultimate")), style["moves"][last].get("hint", "")], last)
+	_entry("Perfect dash", Settings.label("dodge"), "Dash as the ring closes. The enemy stumbles, and 强 is ready at once.")
+	_entry("Swap weapon", Settings.label("swap"), "The other weapon has its own 强 and 绝. Your first hit after a swap is 30% stronger.")
 	_entry("Finisher", Settings.label("light"), "When an enemy shows 破, strike it from close by.", style.get("finisher", ""))
 
 

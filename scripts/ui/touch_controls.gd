@@ -34,12 +34,11 @@ func arrange() -> void:
 	pads.clear()
 	var hit: Vector2 = size - Vector2(EDGE + 62.0, EDGE + 62.0) * big
 	_pad("light", hit, 58.0 * big)
-	# The five forms lie on an arc around the attack; the 绝招 is the last and largest.
-	for i: int in 5:
-		var out: Vector2 = Vector2.from_angle(deg_to_rad(169.0 + i * 26.5))
-		_pad("form_%d" % (i + 1), hit + out * 142.0 * big, (29.0 if i < 4 else 33.0) * big)
-	for one: Array in [["dodge", 178.0], ["parry", 198.0], ["leap", 218.0], ["swap", 238.0]]:
-		_pad(one[0], hit + Vector2.from_angle(deg_to_rad(one[1])) * 226.0 * big, 35.0 * big)
+	if Settings.six:
+		for one: Array in [["dodge", 171.0, 156.0, 42.0], ["strong", 217.0, 156.0, 46.0], ["ultimate", 264.0, 152.0, 40.0], ["leap", 192.0, 250.0, 38.0], ["swap", 240.0, 250.0, 36.0]]:
+			_pad(one[0], hit + Vector2.from_angle(deg_to_rad(one[1])) * float(one[2]) * big, float(one[3]) * big)
+	else:
+		_five_forms(hit, big)
 	home = Vector2(EDGE + (STICK + 14.0) * big, size.y - EDGE - (STICK + 6.0) * big)
 	pads["near"] = {"at": Vector2(size.x * 0.5, size.y - 120.0), "r": 30.0}
 	if Settings.kept("touch_swap", false):
@@ -47,6 +46,15 @@ func arrange() -> void:
 		for id: String in pads:
 			pads[id]["at"].x = size.x - pads[id]["at"].x
 	queue_redraw()
+
+
+func _five_forms(hit: Vector2, big: float) -> void:
+	# The five forms lie on an arc around the attack; the 绝招 is the last and largest.
+	for i: int in 5:
+		var out: Vector2 = Vector2.from_angle(deg_to_rad(169.0 + i * 26.5))
+		_pad("form_%d" % (i + 1), hit + out * 142.0 * big, (29.0 if i < 4 else 33.0) * big)
+	for one: Array in [["dodge", 178.0], ["parry", 198.0], ["leap", 218.0], ["swap", 238.0]]:
+		_pad(one[0], hit + Vector2.from_angle(deg_to_rad(one[1])) * 226.0 * big, 35.0 * big)
 
 
 func _pad(action: String, at: Vector2, radius: float) -> void:
@@ -78,6 +86,7 @@ func let_go() -> void:
 	_fingers.clear()
 	Settings.touch_stick = Vector2.ZERO
 	Settings.touch_leap = false
+	Settings.touch_strong = false
 
 
 func _input(event: InputEvent) -> void:
@@ -107,6 +116,7 @@ func _down(finger: int, at: Vector2) -> bool:
 			Settings.touch_leap_way = Vector2.ZERO
 			Settings.touch_leap = true
 		else:
+			Settings.touch_strong = Settings.touch_strong or id == "strong"
 			_stage.act(id)
 		return true
 	# The stick starts wherever the thumb lands on its side.
@@ -135,6 +145,8 @@ func _up(finger: int) -> void:
 			Settings.touch_stick = Vector2.ZERO
 		"leap":
 			Settings.touch_leap = false
+		"strong":
+			Settings.touch_strong = false
 	_fingers.erase(finger)
 
 
@@ -187,11 +199,33 @@ func _draw() -> void:
 			ink = PaperTheme.SEAL if index == 4 else hero.build.inner_ink() if hero.build.inner != "" else PaperTheme.INK
 		elif id == "swap" and hero.styles.size() < 2:
 			there = 0.28
+		if hero.kit != null and id in ["strong", "ultimate"]:
+			_art(id, hero)
+			continue
 		_seal(pads[id]["at"], pads[id]["r"], glyph, ink, there, _fingers.values().has(id))
+		if hero.kit != null and id == "swap" and hero.styles.size() > 1:
+			# Two dots: what the other weapon has ready.
+			var other: Dictionary = hero.styles[(hero.slot + 1) % hero.styles.size()]
+			for i: int in 2:
+				var ready: bool = hero.kit.wait(other, ["strong", "ultimate"][i]) <= 0.0
+				var dot: Vector2 = pads[id]["at"] + Vector2(-9 + i * 18, float(pads[id]["r"]) + 10.0)
+				draw_circle(dot, 5.0, [PaperTheme.INK, PaperTheme.SEAL][i], ready, -1.0 if ready else 2.0, true)
 	if not _near.is_empty():
 		var at: Vector2 = pads["near"]["at"]
 		draw_style_box(PaperTheme.card(0.95), Rect2(at - Vector2(110, 28), Vector2(220, 56)))
 		draw_string(PaperTheme.font(), at + Vector2(-105, 8), _near["text"], HORIZONTAL_ALIGNMENT_CENTER, 210, 21, PaperTheme.INK)
+
+
+func _art(id: String, hero: Fighter) -> void:
+	var at: Vector2 = pads[id]["at"]
+	var r: float = pads[id]["r"]
+	var wait: float = hero.kit.wait(hero.style(), id)
+	var ink: Color = PaperTheme.SEAL if id == "ultimate" else hero.build.inner_ink() if hero.build.inner != "" else PaperTheme.INK
+	if id == "strong" and hero.kit.opening > 0.0:
+		draw_circle(at, r + 9.0, Color(0.93, 0.70, 0.22, 0.55 + 0.35 * sin(hero.kit.opening * 24.0)), true, -1.0, true)
+	_seal(at, r, Settings.TOUCH_LABELS[id] if wait <= 0.0 else str(ceili(wait)), ink, 0.95 if wait <= 0.0 else 0.5, _fingers.values().has(id))
+	if wait > 0.0:
+		draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / Kit.seconds(hero.style(), id)), 36, ink, 5.0, true)
 
 
 func _seal(at: Vector2, r: float, glyph: String, ink: Color, there: float, down: bool) -> void:

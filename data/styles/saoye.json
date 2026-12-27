@@ -322,7 +322,174 @@
 			"shock": 2.4,
 			"hitStopMs": 45,
 			"hint": "The ink of the staff becomes two dragons that hunt through the whole field.",
+			"heavy": true,
+			"glyph": "龙"
+		},
+		"saoye.light4": {
+			"name": "回风",
+			"clip": "staff_part",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[95, 180], [270, 355]],
+			"dodgeFromMs": 370,
+			"cancelFromMs": 460,
+			"shape": { "type": "arc", "radius": 3.6, "degrees": 220 },
+			"damage": 0.7,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 300 },
+			"strokes": [
+				{
+					"ms": [82, 185],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 0.5,
+					"reach": 0.3
+				},
+				{
+					"ms": [258, 360],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"pull": 1
+		},
+		"saoye.counter2": {
+			"name": "回帚",
+			"clip": "staff_back",
+			"clipFromMs": 48,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[45, 135]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 230,
+			"shape": { "type": "circle", "radius": 4.4, "ahead": 0 },
+			"damage": 1.6,
+			"posture": 34,
+			"qi": 0,
+			"knockback": 5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [30, 145],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.6,
+					"reach": 1.1
+				}
+			],
+			"heavy": true,
+			"shock": 2.2
+		},
+		"saoye.5b": {
+			"name": "满山秋",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560], [625, 730], [795, 900], [965, 1070], [1135, 1240], [1340, 1420]],
+			"dodgeFromMs": 1500,
+			"cancelFromMs": 1620,
+			"shape": { "type": "circle", "radius": 6.6, "ahead": 0 },
+			"damage": 0.85,
+			"posture": 12,
+			"qi": 40,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [444, 1310],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 3.7
+				},
+				{
+					"ms": [1300, 1400],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 2.9
+				}
+			],
+			"steady": true,
+			"pull": 1.4,
+			"shock": 4,
+			"hitStopMs": 110,
+			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
+			"hint": "All the leaves of the mountain turn around you, and then all of them fall."
+		},
+		"saoye.dragon": {
+			"name": "游龙出海",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560]],
+			"dodgeFromMs": 1100,
+			"cancelFromMs": 1300,
+			"shape": {
+				"type": "spirits",
+				"model": "Dragon",
+				"count": 1,
+				"range": 16,
+				"speed": 18,
+				"radius": 1.1
+			},
+			"damage": 3.4,
+			"posture": 38,
+			"qi": 40,
+			"knockback": 0.9,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [200, 560],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.8,
+					"life": 1,
+					"reach": 0.7
+				}
+			],
+			"steady": true,
+			"shock": 2.4,
+			"hitStopMs": 45,
+			"hint": "The ink of the staff becomes a dragon that hunts through the whole field.",
 			"heavy": true
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["saoye.light1", "saoye.light2", "saoye.light3"] },
+			{ "tier": 2, "moves": ["saoye.light1", "saoye.light2", "saoye.light3", "saoye.light4"] }
+		],
+		"strong": {
+			"seconds": 8,
+			"moves": [
+				{ "when": "plain", "tier": 0, "move": "saoye.1" },
+				{ "when": "dash", "tier": 1, "move": "saoye.4" },
+				{ "when": "hold", "tier": 2, "move": "saoye.3" },
+				{ "when": "counter", "tier": 0, "move": "saoye.counter" },
+				{ "when": "counter", "tier": 3, "move": "saoye.counter2" }
+			]
+		},
+		"ultimate": {
+			"seconds": 55,
+			"moves": [
+				{ "tier": 0, "move": "saoye.5" },
+				{ "tier": 1, "move": "saoye.5b" },
+				{ "tier": 2, "move": "saoye.dragon" },
+				{ "tier": 3, "move": "saoye.dragons" }
+			]
 		}
 	}
 }

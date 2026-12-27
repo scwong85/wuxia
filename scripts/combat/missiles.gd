@@ -173,7 +173,7 @@ func _touch(one: Dictionary, way: Vector3) -> void:
 	for target: Fighter in (one["targets"] as Array).duplicate():
 		if not is_instance_valid(target) or not target.alive() or one["touched"].has(target):
 			continue
-		var gap: Vector3 = target.position + Vector3(0, HEIGHT, 0) - one["at"]
+		var gap: Vector3 = target.stands_at() + Vector3(0, HEIGHT, 0) - one["at"]
 		if absf(gap.y) > 1.3 or Vector2(gap.x, gap.z).length() > float(one["shape"]["radius"]) + Fighter.RADIUS:
 			continue
 		one["touched"][target] = true
