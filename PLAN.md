@@ -368,6 +368,10 @@ Decided while building:
 
 Plan the story, towns and characters, using the finished combat and schools as the base.
 
+More martial arts are planned here as well. Tried so far:
+
+- 双龙出海, twin ink dragons, as another last form for 扫叶棍法. They leave the staff, part, hunt through everybody within 16 m and climb back around the hero. It is not in the game yet: the Training ground has a switch for it (`dragons=1`), and its strength is a first guess. The move is `saoye.dragons`; its shape `spirits` names the creature, how many there are and how fast they fly, so another art can let loose another creature built in `art/blender/build_spirits.py`. The 内功 gives the colour.
+
 ## Design reference
 
 The sections below define the content and rules that the milestones build.

@@ -1,5 +1,5 @@
 // Opens build/web in a real browser, lets a scene test itself and reports errors and frame times.
-// Usage: node tools/web_check.mjs [--scene arena|proof] [--seconds 15] [--count 30] [--width 1280] [--picture file.png] [--phone] [--need60]
+// Usage: node tools/web_check.mjs [--scene arena|proof] [--seconds 15] [--count 30] [--width 1280] [--picture file.png] [--also dragons=1] [--phone] [--need60]
 // A machine without a graphics card draws in software, so only --need60 makes slow frames a failure.
 // Needs playwright or playwright-core; CHROME can name the browser to use.
 import { createRequire } from 'node:module';
@@ -43,7 +43,7 @@ page.on('console', (message) => {
 });
 const start = Date.now();
 const seconds = Number(option('seconds', 15));
-const query = scene === 'proof' ? `test=${seconds}&count=${option('count', 30)}` : `auto=1&attack=1&seconds=${seconds}`;
+const query = scene === 'proof' ? `test=${seconds}&count=${option('count', 30)}` : `auto=1&attack=1&seconds=${seconds}&${option('also', '')}`;
 await page.goto(`http://127.0.0.1:${server.address().port}/?scene=${scene}&${query}`);
 while (!result && Date.now() - start < 60000 + seconds * 1000) await page.waitForTimeout(250);
 if (option('picture')) await page.screenshot({ path: option('picture') });

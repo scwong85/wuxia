@@ -6,24 +6,39 @@ const HEIGHT: float = 1.15
 const MOST: int = 60
 const SAME_TARGET: int = 2
 
+var spirits: Spirits = Spirits.new()
+var crowd: Array[Fighter] = []  ## whom the creatures of a friend seem to hunt
 var _flying: Array[Dictionary] = []
 var _spare: Array[Dictionary] = []
 var _now: float = 0.0
 
 
-## Settles an open hit window: a throw leaves the hand once, everything else hits at once.
+func _init() -> void:
+	add_child(spirits)
+
+
+## Settles an open hit window: a throw leaves the hand once and creatures the weapon, everything else hits at once.
 func handle(from: Fighter, window: Dictionary, targets: Array[Fighter]) -> void:
-	if str(window["move"]["shape"]["type"]) != "throw":
+	var kind: String = window["move"]["shape"]["type"]
+	if kind not in ["throw", "spirits"]:
 		HitResolver.resolve(from, window, targets)
 	elif not window.get("thrown", false):
 		window["thrown"] = true
-		launch(from, window, targets)
+		if kind == "throw":
+			launch(from, window, targets)
+		else:
+			spirits.launch(from, window, targets)
 
 
 ## For a friend's hero: its missiles are only shown.
 func show_only(from: Fighter, window: Dictionary) -> void:
-	if str(window["move"]["shape"]["type"]) == "throw":
-		handle(from, window, [])
+	match str(window["move"]["shape"]["type"]):
+		"throw":
+			handle(from, window, [])
+		"spirits":
+			if not window.get("thrown", false):
+				window["thrown"] = true
+				spirits.launch(from, window, crowd, true)
 
 
 func launch(from: Fighter, window: Dictionary, targets: Array[Fighter]) -> void:
@@ -90,12 +105,14 @@ func _land(one: Dictionary) -> void:
 
 
 func clear() -> void:
+	spirits.clear()
 	for one: Dictionary in _flying.duplicate():
 		_land(one)
 
 
 func tick(delta: float, now: float, view: Vector3) -> void:
 	_now = now
+	spirits.tick(delta, now, view)
 	for one: Dictionary in _flying.duplicate():
 		if not is_instance_valid(one["from"]):
 			_land(one)

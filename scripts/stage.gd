@@ -63,6 +63,7 @@ func _ready() -> void:
 	hero.endless_qi = false
 	hero.swims = true
 	add_child(hero)
+	missiles.crowd = hero.foes
 	everyone.append(hero)
 	hero.struck.connect(_on_struck)
 	shared = SharedFight.new(self)
@@ -226,7 +227,9 @@ func _warm_up(options: Dictionary[String, String]) -> void:
 		strokes.append_array(who.strokes)
 	var warm_up: WarmUp = WarmUp.new(marks, people, strokes, camera.basis.z)
 	add_child(warm_up)
+	missiles.spirits.rehearse(camera.position - camera.basis.z * 14.0)
 	await warm_up.done
+	missiles.spirits.end_rehearsal()
 	for who: Fighter in everyone:
 		who.rise()
 	now = 10.0
@@ -375,6 +378,7 @@ func _process(delta: float) -> void:
 		ally.advance(delta, now, camera.basis.z)
 	_move_foes(delta)
 	missiles.tick(delta, now, camera.basis.z)
+	camera.back = 4.5 if missiles.spirits.busy() else 0.0
 	_keep_apart()
 	shared.tick(delta)
 	var places: PackedVector3Array = []

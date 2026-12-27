@@ -15,6 +15,7 @@
 			"files": [
 				"assets/characters/*",
 				"assets/scenery/*",
+				"assets/spirits/*",
 				"assets/textures/*",
 				"assets/sounds/*",
 				"assets/icon/*"

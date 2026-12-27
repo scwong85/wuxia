@@ -6,6 +6,7 @@ const NUMBERS: PackedStringArray = ["clipFromMs", "clipSpeed", "lengthMs", "dodg
 const SHAPES: Dictionary[String, PackedStringArray] = {
 	"arc": ["radius", "degrees"], "capsule": ["length", "radius"], "circle": ["radius"], "line": ["length", "width"],
 	"throw": ["count", "spread", "range", "speed", "radius"],
+	"spirits": ["count", "range", "speed", "radius"],
 }
 const POINTS: PackedStringArray = ["weapon", "hand.R", "hand.L", "foot.R", "foot.L"]
 

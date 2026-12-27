@@ -104,6 +104,14 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 		"fresh":
 			marks.sparks(at + Vector3(0, 1.0, 0), wide * 0.7, now, Color(0.93, 0.78, 0.40, 1.0))
 			sound.play("swap", _quiet(who), 1.25)
+		"spirits":
+			marks.gather(at, 2.6, now, ink)
+			marks.shock(at, 2.2 * who.faint, now, Color(ink, 0.8))
+			sound.play("dragon", _quiet(who) + 2.0)
+			if who == watched:
+				camera.kick(Vector3.UP, 0.8)
+		"shed":
+			marks.splash(at, direction, now, ink, wide)
 		"pull":
 			marks.gather(at, wide, now, ink)
 		"charge":

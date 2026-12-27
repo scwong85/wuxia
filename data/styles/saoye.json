@@ -285,6 +285,44 @@
 			"hitStopMs": 220,
 			"finisher": true,
 			"shock": 2.6
+		},
+		"saoye.dragons": {
+			"name": "双龙出海",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560]],
+			"dodgeFromMs": 1100,
+			"cancelFromMs": 1300,
+			"shape": {
+				"type": "spirits",
+				"model": "Dragon",
+				"count": 2,
+				"range": 16,
+				"speed": 18,
+				"radius": 1.1
+			},
+			"damage": 2.6,
+			"posture": 30,
+			"qi": 40,
+			"knockback": 0.9,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [200, 560],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.8,
+					"life": 1,
+					"reach": 0.7
+				}
+			],
+			"steady": true,
+			"shock": 2.4,
+			"hitStopMs": 45,
+			"hint": "The ink of the staff becomes two dragons that hunt through the whole field.",
+			"heavy": true
 		}
 	}
 }

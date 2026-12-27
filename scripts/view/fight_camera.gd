@@ -8,6 +8,8 @@ const SPRING: float = 420.0
 const DAMP: float = 26.0
 
 var distance: float = 13.5
+var back: float = 0.0  ## metres it steps back to show more
+var _back: float = 0.0
 var _focus: Vector3 = Vector3.ZERO
 var _offset: Vector3 = Vector3.ZERO
 var _speed: Vector3 = Vector3.ZERO
@@ -26,6 +28,7 @@ func jump_to(place: Vector3) -> void:
 
 
 func follow(place: Vector3, delta: float) -> void:
+	_back = lerpf(_back, back, 1.0 - exp(-delta * 3.5))
 	_focus = _focus.lerp(place, 1.0 - exp(-delta * 7.0))
 	# Small steps keep the spring steady when a frame takes long.
 	var left: float = delta
@@ -34,7 +37,7 @@ func follow(place: Vector3, delta: float) -> void:
 		left -= step
 		_speed += (-_offset * SPRING - _speed * DAMP) * step
 		_offset += _speed * step
-	position = _focus + Vector3(0, 0.8, 0) + basis.z * distance + _offset
+	position = _focus + Vector3(0, 0.8, 0) + basis.z * (distance + _back) + _offset
 
 
 ## `strength` 1 is a heavy hit. Kicks in the same moment do not add up.

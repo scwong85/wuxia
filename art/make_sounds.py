@@ -45,6 +45,15 @@ def ring(seconds, partials, decay):
     return sum(a * np.sin(2 * np.pi * f * x + i) * np.exp(-x * decay * (1 + i * 0.35)) for i, (f, a) in enumerate(partials))
 
 
+def roar(seconds):
+    x = time(seconds)
+    pitch = 62 + 58 * swell(x, 0.40, 0.34) + 5 * np.sin(x * 31)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    voice = sum(np.sin(phase * n + n) / n ** 0.75 for n in range(1, 16))
+    rough = 0.62 + 0.38 * np.sin(2 * np.pi * np.cumsum(27 + 9 * np.sin(x * 5)) / RATE)
+    return np.tanh(voice * rough * 0.7) * fall(x, 0.09, 1.1) * np.clip((seconds - x) / 0.6, 0, 1)
+
+
 def mix(*layers):
     out = np.zeros(max(len(layer) for layer in layers))
     for layer in layers:
@@ -86,6 +95,8 @@ SOUNDS = {
     "land": (mix(tone(0.14, 130, 70, 30) * fall(time(0.14), 0.002, 32), 0.5 * noise(0.14, 300, 1600) * fall(time(0.14), 0.004, 34)), 0.4),
     "splash": (mix(noise(0.45, 500, 3800) * fall(time(0.45), 0.012, 9), 0.5 * tone(0.3, 420, 160, 14) * fall(time(0.3), 0.01, 14)), 0.45),
     "swap": (mix(ring(0.25, [(2300, 1), (3480, 0.5)], 20), noise(0.2, 1500, 6000) * swell(time(0.2), 0.05, 0.03)), 0.35),
+    # A roar: a growling voice that rises and falls, with wind around it.
+    "dragon": (mix(roar(1.7), 0.55 * noise(1.7, 160, 1500) * swell(time(1.7), 0.42, 0.38), 0.5 * tone(1.2, 120, 38, 3) * fall(time(1.2), 0.03, 3)), 0.75),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)

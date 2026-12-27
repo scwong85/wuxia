@@ -170,7 +170,7 @@ func _process(delta: float) -> void:
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
-	var showing: String = str(style["id"], _arena.hero.build.inner, _arena.hero.forms_known(), _arena.hero.styles.size())
+	var showing: String = str(style["id"], style["forms"][-1] if not style["forms"].is_empty() else "", _arena.hero.build.inner, _arena.hero.forms_known(), _arena.hero.styles.size())
 	if _shown == showing:
 		return
 	_shown = showing
