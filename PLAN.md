@@ -843,7 +843,7 @@ Built as a framework, with fourteen samples. A room can offer three 顿悟; one 
 
 ## World
 
-Built as a framework. The areas, people and tasks in it are placeholders; the real world is still to be designed.
+Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md).
 
 - `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
 - People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
@@ -880,7 +880,7 @@ Still open: day and night, more boards and recipes once the world is planned, an
 
 ## Story
 
-Story waits until the battle engine, schools and dungeons are fun. One idea to return to: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
+A draft that grew out of the idea below is in [docs/world-design.md](docs/world-design.md) and is not decided yet. The idea: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
 
 ## Co-op for up to 4
 
