@@ -57,6 +57,8 @@ jobs:
           npm ci --prefix server/relay
           CHROME="$(command -v google-chrome)" node tools/web_coop.mjs --picture build/coop.png
           CHROME="$(command -v google-chrome)" node tools/web_check.mjs --scene journey --seconds 15 --phone --picture build/phone.png
+      - name: Make a hero and find a fight
+        run: CHROME="$(command -v google-chrome)" node tools/first_steps.mjs
       - name: Install it, take it offline and update it
         run: CHROME="$(command -v google-chrome)" node tools/pwa_test.mjs
       - name: Carry a hero from the browser to the PC game

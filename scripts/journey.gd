@@ -4,6 +4,7 @@ extends Stage
 ## {dungeon, seed, tier, players, past: [room, room, ...]}. Everybody keeps their own hero and finds their own things.
 ##
 ## For tests: auto=1 plays a new hero of school=qingyan (with xp=0) through dungeon=bamboo with seed=7 and tier=1, and prints RUN_RESULT.
+## tell=1 prints where every button is, then BUTTONS, and FOES once there are some; tools/first_steps.mjs plays by it.
 ## runs=4 goes on with the same hero, home=1 stays in the village.
 
 const HOME: String = "village"
@@ -25,6 +26,9 @@ var _offers: Array[Callable] = []  ## finds still to be shown
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
+var _set_out: Button  ## at home, so that nobody looks for enemies in the village
+var _tells: bool = false
+var _tell_in: float = 0.0
 var _again: int = 0  ## runs that the bot still has to do
 
 
@@ -41,6 +45,7 @@ func _furnish() -> void:
 func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "0.8"))
 	_again = int(options.get("runs", "1")) - 1
+	_tells = options.get("tell", "") == "1"
 	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), Ledger.new(self), TitlePanel.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
@@ -52,6 +57,14 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		else:
 			title = panel
 	title.chosen.connect(_on_chosen)
+	title.chosen.connect(func(_slot: int, _hero: HeroRecord) -> void: _show_the_way())
+	_set_out = Button.new()
+	_set_out.theme = PaperTheme.make(24)
+	_set_out.focus_mode = Control.FOCUS_NONE
+	_set_out.pressed.connect(func() -> void: ledger.open("way"))
+	hud.add_child(_set_out)
+	hud.move_child(_set_out, 2)  # over the signs, under every screen
+	PaperTheme.stand_out(_set_out)
 	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
@@ -96,6 +109,12 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	hero.qi = Fighter.QI
 	if place == 0 and shared.keeps():
 		shared.travel({})
+
+
+## The village is peaceful. Who has never been on the road is shown it at once.
+func _show_the_way() -> void:
+	if record.count == 0 and not in_run() and shared.keeps():
+		ledger.open("way")
 
 
 ## The hero in the fight becomes what the record says.
@@ -229,6 +248,20 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	_arrive(1.0 if step == 0 else 0.0)
 	var about: Dictionary = StyleData.place(room()["room"])
 	hud.announce(about["name"], about["english"])
+	if record != null and record.count == 1 and step == 0:
+		for line: String in first_lesson():
+			hud.toast(line, PaperTheme.INK, 14.0)
+
+
+## What a hero must know on the first journey.
+func first_lesson() -> PackedStringArray:
+	var form: Dictionary = hero.style()["moves"][hero.style()["forms"][0]]
+	return [
+		"%s: strike. Again and again makes a chain." % Settings.label("light"),
+		"%s: parry as an amber ring closes." % Settings.label("parry"),
+		"%s: dodge. Crimson cannot be parried." % Settings.label("dodge"),
+		"%s: %s, your first form. Practice opens more." % [str(form["name"]).left(1) if Settings.on_touch else Settings.label("form_1"), form["name"]],
+	]
 
 
 func _arrive(share: float) -> void:
@@ -572,8 +605,31 @@ func _process(delta: float) -> void:
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or title.visible or hud.settings.visible
 		hud.covered = busy
+		_set_out.visible = record != null and not in_run() and shared.keeps() and not hud.busy()
+		_set_out.text = "出行: Set out" + ("" if Settings.on_touch else " (%s)" % ("Start" if Settings.on_pad else "C"))
+		_set_out.reset_size()
+		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
 	super(delta)
+	if _tells:
+		_tell(delta)
+
+
+func _tell(delta: float) -> void:
+	_tell_in -= delta
+	if _tell_in > 0.0:
+		return
+	_tell_in = 0.5
+	var screen: Vector2 = get_viewport().get_visible_rect().size
+	for one: Node in hud.find_children("*", "Button", true, false):
+		var it: Button = one as Button
+		if it.is_visible_in_tree() and not it.disabled and it.text != "":
+			var at: Vector2 = it.get_global_rect().get_center() / screen
+			print("BUTTON %s %.4f %.4f" % [it.text.trim_prefix("出行: ").get_slice(" (", 0), at.x, at.y])
+	print("BUTTONS")
+	var up: int = foes.filter(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting).size()
+	if in_run() and up > 0:
+		print("FOES %d" % up)
 
 
 func signs() -> Array[Dictionary]:

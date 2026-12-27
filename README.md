@@ -44,6 +44,7 @@ server has to wake up. Everybody needs the same version of the game.
 | `tools/test.sh [name]` | Runs the tests |
 | `tools/web.sh serve` | Builds the browser version and offers it on `localhost:8060` |
 | `node tools/web_check.mjs [--scene proof]` | Opens that build in Chromium and reports errors and frame times |
+| `node tools/first_steps.mjs` | Makes a hero, joins a school and checks that there is somebody to fight (`--phone` with touch) |
 | `node tools/pwa_test.mjs` | Checks that the browser version can be installed, opens offline and updates itself |
 | `tools/package.sh windows android` | Builds both downloads. Android needs an SDK, see the file |
 | `node tools/carry_test.mjs build/hero.json godot` | Takes a hero from the browser build to the PC game |

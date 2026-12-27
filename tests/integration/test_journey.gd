@@ -146,3 +146,22 @@ func test_the_masters_wait_at_home() -> void:
 	game.ledger._ask_to_join("zhenyue")
 	game.ledger._ask_to_leave("qingyan")
 	game.ledger.close()
+
+
+func test_a_new_hero_is_shown_the_way_out() -> void:
+	game.title.visible = false
+	_run(0.1)
+	assert_true(game._set_out.visible, "the village always offers the road")
+	game.title.chosen.emit(0, HeroRecord.begin("New", 0, "qingyan"))
+	assert_true(game.ledger.visible)
+	assert_eq(game.ledger.tab, "way")
+	_run(0.1)
+	assert_false(game._set_out.visible, "not over the book")
+	game.ledger.close()
+	game.set_out("bamboo", 1, 7)
+	_run(0.1)
+	assert_false(game._set_out.visible)
+	assert_eq(game.hud._toasts.size(), 4, "the first lesson")
+	game.go_home()
+	game.title.chosen.emit(0, game.record)
+	assert_false(game.ledger.visible, "only the first time")

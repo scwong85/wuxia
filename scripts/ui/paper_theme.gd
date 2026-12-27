@@ -38,3 +38,13 @@ static func card(solid: float) -> StyleBoxFlat:
 	made.set_corner_radius_all(6)
 	made.set_content_margin_all(10)
 	return made
+
+
+## The one button that matters most: red like a seal.
+static func stand_out(one: Button) -> void:
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		var look: StyleBoxFlat = card(1.0)
+		look.bg_color = SEAL.lightened(0.12 if state == "hover" else 0.0)
+		one.add_theme_stylebox_override(state, look)
+	for ink: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		one.add_theme_color_override(ink, PAPER)

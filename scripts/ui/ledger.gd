@@ -72,6 +72,8 @@ func _way(hero: HeroRecord) -> void:
 	if not _game.shared.keeps():
 		words(rows, "Whoever opened the room chooses the journey.", 22)
 		return
+	if hero.count == 0:
+		words(rows, "The village is peaceful. Your enemies wait on the road: press the red 1 to set out.", 21, 1.0, PaperTheme.SEAL)
 	for id: String in StyleData.dungeons():
 		var about: Dictionary = StyleData.dungeons()[id]
 		if about.has("school"):
@@ -84,11 +86,16 @@ func _way(hero: HeroRecord) -> void:
 			words(card, "First reach the end of %s." % StyleData.dungeons()[about["needs"]]["name"], 18, 1.0, PaperTheme.SEAL)
 			continue
 		var tiers: HBoxContainer = row(card, 8)
-		words(tiers, "Difficulty", 18).size_flags_horizontal = Control.SIZE_FILL
+		var label: Label = words(tiers, "Set out at difficulty", 20)
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF  # or it gives way until one letter is left
+		label.size_flags_horizontal = Control.SIZE_FILL
 		for tier: int in range(1, 6):
-			button(tiers, "%d%s" % [tier, " 胜" if tier <= won else ""], func() -> void:
+			var go: Button = button(tiers, "%d%s" % [tier, " 胜" if tier <= won else ""], func() -> void:
 				close()
 				_game.set_out(id, tier), tier <= won + 1)
+			go.custom_minimum_size = Vector2(76, 48)
+			if tier == won + 1:
+				PaperTheme.stand_out(go)
 
 
 # --- Arts

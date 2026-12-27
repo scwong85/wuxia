@@ -133,8 +133,8 @@ func button(parent: Node, text: String, action: Callable) -> Button:
 
 
 ## A short line at the side for a few seconds.
-func toast(text: String, ink: Color = PaperTheme.INK) -> void:
-	_toasts.append({"text": text, "ink": ink, "left": 4.0})
+func toast(text: String, ink: Color = PaperTheme.INK, seconds: float = 4.0) -> void:
+	_toasts.append({"text": text, "ink": ink, "left": seconds})
 	if _toasts.size() > 6:
 		_toasts.pop_front()
 
