@@ -48,6 +48,7 @@ func show_heroes() -> void:
 	button(more, "Single fights", func() -> void: Main.open("trial"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
 	button(more, "Credits", func() -> void: wants_settings.emit("credits"))
+	words(rows, "version %s" % ProjectSettings.get_setting("application/config/version"), 16, 0.6).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_update = button(more, "Get the new version", WebApp.update)
 	_install = button(more, "Install", func() -> void:
 		if WebApp.can_install():
@@ -72,6 +73,8 @@ func _offer() -> void:
 	if is_instance_valid(_install) and _install.is_inside_tree():
 		_install.visible = WebApp.can_install() or WebApp.installs_by_hand()
 		_update.visible = WebApp.has_update()
+		if not Party.together():
+			WebApp.update_unasked()
 
 
 func _choose(slot: int, hero: HeroRecord) -> void:

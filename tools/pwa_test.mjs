@@ -16,9 +16,9 @@ const server = createServer(async (request, response) => {
 	const file = path.join(root, path.normalize(new URL(request.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
 	try {
 		let body = await readFile(file);
-		// Version 2 is the same game with another number in the worker and a mark in the page.
-		if (version === 2 && file.endsWith('service.worker.js')) body = body.toString().replace(/CACHE_VERSION = '/, "CACHE_VERSION = 'new");
-		if (version === 2 && file.endsWith('index.html')) body = body.toString().replace('<head>', '<head><meta name="second">');
+		// Later versions are the same game with another number in the worker and a mark in the page.
+		if (version > 1 && file.endsWith('service.worker.js')) body = body.toString().replace(/CACHE_VERSION = '/, `CACHE_VERSION = 'new${version}`);
+		if (version > 1 && file.endsWith('index.html')) body = body.toString().replace('<head>', `<head><meta name="v${version}">`);
 		response.writeHead(200, { 'content-type': kinds[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(body);
 	} catch { response.writeHead(404).end(); }
 });
@@ -47,15 +47,24 @@ check(`the browser can install it ${errors}`, errors.length === 0);
 online = false;
 check('it opens without a server', await open(home));
 check('so does a link with something behind it', await open(`${home}?scene=arena`));
+const shows = (number) => ask(`!!document.querySelector('meta[name=v${number}]') && !!navigator.serviceWorker.controller`);
 online = true;
 version = 2;
-await open(home);
-check('a new version is fetched in the background', await wait(() => ask('navigator.serviceWorker.getRegistration().then((kept) => !!kept.waiting)'), 60));
-check('the old one stays until then', !(await ask("!!document.querySelector('meta[name=second]')")));
+await open(`${home}?scene=arena`);
+check('a new version is fetched while somebody plays', await wait(() => ask('navigator.serviceWorker.getRegistration().then((kept) => !!kept.waiting)'), 60));
+await new Promise((go) => setTimeout(go, 3000));
+check('and does not disturb them', !(await shows(2)));
 await page.goto(home).catch(() => {});
-check('the new version starts at the next visit', await wait(() => ask("!!document.querySelector('meta[name=second]') && !!navigator.serviceWorker.controller"), 60));
-const before = starts;
-check('and plays', starts > 0 && await wait(() => starts > before, 60));
+check('it starts at the next visit', await wait(() => shows(2), 60));
+await wait(() => false, 1);
+version = 3;
+await open(home);
+check('at the title screen a new version starts by itself', await wait(() => shows(3), 60));
+let before = starts;
+check('and plays', await wait(() => starts > before, 60));
+before = starts;
+await new Promise((go) => setTimeout(go, 5000));
+check('without starting again and again', starts === before);
 await browser.close();
 server.close();
 console.log(bad ? 'FAIL' : 'PASS');

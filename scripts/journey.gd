@@ -27,6 +27,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
 var _set_out: Button  ## at home, so that nobody looks for enemies in the village
+var _answered: float = -10.0  ## when a master last said that this is no place to fight
 var _tells: bool = false
 var _tell_in: float = 0.0
 var _again: int = 0  ## runs that the bot still has to do
@@ -61,7 +62,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	_set_out = Button.new()
 	_set_out.theme = PaperTheme.make(24)
 	_set_out.focus_mode = Control.FOCUS_NONE
-	_set_out.pressed.connect(func() -> void: ledger.open("way"))
+	_set_out.pressed.connect(func() -> void: ledger.open("way" if teacher_near() == "" else "schools"))
 	hud.add_child(_set_out)
 	hud.move_child(_set_out, 2)  # over the signs, under every screen
 	PaperTheme.stand_out(_set_out)
@@ -251,6 +252,24 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	if record != null and record.count == 1 and step == 0:
 		for line: String in first_lesson():
 			hud.toast(line, PaperTheme.INK, 14.0)
+
+
+## What the red button at home leads to.
+func _next_step() -> String:
+	var id: String = teacher_near()
+	if id == "":
+		return "出行: Set out"
+	return ("试炼: Challenge " if record.is_member(id) else "Speak to ") + str(StyleData.schools()[id]["master"]["name"])
+
+
+## The masters stand at home as teachers. Striking one gets an answer instead of nothing.
+func _on_struck(from: Fighter, window: Dictionary) -> void:
+	super(from, window)
+	var id: String = teacher_near() if from == hero and not in_run() and record != null else ""
+	if id != "" and now > _answered + 4.0:
+		_answered = now
+		var about: Dictionary = StyleData.schools()[id]
+		hud.announce(about["master"]["name"], "Not in the village. %s" % ("Challenge me with the red button." if record.is_member(id) else "Only my pupils may challenge me."))
 
 
 ## What a hero must know on the first journey.
@@ -606,7 +625,7 @@ func _process(delta: float) -> void:
 		var busy: bool = ledger.visible or title.visible or hud.settings.visible
 		hud.covered = busy
 		_set_out.visible = record != null and not in_run() and shared.keeps() and not hud.busy()
-		_set_out.text = "出行: Set out" + ("" if Settings.on_touch else " (%s)" % ("Start" if Settings.on_pad else "C"))
+		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("Start" if Settings.on_pad else "C"))
 		_set_out.reset_size()
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
@@ -625,7 +644,7 @@ func _tell(delta: float) -> void:
 		var it: Button = one as Button
 		if it.is_visible_in_tree() and not it.disabled and it.text != "":
 			var at: Vector2 = it.get_global_rect().get_center() / screen
-			print("BUTTON %s %.4f %.4f" % [it.text.trim_prefix("出行: ").get_slice(" (", 0), at.x, at.y])
+			print("BUTTON %s %.4f %.4f" % [it.text.trim_prefix("出行: ").trim_prefix("试炼: ").get_slice(" (", 0), at.x, at.y])
 	print("BUTTONS")
 	var up: int = foes.filter(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting).size()
 	if in_run() and up > 0:

@@ -29,3 +29,9 @@ static func has_update() -> bool:
 
 static func update() -> void:
 	JavaScriptBridge.pwa_update()
+
+
+## For the title screen, where nobody plays yet. Once in each visit, so that a page can never reload without end.
+static func update_unasked() -> void:
+	if has_update() and _ask("!sessionStorage.getItem('wuxiaUpdated') && (sessionStorage.setItem('wuxiaUpdated', '1'), true)"):
+		update()

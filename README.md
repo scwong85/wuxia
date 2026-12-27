@@ -9,7 +9,7 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser, PC and Android.
 The build server only builds the browser version for now. `tools/package.sh` makes the Windows and Android downloads on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
 A hero moves between them with C, **Save**: as a file, or as text to paste.
 
-The browser version can be installed: press **Install** on the title screen (on an iPhone: Share, then Add to Home Screen). It then has its own icon and opens without a connection, except for playing together. A new version is fetched while you play and starts the next time you open the game. Heroes belong to the browser that you installed it from.
+The browser version can be installed: press **Install** on the title screen (on an iPhone: Share, then Add to Home Screen). It then has its own icon and opens without a connection, except for playing together. A new version is fetched in the background and starts at the title screen, or the next time you open the game. Heroes belong to the browser that you installed it from.
 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |

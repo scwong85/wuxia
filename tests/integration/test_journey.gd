@@ -165,3 +165,36 @@ func test_a_new_hero_is_shown_the_way_out() -> void:
 	game.go_home()
 	game.title.chosen.emit(0, game.record)
 	assert_false(game.ledger.visible, "only the first time")
+
+
+func test_a_master_at_home_says_where_to_fight_him() -> void:
+	game.title.visible = false
+	var master: Person = game._teachers["qingyan"]
+	game.hero.position = master.position + Vector3(1.0, 0, 0)
+	_run(0.1)
+	assert_string_contains(game._set_out.text, "Challenge")
+	game.hero.press("light", game.now)
+	_run(1.0)
+	assert_string_contains(game.hud._news[1], "Challenge me")
+	game._set_out.pressed.emit()
+	assert_eq(game.ledger.tab, "schools")
+	game.ledger.close()
+	game.hero.position = game._teachers["wudeng"].position + Vector3(1.0, 0, 0)
+	_run(0.1)
+	assert_string_contains(game._set_out.text, "Speak")
+
+
+func test_every_boss_can_be_seen_and_hit() -> void:
+	for id: String in StyleData.dungeons():
+		game.shared.travel({"dungeon": id, "seed": 7, "tier": 1, "players": 1, "past": [{"room": StyleData.dungeons()[id]["boss_room"], "kind": "boss", "reward": "gear"}]})
+		_run(1.5)
+		var boss: Foe = game.foes[0]
+		assert_true(boss.alive() and boss.visible, id)
+		for i: int in 30:
+			if boss.health < boss.most_health:
+				break
+			game.hero.health = game.hero.most_health
+			game.hero.position = boss.position + Vector3(1.2, 0, 0)
+			game.hero.press("light", game.now)
+			_run(0.15)
+		assert_lt(boss.health, boss.most_health, id + " feels the blows")

@@ -86,16 +86,26 @@ func _way(hero: HeroRecord) -> void:
 			words(card, "First reach the end of %s." % StyleData.dungeons()[about["needs"]]["name"], 18, 1.0, PaperTheme.SEAL)
 			continue
 		var tiers: HBoxContainer = row(card, 8)
-		var label: Label = words(tiers, "Set out at difficulty", 20)
-		label.autowrap_mode = TextServer.AUTOWRAP_OFF  # or it gives way until one letter is left
-		label.size_flags_horizontal = Control.SIZE_FILL
+		_plain(tiers, "Set out at difficulty")
 		for tier: int in range(1, 6):
-			var go: Button = button(tiers, "%d%s" % [tier, " 胜" if tier <= won else ""], func() -> void:
+			_tier_button(tiers, tier, won, func() -> void:
 				close()
-				_game.set_out(id, tier), tier <= won + 1)
-			go.custom_minimum_size = Vector2(76, 48)
-			if tier == won + 1:
-				PaperTheme.stand_out(go)
+				_game.set_out(id, tier))
+
+
+## Words that never wrap: beside buttons a label that may wrap gives way until one letter is left.
+static func _plain(parent: Node, text: String) -> void:
+	var label: Label = words(parent, text, 20)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.size_flags_horizontal = Control.SIZE_FILL
+
+
+## Starts a journey or a trial. The next one to win is red.
+static func _tier_button(parent: Node, tier: int, won: int, action: Callable, open_now: bool = true) -> void:
+	var go: Button = button(parent, "%d%s" % [tier, " 胜" if tier <= won else ""], action, open_now and tier <= won + 1)
+	go.custom_minimum_size = Vector2(76, 48)
+	if tier == won + 1 and open_now:
+		PaperTheme.stand_out(go)
 
 
 # --- Arts
@@ -194,7 +204,9 @@ static func _item(card: Node, item: Dictionary) -> void:
 # --- Schools
 
 func _schools(hero: HeroRecord) -> void:
-	for id: String in StyleData.schools():
+	var ids: Array = StyleData.schools().keys().filter(hero.is_member)
+	ids.append_array(StyleData.schools().keys().filter(func(id: String) -> bool: return not hero.is_member(id)))
+	for id: String in ids:
 		var school: Dictionary = StyleData.schools()[id]
 		var card: VBoxContainer = slip(rows, 0.7)
 		var line: HBoxContainer = row(card)
@@ -235,13 +247,14 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 		button(pages, (StyleData.inner(art) if StyleData.inners().has(art) else StyleData.load_style(art))["name"], func() -> void:
 			hero.buy_page(art)
 			_changed(), home and hero.silver >= HeroRecord.PAGE_PRICE)
+	words(card, "试炼: fight through two rooms, then duel %s. Winning gives one 突破%s." % [school["master"]["name"], " (won and unused: %d)" % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
 	var duel: HBoxContainer = row(card, 8)
-	words(duel, "试炼: win a duel with %s for one 突破%s" % [school["master"]["name"], " (won and unused: %d)" % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
+	_plain(duel, "Challenge at difficulty")
 	var won: int = hero.runs.get("trial_" + id, 0)
 	for tier: int in range(1, 6):
-		button(duel, str(tier) + (" 胜" if tier <= won else ""), func() -> void:
+		_tier_button(duel, tier, won, func() -> void:
 			close()
-			_game.set_out("trial_" + id, tier), home and _game.shared.keeps() and tier <= won + 1)
+			_game.set_out("trial_" + id, tier), home and _game.shared.keeps())
 	button(card, "Leave the school", _ask_to_leave.bind(id), home)
 
 
