@@ -9,6 +9,8 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser, PC and Android.
 The build server only builds the browser version for now. `tools/package.sh` makes the Windows and Android downloads on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
 A hero moves between them with C, **Save**: as a file, or as text to paste.
 
+The browser version can be installed: press **Install** on the title screen (on an iPhone: Share, then Add to Home Screen). It then has its own icon and opens without a connection, except for playing together. A new version is fetched while you play and starts the next time you open the game. Heroes belong to the browser that you installed it from.
+
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Run / aim | WASD / mouse | Left stick / right stick |
@@ -42,6 +44,7 @@ server has to wake up. Everybody needs the same version of the game.
 | `tools/test.sh [name]` | Runs the tests |
 | `tools/web.sh serve` | Builds the browser version and offers it on `localhost:8060` |
 | `node tools/web_check.mjs [--scene proof]` | Opens that build in Chromium and reports errors and frame times |
+| `node tools/pwa_test.mjs` | Checks that the browser version can be installed, opens offline and updates itself |
 | `tools/package.sh windows android` | Builds both downloads. Android needs an SDK, see the file |
 | `node tools/carry_test.mjs build/hero.json godot` | Takes a hero from the browser build to the PC game |
 | `tools/coop_test.sh` | Four copies of the game fight over a slow, lossy line (first `npm ci` in `server/relay`) |

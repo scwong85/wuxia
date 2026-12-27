@@ -9,6 +9,9 @@ var _slot: int = 0
 var _name: String = ""
 var _look: int = 0
 var _why: String = ""
+var _install: Button
+var _update: Button
+var _look_again: float = 0.0
 
 
 func show_heroes() -> void:
@@ -45,7 +48,30 @@ func show_heroes() -> void:
 	button(more, "Single fights", func() -> void: Main.open("trial"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
 	button(more, "Credits", func() -> void: wants_settings.emit("credits"))
+	_update = button(more, "Get the new version", WebApp.update)
+	_install = button(more, "Install", func() -> void:
+		if WebApp.can_install():
+			WebApp.install()
+		else:
+			_why = "Press Share in Safari, then “Add to Home Screen”."
+			show_heroes())
+	_offer()
 	focus_first()
+
+
+## The browser makes its offers whenever it likes.
+func _process(delta: float) -> void:
+	super(delta)
+	_look_again -= delta
+	if visible and _look_again <= 0.0:
+		_look_again = 1.0
+		_offer()
+
+
+func _offer() -> void:
+	if is_instance_valid(_install) and _install.is_inside_tree():
+		_install.visible = WebApp.can_install() or WebApp.installs_by_hand()
+		_update.visible = WebApp.has_update()
 
 
 func _choose(slot: int, hero: HeroRecord) -> void:
