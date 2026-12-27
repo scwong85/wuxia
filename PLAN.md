@@ -392,6 +392,17 @@ Decided while building:
 - [ ] The bot fights with five typical heroes at levels 1, 10, 20 and 30, and the results stay within the targets below
 - **Done when:** no attribute is a must and none is useless.
 
+### Milestone 11: growing in a style and a 内功
+
+**Status: design written, waiting for review. Nothing is built yet.** The design is in "Growth of styles and 内功" below.
+
+- [ ] Ten levels (重) in place of the bare four tiers; old saves keep exactly what they have
+- [ ] Practice for fighting well, a reserve in place of lost practice, and faster growth once one art is mastered
+- [ ] 变招: a choice of two at each 突破, first for 听雨剑法 and 扫叶棍法 only, then for the other 11 styles
+- [ ] One choice for each 内功, and a passive that grows in three steps
+- [ ] The chart 经脉图 in the hero's book
+- **Done when:** two heroes with the same mastered style can fight differently, and every session brings at least one new level.
+
 ### After milestone 9
 
 Plan the story, towns and characters, using the finished combat and schools as the base.
@@ -657,6 +668,82 @@ Four heroes of level 30 without equipment, compared with today (damage ×1.58, h
 | Swift dagger | 身法 40, 悟性 18 | ×1.61 | ×1.58 | Window 210 ms, waits −7% |
 | Silent needle | 内息 40, 身法 18 | ×1.62 | ×1.58 | 140 真气, 轻功 −13% |
 | A bit of all, with a sword | 12 · 12 · 12 · 11 · 11 | ×1.40 | ×1.76 | Window 189 ms, waits −4% |
+
+### Growth of styles and 内功
+
+*Design for milestone 11, not built yet. All numbers are first guesses.*
+
+**Should there be a skill tree?** Not a large one. The arts grow by being used, and at a few moments the player chooses between two directions. On the screen it looks like a small tree; there are no points to spend in it.
+
+| Way | For | Against |
+| --- | --- | --- |
+| Straight line, as today | Easy to understand | Everybody's 听雨剑法 ends the same |
+| Large tree with points | Many builds | Hard to read on a phone, many tiny bonuses, 13 trees to balance, and a second kind of points beside the attributes |
+| **Line with a few forks** | Each choice changes how a blow looks and works; three choices already give eight versions of a style | Every fork needs its own effect |
+
+So there are two kinds of growth that feel different: **attributes are chosen** with points from levels, **arts are practised** by fighting with them.
+
+**Ten levels (重)**
+
+| Level | Tier | What it brings to a style | What it brings to a 内功 |
+| --- | --- | --- | --- |
+| 1 | 初窥门径 | 攻 of three blows, 强, 绝 and the answer | Its rule |
+| 2, 3 | | Damage and posture damage +2.5% each | Its effect +4% each |
+| **4** 突破 | 登堂入室 | 强 after a dash, wider 绝, **变招 for 强** | First milestone, a third of the passive |
+| 5, 6 | | +2.5% each | +4% each |
+| **7** 突破 | 炉火纯青 | Fourth blow, longer 强, great 绝, **变招 for 攻 or the answer** | Second milestone, **its one choice**, two thirds of the passive |
+| 8, 9 | | +2.5% each | +4% each |
+| **10** 突破 | 登峰造极 | Full 强, stronger answer, highest 绝, **变招 for 绝** | Third milestone, the whole passive |
+
+Practice needed for each level: 0, 40, 80, 120, 210, 310, 420, 620, 850, 1100. Levels 4, 7 and 10 stand where the tiers are today, so nothing is lost or given away in old saves. A hero who already passed a 突破 may make its choice at once.
+
+**变招: two ways for each 突破**
+
+One way is for duels, the other for crowds or movement, so neither is simply better. The choice can be changed in the village, free of charge. Example, 听雨剑法:
+
+| At | For duels | For crowds |
+| --- | --- | --- |
+| 4: 强 | 密雨: more thrusts, all at one enemy | 斜雨: each thrust passes through to those behind |
+| 7: 攻 | 滴水穿石: each blow at the same enemy takes more posture | 连雨: the fourth blow sweeps all around |
+| 10: 绝 | 倾盆: the whole rain falls on the strongest enemy | 满城: the rain follows the hero for a few seconds |
+
+Most 变招 change numbers and shapes of moves that exist (more hits, another shape, another stage, a missile), written in the style's file as changes to a move. Only 绝 may need a new effect. That keeps 13 styles × 6 affordable, and new styles can begin without any.
+
+**One choice for each 内功,** at level 7. It changes only the added effect, never the moves:
+
+| 内功 | One way | The other way |
+| --- | --- | --- |
+| 赤曜诀 | 燎原: fire spreads to those near | 焚心: fire burns deeper in one enemy |
+| 寒潭心法 | 坚冰: ice holds longer | 碎玉: ice breaks sooner and harder |
+| 磐岳功 | 地裂: the wave runs further | 不动: the shield lasts longer |
+| 流岚诀 | 追影: the image strikes harder | 乘风: hits after a leap leave an image too |
+| 归墟诀 | 吞海: pulls from further away | 反噬: harm taken is stored faster |
+
+Every learned 内功 keeps its passive, now a third of it at each 突破. Trying another 内功 is then never wasted.
+
+**How practice is earned**
+
+- Hits and kills as now, for the style in hand and the active 内功.
+- Fighting well counts more: an answer after a perfect dash 3, a finisher 3, breaking a posture 2, a room without being hit 10.
+- Fights far below the hero's level count half.
+- Practice beyond a missing 突破 goes into a reserve of up to one level, in place of being lost. After the 突破 it counts at once.
+- 触类旁通: once one style has reached level 10, all other styles grow 50% faster, so a second weapon does not mean starting over. The same for 内功.
+- Lessons, 心得 rooms and the tea house stay.
+
+**How a 突破 is reached**
+
+| 突破 | Ways |
+| --- | --- |
+| Level 4 | A 秘籍 page, the teacher for 贡献, or a trial won |
+| Level 7 | The same, but two pages |
+| Level 10 | A duel with the school's master, using this art. Without a school (偷学): four pages |
+
+**How it is shown:** one chart for each art, 经脉图: ten points along a line through a painted figure, the three 突破 as large points where the line forks. A filled point is reached, a red one waits for a 突破. Touching a point tells what it brings, with a button that shows the move.
+
+**Open questions**
+
+1. Free change of 变招 in the village, or a choice that costs something to undo?
+2. Should level 10 always need the duel, or stay as easy as the others?
 
 ### 外功 and 内劲
 
