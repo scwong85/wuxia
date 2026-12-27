@@ -47,7 +47,7 @@ func _kinds(kind: String) -> Array:
 func _snap(term: int, number: int, state: K = K.FREE, life: int = 1, health: float = 420.0) -> Array:
 	var all: PackedFloat32Array = []
 	for dummy: Dummy in arena.dummies:
-		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life, 0])
+		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life, 0, 0])
 	return ["snap", term, number, 0, 0, all]
 
 
