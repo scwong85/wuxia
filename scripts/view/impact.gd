@@ -98,6 +98,18 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 			for i: int in 3:
 				marks.stain(at + direction * i * 1.2, wide * (0.6 + 0.25 * i), now, Color(ink, 0.7), InkMarks.Mark.RING)
 			sound.play("body_heavy", _quiet(who) - 2.0, 0.7)
+		"sweep":  # a 变招 that turns a cut into a circle
+			marks.stain(at, wide, now, Color(ink, 0.75), InkMarks.Mark.RING)
+			marks.shock(at, wide * 0.7, now, Color(ink, 0.6))
+		"spill":  # a blow passes on to the neighbours
+			marks.stain(at, wide, now, Color(ink, 0.6), InkMarks.Mark.RING)
+			marks.splash(at + Vector3(0, 0.9, 0), direction, now, ink, 0.8 * who.faint)
+		"fall":  # what goes on after an ultimate
+			var kind: String = "rain" if who.style()["id"] in ["tingyu", "duanjiang", "talang"] else "flakes"
+			var drops: int = roundi((26.0 if Settings.low_detail() else 44.0) * lerpf(0.4, 1.0, who.faint))
+			for spot: Vector3 in rain.fall(at, size, drops, now, who.tint, who.faint, kind):
+				marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(ink, 0.8), 0.25 * who.faint)
+			marks.stain(at, minf(size * 0.8, 3.6) * who.faint, now, Color(ink, 0.3), InkMarks.Mark.RING)
 		"echo":
 			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.45 * who.faint)
 		"enter":

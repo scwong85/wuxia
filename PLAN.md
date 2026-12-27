@@ -394,13 +394,13 @@ Decided while building:
 
 ### Milestone 11: growing in a style and a 内功
 
-**Status: design written, waiting for review. Nothing is built yet.** The design is in "Growth of styles and 内功" below.
+**Status: built and tested in version 0.12.0, waits for your play test.** The design is in "Growth of styles and 内功" below.
 
-- [ ] Ten levels (重) in place of the bare four tiers; old saves keep exactly what they have
-- [ ] Practice for fighting well, a reserve in place of lost practice, and faster growth once one art is mastered
-- [ ] 变招: a choice of two at each 突破, first for 听雨剑法 and 扫叶棍法 only, then for the other 11 styles
-- [ ] One choice for each 内功, and a passive that grows in three steps
-- [ ] The chart 经脉图 in the hero's book
+- [x] Ten levels (重) in place of the bare four tiers; old saves keep exactly what they have
+- [x] Practice for fighting well, a reserve in place of lost practice, and faster growth once one art is mastered
+- [x] 变招: a choice of two at each 突破, for all 13 styles (78 ways)
+- [x] One choice for each 内功, and a passive that grows in three steps
+- [x] The chart 经脉图 in the hero's book
 - **Done when:** two heroes with the same mastered style can fight differently, and every session brings at least one new level.
 
 ### After milestone 9
@@ -671,7 +671,7 @@ Four heroes of level 30 without equipment, compared with version 0.10 (damage ×
 
 ### Growth of styles and 内功
 
-*Design for milestone 11, not built yet. All numbers are first guesses.*
+*Built with milestone 11. All numbers are first guesses.*
 
 **Should there be a skill tree?** Not a large one. The arts grow by being used, and at a few moments the player chooses between two directions. On the screen it looks like a small tree; there are no points to spend in it.
 
@@ -688,11 +688,11 @@ So there are two kinds of growth that feel different: **attributes are chosen** 
 | Level | Tier | What it brings to a style | What it brings to a 内功 |
 | --- | --- | --- | --- |
 | 1 | 初窥门径 | 攻 of three blows, 强, 绝 and the answer | Its rule |
-| 2, 3 | | Damage and posture damage +2.5% each | Its effect +4% each |
+| 2, 3 | | Damage and posture damage +2.5% each | Its effect +2% each |
 | **4** 突破 | 登堂入室 | 强 after a dash, wider 绝, **变招 for 强** | First milestone, a third of the passive |
-| 5, 6 | | +2.5% each | +4% each |
+| 5, 6 | | +2.5% each | +2% each |
 | **7** 突破 | 炉火纯青 | Fourth blow, longer 强, great 绝, **变招 for 攻 or the answer** | Second milestone, **its one choice**, two thirds of the passive |
-| 8, 9 | | +2.5% each | +4% each |
+| 8, 9 | | +2.5% each | +2% each |
 | **10** 突破 | 登峰造极 | Full 强, stronger answer, highest 绝, **变招 for 绝** | Third milestone, the whole passive |
 
 Practice needed for each level: 0, 40, 80, 120, 210, 310, 420, 620, 850, 1100. Levels 4, 7 and 10 stand where the tiers are today, so nothing is lost or given away in old saves. A hero who already passed a 突破 may make its choice at once.
@@ -703,17 +703,17 @@ One way is for duels, the other for crowds or movement, so neither is simply bet
 
 | At | For duels | For crowds |
 | --- | --- | --- |
-| 4: 强 | 密雨: more thrusts, all at one enemy | 斜雨: each thrust passes through to those behind |
-| 7: 攻 | 滴水穿石: each blow at the same enemy takes more posture | 连雨: the fourth blow sweeps all around |
-| 10: 绝 | 倾盆: the whole rain falls on the strongest enemy | 满城: the rain follows the hero for a few seconds |
+| 4: 强 | 密雨: more thrusts, all at one enemy | 斜雨: reaches further and passes on to those beside |
+| 7: 攻 | 滴水穿石: each blow at the same enemy is stronger than the last | 连雨: the fourth blow sweeps all around |
+| 10: 绝 | 倾盆: half as strong again on the strongest enemy, weaker on the others | 满城: the rain follows the hero for a few seconds |
 
-Most 变招 change numbers and shapes of moves that exist (more hits, another shape, another stage, a missile), written in the style's file as changes to a move. Only 绝 may need a new effect. That keeps 13 styles × 6 affordable, and new styles can begin without any.
+They stand under `ways` in the file of each style, as changes to moves that exist. `scripts/rules/ways.gd` lists what a way can do, and `scripts/combat/way_art.gd` does it: more hits, another shape, passing on to neighbours, more against a lone or wounded enemy, and what goes on after 绝. That keeps 13 styles × 6 affordable, and new styles can begin without any.
 
 **One choice for each 内功,** at level 7. It changes only the added effect, never the moves:
 
 | 内功 | One way | The other way |
 | --- | --- | --- |
-| 赤曜诀 | 燎原: fire spreads to those near | 焚心: fire burns deeper in one enemy |
+| 赤曜诀 | 燎原: bursts are much wider | 焚心: fire burns deeper in one enemy |
 | 寒潭心法 | 坚冰: ice holds longer | 碎玉: ice breaks sooner and harder |
 | 磐岳功 | 地裂: the wave runs further | 不动: the shield lasts longer |
 | 流岚诀 | 追影: the image strikes harder | 乘风: hits after a leap leave an image too |
@@ -740,10 +740,9 @@ Every learned 内功 keeps its passive, now a third of it at each 突破. Trying
 
 **How it is shown:** one chart for each art, 经脉图: ten points along a line through a painted figure, the three 突破 as large points where the line forks. A filled point is reached, a red one waits for a 突破. Touching a point tells what it brings, with a button that shows the move.
 
-**Open questions**
+**Decided:** 变招 can be changed freely outside a fight. Level 10 always needs the duel, and four pages for who has no school to duel in.
 
-1. Free change of 变招 in the village, or a choice that costs something to undo?
-2. Should level 10 always need the duel, or stay as easy as the others?
+**Pace so far:** a bot with a new hero reached level 6, 7, 8 and 9 in its first style after one, two, three and four runs through the bamboo forest.
 
 ### 外功 and 内劲
 

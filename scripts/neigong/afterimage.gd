@@ -2,12 +2,14 @@ extends InnerArt
 ## 流岚诀: an afterimage repeats part of each hit a moment later. Cancels come earlier; the data says how much.
 
 const AFTER: float = 0.16
+const AIR: float = 2.5  ## seconds after a leap
 
 var _coming: Array[Dictionary] = []
 
 
 func hit_landed(hit: Dictionary) -> void:
-	for i: int in int(rule.get("images", 1)):
+	var windborne: bool = rule.has("windborne") and who.since_leap < AIR
+	for i: int in int(rule.get("images", 1)) + int(windborne):
 		_coming.append({"in": AFTER * (i + 1), "target": hit["target"], "direction": hit["direction"], "share": float(hit["move"]["damage"]) * float(rule["echo"])})
 
 

@@ -209,16 +209,16 @@ func test_the_void_lets_go_in_the_ultimate() -> void:
 		hero.art.charge = 0.5
 		hero.press(button, ground.now)
 		_run(0.02)
-		assert_almost_eq(float(hero.art._bonus), 0.5 if button == "strong" else 0.9, 0.001)
+		assert_almost_eq(float(hero.art._bonus), (0.5 if button == "strong" else 0.9) * hero.art.might(), 0.001)
 		_run(4.0)
 
 
 func test_passives_stay_without_their_inner_art() -> void:
 	var build: Build = Build.new()
 	build.inner = "chiyao"
-	build.mastered = ["hantan", "panyue"]
+	build.kept = {"hantan": 1.0, "panyue": 1.0 / 3.0}
 	hero.learn(build)
-	assert_almost_eq(hero.posture.most, 105.0, 0.01)
+	assert_almost_eq(hero.posture.most, 100.0 + 5.0 / 3.0, 0.01)
 	assert_eq(build.plus("dodgeWindowMs"), 20.0)
 
 
@@ -250,6 +250,7 @@ func test_what_friends_send_is_kept_within_reason() -> void:
 func test_mastery_waits_for_a_breakthrough() -> void:
 	assert_eq(Mastery.tier(500.0, 3), 2)
 	assert_eq(Mastery.tier(500.0, 1), 1)
-	assert_eq(Mastery.practise(419.0, 1, 50.0), 420.0)
+	assert_eq(Mastery.practise(419.0, 1, 50.0), 469.0, "the rest waits in the reserve")
+	assert_eq(Mastery.practise(419.0, 1, 900.0), 620.0, "of one level")
 	assert_true(Mastery.ripe(420.0, 1))
 	assert_eq(Mastery.practise(5000.0, 3, 1.0), 5000.0)

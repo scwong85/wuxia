@@ -569,5 +569,56 @@
 				{ "tier": 3, "move": "cangfeng.great2" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "见血",
+				"english": "Drawn Blood",
+				"about": "强 leaves deeper wounds.",
+				"part": "strong",
+				"bleed": 0.3
+			},
+			{
+				"name": "掠影",
+				"english": "Passing Shadow",
+				"about": "强 passes on to those beside the target.",
+				"part": "strong",
+				"splash": { "radius": 2.4, "share": 0.34 }
+			}
+		],
+		[
+			{
+				"name": "封喉",
+				"english": "Sealed Throat",
+				"about": "The answer ends a wounded enemy.",
+				"part": "answer",
+				"damage": 1.1,
+				"low": 0.7
+			},
+			{
+				"name": "穿花",
+				"english": "Among the Flowers",
+				"about": "Every hit of 攻 brings 强 and 绝 back sooner still.",
+				"part": "basic",
+				"ready": 0.25
+			}
+		],
+		[
+			{
+				"name": "夺命",
+				"english": "Last Breath",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "影舞",
+				"english": "Dance of Shadows",
+				"about": "After 绝 shadows go on cutting around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.39, "follows": true }
+			}
+		]
+	]
 }

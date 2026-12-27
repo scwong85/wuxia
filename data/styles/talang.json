@@ -640,5 +640,59 @@
 				{ "tier": 3, "move": "talang.great2" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "逐浪",
+				"english": "Chasing Waves",
+				"about": "强 kicks the same enemy twice more.",
+				"part": "strong",
+				"again": { "count": 2, "share": 0.28 }
+			},
+			{
+				"name": "叠浪",
+				"english": "Wave on Wave",
+				"about": "强 reaches further, and is stronger in a crowd.",
+				"part": "strong",
+				"reach": 1.25,
+				"crowd": 0.18
+			}
+		],
+		[
+			{
+				"name": "踏燕",
+				"english": "Treading Swallows",
+				"about": "攻 is stronger, most of all against a lone enemy.",
+				"part": "basic",
+				"damage": 1.12,
+				"alone": 0.15
+			},
+			{
+				"name": "涌潮",
+				"english": "Rising Tide",
+				"about": "The last blow of 攻 reaches much further.",
+				"part": "basic",
+				"moves": ["light4"],
+				"reach": 1.5,
+				"damage": 1.25
+			}
+		],
+		[
+			{
+				"name": "沉海",
+				"english": "Sunk in the Sea",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "潮生",
+				"english": "The Tide Comes In",
+				"about": "After 绝 the tide follows you for three seconds.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true }
+			}
+		]
+	]
 }

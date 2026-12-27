@@ -86,6 +86,10 @@ func _refresh() -> void:
 	_choice("内功", inners.map(func(id: String) -> String: return "none" if id == "" else "%s  %s" % [StyleData.inner(id)["name"], StyleData.inner(id)["english"]]),
 		inners.find(hero.build.inner), func(i: int) -> void: change(inners[i], hero.build.inner_tier))
 	_choice("", Array(Build.TIERS), hero.build.inner_tier, func(i: int) -> void: change(hero.build.inner, i))
+	if hero.build.inner != "" and hero.build.inner_tier >= Ways.INNER_TIER:
+		_choice("  变招", _names(hero.build.about()["ways"]), hero.build.inner_way + 1, func(i: int) -> void:
+			hero.build.inner_way = i - 1
+			_relearn())
 	var styles: Array = Array(StyleData.player_styles())
 	for place: int in 2:
 		_choice("Weapon %d" % (place + 1), styles.map(func(id: String) -> String:
@@ -96,6 +100,12 @@ func _refresh() -> void:
 				_refresh())
 		var id: String = hero.styles[place]["id"]
 		_choice("", Array(Build.TIERS), hero.build.tier_of(id), func(i: int) -> void: train(id, i))
+		var picks: Array = hero.build.ways.get_or_add(id, Ways.tidy(null))
+		for at: int in hero.build.tier_of(id):
+			if not Ways.pair(hero.styles[place], at).is_empty():
+				_choice("  变招 %d" % (at + 1), _names(Ways.pair(hero.styles[place], at)), int(picks[at]) + 1, func(i: int) -> void:
+					picks[at] = i - 1
+					_relearn())
 	var levels: Array = [1, 10, 20, 30]
 	_choice("Level", levels, levels.find(_level), func(i: int) -> void: grow(levels[i], _points))
 	var steps: Array = [0, 10, 20, 30, 40]
@@ -119,8 +129,12 @@ func _refresh() -> void:
 		for i: int in hero.build.inner_tier + 1:
 			lines.append("%s: %s" % [Build.TIERS[i], hero.build.about()["milestones"][i]])
 		lines.append("Mastered: " + str(hero.build.about()["passiveText"]))
+		if hero.build.inner_tier >= Ways.INNER_TIER and hero.build.inner_way >= 0:
+			lines.append("%s: %s" % [hero.build.about()["ways"][hero.build.inner_way]["name"], hero.build.about()["ways"][hero.build.inner_way]["about"]])
 	for style: Dictionary in hero.styles:
 		lines.append("%s: %s" % [style["name"], style["about"]])
+		for way: Dictionary in Ways.chosen(style, hero.build.ways.get(style["id"], []), hero.build.tier_of(style["id"])):
+			lines.append("%s: %s" % [way["name"], way["about"]])
 	_about.text = "\n".join(lines)
 	_pages.add_child(_about)
 	_list_forms()
@@ -134,8 +148,9 @@ func change(inner: String, tier: int) -> void:
 	build.inner_tier = tier
 	build.style_tiers = _arena.hero.build.style_tiers
 	build.extra = _arena.hero.build.extra
-	if tier == Build.TOP and inner != "":
-		build.mastered = [inner]
+	build.ways = _arena.hero.build.ways
+	if tier > 0 and inner != "":
+		build.kept[inner] = float(tier) / Build.TOP
 	_arena.hero.learn(build)
 	_arena.present()
 	_refresh()
@@ -154,9 +169,17 @@ func grow(level: int, points: Dictionary[String, int]) -> void:
 
 func train(style: String, tier: int) -> void:
 	_arena.hero.build.style_tiers[style] = tier
+	_relearn()
+
+
+func _relearn() -> void:
 	_arena.hero.learn(_arena.hero.build)
 	_arena.present()
 	_refresh()
+
+
+static func _names(ways: Array) -> Array:
+	return ["none"] + ways.map(func(way: Dictionary) -> String: return "%s  %s" % [way["name"], way["english"]])
 
 
 func _choice(text: String, options: Array, chosen: int, pick: Callable) -> void:

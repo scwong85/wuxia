@@ -419,5 +419,60 @@
 				{ "tier": 3, "move": "beishuo.great2" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "逐风",
+				"english": "Chasing Wind",
+				"about": "Every hit of 强 at the same enemy is stronger than the last.",
+				"part": "strong",
+				"same": 0.07
+			},
+			{
+				"name": "风卷",
+				"english": "Whirlwind",
+				"about": "强 is wider and draws enemies in.",
+				"part": "strong",
+				"reach": 1.25,
+				"pull": 0.8
+			}
+		],
+		[
+			{
+				"name": "不息",
+				"english": "Restless",
+				"about": "Every hit of 攻 brings 强 and 绝 back sooner still.",
+				"part": "basic",
+				"ready": 0.25
+			},
+			{
+				"name": "旋雪",
+				"english": "Whirling Snow",
+				"about": "The fourth blow of 攻 turns all around you.",
+				"part": "basic",
+				"moves": ["light4"],
+				"around": true,
+				"reach": 1.2,
+				"damage": 1.25
+			}
+		],
+		[
+			{
+				"name": "寒锋",
+				"english": "Cold Edge",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "风雪",
+				"english": "Snowstorm",
+				"about": "After 绝 the snow follows you and slows whom it touches.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.34, "follows": true },
+				"chill": 1
+			}
+		]
+	]
 }

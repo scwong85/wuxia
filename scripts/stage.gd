@@ -221,6 +221,10 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	build.inner_tier = clampi(int(options.get("inner_tier", options.get("tier", "0"))), 0, Build.TOP)
 	for id: String in StyleData.player_styles():
 		build.style_tiers[id] = clampi(int(options.get("tier", "0")), 0, Build.TOP)
+	var picks: Array[int] = Ways.tidy(Array(options.get("ways", "").split(",", false)).map(func(one: String) -> int: return int(one)))
+	for id: String in StyleData.player_styles():
+		build.ways[id] = picks.duplicate()
+	build.inner_way = clampi(int(options.get("inner_way", "-1")), Ways.NONE, 1)
 	var points: Dictionary = {}
 	for id: String in Attributes.ids():
 		points[id] = float(options.get(id, "0"))
@@ -296,6 +300,8 @@ func put_foes(some: Array[Foe]) -> void:
 
 func clear_foes() -> void:
 	missiles.clear()
+	if hero.way_art != null:
+		hero.way_art.clear()
 	for foe: Foe in foes:
 		everyone.erase(foe)
 		hero.foes.erase(foe)

@@ -26,7 +26,8 @@ func test_practice_grows_and_then_waits_for_a_breakthrough() -> void:
 	assert_eq(hero.practise("tingyu", 30.0), "")
 	assert_eq(hero.practise("tingyu", 500.0), "ripe")
 	assert_eq(hero.tier("tingyu"), 0)
-	assert_eq(hero.styles["tingyu"]["points"], 120.0)
+	assert_eq(hero.styles["tingyu"]["points"], 210.0, "a reserve of one level")
+	assert_eq(hero.level_in("tingyu"), 3)
 	assert_false(hero.break_through("tingyu", "page"))
 	hero.pages["tingyu"] = 1
 	assert_true(hero.break_through("tingyu", "page"))
@@ -127,3 +128,52 @@ func test_nonsense_and_newer_saves_are_refused() -> void:
 	assert_eq(odd.gear.size(), 0)
 	assert_false(odd.is_member("wudeng"), "never two rivals")
 	assert_eq(odd.inner, "")
+
+
+func test_ten_levels_keep_the_old_tiers() -> void:
+	for one: Array in [[0.0, 0, 1], [119.0, 0, 3], [130.0, 0, 3], [130.0, 1, 4], [420.0, 2, 7], [1100.0, 2, 9], [1100.0, 3, 10]]:
+		assert_eq(Mastery.level(one[0], one[1]), one[2], str(one))
+	for tier: int in 4:
+		assert_eq(Mastery.tier_of(Mastery.level_of(tier)), tier)
+
+
+func test_ways_are_picked_after_a_breakthrough() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	assert_false(hero.choose_way("tingyu", 0, 1))
+	hero.styles["tingyu"].merge({"points": 420.0, "opened": 2}, true)
+	assert_eq(hero.ways_unpicked("tingyu"), [0, 1] as Array[int])
+	assert_true(hero.choose_way("tingyu", 0, 1))
+	assert_eq(hero.ways_unpicked("tingyu"), [1] as Array[int])
+	assert_true(hero.choose_way("tingyu", 0, 0), "and may be changed")
+	hero.inners["liulan"].merge({"points": 420.0, "opened": 2}, true)
+	assert_eq(hero.ways_unpicked("liulan"), [1] as Array[int], "a 内功 has one choice")
+	assert_true(hero.choose_way("liulan", 1, 1))
+	var build: Build = hero.build()
+	assert_eq(build.inner_way, 1)
+	assert_eq(build.level_of("tingyu"), 7)
+	assert_almost_eq(build.kept["liulan"], 2.0 / 3.0, 0.001)
+	assert_eq(HeroRecord.from_data(hero.to_data()).to_data(), hero.to_data())
+
+
+func test_the_last_breakthrough_wants_a_duel() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	hero.styles["tingyu"].merge({"points": 900.0, "opened": 2}, true)
+	hero.earn_standing("qingyan", 999)
+	hero.win_trial("qingyan")
+	hero.pages["tingyu"] = 9
+	assert_eq(hero.prove("qingyan"), PackedStringArray(), "not ripe yet")
+	hero.practise("tingyu", 500.0)
+	assert_eq(hero.ways_to_break("tingyu"), PackedStringArray(), "neither pages nor 贡献 nor an old trial")
+	assert_eq(hero.prove("beishuo"), PackedStringArray())
+	assert_eq(hero.prove("qingyan"), PackedStringArray(["tingyu"]))
+	assert_true(hero.break_through("tingyu", "trial"))
+	assert_eq(hero.level_in("tingyu"), 10)
+	var loner: HeroRecord = HeroRecord.begin("B", 0, "qingyan")
+	loner.learn("cangfeng")
+	loner.styles["cangfeng"].merge({"points": 1100.0, "opened": 2}, true)
+	loner.pages["cangfeng"] = 4
+	assert_eq(loner.ways_to_break("cangfeng"), PackedStringArray(["page"]), "four pages without a school")
+	assert_true(loner.break_through("cangfeng", "page"))
+	assert_eq(loner.pages["cangfeng"], 0)
+	loner.practise("tingyu", 10.0)
+	assert_eq(loner.styles["tingyu"]["points"], 15.0, "触类旁通")

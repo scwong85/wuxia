@@ -486,5 +486,58 @@
 				{ "tier": 3, "move": "caiyun.great2" }
 			]
 		}
-	}
+	},
+	"ways": [
+		[
+			{
+				"name": "断云",
+				"english": "Parted Cloud",
+				"about": "强 cuts the same enemy once more.",
+				"part": "strong",
+				"again": { "count": 1, "share": 0.5 }
+			},
+			{
+				"name": "层云",
+				"english": "Banked Clouds",
+				"about": "强 is wider and carries the crowd towards you.",
+				"part": "strong",
+				"reach": 1.25,
+				"pull": 0.8
+			}
+		],
+		[
+			{
+				"name": "云手",
+				"english": "Cloud Hands",
+				"about": "The answer holds its target and takes more posture.",
+				"part": "answer",
+				"posture": 1.4,
+				"hold": 700
+			},
+			{
+				"name": "流云",
+				"english": "Drifting Cloud",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2.2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "坠月",
+				"english": "Falling Moon",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "云海",
+				"english": "Sea of Clouds",
+				"about": "After 绝 the clouds go on drawing enemies in.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.24, "follows": true },
+				"pull": 0.7
+			}
+		]
+	]
 }

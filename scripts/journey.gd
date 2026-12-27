@@ -8,6 +8,7 @@ extends Stage
 ## runs=4 goes on with the same hero, home=1 stays in the village.
 
 const HOME: String = "village"
+const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
 const CLEARED: int = 90  ## the tide once a room is done
 const DOOR_REACH: float = 1.5
 
@@ -28,6 +29,8 @@ var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
 var _set_out: Button  ## at home, so that nobody looks for enemies in the village
 var _answered: float = -10.0  ## when a master last said that this is no place to fight
+var _untouched: bool = true  ## in this room
+var _praised: FormClock  ## the answer that was already counted as good practice
 var _leapt: bool = false  ## has used 轻功 since the game was opened
 var _hint_in: float = 0.0
 var _tells: bool = false
@@ -112,6 +115,9 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	hero.qi = hero.most_qi
 	if record.points_left() > 0:
 		hud.toast("属性: %d points to spend, in your book." % record.points_left(), PaperTheme.SEAL, 6.0)
+	for id: String in Array(record.hands) + [record.inner]:
+		if not record.ways_unpicked(id).is_empty():
+			hud.toast("%s: a 变招 to choose, in your book." % Screen.art_name(id), PaperTheme.SEAL, 6.0)
 	if place == 0 and shared.keeps():
 		shared.travel({})
 
@@ -218,6 +224,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	clear_foes()
 	tide = 0
 	fight = null
+	_untouched = true
 	doors.clear()
 	_teachers.clear()  # they go with the scenery
 	_at_door = 0.0
@@ -410,6 +417,7 @@ func _cleared() -> void:
 	doors = RunPlan.doors(plan["seed"], dungeon(), plan["past"])
 	if record == null:
 		return
+	_praise_the_untouched()
 	record.earn_standing(HeroRecord.school_of(record.inner), 3)
 	_reward(room()["reward"], 0.3 if kind == "elite" else 0.0)
 	if kind == "treasure":
@@ -421,10 +429,13 @@ func _cleared() -> void:
 func _won() -> void:
 	if record != null:
 		var tier: int = plan["tier"]
+		_praise_the_untouched()
 		record.runs[plan["dungeon"]] = maxi(record.runs.get(plan["dungeon"], 0), tier)
 		record.earn_standing(HeroRecord.school_of(record.inner), 20 + tier * 5)
 		record.silver += 40 * tier
 		if dungeon().has("school") and record.is_member(dungeon()["school"]):
+			for id: String in record.prove(dungeon()["school"]):
+				hud.toast("%s has proved itself: its last 突破 is open." % Screen.art_name(id), PaperTheme.SEAL, 6.0)
 			record.win_trial(dungeon()["school"])
 			hud.toast("试炼: one 突破 in an art of %s." % StyleData.schools()[dungeon()["school"]]["name"], PaperTheme.SEAL)
 		_reward("gear", 0.55)
@@ -560,11 +571,26 @@ func _taken(text: String) -> void:
 # --- Growing
 
 func _on_hit(hit: Dictionary) -> void:
+	if hit["target"] == hero and not hit["result"] in ["miss", "dodge", "parry"]:
+		_untouched = false
 	if record == null or hit["attacker"] != hero or not in_run() or hit["result"] in ["miss", "dodge", "parry"]:
 		return
 	var worth: float = {"fodder": 0.4, "elite": 0.6, "boss": 0.8}[(hit["target"] as Foe).rank()] * Mastery.HIT
-	_practise(hero.style()["id"], worth)
-	_practise(record.inner, worth * 0.8)
+	match hit["result"]:
+		"finish":
+			worth += Mastery.FINISH
+		"break":
+			worth += Mastery.BREAK
+	if hero.form != null and hero.form != _praised and Ways.part(hero.style(), hero.form.id) == "answer":
+		_praised = hero.form
+		worth += Mastery.ANSWER
+	_practise(hero.style()["id"], worth * _worthy())
+	_practise(record.inner, worth * 0.8 * _worthy())
+
+
+## Half for who is far beyond the enemies of this difficulty.
+func _worthy() -> float:
+	return 0.5 if record.level() > SUITS[clampi(plan["tier"], 1, SUITS.size()) - 1] + 8 else 1.0
 
 
 func _on_felled(who: Fighter) -> void:
@@ -572,7 +598,7 @@ func _on_felled(who: Fighter) -> void:
 		return
 	var before: int = record.level()
 	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (int(plan["tier"]) - 1))
-	_practise(hero.style()["id"], Mastery.KILL * 0.5)
+	_practise(hero.style()["id"], Mastery.KILL * 0.5 * _worthy())
 	if record.level() > before:
 		hud.toast("Level %d. 属性: %d points to spend, in your book." % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
@@ -580,18 +606,19 @@ func _on_felled(who: Fighter) -> void:
 
 func _practise(id: String, gain: float) -> void:
 	match record.practise(id, gain):
-		"tier":
-			hud.toast("%s: %s" % [Screen.art_name(id), Build.TIERS[record.tier(id)]], PaperTheme.SEAL)
+		"level":
+			hud.toast("%s: %s" % [Screen.art_name(id), Mastery.name_of(record.level_in(id))], PaperTheme.SEAL)
 			hero.learn(record.build(), record.life())
-			_tell_news(id)
 		"ripe":
-			hud.toast("%s needs a 突破 to go on. Look into your book." % Screen.art_name(id), PaperTheme.SEAL)
+			hud.toast("%s needs a 突破 to go on. Look at its 经脉图 in your book." % Screen.art_name(id), PaperTheme.SEAL)
 
 
-## What an art can do since it reached its tier.
-func _tell_news(id: String) -> void:
-	for line: String in Kit.news(StyleData.load_style(id), record.tier(id)) if record.styles.has(id) else PackedStringArray([str(StyleData.inner(id)["milestones"][record.tier(id)])]):
-		hud.toast(line, PaperTheme.INK, 7.0)
+## A room in which nobody touched the hero.
+func _praise_the_untouched() -> void:
+	if _untouched and hero.alive() and room()["kind"] in ["horde", "elite", "boss"]:
+		for id: String in Array(record.hands) + [record.inner]:
+			_practise(id, Mastery.UNTOUCHED * _worthy())
+		hud.toast("Nobody touched you: every art you use gains practice.")
 
 
 # --- Screens
@@ -720,8 +747,14 @@ func _bot_learns() -> void:
 	for id: String in Array(record.hands) + [record.inner]:
 		for way: String in record.ways_to_break(id):
 			record.break_through(id, way)
+		_bot_picks(id)
 	record.spread(Attributes.suggest(record.level(), record.hands))
 	wear_record()
+
+
+func _bot_picks(id: String) -> void:
+	for place: int in record.ways_unpicked(id):
+		record.choose_way(id, place, _rng.randi_range(0, 1))
 
 
 func _lead_the_bot() -> void:
@@ -732,6 +765,7 @@ func _lead_the_bot() -> void:
 			for id: String in Array(record.hands) + [record.inner]:
 				for way: String in record.ways_to_break(id):
 					record.break_through(id, way)
+				_bot_picks(id)
 	elif tide >= CLEARED and not doors.is_empty():
 		bot.errand = door_spot(0 if doors.size() == 1 or plan["seed"] % 2 == 0 else 1)
 	elif tide >= 0 and tide < CLEARED and _has_goal():
@@ -742,7 +776,7 @@ func _print_result(won: bool) -> void:
 	if not auto_play:
 		return
 	print("RUN_RESULT ", JSON.stringify({"won": won, "rooms": plan["past"].map(func(one: Dictionary) -> String: return "%s/%s" % [one["room"], one["reward"]]), "seconds": roundi(spent), "level": record.level(),
-		"silver": record.silver, "standing": record.standing(HeroRecord.school_of(record.inner)), "arts": record.styles.keys().map(func(id: String) -> String: return "%s %d %d" % [id, roundi(record.styles[id]["points"]), record.tier(id)]),
+		"silver": record.silver, "standing": record.standing(HeroRecord.school_of(record.inner)), "arts": record.styles.keys().map(func(id: String) -> String: return "%s %d %d" % [id, roundi(record.styles[id]["points"]), record.level_in(id)]),
 		"inner": roundi(record.inners[record.inner]["points"]), "found": _log, "chances": chances}))
 
 

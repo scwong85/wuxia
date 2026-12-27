@@ -546,5 +546,59 @@
 			]
 		}
 	},
-	"outer": 0.3
+	"outer": 0.3,
+	"ways": [
+		[
+			{
+				"name": "绞丝",
+				"english": "Tightened Thread",
+				"about": "强 leaves its target bleeding.",
+				"part": "strong",
+				"damage": 1.08,
+				"bleed": 0.3
+			},
+			{
+				"name": "结网",
+				"english": "Woven Net",
+				"about": "强 passes on to those beside the target.",
+				"part": "strong",
+				"splash": { "radius": 2.6, "share": 0.34 }
+			}
+		],
+		[
+			{
+				"name": "锁心",
+				"english": "Locked Heart",
+				"about": "The answer holds its target for longer.",
+				"part": "answer",
+				"damage": 1.15,
+				"posture": 1.3
+			},
+			{
+				"name": "连针",
+				"english": "Paired Needles",
+				"about": "攻 throws one more needle.",
+				"part": "basic",
+				"count": 1,
+				"damage": 0.85
+			}
+		],
+		[
+			{
+				"name": "一线牵",
+				"english": "A Single Thread",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "蛛网",
+				"english": "Spider Web",
+				"about": "After 绝 the web goes on drawing enemies in.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 6, "share": 0.27, "follows": true },
+				"pull": 0.8
+			}
+		]
+	]
 }

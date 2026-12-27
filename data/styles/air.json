@@ -60,6 +60,23 @@
 			"heavy": true,
 			"shock": 1.5,
 			"tall": 2.2
+		},
+		"air.touch": {
+			"name": "余劲",
+			"clip": "air_cut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 420,
+			"hitWindowsMs": [[80, 190]],
+			"dodgeFromMs": 200,
+			"cancelFromMs": 230,
+			"shape": { "type": "circle", "radius": 2.1 },
+			"damage": 1,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 10 },
+			"strokes": []
 		}
 	}
 }

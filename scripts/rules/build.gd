@@ -4,8 +4,10 @@ class_name Build
 
 const TIERS: PackedStringArray = ["初窥门径", "登堂入室", "炉火纯青", "登峰造极"]
 const TOP: int = 3
-const DAMAGE: PackedFloat32Array = [1.0, 1.07, 1.15, 1.25]
-const POSTURE: PackedFloat32Array = [1.0, 1.05, 1.1, 1.18]
+## By level (重), with one entry before the first.
+const DAMAGE: PackedFloat32Array = [1.0, 1.0, 1.025, 1.05, 1.07, 1.1, 1.125, 1.15, 1.18, 1.215, 1.25]
+const POSTURE: PackedFloat32Array = [1.0, 1.0, 1.017, 1.033, 1.05, 1.067, 1.083, 1.1, 1.125, 1.15, 1.18]
+const MIGHT: float = 0.02  ## what a level of a 内功 between two breakthroughs adds to its effect
 const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs", "mostQi"]
 ## No sum of 内功, level, attributes and equipment goes past these.
 const LIMITS: Dictionary[String, Vector2] = {"wait": Vector2(0.65, 9.0), "speed": Vector2(0.1, 1.2), "harm": Vector2(0.6, 9.0), "leapCost": Vector2(0.5, 9.0)}
@@ -15,7 +17,10 @@ const WIDTHS: PackedFloat32Array = [0.72, 0.95, 1.05, 1.2]  ## how thick each ti
 var inner: String = ""  ## the active 内功, or "" for none
 var inner_tier: int = 0
 var style_tiers: Dictionary[String, int] = {}
-var mastered: PackedStringArray = []  ## every 内功 whose passive stays
+var kept: Dictionary[String, float] = {}  ## 内功 -> the share of its passive that stays, whichever is active
+var levels: Dictionary[String, int] = {}  ## 1 to 10 for styles and 内功; what is missing is the first level of its tier
+var ways: Dictionary[String, Array] = {}  ## style -> the 变招 chosen at each breakthrough, see Ways
+var inner_way: int = Ways.NONE
 var extra: Dictionary[String, float] = {}  ## from equipment and level
 
 
@@ -29,6 +34,15 @@ func inner_ink() -> Color:
 
 func tier_of(style: String) -> int:
 	return clampi(style_tiers.get(style, 0), 0, TOP)
+
+
+func level_of(id: String) -> int:
+	return levels.get(id, Mastery.level_of(inner_tier if id == inner else tier_of(id)))
+
+
+## The 变招 that changes this move, or {}.
+func way_for(style: Dictionary, id: String) -> Dictionary:
+	return Ways.for_move(style, ways[style["id"]], tier_of(style["id"]), id) if ways.has(style.get("id", "")) else {}
 
 
 ## Everything that multiplies `key`, such as "damage", "posture", "speed", "wait", "mostPosture" or "reach".
@@ -47,22 +61,31 @@ func plus(key: String) -> float:
 
 func _added(key: String) -> float:
 	var total: float = extra.get(key, 0.0)
-	for id: String in mastered:
-		total += float(StyleData.inner(id).get("passive", {}).get(key, 0.0))
+	for id: String in kept:
+		total += float(StyleData.inner(id).get("passive", {}).get(key, 0.0)) * kept[id]
 	return total
 
 
-## The numbers of the active rule at the present tier.
+## The numbers of the active rule at the present tier, with the choice that was made. "might" grows with every level.
 func rule() -> Dictionary:
-	return about()["tiers"][clampi(inner_tier, 0, TOP)]
+	var made: Dictionary = (about()["tiers"][clampi(inner_tier, 0, TOP)] as Dictionary).duplicate()
+	made["might"] = 1.0 + MIGHT * (level_of(inner) - 1 - inner_tier)
+	if inner_tier >= Ways.INNER_TIER and inner_way >= 0:
+		var factors: Dictionary = about()["ways"][inner_way]["factors"]
+		for key: String in factors:
+			if key in ["wide", "windborne"]:
+				made[key] = float(factors[key])
+			elif made.has(key):
+				made[key] = float(made[key]) * float(factors[key])
+	return made
 
 
 ## What this build does to a hit before the rule of its 内功 has a say. `part` is the button of the move, see Kit.part.
 func power(style: String, part: String = "") -> Power:
 	var made: Power = Power.new()
-	var tier: int = tier_of(style)
-	made.damage = DAMAGE[tier] * factor("damage") * _schooled(style) * (1.0 + extra.get(part + ".damage", 0.0))
-	made.posture = POSTURE[tier] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
+	var level: int = level_of(style)
+	made.damage = DAMAGE[level] * factor("damage") * _schooled(style) * (1.0 + extra.get(part + ".damage", 0.0))
+	made.posture = POSTURE[level] * factor("posture") * (1.0 + extra.get(part + ".posture", 0.0))
 	made.knock = factor("knockback")
 	return made
 
@@ -78,16 +101,18 @@ func _schooled(style: String) -> float:
 
 
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.
-func tune(move: Dictionary, style: String, part: String = "") -> Dictionary:
+func tune(move: Dictionary, style: String, part: String = "", way: Dictionary = {}) -> Dictionary:
 	var made: Dictionary = move.duplicate()
 	var early: float = minf(plus("cancelEarlyMs"), float(move["cancelFromMs"]) * 0.2)  # quick moves gain less
 	if early > 0.0:
 		var last: float = float(move["hitWindowsMs"][-1][1])
 		made["cancelFromMs"] = maxf(float(move["cancelFromMs"]) - early, last)
 		made["dodgeFromMs"] = minf(maxf(float(move["dodgeFromMs"]) - early, last), made["cancelFromMs"])
-	var reach: float = factor("reach") * (1.0 + extra.get(part + ".reach", 0.0))
+	var reach: float = factor("reach") * (1.0 + extra.get(part + ".reach", 0.0)) * float(way.get("reach", 1.0))
+	if not way.is_empty():
+		made["shape"] = Ways.shape(move["shape"], way)
 	if reach != 1.0:
-		var shape: Dictionary = move["shape"].duplicate()
+		var shape: Dictionary = made["shape"].duplicate()
 		for size: String in ["radius", "length", "width", "range"]:
 			if shape.has(size):
 				shape[size] = float(shape[size]) * reach
@@ -122,7 +147,7 @@ func _strokes(plain: Array, tier: int, reach: float) -> Array:
 
 ## What friends have to know to show this fighter as it is.
 func to_wire() -> Dictionary:
-	return {"inner": inner, "innerTier": inner_tier, "tiers": style_tiers.duplicate(), "speed": snappedf(factor("speed"), 0.01)}
+	return {"inner": inner, "innerTier": inner_tier, "tiers": style_tiers.duplicate(), "ways": ways.duplicate(true), "speed": snappedf(factor("speed"), 0.01)}
 
 
 static func from_wire(about_it: Dictionary) -> Build:
@@ -135,4 +160,8 @@ static func from_wire(about_it: Dictionary) -> Build:
 		for id: Variant in about_it["tiers"]:
 			if id is String and about_it["tiers"][id] is int and made.style_tiers.size() < 20:
 				made.style_tiers[id] = clampi(about_it["tiers"][id], 0, TOP)
+	if about_it.get("ways") is Dictionary:
+		for id: Variant in about_it["ways"]:
+			if id is String and made.ways.size() < 20:
+				made.ways[id] = Ways.tidy(about_it["ways"][id])
 	return made
