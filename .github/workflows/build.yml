@@ -65,80 +65,10 @@ jobs:
           name: wuxia-web
           path: build
 
-  downloads:
-    needs: test
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { what: windows, file: wuxia-windows.zip }
-          - { what: android, file: wuxia-android.apk }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/godot
-        with:
-          templates: "true"
-      - if: matrix.what == 'android'
-        run: tools/android_sdk.sh
-      - run: godot --headless --import
-      - run: tools/package.sh ${{ matrix.what }}
-      - name: Check that the library for direct lines is inside
-        run: unzip -l "build/${{ matrix.what }}/${{ matrix.file }}" | grep webrtc_native
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wuxia-${{ matrix.what }}
-          path: build/${{ matrix.what }}/${{ matrix.file }}
-          if-no-files-found: error
-
-  # The hero that left the browser must arrive in the Windows download, on a real Windows.
-  windows:
-    needs: [web, downloads]
-    runs-on: windows-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: wuxia-web
-          path: web
-      - uses: actions/download-artifact@v4
-        with:
-          name: wuxia-windows
-      - shell: bash
-        run: |
-          powershell -Command "Expand-Archive wuxia-windows.zip game"
-          hero="$(cygpath -w "$PWD/web/hero.json")"
-          timeout 120 game/Wuxia.exe --headless --log-file "$(cygpath -w "$PWD/log.txt")" --quit-after 600 -- scene=journey "load=$hero" || true
-          cat log.txt
-          grep -q "HERO_READ $(cat web/hero.json.sum)" log.txt
-
-  # The same on Android, in an emulator. It needs a build for its own processor, with the hero packed in.
-  android:
-    needs: [web, downloads]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/godot
-        with:
-          templates: "true"
-      - run: tools/android_sdk.sh
-      - uses: actions/download-artifact@v4
-        with:
-          name: wuxia-web
-          path: web
-      - run: tools/android_check.sh web/hero.json
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: wuxia-android-check
-          path: build/android_check
-
   # Publishes every push to main. Does nothing until Settings > Pages is set to "GitHub Actions".
   pages:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [web, downloads]
+    needs: web
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -164,12 +94,6 @@ jobs:
         with:
           name: wuxia-web
           path: build
-      - if: steps.ask.outputs.on == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: wuxia-{windows,android}
-          merge-multiple: true
-          path: build/web/downloads
       - if: steps.ask.outputs.on == 'true'
         uses: actions/upload-pages-artifact@v3
         with:

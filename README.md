@@ -6,7 +6,7 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser, PC and Android.
 
 [Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`). Make a hero, press C, and set out: seven rooms, a choice of doors after each, and a duel at the end.
 
-Downloads: [Windows](https://scwong85.github.io/wuxia/downloads/wuxia-windows.zip) (unpack it and start `Wuxia.exe`) and [Android](https://scwong85.github.io/wuxia/downloads/wuxia-android.apk). Neither is signed by a known publisher, so both systems ask before they start it.
+The build server only builds the browser version for now. `tools/package.sh` makes the Windows and Android downloads on your own machine; neither is signed by a known publisher, so both systems ask before they start it.
 A hero moves between them with C, **Save**: as a file, or as text to paste.
 
 | Action | Keyboard and mouse | Controller |

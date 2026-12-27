@@ -43,10 +43,6 @@ func show_heroes() -> void:
 	more.alignment = BoxContainer.ALIGNMENT_CENTER
 	button(more, "Training ground", func() -> void: Main.open("arena"))
 	button(more, "Single fights", func() -> void: Main.open("trial"))
-	# The site also holds the downloads; see .github/workflows/build.yml.
-	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")).ends_with(".github.io"):
-		button(more, "For Windows", func() -> void: JavaScriptBridge.eval("location.href = 'downloads/wuxia-windows.zip'"))
-		button(more, "For Android", func() -> void: JavaScriptBridge.eval("location.href = 'downloads/wuxia-android.apk'"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
 	button(more, "Credits", func() -> void: wants_settings.emit("credits"))
 	focus_first()
