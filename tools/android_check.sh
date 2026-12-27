@@ -27,8 +27,10 @@ for _ in $(seq 150); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null
 "$adb" shell monkey -p io.github.scwong85.wuxia -c android.intent.category.LAUNCHER 1
 for _ in $(seq 60); do "$adb" logcat -d -s godot > "$out/log.txt"; grep -q HERO_READ "$out/log.txt" && break; sleep 2; done
 sleep 5; "$adb" exec-out screencap -p > "$out/screen.png"
+grep -vE "^-----" "$out/log.txt" | cut -c1-240 | head -60
+"$adb" logcat -d -s AndroidRuntime:E DEBUG:F libc:F | tail -30
 "$adb" emu kill || true
 # The picture as text, so that the log alone shows whether the game draws: base64 -d turns it back.
+command -v convert > /dev/null || sudo apt-get install -y -qq imagemagick > /dev/null
 convert "$out/screen.png" -resize 600x600 -quality 55 jpg:- | base64 -w 0 | sed 's/^/SCREEN /'; echo
-grep -E "HERO_READ|ERROR" "$out/log.txt" || tail -40 "$out/log.txt"
 grep -q "HERO_READ $(cat "$hero.sum")" "$out/log.txt"
