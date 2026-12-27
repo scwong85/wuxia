@@ -4,7 +4,7 @@ A fixed-camera 武侠 action RPG drawn in ink wash, for browser and PC. Built wi
 
 [PLAN.md](PLAN.md) says what is being built and in what order. [CREDITS.md](CREDITS.md) lists every asset.
 
-Now: **milestone 1**, an arena for hitting dummies until it feels good. [Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`).
+[Play it](https://scwong85.github.io/wuxia/) (the link shows what is on `main`). Make a hero, press C, and set out: seven rooms, a choice of doors after each, and a duel at the end.
 
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
@@ -16,7 +16,8 @@ Now: **milestone 1**, an arena for hitting dummies until it feels good. [Play it
 | Dodge | Space | B |
 | Swap weapon | Tab | Y |
 | 轻功: hold, aim, let go. Against a wall: run up it | Shift | A |
-| Tuning panel | T | – |
+| The hero's book: journeys, arts, equipment, schools, save | C | Start |
+| Tuning panel (training ground) | T | – |
 | Play together | P | – |
 | Training screen: 内功, styles and every form | G | – |
 
@@ -39,15 +40,17 @@ server has to wake up. Everybody needs the same version of the game.
 | `node tools/web_coop.mjs` | Two browsers fight in one room |
 | `godot --headless --fixed-fps 60 -s tools/balance.gd -- short=1 tier=3` | What every style does with every 内功 |
 | `tools/trials.sh 0.7 1` | The bot fights every encounter and prints how long it took |
+| `tools/runs.sh "school=qingyan seed=7"` | The bot makes a new hero and plays a whole run |
 | `godot --headless -s tools/check.gd` | Compiles every script |
 | `godot --headless -s tools/format_data.gd` | Writes data files the way the game does |
 | `tools/film.sh <folder> 120 auto=1` | Records the scene as pictures, without a screen |
 
 Options go after `?` in the browser, or after `--` on the command line:
 
-- `auto=1&attack=1&seconds=20` lets the arena fight by itself and prints what happened.
+- `scene=arena&auto=1&attack=1&seconds=20` lets the arena fight by itself and prints what happened.
 - `scene=village` opens the 轻功 village; with `auto=1` the hero crosses it alone.
 - `scene=trial&fight=raid` starts one fight from `data/encounters.json`.
+- `auto=1&dungeon=bamboo&seed=7` makes a new hero and lets it play a whole run.
 - `scene=proof&count=30&test=20` opens the speed test from milestone 0.
 
 ## Where things are

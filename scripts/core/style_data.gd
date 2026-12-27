@@ -9,6 +9,9 @@ static var _weapons: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
 static var _encounters: Dictionary = {}
+static var _gear: Dictionary = {}
+static var _schools: Dictionary = {}
+static var _dungeons: Dictionary = {}
 static var _places: Dictionary[String, Dictionary] = {}
 static var _inners: Dictionary = {}
 
@@ -70,6 +73,25 @@ static func encounters() -> Dictionary:
 					if not enemies().has(kind):
 						problems.append("data/encounters.json: %s names %s, which is not in enemies.json" % [id, kind])
 	return _encounters
+
+
+## data/gear.json: items, their grades and their traits.
+static func gear() -> Dictionary:
+	if _gear.is_empty():
+		_gear = read("res://data/gear.json")
+	return _gear
+
+
+static func schools() -> Dictionary:
+	if _schools.is_empty():
+		_schools = read("res://data/schools.json")
+	return _schools
+
+
+static func dungeons() -> Dictionary:
+	if _dungeons.is_empty():
+		_dungeons = read("res://data/dungeons.json")
+	return _dungeons
 
 
 ## The layout of data/places/<id>.json, or {} for "".

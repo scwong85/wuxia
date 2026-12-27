@@ -7,6 +7,7 @@ const PLAN: PackedStringArray = ["light", "light", "light", "form_1", "light", "
 	"swap", "light", "form_5"]
 
 var skill: float = 1.0
+var errand: Vector3 = Vector3.INF  ## where to go when nobody is left to fight
 var _stage: Stage
 var _next: float = 0.0
 var _count: int = 0
@@ -52,7 +53,8 @@ func play(_delta: float) -> void:
 		if cost < least:
 			near = foe
 			least = cost
-	if near == null:
+	if near == null or errand != Vector3.INF and near.position.distance_to(hero.position) > 9.0:
+		_run_errand(hero)
 		return
 	var way: Vector3 = near.position - hero.position
 	way.y = 0.0
@@ -70,6 +72,31 @@ func play(_delta: float) -> void:
 	hero.press("light" if near.state == Fighter.Kind.BROKEN else PLAN[_count % PLAN.size()], _stage.now)
 	_next = _stage.now + 0.3
 	_count += 1
+
+
+## Walks there, or leaps to whatever lies nearest to it.
+func _run_errand(hero: Fighter) -> void:
+	if errand == Vector3.INF or hero.leap != null:
+		return
+	var way: Vector3 = (errand - hero.position) * Vector3(1, 0, 1)
+	var from: Vector2 = Fighter.flat(hero.position)
+	if way.length() < 0.5 and absf(errand.y - hero.position.y) < 1.0:
+		return
+	if absf(errand.y - hero.position.y) < 0.6 and Fighter.land.clear(from, Fighter.flat(errand), hero.position.y):
+		hero.wish = way.limit_length(1.0)
+		return
+	if hero.busy() or hero.qi < 25.0:
+		return
+	var best: Vector3 = Fighter.land.landing(hero.position, errand)
+	var least: float = best.distance_to(errand) if best != Vector3.INF and not Fighter.land.wet(Fighter.flat(best), best.y) else INF
+	for i: int in 16:
+		for far: float in [3.0, 5.0, 7.5]:
+			var there: Vector3 = Fighter.land.landing(hero.position, hero.position + Vector3(far, 0, 0).rotated(Vector3.UP, TAU * i / 16.0), true)
+			if there != Vector3.INF and not Fighter.land.wet(Fighter.flat(there), there.y) and there.distance_to(errand) < least:
+				best = there
+				least = there.distance_to(errand)
+	hero.leap_goal = best
+	hero.press("leap", _stage.now)
 
 
 func _danger(foe: Foe) -> float:

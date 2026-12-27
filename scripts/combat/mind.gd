@@ -9,6 +9,7 @@ var rest: float = 0.8  ## seconds until it wants to attack again
 var plan: Array = []  ## moves still to come in the running combination
 var choice: Dictionary = {}  ## the attack it walks up for
 var granted: bool = false
+var haste: float = 1.0  ## less makes its pauses shorter
 var _apart: bool = false  ## it cannot simply walk to the hero
 var _look_in: float = 0.0
 var _lost: float = 0.0  ## seconds apart
@@ -97,7 +98,7 @@ func _go_on(way: Vector3) -> void:
 	foe.begin(plan.pop_front(), way)
 	if plan.is_empty():
 		var pause: Array = choice.get("rest", [1.0, 2.0])
-		rest = _rng.randf_range(pause[0], pause[1]) * _calmness()
+		rest = _rng.randf_range(pause[0], pause[1]) * _calmness() * haste
 		choice = {}
 		granted = false
 

@@ -106,6 +106,7 @@ func _on_began() -> void:
 	if first:
 		keeper = Party.me
 	else:
+		_stage.place = 0  # the party says where it is
 		_stage.hero.position = _stage.start_place()
 	for id: int in Party.friends():
 		_on_came(id)

@@ -1,0 +1,119 @@
+extends GutTest
+## The way through a run: rooms, finds, doors, death and the way home.
+
+const STEP: float = 1.0 / 60.0
+
+var game: Journey
+
+
+func before_each() -> void:
+	game = (load("res://scenes/journey.tscn") as PackedScene).instantiate()
+	add_child_autofree(game)
+	await wait_until(func() -> bool: return game.ready_to_play, 5.0)
+	game.set_process(false)
+	game._on_chosen(0, HeroRecord.begin("Test", 0, "qingyan"))
+
+
+func _run(seconds: float) -> void:
+	for i: int in roundi(seconds / STEP):
+		game._process(STEP)
+
+
+func _clear_room() -> void:
+	for i: int in 400:
+		if game.tide >= Journey.CLEARED:
+			return
+		if game._has_goal():
+			game.hero.position = game.goal()
+		for foe: Foe in game.foes:
+			if foe.alive():
+				foe.fall()
+				Events.felled.emit(foe)
+		_run(0.1)
+
+
+func test_home_comes_first() -> void:
+	assert_false(game.in_run())
+	assert_eq(game.place, 1)
+	assert_eq(game.hero.styles.size(), 1)
+	assert_eq(game.hero.forms_known(), 1)
+	game.hero.press("form_3", game.now)
+	_run(0.1)
+	assert_null(game.hero.form, "not learned yet")
+	game.hero.press("swap", game.now)
+	_run(0.05)
+	assert_eq(game.hero.slot, 0)
+
+
+func test_a_whole_run() -> void:
+	game.set_out("bamboo", 1, 7)
+	assert_eq(game.foes.size() > 3, true)
+	var rooms: int = 0
+	while game.room()["kind"] != "boss" and rooms < 12:
+		rooms += 1
+		_clear_room()
+		assert_eq(game.tide, Journey.CLEARED)
+		while game.choice.open():
+			game.choice.pick(0)
+			await wait_physics_frames(1)
+		assert_gt(game.doors.size(), 0)
+		var before: int = game.place
+		game.hero.position = game.door_spot(0)
+		_run(0.6)
+		assert_eq(game.place, before + 1, "through the door")
+	assert_eq(rooms, 7)
+	_clear_room()
+	while game.choice.open():
+		game.choice.pick(0)
+		await wait_physics_frames(1)
+	assert_eq(game.record.runs.get("bamboo"), 1)
+	assert_gt(game.record.level(), 2)
+	assert_gt(game.record.gear.size() + game.record.worn.size(), 1)
+	assert_true(game._banner.visible)
+	game.go_home()
+	assert_false(game.in_run())
+	assert_eq(game.foes.size(), 0)
+
+
+func test_leaving_without_choosing_still_gives_something() -> void:
+	game.set_out("bamboo", 1, 7)
+	_clear_room()
+	assert_true(game.choice.open())
+	var had: int = game.record.worn.size() + game.record.gear.size()
+	game.go_home()
+	assert_gt(game.record.worn.size() + game.record.gear.size(), had)
+	assert_false(game.choice.open())
+
+
+func test_one_second_chance() -> void:
+	game.set_out("bamboo", 1, 7)
+	_run(1.0)
+	game.hero.fall()
+	_run(1.8)
+	assert_true(game.hero.alive())
+	game.hero.fall()
+	_run(1.8)
+	assert_eq(game.tide, -1)
+	assert_true(game._banner.visible)
+
+
+func test_strange_plans_are_refused() -> void:
+	for plan: Dictionary in [{"dungeon": "x"}, {"dungeon": "bamboo", "seed": 1, "tier": 1, "players": 1, "past": []},
+			{"dungeon": "bamboo", "seed": 1, "tier": 1, "players": 1, "past": [{"kind": "horde", "reward": "gear", "room": "../secret"}]}]:
+		assert_false(Journey.makes_sense(plan))
+	assert_true(Journey.makes_sense({}))
+
+
+func test_every_page_of_the_book_opens() -> void:
+	for i: int in 6:
+		game.record.take(Loot.roll(game._rng, 3))
+	game.record.pages["gudeng"] = 3
+	game.record.styles["tingyu"]["points"] = 120.0
+	game.record.pages["tingyu"] = 1
+	for tab: String in Ledger.TABS:
+		game.ledger.open(tab)
+		assert_gt(game.ledger.find_children("*", "Button", true, false).size(), 5, tab)
+	game.ledger.close()
+	game.title.show_heroes()
+	game.title._make(1)
+	assert_true(game.title.visible)

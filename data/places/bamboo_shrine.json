@@ -1,0 +1,48 @@
+{
+	"name": "荒祠",
+	"english": "Abandoned Shrine",
+	"half": [16, 11.5],
+	"start": [0, 9],
+	"doors": [[-8.5, -8.6], [8.5, -8.6]],
+	"solids": [
+		{ "kind": "house", "at": [0, -6.4], "size": [8, 5], "top": 3.2, "ridge": 4.8 },
+		{ "kind": "rock", "at": [-10, 1], "size": [3, 3], "top": 1 },
+		{ "kind": "wall", "at": [10.5, 3.4], "size": [5, 0.7], "top": 2.2, "turn": -30 },
+		{ "kind": "tower", "at": [-13, -5], "size": [3, 3], "top": 4.6, "base": 4.4 },
+		{
+			"kind": "pine",
+			"at": [12.5, -3.5],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [12.5, -3.5],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		}
+	],
+	"water": [],
+	"props": [
+		{ "kind": "StoneLamp", "at": [-3.4, -2.6] },
+		{ "kind": "StoneLamp", "at": [3.4, -2.6] },
+		{ "kind": "StoneLamp", "at": [-3.4, 2.4] },
+		{ "kind": "StoneLamp", "at": [3.4, 2.4] },
+		{ "kind": "Jar", "at": [-4.8, -4.2] },
+		{ "kind": "Banner", "at": [5.6, -3.4] }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [0, -12.7], "size": [36, 2.4], "count": 20, "clump": true },
+		{ "kind": "Bamboo", "at": [-17.4, 0], "size": [2.2, 23], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [17.4, 0], "size": [2.2, 23], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [0, 14.1], "size": [32, 1.6], "count": 6, "clump": true },
+		{ "kind": "Grass", "at": [0, 0], "size": [32, 23], "count": 60 },
+		{ "kind": "Rock", "at": [0, -11.5], "size": [32, 2], "count": 5 }
+	],
+	"spots": [[0, -1.6], [-5, -1], [5, -1], [0, -6.4, 4.8], [-13, -5, 4.6], [7, 1], [-7, 3]]
+}

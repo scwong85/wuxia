@@ -1,0 +1,63 @@
+{
+	"name": "竹林驿道",
+	"english": "Forest Road",
+	"half": [17, 11.5],
+	"start": [0, 8.5],
+	"doors": [[-5, -9.6], [5, -9.6]],
+	"solids": [
+		{ "kind": "rock", "at": [-7.5, 0.5], "size": [3.2, 3.2], "top": 1.2, "round": true },
+		{ "kind": "rock", "at": [-9.5, 2.4], "size": [2, 2], "top": 0.8, "round": true },
+		{ "kind": "deck", "at": [8.5, -0.5], "size": [5, 4], "top": 1.5 },
+		{ "kind": "rock", "at": [13, -6], "size": [4, 3], "top": 2.2 },
+		{
+			"kind": "pine",
+			"at": [-12.5, -5],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [-12.5, -5],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		},
+		{
+			"kind": "pine",
+			"at": [3.2, 3.8],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [3.2, 3.8],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		}
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Banner", "at": [-2.2, -8.8] },
+		{ "kind": "Lantern", "at": [7, -9] },
+		{ "kind": "Jar", "at": [10.4, 0.9] },
+		{ "kind": "Jar", "at": [9.8, 1.1] }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [0, -12.7], "size": [38, 2.4], "count": 22, "clump": true },
+		{ "kind": "Bamboo", "at": [-18.4, 0], "size": [2.2, 23], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [18.4, 0], "size": [2.2, 23], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [0, 14.1], "size": [34, 1.6], "count": 6, "clump": true },
+		{ "kind": "Grass", "at": [0, 0], "size": [34, 23], "count": 60 },
+		{ "kind": "Rock", "at": [0, -11.5], "size": [34, 2], "count": 5 }
+	],
+	"spots": [[-5, -5], [0, -6], [5, -5], [-10, -1], [8.5, -0.5, 1.5], [12, 3], [-3, -2], [3, -3]]
+}

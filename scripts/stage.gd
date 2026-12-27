@@ -166,6 +166,21 @@ func can_practise() -> bool:
 	return false
 
 
+## Marks above places: {at, seal, text, ink}. Those out of sight are shown at the edge.
+func signs() -> Array[Dictionary]:
+	return []
+
+
+## A line at the top of the screen.
+func status() -> String:
+	return ""
+
+
+## Whether the tuning and training screens make sense here, with their numbers.
+func shows_tally() -> bool:
+	return true
+
+
 ## What a test wants to know at the end.
 func _result() -> Dictionary:
 	return {}

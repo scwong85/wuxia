@@ -13,6 +13,7 @@ static func make(size: int = 19) -> Theme:
 		for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 			look.set_color(state, kind, INK)
 	for kind: String in ["Button", "OptionButton"]:
+		look.set_color("font_disabled_color", kind, Color(INK, 0.42))
 		for state: String in ["normal", "hover", "pressed", "focus"]:
 			look.set_stylebox(state, kind, card(0.95 if state == "hover" else 0.8))
 		look.set_stylebox("disabled", kind, card(0.4))

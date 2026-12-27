@@ -1,0 +1,21 @@
+{
+	"bamboo": {
+		"name": "幽篁谷",
+		"english": "Bamboo Valley",
+		"about": "A valley of bamboo and quick water. Bandits hold the road, and a light burns at its end.",
+		"rooms": 7,
+		"rooms_of": {
+			"horde": ["bamboo_road", "bamboo_stream", "bamboo_yard", "bamboo_quarry"],
+			"elite": ["bamboo_bridge", "bamboo_shrine"],
+			"crossing": ["bamboo_posts", "bamboo_walk"],
+			"treasure": ["bamboo_spring"],
+			"rest": ["bamboo_tea"]
+		},
+		"fodder": ["cutter", "cutter", "spearman", "archer"],
+		"guards": ["archer", "cutter"],
+		"elites": ["brute", "nightwalker"],
+		"boss": "keeper",
+		"boss_room": "bamboo_court",
+		"pages": ["gudeng", "guixu"]
+	}
+}

@@ -200,7 +200,7 @@ func invitation() -> String:
 	var page: String = str(_net["page"])
 	if OS.has_feature("web"):
 		page = str(JavaScriptBridge.eval("location.origin + location.pathname"))
-	return page + "?room=" + room
+	return page + "?" + ("scene=%s&" % Main.scene if Main.scene in ["arena", "trial"] else "") + "room=" + room
 
 
 # --- Messages

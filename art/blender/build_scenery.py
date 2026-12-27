@@ -72,10 +72,10 @@ def cloud(shape, at, wide, high, rng, tone=c.MOSS):
 
 
 def pine(shape, rng):
-    """Its pads at 3.2 m (radius 1.6) and 5.0 m (radius 1.2) carry a person."""
-    path = [((0, 0, -0.1), 0.26, 0.26), ((0.06, 0.02, 0.8), 0.20, 0.20), ((0.30, 0.0, 2.0), 0.16, 0.16), ((0.20, 0.05, 3.2), 0.13, 0.13), ((-0.10, 0.0, 4.2), 0.10, 0.10), ((0, 0, 5.0), 0.07, 0.07)]
+    """Its pads at 3.2 m (radius 1.6) and 5.4 m (radius 1.2) carry a person."""
+    path = [((0, 0, -0.1), 0.26, 0.26), ((0.06, 0.02, 0.8), 0.20, 0.20), ((0.30, 0.0, 2.0), 0.16, 0.16), ((0.20, 0.05, 3.2), 0.13, 0.13), ((-0.10, 0.0, 4.2), 0.10, 0.10), ((0, 0, 5.4), 0.07, 0.07)]
     shape.tube(path, 8, {}, c.UMBER)
-    for wide, z, far, count in ((1.15, 3.2, 0.75, 7), (0.9, 5.0, 0.55, 6)):
+    for wide, z, far, count in ((1.15, 3.2, 0.75, 7), (0.9, 5.4, 0.55, 6)):
         cloud(shape, (0, 0, z), wide, 0.40, rng)
         for i in range(count):
             turn = math.tau * (i + rng.uniform(-0.2, 0.2)) / count

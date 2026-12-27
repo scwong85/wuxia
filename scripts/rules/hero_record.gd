@@ -1,0 +1,359 @@
+class_name HeroRecord
+extends RefCounted
+## One hero: everything that is learned, owned and saved, and what it adds up to in a fight. No nodes.
+
+const VERSION: int = 1
+const TOP_LEVEL: int = 30
+const LIFE: float = 200.0
+const FORMS: PackedFloat32Array = [0.0, 25.0, 70.0, 150.0, 260.0]  ## practice that opens each form
+const STOLEN: float = 0.5  ## share of practice that counts for a style without a teacher
+const PAGES_TO_LEARN: int = 3
+const BREAK_STANDING: PackedInt32Array = [60, 140, 260]  ## what a teacher asks for each breakthrough
+const STYLE_STANDING: int = 40  ## for each further style of a school
+const FORM_STANDING: int = 15
+
+var name: String = ""
+var look: int = 0
+var xp: float = 0.0
+var silver: int = 0
+var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened, taught: forms a teacher has shown}
+var inners: Dictionary[String, Dictionary] = {}  ## id -> {points, opened}
+var hands: PackedStringArray = []  ## one or two styles
+var inner: String = ""
+var gear: Array[Dictionary] = []
+var worn: Dictionary[String, Dictionary] = {}  ## slot -> item
+var pages: Dictionary[String, int] = {}  ## style or 内功 -> 秘籍 pages
+var schools: Dictionary[String, Dictionary] = {}  ## id -> {member, standing, trials}
+var runs: Dictionary[String, int] = {}  ## dungeon -> highest tier won
+var count: int = 0  ## runs begun
+
+
+static func school_of(art: String) -> String:
+	for id: String in StyleData.schools():
+		var school: Dictionary = StyleData.schools()[id]
+		if school["inner"] == art or art in school["styles"]:
+			return id
+	return ""
+
+
+## Starts a hero as a pupil of this school.
+static func begin(new_name: String, new_look: int, school: String) -> HeroRecord:
+	var made: HeroRecord = HeroRecord.new()
+	made.name = new_name
+	made.look = new_look
+	made.join(school)
+	return made
+
+
+# --- Level
+
+static func xp_for(level_wanted: int) -> float:
+	return 40.0 * pow(level_wanted - 1, 1.65)
+
+
+func level() -> int:
+	var now: int = 1
+	while now < TOP_LEVEL and xp >= xp_for(now + 1):
+		now += 1
+	return now
+
+
+func level_share() -> float:
+	var now: int = level()
+	return 1.0 if now >= TOP_LEVEL else (xp - xp_for(now)) / (xp_for(now + 1) - xp_for(now))
+
+
+# --- What it adds up to
+
+func build() -> Build:
+	var made: Build = Build.new()
+	made.inner = inner
+	if inner != "":
+		made.inner_tier = tier(inner)
+	for id: String in styles:
+		made.style_tiers[id] = tier(id)
+	for id: String in inners:
+		if tier(id) >= Build.TOP:
+			made.mastered.append(id)
+	made.extra["damage"] = 0.02 * (level() - 1)
+	made.extra["qiGain"] = 0.01 * (level() - 1)
+	for slot: String in worn:
+		var more: Dictionary[String, float] = Loot.extra(worn[slot])
+		for key: String in more:
+			made.extra[key] = made.extra.get(key, 0.0) + more[key]
+	return made
+
+
+func life() -> float:
+	return LIFE * (1.0 + 0.035 * (level() - 1)) * (1.0 + build().extra.get("life", 0.0))
+
+
+# --- Arts
+
+func art(id: String) -> Dictionary:
+	return styles.get(id, inners.get(id, {}))
+
+
+func tier(id: String) -> int:
+	var one: Dictionary = art(id)
+	return Mastery.tier(one["points"], one["opened"]) if not one.is_empty() else 0
+
+
+func forms_known(id: String) -> int:
+	var known: int = 0
+	for need: float in FORMS:
+		known += int(styles[id]["points"] >= need)
+	return clampi(maxi(known, int(styles[id]["taught"])), 1, 5)
+
+
+func learn(id: String) -> void:
+	if StyleData.inners().has(id):
+		if not inners.has(id):
+			inners[id] = {"points": 0.0, "opened": 0}
+		if inner == "":
+			inner = id
+	elif not styles.has(id):
+		styles[id] = {"points": 0.0, "opened": 0, "taught": 1}
+		if hands.size() < 2:
+			hands.append(id)
+
+
+## Practice from a hit or a kill. Returns what is new: "", "form", "tier" or "ripe".
+func practise(id: String, gain: float) -> String:
+	var one: Dictionary = art(id)
+	if one.is_empty():
+		return ""
+	var forms: int = forms_known(id) if styles.has(id) else 0
+	var before: int = tier(id)
+	var was_ripe: bool = Mastery.ripe(one["points"], one["opened"])
+	one["points"] = Mastery.practise(one["points"], one["opened"], gain, 1.0 if is_member(school_of(id)) else STOLEN)
+	if tier(id) > before:
+		return "tier"
+	if Mastery.ripe(one["points"], one["opened"]) and not was_ripe:
+		return "ripe"
+	return "form" if styles.has(id) and forms_known(id) > forms else ""
+
+
+func ripe(id: String) -> bool:
+	return not art(id).is_empty() and Mastery.ripe(art(id)["points"], art(id)["opened"])
+
+
+## How a breakthrough can be had now: "page", "teacher", or "" with neither.
+func ways_to_break(id: String) -> PackedStringArray:
+	var ways: PackedStringArray = []
+	if not ripe(id):
+		return ways
+	if pages.get(id, 0) > 0:
+		ways.append("page")
+	var school: String = school_of(id)
+	if is_member(school) and standing(school) >= BREAK_STANDING[int(art(id)["opened"])]:
+		ways.append("teacher")
+	return ways
+
+
+func break_through(id: String, way: String) -> bool:
+	if not ways_to_break(id).has(way):
+		return false
+	if way == "page":
+		pages[id] -= 1
+	else:
+		schools[school_of(id)]["standing"] -= BREAK_STANDING[int(art(id)["opened"])]
+	art(id)["opened"] = int(art(id)["opened"]) + 1
+	return true
+
+
+## 偷学: pages of an unknown art, put together.
+func can_piece_together(id: String) -> bool:
+	return art(id).is_empty() and pages.get(id, 0) >= PAGES_TO_LEARN
+
+
+func piece_together(id: String) -> bool:
+	if not can_piece_together(id):
+		return false
+	pages[id] -= PAGES_TO_LEARN
+	learn(id)
+	return true
+
+
+func hold(place: int, id: String) -> void:
+	if not styles.has(id):
+		return
+	var other: int = hands.find(id)
+	if place >= hands.size():
+		if other < 0:
+			hands.append(id)
+	elif other >= 0 and other != place:
+		hands[other] = hands[place]
+		hands[place] = id
+	else:
+		hands[place] = id
+
+
+# --- Schools
+
+func is_member(school: String) -> bool:
+	return bool(schools.get(school, {}).get("member", false))
+
+
+func standing(school: String) -> int:
+	return int(schools.get(school, {}).get("standing", 0))
+
+
+## The school that keeps this one closed, or "".
+func rival_in_the_way(school: String) -> String:
+	var rival: String = StyleData.schools()[school]["rival"]
+	return rival if rival != "" and is_member(rival) else ""
+
+
+## 拜师. Teaches the 内功 and the first style.
+func join(school: String) -> bool:
+	if is_member(school) or rival_in_the_way(school) != "":
+		return false
+	schools[school] = {"member": true, "standing": 0, "trials": int(schools.get(school, {}).get("trials", 0))}
+	learn(StyleData.schools()[school]["inner"])
+	learn(StyleData.schools()[school]["styles"][0])
+	return true
+
+
+## Keeps what was learned; standing is gone.
+func leave(school: String) -> bool:
+	if not is_member(school):
+		return false
+	schools[school] = {"member": false, "standing": 0, "trials": int(schools[school]["trials"])}
+	return true
+
+
+func earn_standing(school: String, amount: int) -> void:
+	if is_member(school):
+		schools[school]["standing"] = standing(school) + amount
+
+
+func can_be_taught(id: String) -> bool:
+	return art(id).is_empty() and is_member(school_of(id)) and standing(school_of(id)) >= STYLE_STANDING
+
+
+func be_taught(id: String) -> bool:
+	if not can_be_taught(id):
+		return false
+	schools[school_of(id)]["standing"] -= STYLE_STANDING
+	learn(id)
+	return true
+
+
+## A teacher shows the next form before practice opens it.
+func can_be_shown(id: String) -> bool:
+	return styles.has(id) and forms_known(id) < 5 and is_member(school_of(id)) and standing(school_of(id)) >= FORM_STANDING * forms_known(id)
+
+
+func be_shown(id: String) -> bool:
+	if not can_be_shown(id):
+		return false
+	schools[school_of(id)]["standing"] -= FORM_STANDING * forms_known(id)
+	styles[id]["taught"] = forms_known(id) + 1
+	return true
+
+
+# --- Things
+
+## False when the bag is full; then it is sold.
+func take(item: Dictionary) -> bool:
+	if gear.size() >= Loot.MOST:
+		silver += Loot.price(item)
+		return false
+	gear.append(item)
+	if not worn.has(Loot.slot_of(item)):
+		wear(gear.size() - 1)
+	return true
+
+
+func wear(index: int) -> void:
+	var item: Dictionary = gear.pop_at(index)
+	var slot: String = Loot.slot_of(item)
+	if worn.has(slot):
+		gear.append(worn[slot])
+	worn[slot] = item
+
+
+func take_off(slot: String) -> void:
+	if worn.has(slot) and gear.size() < Loot.MOST:
+		gear.append(worn[slot])
+		worn.erase(slot)
+
+
+func sell(index: int) -> void:
+	silver += Loot.price(gear.pop_at(index))
+
+
+const PAGE_PRICE: int = 60
+
+
+func buy_page(id: String) -> bool:
+	if silver < PAGE_PRICE:
+		return false
+	silver -= PAGE_PRICE
+	pages[id] = pages.get(id, 0) + 1
+	return true
+
+
+# --- Saving
+
+func to_data() -> Dictionary:
+	return {"version": VERSION, "name": name, "look": look, "xp": snappedf(xp, 0.1), "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
+		"hands": Array(hands), "inner": inner, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
+		"runs": runs.duplicate(), "count": count}
+
+
+## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
+## or when a newer game wrote it.
+static func from_data(raw: Dictionary) -> HeroRecord:
+	var version: float = Loot._number(raw.get("version"))
+	if version < 1.0 or version > VERSION:
+		return null
+	var made: HeroRecord = HeroRecord.new()
+	made.name = str(raw.get("name", "")).left(14)
+	made.look = clampi(int(Loot._number(raw.get("look"))), 0, 9)
+	made.xp = clampf(Loot._number(raw.get("xp")), 0.0, 1.0e7)
+	made.silver = clampi(int(Loot._number(raw.get("silver"))), 0, 9999999)
+	made.count = maxi(int(Loot._number(raw.get("count"))), 0)
+	for id: String in _table(raw.get("styles")):
+		if StyleData.player_styles().has(id):
+			made.styles[id] = _art(raw["styles"][id])
+			made.styles[id]["taught"] = clampi(int(Loot._number(_table(raw["styles"][id]).get("taught"))), 1, 5)
+	for id: String in _table(raw.get("inners")):
+		if StyleData.inners().has(id):
+			made.inners[id] = _art(raw["inners"][id])
+	if made.styles.is_empty():
+		return null
+	for id: Variant in (raw["hands"] if raw.get("hands") is Array else []):
+		if made.styles.has(str(id)) and made.hands.size() < 2 and not made.hands.has(str(id)):
+			made.hands.append(str(id))
+	if made.hands.is_empty():
+		made.hands.append(made.styles.keys()[0])
+	made.inner = str(raw.get("inner", "")) if made.inners.has(str(raw.get("inner", ""))) else ""
+	for item: Variant in (raw["gear"] if raw.get("gear") is Array else []):
+		var clean: Dictionary = Loot.tidy(item)
+		if not clean.is_empty() and made.gear.size() < Loot.MOST:
+			made.gear.append(clean)
+	for slot: String in _table(raw.get("worn")):
+		var clean: Dictionary = Loot.tidy(raw["worn"][slot])
+		if not clean.is_empty() and Loot.slot_of(clean) == slot:
+			made.worn[slot] = clean
+	for id: String in _table(raw.get("pages")):
+		if StyleData.player_styles().has(id) or StyleData.inners().has(id):
+			made.pages[id] = clampi(int(Loot._number(raw["pages"][id])), 0, 999)
+	for id: String in _table(raw.get("schools")):
+		if StyleData.schools().has(id):
+			var one: Dictionary = _table(raw["schools"][id])
+			made.schools[id] = {"member": one.get("member") is bool and one["member"] and made.rival_in_the_way(id) == "", "standing": clampi(int(Loot._number(one.get("standing"))), 0, 99999), "trials": clampi(int(Loot._number(one.get("trials"))), 0, 5)}
+	for id: String in _table(raw.get("runs")):
+		made.runs[id] = clampi(int(Loot._number(raw["runs"][id])), 0, 5)
+	return made
+
+
+static func _art(raw: Variant) -> Dictionary:
+	var one: Dictionary = _table(raw)
+	return {"points": clampf(Loot._number(one.get("points")), 0.0, 1.0e6), "opened": clampi(int(Loot._number(one.get("opened"))), 0, Build.TOP)}
+
+
+static func _table(value: Variant) -> Dictionary:
+	return value if value is Dictionary else {}

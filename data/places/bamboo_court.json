@@ -1,0 +1,47 @@
+{
+	"name": "灯下空庭",
+	"english": "Court of the Lamp",
+	"half": [13.5, 10],
+	"start": [0, 7],
+	"doors": [],
+	"solids": [
+		{ "kind": "wall", "at": [0, -9.4], "size": [20, 0.7], "top": 2.2 },
+		{ "kind": "rock", "at": [-11.5, -6.5], "size": [2.6, 2.6], "top": 1.4, "round": true },
+		{ "kind": "rock", "at": [11.4, 6], "size": [2.4, 2.4], "top": 1.2, "round": true },
+		{
+			"kind": "pine",
+			"at": [11, -6],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [11, -6],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		}
+	],
+	"water": [],
+	"props": [
+		{ "kind": "StoneLamp", "at": [-7, -5.4] },
+		{ "kind": "StoneLamp", "at": [-7, 4.4] },
+		{ "kind": "StoneLamp", "at": [7, -5.4] },
+		{ "kind": "StoneLamp", "at": [7, 4.4] },
+		{ "kind": "Lantern", "at": [-3, -8.8] },
+		{ "kind": "Lantern", "at": [3, -8.8], "turn": 180 }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [0, -11.2], "size": [31, 2.4], "count": 17, "clump": true },
+		{ "kind": "Bamboo", "at": [-14.9, 0], "size": [2.2, 20], "count": 8, "clump": true },
+		{ "kind": "Bamboo", "at": [14.9, 0], "size": [2.2, 20], "count": 8, "clump": true },
+		{ "kind": "Bamboo", "at": [0, 12.6], "size": [27, 1.6], "count": 5, "clump": true },
+		{ "kind": "Grass", "at": [0, 0], "size": [27, 20], "count": 60 },
+		{ "kind": "Rock", "at": [0, -10], "size": [27, 2], "count": 5 }
+	],
+	"spots": [[0, -4]]
+}

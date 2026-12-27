@@ -1,0 +1,65 @@
+{
+	"name": "碎石溪",
+	"english": "Pebble Brook",
+	"half": [17, 11.5],
+	"start": [0, 9],
+	"doors": [[-5, -9.6], [5, -9.6]],
+	"solids": [
+		{ "kind": "bridge", "at": [0, 0], "size": [2.4, 5.6], "top": 0.32 },
+		{ "kind": "stump", "at": [-6, -0.8], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [-7.4, 0.9], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [6.4, 0.6], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [8, -0.9], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "rock", "at": [-12, -0.2], "size": [2.6, 2.6], "top": 1.1, "round": true },
+		{ "kind": "rock", "at": [11.5, 5], "size": [2.4, 2.4], "top": 1.1, "round": true },
+		{
+			"kind": "pine",
+			"at": [-10, 6],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [-10, 6],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		},
+		{
+			"kind": "pine",
+			"at": [9.5, -6],
+			"size": [3.2, 3.2],
+			"top": 3.2,
+			"round": true,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"at": [9.5, -6],
+			"size": [2.4, 2.4],
+			"top": 5.4,
+			"round": true,
+			"base": 5.1,
+			"tree": false
+		}
+	],
+	"water": [{ "at": [0, 0], "size": [40, 4.4] }],
+	"props": [
+		{ "kind": "StoneLamp", "at": [-1.9, 3.4] },
+		{ "kind": "StoneLamp", "at": [1.9, -3.4] },
+		{ "kind": "Lantern", "at": [-7.5, -9] }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [0, -12.7], "size": [38, 2.4], "count": 22, "clump": true },
+		{ "kind": "Bamboo", "at": [-18.4, 0], "size": [2.2, 23], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [18.4, 0], "size": [2.2, 23], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [0, 14.1], "size": [34, 1.6], "count": 6, "clump": true },
+		{ "kind": "Grass", "at": [0, 0], "size": [34, 23], "count": 60 },
+		{ "kind": "Rock", "at": [0, -11.5], "size": [34, 2], "count": 5 }
+	],
+	"spots": [[-4, -5], [4, -5], [0, -7], [-9, -6], [-6, 5], [7, 5], [9.5, -6, 3.2], [0, -4]]
+}

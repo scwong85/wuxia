@@ -28,6 +28,9 @@ func _init(layout: Dictionary) -> void:
 	var plain: Array = layout.get("solids", [])
 	for i: int in plain.size():
 		_solid(paint, str(plain[i]["kind"]), plain[i], terrain.solids[i])
+	for spot: Array in layout.get("doors", []):
+		paint.frame(Terrain.pair(spot), 0.0)
+		paint.gate()
 	for one: Dictionary in layout.get("props", []):
 		_put(str(one["kind"]), Vector3(one["at"][0], float(one.get("height", 0.0)), one["at"][1]), deg_to_rad(float(one.get("turn", 0.0))), float(one.get("size", 1.0)))
 	for one: Dictionary in layout.get("plants", []):

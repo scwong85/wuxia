@@ -306,14 +306,23 @@ Decided while building:
 
 ### Milestone 7: dungeon loop
 
-- [ ] Seeded run planner with door choices
-- [ ] Ten bamboo valley rooms, covering all five room types
-- [ ] Equipment with traits, 秘籍 pages and separate loot per player
-- [ ] Rewards, inventory and equipment screens
-- [ ] Versioned saves with backup and export
-- [ ] A test that checks many seeds for dead ends
+- [x] Seeded run planner with door choices
+- [x] Ten bamboo valley rooms, covering all five room types
+- [x] Equipment with traits, 秘籍 pages and separate loot per player
+- [x] Rewards, inventory and equipment screens
+- [x] Versioned saves with backup and export
+- [x] A test that checks many seeds for dead ends
 
 **Done when:** three runs in a row feel different and each improves your build.
+
+Decided while building:
+
+- The village from milestone 6 is home, where journeys start. Rooms and home are one scene, so a party travels together without loading anything.
+- Nobody has to vote on a door: the first to stand in one leads the way. Whoever has not chosen a find yet gets the first one.
+- A lone hero gets up once per journey. A party can always lift each other.
+- Practice comes from hits that land, so a form is learned by fighting with its weapon. Defeat costs nothing that was found.
+- Harder journeys first let more enemies strike at once and with shorter pauses, and only then add health.
+- A save keeps the copy before it. A hero can leave as a file or as text, and saves from a newer version are left alone.
 
 ### Milestone 8: schools and full progression
 

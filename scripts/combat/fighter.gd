@@ -37,6 +37,7 @@ static var land: Terrain = Terrain.new()  ## the place everybody is in
 var styles: Array[Dictionary] = []
 var leap: Leap  ## the running leap or fall, or null
 var leap_goal: Vector3 = Vector3.INF  ## where the next leap goes
+var known: Dictionary[String, int] = {}  ## style -> how many forms it can use; all five when it is not listed
 var climbs: bool = false  ## runs up the wall in its way
 var climbing: bool = false
 var swims: bool = false  ## runs over water, and may fall off a roof
@@ -106,6 +107,10 @@ func style() -> Dictionary:
 	return styles[slot]
 
 
+func forms_known() -> int:
+	return mini(known.get(style()["id"], 5), (style()["forms"] as Array).size())
+
+
 func family() -> String:
 	return style()["family"]
 
@@ -131,6 +136,18 @@ func arm(place: int, style_id: String) -> void:
 	_leave()
 	_show_weapon()
 	_rest()
+
+
+## Takes up these styles, one or two, in place of the present ones.
+func take_up(ids: PackedStringArray) -> void:
+	styles.clear()
+	for id: String in ids:
+		styles.append(StyleData.load_style(id))
+	slot = mini(slot, styles.size() - 1)
+	_leave()
+	_show_weapon()
+	if state != Kind.DOWN:
+		_rest()
 
 
 ## The place of a move among the forms, 1 to 5, or 0.
@@ -204,7 +221,7 @@ func _act(now: float) -> void:
 		_:
 			var forms: Array = style()["forms"]
 			var number: int = int(action.trim_prefix("form_")) - 1
-			if number < forms.size() and _pay(float(style()["moves"][forms[number]]["qi"])):
+			if number < forms_known() and _pay(float(style()["moves"][forms[number]]["qi"])):
 				chain = 0
 				begin(forms[number], aim)
 

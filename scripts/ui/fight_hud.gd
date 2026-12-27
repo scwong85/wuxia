@@ -11,13 +11,16 @@ var _arena: Stage
 var _pause: int = 0
 var _bars: Control
 var _side: PanelContainer
+var _corner: PanelContainer
 var _forms: VBoxContainer
 var _tally: Label
+var covered: bool = false  ## a full screen lies over the fight
 var _shown: String = ""
 var _news: PackedStringArray = ["", ""]
 var _news_left: float = 0.0
 var _dark: float = 0.0  ## how deep the night of a boss is
 var _night: ColorRect
+var _toasts: Array[Dictionary] = []
 var _lack: float = 0.0  ## the 真气 bar blinks for a moment when a form costs too much
 
 
@@ -46,6 +49,7 @@ func _ready() -> void:
 	_side.add_child(_forms)
 
 	var top: PanelContainer = _panel(Control.PRESET_TOP_RIGHT)
+	_corner = top
 	var rows: VBoxContainer = VBoxContainer.new()
 	top.add_child(rows)
 	var play: Button = Button.new()
@@ -106,6 +110,13 @@ func button(parent: Node, text: String, action: Callable) -> Button:
 	return made
 
 
+## A short line at the side for a few seconds.
+func toast(text: String, ink: Color = PaperTheme.INK) -> void:
+	_toasts.append({"text": text, "ink": ink, "left": 4.0})
+	if _toasts.size() > 6:
+		_toasts.pop_front()
+
+
 ## Writes the name of a place or a fight across the screen for a moment.
 func announce(name_of_it: String, line: String = "") -> void:
 	_news = [name_of_it, line]
@@ -126,29 +137,39 @@ func _process(delta: float) -> void:
 	_lack = maxf(_lack - delta, 0.0)
 	_bars.queue_redraw()
 	_grow_dark(delta)
+	for one: Dictionary in _toasts.duplicate():
+		one["left"] -= delta
+		if one["left"] <= 0.0:
+			_toasts.erase(one)
 	_news_left = maxf(_news_left - delta, 0.0)
-	_side.visible = not _arena.tuning.visible and not _arena.practice.visible
+	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered
+	_corner.visible = not covered
+	_tally.visible = _arena.shows_tally()
 	_tally.text = "Hits %d   Parries %d\nBreaks %d   Finishers %d" % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
 		_arena.counts["finishers"]]
 	var style: Dictionary = _arena.hero.style()
-	var showing: String = str(style["id"], _arena.hero.build.inner)
+	var showing: String = str(style["id"], _arena.hero.build.inner, _arena.hero.forms_known(), _arena.hero.styles.size())
 	if _shown == showing:
 		return
 	_shown = showing
 	for old: Node in _forms.get_children():
 		old.queue_free()
-	_row(style["name"], Settings.label("swap") + " to swap", 23)
+	_row(style["name"], Settings.label("swap") + " to swap" if _arena.hero.styles.size() > 1 else "", 23)
 	_row("Light chain", Settings.label("light"))
 	for i: int in style["forms"].size():
 		var move: Dictionary = style["moves"][style["forms"][i]]
+		if i >= _arena.hero.forms_known():
+			_row("%s  needs practice" % move["name"], "", 17, 0.45)
+			continue
 		_row("%s  %d" % [move["name"], roundi(float(move["qi"]) * _arena.hero.build.factor("qiCost"))], Settings.label("form_%d" % (i + 1)))
 	_row("Parry", Settings.label("parry"))
 	_row("Dodge", Settings.label("dodge"))
 	_row("轻功", Settings.label("leap"))
 
 
-func _row(text: String, button: String, size: int = 17) -> void:
+func _row(text: String, button: String, size: int = 17, there: float = 1.0) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
+	row.modulate.a = there
 	row.custom_minimum_size.x = 230
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var words: Label = Label.new()
@@ -164,7 +185,7 @@ func _row(text: String, button: String, size: int = 17) -> void:
 
 
 func _draw_bars() -> void:
-	if not _arena.ready_to_play:
+	if not _arena.ready_to_play or covered:
 		return
 	var hero: Fighter = _arena.hero
 	_bar(Vector2(24, 24), Vector2(300, 14), hero.health / hero.most_health, PaperTheme.INK)
@@ -188,6 +209,7 @@ func _draw_bars() -> void:
 		if not ally.alive():
 			_help_ring(ally, ally.help)
 	_draw_news()
+	_draw_signs()
 	for dummy: Foe in _arena.foes:
 		if not dummy.alive():
 			continue
@@ -250,6 +272,20 @@ func _draw_news() -> void:
 	var there: float = clampf((NEWS - _news_left) * 5.0, 0.0, 1.0) * clampf(_news_left * 1.6, 0.0, 1.0)
 	_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.24), _news[0], 58, there)
 	_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.24 + 34), _news[1], 22, there)
+
+
+func _draw_signs() -> void:
+	_words(Vector2(_bars.size.x * 0.5, 34), _arena.status(), 20)
+	for i: int in _toasts.size():
+		var there: float = clampf(_toasts[i]["left"] * 1.5, 0.0, 1.0)
+		var at: Vector2 = Vector2(24, 104 + i * 26)
+		_bars.draw_string_outline(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 460, 19, 6, Color(PaperTheme.PAPER, 0.9 * there))
+		_bars.draw_string(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 460, 19, Color(_toasts[i]["ink"], there))
+	for one: Dictionary in _arena.signs():
+		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else Vector2(_bars.size.x * 0.5, 0)
+		var held: Vector2 = spot.clamp(Vector2(60, 70), _bars.size - Vector2(60, 90))
+		_seal(held, one["seal"], one["ink"])
+		_words(held + Vector2(0, 38), one["text"], 17)
 
 
 ## Shows how far a fallen hero has been helped up.

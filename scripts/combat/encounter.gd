@@ -8,6 +8,7 @@ const TURNS: int = 2  ## how many fodder attack at once against one hero
 var foes: Array[Foe] = []
 var waves: int = 0
 var players: int = 1
+var tier: int = 1  ## harder dungeons let more strike at once, and sooner
 var _breath: float = 0.0
 
 
@@ -63,7 +64,7 @@ func let_in(tide: int) -> void:
 
 ## `nearest` finds the hero that an enemy goes for.
 func think(delta: float, nearest: Callable) -> void:
-	var left: int = TURNS + players - 1
+	var left: int = TURNS + players - 1 + int(tier >= 2) + int(tier >= 4)
 	var asking: Array[Foe] = []
 	for foe: Foe in foes:
 		if not foe.alive():
@@ -80,4 +81,5 @@ func think(delta: float, nearest: Callable) -> void:
 			left -= foe.mind.cost()
 	for foe: Foe in foes:
 		if foe.alive():
+			foe.mind.haste = 1.0 - 0.07 * (tier - 1)
 			foe.mind.think(delta, nearest.call(foe))

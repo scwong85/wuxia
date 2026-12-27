@@ -132,6 +132,15 @@ func wall(half: Vector2, top: float) -> void:
 	box(Vector3(-half.x, top - 0.12, -half.y * 0.6), Vector3(half.x, top, half.y * 0.6), TILE, 1.0)
 
 
+## Two posts and a small roof over the way on.
+func gate() -> void:
+	for x: float in [-1.25, 1.25]:
+		box(Vector3(x - 0.13, 0, -0.13), Vector3(x + 0.13, 2.7, 0.13), RED, 1.1)
+		box(Vector3(x - 0.2, 0, -0.2), Vector3(x + 0.2, 0.3, 0.2), STONE, 0.9)
+	box(Vector3(-1.6, 2.3, -0.09), Vector3(1.6, 2.5, 0.09), RED, 1.0)
+	roof(Vector2(1.9, 0.6), 2.75, 3.2)
+
+
 func deck(half: Vector2, top: float, base: float) -> void:
 	var planks: int = maxi(roundi(half.x * 2.0 / 0.5), 2)
 	for i: int in planks:

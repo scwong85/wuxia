@@ -1,0 +1,551 @@
+class_name Journey
+extends Stage
+## The game itself: a village as home, and runs through chains of rooms. Its plan is {} at home, and on the road
+## {dungeon, seed, tier, players, past: [room, room, ...]}. Everybody keeps their own hero and finds their own things.
+##
+## For tests: auto=1 plays a new hero of school=qingyan through dungeon=bamboo with seed=7 and tier=1, and prints RUN_RESULT.
+
+const HOME: String = "village"
+const CLEARED: int = 90  ## the tide once a room is done
+const DOOR_REACH: float = 1.5
+
+var record: HeroRecord
+var slot: int = 0  ## of the save; 0 is not saved
+var fight: Encounter
+var ledger: Ledger
+var title: TitlePanel
+var choice: ChoicePanel
+var doors: Array[Dictionary] = []  ## what lies behind them, once the room is done
+var chances: int = 1  ## times that a lone hero gets up again
+var spent: float = 0.0
+var _banner: BannerPanel
+var _at_door: float = 0.0
+var _offers: Array[Callable] = []  ## finds still to be shown
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _log: Array[String] = []
+
+
+func _furnish() -> void:
+	set_place(StyleData.place(HOME))
+	hero.position = start_place()
+	hero.rises = false
+	hero.visible = false
+	Events.hit_landed.connect(_on_hit)
+	Events.felled.connect(_on_felled)
+
+
+func _begin_play(options: Dictionary[String, String]) -> void:
+	bot.skill = float(options.get("skill", "0.8"))
+	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), Ledger.new(self), TitlePanel.new()]:
+		hud.add_child(panel)
+		if panel is BannerPanel:
+			_banner = panel
+		elif panel is ChoicePanel:
+			choice = panel
+		elif panel is Ledger:
+			ledger = panel
+		else:
+			title = panel
+	title.chosen.connect(_on_chosen)
+	camera.jump_to(start_at)
+	if auto_play:
+		var made: HeroRecord = HeroRecord.begin("Bot", 0, options.get("school", "qingyan"))
+		made.xp = float(options.get("xp", "0"))
+		_on_chosen(0, made)
+		if options.get("room", "") == "":
+			set_out(options.get("dungeon", "bamboo"), int(options.get("tier", "1")), int(options.get("seed", "7")))
+	else:
+		title.show_heroes()
+	# For pictures: page=new, arts, gear, schools, way or save.
+	if options.get("page", "") == "new":
+		title._make(1)
+		title.visible = true
+	elif Ledger.TABS.has(options.get("page", "")):
+		for i: int in 5:
+			record.take(Loot.roll(_rng, 3, 0.4))
+		record.pages["gudeng"] = 2
+		ledger.open(options["page"])
+
+
+func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
+	slot = place_of_save
+	record = chosen
+	Party.look = record.look
+	if slot > 0:
+		Settings.keep("name", record.name)
+	hero.wear(LOOKS[record.look % LOOKS.size()])
+	hero.visible = true
+	wear_record()
+	hero.rise()
+	hero.qi = Fighter.QI
+	if place == 0 and shared.keeps():
+		shared.travel({})
+
+
+## The hero in the fight becomes what the record says.
+func wear_record() -> void:
+	hero.known.clear()
+	for id: String in record.styles:
+		hero.known[id] = record.forms_known(id)
+	if Array(record.hands) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
+		hero.take_up(record.hands)
+	hero.learn(record.build(), record.life())
+	present()
+
+
+func save() -> void:
+	if slot > 0:
+		Saves.store(slot, record)
+
+
+func leave_hero() -> void:
+	save()
+	record = null
+	hero.visible = false
+	title.show_heroes()
+
+
+# --- Where the party is
+
+func in_run() -> bool:
+	return plan.has("dungeon")
+
+
+func may_change() -> bool:
+	return not in_run() or tide >= CLEARED or tide < 0
+
+
+func set_out(dungeon: String, tier: int, run_seed: int = randi() % 1000000) -> void:
+	shared.travel({"dungeon": dungeon, "seed": run_seed, "tier": tier, "players": maxi(Party.members.size(), 1), "past": [RunPlan.first(run_seed, StyleData.dungeons()[dungeon])]})
+
+
+func go_home() -> void:
+	shared.travel({})
+
+
+## A plan from another game must make sense before anything is built from it.
+static func makes_sense(about: Dictionary) -> bool:
+	if about.is_empty():
+		return true
+	if not about.get("dungeon") is String or not StyleData.dungeons().has(about["dungeon"]) or not about.get("seed") is int or not about.get("tier") is int \
+			or not about.get("players") is int or not about.get("past") is Array or about["past"].is_empty() or about["past"].size() > 20:
+		return false
+	return about["past"].all(func(room: Variant) -> bool:
+		return _is_room(room))
+
+
+static func _is_room(one: Variant) -> bool:
+	if not one is Dictionary or not one.get("room") is String:
+		return false
+	return RunPlan.KINDS.has(one.get("kind")) and RunPlan.REWARDS.has(one.get("reward")) and one["room"].is_valid_identifier() and FileAccess.file_exists("res://data/places/%s.json" % one["room"])
+
+
+func room() -> Dictionary:
+	return plan["past"][-1]
+
+
+func dungeon() -> Dictionary:
+	return StyleData.dungeons()[plan["dungeon"]]
+
+
+func go(new_place: int, new_plan: Dictionary) -> void:
+	if not makes_sense(new_plan):
+		return
+	if choice != null:
+		_finish_offers()
+	var was_out: bool = in_run()
+	super(new_place, new_plan)
+	clear_foes()
+	tide = 0
+	fight = null
+	doors.clear()
+	_at_door = 0.0
+	if _banner != null:
+		_banner.hide()
+	if ledger != null:
+		ledger.close()
+	if not in_run():
+		set_place(StyleData.place(HOME))
+		_arrive(1.0)
+		if record != null:
+			save()
+		return
+	if not was_out or plan["past"].size() == 1:
+		chances = 1
+		spent = 0.0
+		if record != null:
+			record.count += 1
+	var step: int = plan["past"].size() - 1
+	var tier: int = clampi(plan["tier"], 1, 5)
+	set_place(StyleData.place(room()["room"]))
+	var spots: PackedVector3Array = []
+	for one: Array in StyleData.place(room()["room"]).get("spots", []):
+		spots.append(Vector3(one[0], one[2] if one.size() > 2 else 0.0, one[1]))
+	fight = Encounter.plan(RunPlan.waves(plan["seed"], step, dungeon(), room()["kind"], tier), hash([plan["seed"], step]), clampi(plan["players"], 1, Party.PLAYERS),
+			[0, 1, 3, 6, 9][tier - 1], start_at, spots)
+	fight.tier = tier
+	put_foes(fight.foes)
+	_arrive(1.0 if step == 0 else 0.0)
+	var about: Dictionary = StyleData.place(room()["room"])
+	hud.announce(about["name"], about["english"])
+
+
+func _arrive(share: float) -> void:
+	hero.position = start_place()
+	hero.push = Vector3.ZERO
+	var left: float = hero.health / hero.most_health
+	hero.rise(maxf(share, maxf(left, 0.3)))
+
+
+func _has_goal() -> bool:
+	return room()["kind"] in ["crossing", "treasure", "rest"]
+
+
+func goal() -> Vector3:
+	var there: Array = StyleData.place(room()["room"])["goal"]
+	return Fighter.land.footing(Vector2(there[0], there[1]), 0.8)
+
+
+func door_spot(index: int) -> Vector3:
+	var list: Array = StyleData.place(room()["room"])["doors"]
+	# A single door stands behind the gate that is there.
+	return Fighter.land.footing(Terrain.pair(list[index]), 0.0)
+
+
+func set_tide(level: int) -> void:
+	if level == tide:
+		return
+	super(level)
+	if not in_run() or fight == null:
+		return
+	if level > 0:
+		fight.let_in(mini(level, fight.waves))
+	if level >= CLEARED:
+		_cleared()
+	elif level < 0:
+		_lost()
+
+
+func _move_foes(delta: float) -> void:
+	if auto_play and in_run():
+		_lead_the_bot()
+	if in_run() and fight != null:
+		if tide < CLEARED and tide >= 0:
+			spent += delta
+		if shared.keeps():
+			_keep(delta)
+	for foe: Foe in foes:
+		foe.advance(delta, now, camera.basis.z)
+
+
+## What only the keeper decides: waves, the end of a room and the way on.
+func _keep(delta: float) -> void:
+	fight.think(delta, nearest)
+	if tide in range(0, CLEARED):
+		if _has_goal():
+			if tide == 0:
+				set_tide(1)
+			elif _anybody_near(goal(), 1.9):
+				set_tide(CLEARED)
+		else:
+			var next: int = fight.watch(delta, tide)
+			set_tide(next if next <= fight.waves else CLEARED)
+	elif tide >= CLEARED and not choice.open():
+		for i: int in doors.size():
+			if _anybody_near(door_spot(i), DOOR_REACH):
+				_at_door += delta
+				if _at_door > 0.35:
+					var next: Dictionary = plan.duplicate(true)
+					next["past"].append(doors[i])
+					next["players"] = maxi(Party.members.size(), 1)
+					shared.travel(next)
+				return
+		_at_door = 0.0
+	if not Party.together() and tide >= 0 and not hero.alive() and hero.state_ms > 1500.0:
+		if chances > 0:
+			chances -= 1
+			hero.rise(0.5)
+			hud.announce("一息尚存", "You get up once more on this journey.")
+		else:
+			all_down()
+
+
+func _anybody_near(there: Vector3, reach: float) -> bool:
+	return everyone.any(func(who: Fighter) -> bool:
+		return not who is Foe and who.alive() and who.leap == null and who.position.distance_to(there) < reach)
+
+
+func all_down() -> void:
+	set_tide(-1)
+
+
+# --- After a room
+
+func _cleared() -> void:
+	for foe: Foe in foes:
+		if foe.alive() or foe.waiting:
+			foe.waiting = false
+			foe.fall()
+	if not hero.alive():
+		hero.rise(0.3)
+	hero.health = minf(hero.health + hero.most_health * 0.08, hero.most_health)
+	var kind: String = room()["kind"]
+	if kind == "boss":
+		_won()
+		return
+	doors = RunPlan.doors(plan["seed"], dungeon(), plan["past"])
+	if record == null:
+		return
+	record.earn_standing(HeroRecord.school_of(record.inner), 3)
+	_reward(room()["reward"], 0.3 if kind == "elite" else 0.0)
+	if kind == "treasure":
+		_reward("gear" if room()["reward"] == "page" else "page", 0.25)
+	save()
+	_next_offer()
+
+
+func _won() -> void:
+	if record != null:
+		var tier: int = plan["tier"]
+		record.runs[plan["dungeon"]] = maxi(record.runs.get(plan["dungeon"], 0), tier)
+		record.earn_standing(HeroRecord.school_of(record.inner), 20 + tier * 5)
+		record.silver += 40 * tier
+		_reward("gear", 0.55)
+		_reward("page", 0.0)
+	save()
+	_offers.append(func() -> void: _over(true))
+	_next_offer()
+
+
+func _lost() -> void:
+	save()
+	_over(false)
+
+
+func _over(won: bool) -> void:
+	_print_result(won)
+	var choices: Dictionary[String, Callable] = {}
+	if shared.keeps():
+		choices["Go home"] = go_home
+		choices["Set out again"] = func() -> void: set_out(plan["dungeon"], plan["tier"])
+	var line: String = "%s   ·   %d:%02d" % [dungeon()["name"], int(spent) / 60, int(spent) % 60]
+	if not won and not last_blow.is_empty():
+		line = "%s ended it. %s" % [last_blow["name"], "Crimson cannot be parried: dodge, or be elsewhere." if last_blow.get("unparryable", false) else "Amber can be parried: press as the ring closes."]
+	_banner.open("胜" if won else "败", line + "\nWhat you found and practised stays yours.", choices)
+
+
+func _reward(what: String, luck: float) -> void:
+	var tier: int = plan["tier"]
+	match what:
+		"silver":
+			var found: int = _rng.randi_range(25, 45) * tier
+			record.silver += found
+			hud.toast("+%d silver" % found)
+		"insight":
+			for id: String in Array(record.hands) + [record.inner]:
+				_practise(id, 24.0 + 6.0 * tier)
+			hud.toast("What you saw here sharpens every art you use.")
+		"standing":
+			record.earn_standing(HeroRecord.school_of(record.inner), 10 + 4 * tier)
+			hud.toast("贡献 +%d" % (10 + 4 * tier))
+		"rest":
+			_offers.append(_offer_rest)
+		"gear":
+			var items: Array[Dictionary] = []
+			for i: int in 2:
+				items.append(Loot.roll(_rng, tier, luck))
+			_offers.append(_offer_gear.bind(items))
+		"page":
+			_offers.append(_offer_pages.bind(_pages(), 2 if room()["kind"] == "boss" else 1))
+
+
+## Three arts whose pages lie here: one that the hero waits for, the others by chance.
+func _pages() -> Array[String]:
+	var own: Array[String] = []
+	own.assign(Array(record.hands) + [record.inner])
+	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
+	var made: Array[String] = [own[0]]
+	var others: Array[String] = []
+	others.assign(Array(StyleData.player_styles()) + StyleData.inners().keys() + dungeon()["pages"] + dungeon()["pages"])
+	while made.size() < 3:
+		var pick: String = others[_rng.randi() % others.size()]
+		if not made.has(pick):
+			made.append(pick)
+	return made
+
+
+func _next_offer() -> void:
+	if not _offers.is_empty() and not choice.open():
+		(_offers.pop_front() as Callable).call()
+
+
+## Whoever leaves before choosing takes the first of everything.
+func _finish_offers() -> void:
+	while choice.open() or not _offers.is_empty():
+		if choice.open():
+			choice.settle()
+		elif _offers.size() > 0:
+			var next: Callable = _offers.pop_front()
+			if next.get_method() in ["_offer_gear", "_offer_pages", "_offer_rest"]:
+				next.call()
+
+
+func _offer_gear(items: Array[Dictionary]) -> void:
+	var cards: Array[Dictionary] = []
+	for item: Dictionary in items:
+		var worn: Dictionary = record.worn.get(Loot.slot_of(item), {})
+		var lines: PackedStringArray = Loot.lines(item)
+		lines.append("now: " + (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else "nothing worn"))
+		cards.append({"title": "%s  %s" % [Loot.title(item), Loot.about(item)["english"]], "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
+			record.take(item)
+			_log.append(Loot.title(item))
+			_taken("%s goes into the bag. Press C to look." % Loot.title(item))})
+	choice.offer("Equipment", "One of these is yours.", cards)
+
+
+func _offer_pages(ids: Array[String], count: int) -> void:
+	var cards: Array[Dictionary] = []
+	for id: String in ids:
+		var line: String = "Opens the next 突破 of an art you know." if not record.art(id).is_empty() else "%d of %d pages to learn it yourself." % [record.pages.get(id, 0) + count, HeroRecord.PAGES_TO_LEARN]
+		cards.append({"title": Screen.art_name(id), "lines": PackedStringArray(["秘籍 page" + (" ×%d" % count if count > 1 else ""), line]), "take": func() -> void:
+			record.pages[id] = record.pages.get(id, 0) + count
+			_log.append(id + " page")
+			_taken("A page of %s" % Screen.art_name(id))})
+	choice.offer("秘籍", "One of these is yours.", cards)
+
+
+func _offer_rest() -> void:
+	choice.offer("茶亭", "There is time for one thing.", [
+		{"title": "Rest", "lines": PackedStringArray(["Health and 真气 return in full."]), "take": func() -> void:
+			hero.health = hero.most_health
+			hero.qi = Fighter.QI
+			_taken("Rested.")},
+		{"title": "Practise", "lines": PackedStringArray(["Every art you use gains practice."]), "take": func() -> void:
+			for id: String in Array(record.hands) + [record.inner]:
+				_practise(id, 35.0)
+			_taken("Practised until the tea was cold.")},
+	] as Array[Dictionary])
+
+
+func _taken(text: String) -> void:
+	hud.toast(text)
+	wear_record()
+	save()
+	_next_offer.call_deferred()
+
+
+# --- Growing
+
+func _on_hit(hit: Dictionary) -> void:
+	if record == null or hit["attacker"] != hero or not in_run() or hit["result"] in ["miss", "dodge", "parry"]:
+		return
+	var worth: float = {"fodder": 0.4, "elite": 0.6, "boss": 0.8}[(hit["target"] as Foe).rank()] * Mastery.HIT
+	_practise(hero.style()["id"], worth)
+	_practise(record.inner, worth * 0.8)
+
+
+func _on_felled(who: Fighter) -> void:
+	if record == null or not in_run() or not who is Foe or tide >= CLEARED:
+		return
+	var before: int = record.level()
+	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (int(plan["tier"]) - 1))
+	_practise(hero.style()["id"], Mastery.KILL * 0.5)
+	if record.level() > before:
+		hud.toast("Level %d" % record.level(), PaperTheme.SEAL)
+		wear_record()
+
+
+func _practise(id: String, gain: float) -> void:
+	match record.practise(id, gain):
+		"form":
+			var style: Dictionary = StyleData.load_style(id)
+			var place_of_it: int = record.forms_known(id)
+			hud.toast("%s: %s (%s)" % [style["name"], style["moves"][style["forms"][place_of_it - 1]]["name"], Settings.label("form_%d" % place_of_it)], PaperTheme.SEAL)
+			hero.known[id] = place_of_it
+		"tier":
+			hud.toast("%s: %s" % [Screen.art_name(id), Build.TIERS[record.tier(id)]], PaperTheme.SEAL)
+			hero.learn(record.build(), record.life())
+		"ripe":
+			hud.toast("%s needs a 突破 to go on. Press C." % Screen.art_name(id), PaperTheme.SEAL)
+
+
+# --- Screens
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	var pad: InputEventJoypadButton = event as InputEventJoypadButton
+	var opens: bool = key != null and key.pressed and not key.echo and key.physical_keycode in [KEY_C, KEY_ESCAPE] or pad != null and pad.pressed and pad.button_index == JOY_BUTTON_START
+	if opens and record != null:
+		if ledger.visible:
+			ledger.close()
+		elif not title.visible:
+			ledger.open("arts" if in_run() else "way")
+		return
+	if ledger != null and (ledger.visible or title.visible or choice.open()):
+		return
+	super(event)
+
+
+func _process(delta: float) -> void:
+	if ready_to_play and title != null:
+		var busy: bool = ledger.visible or title.visible
+		hud.covered = busy
+		hero.climbs = hero.climbs and not busy
+	super(delta)
+
+
+func signs() -> Array[Dictionary]:
+	var made: Array[Dictionary] = []
+	if not in_run():
+		return made
+	if tide >= CLEARED:
+		for i: int in doors.size():
+			made.append({"at": door_spot(i) + Vector3(0, 3.6, 0), "seal": RunPlan.REWARDS[doors[i]["reward"]] if doors[i]["kind"] != "boss" else "战", "ink": PaperTheme.SEAL,
+				"text": "%s: %s" % [RunPlan.KINDS[doors[i]["kind"]], RunPlan.HINTS[doors[i]["reward"]]] if doors[i]["kind"] != "boss" else "The duel"})
+	elif _has_goal() and tide >= 0:
+		made.append({"at": goal() + Vector3(0, 2.2, 0), "seal": RunPlan.REWARDS[room()["reward"]], "ink": Color(0.10, 0.36, 0.38), "text": "Get here"})
+	return made
+
+
+func status() -> String:
+	if not in_run():
+		return "溪边村" if record != null else ""
+	return "%s   ·   difficulty %d   ·   %d of %d" % [dungeon()["name"], plan["tier"], plan["past"].size(), int(dungeon()["rooms"]) + 1]
+
+
+func shows_tally() -> bool:
+	return false
+
+
+func fill_menu(to: FightHud, corner: Node) -> void:
+	to.button(corner, "Hero (C)", func() -> void:
+		if record != null and not title.visible:
+			ledger.open("arts" if in_run() else "way"))
+
+
+# --- The bot
+
+func _lead_the_bot() -> void:
+	bot.errand = Vector3.INF
+	if choice.open():
+		choice.pick(0)
+		if record != null and tide >= CLEARED:
+			for id: String in Array(record.hands) + [record.inner]:
+				for way: String in record.ways_to_break(id):
+					record.break_through(id, way)
+	elif tide >= CLEARED and not doors.is_empty():
+		bot.errand = door_spot(0 if doors.size() == 1 or plan["seed"] % 2 == 0 else 1)
+	elif tide >= 0 and tide < CLEARED and _has_goal():
+		bot.errand = goal()
+
+
+func _print_result(won: bool) -> void:
+	if not auto_play:
+		return
+	print("RUN_RESULT ", JSON.stringify({"won": won, "rooms": plan["past"].map(func(one: Dictionary) -> String: return "%s/%s" % [one["room"], one["reward"]]), "seconds": roundi(spent), "level": record.level(),
+		"silver": record.silver, "standing": record.standing(HeroRecord.school_of(record.inner)), "arts": record.styles.keys().map(func(id: String) -> String: return "%s %d %d" % [id, roundi(record.styles[id]["points"]), record.forms_known(id)]),
+		"inner": roundi(record.inners[record.inner]["points"]), "found": _log, "chances": chances}))
+
+
+func _result() -> Dictionary:
+	return {"home": not in_run(), "rooms": plan.get("past", []).size()}
