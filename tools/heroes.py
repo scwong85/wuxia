@@ -5,6 +5,7 @@ Usage: tools/heroes.py [repeats] [fight ...]
        tools/heroes.py inners [repeats] [fight]   every 内功 with the same sword; SOME=yangxi,jianxi for a few
        tools/heroes.py pairs [repeats] [fight]   every style with every 内功, 300 fights: some minutes
        tools/heroes.py builds [repeats] [fight]   the builds of tools/builds.json, ranked; SOME= as above
+       LEVEL=30 for another level, JOBS=2 for fewer at a time, OUT=file.json to keep the results
        tools/heroes.py insights [repeats] [fight]   every 顿悟 alone, and some that come together, with the same hero"""
 import json, os, re, subprocess, sys
 from collections import defaultdict
@@ -87,9 +88,9 @@ def compare(kind, repeats, fight):
         names = [""] + list(json.load(open(f"{ROOT}/data/neigong.json")))
         names = [n for n in names if n in os.environ["SOME"].split(",")] if "SOME" in os.environ else names
         HEROES = {n or "none": ("tingyu", "duanjiang", n, {"force": 0.2, "agility": 0.2, "breath": 0.3, "body": 0.3}) for n in names}
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(int(os.environ.get("JOBS", 4))) as pool:
         got, left = defaultdict(list), defaultdict(list)
-        for (hero, *_), r in pool.map(one, [(h, 20, fight, t) for h in HEROES for t in range(repeats)]):
+        for (hero, *_), r in pool.map(one, [(h, int(os.environ.get("LEVEL", 20)), fight, t) for h in HEROES for t in range(repeats)]):
             if r:
                 got[hero].append(r["seconds"] if r["won"] else None)
                 left[hero].append(r["health"])
@@ -109,7 +110,7 @@ def main():
     fights = sys.argv[2:] or list(FIGHTS)
     jobs = [(h, l, f, t) for f in fights for l in LEVELS for h in HEROES for t in range(repeats)]
     got = defaultdict(list)
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(int(os.environ.get("JOBS", 4))) as pool:
         for (hero, level, fight, _), result in pool.map(one, jobs):
             got[fight, level, hero].append(result)
     for fight in fights:

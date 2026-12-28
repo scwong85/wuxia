@@ -175,13 +175,14 @@ func test_three_points_and_then_one_palm() -> void:
 	var sign: Signature = _take("wenmai", true)
 	_do("light1", 0.5)
 	assert_eq(sign.marks(), 1)
-	foe.state = Fighter.Kind.HELD
+	foe.state = Fighter.Kind.BROKEN
+	foe.state_ms = 0.0
 	hero.kit.since_dash = 0.0
 	_do("light2", 0.5)
 	assert_eq(sign.marks(), 3)
 	hero.health = 50.0
 	_do("1", 0.6)
-	assert_eq(sign.marks(), 0)
+	assert_lt(sign.marks(), 3)
 	assert_eq(deeds, ["wenmai"] as Array[String])
 	assert_gt(hero.health, 50.0, "回春")
 

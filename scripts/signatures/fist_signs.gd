@@ -29,8 +29,7 @@ class Quake extends Signature:
 		did()
 		var at: Vector3 = (hit["target"] as Fighter).position
 		who.show_art("quake", at, hit["direction"], 1.3)
-		if chimes():  # 山鸣
-			around(at, 3.2, num("wave") * might(), {}, "air.shove", hit["target"])
+		around(at, 3.2 if chimes() else 2.6, num("wave") * might(), {}, "air.shove" if chimes() else WayArt.TOUCH, hit["target"])  # 山鸣
 
 	func marks() -> int:
 		return _count
@@ -58,7 +57,7 @@ class Lift extends Signature:
 		elif is_move(id, "hurl") and foe == _with:
 			_left = 0.0
 			var way: Vector3 = who.heading()
-			var others: Array[Fighter] = between(foe.position, foe.position + way * 5.0, 1.5)
+			var others: Array[Fighter] = between(foe.position, foe.position + way * 5.5, 2.0)
 			who.show_art("wave", foe.position, way, 1.8)
 			if others.size() > 2:
 				did()

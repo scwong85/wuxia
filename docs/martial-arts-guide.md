@@ -50,503 +50,1043 @@ Levels also raise numbers: at level 10 a style does 25% more damage and 18% more
 
 ## 2. Styles
 
-There are 13 styles that a hero can learn.
+There are 30 styles a hero can learn, five for each weapon. This part is written by `tools/guide.py` from the files in `data/`.
 
-| Style | Id | Weapon | School | 外功 grows with | 外功 / 内劲 | Against 甲 / 罡 | Strength factor | Character |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 听雨剑法 Listening to Rain | `tingyu` | 剑 Sword | 青檐阁 Green Eaves Pavilion | 身法 Agility | 50 / 50 | 92% / 92% | ×0.9 | Many small, quick hits. One long line of thrusts. |
-| 裁云剑法 Cloud Shears | `caiyun` | 剑 Sword | 青檐阁 Green Eaves Pavilion | 身法 Agility | 50 / 50 | 92% / 92% | ×1 | Wide arcs that sweep a crowd together. |
-| 孤灯剑法 Lone Lamp | `gudeng` | 剑 Sword | 无灯巷 Lampless Lane | 身法 Agility | 40 / 60 | 97% / 88% | ×1.42 | Waits for a blow, answers it, ends it in a few strokes. |
-| 断江刀法 River Cleaver | `duanjiang` | 刀 Sabre | 寒汀宫 Cold Isle Palace | 力道 Force | 90 / 10 | 74% / 110% | ×0.62 | Few, slow, huge cuts that reach far. |
-| 朔风刀法 North Wind | `beishuo` | 刀 Sabre | 北朔营 Northern Camp | 力道 Force | 90 / 10 | 74% / 110% | ×0.78 | Always forward, always turning. Never stops hitting. |
-| 撼岳拳 Mountain Shaker | `hanyue` | 拳脚 Fists | 镇岳门 Mountain Gate | 力道 Force | 80 / 20 | 79% / 106% | ×0.78 | Very short reach, much posture damage. |
-| 踏浪腿 Wave Treader | `talang` | 拳脚 Fists | 寒汀宫 Cold Isle Palace | 力道 Force | 60 / 40 | 88% / 97% | ×1.1 | Kicks enemies into the air and hits them there. |
-| 破阵枪法 Line Breaker | `pozhen` | 长兵器 Long weapon | 北朔营 Northern Camp | 力道 Force | 80 / 20 | 79% / 106% | ×1.03 | Long thrusts through a whole row. |
-| 扫叶棍法 Leaf Sweeper | `saoye` | 长兵器 Long weapon | 镇岳门 Mountain Gate | 力道 Force | 80 / 20 | 79% / 106% | ×0.85 | Wide sweeps that place the crowd. Ends in ink dragons. |
-| 藏锋匕法 Hidden Edge | `cangfeng` | 短兵器 Short weapon | 无灯巷 Lampless Lane | 身法 Agility | 80 / 20 | 79% / 106% | ×1.12 | Very quick, very short. Gets behind, leaves wounds. |
-| 听松扇法 Listening Pines | `tingsong` | 短兵器 Short weapon | 青檐阁 Green Eaves Pavilion | 身法 Agility | 50 / 50 | 92% / 92% | ×1.25 | Fan as a shield, then holds one enemy and shuts the fan on them. |
-| 流萤飞刀 Firefly Knives | `liuying` | 暗器 Hidden weapon | 无灯巷 Lampless Lane | 身法 Agility | 60 / 40 | 88% / 97% | ×1.4 | Throws knives that fly through and come back. |
-| 牵丝针 Thread Needle | `qiansi` | 暗器 Hidden weapon | 寒汀宫 Cold Isle Palace | 身法 Agility | 30 / 70 | 101% / 84% | ×1.6 | Ties enemies up from afar, then pulls the threads. |
+Every style has a **signature**, one small rule of its own that works from the first level, and one 内功 it is in accord with (**相合**): with that 内功 active the signature does more.
 
-- **外功 / 内劲**: how much of each blow is outer and inner force. The 内劲 part always grows with 内息.
-- **Against 甲 / 罡**: how much damage is left against such an enemy.
-- **Strength factor** (`might` in the file): one number that multiplies all damage and posture damage of the style. It evens the styles out. A computer player fought with every style, and slow winners got a higher factor. So a high factor does not mean a strong style. It means that the moves alone are weak, or hard to land. For a new style start at 1 and measure with `tools/heroes.py styles`.
-
-**The same styles in numbers.** One enemy without a ward, first level, no 内功, attributes or equipment.
-
-| Style | 攻: three blows take | 攻: damage a second | 攻: posture a second | 攻: reach | 强 waits | 绝 waits | 变招 for |
+| Style | Id | Weapon | Learned | 外功 / 内劲 | Factor | Signature | 相合 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 听雨剑法 | 0.67 s | 62 | 34 | 2.7 m | 7 s | 45 s | 强 · 攻 · 绝 |
-| 裁云剑法 | 0.92 s | 50 | 33 | 2.7 m | 8 s | 50 s | 强 · answer/攻 · 绝 |
-| 孤灯剑法 | 0.77 s | 96 | 59 | 2.9 m | 7 s | 50 s | 强 · answer · 绝 |
-| 断江刀法 | 0.99 s | 43 | 33 | 2.7 m | 8 s | 55 s | 强 · 攻 · 绝 |
-| 朔风刀法 | 0.82 s | 62 | 43 | 2.3 m | 7 s | 50 s | 强 · 攻 · 绝 |
-| 撼岳拳 | 0.58 s | 65 | 55 | 1.6 m | 7 s | 50 s | 强 · 攻/answer · 绝 |
-| 踏浪腿 | 0.63 s | 89 | 59 | 2.2 m | 7 s | 50 s | 强 · 攻 · 绝 |
-| 破阵枪法 | 0.84 s | 71 | 46 | 3.7 m | 8 s | 50 s | 强 · 攻/answer · 绝 |
-| 扫叶棍法 | 0.82 s | 58 | 45 | 3 m | 8 s | 55 s | 强 · 攻 · 绝 |
-| 藏锋匕法 | 0.6 s | 101 | 63 | 1.8 m | 6 s | 45 s | 强 · answer/攻 · 绝 |
-| 听松扇法 | 0.58 s | 94 | 64 | 2.2 m | 7 s | 50 s | 强 · answer · 绝 |
-| 流萤飞刀 | 0.57 s | 78 | 39 | 8.5 m | 7 s | 50 s | 强 · 攻 · 绝 |
-| 牵丝针 | 0.56 s | 80 | 43 | 8.5 m | 8 s | 55 s | 强 · answer/攻 · 绝 |
+| 听雨剑法 Listening to Rain | `tingyu` | 剑 | 青檐阁 | 50 / 50 | ×0.9 | 雨势 Rainfall | 流岚诀: 双雨 Double Rain |
+| 裁云剑法 Cloud Shears | `caiyun` | 剑 | 青檐阁 | 50 / 50 | ×1 | 云势 Gathering Clouds | 沉疴诀: 瘴云 Sick Clouds |
+| 孤灯剑法 Lone Lamp | `gudeng` | 剑 | found | 40 / 60 | ×1.42 | 守 Keeping Still | 见隙诀: 一念 One Thought |
+| 行草剑法 Running Script | `xingcao` | 剑 | found | 30 / 70 | ×1 | 笔画 Strokes | 养息诀: 静写 Quiet Writing |
+| 离手剑 Unhanded Sword | `lishou` | 剑 | found | 40 / 60 | ×1.12 | 离手 Unhanded | 归墟诀: 剑冢 Sword Grave |
+| 断江刀法 River Cleaver | `duanjiang` | 刀 | 寒汀宫 | 90 / 10 | ×0.62 | 截流 Cut the Stream | 寒潭心法: 冰河 Frozen River |
+| 薄冰刀法 Thin Ice | `baobing` | 刀 | 寒汀宫 | 60 / 40 | ×0.8 | 薄冰 Thin Ice | 赤曜诀: 冰火 Ice and Fire |
+| 朔风刀法 North Wind | `beishuo` | 刀 | found | 90 / 10 | ×0.78 | 不停 Without Rest | 饮锋诀: 血风 Red Wind |
+| 退潮刀法 Ebb Tide | `tuichao` | 刀 | found | 70 / 30 | ×0.8 | 潮 The Tide | 归墟诀: 吞潮 Swallowing Tide |
+| 孤注刀法 All on One Cut | `guzhu` | 刀 | found | 80 / 20 | ×0.7 | 孤注 The Stake | 回镜功: 同归 Together |
+| 撼岳拳 Mountain Shaker | `hanyue` | 拳脚 | 镇岳门 | 80 / 20 | ×0.78 | 震 The Fourth Blow | 磐岳功: 山鸣 The Mountain Answers |
+| 抱石手 Stone Bearer | `baoshi` | 拳脚 | 镇岳门 | 70 / 30 | ×1 | 抱 In Your Arms | 沉疴诀: 掷病 Hurled Sickness |
+| 踏浪腿 Wave Treader | `talang` | 拳脚 | found | 60 / 40 | ×1.1 | 浪 Keep Them Up | 流岚诀: 御风 Riding the Wind |
+| 问脉手 Pulse Seeker | `wenmai` | 拳脚 | found | 20 / 80 | ×1 | 穴 Three Points | 养息诀: 回春 Spring Returns |
+| 扶醉拳 Leaning Drunkard | `fuzui` | 拳脚 | found | 70 / 30 | ×1 | 杯 Cups | 回镜功: 借力 Borrowed Force |
+| 破阵枪法 Line Breaker | `pozhen` | 长兵器 | 北朔营 | 80 / 20 | ×1.03 | 阵 In a Row | 赤曜诀: 火阵 Line of Fire |
+| 铁闩枪法 Barred Gate | `tieshuan` | 长兵器 | 北朔营 | 80 / 20 | ×1 | 闩 The Bar | 磐岳功: 山门 Mountain Gate |
+| 扫叶棍法 Leaf Sweeper | `saoye` | 长兵器 | found | 80 / 20 | ×0.85 | 落叶 Falling Leaves | 回镜功: 风回叶 The Wind Turns |
+| 坠星枪法 Falling Star | `zhuixing` | 长兵器 | found | 70 / 30 | ×1 | 坠 Falling | 寒潭心法: 霜坠 Falling Frost |
+| 立旗枪法 Standing Banner | `liqi` | 长兵器 | found | 60 / 40 | ×1 | 旗 The Banner | 饮锋诀: 血旗 Red Banner |
+| 藏锋匕法 Hidden Edge | `cangfeng` | 短兵器 | 无灯巷 | 80 / 20 | ×1.12 | 背 Behind Them | 归墟诀: 噬影 Swallowed by the Shadow |
+| 留影匕法 Left-Behind Shadow | `liuyingbi` | 短兵器 | 无灯巷 | 50 / 50 | ×1 | 影 The Shadow | 流岚诀: 双影 Two Shadows |
+| 听松扇法 Listening Pines | `tingsong` | 短兵器 | found | 50 / 50 | ×1.25 | 开合 Open and Shut | 寒潭心法: 雪压松 Snow on the Pines |
+| 并蒂刺 Twin Stems | `bingdi` | 短兵器 | found | 80 / 20 | ×1 | 拍 The Beat | 见隙诀: 同心 One Heart |
+| 系舟钩 Mooring Hook | `xizhou` | 短兵器 | found | 60 / 40 | ×1 | 系 The Rope | 饮锋诀: 渡血 Ferry of Blood |
+| 流萤飞刀 Firefly Knives | `liuying` | 暗器 | found | 60 / 40 | ×1.4 | 回 Caught Knives | 赤曜诀: 流火 Flowing Fire |
+| 牵丝针 Thread Needle | `qiansi` | 暗器 | found | 30 / 70 | ×1.6 | 丝 On One Thread | 沉疴诀: 病丝 Sick Thread |
+| 归雁弓 Homing Goose Bow | `guiyan` | 暗器 | found | 70 / 30 | ×1.1 | 远 Distance | 见隙诀: 一隙 A Single Gap |
+| 落子手 Placed Stones | `luozi` | 暗器 | found | 40 / 60 | ×1.15 | 围 Surrounded | 磐岳功: 镇盘 Weight of the Board |
+| 夜雾砂 Night Mist Powder | `yewu` | 暗器 | found | 50 / 50 | ×1.4 | 雾 The Cloud | 养息诀: 吐纳 Breathing the Mist |
 
-For 流萤飞刀 and 牵丝针 this counts one missile of each throw. Reach leaves out the step forward that most blows make.
-
-**How to read the sections below**
-
-- **Damage** and **posture** are for one enemy that is touched by every hit, with the strength factor counted in, at the first level. An ordinary enemy has 40 to 74 health and 40 to 64 posture (part 4).
-- **Free after** is the time until the next attack can start.
-- **heavy** hits throw enemies back, end a hold, and let some 内功 and milestones act.
-- Shapes are measured from the hero.
+- **外功 / 内劲**: how much of each blow is outer and inner force. 甲 holds the outer part off, 罡 the inner part.
+- **Factor** (`might`): multiplies all damage and posture damage of the style. It evens the styles out and says nothing about how strong a style is.
+- **Damage** and **posture** below are for one enemy touched by every hit at the first level, with the factor. An ordinary enemy has 40 to 74 health and 40 to 64 posture.
+- **Free after** is the time until the next attack can start. **Changed** moves are played while the signature asks for them.
 
 ### 听雨剑法 Listening to Rain (`tingyu`)
 
-剑 Sword · 青檐阁 Green Eaves Pavilion · grows with 身法 Agility and 内息 · 强 every 7 s, 绝 every 45 s
+剑 Sword · taught by 青檐阁 Green Eaves Pavilion (first) · grows with agility and breath · 强 every 7 s, 绝 every 45 s
 
-强 is quick thrusts ahead, then a spin through the crowd, then one heavy falling cut. Quick to break off, so it is safe to learn. Many hits suit every effect that counts hits.
+Fast and precise: many small hits and long thrusts.
 
-**强 grows:** level 1: 疏雨敲竹; level 7: 疏雨敲竹 → 骤雨打荷; level 10: 疏雨敲竹 → 骤雨打荷 → 檐前初滴
+- **Signature 雨势 Rainfall:** Blows without a pause come quicker and quicker, up to five drops. *Its deed for a 突破 without a teacher: Bring the rain to its fullest 30 times.* (then 120, then 300)
+- **相合 with 流岚诀 Drifting Mist: 双雨 Double Rain.** At its fullest, every third blow falls once more on everybody near, and the rain lasts longer.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 起手 Opening | 13 | 6 | arc in front, 2.3 m, 150° | 0.23 s | – |
 | 攻 2 | 回锋 Returning Edge | 13 | 6 | arc in front, 2.3 m, 150° | 0.21 s | – |
-| 攻 3 | 点水 Touch the Water | 16 | 10 | narrow, 2.7 m ahead, 0.9 m wide | 0.23 s | – |
-| 攻 4 (level 7) | 滴石 Dripping Stone | 22 | 14 | circle of 1.1 m, set 1.5 m ahead | 0.29 s | heavy |
-| 强 | 疏雨敲竹 Rain on Bamboo | 40 in 3 hits | 23 | narrow, 2.8 m ahead, 1.1 m wide | 0.38 s | – |
-| 强 (level 7) | 骤雨打荷 Rain on Lotus | 67 in 6 hits | 41 | all around, 2.4 m | 0.7 s | last hit heavy, 1.6 m forward |
-| 强 (level 10) | 檐前初滴 First Drop from the Eaves | 25 | 22 | circle of 1.1 m, set 1.5 m ahead | 0.29 s | heavy |
-| 强 after a dash (level 4) | 斜风入帘 Wind through the Curtain | 22 | 9 | narrow, 3.2 m ahead, 1 m wide | 0.24 s | passes through enemies, 2.8 m forward |
-| answer | 听雨还剑 Rain Returns the Sword | 23 | 23 | narrow, 2.8 m ahead, 1.2 m wide | 0.2 s | heavy |
-| answer (level 10) | 听雨还剑 Rain Returns the Sword | 40 | 31 | narrow, 2.8 m ahead, 1.2 m wide | 0.2 s | heavy, passes through enemies |
+| 攻 3 | 点水 Touch the Water | 16 | 10 | narrow line, 2.7 m, 0.9 m wide | 0.23 s | – |
+| 攻 4 (level 7) | 滴石 Dripping Stone | 22 | 14 | circle of 1.1 m, 1.5 m ahead | 0.29 s | heavy |
+| 强 | 疏雨敲竹 Rain on Bamboo | 40 in 3 hits | 23 | narrow line, 2.8 m, 1.1 m wide | 0.38 s | – |
+| 强 (level 7) | 骤雨打荷 Rain on Lotus | 67 in 6 hits | 41 | circle of 2.4 m | 0.7 s | last hit heavy, 1.6 m forward |
+| 强 (level 10) | 檐前初滴 First Drop from the Eaves | 25 | 22 | circle of 1.1 m, 1.5 m ahead | 0.29 s | heavy |
+| 强 after a dash (level 4) | 斜风入帘 Wind through the Curtain | 22 | 9 | narrow line, 3.2 m, 1 m wide | 0.24 s | 2.8 m forward, passes through enemies |
+| answer | 听雨还剑 Rain Returns the Sword | 23 | 23 | narrow line, 2.8 m, 1.2 m wide | 0.2 s | heavy |
+| answer (level 10) | 听雨还剑 Rain Returns the Sword | 40 | 31 | narrow line, 2.8 m, 1.2 m wide | 0.2 s | heavy, passes through enemies |
 | 绝 | 雨歇天青 Clear Sky after Rain | 72 | 50 | arc in front, 5 m, 220° | 0.9 s | heavy |
 | 绝 (level 4) | 雨歇天青 Clear Sky after Rain | 79 | 50 | arc in front, 6.5 m, 270° | 0.9 s | heavy |
-| 绝 (level 7) | 满城风雨 Storm over the City | 137 in 5 hits | 76 | all around, 10 m | 1.5 s | last hit heavy, small hits do not stop you |
-| 绝 (level 10) | 满城风雨 Storm over the City | 182 in 8 hits | 105 | all around, 10 m | 1.5 s | last hit heavy, small hits do not stop you |
-| finisher | 一滴 One Drop | 90 | 0 | narrow, 3 m ahead, 1.2 m wide | 0.52 s | heavy, 1.8 m forward |
+| 绝 (level 7) | 满城风雨 Storm over the City | 137 in 5 hits | 76 | circle of 10 m | 1.5 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 满城风雨 Storm over the City | 182 in 8 hits | 105 | circle of 10 m | 1.5 s | last hit heavy, small hits do not stop you |
+| finisher | 一滴 One Drop | 90 | 0 | narrow line, 3 m, 1.2 m wide | 0.52 s | heavy, 1.8 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **密雨 Dense Rain** (强). After the thrusts of 强, five quick drops drum on the same enemy. *5 more touches of 12%.* | **斜雨 Slanting Rain** (强). 强 becomes a wide curtain of rain: it reaches further, hits all in front and passes on to those beside them. *damage ×0.8; reach ×1.25; width ×1.8; 15% to others within 2 m of the target.* |
-| Level 7 | **滴水穿石 Water Wears Stone** (攻). Every blow of 攻 at the same enemy is stronger than the last. *+9% for each hit in a row, up to +45%.* | **连雨 Lasting Rain** (攻). The fourth blow of 攻 sweeps all around you. *only the fourth blow; damage ×1.25; reach ×1.7; hits all around.* |
-| Level 10 | **倾盆 Downpour** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **满城 All Over Town** (绝). After 绝 the rain follows you for three seconds. *field of 5 m for 3 s, 39% every 0.5 s, follows you.* |
+| Level 4 | **密雨 Dense Rain** (强). After the thrusts of 强, five quick drops drum on the same enemy. | **斜雨 Slanting Rain** (强). 强 becomes a wide curtain of rain: it reaches further, hits all in front and passes on to those beside them. |
+| Level 7 | **滴水穿石 Water Wears Stone** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **连雨 Lasting Rain** (攻). The fourth blow of 攻 sweeps all around you. |
+| Level 10 | **倾盆 Downpour** (绝). 绝 seeks the strongest enemy. | **满城 All Over Town** (绝). After 绝 the rain follows you for three seconds. |
 
 ### 裁云剑法 Cloud Shears (`caiyun`)
 
-剑 Sword · 青檐阁 Green Eaves Pavilion · grows with 身法 Agility and 内息 · 强 every 8 s, 绝 every 50 s
+剑 Sword · taught by 青檐阁 Green Eaves Pavilion (second) · grows with agility and breath · 强 every 8 s, 绝 every 50 s
 
-The second stage of 强 pulls the crowd in, and the third cuts it. Nearly every blow is an arc or a full circle, so aim matters little.
+Wide, flowing arcs that carry a whole crowd along.
 
-**强 grows:** level 1: 云开半山; level 7: 云开半山 → 卷云归岫; level 10: 云开半山 → 卷云归岫 → 叠云千重
+- **Signature 云势 Gathering Clouds:** Everybody whom an arc touches makes the next ones wider and stronger, up to five. *Its deed for a 突破 without a teacher: Gather five clouds 20 times.* (then 80, then 200)
+- **相合 with 沉疴诀 Slow Sickness: 瘴云 Sick Clouds.** From three clouds on, every blow passes poison to everybody around its target.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 推云 Push the Clouds | 13 | 8 | arc in front, 2.7 m, 200° | 0.27 s | – |
 | 攻 2 | 拂袖 Brush of the Sleeve | 13 | 8 | arc in front, 2.7 m, 200° | 0.27 s | – |
-| 攻 3 | 回云 Turning Cloud | 20 | 14 | all around, 2.7 m | 0.39 s | – |
+| 攻 3 | 回云 Turning Cloud | 20 | 14 | circle of 2.7 m | 0.39 s | – |
 | 攻 4 (level 7) | 余霞 Afterglow | 23 | 17 | arc in front, 3.6 m, 170° | 0.33 s | heavy |
 | 强 | 云开半山 Clouds Open | 44 in 2 hits | 38 | arc in front, 3 m, 130° | 0.48 s | last hit heavy |
-| 强 (level 7) | 卷云归岫 Clouds Go Home | 49 in 4 hits | 34 | all around, 3.6 m | 0.72 s | last hit heavy, pulls 1.3 m |
+| 强 (level 7) | 卷云归岫 Clouds Go Home | 49 in 4 hits | 34 | circle of 3.6 m | 0.72 s | last hit heavy, pulls 1.3 m |
 | 强 (level 10) | 叠云千重 A Thousand Layers | 68 in 5 hits | 52 | arc in front, 3.1 m, 210° | 0.76 s | last hit heavy, 2.6 m forward |
 | 强 after a dash (level 4) | 裁云一线 Cut the Cloud Line | 26 | 18 | arc in front, 3.6 m, 170° | 0.33 s | heavy, 2.2 m forward |
 | answer | 送客 See the Guest Out | 22 | 26 | arc in front, 2.9 m, 240° | 0.23 s | heavy |
-| answer (level 10) | 送客 See the Guest Out | 33 | 35 | arc in front, 3.62 m, 240° | 0.23 s | heavy |
-| 绝 | 云散月明 Clear Moon | 84 in 2 hits | 60 | all around, 5.2 m | 0.98 s | last hit heavy |
-| 绝 (level 4) | 云散月明 Clear Moon | 87 in 2 hits | 60 | all around, 6.5 m | 0.98 s | last hit heavy |
-| 绝 (level 7) | 云海倾月 Moon over a Sea of Clouds | 109 in 4 hits | 69 | all around, 7.28 m | 1.25 s | last hit heavy, small hits do not stop you |
-| 绝 (level 10) | 云海倾月 Moon over a Sea of Clouds | 130 in 5 hits | 78 | all around, 8.32 m | 1.35 s | last hit heavy, small hits do not stop you |
+| answer (level 10) | 送客 See the Guest Out | 33 | 35 | arc in front, 3.6 m, 240° | 0.23 s | heavy |
+| 绝 | 云散月明 Clear Moon | 84 in 2 hits | 60 | circle of 5.2 m | 0.98 s | last hit heavy |
+| 绝 (level 4) | 云散月明 Clear Moon | 87 in 2 hits | 60 | circle of 6.5 m | 0.98 s | last hit heavy |
+| 绝 (level 7) | 云海倾月 Moon over a Sea of Clouds | 109 in 4 hits | 69 | circle of 7.3 m | 1.25 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 云海倾月 Moon over a Sea of Clouds | 130 in 5 hits | 78 | circle of 8.3 m | 1.35 s | last hit heavy, small hits do not stop you |
 | finisher | 月落 Moonset | 100 | 0 | arc in front, 3.4 m, 120° | 0.56 s | heavy, 1.8 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **断云 Parted Cloud** (强). 强 cuts the same enemy once more. *1 more touch of 50%.* | **层云 Banked Clouds** (强). 强 is wider and carries the crowd towards you. *reach ×1.25; pulls 0.8 m.* |
-| Level 7 | **云手 Cloud Hands** (answer). The answer holds its target and takes more posture. *posture damage ×1.4; holds 0.7 s.* | **流云 Drifting Cloud** (攻). Blows of 攻 pass on to those beside the target. *25% to others within 2.2 m of the target.* |
-| Level 10 | **坠月 Falling Moon** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **云海 Sea of Clouds** (绝). After 绝 the clouds go on drawing enemies in. *pulls 0.7 m; field of 5.5 m for 3 s, 24% every 0.5 s, follows you.* |
+| Level 4 | **断云 Parted Cloud** (强). 强 cuts the same enemy once more. | **层云 Banked Clouds** (强). 强 is wider and carries the crowd towards you. |
+| Level 7 | **云手 Cloud Hands** (answer). The answer holds its target and takes more posture. | **流云 Drifting Cloud** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **坠月 Falling Moon** (绝). 绝 seeks the strongest enemy. | **云海 Sea of Clouds** (绝). After 绝 the clouds go on drawing enemies in. |
 
 ### 孤灯剑法 Lone Lamp (`gudeng`)
 
-剑 Sword · 无灯巷 Lampless Lane · grows with 身法 Agility and 内息 · 强 every 7 s, 绝 every 50 s
+剑 Sword · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
 
-强 begins with a guard. If a blow comes in the first half second, 灯焰 answers it and replaces the rest of 强. If none comes, the other stages follow. 绝 waits in the same way: a blow during the dark brings 天明 at once.
+Waits, answers a blow, and ends it in a few strokes.
 
-**强 grows:** level 1: 挑灯 → 剪烛; level 7: 挑灯 → 剪烛 → 灯花落; level 10: 挑灯 → 剪烛 → 掩火 → 灯花落
+- **Signature 守 Keeping Still:** Standing still for a second makes the next blow far stronger. Guards count. *Its deed for a 突破 without a teacher: Strike 15 times out of full stillness.* (then 60, then 160)
+- **相合 with 见隙诀 Seeing the Gap: 一念 One Thought.** Stillness comes sooner, and the blow out of full stillness is 会心 for certain.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 起灯 Raise the Lamp | 21 | 13 | arc in front, 2.4 m, 130° | 0.23 s | – |
 | 攻 2 | 落灯 Lower the Lamp | 21 | 13 | arc in front, 2.4 m, 150° | 0.25 s | – |
-| 攻 3 | 指月 Point at the Moon | 31 | 20 | narrow, 2.9 m ahead, 0.9 m wide | 0.28 s | heavy |
+| 攻 3 | 指月 Point at the Moon | 31 | 20 | narrow line, 2.9 m, 0.9 m wide | 0.28 s | heavy |
 | 攻 4 (level 7) | 残焰 Last Embers | 33 | 24 | arc in front, 2.6 m, 140° | 0.2 s | heavy |
-| 强 | 挑灯 Trim the Lamp | 3 | 6 | arc in front, 2 m, 120° | 0.52 s | waits: a blow within 0.02–0.62 s is answered with 灯焰 |
-| when a blow comes | 灯焰 Lamp Flame | 74 | 57 | narrow, 3.2 m ahead, 1.2 m wide | 0.3 s | heavy, 1.6 m forward |
+| 强 | 挑灯 Trim the Lamp | 3 | 6 | arc in front, 2 m, 120° | 0.52 s | waits for a blow and answers it |
 | 强 | 剪烛 Cut the Wick | 74 in 2 hits | 57 | arc in front, 2.5 m, 170° | 0.38 s | last hit heavy |
-| 强 (level 7) | 灯花落 Falling Spark | 85 | 54 | circle of 2 m, set 0.9 m ahead | 0.8 s | heavy, nothing touches you 0.15–0.48 s, 3.4 m forward |
-| 强 (level 10) | 掩火 Cover the Flame | 54 | 34 | arc in front, 3.7 m, 200° | 0.54 s | heavy, nothing touches you 0–0.26 s, 1.9 m back |
+| 强 (level 7) | 灯花落 Falling Spark | 85 | 54 | circle of 2 m, 0.9 m ahead | 0.8 s | heavy, 3.4 m forward |
+| 强 (level 10) | 掩火 Cover the Flame | 54 | 34 | arc in front, 3.7 m, 200° | 0.54 s | heavy, 1.9 m back |
+| 强 after a dash (level 4) | 掩火 Cover the Flame | 54 | 34 | arc in front, 3.7 m, 200° | 0.54 s | heavy, 1.9 m back |
 | answer | 还灯 Return the Lamp | 48 | 34 | arc in front, 2.6 m, 140° | 0.2 s | heavy |
-| answer (level 10) | 还灯 Return the Lamp | 57 | 46 | arc in front, 3.25 m, 140° | 0.2 s | heavy |
-| 绝 | 长夜独明 Alone in the Long Night | 176 | 128 | straight strip, 8.5 × 2.6 m | 1.42 s | heavy, small hits do not stop you, waits: a blow within 0.12–0.88 s is answered with 天明, passes through enemies, 6.5 m forward |
-| when a blow comes | 天明 Daybreak | 199 | 142 | straight strip, 8.5 × 2.8 m | 0.62 s | heavy, passes through enemies, 5 m forward |
-| 绝 (level 4) | 长夜独明 Alone in the Long Night | 194 | 128 | straight strip, 8.5 × 3.25 m | 1.42 s | heavy, small hits do not stop you, waits: a blow within 0.12–0.88 s is answered with 天明, passes through enemies, 6.5 m forward |
-| 绝 (level 7) | 万家灯火 Ten Thousand Lamps | 229 in 5 hits | 147 | straight strip, 8.5 × 5.2 m | 1.96 s | last hit heavy, small hits do not stop you, waits: a blow within 0.12–0.88 s is answered with 天明, passes through enemies, 6.5 m forward |
-| 绝 (level 10) | 万家灯火 Ten Thousand Lamps | 274 in 7 hits | 166 | straight strip, 8.5 × 6.76 m | 2.17 s | last hit heavy, small hits do not stop you, waits: a blow within 0.12–0.88 s is answered with 天明, passes through enemies, 6.5 m forward |
-| finisher | 人灭 Snuffed Out | 148 | 0 | narrow, 3 m ahead, 1.4 m wide | 0.58 s | heavy, 1.8 m forward |
+| answer (level 10) | 还灯 Return the Lamp | 57 | 46 | arc in front, 3.2 m, 140° | 0.2 s | heavy |
+| 绝 | 长夜独明 Alone in the Long Night | 176 | 128 | strip, 8.5 × 2.6 m | 1.42 s | heavy, 6.5 m forward, passes through enemies, small hits do not stop you, waits for a blow and answers it |
+| 绝 (level 4) | 长夜独明 Alone in the Long Night | 194 | 128 | strip, 8.5 × 3.2 m | 1.42 s | heavy, 6.5 m forward, passes through enemies, small hits do not stop you, waits for a blow and answers it |
+| 绝 (level 7) | 万家灯火 Ten Thousand Lamps | 229 in 5 hits | 147 | strip, 8.5 × 5.2 m | 1.96 s | last hit heavy, 6.5 m forward, passes through enemies, small hits do not stop you, waits for a blow and answers it |
+| 绝 (level 10) | 万家灯火 Ten Thousand Lamps | 274 in 7 hits | 166 | strip, 8.5 × 6.8 m | 2.17 s | last hit heavy, 6.5 m forward, passes through enemies, small hits do not stop you, waits for a blow and answers it |
+| finisher | 人灭 Snuffed Out | 148 | 0 | narrow line, 3 m, 1.4 m wide | 0.58 s | heavy, 1.8 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **一灯 One Lamp** (强). 强 is stronger, most of all against a wounded enemy. *damage ×1.15; +35% below 35% health.* | **分灯 Lamp to Lamp** (强). 强 passes on to everybody near the target. *34% to others within 2.6 m of the target.* |
-| Level 7 | **熄灯 Lights Out** (answer). The answer ends a wounded enemy. *damage ×1.1; +70% below 35% health.* | **灯影 Lamplight** (answer). The answer strikes all around you. *reach ×1.3; hits all around.* |
-| Level 10 | **长夜 Long Night** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **灯会 Lantern Feast** (绝). After 绝 the ground burns around you. *wound of 5 health; field of 4.5 m for 3 s, 29% every 0.5 s, follows you.* |
+| Level 4 | **一灯 One Lamp** (强). 强 is stronger, most of all against a wounded enemy. | **分灯 Lamp to Lamp** (强). 强 passes on to everybody near the target. |
+| Level 7 | **熄灯 Lights Out** (answer). The answer ends a wounded enemy. | **灯影 Lamplight** (answer). The answer strikes all around you. |
+| Level 10 | **长夜 Long Night** (绝). 绝 seeks the strongest enemy. | **灯会 Lantern Feast** (绝). After 绝 the ground burns around you. |
+
+### 行草剑法 Running Script (`xingcao`)
+
+剑 Sword · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
+
+Writes with the sword: a dot, a stroke, a hook. Three of them make a sign.
+
+- **Signature 笔画 Strokes:** 攻 writes a dot, 强 a stroke, a dash a hook. Every three make a sign; one of each is the greatest. *Its deed for a 突破 without a teacher: Write 15 signs with a dot, a stroke and a hook.* (then 60, then 150)
+- **相合 with 养息诀 Tended Breath: 静写 Quiet Writing.** The greatest sign draws a breath: health returns, and 强 and 绝 are ready sooner.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 点墨 Dot of Ink | 15 | 8 | arc in front, 2.7 m, 200° | 0.27 s | – |
+| 攻 2 | 侧锋 Side of the Brush | 15 | 9 | arc in front, 2.4 m, 150° | 0.25 s | – |
+| 攻 3 | 悬针 Hanging Needle | 18 | 11 | narrow line, 2.7 m, 0.9 m wide | 0.23 s | – |
+| 攻 4 (level 7) | 收笔 Lift the Brush | 23 | 17 | arc in front, 2.6 m, 140° | 0.2 s | heavy |
+| 强 | 起笔 Set the Brush | 32 | 24 | strip, 4.4 × 1.6 m | 0.33 s | heavy |
+| 强 (level 7) | 飞白 Flying White | 53 in 2 hits | 40 | arc in front, 2.5 m, 170° | 0.38 s | last hit heavy |
+| 强 (level 10) | 连笔 Joined Strokes | 68 in 5 hits | 52 | arc in front, 3.1 m, 210° | 0.76 s | last hit heavy, 2.6 m forward |
+| 强 after a dash (level 4) | 带钩 Trailing Hook | 26 | 10 | narrow line, 3.2 m, 1 m wide | 0.24 s | 2.8 m forward, passes through enemies |
+| answer | 顿笔 Press Down | 32 | 24 | arc in front, 2.6 m, 140° | 0.2 s | heavy |
+| answer (level 10) | 顿笔 Press Down | 39 | 32 | arc in front, 2.9 m, 140° | 0.2 s | heavy |
+| 绝 | 一笔书 In One Stroke | 84 in 2 hits | 60 | circle of 5.2 m | 0.98 s | last hit heavy |
+| 绝 (level 4) | 一笔书 In One Stroke | 87 in 2 hits | 60 | circle of 6.5 m | 0.98 s | last hit heavy |
+| 绝 (level 7) | 永字八法 Eight Strokes of Forever | 109 in 4 hits | 69 | circle of 7.3 m | 1.25 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 永字八法 Eight Strokes of Forever | 130 in 5 hits | 78 | circle of 8.3 m | 1.35 s | last hit heavy, small hits do not stop you |
+| finisher | 封笔 Last Stroke | 100 | 0 | arc in front, 3.4 m, 120° | 0.56 s | heavy, 1.8 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **藏头 Hidden Head** (强). 强 strikes the same enemy a second time. | **枯笔 Dry Brush** (强). 强 is wider and passes on to those beside the target. |
+| Level 7 | **积墨 Gathered Ink** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **泼墨 Splashed Ink** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **孤篇 Single Page** (绝). 绝 is written for the strongest enemy. | **长卷 Long Scroll** (绝). After 绝 the writing goes on around you. |
+
+### 离手剑 Unhanded Sword (`lishou`)
+
+剑 Sword · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
+
+Throws the sword and fights on with open hands, then calls it back through the enemies.
+
+- **Signature 离手 Unhanded:** The thrown sword stays where it lands. Dash to it, or call it back through the enemies. *Its deed for a 突破 without a teacher: Call the sword back through two enemies 8 times.* (then 30, then 80)
+- **相合 with 归墟诀 Returning Void: 剑冢 Sword Grave.** The standing sword drags enemies towards it.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 问路 Ask the Way | 18 | 8 | arc in front, 2.3 m, 150° | 0.23 s | – |
+| 攻 2 | 回身 Turn Back | 18 | 8 | arc in front, 2.3 m, 150° | 0.21 s | – |
+| 攻 3 | 送别 Farewell | 22 | 12 | narrow line, 2.7 m, 0.9 m wide | 0.23 s | – |
+| 攻 4 (level 7) | 顿足 Stamp | 26 | 18 | circle of 1.1 m, 1.5 m ahead | 0.29 s | heavy |
+| 攻, changed | 空掌 Empty Palm | 17 | 11 | narrow line, 1.5 m, 1.2 m wide | 0.17 s | – |
+| 攻, changed | 翻掌 Turned Palm | 19 | 13 | narrow line, 1.6 m, 1.2 m wide | 0.18 s | – |
+| 攻, changed | 托月 Hold up the Moon | 27 | 22 | narrow line, 1.6 m, 1.5 m wide | 0.24 s | heavy |
+| 强 | 脱手 Let Go | 43 | 27 | throw, 1 × 6.5 × 24 × 0.6 × 1 m | 0.2 s | – |
+| 强 (level 7) | 空手推门 Open the Door Bare-handed | 25 | 25 | arc in front, 2.3 m, 130° | 0.28 s | heavy |
+| 强 (level 10) | 乱叩 Hurried Knocking | 76 in 5 hits | 67 | narrow line, 1.7 m, 1.1 m wide | 0.59 s | last hit heavy |
+| 强 after a dash (level 4) | 追剑 Follow the Sword | 31 | 11 | narrow line, 3.2 m, 1 m wide | 0.24 s | 2.8 m forward, passes through enemies |
+| answer | 空手夺刃 Take the Blade | 34 | 29 | narrow line, 2.8 m, 1.2 m wide | 0.2 s | heavy |
+| answer (level 10) | 空手夺刃 Take the Blade | 41 | 39 | narrow line, 3.1 m, 1.3 m wide | 0.2 s | heavy |
+| 强, changed | 归来 Come Back | 29 | 25 | arc in front, 2.6 m, 140° | 0.2 s | heavy |
+| 绝 | 十步 Ten Steps | 132 | 101 | strip, 8.5 × 2.6 m | 1.42 s | heavy, 6.5 m forward, passes through enemies, small hits do not stop you |
+| 绝 (level 4) | 十步 Ten Steps | 145 | 101 | strip, 8.5 × 3.2 m | 1.42 s | heavy, 6.5 m forward, passes through enemies, small hits do not stop you |
+| 绝 (level 7) | 千里不留 A Thousand Miles | 175 in 5 hits | 116 | strip, 8.5 × 5.2 m | 1.96 s | last hit heavy, 6.5 m forward, passes through enemies, small hits do not stop you |
+| 绝 (level 10) | 千里不留 A Thousand Miles | 208 in 7 hits | 131 | strip, 8.5 × 6.8 m | 2.17 s | last hit heavy, 6.5 m forward, passes through enemies, small hits do not stop you |
+| finisher | 十里 Ten Miles | 112 | 0 | narrow line, 3 m, 1.2 m wide | 0.52 s | heavy, 1.8 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **钉影 Pinned Shadow** (强). The thrown sword holds whoever it hits. | **留锋 Edge Left Behind** (强). 强 leaves a wound that bleeds. |
+| Level 7 | **双手 Both Hands** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **空山 Empty Mountain** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **一去 Gone for Good** (绝). 绝 seeks the strongest enemy. | **百回 A Hundred Returns** (绝). After 绝 the sword circles you for three seconds. |
 
 ### 断江刀法 River Cleaver (`duanjiang`)
 
-刀 Sabre · 寒汀宫 Cold Isle Palace · grows with 力道 Force and 内息 · 强 every 8 s, 绝 every 55 s
+刀 Sabre · taught by 寒汀宫 Cold Isle Palace (first) · grows with force and breath · 强 every 8 s, 绝 every 55 s
 
-Each cut takes long to start, but 横舟 cannot be stopped by small hits. It needs space and a moment. The perfect dash of a sabre takes 58 posture, more than twice as much as any other family.
+Slow, heavy single cuts. Gather, strike once, and watch it land.
 
-**强 grows:** level 1: 横舟; level 7: 横舟 → 截流; level 10: 横舟 → 截流 → 劈浪
+- **Signature 截流 Cut the Stream:** A cut into the enemy's own blow is far stronger and breaks more posture. *Its deed for a 突破 without a teacher: Cut into 20 blows.* (then 80, then 200)
+- **相合 with 寒潭心法 Cold Pool: 冰河 Frozen River.** Enemies in frost or ice count as well, and cutting them off leaves more frost.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 斜劈 Slanting Chop | 12 | 9 | arc in front, 2.5 m, 130° | 0.33 s | – |
 | 攻 2 | 横斩 Level Cut | 12 | 9 | arc in front, 2.7 m, 190° | 0.32 s | – |
 | 攻 3 | 回斩 Returning Cut | 17 | 15 | arc in front, 2.7 m, 190° | 0.34 s | heavy |
-| 攻 4 (level 7) | 断浪 Broken Wave | 14 | 11 | narrow, 2.8 m ahead, 1.2 m wide | 0.34 s | heavy |
-| 强 | 横舟 Boat Across | 33 | 29 | arc in front, 3.8 m, 220° | 0.64 s | heavy, small hits do not stop you, 1.6 m forward |
-| 强 (level 7) | 截流 Stop the Stream | 20 | 32 | narrow, 2.8 m ahead, 1.2 m wide | 0.34 s | heavy |
-| 强 (level 10) | 劈浪 Split the Wave | 30 | 27 | circle of 2.8 m, set 1.2 m ahead | 0.62 s | heavy, nothing touches you 0.14–0.33 s, 3.2 m forward |
-| 强 after a dash (level 4) | 逆水 Against the Stream | 24 | 19 | straight strip, 4.2 × 1.4 m | 0.42 s | heavy, 2.4 m forward |
-| answer | 回流 Backflow | 24 | 25 | narrow, 2.8 m ahead, 1.2 m wide | 0.34 s | heavy |
-| answer (level 10) | 回流 Backflow | 35 | 33 | narrow, 3.5 m ahead, 1.5 m wide | 0.34 s | heavy |
-| 绝 | 一刀断江 Sever the River | 74 | 68 | straight strip, 9.5 × 2.4 m | 1.22 s | heavy, small hits do not stop you |
-| 绝 (level 4) | 一刀断江 Sever the River | 82 | 68 | straight strip, 9.5 × 3 m | 1.22 s | heavy, small hits do not stop you |
-| 绝 (level 7) | 大江倒流 The River Turns Back | 97 in 5 hits | 78 | straight strip, 9.5 × 4.8 m | 1.76 s | last hit heavy, small hits do not stop you |
-| 绝 (level 10) | 大江倒流 The River Turns Back | 115 in 7 hits | 89 | straight strip, 9.5 × 6.24 m | 1.97 s | last hit heavy, small hits do not stop you |
-| finisher | 沉江 Sinking River | 68 | 0 | circle of 2 m, set 1.2 m ahead | 0.66 s | heavy, 2.2 m forward |
+| 攻 4 (level 7) | 断浪 Broken Wave | 14 | 11 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| 强 | 横舟 Boat Across | 33 | 29 | arc in front, 3.8 m, 220° | 0.64 s | heavy, 1.6 m forward, small hits do not stop you |
+| 强 (level 7) | 截流 Stop the Stream | 20 | 32 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| 强 (level 10) | 劈浪 Split the Wave | 30 | 27 | circle of 2.8 m, 1.2 m ahead | 0.62 s | heavy, 3.2 m forward |
+| 强 after a dash (level 4) | 逆水 Against the Stream | 24 | 19 | strip, 4.2 × 1.4 m | 0.42 s | heavy, 2.4 m forward |
+| answer | 回流 Backflow | 24 | 25 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| answer (level 10) | 回流 Backflow | 35 | 33 | narrow line, 3.5 m, 1.5 m wide | 0.34 s | heavy |
+| 绝 | 一刀断江 Sever the River | 74 | 68 | strip, 9.5 × 2.4 m | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 4) | 一刀断江 Sever the River | 82 | 68 | strip, 9.5 × 3 m | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 7) | 大江倒流 The River Turns Back | 97 in 5 hits | 78 | strip, 9.5 × 4.8 m | 1.76 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 大江倒流 The River Turns Back | 115 in 7 hits | 89 | strip, 9.5 × 6.2 m | 1.97 s | last hit heavy, small hits do not stop you |
+| finisher | 沉江 Sinking River | 68 | 0 | circle of 2 m, 1.2 m ahead | 0.66 s | heavy, 2.2 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **断流 Severed Stream** (强). 强 takes more posture, and hits a lone enemy harder. *posture damage ×1.35; +18% against a lone enemy.* | **横江 Across the River** (强). 强 reaches further, and is stronger in a crowd. *reach ×1.25; +18% with three or more near.* |
-| Level 7 | **沉刀 Sunken Blade** (攻). 攻 takes more posture. *damage ×1.05; posture damage ×1.4.* | **回澜 Returning Wave** (攻). Blows of 攻 pass on to those beside the target. *25% to others within 2.2 m of the target.* |
-| Level 10 | **定江 Still River** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **决堤 Broken Dam** (绝). After 绝 the river goes on where it struck. *field of 5.5 m for 3 s, 44% every 0.5 s, stays there.* |
+| Level 4 | **断流 Severed Stream** (强). 强 takes more posture, and hits a lone enemy harder. | **横江 Across the River** (强). 强 reaches further, and is stronger in a crowd. |
+| Level 7 | **沉刀 Sunken Blade** (攻). 攻 takes more posture. | **回澜 Returning Wave** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **定江 Still River** (绝). 绝 seeks the strongest enemy. | **决堤 Broken Dam** (绝). After 绝 the river goes on where it struck. |
+
+### 薄冰刀法 Thin Ice (`baobing`)
+
+刀 Sabre · taught by 寒汀宫 Cold Isle Palace (second) · grows with force and breath · 强 every 7 s, 绝 every 50 s
+
+Light cuts gather ice on the blade. One heavy cut breaks it over everybody in front.
+
+- **Signature 薄冰 Thin Ice:** 攻 gathers ice on the blade, up to six. 强 breaks it over everybody around the target. *Its deed for a 突破 without a teacher: Break six layers of ice at once 12 times.* (then 50, then 130)
+- **相合 with 赤曜诀 Crimson Sun: 冰火 Ice and Fire.** The breaking ice scalds: everybody it touches burns as well.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 凝霜 Settling Frost | 13 | 8 | arc in front, 2.3 m, 150° | 0.23 s | – |
+| 攻 2 | 薄刃 Thin Edge | 13 | 8 | arc in front, 2.3 m, 150° | 0.23 s | – |
+| 攻 3 | 履冰 Walk on Ice | 16 | 11 | arc in front, 3 m, 220° | 0.32 s | heavy |
+| 攻 4 (level 7) | 叩冰 Knock on the Ice | 18 | 14 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| 强 | 破冰 Break the Ice | 27 | 24 | arc in front, 3.1 m, 190° | 0.34 s | heavy |
+| 强 (level 7) | 碎琼 Broken Jade Snow | 21 | 21 | arc in front, 3 m, 220° | 0.32 s | heavy |
+| 强 (level 10) | 坠冰 Falling Ice | 32 | 35 | circle of 2.8 m, 1.2 m ahead | 0.62 s | heavy, 3.2 m forward |
+| 强 after a dash (level 4) | 滑刃 Sliding Edge | 42 in 3 hits | 32 | arc in front, 2.6 m, 160° | 0.51 s | last hit heavy, 4 m forward |
+| answer | 凝刃 Freezing Edge | 24 | 16 | arc in front, 2.8 m, 200° | 0.2 s | heavy, holds 0.7 s |
+| answer (level 10) | 凝刃 Freezing Edge | 29 | 22 | arc in front, 3.1 m, 200° | 0.2 s | heavy, holds 0.7 s |
+| 绝 | 千里冰封 A Thousand Miles of Ice | 77 | 88 | circle of 4.6 m, 1 m ahead | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 4) | 千里冰封 A Thousand Miles of Ice | 84 | 88 | circle of 5.5 m, 1 m ahead | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 7) | 冰河倒悬 Hanging River of Ice | 107 in 5 hits | 101 | circle of 6.4 m, 1 m ahead | 1.76 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 冰河倒悬 Hanging River of Ice | 125 in 7 hits | 114 | circle of 7.4 m, 1 m ahead | 1.97 s | last hit heavy, small hits do not stop you |
+| finisher | 冰消 The Ice Is Gone | 88 | 0 | circle of 2 m, 1.2 m ahead | 0.66 s | heavy, 2.2 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **厚冰 Thick Ice** (强). 强 strikes one enemy far harder. | **冻土 Frozen Ground** (强). 强 reaches further and leaves frost. |
+| Level 7 | **呵气 Breath on the Blade** (攻). Blows of 攻 leave frost. | **春汛 Spring Flood** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **冰棺 Coffin of Ice** (绝). 绝 seeks the strongest enemy. | **不化 Never Melts** (绝). After 绝 the cold stays around you. |
 
 ### 朔风刀法 North Wind (`beishuo`)
 
-刀 Sabre · 北朔营 Northern Camp · grows with 力道 Force and 内息 · 强 every 7 s, 绝 every 50 s
+刀 Sabre · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
 
-Every stage of 强 runs forward several metres, so the hero is always in the middle. 折草 after a dash leaves a deep wound.
+Always forward, always turning. Many hits that never let the enemy breathe.
 
-**强 grows:** level 1: 朔风起; level 7: 朔风起 → 卷蓬; level 10: 朔风起 → 卷蓬 → 飞沙
+- **Signature 不停 Without Rest:** While you go on hitting, small blows cannot stop you and yours grow stronger. *Its deed for a 突破 without a teacher: Reach the full wind 15 times.* (then 60, then 150)
+- **相合 with 饮锋诀 Drinking Edge: 血风 Red Wind.** Every kill brings the full wind at once, and 强 and 绝 sooner.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 迎风 Into the Wind | 13 | 8 | arc in front, 2.3 m, 150° | 0.23 s | – |
 | 攻 2 | 逆风 Against the Wind | 13 | 8 | arc in front, 2.3 m, 150° | 0.23 s | – |
-| 攻 3 | 回风 Turning Wind | 25 in 2 hits | 20 | all around, 2.3 m | 0.36 s | last hit heavy |
+| 攻 3 | 回风 Turning Wind | 25 in 2 hits | 20 | circle of 2.3 m, 0.2 m ahead | 0.36 s | last hit heavy |
 | 攻 4 (level 7) | 扫雪 Sweep the Snow | 18 | 13 | arc in front, 3 m, 220° | 0.32 s | heavy |
 | 强 | 朔风起 North Wind Rises | 44 in 3 hits | 31 | arc in front, 2.6 m, 160° | 0.51 s | last hit heavy, 4 m forward |
-| 强 (level 7) | 卷蓬 Tumbleweed | 45 in 4 hits | 28 | all around, 2.6 m | 0.74 s | small hits do not stop you, 4.2 m forward |
-| 强 (level 10) | 飞沙 Flying Sand | 47 in 3 hits | 37 | all around, 2.6 m | 0.62 s | last hit heavy, nothing touches you 0.12–0.36 s, 3.4 m forward |
-| 强 after a dash (level 4) | 折草 Bent Grass | 21 | 20 | arc in front, 3 m, 220° | 0.32 s | heavy, wound of 44 health |
+| 强 (level 7) | 卷蓬 Tumbleweed | 45 in 4 hits | 28 | circle of 2.6 m | 0.74 s | 4.2 m forward, small hits do not stop you |
+| 强 (level 10) | 飞沙 Flying Sand | 47 in 3 hits | 37 | circle of 2.6 m, 0.4 m ahead | 0.62 s | last hit heavy, 3.4 m forward |
+| 强 after a dash (level 4) | 折草 Bent Grass | 21 | 20 | arc in front, 3 m, 220° | 0.32 s | heavy, wound |
 | answer | 截风 Cut the Wind | 23 | 16 | arc in front, 2.8 m, 200° | 0.2 s | heavy |
 | answer (level 10) | 截风 Cut the Wind | 30 | 21 | arc in front, 3.5 m, 200° | 0.2 s | heavy |
-| 绝 | 万里雪 Endless Snow | 120 in 7 hits | 76 | all around, 3.4 m | 1.4 s | last hit heavy, small hits do not stop you, throws far back, 8 m forward |
-| 绝 (level 4) | 万里雪 Endless Snow | 129 in 7 hits | 76 | all around, 4.25 m | 1.4 s | last hit heavy, small hits do not stop you, throws far back, 8 m forward |
-| 绝 (level 7) | 雪满天山 Snow Fills the Heavens | 157 in 9 hits | 88 | all around, 4.76 m | 1.67 s | last hit heavy, small hits do not stop you, throws far back, 8 m forward |
-| 绝 (level 10) | 雪满天山 Snow Fills the Heavens | 187 in 10 hits | 99 | all around, 5.44 m | 1.77 s | last hit heavy, small hits do not stop you, throws far back, 8 m forward |
-| finisher | 封山雪 Snowbound Mountain | 78 | 0 | circle of 2.2 m, set 0.8 m ahead | 0.65 s | heavy, 2.6 m forward |
+| 绝 | 万里雪 Endless Snow | 120 in 7 hits | 76 | circle of 3.4 m, 0.4 m ahead | 1.4 s | last hit heavy, 8 m forward, small hits do not stop you |
+| 绝 (level 4) | 万里雪 Endless Snow | 129 in 7 hits | 76 | circle of 4.2 m, 0.4 m ahead | 1.4 s | last hit heavy, 8 m forward, small hits do not stop you |
+| 绝 (level 7) | 雪满天山 Snow Fills the Heavens | 157 in 9 hits | 88 | circle of 4.8 m, 0.4 m ahead | 1.67 s | last hit heavy, 8 m forward, small hits do not stop you |
+| 绝 (level 10) | 雪满天山 Snow Fills the Heavens | 187 in 10 hits | 99 | circle of 5.4 m, 0.4 m ahead | 1.77 s | last hit heavy, 8 m forward, small hits do not stop you |
+| finisher | 封山雪 Snowbound Mountain | 78 | 0 | circle of 2.2 m, 0.8 m ahead | 0.65 s | heavy, 2.6 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **逐风 Chasing Wind** (强). Every hit of 强 at the same enemy is stronger than the last. *+7% for each hit in a row, up to +35%.* | **风卷 Whirlwind** (强). 强 is wider and draws enemies in. *reach ×1.25; pulls 0.8 m.* |
-| Level 7 | **不息 Restless** (攻). Every hit of 攻 brings 强 and 绝 back sooner still. *each hit takes 0.25 s more off both waits.* | **旋雪 Whirling Snow** (攻). The fourth blow of 攻 turns all around you. *only the fourth blow; damage ×1.25; reach ×1.2; hits all around.* |
-| Level 10 | **寒锋 Cold Edge** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **风雪 Snowstorm** (绝). After 绝 the snow follows you and slows whom it touches. *1 layer of frost; field of 5 m for 3 s, 34% every 0.5 s, follows you.* |
+| Level 4 | **逐风 Chasing Wind** (强). Every hit of 强 at the same enemy is stronger than the last. | **风卷 Whirlwind** (强). 强 is wider and draws enemies in. |
+| Level 7 | **不息 Restless** (攻). Every hit of 攻 brings 强 and 绝 back sooner still. | **旋雪 Whirling Snow** (攻). The fourth blow of 攻 turns all around you. |
+| Level 10 | **寒锋 Cold Edge** (绝). 绝 seeks the strongest enemy. | **风雪 Snowstorm** (绝). After 绝 the snow follows you and slows whom it touches. |
+
+### 退潮刀法 Ebb Tide (`tuichao`)
+
+刀 Sabre · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
+
+Gives ground with every cut, then comes in like the flood, as far as it has gone out.
+
+- **Signature 潮 The Tide:** Every blow of 攻 goes out with the tide, up to four. 强 floods in, further and harder for each. *Its deed for a 突破 without a teacher: Let a full tide in 12 times.* (then 50, then 130)
+- **相合 with 归墟诀 Returning Void: 吞潮 Swallowing Tide.** 攻 drags enemies after you, and every hit of the flood returns 真气 and brings your arts back sooner.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 退步 Step Back | 15 | 8 | arc in front, 2.6 m, 150° | 0.23 s | 0.5 m back |
+| 攻 2 | 回潮 Returning Water | 15 | 8 | arc in front, 2.6 m, 150° | 0.23 s | 0.5 m back |
+| 攻 3 | 拖沙 Dragging Sand | 19 | 14 | arc in front, 3 m, 220° | 0.32 s | heavy, 0.6 m back |
+| 攻 4 (level 7) | 搁浅 Run Aground | 18 | 14 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| 强 | 涨潮 Rising Tide | 30 | 24 | strip, 4.2 × 1.4 m | 0.42 s | heavy, 2 m forward |
+| 强 (level 7) | 逐浪回头 Rolling Back | 46 in 4 hits | 29 | circle of 2.6 m | 0.74 s | 2 m forward, small hits do not stop you |
+| 强 (level 10) | 拍岸 Break on the Shore | 34 | 35 | circle of 2.8 m, 1.2 m ahead | 0.62 s | heavy, 3.2 m forward |
+| 强 after a dash (level 4) | 回头 Look Back | 29 in 2 hits | 22 | circle of 2.3 m, 0.2 m ahead | 0.36 s | last hit heavy |
+| answer | 逆潮 Against the Tide | 30 | 32 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| answer (level 10) | 逆潮 Against the Tide | 37 | 43 | narrow line, 3.1 m, 1.3 m wide | 0.34 s | heavy |
+| 绝 | 千里潮 Tide of a Thousand Miles | 91 | 88 | strip, 9 × 3.4 m | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 4) | 千里潮 Tide of a Thousand Miles | 100 | 88 | strip, 10.8 × 4.1 m | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 7) | 海立千寻 The Sea Stands Up | 120 in 5 hits | 101 | strip, 12.6 × 4.8 m | 1.76 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 海立千寻 The Sea Stands Up | 143 in 7 hits | 114 | strip, 14.4 × 5.4 m | 1.97 s | last hit heavy, small hits do not stop you |
+| finisher | 潮尽 The Tide Is Out | 88 | 0 | circle of 2 m, 1.2 m ahead | 0.66 s | heavy, 2.2 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **暗流 Undertow** (强). 强 carries the crowd towards you. | **连潮 Wave on Wave** (强). 强 strikes once more on its way back. |
+| Level 7 | **浅滩 Shallows** (攻). Blows of 攻 reach further. | **漩涡 Whirlpool** (攻). Blows of 攻 drag the target after you. |
+| Level 10 | **没顶 Over the Head** (绝). 绝 seeks the strongest enemy. | **夜潮 Night Tide** (绝). After 绝 the water goes on rising around you. |
+
+### 孤注刀法 All on One Cut (`guzhu`)
+
+刀 Sabre · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
+
+强 costs health, and the less you have left, the more it does.
+
+- **Signature 孤注 The Stake:** 强 costs 8% of your health. It is stronger, and more so the less health is left. A kill or a broken posture wins 6% back. *Its deed for a 突破 without a teacher: Win your stake back 10 times.* (then 40, then 110)
+- **相合 with 回镜功 Returning Mirror: 同归 Together.** What you pay strikes everybody near as well.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 敞怀 Open Guard | 14 | 10 | arc in front, 2.5 m, 130° | 0.33 s | – |
+| 攻 2 | 不顾 Heedless | 14 | 10 | arc in front, 2.7 m, 190° | 0.32 s | – |
+| 攻 3 | 掷骰 Throw the Dice | 20 | 17 | arc in front, 2.7 m, 190° | 0.34 s | heavy |
+| 攻 4 (level 7) | 加注 Raise the Stake | 16 | 12 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| 强 | 孤注 All In | 36 | 32 | arc in front, 3.8 m, 220° | 0.52 s | heavy, 1.6 m forward, small hits do not stop you |
+| 强 (level 7) | 再押 Once More | 28 | 31 | circle of 2.8 m, 1.2 m ahead | 0.62 s | heavy, 3.2 m forward |
+| 强 (level 10) | 倾囊 Empty the Purse | 28 | 21 | strip, 4.2 × 1.4 m | 0.42 s | heavy, 2.4 m forward |
+| 强 after a dash (level 4) | 赴火 Into the Fire | 41 in 3 hits | 28 | arc in front, 2.6 m, 160° | 0.51 s | last hit heavy, 4 m forward |
+| answer | 以伤换伤 Wound for Wound | 31 | 28 | narrow line, 2.8 m, 1.2 m wide | 0.34 s | heavy |
+| answer (level 10) | 以伤换伤 Wound for Wound | 38 | 38 | narrow line, 3.1 m, 1.3 m wide | 0.34 s | heavy |
+| 绝 | 沉舟 Sink the Boats | 84 | 77 | arc in front, 5.2 m, 240° | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 4) | 沉舟 Sink the Boats | 92 | 77 | arc in front, 6.2 m, 240° | 1.22 s | heavy, small hits do not stop you |
+| 绝 (level 7) | 破釜沉舟 No Way Back | 109 in 5 hits | 89 | arc in front, 7.3 m, 240° | 1.76 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 破釜沉舟 No Way Back | 130 in 7 hits | 100 | arc in front, 8.3 m, 240° | 1.97 s | last hit heavy, small hits do not stop you |
+| finisher | 通杀 Take All | 77 | 0 | circle of 2 m, 1.2 m ahead | 0.66 s | heavy, 2.2 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **死地 Dead Ground** (强). 强 does far more to one enemy alone. | **满盘 The Whole Table** (强). 强 passes on to those beside the target. |
+| Level 7 | **快手 Quick Hand** (攻). Blows of 攻 bring 强 and 绝 back sooner. | **狠手 Hard Hand** (攻). Blows of 攻 do more to those who are nearly beaten. |
+| Level 10 | **见底 Bottom of the Purse** (绝). 绝 does far more to those who are nearly beaten. | **余生 The Rest of a Life** (绝). After 绝 the blade keeps swinging around you. |
 
 ### 撼岳拳 Mountain Shaker (`hanyue`)
 
-拳脚 Fists · 镇岳门 Mountain Gate · grows with 力道 Force and 内息 · 强 every 7 s, 绝 every 50 s
+拳脚 Fists · taught by 镇岳门 Mountain Gate (first) · grows with force and breath · 强 every 7 s, 绝 every 50 s
 
-Blows reach 1.5 to 2 m. 强 opens with a push that makes room, then shakes the ground.
+Close and heavy. Breaks posture.
 
-**强 grows:** level 1: 开山门; level 7: 开山门 → 崩石; level 10: 开山门 → 崩石 → 连岳
+- **Signature 震 The Fourth Blow:** Every fourth blow at the same enemy shakes its stance, and the ground under everybody near. *Its deed for a 突破 without a teacher: Land 30 fourth blows.* (then 120, then 300)
+- **相合 with 磐岳功 Bedrock: 山鸣 The Mountain Answers.** The fourth blow throws everybody around the target off their feet.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 探手 Reaching Hand | 9 | 7 | narrow, 1.5 m ahead, 0.9 m wide | 0.17 s | – |
-| 攻 2 | 沉拳 Heavy Fist | 12 | 9 | narrow, 1.6 m ahead, 0.9 m wide | 0.18 s | – |
-| 攻 3 | 掀山 Lift the Mountain | 17 | 16 | narrow, 1.6 m ahead, 1.1 m wide | 0.24 s | heavy |
+| 攻 1 | 探手 Reaching Hand | 9 | 7 | narrow line, 1.5 m, 1.2 m wide | 0.17 s | – |
+| 攻 2 | 沉拳 Heavy Fist | 12 | 9 | narrow line, 1.6 m, 1.2 m wide | 0.18 s | – |
+| 攻 3 | 掀山 Lift the Mountain | 17 | 16 | narrow line, 1.6 m, 1.5 m wide | 0.24 s | heavy |
 | 攻 4 (level 7) | 叩岳 Knock on the Peak | 18 | 13 | arc in front, 2.3 m, 130° | 0.28 s | heavy |
 | 强 | 开山门 Open the Mountain Gate | 20 | 23 | arc in front, 2.3 m, 130° | 0.28 s | heavy |
-| 强 (level 7) | 崩石 Breaking Stone | 27 | 31 | circle of 2.1 m, set 0.9 m ahead | 0.38 s | heavy |
-| 强 (level 10) | 连岳 Linked Peaks | 53 in 5 hits | 47 | narrow, 1.7 m ahead, 1.1 m wide | 0.59 s | last hit heavy |
-| 强 after a dash (level 4) | 撞钟 Ram the Bell | 22 | 25 | narrow, 1.5 m ahead, 1.5 m wide | 0.28 s | heavy, 2.6 m forward |
-| answer | 顺水推山 Push the Mountain | 16 | 23 | narrow, 1.9 m ahead, 1.6 m wide | 0.2 s | heavy, throws far back |
-| answer (level 10) | 顺水推山 Push the Mountain | 23 | 32 | narrow, 2.38 m ahead, 2 m wide | 0.2 s | heavy, throws far back |
-| 绝 | 山河倾 Falling Mountain | 66 | 62 | all around, 4.6 m | 0.9 s | heavy, 1.6 m forward |
-| 绝 (level 4) | 山河倾 Falling Mountain | 72 | 62 | all around, 5.75 m | 0.9 s | heavy, 1.6 m forward |
-| 绝 (level 7) | 五岳齐崩 Five Peaks Fall | 85 in 5 hits | 72 | all around, 6.44 m | 1.44 s | last hit heavy, small hits do not stop you, 1.6 m forward |
-| 绝 (level 10) | 五岳齐崩 Five Peaks Fall | 102 in 7 hits | 81 | all around, 7.36 m | 1.65 s | last hit heavy, small hits do not stop you, 1.6 m forward |
-| finisher | 定岳 Settle the Peak | 78 | 0 | narrow, 1.8 m ahead, 1.8 m wide | 0.54 s | heavy, throws far back, 1.6 m forward |
+| 强 (level 7) | 崩石 Breaking Stone | 27 | 31 | circle of 2.1 m, 0.9 m ahead | 0.38 s | heavy |
+| 强 (level 10) | 连岳 Linked Peaks | 53 in 5 hits | 47 | narrow line, 1.7 m, 1.1 m wide | 0.59 s | last hit heavy |
+| 强 after a dash (level 4) | 撞钟 Ram the Bell | 22 | 25 | narrow line, 1.5 m, 1.5 m wide | 0.28 s | heavy, 2.6 m forward |
+| answer | 顺水推山 Push the Mountain | 16 | 23 | narrow line, 1.9 m, 1.6 m wide | 0.2 s | heavy |
+| answer (level 10) | 顺水推山 Push the Mountain | 23 | 32 | narrow line, 2.4 m, 2 m wide | 0.2 s | heavy |
+| 绝 | 山河倾 Falling Mountain | 66 | 62 | circle of 4.6 m, 0.6 m ahead | 0.9 s | heavy, 1.6 m forward |
+| 绝 (level 4) | 山河倾 Falling Mountain | 72 | 62 | circle of 5.8 m, 0.6 m ahead | 0.9 s | heavy, 1.6 m forward |
+| 绝 (level 7) | 五岳齐崩 Five Peaks Fall | 85 in 5 hits | 72 | circle of 6.4 m, 0.6 m ahead | 1.44 s | last hit heavy, 1.6 m forward, small hits do not stop you |
+| 绝 (level 10) | 五岳齐崩 Five Peaks Fall | 102 in 7 hits | 81 | circle of 7.4 m, 0.6 m ahead | 1.65 s | last hit heavy, 1.6 m forward, small hits do not stop you |
+| finisher | 定岳 Settle the Peak | 78 | 0 | narrow line, 1.8 m, 1.8 m wide | 0.54 s | heavy, 1.6 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **寸劲 One-Inch Force** (强). 强 takes much more posture. *damage ×1.08; posture damage ×1.4.* | **震山 Shaken Mountain** (强). 强 shakes everybody near the target. *34% to others within 2.8 m of the target.* |
-| Level 7 | **叠劲 Layered Force** (攻). Every blow of 攻 at the same enemy is stronger than the last. *+10% for each hit in a row, up to +50%.* | **推山 Push the Mountain** (answer). The answer throws the whole crowd back. *knockback ×1.7; 34% to others within 3.2 m of the target.* |
-| Level 10 | **崩岳 Falling Peak** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **余震 Aftershock** (绝). After 绝 the ground goes on shaking there. *field of 5.5 m for 3 s, 44% every 0.5 s, stays there.* |
+| Level 4 | **寸劲 One-Inch Force** (强). 强 takes much more posture. | **震山 Shaken Mountain** (强). 强 shakes everybody near the target. |
+| Level 7 | **叠劲 Layered Force** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **推山 Push the Mountain** (answer). The answer throws the whole crowd back. |
+| Level 10 | **崩岳 Falling Peak** (绝). 绝 seeks the strongest enemy. | **余震 Aftershock** (绝). After 绝 the ground goes on shaking there. |
+
+### 抱石手 Stone Bearer (`baoshi`)
+
+拳脚 Fists · taught by 镇岳门 Mountain Gate (second) · grows with force and breath · 强 every 7 s, 绝 every 50 s
+
+Seizes an enemy, hides behind them, and hurls them into the others.
+
+- **Signature 抱 In Your Arms:** 强 seizes an enemy, who takes part of the blows for you. 强 again hurls it into the others. Great ones lose their stance instead. *Its deed for a 突破 without a teacher: Hurl an enemy into two others 8 times.* (then 30, then 80)
+- **相合 with 沉疴诀 Slow Sickness: 掷病 Hurled Sickness.** Whoever is hurled carries poison into everybody they hit.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 推磨 Turn the Mill | 16 | 12 | narrow line, 1.6 m, 1.2 m wide | 0.18 s | – |
+| 攻 2 | 抵门 Lean on the Door | 15 | 9 | narrow line, 1.5 m, 1.2 m wide | 0.17 s | – |
+| 攻 3 | 靠山 Shoulder | 23 | 20 | narrow line, 1.6 m, 1.5 m wide | 0.24 s | heavy |
+| 攻 4 (level 7) | 夯土 Ram the Earth | 23 | 17 | arc in front, 2.3 m, 130° | 0.28 s | heavy |
+| 强 | 抱石 Seize the Stone | 18 | 20 | narrow line, 2.4 m, 1.6 m wide | 0.28 s | 1.8 m forward, holds 2.4 s |
+| 强 (level 7) | 撞门 Through the Gate | 28 | 32 | narrow line, 1.5 m, 1.5 m wide | 0.28 s | heavy, 2.6 m forward |
+| 强 (level 10) | 落磐 Drop the Rock | 34 | 40 | circle of 2.1 m, 0.9 m ahead | 0.38 s | heavy |
+| 强 after a dash (level 4) | 肩山 Mountain on the Shoulder | 30 | 32 | narrow line, 1.5 m, 1.5 m wide | 0.28 s | heavy, 4 m forward |
+| answer | 借力 Borrowed Strength | 28 | 30 | narrow line, 1.9 m, 1.6 m wide | 0.2 s | heavy |
+| answer (level 10) | 借力 Borrowed Strength | 34 | 40 | narrow line, 2.1 m, 1.8 m wide | 0.2 s | heavy |
+| 强, changed | 投石 Thrown Stone | 46 | 36 | narrow line, 2.8 m, 1.8 m wide | 0.24 s | heavy |
+| 绝 | 移山 Move the Mountain | 88 | 80 | circle of 4.6 m, 0.6 m ahead | 0.9 s | heavy, 1.6 m forward |
+| 绝 (level 4) | 移山 Move the Mountain | 97 | 80 | circle of 5.8 m, 0.6 m ahead | 0.9 s | heavy, 1.6 m forward |
+| 绝 (level 7) | 担山赶月 Carry Mountains, Chase the Moon | 113 in 5 hits | 92 | circle of 6.4 m, 0.6 m ahead | 1.44 s | last hit heavy, 1.6 m forward, small hits do not stop you |
+| 绝 (level 10) | 担山赶月 Carry Mountains, Chase the Moon | 135 in 7 hits | 104 | circle of 7.4 m, 0.6 m ahead | 1.65 s | last hit heavy, 1.6 m forward, small hits do not stop you |
+| finisher | 立碑 Raise the Stele | 100 | 0 | narrow line, 1.8 m, 1.8 m wide | 0.54 s | heavy, 1.6 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **举鼎 Lift the Cauldron** (强). 强 breaks far more posture. | **连珠 String of Stones** (强). 强 passes on to those beside the target. |
+| Level 7 | **千斤 A Thousand Pounds** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **推山门 Push the Mountain Gate** (攻). Blows of 攻 throw enemies far back. |
+| Level 10 | **镇石 Weighing Stone** (绝). 绝 seeks the strongest enemy. | **滚石 Rolling Stones** (绝). After 绝 stones go on rolling around you. |
 
 ### 踏浪腿 Wave Treader (`talang`)
 
-拳脚 Fists · 寒汀宫 Cold Isle Palace · grows with 力道 Force and 内息 · 强 every 7 s, 绝 every 50 s
+拳脚 Fists · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
 
-点水 lifts the enemy for about a second. 千层浪 does 50% more while they hang there, and its last kick ends the flight. Elites and bosses stay in the air much shorter.
+Kicks that throw enemies into the air and keep them there.
 
-**强 grows:** level 1: 点水; level 7: 点水 → 千层浪; level 10: 点水 → 千层浪 → 逐波
+- **Signature 浪 Keep Them Up:** Every hit at somebody in the air keeps them there, and the next is stronger, up to six. *Its deed for a 突破 without a teacher: Hit somebody in the air six times in a row, 6 times.* (then 25, then 70)
+- **相合 with 流岚诀 Drifting Mist: 御风 Riding the Wind.** Hits in the air return 真气 and bring 强 and 绝 back sooner.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 踢水 Kick the Water | 15 | 10 | narrow, 2 m ahead, 1 m wide | 0.17 s | – |
-| 攻 2 | 分流 Part the Stream | 16 | 10 | narrow, 2.1 m ahead, 1 m wide | 0.18 s | – |
+| 攻 1 | 踢水 Kick the Water | 15 | 10 | narrow line, 2 m, 1 m wide | 0.17 s | – |
+| 攻 2 | 分流 Part the Stream | 16 | 10 | narrow line, 2.1 m, 1 m wide | 0.18 s | – |
 | 攻 3 | 旋涡 Whirlpool | 24 | 18 | arc in front, 2.2 m, 220° | 0.28 s | heavy |
-| 攻 4 (level 7) | 回涌 Rising Swell | 25 | 19 | all around, 2.6 m | 0.43 s | heavy |
-| 强 | 点水 Touch the Water | 22 | 18 | arc in front, 2.2 m, 120° | 0.28 s | target thrown into the air for 1.05 s |
-| 强 (level 7) | 千层浪 A Thousand Waves | 99 in 7 hits | 66 | straight strip, 2.5 × 1.3 m | 0.78 s | last hit heavy, ×1.5 against enemies in the air, throws far back |
-| 强 (level 10) | 逐波 Chase the Wave | 70 in 3 hits | 46 | straight strip, 2.4 × 1.2 m | 0.5 s | last hit heavy, ×1.6 against enemies in the air, 4.4 m forward |
-| 强 after a dash (level 4) | 回澜 Turning Tide | 26 | 37 | all around, 2.6 m | 0.43 s | heavy, nothing touches you 0–0.17 s |
+| 攻 4 (level 7) | 回涌 Rising Swell | 25 | 19 | circle of 2.6 m | 0.43 s | heavy |
+| 强 | 点水 Touch the Water | 22 | 18 | arc in front, 2.2 m, 120° | 0.28 s | holds 1.1 s |
+| 强 (level 7) | 千层浪 A Thousand Waves | 99 in 7 hits | 66 | strip, 2.5 × 1.3 m | 0.78 s | last hit heavy, more in the air |
+| 强 (level 10) | 逐波 Chase the Wave | 70 in 3 hits | 46 | strip, 2.4 × 1.2 m | 0.5 s | last hit heavy, 4.4 m forward, more in the air |
+| 强 after a dash (level 4) | 回澜 Turning Tide | 26 | 37 | circle of 2.6 m | 0.43 s | heavy |
 | answer | 卸浪 Shed the Wave | 26 | 24 | arc in front, 2.4 m, 220° | 0.21 s | heavy |
 | answer (level 10) | 卸浪 Shed the Wave | 40 | 33 | arc in front, 3 m, 220° | 0.21 s | heavy |
-| 绝 | 踏浪登天 Walk the Wave to Heaven | 145 in 5 hits | 110 | all around, 3 m | 1.2 s | last hit heavy, nothing touches you 0.33–0.9 s, target thrown into the air for 0.7 s, ×1.2 against enemies in the air, throws far back, 1.6 m forward |
-| 绝 (level 4) | 踏浪登天 Walk the Wave to Heaven | 153 in 5 hits | 110 | all around, 3.75 m | 1.2 s | last hit heavy, nothing touches you 0.33–0.9 s, target thrown into the air for 0.7 s, ×1.2 against enemies in the air, throws far back, 1.6 m forward |
-| 绝 (level 7) | 沧海横流 The Sea Overflows | 189 in 7 hits | 127 | all around, 4.2 m | 1.47 s | last hit heavy, small hits do not stop you, nothing touches you 0.33–0.9 s, target thrown into the air for 0.7 s, ×1.2 against enemies in the air, throws far back, 1.6 m forward |
-| 绝 (level 10) | 沧海横流 The Sea Overflows | 225 in 8 hits | 143 | all around, 4.8 m | 1.57 s | last hit heavy, small hits do not stop you, nothing touches you 0.33–0.9 s, target thrown into the air for 0.7 s, ×1.2 against enemies in the air, throws far back, 1.6 m forward |
-| finisher | 沉波 Sinking Wave | 110 | 0 | circle of 2 m, set 0.8 m ahead | 0.54 s | heavy, 1.6 m forward |
+| 绝 | 踏浪登天 Walk the Wave to Heaven | 145 in 5 hits | 110 | circle of 3 m, 0.6 m ahead | 1.2 s | last hit heavy, 1.6 m forward, more in the air, holds 0.7 s |
+| 绝 (level 4) | 踏浪登天 Walk the Wave to Heaven | 153 in 5 hits | 110 | circle of 3.8 m, 0.6 m ahead | 1.2 s | last hit heavy, 1.6 m forward, more in the air, holds 0.7 s |
+| 绝 (level 7) | 沧海横流 The Sea Overflows | 189 in 7 hits | 127 | circle of 4.2 m, 0.6 m ahead | 1.47 s | last hit heavy, 1.6 m forward, small hits do not stop you, more in the air, holds 0.7 s |
+| 绝 (level 10) | 沧海横流 The Sea Overflows | 225 in 8 hits | 143 | circle of 4.8 m, 0.6 m ahead | 1.57 s | last hit heavy, 1.6 m forward, small hits do not stop you, more in the air, holds 0.7 s |
+| finisher | 沉波 Sinking Wave | 110 | 0 | circle of 2 m, 0.8 m ahead | 0.54 s | heavy, 1.6 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **逐浪 Chasing Waves** (强). 强 kicks the same enemy twice more. *2 more touches of 28%.* | **叠浪 Wave on Wave** (强). 强 reaches further, and is stronger in a crowd. *reach ×1.25; +18% with three or more near.* |
-| Level 7 | **踏燕 Treading Swallows** (攻). 攻 is stronger, most of all against a lone enemy. *damage ×1.12; +15% against a lone enemy.* | **涌潮 Rising Tide** (攻). The last blow of 攻 reaches much further. *only the fourth blow; damage ×1.25; reach ×1.5.* |
-| Level 10 | **沉海 Sunk in the Sea** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **潮生 The Tide Comes In** (绝). After 绝 the tide follows you for three seconds. *field of 5 m for 3 s, 39% every 0.5 s, follows you.* |
+| Level 4 | **逐浪 Chasing Waves** (强). 强 kicks the same enemy twice more. | **叠浪 Wave on Wave** (强). 强 reaches further, and is stronger in a crowd. |
+| Level 7 | **踏燕 Treading Swallows** (攻). 攻 is stronger, most of all against a lone enemy. | **涌潮 Rising Tide** (攻). The last blow of 攻 reaches much further. |
+| Level 10 | **沉海 Sunk in the Sea** (绝). 绝 seeks the strongest enemy. | **潮生 The Tide Comes In** (绝). After 绝 the tide follows you for three seconds. |
+
+### 问脉手 Pulse Seeker (`wenmai`)
+
+拳脚 Fists · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
+
+Closes three points on an enemy, one with 攻, one after a dash, one into their blow. Then one palm counts for all.
+
+- **Signature 穴 Three Points:** 攻, a blow right after a dash, and a blow into the enemy's own each close a point. With all three, 强 is devastating. *Its deed for a 突破 without a teacher: Close all three points 12 times.* (then 50, then 130)
+- **相合 with 养息诀 Tended Breath: 回春 Spring Returns.** With all three points closed, 强 returns health and 真气 to you.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 问寸 First Touch | 14 | 8 | narrow line, 2.2 m, 0.9 m wide | 0.23 s | – |
+| 攻 2 | 问关 Second Touch | 14 | 9 | narrow line, 1.5 m, 1.2 m wide | 0.17 s | – |
+| 攻 3 | 问尺 Third Touch | 18 | 12 | narrow line, 1.6 m, 1.2 m wide | 0.18 s | – |
+| 攻 4 (level 7) | 合脉 Pulses Meet | 22 | 14 | arc in front, 2.2 m, 170° | 0.17 s | heavy |
+| 强 | 问脉 Seek the Pulse | 30 | 30 | arc in front, 2.3 m, 130° | 0.28 s | heavy |
+| 强 (level 7) | 封穴 Close the Point | 20 | 20 | narrow line, 2.6 m, 1 m wide | 0.24 s | 2.2 m forward, holds 0.9 s |
+| 强 (level 10) | 连点 Row of Points | 68 in 5 hits | 60 | narrow line, 1.7 m, 1.1 m wide | 0.59 s | last hit heavy |
+| 强 after a dash (level 4) | 绕身 Around the Body | 28 | 18 | narrow line, 2 m, 1.4 m wide | 0.36 s | heavy, 3.4 m forward, passes through enemies, turns round behind them |
+| answer | 截脉 Cut the Pulse | 32 | 24 | arc in front, 2.2 m, 170° | 0.17 s | heavy, holds 0.9 s |
+| answer (level 10) | 截脉 Cut the Pulse | 39 | 32 | arc in front, 2.5 m, 170° | 0.17 s | heavy, holds 0.9 s |
+| 绝 | 百脉俱寂 Every Pulse Silent | 84 | 80 | circle of 4.8 m, 0.4 m ahead | 0.9 s | heavy, 1.6 m forward, holds 0.9 s |
+| 绝 (level 4) | 百脉俱寂 Every Pulse Silent | 92 | 80 | circle of 5.8 m, 0.4 m ahead | 0.9 s | heavy, 1.6 m forward, holds 0.9 s |
+| 绝 (level 7) | 一掌太虚 Palm of the Great Void | 110 in 5 hits | 92 | circle of 6.7 m, 0.4 m ahead | 1.44 s | last hit heavy, 1.6 m forward, small hits do not stop you, holds 0.9 s |
+| 绝 (level 10) | 一掌太虚 Palm of the Great Void | 130 in 7 hits | 104 | circle of 7.7 m, 0.4 m ahead | 1.65 s | last hit heavy, 1.6 m forward, small hits do not stop you, holds 0.9 s |
+| finisher | 归寂 Return to Silence | 100 | 0 | narrow line, 1.8 m, 1.8 m wide | 0.54 s | heavy, 1.6 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **点死 Dead Point** (强). 强 strikes the same enemy a second time. | **通脉 Open Pulse** (强). Every hit of 强 brings your arts back sooner. |
+| Level 7 | **寸进 Inch by Inch** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **游走 Wandering Hands** (攻). Blows of 攻 bring 强 and 绝 back sooner. |
+| Level 10 | **独脉 One Pulse** (绝). 绝 seeks the strongest enemy. | **余韵 After-Sound** (绝). After 绝 the stillness follows you. |
+
+### 扶醉拳 Leaning Drunkard (`fuzui`)
+
+拳脚 Fists · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
+
+Every dash is a cup. A cup makes the blows harder and lets a small blow slip past.
+
+- **Signature 杯 Cups:** A dash is a cup, up to three. Cups make you stronger, and each lets one small blow slip past. *Its deed for a 突破 without a teacher: Let 12 blows slip past.* (then 50, then 130)
+- **相合 with 回镜功 Returning Mirror: 借力 Borrowed Force.** Whoever you slip past is struck by their own force.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 举杯 Raise the Cup | 19 | 12 | arc in front, 2.2 m, 220° | 0.28 s | – |
+| 攻 2 | 让席 Offer the Seat | 17 | 12 | narrow line, 1.6 m, 1.2 m wide | 0.18 s | – |
+| 攻 3 | 推盏 Push the Bowl Away | 22 | 20 | narrow line, 1.6 m, 1.5 m wide | 0.24 s | heavy |
+| 攻 4 (level 7) | 扫案 Sweep the Table | 23 | 17 | circle of 2.6 m | 0.43 s | heavy |
+| 强 | 醉倒 Fall Over | 38 | 40 | circle of 2.1 m, 0.9 m ahead | 0.38 s | heavy, 1.8 m forward |
+| 强 (level 7) | 卧榻 Lie Down | 26 | 34 | circle of 2.6 m | 0.43 s | heavy |
+| 强 (level 10) | 酒令 Drinking Game | 68 in 5 hits | 60 | narrow line, 1.7 m, 1.1 m wide | 0.59 s | last hit heavy |
+| 强 after a dash (level 4) | 踉跄 Stumble | 60 in 3 hits | 42 | strip, 2.4 × 1.2 m | 0.5 s | last hit heavy, 4.4 m forward |
+| answer | 借酒 Blame the Wine | 30 | 22 | arc in front, 2.4 m, 220° | 0.21 s | heavy |
+| answer (level 10) | 借酒 Blame the Wine | 37 | 30 | arc in front, 2.7 m, 220° | 0.21 s | heavy |
+| 绝 | 长醉 Long Drunk | 154 in 7 hits | 98 | circle of 3.4 m, 0.4 m ahead | 1.4 s | last hit heavy, 8 m forward, small hits do not stop you |
+| 绝 (level 4) | 长醉 Long Drunk | 165 in 7 hits | 98 | circle of 4.2 m, 0.4 m ahead | 1.4 s | last hit heavy, 8 m forward, small hits do not stop you |
+| 绝 (level 7) | 玉山倾倒 The Jade Mountain Falls | 201 in 9 hits | 113 | circle of 4.8 m, 0.4 m ahead | 1.67 s | last hit heavy, 8 m forward, small hits do not stop you |
+| 绝 (level 10) | 玉山倾倒 The Jade Mountain Falls | 239 in 10 hits | 127 | circle of 5.4 m, 0.4 m ahead | 1.77 s | last hit heavy, 8 m forward, small hits do not stop you |
+| finisher | 大醉 Dead Drunk | 100 | 0 | narrow line, 1.8 m, 1.8 m wide | 0.54 s | heavy, 1.6 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **千杯 A Thousand Cups** (强). 强 is stronger among a crowd. | **独酌 Drinking Alone** (强). 强 does far more to one enemy alone. |
+| Level 7 | **酒力 Strength of Wine** (攻). Blows of 攻 break more posture. | **乱步 Wild Steps** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **不醒 Never Sober** (绝). 绝 seeks the strongest enemy. | **余香 Lingering Scent** (绝). After 绝 you go on swaying through the crowd. |
 
 ### 破阵枪法 Line Breaker (`pozhen`)
 
-长兵器 Long weapon · 北朔营 Northern Camp · grows with 力道 Force and 内息 · 强 every 8 s, 绝 every 50 s
+长兵器 Long weapon · taught by 北朔营 Northern Camp (first) · grows with force and breath · 强 every 8 s, 绝 every 50 s
 
-攻 and most of 强 are straight strips, so line enemies up. The answer and 拒马 sweep to clear the sides.
+Long thrusts that pierce a whole line, and sweeps that keep the crowd away.
 
-**强 grows:** level 1: 出阵; level 7: 出阵 → 挑旗; level 10: 出阵 → 挑旗 → 连营
+- **Signature 阵 In a Row:** Each further enemy on one thrust is hit harder than the one before. *Its deed for a 突破 without a teacher: Pierce three enemies at once 10 times.* (then 40, then 110)
+- **相合 with 赤曜诀 Crimson Sun: 火阵 Line of Fire.** Rows and heavy thrusts burst into flame behind the target.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 直刺 Straight Thrust | 16 | 9 | straight strip, 3.7 × 0.8 m | 0.23 s | – |
-| 攻 2 | 连刺 Twin Thrust | 21 in 2 hits | 12 | straight strip, 3.7 × 0.8 m | 0.31 s | – |
+| 攻 1 | 直刺 Straight Thrust | 16 | 9 | strip, 3.7 × 1.3 m | 0.23 s | – |
+| 攻 2 | 连刺 Twin Thrust | 21 in 2 hits | 12 | strip, 3.7 × 1.3 m | 0.31 s | – |
 | 攻 3 | 横扫 Wide Sweep | 23 | 18 | arc in front, 3.4 m, 190° | 0.31 s | heavy |
-| 攻 4 (level 7) | 压阵 Hold the Rear | 24 | 18 | straight strip, 3.2 × 1.6 m | 0.33 s | heavy |
-| 强 | 出阵 Sally Out | 29 | 19 | straight strip, 5 × 1 m | 0.3 s | heavy, 3.4 m forward |
-| 强 (level 7) | 挑旗 Lift the Banner | 29 | 35 | straight strip, 3.2 × 1.6 m | 0.33 s | heavy, target held at a pressure point for 0.65 s |
-| 强 (level 10) | 连营 Camp after Camp | 83 in 7 hits | 62 | straight strip, 4 × 1.2 m | 0.83 s | last hit heavy, throws far back, 1.8 m forward |
-| 强 after a dash (level 4) | 拒马 Hold the Line | 33 in 2 hits | 29 | all around, 3.4 m | 0.52 s | heavy, small hits do not stop you, throws far back |
-| answer | 推门 Push the Door | 14 | 21 | arc in front, 3.8 m, 200° | 0.25 s | heavy, throws far back |
-| answer (level 10) | 推门 Push the Door | 22 | 28 | arc in front, 4.75 m, 200° | 0.25 s | heavy, throws far back |
-| 绝 | 破阵 Break the Line | 115 in 3 hits | 91 | straight strip, 3.4 × 2.2 m | 1 s | heavy, small hits do not stop you, passes through enemies, throws far back, 8 m forward |
-| 绝 (level 4) | 破阵 Break the Line | 122 in 3 hits | 91 | straight strip, 4.25 × 2.75 m | 1 s | heavy, small hits do not stop you, passes through enemies, throws far back, 8 m forward |
-| 绝 (level 7) | 千军辟易 An Army Gives Way | 150 in 5 hits | 104 | straight strip, 4.76 × 4.4 m | 1.27 s | heavy, small hits do not stop you, passes through enemies, throws far back, 8 m forward |
-| 绝 (level 10) | 千军辟易 An Army Gives Way | 179 in 6 hits | 118 | straight strip, 5.44 × 5.72 m | 1.38 s | heavy, small hits do not stop you, passes through enemies, throws far back, 8 m forward |
-| finisher | 插旗 Plant the Banner | 103 | 0 | straight strip, 4 × 1 m | 0.54 s | heavy, throws far back, 2 m forward |
+| 攻 4 (level 7) | 压阵 Hold the Rear | 24 | 18 | strip, 3.8 × 1.6 m | 0.33 s | heavy |
+| 强 | 出阵 Sally Out | 29 | 19 | strip, 5 × 1.8 m | 0.3 s | heavy, 3.4 m forward |
+| 强 (level 7) | 挑旗 Lift the Banner | 29 | 35 | strip, 3.2 × 1.6 m | 0.33 s | heavy, holds 0.7 s |
+| 强 (level 10) | 连营 Camp after Camp | 83 in 7 hits | 62 | strip, 4 × 1.7 m | 0.83 s | last hit heavy, 1.8 m forward |
+| 强 after a dash (level 4) | 拒马 Hold the Line | 33 in 2 hits | 29 | circle of 3.4 m | 0.52 s | heavy, small hits do not stop you |
+| answer | 推门 Push the Door | 14 | 21 | arc in front, 3.8 m, 200° | 0.25 s | heavy |
+| answer (level 10) | 推门 Push the Door | 22 | 28 | arc in front, 4.8 m, 200° | 0.25 s | heavy |
+| 绝 | 破阵 Break the Line | 115 in 3 hits | 91 | strip, 3.4 × 2.2 m | 1 s | heavy, 8 m forward, passes through enemies, small hits do not stop you |
+| 绝 (level 4) | 破阵 Break the Line | 122 in 3 hits | 91 | strip, 4.2 × 2.8 m | 1 s | heavy, 8 m forward, passes through enemies, small hits do not stop you |
+| 绝 (level 7) | 千军辟易 An Army Gives Way | 150 in 5 hits | 104 | strip, 4.8 × 4.4 m | 1.27 s | heavy, 8 m forward, passes through enemies, small hits do not stop you |
+| 绝 (level 10) | 千军辟易 An Army Gives Way | 179 in 6 hits | 118 | strip, 5.4 × 5.7 m | 1.38 s | heavy, 8 m forward, passes through enemies, small hits do not stop you |
+| finisher | 插旗 Plant the Banner | 103 | 0 | strip, 4 × 1 m | 0.54 s | heavy, 2 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **穿云 Through the Clouds** (强). 强 is stronger, most of all against a lone enemy. *damage ×1.1; +20% against a lone enemy.* | **横扫 Broad Sweep** (强). 强 passes on to those beside the target. *34% to others within 2.5 m of the target.* |
-| Level 7 | **点将 Name the General** (攻). Every blow of 攻 at the same enemy is stronger than the last. *+9% for each hit in a row, up to +45%.* | **拒马 Barricade** (answer). The answer sweeps all around and throws enemies back. *damage ×1.1; knockback ×1.8; reach ×1.2; hits all around.* |
-| Level 10 | **擒王 Take the King** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **鼓阵 War Drums** (绝). After 绝 the drums go on around you. *field of 5 m for 3 s, 39% every 0.5 s, follows you.* |
+| Level 4 | **穿云 Through the Clouds** (强). 强 is stronger, most of all against a lone enemy. | **横扫 Broad Sweep** (强). 强 passes on to those beside the target. |
+| Level 7 | **点将 Name the General** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **拒马 Barricade** (answer). The answer sweeps all around and throws enemies back. |
+| Level 10 | **擒王 Take the King** (绝). 绝 seeks the strongest enemy. | **鼓阵 War Drums** (绝). After 绝 the drums go on around you. |
+
+### 铁闩枪法 Barred Gate (`tieshuan`)
+
+长兵器 Long weapon · taught by 北朔营 Northern Camp (second) · grows with force and breath · 强 every 8 s, 绝 every 50 s
+
+强 bars the way in front of you: whoever runs into it is stopped.
+
+- **Signature 闩 The Bar:** For three seconds 强 bars the way in front of you: whoever moves or strikes there is thrown back, and you lose less. *Its deed for a 突破 without a teacher: Throw 15 attackers back at the gate.* (then 60, then 150)
+- **相合 with 磐岳功 Bedrock: 山门 Mountain Gate.** The gate stands longer, nothing moves you behind it, and it shakes everybody near whom it stops.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 探门 Try the Gate | 16 | 9 | strip, 3.7 × 1.3 m | 0.23 s | – |
+| 攻 2 | 守门 Hold the Gate | 17 | 9 | strip, 3.7 × 1.3 m | 0.23 s | – |
+| 攻 3 | 关门 Shut the Gate | 22 | 17 | arc in front, 3.4 m, 190° | 0.31 s | heavy |
+| 攻 4 (level 7) | 顶门 Prop the Door | 23 | 17 | strip, 3.8 × 1.6 m | 0.33 s | heavy |
+| 强 | 落闩 Drop the Bar | 38 in 2 hits | 28 | circle of 3.4 m | 0.52 s | heavy, small hits do not stop you |
+| 强 (level 7) | 挑帘 Lift the Curtain | 28 | 34 | strip, 3.2 × 1.6 m | 0.33 s | heavy, holds 0.6 s |
+| 强 (level 10) | 乱枪 Many Spears | 80 in 7 hits | 60 | strip, 4 × 1.7 m | 0.83 s | last hit heavy, 1.8 m forward |
+| 强 after a dash (level 4) | 退守 Fall Back | 28 | 24 | arc in front, 3.4 m, 190° | 0.31 s | heavy, 2.2 m back |
+| answer | 推闩 Push the Bar | 20 | 26 | arc in front, 3.8 m, 200° | 0.25 s | heavy |
+| answer (level 10) | 推闩 Push the Bar | 24 | 35 | arc in front, 4.3 m, 200° | 0.25 s | heavy |
+| 绝 | 万夫莫开 Not for Ten Thousand | 131 in 6 hits | 116 | circle of 5.2 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 4) | 万夫莫开 Not for Ten Thousand | 141 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 7) | 铁壁千关 A Thousand Iron Gates | 158 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 铁壁千关 A Thousand Iron Gates | 175 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| finisher | 封门 Seal the Gate | 100 | 0 | strip, 4 × 1 m | 0.54 s | heavy, 2 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **拒门 Closed to All** (强). 强 breaks far more posture. | **开门 Open Gate** (强). 强 is wider and throws enemies far back. |
+| Level 7 | **一夫 One Man** (攻). Blows of 攻 are stronger among a crowd. | **长关 Long Pass** (攻). Blows of 攻 reach further. |
+| Level 10 | **破关 Break the Pass** (绝). 绝 seeks the strongest enemy. | **连关 Pass after Pass** (绝). After 绝 the spears go on around you. |
 
 ### 扫叶棍法 Leaf Sweeper (`saoye`)
 
-长兵器 Long weapon · 镇岳门 Mountain Gate · grows with 力道 Force and 内息 · 强 every 8 s, 绝 every 55 s
+长兵器 Long weapon · found on the road · grows with force and breath · 强 every 8 s, 绝 every 55 s
 
-Sweeps gather or spread the crowd. From level 7 the ultimate changes kind: ink dragons fly out and hunt everybody in 16 m. They reach the whole field, but do less to a single enemy than the ultimate before.
+Wide sweeps that decide who stands where.
 
-**强 grows:** level 1: 扫阶; level 7: 扫阶 → 旋风; level 10: 扫阶 → 旋风 → 拨叶
+- **Signature 落叶 Falling Leaves:** Enemies that you sweep away knock over whom they hit. *Its deed for a 突破 without a teacher: Knock over two others at once 12 times.* (then 50, then 130)
+- **相合 with 回镜功 Returning Mirror: 风回叶 The Wind Turns.** Whoever hurts you makes the leaves fly: everybody near is swept back.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 左扫 Left Sweep | 12 | 8 | arc in front, 2.9 m, 180° | 0.27 s | – |
 | 攻 2 | 右扫 Right Sweep | 12 | 8 | arc in front, 2.9 m, 180° | 0.27 s | – |
-| 攻 3 | 敲钟 Strike the Bell | 24 | 20 | narrow, 3 m ahead, 1.2 m wide | 0.29 s | heavy |
+| 攻 3 | 敲钟 Strike the Bell | 24 | 20 | narrow line, 3 m, 1.2 m wide | 0.29 s | heavy |
 | 攻 4 (level 7) | 回风 Turning Wind | 24 in 2 hits | 20 | arc in front, 3.6 m, 220° | 0.46 s | pulls 1 m |
 | 强 | 扫阶 Sweep the Steps | 29 | 37 | arc in front, 3.6 m, 240° | 0.37 s | heavy |
-| 强 (level 7) | 旋风 Whirlwind | 116 in 5 hits | 73 | all around, 3.4 m | 1.14 s | last hit heavy, small hits do not stop you, throws far back, 3.6 m forward |
+| 强 (level 7) | 旋风 Whirlwind | 116 in 5 hits | 73 | circle of 3.4 m | 1.14 s | last hit heavy, 3.6 m forward, small hits do not stop you |
 | 强 (level 10) | 拨叶 Part the Leaves | 36 in 2 hits | 24 | arc in front, 3.6 m, 220° | 0.46 s | pulls 2.2 m |
-| 强 after a dash (level 4) | 落木 Falling Wood | 41 | 36 | straight strip, 4.4 × 1.6 m | 0.62 s | heavy, nothing touches you 0.15–0.33 s, 2.8 m forward |
-| answer | 回帚 Returning Broom | 14 | 19 | arc in front, 3.6 m, 220° | 0.23 s | heavy, throws far back |
-| answer (level 10) | 回帚 Returning Broom | 27 | 29 | all around, 4.4 m | 0.23 s | heavy, throws far back |
-| 绝 | 满山秋 Autumn on the Mountain | 111 in 6 hits | 99 | all around, 5.2 m | 1.62 s | last hit heavy, small hits do not stop you, pulls 1.4 m |
-| 绝 (level 4) | 满山秋 Autumn on the Mountain | 120 in 6 hits | 99 | all around, 6.6 m | 1.62 s | last hit heavy, small hits do not stop you, pulls 1.4 m |
-| 绝 (level 7) | 游龙出海 The Dragon Rises | 123 per dragon | 76 each | 1 ink dragon hunting everybody within 16 m | 1.3 s | heavy, small hits do not stop you |
-| 绝 (level 10) | 双龙出海 Two Dragons Rise | 71 per dragon | 48 each | 2 ink dragons hunting everybody within 16 m | 1.3 s | heavy, small hits do not stop you |
-| finisher | 叶落归根 Leaves to the Root | 85 | 0 | circle of 2.2 m, set 1.4 m ahead | 0.64 s | heavy, 2 m forward |
+| 强 after a dash (level 4) | 落木 Falling Wood | 41 | 36 | strip, 4.4 × 1.6 m | 0.62 s | heavy, 2.8 m forward |
+| answer | 回帚 Returning Broom | 14 | 19 | arc in front, 3.6 m, 220° | 0.23 s | heavy |
+| answer (level 10) | 回帚 Returning Broom | 27 | 29 | circle of 4.4 m | 0.23 s | heavy |
+| 绝 | 满山秋 Autumn on the Mountain | 111 in 6 hits | 99 | circle of 5.2 m | 1.62 s | last hit heavy, small hits do not stop you, pulls 1.4 m |
+| 绝 (level 4) | 满山秋 Autumn on the Mountain | 120 in 6 hits | 99 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you, pulls 1.4 m |
+| 绝 (level 7) | 游龙出海 The Dragon Rises | 122 | 76 | spirits, 1 × 16 × 18 × 1.1 m | 1.3 s | heavy, small hits do not stop you |
+| 绝 (level 10) | 双龙出海 Two Dragons Rise | 71 | 47 | spirits, 2 × 16 × 18 × 1.1 m | 1.3 s | heavy, small hits do not stop you |
+| finisher | 叶落归根 Leaves to the Root | 85 | 0 | circle of 2.2 m, 1.4 m ahead | 0.64 s | heavy, 2 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **重帚 Heavy Broom** (强). 强 is stronger and takes more posture. *damage ×1.12; posture damage ×1.3.* | **落叶 Falling Leaves** (强). 强 is wider and sweeps enemies together. *reach ×1.2; pulls 1 m.* |
-| Level 7 | **叩门 Knock at the Gate** (攻). 攻 takes more posture. *damage ×1.05; posture damage ×1.4.* | **满地 Leaves Everywhere** (攻). Blows of 攻 pass on to those beside the target. *25% to others within 2.4 m of the target.* |
-| Level 10 | **争珠 One Pearl** (绝). The dragons strike the strongest enemy harder. *×1.45 on the strongest, ×0.75 on the others.* | **群龙 Host of Dragons** (绝). A third dragon joins the two. *damage ×0.85; +1 dragon.* |
+| Level 4 | **重帚 Heavy Broom** (强). 强 is stronger and takes more posture. | **落叶 Falling Leaves** (强). 强 is wider and sweeps enemies together. |
+| Level 7 | **叩门 Knock at the Gate** (攻). 攻 takes more posture. | **满地 Leaves Everywhere** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **争珠 One Pearl** (绝). The dragons strike the strongest enemy harder. | **群龙 Host of Dragons** (绝). A third dragon joins the two. |
 
-### 藏锋匕法 Hidden Edge (`cangfeng`)
+### 坠星枪法 Falling Star (`zhuixing`)
 
-短兵器 Short weapon · 无灯巷 Lampless Lane · grows with 身法 Agility and 内息 · 强 every 6 s, 绝 every 45 s
+长兵器 Long weapon · found on the road · grows with force and breath · 强 every 7 s, 绝 every 50 s
 
-Must stand close, but has several moments when nothing touches it. 贴影 after a dash ends behind the enemy. Wounds do not grow with levels, so blows matter more later.
+Vaults on the spear and comes down on the crowd. Each landing that hits brings the next one closer.
 
-**强 grows:** level 1: 露刃; level 7: 露刃 → 连环; level 10: 露刃 → 错身 → 连环
+- **Signature 坠 Falling:** A landing that hits makes the next 强 come sooner and harder, up to three in a row. *Its deed for a 突破 without a teacher: Land three times in a row 8 times.* (then 35, then 90)
+- **相合 with 寒潭心法 Cold Pool: 霜坠 Falling Frost.** Every landing leaves frost on everybody around it.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 点刺 Point Thrust | 12 | 7 | narrow, 1.6 m ahead, 0.9 m wide | 0.14 s | – |
+| 攻 1 | 仰刺 Upward Thrust | 16 | 9 | strip, 3.7 × 1.3 m | 0.23 s | – |
+| 攻 2 | 双星 Twin Stars | 20 in 2 hits | 12 | strip, 3.7 × 1.3 m | 0.31 s | – |
+| 攻 3 | 起势 Rise | 22 | 17 | arc in front, 3.4 m, 190° | 0.31 s | heavy |
+| 攻 4 (level 7) | 踏地 Stamp the Ground | 23 | 17 | narrow line, 3 m, 1.2 m wide | 0.29 s | heavy |
+| 强 | 坠星 Falling Star | 38 | 34 | circle of 2.5 m, 1.3 m ahead | 0.62 s | heavy, 4 m forward |
+| 强 (level 7) | 流火 Trailing Fire | 32 | 44 | circle of 2.8 m, 1.2 m ahead | 0.62 s | heavy, 3.2 m forward |
+| 强 (level 10) | 陨落 Meteor | 44 | 44 | circle of 3.4 m, 1.2 m ahead | 0.62 s | heavy, 3.2 m forward |
+| 强 after a dash (level 4) | 踏杆 Step off the Shaft | 36 | 30 | circle of 2.3 m, 0.6 m ahead | 0.62 s | heavy, 5 m forward, passes through enemies |
+| answer | 拔地 Leave the Ground | 26 | 26 | arc in front, 3.8 m, 200° | 0.25 s | heavy |
+| answer (level 10) | 拔地 Leave the Ground | 32 | 35 | arc in front, 4.3 m, 200° | 0.25 s | heavy |
+| 绝 | 七星 Seven Stars | 131 in 6 hits | 116 | circle of 5.2 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 4) | 七星 Seven Stars | 141 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 7) | 天河倒泻 The Sky River Pours Down | 158 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 天河倒泻 The Sky River Pours Down | 175 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| finisher | 星沉 The Star Sinks | 100 | 0 | circle of 2.2 m, 1.4 m ahead | 0.64 s | heavy, 2 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **天火 Fire from Heaven** (强). 强 leaves a wound that burns on. | **连星 Row of Stars** (强). Every hit of 强 brings your arts back sooner. |
+| Level 7 | **登高 Climb** (攻). Blows of 攻 bring 强 and 绝 back sooner. | **望气 Read the Sky** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **孤星 Lone Star** (绝). 绝 seeks the strongest enemy. | **星雨 Rain of Stars** (绝). After 绝 stars go on falling around you. |
+
+### 立旗枪法 Standing Banner (`liqi`)
+
+长兵器 Long weapon · found on the road · grows with force and breath · 强 every 8 s, 绝 every 55 s
+
+Plants a banner. Inside its circle you and your friends hit harder and lose less.
+
+- **Signature 旗 The Banner:** 强 and 绝 plant a banner for eight seconds. Inside its circle every hero does 15% more and loses 20% less. *Its deed for a 突破 without a teacher: Bring down 15 enemies at the banner.* (then 60, then 150)
+- **相合 with 饮锋诀 Drinking Edge: 血旗 Red Banner.** Kills at the banner keep it standing and return health.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 展旗 Unfurl | 16 | 10 | arc in front, 2.9 m, 180° | 0.27 s | – |
+| 攻 2 | 卷旗 Furl | 16 | 10 | arc in front, 2.9 m, 180° | 0.27 s | – |
+| 攻 3 | 点兵 Call the Roll | 28 | 24 | narrow line, 3 m, 1.2 m wide | 0.29 s | heavy |
+| 攻 4 (level 7) | 巡营 Walk the Camp | 23 | 17 | arc in front, 3.6 m, 240° | 0.37 s | heavy |
+| 强 | 立旗 Plant the Banner | 32 | 30 | arc in front, 3.6 m, 240° | 0.37 s | heavy |
+| 强 (level 7) | 击鼓 Beat the Drum | 34 | 26 | narrow line, 3 m, 1.2 m wide | 0.29 s | heavy |
+| 强 (level 10) | 翻旗 Banner Whirl | 132 in 5 hits | 86 | circle of 3.4 m | 1.14 s | last hit heavy, 3.6 m forward, small hits do not stop you |
+| 强 after a dash (level 4) | 掠阵 Along the Line | 28 | 18 | strip, 4 × 1.8 m | 0.3 s | heavy, 3.4 m forward |
+| answer | 护旗 Guard the Colours | 24 | 22 | arc in front, 3.6 m, 220° | 0.23 s | heavy |
+| answer (level 10) | 护旗 Guard the Colours | 29 | 30 | arc in front, 4 m, 220° | 0.23 s | heavy |
+| 绝 | 大旗不倒 The Banner Stands | 131 in 6 hits | 116 | circle of 5.2 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 4) | 大旗不倒 The Banner Stands | 141 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 7) | 山河一旗 One Banner, All the Land | 158 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 山河一旗 One Banner, All the Land | 175 in 6 hits | 116 | circle of 6.6 m | 1.62 s | last hit heavy, small hits do not stop you |
+| finisher | 夺旗 Take Their Colours | 100 | 0 | circle of 2.2 m, 1.4 m ahead | 0.64 s | heavy, 2 m forward |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **战鼓 War Drum** (强). Every hit of 强 brings your arts back sooner. | **列阵 In Formation** (强). 强 is stronger among a crowd. |
+| Level 7 | **夺气 Take Their Spirit** (攻). Blows of 攻 break more posture. | **长旗 Long Banner** (攻). Blows of 攻 reach further. |
+| Level 10 | **斩将 Strike the General** (绝). 绝 seeks the strongest enemy. | **旌旗 A Field of Flags** (绝). After 绝 the banners go on sweeping around you. |
+
+### 藏锋匕法 Hidden Edge (`cangfeng`)
+
+短兵器 Short weapon · taught by 无灯巷 Lampless Lane (first) · grows with agility and breath · 强 every 6 s, 绝 every 45 s
+
+Slip behind, make them bleed, finish. Short reach, very quick.
+
+- **Signature 背 Behind Them:** Blows from behind, or at the helpless, are stronger and leave a wound. *Its deed for a 突破 without a teacher: Strike 25 times from behind.* (then 100, then 260)
+- **相合 with 归墟诀 Returning Void: 噬影 Swallowed by the Shadow.** A blow from behind drags everybody near towards its target and brings your arts back sooner.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 点刺 Point Thrust | 12 | 7 | narrow line, 1.6 m, 0.9 m wide | 0.14 s | – |
 | 攻 2 | 反削 Reverse Cut | 12 | 7 | arc in front, 1.8 m, 160° | 0.16 s | – |
 | 攻 3 | 双错 Twin Cross | 36 in 2 hits | 25 | arc in front, 1.8 m, 170° | 0.3 s | last hit heavy |
-| 攻 4 (level 7) | 归鞘 Back to the Sheath | 26 | 19 | narrow, 2 m ahead, 1.2 m wide | 0.17 s | heavy |
-| 强 | 露刃 Bared Blade | 40 in 2 hits | 22 | arc in front, 2 m, 170° | 0.29 s | wound of 32 health |
-| 强 (level 7) | 连环 Linked Stabs | 93 in 8 hits | 59 | narrow, 1.8 m ahead, 1.1 m wide | 0.73 s | last hit heavy, wound of 16 health, 1.6 m forward |
-| 强 (level 10) | 错身 Slip Past | 36 in 2 hits | 20 | all around, 2.1 m | 0.32 s | nothing touches you 0–0.22 s, 1.6 m back |
-| 强 after a dash (level 4) | 贴影 Close as a Shadow | 43 | 20 | narrow, 2 m ahead, 1.4 m wide | 0.36 s | heavy, nothing touches you 0.05–0.19 s, passes through and turns round behind the enemy, 3.4 m forward |
-| answer | 背刺 Backstab | 35 | 27 | narrow, 2 m ahead, 1.2 m wide | 0.17 s | heavy, wound of 24 health |
-| answer (level 10) | 背刺 Backstab | 36 | 36 | narrow, 2.5 m ahead, 1.5 m wide | 0.17 s | heavy, wound of 24 health |
-| 绝 | 藏锋 Hidden Edge | 125 in 5 hits | 90 | all around, 3.4 m | 1.05 s | last hit heavy, nothing touches you 0.08–0.8 s, wound of 40 health |
-| 绝 (level 4) | 藏锋 Hidden Edge | 133 in 5 hits | 90 | all around, 4.25 m | 1.05 s | last hit heavy, nothing touches you 0.08–0.8 s, wound of 40 health |
-| 绝 (level 7) | 十面无影 Ten Sides, No Shadow | 163 in 7 hits | 103 | all around, 4.76 m | 1.32 s | last hit heavy, small hits do not stop you, nothing touches you 0.08–0.8 s, wound of 40 health |
-| 绝 (level 10) | 十面无影 Ten Sides, No Shadow | 195 in 8 hits | 116 | all around, 5.44 m | 1.43 s | last hit heavy, small hits do not stop you, nothing touches you 0.08–0.8 s, wound of 40 health |
-| finisher | 封喉 Throat Seal | 112 | 0 | narrow, 2.4 m ahead, 1.4 m wide | 0.5 s | heavy, passes through and turns round behind the enemy, 3 m forward |
+| 攻 4 (level 7) | 归鞘 Back to the Sheath | 26 | 19 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy |
+| 强 | 露刃 Bared Blade | 40 in 2 hits | 22 | arc in front, 2 m, 170° | 0.29 s | wound |
+| 强 (level 7) | 连环 Linked Stabs | 93 in 8 hits | 59 | narrow line, 1.8 m, 1.1 m wide | 0.73 s | last hit heavy, 1.6 m forward, wound |
+| 强 (level 10) | 错身 Slip Past | 36 in 2 hits | 20 | circle of 2.1 m | 0.32 s | 1.6 m back |
+| 强 after a dash (level 4) | 贴影 Close as a Shadow | 43 | 20 | narrow line, 2 m, 1.4 m wide | 0.36 s | heavy, 3.4 m forward, passes through enemies, turns round behind them |
+| answer | 背刺 Backstab | 35 | 27 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy, wound |
+| answer (level 10) | 背刺 Backstab | 36 | 36 | narrow line, 2.5 m, 1.5 m wide | 0.17 s | heavy, wound |
+| 绝 | 藏锋 Hidden Edge | 125 in 5 hits | 90 | circle of 3.4 m, 0.6 m ahead | 1.05 s | last hit heavy, wound |
+| 绝 (level 4) | 藏锋 Hidden Edge | 133 in 5 hits | 90 | circle of 4.2 m, 0.6 m ahead | 1.05 s | last hit heavy, wound |
+| 绝 (level 7) | 十面无影 Ten Sides, No Shadow | 163 in 7 hits | 103 | circle of 4.8 m, 0.6 m ahead | 1.32 s | last hit heavy, small hits do not stop you, wound |
+| 绝 (level 10) | 十面无影 Ten Sides, No Shadow | 195 in 8 hits | 116 | circle of 5.4 m, 0.6 m ahead | 1.43 s | last hit heavy, small hits do not stop you, wound |
+| finisher | 封喉 Throat Seal | 112 | 0 | narrow line, 2.4 m, 1.4 m wide | 0.5 s | heavy, 3 m forward, passes through enemies, turns round behind them |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **见血 Drawn Blood** (强). 强 leaves deeper wounds. *wound of 6 health.* | **掠影 Passing Shadow** (强). 强 passes on to those beside the target. *34% to others within 2.4 m of the target.* |
-| Level 7 | **封喉 Sealed Throat** (answer). The answer ends a wounded enemy. *damage ×1.1; +70% below 35% health.* | **穿花 Among the Flowers** (攻). Every hit of 攻 brings 强 and 绝 back sooner still. *each hit takes 0.25 s more off both waits.* |
-| Level 10 | **夺命 Last Breath** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **影舞 Dance of Shadows** (绝). After 绝 shadows go on cutting around you. *field of 4.5 m for 3 s, 39% every 0.5 s, follows you.* |
+| Level 4 | **见血 Drawn Blood** (强). 强 leaves deeper wounds. | **掠影 Passing Shadow** (强). 强 passes on to those beside the target. |
+| Level 7 | **封喉 Sealed Throat** (answer). The answer ends a wounded enemy. | **穿花 Among the Flowers** (攻). Every hit of 攻 brings 强 and 绝 back sooner still. |
+| Level 10 | **夺命 Last Breath** (绝). 绝 seeks the strongest enemy. | **影舞 Dance of Shadows** (绝). After 绝 shadows go on cutting around you. |
+
+### 留影匕法 Left-Behind Shadow (`liuyingbi`)
+
+短兵器 Short weapon · taught by 无灯巷 Lampless Lane (second) · grows with agility and breath · 强 every 6 s, 绝 every 45 s
+
+A dash leaves your shadow behind. 强 returns to it and cuts everybody between.
+
+- **Signature 影 The Shadow:** A dash leaves your shadow, which enemies take for you. 强 returns to it through everybody between. While it stands, you are stronger. *Its deed for a 突破 without a teacher: Return through two enemies 8 times.* (then 35, then 90)
+- **相合 with 流岚诀 Drifting Mist: 双影 Two Shadows.** The return strikes at both ends, and leaves another shadow where you came from.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 试影 Try the Shadow | 12 | 6 | narrow line, 1.6 m, 0.9 m wide | 0.14 s | – |
+| 攻 2 | 掠影 Skim the Shadow | 12 | 6 | arc in front, 1.8 m, 160° | 0.16 s | – |
+| 攻 3 | 叠影 Shadow on Shadow | 33 in 2 hits | 22 | arc in front, 1.8 m, 170° | 0.3 s | last hit heavy |
+| 攻 4 (level 7) | 断影 Cut the Shadow | 23 | 17 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy |
+| 强 | 归影 Back to the Shadow | 40 in 2 hits | 26 | circle of 2.3 m | 0.32 s | – |
+| 强 (level 7) | 影舞 Shadow Dance | 83 in 8 hits | 53 | narrow line, 1.8 m, 1.1 m wide | 0.73 s | last hit heavy, 1.6 m forward |
+| 强 (level 10) | 穿影 Through the Shadow | 32 | 18 | narrow line, 2 m, 1.4 m wide | 0.36 s | heavy, 3.4 m forward, passes through enemies, turns round behind them |
+| 强 after a dash (level 4) | 双影归一 Two Shadows, One | 48 in 2 hits | 32 | circle of 2.4 m | 0.32 s | – |
+| answer | 移影 Shadow Steps Aside | 31 | 24 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy |
+| answer (level 10) | 移影 Shadow Steps Aside | 38 | 32 | narrow line, 2.2 m, 1.3 m wide | 0.17 s | heavy |
+| 绝 | 千身 A Thousand Bodies | 118 in 5 hits | 80 | circle of 3.4 m, 0.6 m ahead | 1.05 s | last hit heavy |
+| 绝 (level 4) | 千身 A Thousand Bodies | 126 in 5 hits | 80 | circle of 4.2 m, 0.6 m ahead | 1.05 s | last hit heavy |
+| 绝 (level 7) | 影满空山 Shadows Fill the Mountain | 155 in 7 hits | 92 | circle of 4.8 m, 0.6 m ahead | 1.32 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 影满空山 Shadows Fill the Mountain | 187 in 8 hits | 104 | circle of 5.4 m, 0.6 m ahead | 1.43 s | last hit heavy, small hits do not stop you |
+| finisher | 无影 No Shadow | 100 | 0 | narrow line, 2.4 m, 1.4 m wide | 0.5 s | heavy, 3 m forward, passes through enemies, turns round behind them |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **影刺 Shadow Stab** (强). 强 strikes the same enemy a second time. | **群影 Many Shadows** (强). 强 passes on to those beside the target. |
+| Level 7 | **换影 Trade Places** (answer). The answer holds its target. | **疾影 Quick Shadow** (攻). Blows of 攻 bring 强 and 绝 back sooner. |
+| Level 10 | **一影 One Shadow** (绝). 绝 seeks the strongest enemy. | **残影 What Remains** (绝). After 绝 shadows go on cutting around you. |
 
 ### 听松扇法 Listening Pines (`tingsong`)
 
-短兵器 Short weapon · 青檐阁 Green Eaves Pavilion · grows with 身法 Agility and 内息 · 强 every 7 s, 绝 every 50 s
+短兵器 Short weapon · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
 
-强 begins with the open fan. A blow or missile in the first 0.44 s comes back as 还风 and replaces the rest. If none comes, 点穴 (from level 7) holds one enemy and 合扇 (level 10) does 80% more to them.
+Deflects, taps a pressure point, and shuts the fan. Its forms answer blows by themselves.
 
-**强 grows:** level 1: 开扇; level 7: 开扇 → 点穴; level 10: 开扇 → 点穴 → 合扇
+- **Signature 开合 Open and Shut:** 强 opens and shuts the fan. Open it reaches further and turns a small blow away every six seconds. Shut it hits harder and breaks stances. *Its deed for a 突破 without a teacher: Turn 10 blows away with the open fan.* (then 40, then 110)
+- **相合 with 寒潭心法 Cold Pool: 雪压松 Snow on the Pines.** The shut fan leaves frost, and the open one turns blows away sooner.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | 攻 1 | 拂面 Brush the Face | 15 | 9 | arc in front, 1.9 m, 160° | 0.18 s | – |
 | 攻 2 | 挑帘 Lift the Curtain | 15 | 9 | arc in front, 1.9 m, 160° | 0.18 s | – |
-| 攻 3 | 叩门 Knock on the Door | 25 | 20 | narrow, 2.2 m ahead, 0.9 m wide | 0.23 s | heavy |
+| 攻 3 | 叩门 Knock on the Door | 25 | 20 | narrow line, 2.2 m, 0.9 m wide | 0.23 s | heavy |
 | 攻 4 (level 7) | 叠扇 Folded Fan | 24 | 21 | arc in front, 2.2 m, 170° | 0.17 s | heavy |
-| 强 | 开扇 Open the Fan | 30 | 20 | arc in front, 2.8 m, 170° | 0.63 s | waits: a blow within 0.02–0.44 s is answered with 还风 |
-| when a blow comes | 还风 Return the Wind | 55 | 42 | arc in front, 3.8 m, 220° | 0.27 s | heavy, throws far back |
-| 强 (level 7) | 点穴 Pressure Point | 20 | 25 | narrow, 2.6 m ahead, 1 m wide | 0.24 s | target held at a pressure point for 1.9 s, 2.2 m forward |
-| 强 (level 10) | 合扇 Shut the Fan | 82 in 2 hits | 60 | narrow, 2.5 m ahead, 1.2 m wide | 0.53 s | last hit heavy, ×1.8 against held enemies, 1.8 m forward |
-| 强 after a dash (level 4) | 拂尘 Dust Off | 30 | 18 | all around, 2.9 m | 0.4 s | nothing touches you 0–0.18 s, throws far back, 1.2 m back |
-| answer | 回扇 Turning Fan | 42 | 30 | arc in front, 2.2 m, 170° | 0.17 s | heavy, target held at a pressure point for 0.7 s |
-| answer (level 10) | 回扇 Turning Fan | 43 | 40 | arc in front, 2.75 m, 170° | 0.17 s | heavy, target held at a pressure point for 0.7 s |
-| 绝 | 松涛 Wind in the Pines | 125 in 3 hits | 100 | arc in front, 6 m, 200° | 1.14 s | last hit heavy, waits: a blow within 0.1–0.43 s is answered with 还风, throws far back |
-| 绝 (level 4) | 松涛 Wind in the Pines | 132 in 3 hits | 100 | arc in front, 7.5 m, 200° | 1.14 s | last hit heavy, waits: a blow within 0.1–0.43 s is answered with 还风, throws far back |
-| 绝 (level 7) | 万壑松风 Pines of a Thousand Valleys | 162 in 5 hits | 115 | arc in front, 8.4 m, 200° | 1.41 s | last hit heavy, small hits do not stop you, waits: a blow within 0.1–0.43 s is answered with 还风, throws far back |
-| 绝 (level 10) | 万壑松风 Pines of a Thousand Valleys | 194 in 6 hits | 130 | arc in front, 9.6 m, 200° | 1.51 s | last hit heavy, small hits do not stop you, waits: a blow within 0.1–0.43 s is answered with 还风, throws far back |
-| finisher | 曲终 The Song Ends | 125 | 0 | narrow, 2.6 m ahead, 1.4 m wide | 0.58 s | heavy, 1.6 m forward |
+| 强 | 开扇 Open the Fan | 30 | 20 | arc in front, 2.8 m, 170° | 0.63 s | waits for a blow and answers it |
+| 强 (level 7) | 点穴 Pressure Point | 20 | 25 | narrow line, 2.6 m, 1 m wide | 0.24 s | 2.2 m forward, holds 1.9 s |
+| 强 (level 10) | 合扇 Shut the Fan | 82 in 2 hits | 60 | narrow line, 2.5 m, 1.2 m wide | 0.53 s | last hit heavy, 1.8 m forward, more against held |
+| 强 after a dash (level 4) | 拂尘 Dust Off | 30 | 18 | circle of 2.9 m | 0.4 s | 1.2 m back |
+| answer | 回扇 Turning Fan | 42 | 30 | arc in front, 2.2 m, 170° | 0.17 s | heavy, holds 0.7 s |
+| answer (level 10) | 回扇 Turning Fan | 43 | 40 | arc in front, 2.8 m, 170° | 0.17 s | heavy, holds 0.7 s |
+| 绝 | 松涛 Wind in the Pines | 125 in 3 hits | 100 | arc in front, 6 m, 200° | 1.14 s | last hit heavy, waits for a blow and answers it |
+| 绝 (level 4) | 松涛 Wind in the Pines | 132 in 3 hits | 100 | arc in front, 7.5 m, 200° | 1.14 s | last hit heavy, waits for a blow and answers it |
+| 绝 (level 7) | 万壑松风 Pines of a Thousand Valleys | 162 in 5 hits | 115 | arc in front, 8.4 m, 200° | 1.41 s | last hit heavy, small hits do not stop you, waits for a blow and answers it |
+| 绝 (level 10) | 万壑松风 Pines of a Thousand Valleys | 194 in 6 hits | 130 | arc in front, 9.6 m, 200° | 1.51 s | last hit heavy, small hits do not stop you, waits for a blow and answers it |
+| finisher | 曲终 The Song Ends | 125 | 0 | narrow line, 2.6 m, 1.4 m wide | 0.58 s | heavy, 1.6 m forward |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **点睛 The Final Dot** (强). 强 is stronger and holds its target for a moment. *damage ×1.12; holds 0.5 s.* | **松风 Wind in the Pines** (强). 强 reaches further and blows enemies back. *knockback ×1.5; reach ×1.3; +15% with three or more near.* |
-| Level 7 | **封脉 Sealed Meridian** (answer). The answer holds its target for longer. *damage ×1.15; holds 1.3 s.* | **扇影 Shadow of the Fan** (answer). The answer passes on to everybody near. *34% to others within 3.2 m of the target.* |
-| Level 10 | **孤松 Lone Pine** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **松涛 Roar of the Pines** (绝). After 绝 the wind follows you for three seconds. *field of 5.5 m for 3 s, 35% every 0.5 s, follows you.* |
+| Level 4 | **点睛 The Final Dot** (强). 强 is stronger and holds its target for a moment. | **松风 Wind in the Pines** (强). 强 reaches further and blows enemies back. |
+| Level 7 | **封脉 Sealed Meridian** (answer). The answer holds its target for longer. | **扇影 Shadow of the Fan** (answer). The answer passes on to everybody near. |
+| Level 10 | **孤松 Lone Pine** (绝). 绝 seeks the strongest enemy. | **松涛 Roar of the Pines** (绝). After 绝 the wind follows you for three seconds. |
+
+### 并蒂刺 Twin Stems (`bingdi`)
+
+短兵器 Short weapon · found on the road · grows with agility and breath · 强 every 6 s, 绝 every 45 s
+
+Two blades, every blow twice. Press in time and the pace grows.
+
+- **Signature 拍 The Beat:** Press 攻 just as the last blow ends and the pace grows, up to six. Holding the button keeps a slow beat. *Its deed for a 突破 without a teacher: Reach the full beat 15 times.* (then 60, then 150)
+- **相合 with 见隙诀 Seeing the Gap: 同心 One Heart.** From the fourth beat on, every fifth blow is 会心 for certain.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 并蒂 Twin Stems | 30 in 2 hits | 20 | arc in front, 1.8 m, 170° | 0.3 s | last hit heavy |
+| 攻 2 | 交枝 Crossed Branches | 20 in 2 hits | 12 | arc in front, 1.9 m, 160° | 0.27 s | – |
+| 攻 3 | 同根 One Root | 28 in 2 hits | 18 | arc in front, 1.8 m, 170° | 0.3 s | – |
+| 攻 4 (level 7) | 双开 Both in Bloom | 26 in 2 hits | 18 | arc in front, 2 m, 170° | 0.29 s | – |
+| 强 | 缠枝 Winding Branches | 93 in 8 hits | 53 | narrow line, 1.8 m, 1.1 m wide | 0.73 s | last hit heavy, 1.6 m forward |
+| 强 (level 7) | 分花 Part the Flowers | 34 in 2 hits | 18 | circle of 2.1 m | 0.32 s | – |
+| 强 (level 10) | 落花 Falling Flowers | 44 in 2 hits | 20 | arc in front, 2 m, 170° | 0.29 s | wound |
+| 强 after a dash (level 4) | 折枝 Break the Twig | 34 | 18 | narrow line, 2 m, 1.4 m wide | 0.36 s | heavy, 3.4 m forward, passes through enemies, turns round behind them |
+| answer | 剪 Scissors | 31 | 24 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy |
+| answer (level 10) | 剪 Scissors | 38 | 32 | narrow line, 2.2 m, 1.3 m wide | 0.17 s | heavy |
+| 绝 | 花开两面 Both Sides of the Flower | 115 in 5 hits | 80 | circle of 3.4 m, 0.6 m ahead | 1.05 s | last hit heavy |
+| 绝 (level 4) | 花开两面 Both Sides of the Flower | 122 in 5 hits | 80 | circle of 4.2 m, 0.6 m ahead | 1.05 s | last hit heavy |
+| 绝 (level 7) | 万花齐放 Ten Thousand Flowers | 150 in 7 hits | 92 | circle of 4.8 m, 0.6 m ahead | 1.32 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 万花齐放 Ten Thousand Flowers | 181 in 8 hits | 104 | circle of 5.4 m, 0.6 m ahead | 1.43 s | last hit heavy, small hits do not stop you |
+| finisher | 并谢 Wither Together | 100 | 0 | narrow line, 2.4 m, 1.4 m wide | 0.5 s | heavy, 3 m forward, passes through enemies, turns round behind them |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **相思 Longing** (强). 强 leaves a wound that bleeds. | **急管 Hurried Flute** (强). Every hit of 强 brings your arts back sooner. |
+| Level 7 | **连理 Grown Together** (攻). Every blow of 攻 at the same enemy is stronger than the last. | **散枝 Scattered Twigs** (攻). Blows of 攻 pass on to those beside the target. |
+| Level 10 | **独放 Single Bloom** (绝). 绝 seeks the strongest enemy. | **花期 Season of Flowers** (绝). After 绝 petals go on cutting around you. |
+
+### 系舟钩 Mooring Hook (`xizhou`)
+
+短兵器 Short weapon · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
+
+Hooks an enemy from afar. The light ones come to you, you go to the heavy ones, and the rope makes the next blows harder.
+
+- **Signature 系 The Rope:** 强 ties an enemy to you. The next four blows at it are stronger. *Its deed for a 突破 without a teacher: Bring down 10 enemies on the rope.* (then 40, then 110)
+- **相合 with 饮锋诀 Drinking Edge: 渡血 Ferry of Blood.** A kill on the rope readies 强, returns health and drags everybody near to you.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 抛绳 Cast Off | 13 | 6 | arc in front, 2.2 m, 160° | 0.16 s | – |
+| 攻 2 | 收缆 Haul In | 32 in 2 hits | 22 | arc in front, 2.2 m, 170° | 0.3 s | last hit heavy |
+| 攻 3 | 横桨 Oar Across | 42 in 2 hits | 31 | circle of 1.9 m, 0.2 m ahead | 0.36 s | last hit heavy |
+| 攻 4 (level 7) | 下锚 Drop Anchor | 23 | 17 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy |
+| 强 | 系舟 Moor the Boat | 26 | 18 | throw, 1 × 9 × 26 × 0.6 m | 0.25 s | pulls 5 m, holds 0.7 s |
+| 强 (level 7) | 拖网 Drag the Net | 26 | 26 | arc in front, 3.1 m, 220° | 0.32 s | heavy |
+| 强 (level 10) | 旋锚 Whirling Anchor | 40 in 2 hits | 32 | circle of 3 m, 0.2 m ahead | 0.36 s | last hit heavy |
+| 强 after a dash (level 4) | 荡索 Swing on the Rope | 32 | 14 | throw, 1 × 9 × 28 × 0.6 m | 0.25 s | pulls 3 m |
+| answer | 缠腕 Round the Wrist | 31 | 24 | narrow line, 2 m, 1.2 m wide | 0.17 s | heavy, holds 0.8 s |
+| answer (level 10) | 缠腕 Round the Wrist | 38 | 32 | narrow line, 2.2 m, 1.3 m wide | 0.17 s | heavy, holds 0.8 s |
+| 绝 | 铁索连舟 Chained Boats | 106 in 3 hits | 78 | circle of 6.4 m | 1.24 s | last hit heavy, small hits do not stop you, pulls 3 m, holds 1.1 s |
+| 绝 (level 4) | 铁索连舟 Chained Boats | 110 in 3 hits | 78 | circle of 8 m | 1.24 s | last hit heavy, small hits do not stop you, pulls 3 m, holds 1.1 s |
+| 绝 (level 7) | 百舸争流 A Hundred Boats | 138 in 5 hits | 90 | circle of 9 m | 1.51 s | last hit heavy, small hits do not stop you, pulls 3 m, holds 1.1 s |
+| 绝 (level 10) | 百舸争流 A Hundred Boats | 166 in 6 hits | 101 | circle of 10.2 m | 1.61 s | last hit heavy, small hits do not stop you, pulls 3 m, holds 1.1 s |
+| finisher | 沉锚 The Anchor Sinks | 100 | 0 | narrow line, 2.4 m, 1.4 m wide | 0.5 s | heavy, 3 m forward, passes through enemies, turns round behind them |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **收帆 Take in the Sail** (强). 强 passes on to those beside the target. | **倒刺 Barbs** (强). 强 leaves a wound that bleeds. |
+| Level 7 | **短缆 Short Rope** (攻). Blows of 攻 break more posture. | **长缆 Long Rope** (攻). Blows of 攻 reach further. |
+| Level 10 | **孤舟 Lone Boat** (绝). 绝 seeks the strongest enemy. | **风涛 Wind and Waves** (绝). After 绝 the chains go on dragging enemies in. |
 
 ### 流萤飞刀 Firefly Knives (`liuying`)
 
-暗器 Hidden weapon · 无灯巷 Lampless Lane · grows with 身法 Agility and 内息 · 强 every 7 s, 绝 every 50 s
+暗器 Hidden weapon · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
 
-Knives of 强 go through and come back, so stand where their paths cross the crowd. One enemy is hit by at most two knives of a throw on the way out, and two on the way back. After a perfect dash from a missile, this family throws it back.
+Fights from a distance. The knives come back and hit again, so stand where they cross you.
 
-**强 grows:** level 1: 双萤; level 7: 双萤 → 一萤; level 10: 双萤 → 一萤 → 回萤
+- **Signature 回 Caught Knives:** Every knife that comes back to your hand makes the next ones stronger, up to four. *Its deed for a 突破 without a teacher: Catch four knives in a row 15 times.* (then 60, then 150)
+- **相合 with 赤曜诀 Crimson Sun: 流火 Flowing Fire.** With three knives caught, your knives burst into flame where they hit.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 弹指 Flick | 15 per knife | 7 each | 1 knife, 8.5 m | 0.17 s | – |
-| 攻 2 | 反手 Backhand | 15 per knife | 7 each | 1 knife, 8.5 m | 0.17 s | – |
-| 攻 3 | 散星 Scattered Stars | 14 per knife | 8 each | 3 knives, fan 34°, 7.5 m | 0.23 s | – |
-| 攻 4 (level 7) | 三萤 Three Fireflies | 11 per knife | 13 each | 3 knives, fan 46°, 8 m, goes through, comes back, curved path | 0.26 s | – |
-| 强 | 双萤 Two Fireflies | 18 per knife | 14 each | 2 knives, fan 46°, 8 m, goes through, comes back, curved path | 0.26 s | – |
-| 强 (level 7) | 一萤 One Firefly | 34 per knife | 20 each | 1 knife, 10 m, goes through, comes back | 0.2 s | – |
-| 强 (level 10) | 回萤 Homing Firefly | 14 per knife, 2 throws | 10 each | 6 knives, full ring, 4.6 m, goes through, comes back | 0.42 s | – |
-| 强 after a dash (level 4) | 逐光 Chasing Light | 24 per knife | 13 each | 3 knives, fan 16°, 9 m | 0.3 s | nothing touches you 0.04–0.21 s, 2.6 m back |
-| answer | 还礼 Return the Gift | 20 per knife | 11 each | 3 knives, fan 24°, 8 m | 0.16 s | – |
-| answer (level 10) | 还礼 Return the Gift | 27 per knife | 15 each | 5 knives, fan 24°, 10 m | 0.16 s | – |
-| 绝 | 满天流萤 Sky of Fireflies | 17 per knife, 3 throws | 13 each | 9 knives, full ring, 8.5 m, goes through, comes back, curved path | 1.04 s | – |
-| 绝 (level 4) | 满天流萤 Sky of Fireflies | 17 per knife, 3 throws | 13 each | 12 knives, full ring, 10.62 m, goes through, comes back, curved path | 1.04 s | – |
-| 绝 (level 7) | 星河落 Falling River of Stars | 17 per knife, 5 throws | 13 each | 13 knives, full ring, 11.9 m, goes through, comes back, curved path | 1.31 s | small hits do not stop you |
-| 绝 (level 10) | 星河落 Falling River of Stars | 17 per knife, 6 throws | 13 each | 16 knives, full ring, 12 m, goes through, comes back, curved path | 1.42 s | small hits do not stop you |
-| finisher | 灭灯 Lights Out | 140 | 0 | narrow, 3.2 m ahead, 1.4 m wide | 0.52 s | heavy |
+| 攻 1 | 弹指 Flick | 15 | 7 | throw, 1 × 8.5 × 17 × 0.4 m | 0.17 s | – |
+| 攻 2 | 反手 Backhand | 15 | 7 | throw, 1 × 8.5 × 17 × 0.4 m | 0.17 s | – |
+| 攻 3 | 散星 Scattered Stars | 14 | 8 | throw, 3 × 34 × 7.5 × 17 × 0.4 m | 0.23 s | – |
+| 攻 4 (level 7) | 三萤 Three Fireflies | 11 | 13 | throw, 3 × 46 × 8 × 16 × 0.5 × 1 × 1 × 1 m | 0.26 s | – |
+| 强 | 双萤 Two Fireflies | 18 | 14 | throw, 2 × 46 × 8 × 16 × 0.5 × 1 × 1 × 1 m | 0.26 s | – |
+| 强 (level 7) | 一萤 One Firefly | 34 | 20 | throw, 1 × 10 × 20 × 0.6 × 1 × 1 m | 0.2 s | – |
+| 强 (level 10) | 回萤 Homing Firefly | 28 in 2 hits | 20 | throw, 6 × 360 × 4.6 × 15 × 0.5 × 1 × 1 m | 0.42 s | – |
+| 强 after a dash (level 4) | 逐光 Chasing Light | 24 | 13 | throw, 3 × 16 × 9 × 21 × 0.4 m | 0.3 s | 2.6 m back |
+| answer | 还礼 Return the Gift | 20 | 11 | throw, 3 × 24 × 8 × 20 × 0.4 m | 0.16 s | – |
+| answer (level 10) | 还礼 Return the Gift | 27 | 15 | throw, 5 × 24 × 10 × 20 × 0.4 m | 0.16 s | – |
+| 绝 | 满天流萤 Sky of Fireflies | 50 in 3 hits | 38 | throw, 9 × 360 × 8.5 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
+| 绝 (level 4) | 满天流萤 Sky of Fireflies | 50 in 3 hits | 38 | throw, 12 × 360 × 10.6 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
+| 绝 (level 7) | 星河落 Falling River of Stars | 84 in 5 hits | 63 | throw, 13 × 360 × 11.9 × 17 × 0.6 × 1 × 1 × 1 m | 1.31 s | small hits do not stop you |
+| 绝 (level 10) | 星河落 Falling River of Stars | 101 in 6 hits | 76 | throw, 16 × 360 × 12 × 17 × 0.6 × 1 × 1 × 1 m | 1.42 s | small hits do not stop you |
+| finisher | 灭灯 Lights Out | 140 | 0 | narrow line, 3.2 m, 1.4 m wide | 0.52 s | heavy |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **聚萤 Gathered Fireflies** (强). Knives of 强 hit the same enemy once more. *1 more touch of 60%.* | **散萤 Scattered Fireflies** (强). 强 throws two more knives. *damage ×0.92; +2 missiles.* |
-| Level 7 | **追星 Chasing a Star** (攻). Every knife of 攻 into the same enemy is stronger than the last. *+9% for each hit in a row, up to +45%.* | **贯珠 String of Pearls** (攻). Knives of 攻 fly on through whom they hit. *damage ×1.08; missiles go through.* |
-| Level 10 | **流星 Shooting Star** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **萤海 Sea of Fireflies** (绝). After 绝 fireflies follow you for three seconds. *field of 5 m for 3 s, 52% every 0.5 s, follows you.* |
+| Level 4 | **聚萤 Gathered Fireflies** (强). Knives of 强 hit the same enemy once more. | **散萤 Scattered Fireflies** (强). 强 throws two more knives. |
+| Level 7 | **追星 Chasing a Star** (攻). Every knife of 攻 into the same enemy is stronger than the last. | **贯珠 String of Pearls** (攻). Knives of 攻 fly on through whom they hit. |
+| Level 10 | **流星 Shooting Star** (绝). 绝 seeks the strongest enemy. | **萤海 Sea of Fireflies** (绝). After 绝 fireflies follow you for three seconds. |
 
 ### 牵丝针 Thread Needle (`qiansi`)
 
-暗器 Hidden weapon · 寒汀宫 Cold Isle Palace · grows with 身法 Agility and 内息 · 强 every 8 s, 绝 every 55 s
+暗器 Hidden weapon · found on the road · grows with agility and breath · 强 every 8 s, 绝 every 55 s
 
-The most 内劲 of all. 引丝 pulls the crowd together, 缠结 ties it, 收线 (level 10) does 2.4 times the damage to whoever is tied. Great enemies shake off most of a hold, so it is a style for crowds first.
+Ties enemies up from a distance, then pulls every thread at once.
 
-**强 grows:** level 1: 引丝; level 7: 引丝 → 缠结; level 10: 引丝 → 缠结 → 收线
+- **Signature 丝 On One Thread:** Whoever you touch hangs on one thread for a while and feels a part of what the others feel. *Its deed for a 突破 without a teacher: Tie three enemies together 12 times.* (then 50, then 130)
+- **相合 with 沉疴诀 Slow Sickness: 病丝 Sick Thread.** Poison runs along the thread to all of them.
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 飞针 Flying Needle | 16 per needle | 8 each | 1 needle, 8.5 m | 0.17 s | – |
-| 攻 2 | 连针 Linked Needles | 16 per needle | 8 each | 1 needle, 8.5 m | 0.17 s | – |
-| 攻 3 | 散针 Scattered Needles | 13 per needle | 8 each | 4 needles, fan 40°, 7.5 m | 0.23 s | – |
-| 攻 4 (level 7) | 余线 Loose Ends | 12 per needle | 14 each | 3 needles, fan 30°, 8 m | 0.15 s | – |
-| 强 | 引丝 Drawing Silk | 24 per needle | 14 each | 5 needles, fan 70°, 9 m, goes through | 0.3 s | pulls 5 m |
-| 强 (level 7) | 缠结 Tangled Knot | 29 | 19 | circle of 3 m, set 3.2 m ahead | 0.34 s | nothing touches you 0–0.12 s, target tied by threads for 2.4 s, 1 m back |
-| 强 (level 10) | 收线 Pull the Threads | 42 | 32 | straight strip, 8 × 3 m | 0.43 s | heavy, pulls 3 m, ×2.4 against held enemies |
-| 强 after a dash (level 4) | 穿线 Threading | 45 per needle | 22 each | 1 needle, 11 m, goes through | 0.25 s | target tied by threads for 1.1 s |
-| answer | 还针 Return the Needle | 18 per needle | 13 each | 4 needles, fan 30°, 8 m | 0.15 s | target tied by threads for 0.7 s |
-| answer (level 10) | 还针 Return the Needle | 27 per needle | 17 each | 6 needles, fan 30°, 10 m | 0.15 s | target tied by threads for 0.7 s |
-| 绝 | 千丝 A Thousand Threads | 166 in 3 hits | 125 | all around, 6.4 m | 1.24 s | last hit heavy, small hits do not stop you, pulls 2 m, target tied by threads for 1.1 s, last hit ×1.3 against held enemies |
-| 绝 (level 4) | 千丝 A Thousand Threads | 173 in 3 hits | 125 | all around, 8 m | 1.24 s | last hit heavy, small hits do not stop you, pulls 2 m, target tied by threads for 1.1 s, last hit ×1.3 against held enemies |
-| 绝 (level 7) | 天罗地网 Net of Heaven and Earth | 216 in 5 hits | 143 | all around, 8.96 m | 1.51 s | last hit heavy, small hits do not stop you, pulls 2 m, target tied by threads for 1.1 s, last hit ×1.3 against held enemies |
-| 绝 (level 10) | 天罗地网 Net of Heaven and Earth | 258 in 6 hits | 162 | all around, 10.24 m | 1.61 s | last hit heavy, small hits do not stop you, pulls 2 m, target tied by threads for 1.1 s, last hit ×1.3 against held enemies |
-| finisher | 断线 Cut Thread | 160 | 0 | narrow, 3.4 m ahead, 1.6 m wide | 0.54 s | heavy |
+| 攻 1 | 飞针 Flying Needle | 16 | 8 | throw, 1 × 8.5 × 22 × 0.3 m | 0.17 s | – |
+| 攻 2 | 连针 Linked Needles | 16 | 8 | throw, 1 × 8.5 × 22 × 0.3 m | 0.17 s | – |
+| 攻 3 | 散针 Scattered Needles | 13 | 8 | throw, 4 × 40 × 7.5 × 20 × 0.3 m | 0.23 s | – |
+| 攻 4 (level 7) | 余线 Loose Ends | 12 | 14 | throw, 3 × 30 × 8 × 22 × 0.4 m | 0.15 s | – |
+| 强 | 引丝 Drawing Silk | 24 | 14 | throw, 5 × 70 × 9 × 20 × 0.5 × 1 m | 0.3 s | pulls 5 m |
+| 强 (level 7) | 缠结 Tangled Knot | 29 | 19 | circle of 3 m, 3.2 m ahead | 0.34 s | 1 m back, holds 2.4 s |
+| 强 (level 10) | 收线 Pull the Threads | 42 | 32 | strip, 8 × 3 m | 0.43 s | heavy, more against held, pulls 3 m |
+| 强 after a dash (level 4) | 穿线 Threading | 45 | 22 | throw, 1 × 11 × 26 × 0.6 × 1 m | 0.25 s | holds 1.1 s |
+| answer | 还针 Return the Needle | 18 | 13 | throw, 4 × 30 × 8 × 22 × 0.4 m | 0.15 s | holds 0.7 s |
+| answer (level 10) | 还针 Return the Needle | 27 | 17 | throw, 6 × 30 × 10 × 22 × 0.4 m | 0.15 s | holds 0.7 s |
+| 绝 | 千丝 A Thousand Threads | 166 in 3 hits | 125 | circle of 6.4 m | 1.24 s | last hit heavy, small hits do not stop you, pulls 2 m, holds 1.1 s |
+| 绝 (level 4) | 千丝 A Thousand Threads | 173 in 3 hits | 125 | circle of 8 m | 1.24 s | last hit heavy, small hits do not stop you, pulls 2 m, holds 1.1 s |
+| 绝 (level 7) | 天罗地网 Net of Heaven and Earth | 216 in 5 hits | 143 | circle of 9 m | 1.51 s | last hit heavy, small hits do not stop you, pulls 2 m, holds 1.1 s |
+| 绝 (level 10) | 天罗地网 Net of Heaven and Earth | 258 in 6 hits | 162 | circle of 10.2 m | 1.61 s | last hit heavy, small hits do not stop you, pulls 2 m, holds 1.1 s |
+| finisher | 断线 Cut Thread | 160 | 0 | narrow line, 3.4 m, 1.6 m wide | 0.54 s | heavy |
 
-**变招**
-
-| At | One way | The other way |
+| 变招 at | One way | The other way |
 | --- | --- | --- |
-| Level 4 | **绞丝 Tightened Thread** (强). 强 leaves its target bleeding. *damage ×1.08; wound of 6 health.* | **结网 Woven Net** (强). 强 passes on to those beside the target. *34% to others within 2.6 m of the target.* |
-| Level 7 | **锁心 Locked Heart** (answer). The answer holds its target for longer. *damage ×1.15; posture damage ×1.3; holds 1.3 s.* | **连针 Paired Needles** (攻). 攻 throws one more needle. *damage ×0.85; +1 missile.* |
-| Level 10 | **一线牵 A Single Thread** (绝). 绝 seeks the strongest enemy. *×1.5 on the strongest, ×0.75 on the others.* | **蛛网 Spider Web** (绝). After 绝 the web goes on drawing enemies in. *pulls 0.8 m; field of 6 m for 3 s, 27% every 0.5 s, follows you.* |
+| Level 4 | **绞丝 Tightened Thread** (强). 强 leaves its target bleeding. | **结网 Woven Net** (强). 强 passes on to those beside the target. |
+| Level 7 | **锁心 Locked Heart** (answer). The answer holds its target for longer. | **连针 Paired Needles** (攻). 攻 throws one more needle. |
+| Level 10 | **一线牵 A Single Thread** (绝). 绝 seeks the strongest enemy. | **蛛网 Spider Web** (绝). After 绝 the web goes on drawing enemies in. |
 
-When a move holds already and a 变招 or 顿悟 holds as well, the longer hold counts.
+### 归雁弓 Homing Goose Bow (`guiyan`)
 
-Finishers kill whoever is broken, so their damage only counts for bosses with a phase left, which it does not kill.
+暗器 Hidden weapon · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
+
+The arrow gains with every metre. Keep away, and shoot through the row.
+
+- **Signature 远 Distance:** The arrow gains with every metre, up to eleven. *Its deed for a 突破 without a teacher: Hit from far away with 强 12 times.* (then 50, then 130)
+- **相合 with 见隙诀 Seeing the Gap: 一隙 A Single Gap.** 强 from far away makes the next blow 会心 for certain.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 试弦 Try the String | 16 | 6 | throw, 1 × 11.5 × 27 × 0.4 m | 0.24 s | – |
+| 攻 2 | 再弦 Again | 16 | 6 | throw, 1 × 11.5 × 27 × 0.4 m | 0.24 s | – |
+| 攻 3 | 雁行 Geese in Line | 12 | 7 | throw, 3 × 22 × 10 × 25 × 0.4 m | 0.28 s | – |
+| 攻 4 (level 7) | 惊弦 Startling String | 25 | 19 | throw, 1 × 12 × 30 × 0.5 × 1 m | 0.28 s | heavy |
+| 强 | 引弓 Draw | 59 | 33 | throw, 1 × 13 × 32 × 0.6 × 1 m | 0.42 s | heavy, small hits do not stop you |
+| 强 (level 7) | 落羽 Falling Feathers | 15 | 7 | throw, 5 × 46 × 9 × 24 × 0.4 m | 0.23 s | – |
+| 强 (level 10) | 穿云 Through the Clouds | 44 | 26 | throw, 1 × 14 × 34 × 0.8 × 1 m | 0.34 s | heavy |
+| 强 after a dash (level 4) | 回身射 Shoot over the Shoulder | 22 | 10 | throw, 2 × 8 × 11 × 27 × 0.5 m | 0.3 s | 3.6 m back |
+| answer | 夺矢 Return the Arrow | 30 | 24 | throw, 1 × 12 × 30 × 0.6 × 1 m | 0.16 s | – |
+| answer (level 10) | 夺矢 Return the Arrow | 36 | 33 | throw, 1 × 12 × 30 × 0.7 × 1 m | 0.16 s | – |
+| 绝 | 雁归 The Geese Return | 42 in 3 hits | 30 | throw, 9 × 360 × 8.5 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
+| 绝 (level 4) | 雁归 The Geese Return | 42 in 3 hits | 30 | throw, 12 × 360 × 10.6 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
+| 绝 (level 7) | 万雁回翔 Ten Thousand Geese | 69 in 5 hits | 50 | throw, 13 × 360 × 11.9 × 17 × 0.6 × 1 × 1 × 1 m | 1.31 s | small hits do not stop you |
+| 绝 (level 10) | 万雁回翔 Ten Thousand Geese | 83 in 6 hits | 59 | throw, 16 × 360 × 12 × 17 × 0.6 × 1 × 1 × 1 m | 1.42 s | small hits do not stop you |
+| finisher | 落雁 The Goose Falls | 110 | 0 | narrow line, 3.6 m, 1.6 m wide | 0.52 s | heavy |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **一箭 One Arrow** (强). 强 seeks the strongest enemy. | **连弩 Three Side by Side** (强). 强 sends more arrows. |
+| Level 7 | **冷箭 Cold Arrow** (answer). The answer strikes the same enemy again. | **贯羽 Feather after Feather** (攻). Every arrow of 攻 at the same enemy is stronger than the last. |
+| Level 10 | **头雁 Lead Goose** (绝). 绝 seeks the strongest enemy. | **雁阵 Skein** (绝). After 绝 arrows go on falling around you. |
+
+### 落子手 Placed Stones (`luozi`)
+
+暗器 Hidden weapon · found on the road · grows with agility and breath · 强 every 8 s, 绝 every 55 s
+
+Every hit leaves a stone on the ground. 强 closes the line around them and takes whoever is inside.
+
+- **Signature 围 Surrounded:** Hits and dashes leave stones, up to nine. With three or more, 强 takes everybody inside their line, harder for each stone. *Its deed for a 突破 without a teacher: Take two enemies at once 12 times.* (then 50, then 130)
+- **相合 with 磐岳功 Bedrock: 镇盘 Weight of the Board.** Closing the line throws down everybody taken and halves the harm you take for two seconds.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 小飞 Small Knight | 16 | 6 | throw, 1 × 8.5 × 19 × 0.4 m | 0.17 s | – |
+| 攻 2 | 大飞 Large Knight | 16 | 6 | throw, 1 × 8.5 × 19 × 0.4 m | 0.17 s | – |
+| 攻 3 | 三连星 Three Stars | 13 | 7 | throw, 3 × 34 × 7.5 × 18 × 0.4 m | 0.23 s | – |
+| 攻 4 (level 7) | 镇 Cap | 12 | 10 | throw, 3 × 20 × 8 × 20 × 0.5 m | 0.26 s | – |
+| 强 | 围 Surround | 28 | 21 | circle of 3 m, 3.2 m ahead | 0.34 s | – |
+| 强 (level 7) | 打吃 Atari | 16 | 7 | throw, 5 × 60 × 8 × 20 × 0.4 m | 0.23 s | – |
+| 强 (level 10) | 提 Capture | 30 | 23 | circle of 3 m, 3.2 m ahead | 0.34 s | – |
+| 强 after a dash (level 4) | 飞 Leap | 20 | 10 | throw, 3 × 20 × 9 × 21 × 0.4 m | 0.3 s | 2.6 m back |
+| answer | 挡 Block | 21 | 9 | throw, 3 × 20 × 8 × 22 × 0.5 m | 0.16 s | – |
+| answer (level 10) | 挡 Block | 25 | 12 | throw, 3 × 20 × 8 × 22 × 0.5 m | 0.16 s | – |
+| 绝 | 天元 Centre of Heaven | 129 in 3 hits | 90 | circle of 6.4 m | 1.24 s | last hit heavy, small hits do not stop you |
+| 绝 (level 4) | 天元 Centre of Heaven | 134 in 3 hits | 90 | circle of 8 m | 1.24 s | last hit heavy, small hits do not stop you |
+| 绝 (level 7) | 满盘皆落 The Whole Board | 172 in 5 hits | 103 | circle of 9 m | 1.51 s | last hit heavy, small hits do not stop you |
+| 绝 (level 10) | 满盘皆落 The Whole Board | 207 in 6 hits | 117 | circle of 10.2 m | 1.61 s | last hit heavy, small hits do not stop you |
+| finisher | 收官 Endgame | 115 | 0 | narrow line, 3.4 m, 1.6 m wide | 0.52 s | heavy |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **劫 Ko** (强). 强 strikes the same enemy a second time. | **大场 Open Board** (强). 强 is wider. |
+| Level 7 | **紧气 Short of Breath** (攻). Blows of 攻 do more to those who are nearly beaten. | **厚势 Thickness** (攻). 攻 throws one more stone. |
+| Level 10 | **屠龙 Slay the Dragon** (绝). 绝 seeks the strongest enemy. | **官子 Last Points** (绝). After 绝 stones go on falling around you. |
+
+### 夜雾砂 Night Mist Powder (`yewu`)
+
+暗器 Hidden weapon · found on the road · grows with agility and breath · 强 every 7 s, 绝 every 50 s
+
+Leaves a cloud in the air. Whoever stands in it strikes weakly, and it takes on what your 内功 is made of.
+
+- **Signature 雾 The Cloud:** 强 and 绝 leave a cloud. Enemies in it strike weakly and lose health. It takes on frost, fire, pull or poison from your 内功. *Its deed for a 突破 without a teacher: Bring down 12 enemies in the cloud.* (then 50, then 130)
+- **相合 with 养息诀 Tended Breath: 吐纳 Breathing the Mist.** In your own cloud you breathe: health and 真气 return.
+
+| Button | Move | Damage | Posture | Shape | Free after | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| 攻 1 | 扬砂 Toss Sand | 20 | 7 | arc in front, 3.6 m, 60° | 0.17 s | – |
+| 攻 2 | 拂砂 Brush Sand | 20 | 7 | arc in front, 3.6 m, 60° | 0.17 s | – |
+| 攻 3 | 漫砂 Spread Sand | 27 | 8 | arc in front, 4 m, 100° | 0.23 s | – |
+| 攻 4 (level 7) | 扑面 In the Face | 29 | 22 | arc in front, 4 m, 80° | 0.26 s | – |
+| 强 | 撒雾 Scatter Mist | 36 | 22 | circle of 2.6 m, 3 m ahead | 0.26 s | – |
+| 强 (level 7) | 迷目 Sand in the Eyes | 34 | 22 | arc in front, 4.6 m, 110° | 0.23 s | holds 0.5 s |
+| 强 (level 10) | 旋雾 Whirling Mist | 45 in 2 hits | 20 | circle of 3.6 m | 0.42 s | – |
+| 强 after a dash (level 4) | 遁 Vanish | 36 | 13 | arc in front, 3.8 m, 120° | 0.3 s | 2.6 m back |
+| answer | 障目 Blindfold | 20 | 11 | arc in front, 3.8 m, 110° | 0.16 s | holds 0.7 s |
+| answer (level 10) | 障目 Blindfold | 25 | 15 | arc in front, 4.3 m, 110° | 0.16 s | holds 0.7 s |
+| 绝 | 入夜 Nightfall | 68 in 3 hits | 38 | circle of 6 m | 1.04 s | – |
+| 绝 (level 4) | 入夜 Nightfall | 68 in 3 hits | 38 | circle of 7.2 m | 1.04 s | – |
+| 绝 (level 7) | 长夜无月 Moonless Night | 113 in 5 hits | 63 | circle of 8.4 m | 1.31 s | small hits do not stop you |
+| 绝 (level 10) | 长夜无月 Moonless Night | 136 in 6 hits | 76 | circle of 9.6 m | 1.42 s | small hits do not stop you |
+| finisher | 夜尽 End of Night | 140 | 0 | narrow line, 3.2 m, 1.6 m wide | 0.52 s | heavy |
+
+| 变招 at | One way | The other way |
+| --- | --- | --- |
+| Level 4 | **浓雾 Thick Mist** (强). 强 leaves its cloud for longer: it goes on striking. | **风起 The Wind Rises** (强). 强 reaches further. |
+| Level 7 | **铁砂 Iron Sand** (攻). Blows of 攻 leave a wound that bleeds. | **细砂 Fine Sand** (攻). Blows of 攻 bring 强 and 绝 back sooner. |
+| Level 10 | **暗杀 Killing in the Dark** (绝). 绝 does far more to those who are nearly beaten. | **不散 Never Lifts** (绝). After 绝 the mist stays around you. |
 
 ## 3. 内功 (inner arts)
 

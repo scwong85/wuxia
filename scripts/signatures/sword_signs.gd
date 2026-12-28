@@ -233,7 +233,7 @@ class Unhanded extends Signature:
 		if _in > 0.0:
 			_in -= delta
 			if _in <= 0.0:
-				var goal: Vector3 = who.position + who.heading() * 6.0
+				var goal: Vector3 = who.position + who.heading() * 4.0
 				for foe: Fighter in between(who.position, goal, 1.0):
 					goal = foe.position + who.heading() * 0.8
 				_at = goal

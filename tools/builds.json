@@ -1,0 +1,454 @@
+{
+	"yeyu": {
+		"name": "夜雨",
+		"english": "Night Rain",
+		"styles": [
+			"tingyu",
+			"liuyingbi"
+		],
+		"inner": "liulan",
+		"ways": [
+			"0,0,1",
+			"0,1,1"
+		],
+		"inner_way": 0,
+		"share": {
+			"agility": 0.5,
+			"breath": 0.3,
+			"insight": 0.2
+		}
+	},
+	"tayu": {
+		"name": "踏雨",
+		"english": "Treading Rain",
+		"styles": [
+			"talang",
+			"tingyu"
+		],
+		"inner": "liulan",
+		"ways": [
+			"0,0,0",
+			"0,0,1"
+		],
+		"inner_way": 1,
+		"share": {
+			"agility": 0.5,
+			"breath": 0.3,
+			"body": 0.2
+		}
+	},
+	"binghe": {
+		"name": "冰河",
+		"english": "Frozen River",
+		"styles": [
+			"duanjiang",
+			"tingsong"
+		],
+		"inner": "hantan",
+		"ways": [
+			"0,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"force": 0.4,
+			"breath": 0.4,
+			"body": 0.2
+		}
+	},
+	"shuangxing": {
+		"name": "霜星",
+		"english": "Frost Star",
+		"styles": [
+			"zhuixing",
+			"duanjiang"
+		],
+		"inner": "hantan",
+		"ways": [
+			"1,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"force": 0.5,
+			"breath": 0.3,
+			"body": 0.2
+		}
+	},
+	"shanmen": {
+		"name": "山门",
+		"english": "Mountain Gate",
+		"styles": [
+			"tieshuan",
+			"hanyue"
+		],
+		"inner": "panyue",
+		"ways": [
+			"0,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"body": 0.5,
+			"force": 0.5
+		}
+	},
+	"zhenpan": {
+		"name": "镇盘",
+		"english": "Weight of the Board",
+		"styles": [
+			"luozi",
+			"hanyue"
+		],
+		"inner": "panyue",
+		"ways": [
+			"0,1,1",
+			"0,0,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"body": 0.4,
+			"insight": 0.3,
+			"force": 0.3
+		}
+	},
+	"huozhen": {
+		"name": "火阵",
+		"english": "Line of Fire",
+		"styles": [
+			"pozhen",
+			"baobing"
+		],
+		"inner": "chiyao",
+		"ways": [
+			"0,0,0",
+			"0,1,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"force": 0.4,
+			"breath": 0.4,
+			"body": 0.2
+		}
+	},
+	"liuhuo": {
+		"name": "流火",
+		"english": "Flowing Fire",
+		"styles": [
+			"liuying",
+			"baobing"
+		],
+		"inner": "chiyao",
+		"ways": [
+			"0,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"insight": 0.4,
+			"breath": 0.4,
+			"body": 0.2
+		}
+	},
+	"jianzhong": {
+		"name": "剑冢",
+		"english": "Sword Grave",
+		"styles": [
+			"lishou",
+			"cangfeng"
+		],
+		"inner": "guixu",
+		"ways": [
+			"0,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"agility": 0.4,
+			"breath": 0.3,
+			"body": 0.3
+		}
+	},
+	"tunchao": {
+		"name": "吞潮",
+		"english": "Swallowing Tide",
+		"styles": [
+			"tuichao",
+			"cangfeng"
+		],
+		"inner": "guixu",
+		"ways": [
+			"0,1,1",
+			"1,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"force": 0.4,
+			"body": 0.4,
+			"breath": 0.2
+		}
+	},
+	"xueqi": {
+		"name": "血旗",
+		"english": "Red Banner",
+		"styles": [
+			"liqi",
+			"beishuo"
+		],
+		"inner": "yinfeng",
+		"ways": [
+			"1,0,1",
+			"0,1,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"force": 0.5,
+			"body": 0.3,
+			"insight": 0.2
+		}
+	},
+	"duxue": {
+		"name": "渡血",
+		"english": "Ferry of Blood",
+		"styles": [
+			"xizhou",
+			"beishuo"
+		],
+		"inner": "yinfeng",
+		"ways": [
+			"0,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"force": 0.4,
+			"agility": 0.3,
+			"body": 0.3
+		}
+	},
+	"yixi": {
+		"name": "一隙",
+		"english": "A Single Gap",
+		"styles": [
+			"guiyan",
+			"gudeng"
+		],
+		"inner": "jianxi",
+		"ways": [
+			"0,1,0",
+			"0,0,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"insight": 0.5,
+			"agility": 0.3,
+			"body": 0.2
+		}
+	},
+	"tongxin": {
+		"name": "同心",
+		"english": "One Heart",
+		"styles": [
+			"bingdi",
+			"gudeng"
+		],
+		"inner": "jianxi",
+		"ways": [
+			"0,0,0",
+			"0,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"agility": 0.5,
+			"insight": 0.3,
+			"body": 0.2
+		}
+	},
+	"bingsi": {
+		"name": "病丝",
+		"english": "Sick Thread",
+		"styles": [
+			"qiansi",
+			"caiyun"
+		],
+		"inner": "chenke",
+		"ways": [
+			"0,0,0",
+			"1,1,1"
+		],
+		"inner_way": 0,
+		"share": {
+			"breath": 0.5,
+			"insight": 0.3,
+			"body": 0.2
+		}
+	},
+	"zhibing": {
+		"name": "掷病",
+		"english": "Hurled Sickness",
+		"styles": [
+			"baoshi",
+			"caiyun"
+		],
+		"inner": "chenke",
+		"ways": [
+			"1,0,1",
+			"1,1,1"
+		],
+		"inner_way": 1,
+		"share": {
+			"breath": 0.5,
+			"body": 0.5
+		}
+	},
+	"jingxie": {
+		"name": "静写",
+		"english": "Quiet Writing",
+		"styles": [
+			"xingcao",
+			"wenmai"
+		],
+		"inner": "yangxi",
+		"ways": [
+			"0,0,1",
+			"0,0,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"breath": 0.5,
+			"insight": 0.3,
+			"body": 0.2
+		}
+	},
+	"tuna": {
+		"name": "吐纳",
+		"english": "Breathing the Mist",
+		"styles": [
+			"yewu",
+			"wenmai"
+		],
+		"inner": "yangxi",
+		"ways": [
+			"0,1,1",
+			"0,0,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"breath": 0.5,
+			"insight": 0.3,
+			"body": 0.2
+		}
+	},
+	"tonggui": {
+		"name": "同归",
+		"english": "Together",
+		"styles": [
+			"guzhu",
+			"fuzui"
+		],
+		"inner": "huijing",
+		"ways": [
+			"0,0,0",
+			"1,0,0"
+		],
+		"inner_way": 0,
+		"share": {
+			"body": 0.5,
+			"force": 0.5
+		}
+	},
+	"fenghuiye": {
+		"name": "风回叶",
+		"english": "The Wind Turns",
+		"styles": [
+			"saoye",
+			"fuzui"
+		],
+		"inner": "huijing",
+		"ways": [
+			"1,1,1",
+			"0,1,1"
+		],
+		"inner_way": 0,
+		"share": {
+			"body": 0.6,
+			"force": 0.4
+		}
+	},
+	"qixiajian": {
+		"name": "旗下箭",
+		"english": "Arrows from the Banner",
+		"styles": [
+			"liqi",
+			"guiyan"
+		],
+		"inner": "jianxi",
+		"ways": [
+			"0,0,0",
+			"0,1,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"insight": 0.5,
+			"force": 0.3,
+			"body": 0.2
+		}
+	},
+	"tianluo": {
+		"name": "天罗",
+		"english": "Net and Star",
+		"styles": [
+			"qiansi",
+			"zhuixing"
+		],
+		"inner": "guixu",
+		"ways": [
+			"0,0,0",
+			"0,1,1"
+		],
+		"inner_way": 0,
+		"share": {
+			"breath": 0.4,
+			"force": 0.3,
+			"body": 0.3
+		}
+	},
+	"duguan": {
+		"name": "毒关",
+		"english": "Poisoned Pass",
+		"styles": [
+			"yewu",
+			"tieshuan"
+		],
+		"inner": "chenke",
+		"ways": [
+			"0,0,1",
+			"0,1,1"
+		],
+		"inner_way": 0,
+		"share": {
+			"breath": 0.4,
+			"body": 0.4,
+			"insight": 0.2
+		}
+	},
+	"lianhuan": {
+		"name": "连环",
+		"english": "No End",
+		"styles": [
+			"bingdi",
+			"xizhou"
+		],
+		"inner": "yinfeng",
+		"ways": [
+			"1,0,0",
+			"1,0,0"
+		],
+		"inner_way": 1,
+		"share": {
+			"agility": 0.5,
+			"force": 0.3,
+			"body": 0.2
+		}
+	}
+}

@@ -15,7 +15,7 @@
 		"english": "Falling Leaves",
 		"about": "Enemies that you sweep away knock over whom they hit.",
 		"deed": { "text": "Knock over two others at once %d times.", "needs": [12, 50, 130] },
-		"knocks": 0.35,
+		"knocks": 0.5,
 		"back": 0
 	},
 	"accord": {
@@ -24,7 +24,7 @@
 		"english": "The Wind Turns",
 		"about": "Whoever hurts you makes the leaves fly: everybody near is swept back.",
 		"back": 0.7,
-		"knocks": 0.42
+		"knocks": 0.6
 	},
 	"chain": ["saoye.light1", "saoye.light2", "saoye.light3"],
 	"counter": "saoye.counter",

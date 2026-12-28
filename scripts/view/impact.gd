@@ -119,10 +119,13 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 		"banner":
 			marks.stain(at, Signature.BANNER_REACH, now, Color(ink, 0.55), InkMarks.Mark.RING)
 		"fog":
-			for i: int in 5 if Settings.low_detail() else 9:
-				var side: float = TAU * i / 9.0 + now
-				var spot: Vector3 = at + Vector3(cos(side), 0, sin(side)) * size * (0.35 + 0.5 * fmod(i * 0.37, 1.0))
-				marks.splash(spot + Vector3(0, 0.5, 0), Vector3(cos(side + 1.6), 0.5, sin(side + 1.6)), now, Color(ink.lerp(Color(0.55, 0.55, 0.58), 0.5), 0.4), 1.5 * who.faint)
+			var grey: Color = ink.lerp(Color(0.52, 0.50, 0.58), 0.6)
+			for i: int in 4 if Settings.low_detail() else 7:
+				var side: float = TAU * i / 7.0 + now * 1.7
+				var spot: Vector3 = at + Vector3(cos(side), 0, sin(side)) * size * (0.25 + 0.55 * fmod(i * 0.37 + now * 0.3, 1.0))
+				marks.stain(spot, 1.5, now, Color(grey, 0.42))
+				marks.splash(spot + Vector3(0, 0.6, 0), Vector3(cos(side + 1.6), 0.5, sin(side + 1.6)) * 0.4, now, Color(grey, 0.5), 0.9 * who.faint)
+			rain.fall(at, size, 10 if Settings.low_detail() else 22, now, grey, who.faint, "flakes")
 			marks.stain(at, size, now, Color(ink, 0.35), InkMarks.Mark.RING)
 		"burst":
 			marks.sparks(at + Vector3(0, 0.9, 0), wide, now, ink)

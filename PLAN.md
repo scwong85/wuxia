@@ -13,7 +13,7 @@ A fixed-camera action RPG in a grounded 武侠 world drawn in ink wash. You cut 
 | Fights | Hordes, plus duel-like bosses with a perfect dash and posture (架势) |
 | Character | No classes; the equipped weapon decides which styles you can use |
 | 内功 | Ten: five of the schools and five wandering ones; one active at a time, all can be mastered |
-| Martial arts | Six weapon families, 13 styles, each with a basic attack, a strong attack and an ultimate that grow with mastery |
+| Martial arts | Six weapon families with five styles each, 30 in all. Each has a basic attack, a strong attack and an ultimate that grow with mastery, and a small rule of its own (its signature) |
 | Movement | Real 轻功 across rooftops, walls and water |
 | Players | Solo, or online co-op for up to 4 |
 | Platforms | Browser and PC, with Android later |
@@ -325,7 +325,7 @@ Decided while building:
 ### Milestone 8: schools and full progression
 
 - [x] Five schools: 拜师, 贡献, teachers and trial dungeons
-- [x] Rival locks, leaving a school and 偷学
+- [x] Rival locks, leaving a school and 偷学 (since 0.19.0 a hero joins one school for good, and rivals only quarrel in the story)
 - [x] Breakthroughs for higher mastery tiers
 - [x] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
 - [x] Cliff monastery theme and a second boss
@@ -398,7 +398,7 @@ Decided while building:
 
 - [x] Ten levels (重) in place of the bare four tiers; old saves keep exactly what they have
 - [x] Practice for fighting well, a reserve in place of lost practice, and faster growth once one art is mastered
-- [x] 变招: a choice of two at each 突破, for all 13 styles (78 ways)
+- [x] 变招: a choice of two at each 突破, for all 13 styles of that time (78 ways; 180 since version 0.19.0)
 - [x] One choice for each 内功, and a passive that grows in three steps
 - [x] The chart 经脉图 in the hero's book
 - **Done when:** two heroes with the same mastered style can fight differently, and every session brings at least one new level.
@@ -560,54 +560,23 @@ The five above belong to an element and add something to every blow. These five 
 
 ## Martial styles and forms
 
-**Next, for review:** [docs/styles-design.md](docs/styles-design.md) plans five styles for each weapon (30 in all), one weapon for each school, 暗器 only from the road, and a small rule of its own for every style. Below is what exists today.
+**Built in version 0.19.0:** five styles for each weapon, 30 in all. [docs/styles-design.md](docs/styles-design.md) describes them, [docs/martial-arts-guide.md](docs/martial-arts-guide.md) has every move, [docs/builds.md](docs/builds.md) ranks builds, and [docs/story-beats.md](docs/story-beats.md) collects ways to find each art in the story.
 
-The full set today is 13 styles with five named forms each. Forms 1–4 are the stages of the strong attack, and the 绝招 is the first step of the ultimate. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
+- **Signature:** every style has one small rule that asks the player a question, such as "can you keep the rain falling?" for 听雨剑法. It shows beside 强 as dots or a ring. Rules live in `scripts/signatures/`, texts and numbers under `sign` in the file of the style.
+- **相合, accord:** with one certain 内功 active the signature does something more (`accord` in the same file). Each 内功 has three such styles. The ring at 强 turns gold.
+- **Learning:** a school teaches the two styles of its one weapon, 暗器 is taught by nobody, the other twenty are found. Without a teacher an art grows at full speed, and a 突破 asks for the deed of its signature or for 秘籍 pages.
+- **Same weapon:** a hero may wear two styles of one weapon. The first style of a new weapon should come with a scene that puts the weapon into the hero's hand.
 
-### 剑
+| Weapon | From the school | Found |
+| --- | --- | --- |
+| 剑 | 听雨剑法, 裁云剑法 | 孤灯剑法, 行草剑法, 离手剑 |
+| 刀 | 断江刀法, 薄冰刀法 | 朔风刀法, 退潮刀法, 孤注刀法 |
+| 拳脚 | 撼岳拳, 抱石手 | 踏浪腿, 问脉手, 扶醉拳 |
+| 长兵器 | 破阵枪法, 铁闩枪法 | 扫叶棍法, 坠星枪法, 立旗枪法 |
+| 短兵器 | 藏锋匕法, 留影匕法 | 听松扇法, 并蒂刺, 系舟钩 |
+| 暗器 | | 流萤飞刀, 牵丝针, 归雁弓, 落子手, 夜雾砂 |
 
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 听雨剑法 | Fast, precise, many small hits | 檐前初滴 · 疏雨敲竹 · 斜风入帘 · 骤雨打荷 | 雨歇天青 |
-| 裁云剑法 | Wide, flowing arcs for crowds | 裁云一线 · 云开半山 · 卷云归岫 · 叠云千重 | 云散月明 |
-| 孤灯剑法 | Waiting, parrying, one deadly answer | 挑灯 · 剪烛 · 掩火 · 灯花落 | 长夜独明 |
-
-### 刀
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 断江刀法 | Charged, heavy single cuts | 横舟 · 截流 · 逆水 · 劈浪 | 一刀断江 |
-| 朔风刀法 | Advancing, spinning, relentless | 朔风起 · 卷蓬 · 折草 · 飞沙 | 万里雪 |
-
-### 拳脚
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 撼岳拳 | Close, heavy, breaks posture | 开山门 · 撞钟 · 崩石 · 连岳 | 山河倾 |
-| 踏浪腿 | Kicks, launches and air combat | 点水 · 逐波 · 回澜 · 千层浪 | 踏浪登天 |
-
-### 长兵器
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 破阵枪法 (枪) | Long thrusts that pierce a line | 出阵 · 挑旗 · 拒马 · 连营 | 破阵 |
-| 扫叶棍法 (棍) | Sweeps that control space | 扫阶 · 拨叶 · 旋风 · 落木 | 满山秋 |
-
-### 短兵器
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 藏锋匕法 (匕首) | Slip behind, bleed, finish | 露刃 · 贴影 · 错身 · 连环 | 藏锋 |
-| 听松扇法 (铁扇) | Deflects and interrupts with 点穴 | 开扇 · 拂尘 · 点穴 · 合扇 | 松涛 |
-
-### 暗器
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 流萤飞刀 | Blades that return and hit again | 一萤 · 双萤 · 逐光 · 回萤 | 满天流萤 |
-| 牵丝针 | Needles and threads that bind enemies | 穿线 · 引丝 · 缠结 · 收线 | 千丝 |
-
-**Build order:** 听雨剑法 and 撼岳拳 first, then 裁云剑法 to prove that two sword styles feel different. Next comes one style for each remaining family, then the rest.
+The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release. The seventeen new styles use animations of the older ones; own animations can follow.
 
 ## Ink-wash look and effects
 
@@ -645,21 +614,21 @@ Precise jumping is hard to judge from a fixed angle, so the game should help wit
 
 ## Schools
 
-Each school teaches one 内功 and two or three styles. You can join several schools, but never two rivals at the same time.
+Each school stands for one weapon. It teaches one 内功 and two styles. A hero joins one school at the start and stays; the arts of the others come later through the story.
 
-| School | Character | 内功 | Styles | Rival |
+| School | Character | Weapon | 内功 | Styles |
 | --- | --- | --- | --- | --- |
-| 青檐阁 | Elegant scholars | 流岚诀 | 听雨剑法, 裁云剑法, 听松扇法 | 无灯巷 |
-| 无灯巷 | Night-time informants | 归墟诀 | 孤灯剑法, 藏锋匕法, 流萤飞刀 | 青檐阁 |
-| 北朔营 | Former frontier soldiers | 赤曜诀 | 朔风刀法, 破阵枪法 | 寒汀宫 |
-| 寒汀宫 | Reclusive river sect | 寒潭心法 | 断江刀法, 踏浪腿, 牵丝针 | 北朔营 |
-| 镇岳门 | Mountain monks and labourers | 磐岳功 | 撼岳拳, 扫叶棍法 | None |
+| 青檐阁 | Elegant scholars | 剑 | 流岚诀 | 听雨剑法, 裁云剑法 |
+| 寒汀宫 | Reclusive river sect | 刀 | 寒潭心法 | 断江刀法, 薄冰刀法 |
+| 镇岳门 | Mountain monks and labourers | 拳脚 | 磐岳功 | 撼岳拳, 抱石手 |
+| 北朔营 | Former frontier soldiers | 长兵器 | 赤曜诀 | 破阵枪法, 铁闩枪法 |
+| 无灯巷 | Night-time informants | 短兵器 | 归墟诀 | 藏锋匕法, 留影匕法 |
 
-- **拜师:** joining gives cheaper training and the school’s trial dungeon. The game names the rival that will close before you confirm.
+- **拜师:** joining gives the first style and the 内功, cheaper training and the school's trial. It cannot be taken back.
 - **贡献:** dungeon goals earn standing, which pays for styles, lessons and breakthroughs.
-- **Leaving:** you keep what you learned but lose your standing and access to the trial. You can then join the rival.
-- **偷学:** 秘籍 pages found in dungeons teach a rival’s forms without joining, but mastery grows more slowly.
-- **Co-op:** friends from rival schools can still play together.
+- **Arts of other schools:** 秘籍 pages found on journeys teach them, without joining. Later the story decides who shows them to whom.
+- **Heroes from older saves** keep every art they know and every school they joined.
+- **Co-op:** friends from all schools play together.
 
 ## Progression
 
@@ -782,7 +751,7 @@ Every learned 内功 keeps its passive, now a third of it at each 突破. Trying
 | --- | --- |
 | Level 4 | A 秘籍 page, the teacher for 贡献, or a trial won |
 | Level 7 | The same, but two pages |
-| Level 10 | A duel with the school's master, using this art. Without a school (偷学): four pages |
+| Level 10 | A duel with the school's master, using this art. An art without a teacher: its third deed, or four pages |
 
 **How it is shown:** one chart for each art, 经脉图: ten points along a line through a painted figure, the three 突破 as large points where the line forks. A filled point is reached, a red one waits for a 突破. Touching a point tells what it brings, with a button that shows the move.
 

@@ -603,7 +603,7 @@
 		"强 reaches further, and is stronger in a crowd.": "强更远，敌人越多越强。",
 		"攻 takes more posture.": "攻多削韧。",
 		"After 绝 the river goes on where it struck.": "使绝之后，江流在落刀处奔涌不息。",
-		"Waits, answers, and ends it with one stroke. Forms give their own parry.": "静待，应招，一剑了结。招式自带格挡。",
+		"Waits, answers a blow, and ends it in a few strokes.": "静待，应招，数剑了结。",
 		"Raise the lamp and wait. Any blow that comes is answered for you.": "提灯静候，来招自有应对。",
 		"Two cuts that close like scissors.": "两剑相合，如剪烛芯。",
 		"Hide the flame while you step back, then cut low out of the dark.": "掩灯退步，再从暗中低斩。",
@@ -1204,7 +1204,8 @@
 		"both from 登堂入室 on": "两者皆至登堂入室方可",
 		"A second style finds you on the road, from a school or from pages, and with it a second weapon.": "第二门武学，或由师门所授，或在路上所遇，或拼合残页而得；兵器亦随之而来。",
 		"With all pages you can piece it together (偷学). What belongs to another school then grows at half speed.": "集齐残页便可自行拼合（偷学）。别派武学如此学来，进境减半。",
-		"%d 秘籍 pages.": "%d页秘籍。"
+		"%d 秘籍 pages.": "%d页秘籍。",
+		"Every fourth blow at the same enemy shakes its stance, and the ground under everybody near.": "对同一敌人每第四击，撼动其势，近旁众敌亦受其震。"
 	},
 	"en": {
 		"刀手": "Bladesman",

@@ -18,9 +18,9 @@
 		"deed": { "text": "Write %d signs with a dot, a stroke and a hook.", "needs": [15, 60, 150] },
 		"lasts": 4,
 		"dot": 0.7,
-		"line": 1,
-		"hook": 0.7,
-		"whole": 1.9,
+		"line": 0.9,
+		"hook": 0.65,
+		"whole": 1.6,
 		"mends": 0,
 		"sooner": 0
 	},
