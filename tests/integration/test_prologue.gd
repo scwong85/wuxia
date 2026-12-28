@@ -159,8 +159,22 @@ func test_from_the_well_to_a_school() -> void:
 	assert_true(foe.spared, "the lesson comes first")
 	game.did("perfect")
 	game.did("perfect")
+	assert_eq(_step(), 10)
+	foe.break_open()  # this is what the exercise itself brings about
+	foe.receive(game.hero, {"damage": 5000.0, "posture": 50.0, "heavy": true, "finisher": true}, Vector3.RIGHT)
+	assert_true(foe.alive(), "not even a finishing blow ends the lesson")
+	foe.fall()
+	_run(0.1)
+	assert_true(foe.alive())
+	assert_false(hero.story.flags.has("won_shu"))
+	hero.story.flags.append("won_shu")  # a save from before this was so
+	World.beat("ring", 0, hero)
+	assert_false(World.roams("ring", 0, hero))
+	World.take_up_lessons("ring", hero)
+	assert_true(World.roams("ring", 0, hero), "he comes back for the lesson")
 	game.did("answer")
 	assert_eq(_step(), 11)
+	World.take_up_lessons("ring", hero)
 	_run(0.1)
 	assert_false(foe.spared)
 	await _beat_everybody()
@@ -431,3 +445,31 @@ func test_the_masters_are_shown_as_they_are_told() -> void:
 	assert_eq(seen.size(), 5)
 	assert_not_null(game._people["m_wenren"]._carried, "the book")
 	assert_not_null(game._people["m_shi"]._carried, "the bowl")
+
+
+func test_a_save_without_shu_goes_on() -> void:
+	var stuck: HeroRecord = HeroRecord.begin("Stuck", 0, "")
+	stuck.story.ahead.clear()
+	stuck.story.flags = ["ready", "trial", "armed", "spar", "won_shu"]
+	stuck.story.seen = ["fair", "ring"]
+	stuck.story.tasks = {"spring": {"step": 10, "count": 0}}
+	stuck.borrow("hanyue")
+	stuck.area = "ring"
+	game._on_chosen(0, HeroRecord.from_data(JSON.parse_string(JSON.stringify(stuck.to_data()))))
+	game.title.visible = false
+	_run(1.6)
+	await _listen()
+	assert_eq(game.area(), "ring")
+	assert_eq(_step(), 10)
+	var there: Array = game.foes.filter(func(one: Foe) -> bool: return one.alive() and not one.waiting)
+	assert_true(game.bands[0].up() and not game.bands[0].gone, "Shu is back")
+	assert_gt(there.size(), 0)
+	assert_false(game._people.has("shu"))
+	game.hero.position = Vector3(3, 0, 0)  # away from the way out
+	_run(0.5)
+	assert_true(game.in_fight())
+	game.did("answer")
+	assert_eq(_step(), 11)
+	_run(0.1)
+	await _beat_everybody()
+	assert_eq(_step(), 12, "and the bout can be won")

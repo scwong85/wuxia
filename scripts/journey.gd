@@ -155,6 +155,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	slot = place_of_save
 	record = chosen
+	World.take_up_lessons(record.area, record)
 	Party.look = record.look
 	if slot > 0:
 		Settings.keep("name", record.name)
@@ -460,6 +461,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 func _place_bands() -> void:
 	if World.peaceful(area()):
 		_shelter = area()
+	if record != null:
+		World.take_up_lessons(area(), record)
 	var all: Array[Foe] = []
 	for i: int in World.area(area()).get("bands", []).size():
 		var about: Dictionary = World.area(area())["bands"][i]

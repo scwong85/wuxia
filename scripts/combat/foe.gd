@@ -317,7 +317,13 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 				_feel(attacker, move, direction, power)
 				_next_phase()
 				return "hit"
-		return super(attacker, move, direction, power)
+		if not spared:
+			return super(attacker, move, direction, power)
+		if finishes:
+			move = move.duplicate()
+			move.erase("finisher")
+		var felt: String = super(attacker, move, direction, power)
+		return "hit" if felt == "fell" else felt
 	if not alive() or _slips_away():
 		return "miss"
 	if _answers(move):
@@ -380,6 +386,9 @@ func was_parried(by: Fighter, amount: float) -> bool:
 
 
 func fall() -> void:
+	if spared:  # whatever it was, the lesson goes on
+		health = most_health
+		return
 	if mind != null:
 		mind.forget()
 	super()
