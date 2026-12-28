@@ -430,13 +430,14 @@ The user's verdict on the first prologue (December 2026): the lessons are clear 
 
 - **Two scripts, not one and its translation.** The Chinese is written in Chinese, the way 金庸 tells a story; the English in English, the way Stephen King does. Events and choices are the same, sentences are not.
 - **Read first, build later.** Each chapter begins as a text to read in `docs/script`, and goes into the game once the user has approved it.
-- **First: the prologue,** [Chinese](docs/script/prologue.zh.md) and [English](docs/script/prologue.en.md), waiting for the user's answer. Afterwards the opening film, then all other talk in the world.
+- **First: the prologue,** [Chinese](docs/script/prologue.zh.md) and [English](docs/script/prologue.en.md), waiting for the user's answer. Second reading: the voice is much better; the five offers were riddles and now say plainly what the school does, what it believes, how it fights and what its 内功 does; scenes now lead into each other. People may hint at what they hide, but whatever the player has to decide on is said plainly. Afterwards the opening film, then all other talk in the world.
 
 What the new prologue script changes in the game, when it is built:
 
 - No fighting with the broom at the mill. The hero is empty-handed until the first weapon is borrowed at the Spring Trial; the lessons and the bout with 阿树 follow there.
 - Two borrowed weapons can be carried at once, so changing between them is learned without the broom.
 - Each master's weapon has its own passage on how familiar it feels, and each bout won has one too.
+- **镇岳门 gets a weapon that can be seen: 铁护手 and 铁护腿,** iron gauntlets and leg guards. Both fist styles (撼岳拳, 抱石手) wear them, on both hands and both shins, in the hero, the school's pupils and 石长老. They are the school's weapon like sword or spear: lent at the Trial, shown in the hero menu, found and improved as gear, set with stones. "Bare hand" goes from the texts of the school. To build: the model for four limbs, metal in the sound of a blow, the picture in the hero menu. The strength of the styles stays as it is.
 - The errand up the creek comes after the trial, with borrowed weapons in hand.
 - The first playthrough took less than 10 minutes, not the planned half hour. Measure again once this is built.
 

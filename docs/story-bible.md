@@ -27,6 +27,8 @@ They brought you back because the thing you died to end has begun again.
 
 ### What One Voice looks like
 
+What the five masters openly say after the prologue: they call it 同声, One Voice; whoever hears it speaks and acts with it and remembers nothing; since last autumn it has taken two villages in the north; it does not work on you, and it will come for you. They say that they do not know where it comes from or why you are spared. **That second part is a lie,** and each master's chapter takes a piece of it back.
+
 A market falls silent. Then everybody says the same sentence, in the same breath. They are not evil and not in pain; they are content. They move together and defend whoever sings. If nobody ends it, they forget what they wanted themselves, then their own names.
 
 ✚ **In a fight:** groups who strike in the same beat, with one **领唱 lead singer** among them. Bring that one down and the others wake up, frightened and alive. The hero is not killing villagers.
