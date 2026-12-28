@@ -231,5 +231,231 @@
 				"factors": { "charge": 1.4 }
 			}
 		]
+	},
+	"yangxi": {
+		"id": "yangxi",
+		"name": "养息诀",
+		"english": "Tended Breath",
+		"school": "",
+		"nature": "Still",
+		"ink": "#8c8577",
+		"spread": "plain",
+		"about": "In a fight, a breath every few seconds returns health and 真气.",
+		"modify": { "damage": 1.04, "mostQi": 15 },
+		"rule": "long_breath",
+		"tiers": [
+			{ "every": 5, "health": 0.014, "qi": 8 },
+			{ "every": 5, "health": 0.014, "qi": 8, "calm": 1.6 },
+			{ "every": 5, "health": 0.014, "qi": 8, "calm": 1.6, "draw": 1, "cool": 0.8 },
+			{
+				"every": 5,
+				"health": 0.014,
+				"qi": 8,
+				"calm": 1.6,
+				"draw": 1,
+				"cool": 0.8,
+				"guard": 2.5
+			}
+		],
+		"passive": { "mend": 0.001 },
+		"passiveText": "In a fight, 1% health returns every 10 seconds",
+		"moves": {},
+		"milestones": [
+			"Every 5 seconds of a fight, a breath returns health and 真气",
+			"A breath is much deeper if nothing struck you since the last",
+			"A perfect dash draws the next breath at once, and each breath shortens the wait for 强 and 绝",
+			"A breath at full health guards you: half the harm for a moment"
+		],
+		"ways": [
+			{
+				"name": "养身",
+				"english": "Tend the Body",
+				"about": "Each breath returns half as much health again.",
+				"factors": { "health": 1.5 }
+			},
+			{
+				"name": "养气",
+				"english": "Tend the Breath",
+				"about": "Each breath returns far more 真气, and shortens the wait for 强 and 绝 twice as much.",
+				"factors": { "qi": 1.8, "cool": 2.2 }
+			}
+		],
+		"deed": { "text": "Draw %d breaths in fights", "needs": [25, 100, 250] }
+	},
+	"jianxi": {
+		"id": "jianxi",
+		"name": "见隙诀",
+		"english": "Seeing the Gap",
+		"school": "",
+		"nature": "Clear",
+		"ink": "#b9ae98",
+		"spread": "plain",
+		"about": "Some blows find the gap in a guard: 会心, much stronger than the rest.",
+		"modify": { "damage": 1.06 },
+		"rule": "keen_eye",
+		"tiers": [
+			{ "keen": 0.18, "blow": 1.6 },
+			{ "keen": 0.2, "blow": 1.6, "sure": 1 },
+			{ "keen": 0.2, "blow": 1.6, "sure": 1, "focus": 0.015 },
+			{ "keen": 0.2, "blow": 1.75, "sure": 1, "focus": 0.015, "hurry": 0.5 }
+		],
+		"passive": { "keen": 0.04 },
+		"passiveText": "会心 +4%",
+		"moves": {},
+		"milestones": [
+			"18% of your blows are 会心 and do 60% more damage",
+			"After a perfect dash, the next blow is 会心 for certain",
+			"Each blow without being struck sharpens the eye: up to 15% more 会心",
+			"会心 is stronger, and shortens the wait for 强 and 绝"
+		],
+		"ways": [
+			{
+				"name": "一线",
+				"english": "A Single Line",
+				"about": "会心 comes less often, but is far stronger.",
+				"factors": { "keen": 0.65, "focus": 0.65, "blow": 1.35 }
+			},
+			{
+				"name": "连隙",
+				"english": "Gap after Gap",
+				"about": "会心 comes much more often, but is a little weaker.",
+				"factors": { "keen": 1.45, "focus": 1.45, "blow": 0.9 }
+			}
+		],
+		"deed": { "text": "Land %d blows of 会心", "needs": [40, 150, 400] }
+	},
+	"huijing": {
+		"id": "huijing",
+		"name": "回镜功",
+		"english": "Returning Mirror",
+		"school": "",
+		"nature": "Yielding",
+		"ink": "#7e8f8c",
+		"spread": "plain",
+		"about": "Harm you take strikes back. Every 10 seconds, a perfect dash raises a mirror that turns the next blow away by itself.",
+		"modify": { "damage": 1.05 },
+		"rule": "returning_mirror",
+		"tiers": [
+			{ "thorns": 0.8, "holds": 5, "turns": 1 },
+			{ "thorns": 1.1, "holds": 7, "turns": 1 },
+			{ "thorns": 1.1, "holds": 7, "turns": 1, "answer": 0.6 },
+			{ "thorns": 1.2, "holds": 7, "turns": 2, "answer": 0.8 }
+		],
+		"passive": { "thorns": 0.2 },
+		"passiveText": "A little of the harm you take strikes back",
+		"moves": {},
+		"milestones": [
+			"Harm you take strikes back, and a perfect dash raises a mirror for 5 seconds",
+			"More harm strikes back, and the mirror stays for 7 seconds",
+			"A blow that the mirror turns away hits everybody near",
+			"The mirror turns two blows away"
+		],
+		"ways": [
+			{
+				"name": "明鉴",
+				"english": "Clear Reflection",
+				"about": "Far more of the harm you take strikes back.",
+				"factors": { "thorns": 1.8 }
+			},
+			{
+				"name": "静水",
+				"english": "Still Water",
+				"about": "The mirror stays twice as long and answers harder.",
+				"factors": { "holds": 2, "answer": 1.3 }
+			}
+		],
+		"deed": { "text": "Turn %d blows away with the mirror", "needs": [6, 20, 50] }
+	},
+	"chenke": {
+		"id": "chenke",
+		"name": "沉疴诀",
+		"english": "Slow Sickness",
+		"school": "",
+		"nature": "Hidden",
+		"ink": "#6a6a48",
+		"spread": "plain",
+		"about": "Blows leave poison in layers, and it eats at health for seconds.",
+		"modify": {},
+		"rule": "slow_sickness",
+		"tiers": [
+			{ "most": 5, "bite": 0.05, "lasts": 6 },
+			{ "most": 8, "bite": 0.05, "lasts": 6, "feeble": 0.025 },
+			{ "most": 8, "bite": 0.05, "lasts": 6, "feeble": 0.025, "outbreak": 0.2 },
+			{ "most": 8, "bite": 0.05, "lasts": 6, "feeble": 0.025, "outbreak": 0.2, "spread": 4 }
+		],
+		"passive": { "ailing": 0.04 },
+		"passiveText": "Damage +4% to enemies who are poisoned, bleeding, chilled or held",
+		"moves": {},
+		"milestones": [
+			"Blows leave up to five layers of poison",
+			"Up to eight layers, and each makes the enemy's blows 2.5% weaker",
+			"A strong attack or an ultimate calls out five layers or more: all their harm at once",
+			"Poison passes to everybody near when it is called out or its bearer falls"
+		],
+		"ways": [
+			{
+				"name": "缠绵",
+				"english": "Lingering",
+				"about": "Poison lasts nearly twice as long and makes enemies weaker still.",
+				"factors": { "lasts": 1.8, "feeble": 1.5 }
+			},
+			{
+				"name": "骤发",
+				"english": "Sudden Outbreak",
+				"about": "Poison that is called out strikes much harder.",
+				"factors": { "outbreak": 1.5 }
+			}
+		],
+		"deed": { "text": "Fell %d poisoned enemies", "needs": [12, 45, 110] }
+	},
+	"yinfeng": {
+		"id": "yinfeng",
+		"name": "饮锋诀",
+		"english": "Drinking Edge",
+		"school": "",
+		"nature": "Rising",
+		"ink": "#5a4a44",
+		"spread": "plain",
+		"about": "Each enemy that falls whets your edge: more damage and more 会心 for a while. A broken posture counts twice.",
+		"modify": { "damage": 1.1 },
+		"rule": "drinking_edge",
+		"tiers": [
+			{ "most": 3, "gain": 0.06, "keen": 0.02, "lasts": 12 },
+			{ "most": 5, "gain": 0.06, "keen": 0.02, "lasts": 12 },
+			{ "most": 5, "gain": 0.06, "keen": 0.02, "lasts": 12, "drain": 0.001 },
+			{
+				"most": 5,
+				"gain": 0.06,
+				"keen": 0.02,
+				"lasts": 12,
+				"drain": 0.001,
+				"fades": 4,
+				"rush": 1
+			}
+		],
+		"passive": { "lifeOnKill": 0.015 },
+		"passiveText": "Every kill returns 1.5% health",
+		"moves": {},
+		"milestones": [
+			"Each kill: damage +6% and 会心 +2% for 12 seconds, up to three times",
+			"Up to five times",
+			"While your edge is whetted, your blows return health",
+			"The edge fades layer by layer, and a kill at its sharpest readies 强 at once"
+		],
+		"ways": [
+			{
+				"name": "长锋",
+				"english": "Long Edge",
+				"about": "Your edge stays sharp much longer.",
+				"factors": { "lasts": 1.7, "fades": 1.7 }
+			},
+			{
+				"name": "嗜血",
+				"english": "Thirst",
+				"about": "Your blows return nearly twice as much health.",
+				"factors": { "drain": 1.9 }
+			}
+		],
+		"deed": { "text": "Fell %d enemies while your edge is at its sharpest", "needs": [6, 25, 60] }
 	}
 }

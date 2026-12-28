@@ -631,6 +631,18 @@ The words "reach further" (赤曜诀, level 4) and "wider" (磐岳功, level 4) 
 
 "A plain blow" here is a move with damage 1 in the style in hand. So bursts, shards, waves and images grow with everything that makes the style itself stronger, and count as 内劲 against wards.
 
+### The five wandering 内功
+
+They have no element and no school. They leave the moves alone and work on the hero and on the course of the fight. No teacher: a 突破 asks for a deed, or for 秘籍 pages. Milestones and numbers are in PLAN.md under "Five wandering 内功" and in `data/neigong.json`.
+
+| 内功 | Id | Its rule in short | Choice at level 7 | Passive when mastered | Goes well with (suggestion) |
+| --- | --- | --- | --- | --- | --- |
+| 养息诀 Tended Breath | `yangxi` | A breath every 5 s of a fight returns health and 真气 | 养身: more health, 养气: more 真气 and shorter waits | 1% health every 10 s of a fight | Styles that keep out of reach: 牵丝针, 流萤飞刀, 破阵枪法 |
+| 见隙诀 Seeing the Gap | `jianxi` | 会心: some blows do +60%; certain after a perfect dash | 一线: rare and strong, 连隙: often and weaker | 会心 +4% | One large blow after a dash: 断江刀法, 孤灯剑法 |
+| 回镜功 Returning Mirror | `huijing` | Harm strikes back; a perfect dash raises a mirror that turns the next blow | 明鉴: more strikes back, 静水: a longer mirror | A little harm strikes back | Styles that stay close: 撼岳拳, 听松扇法 |
+| 沉疴诀 Slow Sickness | `chenke` | Poison in layers, weaker enemies, called out by 强 or 绝 | 缠绵: longer and weaker, 骤发: a stronger outbreak | +4% to the poisoned, bleeding, chilled or held | Styles that touch many: 裁云剑法, 扫叶棍法, 流萤飞刀 |
+| 饮锋诀 Drinking Edge | `yinfeng` | Kills give damage and 会心 for a while, later blows return health | 长锋: lasts longer, 嗜血: drinks more | A kill returns 1.5% health | Waves: 朔风刀法, 藏锋匕法 |
+
 ## 4. Everything else in a fight
 
 ### Weapon families
@@ -1005,14 +1017,14 @@ The whole file, without `ways`, passes the data check of the game, and all its m
 | A field, trap or cloud left by a move of 强 | `linger` too is only for 变招 and 顿悟 | small |
 | A leap attack of its own for each style | All share 回燕 and 落鹰 | small |
 | Healing, a shield or a stronger self from a move | Moves only do something to targets | small to middle |
-| A second 内功 with a rule that exists, other numbers | Data only, except one test that counts five | none |
+| A second 内功 with a rule that exists, other numbers | Data only, except one test that counts ten | none |
 | A new rule for a 内功 | A small script in `scripts/neigong/` and one line in `InnerArt.RULES` | small |
 | New rewards for a perfect dash, or a seventh family | Rewards are written in `hit_resolver.gd` and `fighter.gd`; a family needs sounds too | middle |
 | Holding a button to charge | 强 and 绝 react to a press only | middle |
 | Two stances, or points that a chain saves up | A style has no memory of its own | middle |
 | A weapon in the left hand, such as twin sabres | Only the right hand holds something | middle, and animations |
 | New creatures for `spirits` | A model of its own in `spirits.glb`; the code already takes the name | model only |
-| Poison that builds up, blindness, fear, silence | Only the states in part 4 exist | middle |
+| Poison from a move, blindness, fear, silence | Poison exists, but only 沉疴诀 lays it | small for poison, middle for the others |
 | Helpers that stay and fight, such as puppets | Creatures of ink fly once and vanish | large |
 | A new weapon shape | A model in `people.glb`, made by `art/blender/`; the data takes its name | model only |
 

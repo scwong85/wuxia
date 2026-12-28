@@ -184,7 +184,7 @@ static func place(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void"]
+const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void", "plain"]  ## the last is for the wandering 内功: ink as it is
 
 
 static func inners(file: String, data: Dictionary) -> PackedStringArray:
@@ -211,6 +211,10 @@ static func inners(file: String, data: Dictionary) -> PackedStringArray:
 					if not _object(way).get(field) is String:
 						say.call("%s.ways.%s" % [id, field], "must be a text")
 				_numbers(id + ".ways.factors.", _object(_object(way).get("factors")), PackedStringArray(_object(_object(way).get("factors")).keys()), say)
+		if one.get("school") == "":  # nobody teaches it, so it has to say how its 突破 is reached
+			var deed: Dictionary = _object(one.get("deed"))
+			if not str(deed.get("text")).contains("%d") or not deed.get("needs") is Array or deed["needs"].size() != 3:
+				say.call(id + ".deed", "needs a text with %d and three numbers")
 		for move: String in _object(one.get("moves")):
 			var here: String = "%s.moves.%s." % [id, move]
 			_numbers(here, one["moves"][move], ["damage", "posture", "knockback"], say)
@@ -363,8 +367,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 			if not _object(areas.get(_object(exit).get("to"))).get("exits", []).any(func(back: Variant) -> bool: return _object(back).get("to") == id):
 				say.call(here, "has no way back")
 		for find: Variant in one.get("finds", []):
-			if not _is_spot(_object(find).get("at")) or not (things.has(_object(find).get("thing")) or _is_supply(_object(find).get("stuff"))) or not Place.PROPS.has(_object(find).get("prop")):
-				say.call("areas.%s.finds" % id, "need a thing or stuff, a prop and a place")
+			if not _is_spot(_object(find).get("at")) or not (things.has(_object(find).get("thing")) or _is_supply(_object(find).get("stuff")) or _is_art(_object(find).get("art"))) or not Place.PROPS.has(_object(find).get("prop")):
+				say.call("areas.%s.finds" % id, "need a thing, stuff or an art, a prop and a place")
 			_story_words("areas.%s.finds.if" % id, _object(find).get("if", []), Story.CONDITIONS, tasks, say, things)
 		for band: Variant in one.get("bands", []):
 			var they: Dictionary = _object(band)
@@ -462,6 +466,8 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "does not understand %s" % one)
 		elif kind in ["has", "item", "lose"] and not things.has(one.get_slice(":", 1)):
 			say.call(here, "names a thing that does not exist: %s" % one)
+		elif kind in ["learn", "knows"] and not _is_art(one.get_slice(":", 1)):
+			say.call(here, "names an art that does not exist: %s" % one)
 		elif kind == "stuff" and not _is_supply(one.get_slice(":", 1)):
 			say.call(here, "names a supply that does not exist: %s" % one)
 		elif kind in ["task", "done", "start", "step", "end"] and not tasks.has(one.get_slice(":", 1).get_slice("=", 0)):
@@ -471,6 +477,10 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 ## As it is written, because the checks run while other data is still being read.
 static func _read_craft() -> Dictionary:
 	return StyleData.craft()
+
+
+static func _is_art(id: Variant) -> bool:
+	return id is String and (StyleData.inners().has(id) or StyleData.player_styles().has(id))
 
 
 static func _is_supply(id: Variant) -> bool:

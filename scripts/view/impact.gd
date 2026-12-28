@@ -219,6 +219,38 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 			sound.play("charge", _quiet(who) - 5.0, 1.7)
 		"shed":
 			marks.splash(at, direction, now, ink, wide)
+		# The wandering 内功: no element, only the ink of their own colour.
+		"breathe":
+			marks.gather(at, wide, now, Color(LEAF, 0.6))
+			marks.stain(at, wide * 0.9, now, Color(ink, 0.5), InkMarks.Mark.RING)
+		"keen":
+			marks.sparks(at + Vector3(0, 1.2, 0), wide, now, Color(0.98, 0.95, 0.86, 1.0))
+			marks.splash(at + Vector3(0, 1.2, 0), direction, now, Color(0.75, 0.14, 0.10, 1.0), 1.1 * who.faint)
+			sound.play("parry", _quiet(who) - 3.0, 1.6)
+			if who == watched:
+				camera.kick(direction, 0.35)
+		"mirror":
+			marks.gather(at, 1.8, now, MOON)
+			marks.stain(at, 1.3 * who.faint, now, Color(MOON, 0.95), InkMarks.Mark.RING)
+			sound.play("charge", _quiet(who) - 5.0, 1.8)
+		"turned":
+			marks.shock(at, wide, now, Color(MOON, 0.9))
+			marks.sparks(at + Vector3(0, 1.2, 0), wide * 0.8, now, MOON)
+			sound.play("parry", _quiet(who), 1.0)
+		"back":
+			marks.sparks(at + Vector3(0, 1.0, 0), wide * 0.6, now, MOON)
+			marks.stain(at, wide, now, Color(MOON, 0.7), InkMarks.Mark.RING)
+		"venom":
+			marks.splash(at + Vector3(0, 0.9, 0), Vector3.UP * 0.3, now, Color(ink, 0.8), wide * 0.6)
+			marks.stain(at, wide * 0.7, now, Color(ink, 0.5))
+		"outbreak":
+			marks.shock(at, wide, now, Color(ink, 0.9))
+			marks.splash(at + Vector3(0, 1.0, 0), Vector3.UP * 0.6, now, ink, 1.4 * who.faint)
+			marks.stain(at, wide, now, Color(ink, 0.8), InkMarks.Mark.RING)
+			sound.play("burst", _quiet(who) - 1.0, 0.75)
+		"whet":
+			marks.gather(at, wide, now, Color(0.75, 0.14, 0.10, 0.9))
+			sound.play("swap", _quiet(who) - 1.0, 0.8)
 		"pull":
 			marks.gather(at, wide, now, ink)
 		"charge":

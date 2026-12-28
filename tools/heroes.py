@@ -2,7 +2,7 @@
 """Lets five typical heroes fight at levels 1, 10, 20 and 30 and prints how long they take, beside the targets in PLAN.md.
 Usage: tools/heroes.py [repeats] [fight ...]
        tools/heroes.py styles [repeats] [fight]   every style in both hands, without a 内功
-       tools/heroes.py inners [repeats] [fight]   every 内功 with the same sword
+       tools/heroes.py inners [repeats] [fight]   every 内功 with the same sword; SOME=yangxi,jianxi for a few
        tools/heroes.py insights [repeats] [fight]   every 顿悟 alone, and some that come together, with the same hero"""
 import json, os, re, subprocess, sys
 from collections import defaultdict
@@ -59,17 +59,19 @@ def compare(kind, repeats, fight):
         HEROES["thrower"] = HEROES["scatter"]
     else:
         names = [""] + list(json.load(open(f"{ROOT}/data/neigong.json")))
+        names = [n for n in names if n in os.environ["SOME"].split(",")] if "SOME" in os.environ else names
         HEROES = {n or "none": ("tingyu", "duanjiang", n, {"force": 0.2, "agility": 0.2, "breath": 0.3, "body": 0.3}) for n in names}
     with ThreadPoolExecutor(4) as pool:
-        got = defaultdict(list)
+        got, left = defaultdict(list), defaultdict(list)
         for (hero, *_), r in pool.map(one, [(h, 20, fight, t) for h in HEROES for t in range(repeats)]):
             if r:
                 got[hero].append(r["seconds"] if r["won"] else None)
+                left[hero].append(r["health"])
     middle = {h: sorted(t for t in v if t) for h, v in got.items()}
     middle = {h: sum(t) / len(t) if t else 0.0 for h, t in middle.items()}
     usual = sorted(middle.values())[len(middle) // 2]
     for hero, times in got.items():
-        print(f"  {hero:10} {middle[hero]:5.1f}s  x{middle[hero] / usual:.2f}   lost {times.count(None)}   {times}")
+        print(f"  {hero:10} {middle[hero]:5.1f}s  x{middle[hero] / usual:.2f}   lost {times.count(None)}   health left {sum(left[hero]) / len(left[hero]):.0f}%   {times}")
 
 
 def main():

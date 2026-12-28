@@ -55,6 +55,8 @@ static func find(id: String, index: int) -> Dictionary:
 
 ## What it is: something of the story, or something for the pouch.
 static func find_name(one: Dictionary) -> String:
+	if one.has("art"):
+		return StyleData.told_name(one["art"])
 	return Craft.about(one["stuff"])["name"] if one.has("stuff") else thing(one["thing"])["name"]
 
 

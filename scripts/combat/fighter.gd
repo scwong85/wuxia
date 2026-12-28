@@ -60,11 +60,14 @@ var shield: float = 0.0  ## seconds in which blows do half their harm
 var qi: float = QI
 var most_qi: float = QI
 var way_art: WayArt  ## the 变招 of a hero, only in the game of its owner
+var passives: Passives  ## what lasts whichever 内功 is active
 var feat_art: FeatArt  ## and what the hero's attributes have brought
 var since_leap: float = INF
 var slowed: float = 0.0  ## seconds in which its own time runs slowly
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
+var venom: float = 0.0  ## layers of poison
+var feeble: float = 0.0  ## how much weaker each of them makes the blows of this fighter
 var hold: Power.Hold = Power.Hold.NONE
 var resist: float = 0.0  ## share of a hold that a strong enemy shakes off
 var bleed: float = 0.0
@@ -99,6 +102,8 @@ var _fresh: float = 0.0  ## seconds in which the first hit after a swap is stron
 var _fresh_hits: int = 1
 var _hold_ms: float = 0.0
 var _chill_left: float = 0.0
+var _venom_left: float = 0.0
+var _venom_bite: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
 
 
@@ -136,6 +141,7 @@ func learn(next: Build, life: float = 0.0) -> void:
 	if mine and kit != null and way_art == null:
 		way_art = WayArt.new(self)
 		feat_art = FeatArt.new(self)
+		passives = Passives.new(self)
 	tint = build.inner_ink() if build.inner != "" else own_tint
 	if not appearance.is_empty():
 		dress_up(appearance, shown)
@@ -350,6 +356,11 @@ func _pay(cost: float) -> bool:
 	return true
 
 
+func heal(amount: float) -> void:
+	if alive() and amount > 0.0:
+		health = minf(health + amount, most_health)
+
+
 func gain_qi(amount: float) -> void:
 	qi = clampf(qi + amount * build.factor("qiGain"), 0.0, most_qi)
 
@@ -539,6 +550,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	if way_art != null:
 		way_art.tick(delta)
 		feat_art.tick(delta)
+		passives.tick(delta)
 	since_leap = 0.0 if leap != null else since_leap + delta
 	if kit != null:
 		kit.tick(delta)
@@ -602,7 +614,17 @@ func _suffer(delta: float) -> void:
 		var lost: float = minf(bleed, maxf(bleed, 6.0) * delta / BLEED_TIME)
 		bleed -= lost
 		if mine:
-			health = maxf(health - lost, 1.0)  # a wound alone never kills
+			health = maxf(health - lost, minf(_least(), health))
+	_venom_left -= delta
+	if _venom_left <= 0.0:
+		venom = 0.0
+	elif venom > 0.0 and alive() and mine:
+		health = maxf(health - venom * _venom_bite * delta, minf(_least(), health))
+
+
+## A wound or poison alone never kills.
+func _least() -> float:
+	return 1.0
 
 
 func _rest() -> void:
@@ -841,9 +863,13 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		_turned_away("parry")
 		_answer(attacker)
 		return "parry"
+	if art != null and not move.get("unparryable", false) and art.turns():
+		gain_qi(QI_PARRY)
+		_safe = 0.35
+		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
 	var heavy: bool = move.get("heavy", false)
-	var lost: float = Damage.health(move, was_broken, power, ward) * build.harm(power.inner) * (0.5 if shield > 0.0 else 1.0)
+	var lost: float = Damage.health(move, was_broken, power, ward) * build.harm(power.inner) * (0.5 if shield > 0.0 else 1.0) * attacker.vigour()
 	if feat_art != null and lost >= health and feat_art.clings():
 		lost = health - 1.0
 		_safe = 1.0
@@ -852,6 +878,8 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 	_feel(attacker, move, direction, power)
 	if art != null:
 		art.hit_taken(lost)
+	if passives != null:
+		passives.hit_taken(lost, attacker)
 	if was_broken and move.get("finisher", false):
 		fall()
 		return "finish"
@@ -912,12 +940,22 @@ func deflects(at: Vector3) -> bool:
 		Events.deflected.emit(self, at)
 		return true
 	if not _answers({}):
-		return false
+		if art == null or not art.turns():
+			return false
+		gain_qi(QI_PARRY)
+		_safe = 0.35
+		Events.deflected.emit(self, at)
+		return true
 	gain_qi(QI_PARRY)
 	_turned_away("parry")
 	_safe = 0.2
 	Events.deflected.emit(self, at)
 	return true
+
+
+## What is left of its blows while it is poisoned.
+func vigour() -> float:
+	return clampf(1.0 - venom * feeble, 0.5, 1.0)
 
 
 ## True while small hits do not interrupt this fighter.
@@ -934,6 +972,13 @@ func _feel(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power
 		chill += power.chill
 		_chill_left = CHILL_LASTS
 	bleed = maxf(bleed, power.bleed)
+	if power.venom < 0.0:
+		venom = maxf(venom + power.venom, 0.0)
+	elif power.venom_bite > 0.0:
+		venom += power.venom
+		feeble = power.feeble
+		_venom_bite = power.venom_bite
+		_venom_left = power.venom_s
 	flash_white()
 
 
@@ -1020,6 +1065,7 @@ func rise(share: float = 1.0) -> void:
 	health = most_health * share
 	posture = Posture.new(posture.most)
 	push = Vector3.ZERO
+	venom = 0.0
 	leap = null
 	_sinking = 0.0
 	_leaps = 0

@@ -49,6 +49,11 @@ static func school_of(art: String) -> String:
 	return ""
 
 
+## An art that no school teaches: it is found, or somebody on the road shows it.
+static func wanders(art: String) -> bool:
+	return StyleData.inners().has(art) and StyleData.inner(art)["school"] == ""
+
+
 ## Starts a hero as a pupil of this school.
 static func begin(new_name: String, new_look: int, school: String) -> HeroRecord:
 	var made: HeroRecord = HeroRecord.new()
@@ -212,7 +217,7 @@ func practise(id: String, gain: float) -> String:
 		return ""
 	var before: int = level_in(id)
 	var was_ripe: bool = ripe(id)
-	one["points"] = Mastery.practise(one["points"], one["opened"], gain, (1.0 if is_member(school_of(id)) else STOLEN) * (Mastery.KINDRED if kindred(id) else 1.0))
+	one["points"] = Mastery.practise(one["points"], one["opened"], gain, (1.0 if wanders(id) or is_member(school_of(id)) else STOLEN) * (Mastery.KINDRED if kindred(id) else 1.0))
 	if ripe(id) and not was_ripe:
 		return "ripe"
 	return "level" if level_in(id) > before else ""
@@ -233,7 +238,16 @@ func pages_to_break(id: String) -> int:
 	return BREAK_PAGES[clampi(int(art(id)["opened"]), 0, 2)]
 
 
-## How a breakthrough can be had now: "page", "teacher" or "trial" (won against the master of its school). The last one asks
+## Deeds done with a wandering 内功, and how many its next breakthrough asks for.
+func deeds(id: String) -> int:
+	return int(art(id).get("deeds", 0))
+
+
+static func deeds_to_break(id: String, opened: int) -> int:
+	return int(StyleData.inner(id)["deed"]["needs"][clampi(opened, 0, 2)])
+
+
+## How a breakthrough can be had now: "deed" for a wandering 内功, "page", "teacher" or "trial" (won against the master of its school). The last one asks
 ## a pupil for a duel in which this very art was used.
 func ways_to_break(id: String) -> PackedStringArray:
 	var ways: PackedStringArray = []
@@ -244,6 +258,8 @@ func ways_to_break(id: String) -> PackedStringArray:
 	var pupil: bool = is_member(school)
 	if (opened < 2 or not pupil) and pages.get(id, 0) >= pages_to_break(id):
 		ways.append("page")
+	if wanders(id) and deeds(id) >= deeds_to_break(id, opened):
+		ways.append("deed")
 	if pupil and opened < 2 and standing(school) >= BREAK_STANDING[opened]:
 		ways.append("teacher")
 	if pupil and (bool(art(id)["proved"]) if opened == 2 else int(schools[school]["trials"]) > 0):
@@ -259,7 +275,7 @@ func break_through(id: String, how: String) -> bool:
 		pages[id] -= pages_to_break(id)
 	elif how == "teacher":
 		schools[school_of(id)]["standing"] -= BREAK_STANDING[opened]
-	elif opened < 2:
+	elif how == "trial" and opened < 2:
 		schools[school_of(id)]["trials"] -= 1
 	art(id)["opened"] = opened + 1
 	return true
@@ -496,7 +512,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 static func _art(raw: Variant) -> Dictionary:
 	var one: Dictionary = _table(raw)
 	return {"points": clampf(Loot._number(one.get("points")), 0.0, 1.0e6), "opened": clampi(int(Loot._number(one.get("opened"))), 0, Build.TOP),
-		"ways": Ways.tidy(one.get("ways")), "proved": one.get("proved") is bool and one["proved"]}
+		"ways": Ways.tidy(one.get("ways")), "proved": one.get("proved") is bool and one["proved"], "deeds": clampi(int(Loot._number(one.get("deeds"))), 0, 99999)}
 
 
 static func _table(value: Variant) -> Dictionary:

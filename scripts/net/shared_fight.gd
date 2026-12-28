@@ -233,11 +233,11 @@ func _send_snap() -> void:
 	var all: PackedFloat32Array = []
 	for foe: Foe in _stage.foes:
 		if foe.waiting:
-			all.append_array([foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0, foe.home.y])
+			all.append_array([foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0, foe.home.y, 0, 0])
 			continue
 		var pace: Vector3 = foe.wish.limit_length(1.0) * Fighter.SPEED if foe.state == Fighter.Kind.FREE else Vector3.ZERO
 		var way: Vector3 = foe.facing()
-		all.append_array([foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill, foe.position.y])
+		all.append_array([foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill, foe.position.y, foe.venom, foe.feeble])
 	_sent += 1
 	Party.send("snap", [term, _sent, _stage.place, _stage.tide, all])
 
@@ -434,9 +434,13 @@ func _hear_result(from: int, message: Array) -> void:
 				Events.posture_broken.emit(who)
 				if message[2] == Party.me and _stage.hero.feat_art != null:
 					_stage.hero.feat_art.broke(who)
+					if _stage.hero.art != null:
+						_stage.hero.art.broke(who)
 		"fell", "finish":
 			who.fall()
 			Events.felled.emit(who)
+			if message[2] == Party.me:
+				HitResolver.mourn(_stage.hero, who)
 
 
 func _hear_foe(from: int, message: Array) -> void:
@@ -478,6 +482,7 @@ func _hear_snap(from: int, message: Array) -> void:
 		_health[i] = all[at + 6]
 		who.hear_health(all[at + 6])
 		who.chill = clampf(all[at + 10], 0.0, 9.0)
+		who.hear_venom(clampf(all[at + 12], 0.0, 20.0), clampf(all[at + 13], 0.0, 0.06))
 		who.posture.value = clampf(all[at + 7], 0.0, who.posture.most)
 		_show_health(i)
 	_heard[-1] = 1  # from now on this game would notice a new life

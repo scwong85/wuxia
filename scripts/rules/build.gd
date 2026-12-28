@@ -8,7 +8,7 @@ const TOP: int = 3
 const DAMAGE: PackedFloat32Array = [1.0, 1.0, 1.025, 1.05, 1.07, 1.1, 1.125, 1.15, 1.18, 1.215, 1.25]
 const POSTURE: PackedFloat32Array = [1.0, 1.0, 1.017, 1.033, 1.05, 1.067, 1.083, 1.1, 1.125, 1.15, 1.18]
 const MIGHT: float = 0.02  ## what a level of a 内功 between two breakthroughs adds to its effect
-const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs", "mostQi"]
+const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs", "mostQi", "keen", "thorns", "ailing", "mend", "lifeOnKill"]
 ## No sum of 内功, level, attributes and equipment goes past these.
 const LIMITS: Dictionary[String, Vector2] = {"wait": Vector2(0.65, 9.0), "speed": Vector2(0.1, 1.2), "harm": Vector2(0.6, 9.0), "leapCost": Vector2(0.5, 9.0)}
 const MOST_PERFECT_MS: float = 35.0  ## more, or an ordinary dash (230 ms) would always be a perfect one

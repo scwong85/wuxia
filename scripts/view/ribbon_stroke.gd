@@ -31,7 +31,7 @@ func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50), faint: float
 	for part: String in ["split", "wash", "bump"]:
 		_material.set_shader_parameter(part, float(brush.get(part, 0.0)))
 	_material.set_shader_parameter("spread", DataCheck.SPREADS.find(spread) + 1)
-	_material.set_shader_parameter("colouring", 0.85 if int(look.get("layer", 0)) > 0 else (0.42 if spread != "" else 0.0))
+	_material.set_shader_parameter("colouring", 0.85 if int(look.get("layer", 0)) > 0 else (0.2 if spread == "plain" else 0.42 if spread != "" else 0.0))
 	_mesh.clear_surfaces()
 	visible = true
 	ends_at = INF

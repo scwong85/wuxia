@@ -1,6 +1,7 @@
 class_name InnerArt
 ## The one special rule of a 内功. A rule may only act at five moments, so every 内功 fits every style:
 ## a form starts, a hit lands, a hit is taken, a dodge or parry works, and an enemy falls.
+## The wandering 内功 leave the moves alone: they work on the hero and on the course of the fight, partly through Passives.
 ## It runs only in the game of the fighter who owns it; what it does to others travels as ordinary hits.
 
 const RULES: Dictionary[String, GDScript] = {
@@ -9,6 +10,11 @@ const RULES: Dictionary[String, GDScript] = {
 	"mountain": preload("res://scripts/neigong/mountain.gd"),
 	"afterimage": preload("res://scripts/neigong/afterimage.gd"),
 	"void_pull": preload("res://scripts/neigong/void_pull.gd"),
+	"long_breath": preload("res://scripts/neigong/long_breath.gd"),
+	"keen_eye": preload("res://scripts/neigong/keen_eye.gd"),
+	"returning_mirror": preload("res://scripts/neigong/returning_mirror.gd"),
+	"slow_sickness": preload("res://scripts/neigong/slow_sickness.gd"),
+	"drinking_edge": preload("res://scripts/neigong/drinking_edge.gd"),
 }
 
 var id: String
@@ -51,6 +57,30 @@ func killed(_target: Fighter) -> void:
 	pass
 
 
+## A posture has given way in the game that keeps the enemies, by a blow of this hero.
+func broke(_target: Fighter) -> void:
+	pass
+
+
+## What it adds to the chance of 会心, and how strong such a blow is.
+func keen() -> float:
+	return 0.0
+
+
+func keen_blow() -> float:
+	return Passives.KEEN
+
+
+## What it adds to the share of harm that strikes back.
+func thorns() -> float:
+	return 0.0
+
+
+## True when it turns away, by itself, the blow that arrives now.
+func turns() -> bool:
+	return false
+
+
 ## True while small hits cannot interrupt the running form.
 func steady() -> bool:
 	return false
@@ -76,6 +106,16 @@ func stored() -> float:
 	return 0.0
 
 
+## Layers or the like, for the dots below its seal.
+func marks() -> int:
+	return 0
+
+
+## It has done once more what its next 突破 asks for, see "deed" in data/neigong.json.
+func did() -> void:
+	Events.deed_done.emit(who, id)
+
+
 ## A few rules have something that happens a moment later.
 func tick(_delta: float) -> void:
 	pass
@@ -84,6 +124,12 @@ func tick(_delta: float) -> void:
 ## How strong its effect is at this level.
 func might() -> float:
 	return float(rule.get("might", 1.0))
+
+
+## A plain blow on everybody near, in the measure of a move. For rules without moves of their own.
+func around(at: Vector3, reach: float, strength: float) -> void:
+	for foe: Fighter in who.way_art.near(at, reach):
+		who.way_art.touch(foe, foe.position - at, strength * who.build.power(who.style()["id"]).damage, 1.0)
 
 
 ## A hit of the rule itself, on everybody its shape touches.

@@ -259,7 +259,9 @@ func test_strokes_grow_with_mastery() -> void:
 
 
 func test_what_friends_send_is_kept_within_reason() -> void:
-	var power: Power = Power.unpack([1e9, -4, 1, 99, 99, 77, 1e9, 1e9, 7])
+	var power: Power = Power.unpack([1e9, -4, 1, 99, 99, 77, 1e9, 1e9, 7, 99, 1e9, 1e9, 1e9])
+	assert_eq([power.venom, power.venom_bite, power.venom_s], [5.0, 40.0, 20.0])
+	assert_lt(power.feeble, 0.07)
 	assert_eq(power.inner, 1.0)
 	assert_eq(power.damage, 12.0)
 	assert_eq(power.posture, 0.0)
@@ -278,3 +280,196 @@ func test_mastery_waits_for_a_breakthrough() -> void:
 	assert_eq(Mastery.practise(419.0, 1, 900.0), 620.0, "of one level")
 	assert_true(Mastery.ripe(420.0, 1))
 	assert_eq(Mastery.practise(5000.0, 3, 1.0), 5000.0)
+
+
+# --- The wandering 内功: no element, they work on the hero and on the course of the fight
+
+func _blow() -> void:
+	hero._safe = 0.0
+	HitResolver.land(foe, hero, StyleData.find_move("dummy_sabre.chop"), Vector3(0, 0, -1), true, "dummy_sabre.chop", 0)
+
+
+func _seen(arts: Array[String]) -> Callable:
+	var look: Callable = func(_who: Fighter, what: String, _at: Vector3, _way: Vector3, _size: float) -> void: arts.append(what)
+	Events.art_shown.connect(look)
+	return look
+
+
+func test_breath_returns_health_only_in_a_fight() -> void:
+	_learn("yangxi")
+	hero.health = 100.0
+	_run(6.0)
+	assert_eq(hero.health, 100.0, "nobody to fight")
+	for i: int in 9:
+		_light()
+	assert_almost_eq(hero.health, 100.0 + hero.most_health * 0.014, 0.01)
+
+
+func test_an_undisturbed_breath_is_deeper_and_a_perfect_dash_draws_one() -> void:
+	_learn("yangxi", 2)
+	hero.health = 100.0
+	hero.passives.fighting = 60.0
+	_run(3.0)
+	hero.art.turned_away("parry")
+	assert_almost_eq(hero.health, 100.0 + hero.most_health * 0.014 * 1.6 * hero.art.might(), 0.01)
+	var now_health: float = hero.health
+	hero.art.turned_away("parry")
+	assert_eq(hero.health, now_health, "not twice in a row")
+
+
+func test_a_breath_at_full_health_guards() -> void:
+	_learn("yangxi", 3)
+	hero.passives.fighting = 60.0
+	_run(5.1)
+	assert_gt(hero.shield, 1.0)
+
+
+func test_the_rate_of_keen_blows_is_kept() -> void:
+	seed(5)
+	_learn("jianxi")
+	var keen: int = 0
+	var gap: int = 0
+	var longest: int = 0
+	for i: int in 1000:
+		var power: Power = Power.new()
+		hero.passives.season(foe, power)
+		keen += int(power.keen)
+		gap = 0 if power.keen else gap + 1
+		longest = maxi(longest, gap)
+		assert_true(is_equal_approx(power.damage, 1.6 if power.keen else 1.0))
+	assert_between(keen, 165, 195, "18 in a hundred")
+	assert_lt(longest, 10, "nobody waits long")
+
+
+func test_a_perfect_dash_makes_sure_and_a_wound_dulls_the_eye() -> void:
+	_learn("jianxi", 2)
+	hero.art.turned_away("parry")
+	var power: Power = Power.new()
+	hero.passives.season(foe, power)
+	assert_true(power.keen)
+	_light(3)
+	assert_gt(hero.art.stored(), 0.2)
+	_blow()
+	assert_eq(hero.art.stored(), 0.0)
+
+
+func test_the_mirror_turns_a_blow_away_and_harm_strikes_back() -> void:
+	_learn("huijing")
+	foe.position = Vector3(0, 0, 1.5)
+	_blow()
+	var hurt: float = hero.health
+	assert_lt(hurt, hero.most_health)
+	var before: float = foe.health
+	_run(0.1)
+	assert_lt(foe.health, before, "harm strikes back")
+	hero.art.turned_away("parry")
+	assert_eq(hero.art.marks(), 1)
+	_blow()
+	assert_eq(hero.health, hurt, "the mirror")
+	assert_eq(foe.state, K.HURT, "it stumbles as after a perfect dash")
+	assert_eq(hero.art.marks(), 0, "and does not raise itself again")
+	_blow()
+	assert_lt(hero.health, hurt)
+
+
+func test_the_mirror_does_not_last_and_lets_crimson_blows_through() -> void:
+	_learn("huijing", 3)
+	hero.art.turned_away("parry")
+	assert_eq(hero.art.marks(), 2)
+	var red: Dictionary = StyleData.find_move("dummy_sabre.chop").duplicate()
+	red["unparryable"] = true
+	assert_ne(hero.receive(foe, red, Vector3(0, 0, -1)), "parry")
+	_run(7.1)
+	assert_eq(hero.art.marks(), 0)
+
+
+func test_poison_eats_and_weakens_but_never_kills() -> void:
+	_learn("chenke", 1)
+	foe.most_health = 10000.0
+	foe.health = 10000.0
+	_light(10)
+	assert_eq(foe.venom, 8.0, "no more than this tier allows")
+	assert_almost_eq(foe.vigour(), 1.0 - 8.0 * 0.025 * hero.art.might(), 0.001)
+	var before: float = foe.health
+	_run(1.0)
+	assert_lt(foe.health, before - 5.0)
+	foe.health = 3.0
+	_run(3.0)
+	assert_eq(foe.health, 1.0)
+	_run(3.0)
+	assert_eq(foe.venom, 0.0, "it wears off")
+
+
+func test_a_strong_attack_calls_poison_out_and_it_spreads() -> void:
+	_learn("chenke", 3)
+	foe.most_health = 10000.0
+	foe.health = 10000.0
+	ground.targets[1].position = Vector3(1.5, 0, 2.5)
+	ground.targets[1].venom = 0.0
+	var arts: Array[String] = []
+	var look: Callable = _seen(arts)
+	_light(6)
+	ground.targets[1].venom = 0.0
+	assert_false(arts.has("outbreak"))
+	foe.position = hero.position + Vector3(0, 0, 1.5)
+	hero.start(Kit.strong(hero.style(), 0)[0], Vector3(0, 0, 1), 0.0)
+	_run(0.6)
+	assert_has(arts, "outbreak")
+	assert_lt(foe.venom, 5.0)
+	assert_gt(ground.targets[1].venom, 0.0)
+	Events.art_shown.disconnect(look)
+
+
+func test_kills_whet_the_edge_and_it_drinks() -> void:
+	_learn("yinfeng", 2)
+	assert_eq(hero.art.marks(), 0)
+	hero.art.killed(foe)
+	hero.art.broke(foe)
+	assert_eq(hero.art.marks(), 3)
+	for i: int in 4:
+		hero.art.killed(foe)
+	assert_eq(hero.art.marks(), 5)
+	var power: Power = Power.new()
+	hero.art.hit_landing(foe, {}, power)
+	assert_almost_eq(power.damage, 1.0 + 0.3 * hero.art.might(), 0.001)
+	hero.health = 100.0
+	_light()
+	assert_gt(hero.health, 100.0)
+	_run(12.5)
+	assert_eq(hero.art.marks(), 0)
+
+
+func test_at_the_summit_the_edge_fades_slowly() -> void:
+	_learn("yinfeng", 3)
+	for i: int in 5:
+		hero.art.killed(foe)
+	_run(12.5)
+	assert_eq(hero.art.marks(), 4)
+
+
+func test_wandering_passives_work_with_any_inner_art() -> void:
+	var build: Build = Build.new()
+	build.inner = "panyue"
+	build.kept = {"yangxi": 1.0, "jianxi": 1.0, "huijing": 1.0, "chenke": 1.0, "yinfeng": 1.0}
+	hero.learn(build)
+	hero.health = 100.0
+	foe.position = Vector3(0, 0, 1.5)
+	foe.bleed = 10.0
+	seed(3)
+	var keen: int = 0
+	for i: int in 500:
+		var power: Power = Power.new()
+		hero.passives.season(foe, power)
+		keen += int(power.keen)
+		assert_almost_eq(power.damage, 1.04 * (Passives.KEEN if power.keen else 1.0), 0.001)
+	assert_between(keen, 16, 24)
+	hero.passives.killed()
+	assert_almost_eq(hero.health, 100.0 + hero.most_health * 0.015, 0.001)
+	hero.passives.fighting = 1.0
+	_run(1.0)
+	assert_almost_eq(hero.health, 100.0 + hero.most_health * 0.016, 0.02)
+	foe.bleed = 0.0
+	var before: float = foe.health
+	_blow()
+	_run(0.1)
+	assert_lt(foe.health, before)

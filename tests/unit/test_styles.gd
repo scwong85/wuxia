@@ -49,5 +49,5 @@ func test_data_files_are_written_the_way_the_game_saves_them() -> void:
 
 func test_inner_arts_have_no_mistakes() -> void:
 	assert_eq(DataCheck.inners("neigong.json", StyleData.inners()), PackedStringArray())
-	assert_eq(StyleData.inners().size(), 5)
+	assert_eq(StyleData.inners().size(), 10)
 	assert_gt(DataCheck.inners("x.json", {"a": {}}).size(), 5)

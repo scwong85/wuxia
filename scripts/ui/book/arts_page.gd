@@ -306,6 +306,9 @@ static func _brings(id: String, at: int) -> PackedStringArray:
 
 static func _what_it_takes(hero: HeroRecord, id: String, gate: int) -> String:
 	var pages: int = HeroRecord.BREAK_PAGES[gate]
+	if HeroRecord.wanders(id):
+		var needs: int = HeroRecord.deeds_to_break(id, gate)
+		return "%s (%d/%d)" % [Words.say(StyleData.inner(id)["deed"]["text"]) % needs, mini(hero.deeds(id), needs), needs] + Words.say(", or %d 秘籍 pages.") % pages
 	if gate < 2:
 		return Words.say("%d 秘籍 pages, its teacher (贡献 %d), or a trial won.") % [pages, HeroRecord.BREAK_STANDING[gate]]
 	if hero.is_member(HeroRecord.school_of(id)):
@@ -317,7 +320,7 @@ func _offer_breakthrough(side: VBoxContainer, hero: HeroRecord, id: String) -> v
 	Screen.words(side, Words.say("突破 needs %s You have %d pages.") % [_what_it_takes(hero, id, _point / 3 - 1), hero.pages.get(id, 0)], 18, 1.0, PaperTheme.SEAL)
 	var line: HBoxContainer = Screen.row(side, 8)
 	for how: String in hero.ways_to_break(id):
-		var go: Button = Screen.button(line, {"page": "突破 with pages", "teacher": "突破 with the teacher", "trial": "突破 from the duel"}[how], func() -> void:
+		var go: Button = Screen.button(line, {"page": "突破 with pages", "teacher": "突破 with the teacher", "trial": "突破 from the duel", "deed": "突破 by practice"}[how], func() -> void:
 			hero.break_through(id, how)
 			_book.game.hud.announce("突破", Screen.art_name(id))
 			_book.changed())

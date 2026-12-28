@@ -61,6 +61,7 @@ func _furnish() -> void:
 	hero.visible = false
 	Events.hit_landed.connect(_on_hit)
 	Events.felled.connect(_on_felled)
+	Events.deed_done.connect(_on_deed)
 	Events.thing_struck.connect(_on_thing)
 
 
@@ -575,7 +576,7 @@ func find_near() -> int:
 func pick_up(index: int) -> void:
 	var find: Dictionary = World.find(area(), index)
 	record.story.flags.append(World.found(area(), index))
-	_after_talk(record.story.act(["stuff:" + str(find["stuff"]) if find.has("stuff") else "item:" + str(find["thing"])], record))
+	_after_talk(record.story.act(["learn:" + str(find["art"]) if find.has("art") else "stuff:" + str(find["stuff"]) if find.has("stuff") else "item:" + str(find["thing"])], record))
 
 
 func speak_to(id: String) -> void:
@@ -917,7 +918,7 @@ func _pages() -> Array[String]:
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
 	var made: Array[String] = [own[0]]
 	var others: Array[String] = []
-	others.assign(Array(StyleData.player_styles()) + StyleData.inners().keys() + dungeon()["pages"] + dungeon()["pages"])
+	others.assign(Array(StyleData.player_styles()) + StyleData.inners().keys().filter(func(id: String) -> bool: return not HeroRecord.wanders(id) or not record.art(id).is_empty()) + dungeon()["pages"] + dungeon()["pages"])
 	while made.size() < 3:
 		var pick: String = others[_rng.randi() % others.size()]
 		if not made.has(pick):
@@ -1018,6 +1019,16 @@ func _on_hit(hit: Dictionary) -> void:
 		worth += Mastery.ANSWER
 	_practise(hero.style()["id"], worth * _worthy(_tier_of(hit["target"])))
 	_practise(record.inner, worth * 0.8 * _worthy(_tier_of(hit["target"])))
+
+
+func _on_deed(who: Fighter, inner: String) -> void:
+	if record == null or who != hero or not HeroRecord.wanders(inner) or record.art(inner).is_empty():
+		return
+	var one: Dictionary = record.art(inner)
+	var called: bool = record.calls(inner)
+	one["deeds"] = record.deeds(inner) + 1
+	if record.calls(inner) and not called:
+		hud.toast(Words.say("%s is ready for its 突破.") % Screen.art_name(inner), PaperTheme.SEAL)
 
 
 ## Half for who is far beyond the enemies of this difficulty.

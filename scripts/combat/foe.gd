@@ -151,6 +151,19 @@ func _gives_way(heavy: bool) -> bool:
 	return super(heavy)
 
 
+## The keeper of the enemies says how sick it is.
+func hear_venom(layers: float, weak: float) -> void:
+	venom = layers
+	if layers > 0.0:
+		feeble = weak
+		_venom_left = 1.0
+
+
+## Neither do they carry a boss past its next phase: that takes a blow.
+func _least() -> float:
+	return _floor() + 1.0
+
+
 ## The health at which the next phase begins, or 0.
 func _floor() -> float:
 	var phases: Array = about.get("phases", [])

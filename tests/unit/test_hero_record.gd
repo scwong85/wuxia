@@ -201,3 +201,34 @@ func test_the_last_breakthrough_wants_a_duel() -> void:
 	assert_eq(loner.pages["cangfeng"], 0)
 	loner.practise("tingyu", 10.0)
 	assert_eq(loner.styles["tingyu"]["points"], 15.0, "触类旁通")
+
+
+func test_a_wandering_art_grows_by_deeds() -> void:
+	var hero: HeroRecord = HeroRecord.begin("Lin", 0, "qingyan")
+	assert_true(HeroRecord.wanders("jianxi"))
+	assert_false(HeroRecord.wanders("liulan"))
+	assert_false(HeroRecord.wanders("tingyu"))
+	assert_false(hero.story.holds("knows:jianxi", hero))
+	assert_eq(hero.story.act(["learn:jianxi"], hero).size(), 1)
+	assert_eq(hero.story.act(["learn:jianxi"], hero).size(), 0, "only once")
+	assert_true(hero.story.holds("knows:jianxi", hero))
+	assert_eq(hero.inner, "liulan", "it does not push itself forward")
+	hero.practise("jianxi", 20.0)
+	assert_eq(hero.art("jianxi")["points"], 20.0, "at full speed without a school")
+	var most: Array = StyleData.inner("jianxi")["deed"]["needs"]
+	for gate: int in 3:
+		hero.art("jianxi")["points"] = Mastery.NEEDS[Mastery.GATES[gate]]
+		assert_eq(hero.ways_to_break("jianxi"), PackedStringArray())
+		hero.art("jianxi")["deeds"] = int(most[gate])
+		assert_eq(hero.ways_to_break("jianxi"), PackedStringArray(["deed"]))
+		assert_true(hero.break_through("jianxi", "deed"))
+	assert_eq(hero.tier("jianxi"), 3)
+	assert_eq(HeroRecord.from_data(hero.to_data()).deeds("jianxi"), int(most[2]))
+
+
+func test_shops_do_not_sell_what_has_to_be_found() -> void:
+	var hero: HeroRecord = HeroRecord.begin("Lin", 0, "qingyan")
+	for i: int in 60:
+		hero.count = i
+		for one: Dictionary in Shop.stock("peddler", hero):
+			assert_false(one["what"] == "page" and HeroRecord.wanders(str(one.get("art"))))

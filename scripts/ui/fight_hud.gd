@@ -319,6 +319,8 @@ func _draw_bars() -> void:
 		_seal(Vector2(352, 40), str(hero.build.about()["name"]).left(1), hero.build.inner_ink())
 		if hero.art.stored() > 0.0:
 			_bars.draw_arc(Vector2(352, 40), 21.0, -PI * 0.5, -PI * 0.5 + TAU * hero.art.stored(), 24, hero.tint, 4.0, true)
+		for i: int in hero.art.marks():
+			_bars.draw_circle(Vector2(352, 40) + Vector2.DOWN.rotated((i - (hero.art.marks() - 1) * 0.5) * -0.42) * 30.0, 4.5, PaperTheme.SEAL)
 	if not Settings.on_touch:
 		_draw_arts(hero)
 	if not hero.alive() and Party.together():
@@ -353,6 +355,8 @@ func _draw_bars() -> void:
 			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
 		for layer: int in roundi(dummy.chill):
 			_bars.draw_circle(at + Vector2(-28 + layer * 11, 18), 4.0, Color(0.20, 0.42, 0.62))
+		for layer: int in ceili(dummy.venom):
+			_bars.draw_circle(at + Vector2(-28 + layer * 8, 27 if dummy.chill > 0.0 else 18), 3.4, Color(0.44, 0.46, 0.18))
 		if dummy.state == Fighter.Kind.HELD:
 			_seal(at - Vector2(0, 24), {Power.Hold.FROST: "冰", Power.Hold.THREAD: "缚", Power.Hold.AIR: "空"}.get(dummy.hold, "定"), Color(0.20, 0.42, 0.62))
 		if dummy.state == Fighter.Kind.BROKEN:

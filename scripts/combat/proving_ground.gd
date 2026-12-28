@@ -46,6 +46,7 @@ func measure(style: String, inner: String, tier: int, move: String, picks: Array
 		target.rise()
 		target.posture = Posture.new(100000.0)
 		target.chill = 0.0
+		target.venom = 0.0
 		target.clock = FightClock.new()
 	# A form that waits for a blow is worth what it answers with.
 	var answer: Dictionary = StyleData.find_move(move).get("answer", {})
@@ -123,6 +124,8 @@ func report() -> void:
 static func extremes(rows: Array[Dictionary], most: float = 3.0, least: float = 0.3) -> PackedStringArray:
 	var kinds: Dictionary[String, Array] = {}
 	for row: Dictionary in rows:
+		if HeroRecord.wanders(row["inner"]):  # they add little to a single form, and would lower what counts as usual
+			continue
 		kinds.get_or_add(_kind(row), []).append(row["rate"] / StyleData.might(row["style"]))
 	for kind: String in kinds:
 		kinds[kind].sort()
