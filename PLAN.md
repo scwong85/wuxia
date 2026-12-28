@@ -560,7 +560,9 @@ The five above belong to an element and add something to every blow. These five 
 
 ## Martial styles and forms
 
-The full set is 13 styles with five named forms each. Forms 1–4 are the stages of the strong attack, and the 绝招 is the first step of the ultimate. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
+**Next, for review:** [docs/styles-design.md](docs/styles-design.md) plans five styles for each weapon (30 in all), one weapon for each school, 暗器 only from the road, and a small rule of its own for every style. Below is what exists today.
+
+The full set today is 13 styles with five named forms each. Forms 1–4 are the stages of the strong attack, and the 绝招 is the first step of the ultimate. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
 
 ### 剑
 
