@@ -31,6 +31,8 @@ var _grip: int
 var _weapon: String = ""
 var _loose: Mesh  ## the body with its sleeves as they were sewn
 var _shown: Dictionary = {}  ## the equipment that can be seen
+var _carried: MeshInstance3D  ## see carry()
+var _left: int = -1
 
 
 ## `kind` is a mesh in people.glb or beasts.glb.
@@ -60,6 +62,72 @@ func _init(kind: String, weapon: String = "") -> void:
 	hand.add_child(held)
 	_paint(held)
 	wield(weapon)
+
+
+## Something small on the left hand, always upright: "book" or "bowl".
+func carry(what: String) -> void:
+	_carried = MeshInstance3D.new()
+	_carried.mesh = _small_thing(what)
+	_paint(_carried)
+	add_child(_carried)
+	_left = skeleton.find_bone("DEF-hand.L")
+
+
+## The arm bends, whatever the clip does with it.
+func _hold_up() -> void:
+	_point("DEF-upper_arm.L", Vector3(0.28, -1.0, 0.12))
+	_point("DEF-forearm.L", Vector3(-0.35, 0.18, 1.0))
+	var hand: Transform3D = skeleton.get_bone_global_pose(_left)
+	_carried.position = skeleton.transform * (hand.origin + hand.basis.y.normalized() * 0.09) + Vector3(0, 0.03, 0)
+
+
+func _point(bone_name: String, way: Vector3) -> void:
+	var bone: int = skeleton.find_bone(bone_name)
+	var now: Basis = skeleton.get_bone_global_pose(bone).basis.orthonormalized()
+	var up: Basis = skeleton.get_bone_global_pose(skeleton.get_bone_parent(bone)).basis.orthonormalized()
+	skeleton.set_bone_pose_rotation(bone, (up.inverse() * Basis(Quaternion(now.y, way.normalized())) * now).get_rotation_quaternion())
+
+
+static func _small_thing(what: String) -> Mesh:
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if what == "book":  # open, with its spine down
+		for side: float in [-1.0, 1.0]:
+			var lies: Transform3D = Transform3D(Basis(Vector3.BACK, side * 0.32).rotated(Vector3.RIGHT, 0.5), Vector3(side * 0.082, 0.05, 0.06))
+			_block(tool, lies, Vector3(0.17, 0.012, 0.23), Color(0.20, 0.29, 0.40))
+			_block(tool, lies * Transform3D(Basis.IDENTITY, Vector3(0, 0.014, 0)), Vector3(0.155, 0.018, 0.21), Color(0.90, 0.86, 0.75))
+	else:
+		var last: Vector2 = Vector2(0.045, 0.0)
+		for ring: Vector2 in [Vector2(0.05, 0.02), Vector2(0.10, 0.06), Vector2(0.135, 0.115), Vector2(0.12, 0.108), Vector2(0.0, 0.112)]:
+			var ink: Color = Color(0.88, 0.80, 0.58) if ring.x == 0.0 else Color(0.30, 0.42, 0.52)
+			for i: int in 14:
+				var a: Vector3 = Vector3(sin(TAU * i / 14.0), 0, cos(TAU * i / 14.0))
+				var b: Vector3 = Vector3(sin(TAU * (i + 1) / 14.0), 0, cos(TAU * (i + 1) / 14.0))
+				_face(tool, [a * last.x + Vector3.UP * last.y, a * ring.x + Vector3.UP * ring.y, b * ring.x + Vector3.UP * ring.y, b * last.x + Vector3.UP * last.y], ink)
+			last = ring
+	return tool.commit()
+
+
+static func _block(tool: SurfaceTool, at: Transform3D, size: Vector3, ink: Color) -> void:
+	for axis: int in 3:
+		for side: float in [-1.0, 1.0]:
+			var out: Vector3 = Vector3.ZERO
+			out[axis] = side
+			var u: Vector3 = Vector3(out.y, out.z, out.x)
+			var v: Vector3 = out.cross(u)
+			var corners: Array[Vector3] = []
+			for one: Vector2 in [Vector2(-1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1)]:
+				corners.append(at * ((out + u * one.x + v * one.y) * size * 0.5))
+			_face(tool, corners, ink)
+
+
+## Four corners, clockwise when seen from outside.
+static func _face(tool: SurfaceTool, corners: Array, ink: Color) -> void:
+	for i: int in [0, 1, 2, 0, 2, 3]:
+		tool.set_color(ink)
+		tool.set_uv(Vector2(0.0, 0.5))
+		tool.set_normal(((corners[2] - corners[0]) as Vector3).cross(corners[1] - corners[0]).normalized())
+		tool.add_vertex(corners[i])
 
 
 ## Takes a weapon from people.glb into the hand; "" empties it. `twin` puts the same into the left hand.
@@ -165,6 +233,8 @@ func tick(delta: float) -> void:
 	if _waiting >= step:
 		player.advance(_waiting)
 		_waiting = 0.0
+		if _carried != null:
+			_hold_up()
 
 
 ## Lays a colour over the whole body, such as frost.

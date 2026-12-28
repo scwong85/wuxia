@@ -1,12 +1,15 @@
 class_name Terrain
 extends RefCounted
-## The shape of a place as plain numbers: solids to stand on, water to run over, and where the ground ends.
+## The shape of a place as plain numbers: solids to stand on, water that only a leap crosses, and where the ground ends.
 ## Heights are metres; ground is 0. Built from a layout in data/places (see PLAN.md, "Places").
 
 const STEP: float = 0.5  ## a height that people simply walk up
 const NOTHING: float = -1000.0  ## there is no ground here
 const DEEP: float = -9.0  ## falling below this height ends in the abyss
 const TALL: float = 1.8
+const BANK: float = 0.1  ## metres that everybody on foot keeps away from water
+const AHEAD: float = 0.2  ## and as much again in front of their feet
+const ALONG: PackedFloat32Array = [0.35, 0.7, 1.05, 1.4]  ## radians by which a step turns aside at the edge of water
 
 ## Each: at (Vector2), half (Vector2), turn (radians), round, base, top, and ridge for a roof whose top is at the middle.
 var solids: Array[Dictionary] = []
@@ -85,7 +88,34 @@ func surface(p: Vector2, y: float = INF) -> float:
 
 ## True on open water, not on a bridge or a boat over it.
 func wet(p: Vector2, y: float) -> bool:
-	return y < 0.4 and waters.any(func(one: Dictionary) -> bool: return covers(one, p)) and surface(p, y) <= 0.01
+	return y < 0.4 and over_water(p, y)
+
+
+## The same at any height: whoever comes down from here falls into it.
+func over_water(p: Vector2, y: float, more: float = 0.0) -> bool:
+	return waters.any(func(one: Dictionary) -> bool: return covers(one, p, more)) and surface(p, y) <= 0.01
+
+
+## Where a step on foot from `from` to `to` ends: water stops it, or turns it along the bank or the side of a bridge.
+func ashore(from: Vector2, to: Vector2, y: float) -> Vector2:
+	if waters.is_empty() or from == to and not over_water(to, y, BANK):
+		return to
+	if over_water(from, y, BANK):  # pushed or landed there: out again if the bank is right here
+		var out: Vector2 = push_out(to, minf(y, 0.0), 0.0)
+		return out if out.distance_to(from) < 0.6 and not over_water(out, y) else to if not over_water(to, y, BANK) else from
+	var step: Vector2 = to - from
+	if not _enters(from, step, y):
+		return to
+	for turn: float in ALONG:
+		for side: float in [1.0, -1.0]:
+			var aside: Vector2 = step.rotated(turn * side) * cos(turn)
+			if not _enters(from, aside, y):
+				return from + aside
+	return from
+
+
+func _enters(from: Vector2, step: Vector2, y: float) -> bool:
+	return over_water(from + step, y, BANK) or over_water(from + step + step.normalized() * AHEAD, y)
 
 
 ## Moves a point out of everything too high to walk up, out of water and back inside the bounds.
@@ -157,21 +187,38 @@ func ray(from: Vector3, way: Vector3) -> Vector3:
 
 ## Where a leap towards `wanted` comes down: the spot itself or the nearest one that carries a person.
 ## Vector3.INF when there is none. `any_height` takes the highest place there instead of the height aimed at.
+## Aimed at water it goes on to the far bank, or to a bank nearby. It ends in the water only where no bank is within reach.
 func landing(from: Vector3, wanted: Vector3, any_height: bool = false) -> Vector3:
 	var start: Vector2 = Vector2(from.x, from.z)
 	var aim: Vector2 = start + (Vector2(wanted.x, wanted.z) - start).limit_length(Leap.REACH)
 	var highest: float = from.y + Leap.CLIMB
 	if not any_height:
 		highest = minf(highest, wanted.y + STEP * 0.5)
+	var way: Vector2 = (aim - start).normalized() * 0.4
+	if way != Vector2.ZERO and over_water(aim, highest - STEP):
+		var on: Vector2 = aim + way
+		while start.distance_to(on) <= Leap.REACH:
+			var there: Vector3 = _landing_at(on, highest)
+			if there != Vector3.INF and not over_water(on, there.y, BANK):
+				return there
+			on += way
+	var last: Vector3 = Vector3.INF
 	for ring: int in 6:
 		for i: int in (1 if ring == 0 else 10):
 			var p: Vector2 = aim + Vector2.RIGHT.rotated(TAU * i / 10.0) * ring * 0.45
-			var height: float = surface(p, highest - STEP)
-			if height <= NOTHING or start.distance_to(p) > Leap.REACH + 0.5:
+			var there: Vector3 = _landing_at(p, highest) if start.distance_to(p) <= Leap.REACH + 0.5 else Vector3.INF
+			if there == Vector3.INF:
 				continue
-			if push_out(p, height, 0.3, false).distance_to(p) < 0.02:
-				return Vector3(p.x, height, p.y)
-	return Vector3.INF
+			if not over_water(p, there.y, BANK):
+				return there
+			if last == Vector3.INF:
+				last = there
+	return last
+
+
+func _landing_at(p: Vector2, highest: float) -> Vector3:
+	var height: float = surface(p, highest - STEP)
+	return Vector3(p.x, height, p.y) if height > NOTHING and push_out(p, height, 0.3, false).distance_to(p) < 0.02 else Vector3.INF
 
 
 ## Whether something solid is at this point, so a missile stops there.

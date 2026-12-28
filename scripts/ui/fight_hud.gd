@@ -463,6 +463,14 @@ func _draw_signs() -> void:
 		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else Vector2(_bars.size.x * 0.5, 0)
 		var held: Vector2 = spot.clamp(Vector2(60, 70), _bars.size - Vector2(60, 90))
 		if taken.has_point(held):  # whoever stands there can still be seen
+			if not one.has("always"):
+				continue
+			held.y = taken.end.y + 30.0
+		var out: Vector2 = spot - held
+		if one.has("always") and out.length() > 1.0:  # an arrow to where they are; a name here would belong to whoever stands below it
+			var side: Vector2 = out.normalized().orthogonal() * 10.0
+			_bars.draw_colored_polygon(PackedVector2Array([held + out.normalized() * 19.0 - side, held + out.normalized() * 34.0, held + out.normalized() * 19.0 + side]), one["ink"])
+			_seal(held, one["seal"], one["ink"])
 			continue
 		_seal(held, one["seal"], one["ink"])
 		_words(held + Vector2(0, 38), one["text"], 17)

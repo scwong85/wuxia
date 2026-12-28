@@ -35,7 +35,7 @@ This one idea explains what the game already does:
 | Losing throws you out alive | The surface broke, and you are standing beside it |
 | Harder difficulties | The stiller the water, the clearer the reflections remember how they fought |
 | Beaten bands stay away | They were living people, and they have had enough |
-| 轻功 runs over water | Who can stand on water can also go through it |
+| 轻功 leaps over water, and touches it | Who can stand on water for a breath can also go through it |
 | Everything is drawn in ink | Ink is what water remembers best |
 
 **What it looks like**

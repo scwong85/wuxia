@@ -8,6 +8,7 @@ extends Stage
 ## tell=1 prints where every button is, then BUTTONS, and FOES once there are some; tools/first_steps.mjs plays by it.
 ## runs=4 goes on with the same hero, home=1 stays in the village, area=valley begins there and fights whoever roams it.
 
+const AFTER_TALK: float = 0.3  ## seconds in which one more press of A does not begin the talk again
 const CLEARED: int = 90  ## the tide once a room is done
 const DOOR_REACH: float = 1.5
 ## What an epiphany changes, on its card.
@@ -35,6 +36,7 @@ var _offers: Array[Callable] = []  ## finds still to be shown
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
+var _quiet: float = 0.0  ## seconds without an open panel
 var _people: Dictionary[String, Person] = {}  ## who stands in this area, see World
 var _finds: Dictionary[int, Node3D] = {}  ## what lies here to be picked up, see World
 var _standing: String = ""  ## who and what is here, to notice when the story changes it
@@ -225,11 +227,14 @@ func _place_people() -> void:
 		var there: Dictionary = World.place_of(id, record)
 		var body: Person = Person.new(who["body"], who.get("weapon", ""))
 		scenery.add_child(body)
+		body.scale = Vector3.ONE * float(who.get("size", 1.0))
 		if who.has("look"):
 			body.dress(Appearance.stranger(int(who["look"])), {}, Color("#8d8a80"))
 		body.position = Fighter.land.footing(Terrain.pair(there["at"]), 0.6)
 		body.rotation.y = deg_to_rad(float(there.get("turn", 0.0)))
 		body.play(there.get("clip", who.get("clip", "idle")))
+		if there.has("carries"):
+			body.carry(there["carries"])
 		_people[id] = body
 	if not in_run() and World.area(area()).has("board"):
 		var about: Dictionary = World.area(area())["board"]
@@ -636,7 +641,7 @@ static func _what_to_press(what: String) -> String:
 		"move":
 			return Words.say("the left thumb") if Settings.on_touch else Words.say("left stick") if Settings.on_pad else "WASD"
 		"talk":
-			return Words.say("the dark button above") if Settings.on_touch else "Start" if Settings.on_pad else "C"
+			return Words.say("the dark button above") if Settings.on_touch else "A" if Settings.on_pad else "C"
 	return Settings.label(what)
 
 
@@ -748,7 +753,7 @@ func start_again() -> void:
 
 func person_near() -> String:
 	for id: String in _people:
-		if _people[id].position.distance_to(hero.position) < 2.4:
+		if _people[id].position.distance_to(hero.position) < 2.4 and not World.place_of(id, record).get("mute", false):
 			return id
 	return ""
 
@@ -1372,8 +1377,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif board.visible:
 			board.close()
 		elif not title.visible:
-			if not talk.open() and not _turn_to():
+			if not talk.open() and (pad != null or not _turn_to()):
 				ledger.open("self")
+		return
+	if pad != null and pad.pressed and pad.button_index == JOY_BUTTON_A and _a_turns_to():
+		Settings.use_up(JOY_BUTTON_A)
+		_turn_to()
+		get_viewport().set_input_as_handled()
 		return
 	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_M and Settings.keys.find_key(KEY_M) == null and record != null and not hud.busy():
 		open_map()
@@ -1381,6 +1391,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if ledger != null and (ledger.visible or shop.visible or board.visible or title.visible or choice.open() or talk.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return
 	super(event)
+
+
+## On a controller A is for whoever or whatever is near, and for 轻功 everywhere else. In a fight and in the air it only leaps.
+func _a_turns_to() -> bool:
+	return record != null and ready_to_play and _quiet > AFTER_TALK and not Settings.in_menu and not hud.busy() and not hud.covered and not in_fight() \
+			and hero.alive() and hero.leap == null and not hero.climbing and not nearby().is_empty()
 
 
 ## Esc and the settings also work while a screen is open.
@@ -1445,8 +1461,9 @@ func _process(delta: float) -> void:
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy
+		_quiet = 0.0 if busy or hud.busy() else _quiet + delta
 		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) or not nearby().is_empty()) and not in_fight() and not hud.busy()
-		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("Start" if Settings.on_pad else "C"))
+		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("C" if not Settings.on_pad else "Start" if nearby().is_empty() else "A"))
 		_set_out.reset_size()
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
@@ -1504,7 +1521,7 @@ func signs() -> Array[Dictionary]:
 			var far: float = _teachers[id].position.distance_to(hero.position)
 			if far < 9.0:
 				made.append({"at": _teachers[id].position + Vector3(0, 2.5, 0), "seal": str(StyleData.schools()[id]["name"]).left(1), "ink": Color(str(StyleData.schools()[id]["ink"])),
-					"text": StyleData.schools()[id]["master"]["name"] if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [StyleData.schools()[id]["master"]["name"], "Start" if Settings.on_pad else "C"]})
+					"text": StyleData.schools()[id]["master"]["name"] if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [StyleData.schools()[id]["master"]["name"], "A" if Settings.on_pad else "C"]})
 		if record != null:
 			made.append_array(_signs_of_the_world())
 		return made
@@ -1524,6 +1541,10 @@ func _signs_of_the_world() -> Array[Dictionary]:
 			for foe: Foe in band.foes:
 				if foe.alive():
 					made.append({"at": foe.position + Vector3(0, 2.3, 0), "seal": "!", "ink": PaperTheme.SEAL, "text": ""})
+		for foe: Foe in band.foes:
+			if foe.alive() and foe.rank() == "boss" and (band.mood != Band.Mood.FIGHT or band.since >= 1.3):
+				made.append({"at": foe.position + Vector3(0, 2.3, 0), "seal": foe.title().right(1) if Words.language == "zh" else foe.title().get_slice(" ", foe.title().count(" ")).left(1),
+					"ink": PaperTheme.SEAL, "text": foe.title(), "always": true})
 	var about: Dictionary = World.area(area())
 	for id: String in _people:
 		var far: float = _people[id].position.distance_to(hero.position)
@@ -1531,7 +1552,7 @@ func _signs_of_the_world() -> Array[Dictionary]:
 		if far < 9.0 or calls:
 			var name_of: String = World.person(id)["name"]
 			made.append({"at": _people[id].position + Vector3(0, 2.5, 0), "seal": "!" if calls else name_of.left(1), "ink": PaperTheme.SEAL if calls else PaperTheme.INK,
-				"text": name_of if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [name_of, "Start" if Settings.on_pad else "C"]})
+				"text": name_of if far > 2.4 or Settings.on_touch or World.place_of(id, record).get("mute", false) else Words.say("%s: press %s") % [name_of, "A" if Settings.on_pad else "C"]})
 	for i: int in _finds:
 		if _finds[i].position.distance_to(hero.position) < 12.0:
 			made.append({"at": _finds[i].position + Vector3(0, 1.3, 0), "seal": "拾", "ink": PaperTheme.GOOD, "text": World.find_name(about["finds"][i])})

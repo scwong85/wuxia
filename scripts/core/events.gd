@@ -16,7 +16,7 @@ signal swapped(who: Fighter)
 signal began_form(who: Fighter, move: Dictionary)
 signal leapt(who: Fighter)
 signal landed(who: Fighter)
-signal sank(who: Fighter)  ## ran out of breath on the water and is back on dry land
+signal sank(who: Fighter)  ## fell into the water and is back on dry land
 signal short_of_qi(who: Fighter)
 signal not_ready(who: Fighter)  ## the strong attack or the ultimate still has to wait
 signal thing_struck(kind: String, at: Vector3, way: Vector3, from: Fighter, broke: bool)  ## bamboo, a jar: see Breakables
