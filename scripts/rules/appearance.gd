@@ -61,11 +61,15 @@ static func of_gender(look: Dictionary, gender: int) -> Dictionary:
 	return made
 
 
-## What others need to know about the equipment.
-static func shown(worn: Dictionary) -> Dictionary:
+## What others need to know about the equipment. `place` is the hand whose weapon is seen.
+static func shown(worn: Dictionary, place: int = 0) -> Dictionary:
 	var made: Dictionary = {}
 	for slot: String in worn:
-		made[slot] = [worn[slot]["base"], int(worn[slot]["grade"])]
+		if slot != Loot.HANDS[1]:
+			made[slot] = [worn[slot]["base"], int(worn[slot]["grade"])]
+	made.erase("weapon")
+	if worn.has(Loot.HANDS[place]):
+		made["weapon"] = [worn[Loot.HANDS[place]]["base"], int(worn[Loot.HANDS[place]]["grade"])]
 	return made
 
 

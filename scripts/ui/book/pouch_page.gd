@@ -70,15 +70,17 @@ func _details(look: Node, hero: HeroRecord) -> void:
 			if _book.game.in_run():
 				Screen.words(look, "Only between two journeys.", 16, 0.75)
 		"stone":
-			var weapon: Dictionary = hero.worn.get("weapon", {})
-			if weapon.is_empty():
+			if hero.weapon_at(0).is_empty() and hero.weapon_at(1).is_empty():
 				Screen.words(look, "Wear a weapon first.", 17, 0.8)
-				return
-			Screen.words(look, Words.say("Your weapon: %s, %d of %d stones") % [Loot.title(weapon), Craft.stones_in(weapon).size(), Craft.holes(weapon)], 17, 0.8)
-			Screen.main_button(look, "Set into the weapon", func() -> void:
-				if Craft.set_stone(_chosen, weapon, hero):
-					_book.changed(), Craft.can_set(_chosen, weapon, hero) and _book.game.may_change())
-			if Craft.stones_in(weapon).size() >= Craft.holes(weapon):
-				Screen.words(look, "It is full. Take a stone out on the page of the weapon.", 16, 0.75)
+			for place: int in 2:
+				var weapon: Dictionary = hero.weapon_at(place)
+				if weapon.is_empty():
+					continue
+				Screen.words(look, Words.say("Your weapon: %s, %d of %d stones") % [Loot.title(weapon), Craft.stones_in(weapon).size(), Craft.holes(weapon)], 17, 0.8)
+				Screen.main_button(look, "Set into the weapon", func() -> void:
+					if Craft.set_stone(_chosen, weapon, hero):
+						_book.changed(), Craft.can_set(_chosen, weapon, hero) and _book.game.may_change())
+				if Craft.stones_in(weapon).size() >= Craft.holes(weapon):
+					Screen.words(look, "It is full. Take a stone out on the page of the weapon.", 16, 0.75)
 		"stuff":
 			Screen.words(look, "The smith and the tea keeper make things of it.", 17, 0.8)

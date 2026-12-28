@@ -81,7 +81,7 @@ func _offer(left: Node, hero: HeroRecord, one: Dictionary, index: int) -> void:
 	match one["what"]:
 		"gear":
 			words(about, Loot.title(one["item"]), 21, 1.0, grade_ink(one["item"]))
-			var worn: Dictionary = hero.worn.get(Loot.slot_of(one["item"]), {})
+			var worn: Dictionary = hero.weapon_at(hero.place_for(one["item"])) if Loot.slot_of(one["item"]) == "weapon" else hero.worn.get(Loot.slot_of(one["item"]), {})
 			words(about, "%s · %s" % [BagPage.kind_name(Loot.slot_of(one["item"])), BagPage.grade_name(one["item"])], 15, 0.75)
 			for part: Dictionary in Loot.compare(one["item"], worn):
 				var beside: HBoxContainer = row(about, 6)
@@ -111,16 +111,18 @@ func _buy(index: int) -> void:
 
 
 func _selling(right: Node, hero: HeroRecord) -> void:
-	if hero.gear.is_empty():
-		words(right, "Your bag is empty.", 18, 0.75)
+	if hero.gear.all(Loot.is_simple):
+		words(right, "Your bag is empty." if hero.gear.is_empty() else "Nothing in your bag can be sold.", 18, 0.75)
 		return
 	var line: HBoxContainer = row(right, 8)
 	words(line, "Everything up to", 17)
 	for grade: int in 2:
 		var name_of: String = StyleData.gear()["grades"][grade]["name"]
-		button(line, name_of, _sell_all.bind(grade), hero.gear.any(func(item: Dictionary) -> bool: return int(item["grade"]) <= grade))
+		button(line, name_of, _sell_all.bind(grade), hero.gear.any(func(item: Dictionary) -> bool: return int(item["grade"]) <= grade and not Loot.is_simple(item)))
 	for i: int in Loot.sorted(hero.gear, "new"):
 		var item: Dictionary = hero.gear[i]
+		if Loot.is_simple(item):
+			continue
 		var here: HBoxContainer = row(slip(right), 8)
 		KindIcon.put(here, Loot.slot_of(item), 18.0)
 		words(here, "%s · %d" % [Loot.title(item), int(item["tier"])], 18, 1.0, grade_ink(item))
@@ -191,12 +193,12 @@ func _sell_all(grade: int) -> void:
 
 func _tempering(right: Node, hero: HeroRecord) -> void:
 	words(right, "What you wear can be raised tier by tier, as far as your level lets you use it.", 17, 0.8)
-	for slot: String in Loot.SLOTS:
+	for slot: String in Loot.PLACES:
 		if not hero.worn.has(slot):
 			continue
 		var item: Dictionary = hero.worn[slot]
 		var line: HBoxContainer = row(slip(right), 8)
-		KindIcon.put(line, slot, 18.0)
+		KindIcon.put(line, BagPage.kind_of(slot), 18.0)
 		words(line, "%s · %d" % [Loot.title(item), int(item["tier"])], 18, 1.0, grade_ink(item))
 		var price: int = Shop.temper_price(item, hero)
 		button(line, Words.say("Temper for %d") % price if price > 0 else "As good as it gets", _temper.bind(slot), price > 0 and hero.silver >= price)

@@ -150,6 +150,7 @@
 		"clear_jade": { "part": "Ring", "thing": "#8fd0a8", "cord": "#3f7a5a" },
 		"tiger": { "part": "Tooth", "thing": "#f0e8d4", "cord": "#96523c" },
 		"bead": { "part": "Beads", "thing": "#7a3b2a", "cord": "#7a3b2a" },
+		"plain": { "blade": "#d8d5cc" },
 		"cold_iron": { "blade": "#a5c8e4" },
 		"tassel": { "tassel": "#cf3022" },
 		"whetstone": { "blade": "#ffffff" },

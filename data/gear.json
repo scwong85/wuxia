@@ -11,10 +11,19 @@
 		"shoes": { "name": "鞋履", "english": "Shoes" },
 		"jade": { "name": "佩饰", "english": "Pendant" }
 	},
+	"kinds": {
+		"sword": { "name": "剑", "english": "Sword" },
+		"fist": { "name": "护手", "english": "Gauntlets" },
+		"sabre": { "name": "刀", "english": "Sabre" },
+		"long": { "name": "长兵", "english": "Polearm" },
+		"short": { "name": "短兵", "english": "Short Blade" },
+		"hidden": { "name": "暗器", "english": "Hidden Weapons" }
+	},
 	"items": {
+		"plain": { "slot": "weapon", "name": "寻常", "english": "Simple", "given": true, "stats": {} },
 		"cold_iron": { "slot": "weapon", "name": "寒铁", "english": "Cold Iron", "stats": { "damage": 0.06 } },
 		"tassel": { "slot": "weapon", "name": "红缨", "english": "Red Tassel", "stats": { "posture": 0.07 } },
-		"whetstone": { "slot": "weapon", "name": "旧磨石", "english": "Old Whetstone", "stats": { "reach": 0.05 } },
+		"whetstone": { "slot": "weapon", "name": "百磨", "english": "Honed", "stats": { "reach": 0.05 } },
 		"hemp": { "slot": "robe", "name": "麻衣", "english": "Hemp Robe", "stats": { "life": 0.07 } },
 		"quilted": { "slot": "robe", "name": "夹棉袍", "english": "Quilted Robe", "stats": { "harm": -0.05 } },
 		"scholar": { "slot": "robe", "name": "青衫", "english": "Scholar's Gown", "stats": { "qiGain": 0.08 } },

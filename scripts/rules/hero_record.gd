@@ -23,7 +23,7 @@ var xp: float = 0.0:  ## in tenths, as it is saved, so that nobody comes back a 
 var silver: int = 0
 var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened, ways, proved}
 var inners: Dictionary[String, Dictionary] = {}  ## the same
-var hands: PackedStringArray = []  ## one or two styles
+var hands: PackedStringArray = []  ## the styles of the first and second hand. The first is "" when nothing suits its weapon
 var lent: PackedStringArray = []  ## one or two styles whose weapons are only borrowed, the newest first, see "lend" in Story
 var inner: String = ""
 var gear: Array[Dictionary] = []
@@ -71,7 +71,8 @@ static func begin(new_name: String, new_look: int, school: String) -> HeroRecord
 	if school != "":
 		made.join(school)
 		return made
-	made.learn(World.opening()["style"])
+	made.styles[World.opening()["style"]] = _art({})
+	made.hands = PackedStringArray([World.opening()["style"]])
 	made._begin_story()
 	return made
 
@@ -90,12 +91,19 @@ func opening() -> bool:
 
 ## The styles in the hands: whoever has borrowed a weapon leaves their own at home.
 func in_hands() -> PackedStringArray:
-	return hands if lent.is_empty() else lent
+	return PackedStringArray(Array(hands).filter(func(id: String) -> bool: return id != "")) if lent.is_empty() else lent
 
 
-## In the prologue there is nothing to fight with before somebody lends it.
+## Everything that is in use and grows: the styles in the hands and the 内功.
+func in_use() -> Array[String]:
+	var made: Array[String] = []
+	made.assign((Array(hands) + [inner]).filter(func(id: String) -> bool: return id != ""))
+	return made
+
+
+## In the prologue there is nothing to fight with before somebody lends it, and no style may suit the weapons.
 func unarmed() -> bool:
-	return opening() and lent.is_empty()
+	return in_hands().is_empty() or opening() and lent.is_empty()
 
 
 func borrow(style: String) -> void:
@@ -122,7 +130,8 @@ func level_share() -> float:
 
 # --- What it adds up to
 
-func build() -> Build:
+## Of the two weapons only the one counts whose hand is in use.
+func build(place: int = 0) -> Build:
 	var made: Build = Build.new()
 	made.inner = inner
 	if inner != "":
@@ -136,19 +145,21 @@ func build() -> Build:
 		made.levels[id] = level_in(id)
 		if tier(id) > 0:
 			made.kept[id] = float(tier(id)) / Build.TOP
-	var all: Dictionary[String, int] = attributes()
+	var all: Dictionary[String, int] = attributes(place)
 	made.extra = Attributes.gives(level(), all)
 	made.feats = Attributes.feats(all)
-	made.epiphanies = PackedStringArray(Craft.stones_in(worn.get("weapon", {})))
-	var more: Dictionary[String, float] = _from_worn()
+	made.epiphanies = PackedStringArray(Craft.stones_in(weapon_at(place) if lent.is_empty() else {}))
+	var more: Dictionary[String, float] = _from_worn(place)
 	for key: String in more:
 		made.extra[key] = made.extra.get(key, 0.0) + more[key]
 	return made
 
 
-func _from_worn() -> Dictionary[String, float]:
+func _from_worn(place: int) -> Dictionary[String, float]:
 	var sum: Dictionary[String, float] = {}
 	for slot: String in worn:
+		if slot in Loot.HANDS and (slot != Loot.HANDS[place] or not lent.is_empty()):
+			continue
 		var more: Dictionary[String, float] = Loot.extra(worn[slot])
 		for key: String in more:
 			sum[key] = sum.get(key, 0.0) + more[key]
@@ -159,12 +170,12 @@ func _from_worn() -> Dictionary[String, float]:
 
 
 ## The five attributes with what the equipment adds.
-func attributes() -> Dictionary[String, int]:
-	return Attributes.with_worn(points, _from_worn())
+func attributes(place: int = 0) -> Dictionary[String, int]:
+	return Attributes.with_worn(points, _from_worn(place))
 
 
-func life() -> float:
-	return Attributes.life(build().extra)
+func life(place: int = 0) -> float:
+	return Attributes.life(build(place).extra)
 
 
 ## Attribute points that wait to be spent.
@@ -244,8 +255,124 @@ func learn(id: String, shown: bool = true) -> void:
 			inner = id
 	elif not styles.has(id):
 		styles[id] = _art({"shown": shown})
-		if hands.size() < 2:
-			hands.append(id)
+		_get_weapon_for(id)
+		_find_a_hand(id)
+
+
+# --- Weapons and the styles that suit them
+
+func hand(place: int) -> String:
+	return hands[place] if place < hands.size() else ""
+
+
+func weapon_at(place: int) -> Dictionary:
+	return worn.get(Loot.HANDS[place], {})
+
+
+## The kind of styles that this hand can use. Without a weapon it is a fist.
+func family_at(place: int) -> String:
+	return Loot.family_of(weapon_at(place)) if not weapon_at(place).is_empty() else "fist"
+
+
+static func family_of(style: String) -> String:
+	return StyleData.load_style(style)["family"]
+
+
+## Known styles for this kind of weapon, the best first.
+func styles_for(family: String) -> Array[String]:
+	var made: Array[String] = []
+	made.assign(styles.keys().filter(func(id: String) -> bool: return family_of(id) == family))
+	made.sort_custom(func(a: String, b: String) -> bool: return level_in(a) > level_in(b))
+	return made
+
+
+## The kinds of weapon that this hero can use.
+func families() -> Array[String]:
+	var made: Array[String] = []
+	for id: String in styles:
+		if not made.has(family_of(id)):
+			made.append(family_of(id))
+	return made
+
+
+## The place in the hands of a slot in the fight, which has no empty ones.
+func place_of(slot: int) -> int:
+	return 1 if lent.is_empty() and (slot == 1 or hand(0) == "") and hand(1) != "" else 0
+
+
+func _put_in_hand(place: int, id: String) -> void:
+	while hands.size() <= place:
+		hands.append("")
+	hands[place] = id
+	while not hands.is_empty() and hands[-1] == "":
+		hands.remove_at(hands.size() - 1)
+
+
+## Whoever learns a style gets a simple weapon for it, unless there is one left for it. Two hands need two at most.
+func _get_weapon_for(id: String) -> void:
+	var family: String = family_of(id)
+	var have: int = (gear + worn.values()).filter(func(item: Dictionary) -> bool: return Loot.slot_of(item) == "weapon" and Loot.family_of(item) == family).size()
+	if have < mini(styles_for(family).size(), 2):
+		gear.append(Loot.simple(family))
+
+
+## A new style goes into a hand that has nothing to do, with a weapon for it if there is none.
+func _find_a_hand(id: String) -> void:
+	for place: int in 2:
+		if hand(place) != "":
+			continue
+		if weapon_at(place).is_empty():
+			_arm(place, family_of(id))
+		if family_at(place) == family_of(id):
+			_put_in_hand(place, id)
+			return
+
+
+## Wears the best weapon of this kind from the bag, if there is one.
+func _arm(place: int, family: String) -> void:
+	for i: int in Loot.sorted(gear, "grade", "weapon"):
+		if Loot.family_of(gear[i]) == family:
+			var found: Dictionary = gear.pop_at(i)
+			_lay_into_bag(place)
+			worn[Loot.HANDS[place]] = found
+			return
+
+
+func _lay_into_bag(place: int) -> void:
+	if not weapon_at(place).is_empty():
+		gear.append(weapon_at(place))
+		worn.erase(Loot.HANDS[place])
+
+
+## After a change of weapon: a style that does not suit it any more makes room for the best that does, or for none.
+func _suit(place: int) -> void:
+	if hand(place) != "" and family_of(hand(place)) == family_at(place):
+		return
+	var fitting: Array[String] = styles_for(family_at(place)).filter(func(id: String) -> bool: return id != hand(1 - place))
+	_put_in_hand(place, fitting[0] if not fitting.is_empty() else "")
+
+
+## The hand for which this weapon is meant: one that already uses its kind, else a free one, else the first.
+func place_for(item: Dictionary) -> int:
+	var family: String = Loot.family_of(item)
+	for place: int in 2:
+		if hand(place) != "" and family_at(place) == family:
+			return place
+	for place: int in 2:
+		if weapon_at(place).is_empty() and hand(place) == "":
+			return place
+	return 0
+
+
+## A found weapon is taken at once only where nothing or something simple is held and a style is there for it.
+func _wear_found(item: Dictionary) -> void:
+	for place: int in 2:
+		var now: Dictionary = weapon_at(place)
+		if not now.is_empty() and (not Loot.is_simple(now) or not Craft.stones_in(now).is_empty()):
+			continue
+		if hand(place) != "" and family_of(hand(place)) == Loot.family_of(item):
+			wear(gear.size() - 1, place)
+			return
 
 
 ## A style whose kind of weapon the hero has never learned.
@@ -365,15 +492,16 @@ func piece_together(id: String) -> bool:
 func hold(place: int, id: String) -> void:
 	if not styles.has(id):
 		return
-	var other: int = hands.find(id)
-	if place >= hands.size():
-		if other < 0:
-			hands.append(id)
-	elif other >= 0 and other != place:
-		hands[other] = hands[place]
-		hands[place] = id
-	else:
-		hands[place] = id
+	if hand(1 - place) == id:  # both hands change, with their weapons
+		var before: Array = [weapon_at(0), weapon_at(1), hand(0), hand(1)]
+		for i: int in 2:
+			worn.erase(Loot.HANDS[i])
+			if not before[1 - i].is_empty():
+				worn[Loot.HANDS[i]] = before[1 - i]
+		for i: int in 2:
+			_put_in_hand(i, before[3 - i])
+	elif family_of(id) == family_at(place):
+		_put_in_hand(place, id)
 
 
 # --- Schools
@@ -399,13 +527,15 @@ func join(wanted: String) -> bool:
 	if school() != "":
 		return false
 	schools[wanted] = {"member": true, "standing": 0, "trials": int(schools.get(wanted, {}).get("trials", 0))}
-	learn(StyleData.schools()[wanted]["inner"])
-	learn(StyleData.schools()[wanted]["styles"][0])
 	if opening():
 		lent.clear()
 		area = World.home()
 		styles.erase(World.opening()["style"])
-		hands = PackedStringArray([StyleData.schools()[wanted]["styles"][0]])
+		hands.clear()
+		for place: int in 2:
+			_lay_into_bag(place)
+	learn(StyleData.schools()[wanted]["inner"])
+	learn(StyleData.schools()[wanted]["styles"][0])
 	return true
 
 
@@ -456,26 +586,39 @@ func take(item: Dictionary) -> bool:
 		silver += Loot.price(item)
 		return false
 	gear.append(item)
-	if not worn.has(Loot.slot_of(item)):
+	if Loot.slot_of(item) == "weapon":
+		_wear_found(item)
+	elif not worn.has(Loot.slot_of(item)):
 		wear(gear.size() - 1)
 	return true
 
 
-func wear(index: int) -> void:
-	var item: Dictionary = gear.pop_at(index)
+## `place` is the hand for a weapon, or -1 for the one it suits.
+func wear(index: int, place: int = -1) -> void:
+	var item: Dictionary = gear[index]
 	var slot: String = Loot.slot_of(item)
+	if slot == "weapon":
+		place = place_for(item) if place < 0 else place
+		slot = Loot.HANDS[place]
+	gear.remove_at(index)
 	if worn.has(slot):
 		gear.append(worn[slot])
 	worn[slot] = item
+	if slot in Loot.HANDS:
+		_suit(place)
 
 
 func take_off(slot: String) -> void:
 	if worn.has(slot) and gear.size() < Loot.MOST:
 		gear.append(worn[slot])
 		worn.erase(slot)
+		if slot in Loot.HANDS:
+			_suit(Loot.HANDS.find(slot))
 
 
 func sell(index: int) -> void:
+	if Loot.is_simple(gear[index]):
+		return
 	var item: Dictionary = gear.pop_at(index)
 	Craft.free_stones(item, self)
 	silver += Loot.price(item)
@@ -501,6 +644,25 @@ func buy_page(id: String) -> bool:
 
 
 # --- Saving
+
+## Weapons of older versions had no kind, and there was only one: they become what the hero can use, and every style in a
+## hand gets a weapon that suits it.
+func _sort_weapons() -> void:
+	var known: Array[String] = families()
+	if worn.has("weapon") and not worn["weapon"].has("family"):
+		worn["weapon"]["family"] = family_of(hand(0)) if hand(0) != "" else known[0]
+	var at: int = 0
+	for item: Dictionary in gear + worn.values():
+		if Loot.slot_of(item) == "weapon" and not item.has("family"):
+			item["family"] = known[at % known.size()]
+			at += 1
+	if styles.has(World.opening()["style"]) and school() == "":
+		return  # in the prologue every weapon is borrowed
+	for id: String in styles:
+		_get_weapon_for(id)
+	for place: int in 2:
+		if hand(place) != "" and family_at(place) != family_of(hand(place)):
+			_arm(place, family_of(hand(place)))
 
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
@@ -531,22 +693,25 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	if made.styles.is_empty():
 		return null
 	for id: Variant in (raw["hands"] if raw.get("hands") is Array else []):
-		if made.styles.has(str(id)) and made.hands.size() < 2 and not made.hands.has(str(id)):
+		if made.hands.size() < 2 and (str(id) == "" or made.styles.has(str(id)) and not made.hands.has(str(id))):
 			made.hands.append(str(id))
-	if made.hands.is_empty():
+	if not raw.get("hands") is Array:
 		made.hands.append(made.styles.keys()[0])
+	while not made.hands.is_empty() and made.hands[-1] == "":
+		made.hands.remove_at(made.hands.size() - 1)
 	made.inner = str(raw.get("inner", "")) if made.inners.has(str(raw.get("inner", ""))) else ""
 	for id: Variant in (raw["lent"] if raw.get("lent") is Array else []):
 		if id is String and StyleData.player_styles().has(id) and made.lent.size() < 2 and not made.lent.has(id):
 			made.lent.append(id)
 	for item: Variant in (raw["gear"] if raw.get("gear") is Array else []):
 		var clean: Dictionary = Loot.tidy(item)
-		if not clean.is_empty() and made.gear.size() < Loot.MOST:
+		if not clean.is_empty() and made.gear.size() < Loot.MOST + 12:  # simple weapons come even into a full bag
 			made.gear.append(clean)
 	for slot: String in _table(raw.get("worn")):
 		var clean: Dictionary = Loot.tidy(raw["worn"][slot])
-		if not clean.is_empty() and Loot.slot_of(clean) == slot:
+		if not clean.is_empty() and (Loot.slot_of(clean) == slot or slot in Loot.HANDS and Loot.slot_of(clean) == "weapon"):
 			made.worn[slot] = clean
+	made._sort_weapons()
 	for id: String in _table(raw.get("pages")):
 		if StyleData.player_styles().has(id) or StyleData.inners().has(id):
 			made.pages[id] = clampi(int(Loot._number(raw["pages"][id])), 0, 999)

@@ -158,6 +158,16 @@ func learn(next: Build, life: float = 0.0) -> void:
 	tint = build.inner_ink() if build.inner != "" else own_tint
 	if not appearance.is_empty():
 		dress_up(appearance, shown)
+	_measure(life)
+
+
+## Another weapon in the hand brings other numbers. What the fight has gathered so far stays.
+func change_numbers(next: Build, life: float) -> void:
+	build = next
+	_measure(life)
+
+
+func _measure(life: float) -> void:
 	if life > 0.0:
 		health = life * health / most_health
 		most_health = life

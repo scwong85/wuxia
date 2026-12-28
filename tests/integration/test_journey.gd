@@ -83,9 +83,9 @@ func test_the_bag() -> void:
 	bag._choose(game.record.gear[0])
 	var wanted: Dictionary = game.record.gear[0]
 	bag.wear()
-	assert_true(is_same(game.record.worn[Loot.slot_of(wanted)], wanted))
+	assert_true(game.record.worn.values().any(func(item: Dictionary) -> bool: return is_same(item, wanted)))
 	bag.wear()
-	assert_false(game.record.worn.has(Loot.slot_of(wanted)), "a second time takes it off")
+	assert_false(game.record.worn.values().any(func(item: Dictionary) -> bool: return is_same(item, wanted)), "a second time takes it off")
 	var had: int = game.record.gear.size()
 	bag.sell()
 	assert_eq(game.record.gear.size(), had - 1)
@@ -109,13 +109,44 @@ func test_another_art_is_taken_up() -> void:
 	game.record.learn("duanjiang")
 	game.record.learn("pozhen")
 	game.ledger.open("arts")
+	assert_eq(game.ledger.arts._others(game.record, 0), ["duanjiang"], "only the one of the other hand, which comes with its weapon")
+	game.record.wear(game.record.gear.size() - 1, 0)
+	assert_eq(game.record.hands[0], "pozhen", "the spear brings its style")
+	game.record.learn("tieshuan")
 	game.ledger.arts._place = 0
 	game.ledger.refresh()
-	game.ledger.arts._take(game.record, "pozhen")
-	assert_eq(game.record.hands[0], "pozhen")
-	assert_eq(game.hero.styles[0]["id"], "pozhen")
+	game.ledger.arts._take(game.record, "tieshuan")
+	assert_eq(game.record.hands[0], "tieshuan")
+	assert_eq(game.hero.styles[0]["id"], "tieshuan")
 	assert_eq(game.ledger.arts._place, -1)
 	game.ledger.close()
+
+
+func test_a_weapon_without_a_style() -> void:
+	game.record.gear.append({"base": "cold_iron", "grade": 3, "tier": 2, "traits": [["keen", 9], ["hardy", 12], ["long", 5]], "family": "long"})
+	game.record.wear(0, 0)
+	game.wear_record()
+	assert_true(game.hero.bare)
+	game.ledger.open("arts")
+	assert_true(game.ledger.find_children("*", "Label", true, false).any(func(one: Label) -> bool: return one.text.begins_with("没有合适的武学")))
+	game.ledger.close()
+	game.record.wear(0, 1)
+	game.wear_record()
+	assert_false(game.hero.bare)
+	assert_eq(game.hero.styles.map(func(one: Dictionary) -> String: return one["id"]), ["tingyu"], "the hand without a style is left out")
+	game.record.learn("pozhen")
+	game.wear_record()
+	var life: float = game.hero.most_health
+	game.hero.health = life * 0.5
+	game.hero.qi = 40.0
+	game.hero.swap()
+	assert_lt(game.hero.most_health, life, "the other weapon has its own numbers")
+	assert_almost_eq(game.hero.health, game.hero.most_health * 0.5, 0.01)
+	assert_eq(game.hero.qi, 40.0)
+	assert_eq(game.hero.shown["weapon"][0], "plain")
+	game.hero.swap()
+	assert_almost_eq(game.hero.most_health, life, 0.01)
+	assert_eq(game.hero.shown["weapon"][0], "cold_iron")
 
 
 func test_a_whole_run() -> void:

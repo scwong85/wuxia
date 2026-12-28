@@ -39,7 +39,7 @@ func _init() -> void:
 
 static func of(record: HeroRecord) -> HeroStand:
 	var made: HeroStand = HeroStand.new()
-	made.dress(record.appearance, Appearance.shown(record.worn), Color(str(StyleData.inner(record.inner)["ink"])) if record.inner != "" else Ally.TINTS[0], "" if record.unarmed() else record.in_hands()[0])
+	made.dress(record.appearance, Appearance.shown(record.worn, record.place_of(0)), Color(str(StyleData.inner(record.inner)["ink"])) if record.inner != "" else Ally.TINTS[0], "" if record.unarmed() else record.in_hands()[0])
 	return made
 
 

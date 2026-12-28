@@ -73,6 +73,7 @@ func _furnish() -> void:
 	Events.deed_done.connect(_on_deed)
 	Events.thing_struck.connect(_on_thing)
 	hero.acted.connect(_on_acted)
+	Events.swapped.connect(_on_swapped)
 	Events.parried.connect(func(hit: Dictionary) -> void:
 		if hit["target"] == hero:
 			did("perfect"))
@@ -130,7 +131,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		title.show_heroes()
 	# To see that a hero travels: give=1 hands over the bot's hero as a file, load=<file> reads one and says who it is.
 	if options.get("give", "") == "1" and record != null:
-		record.take(Loot.roll(_rng, 3, 0.4))
+		record.take(Loot.roll(_rng, 3, 0.4, "", record.families()))
 		print("HERO_GIVEN ", hash(Saves.write(record)))
 		Saves.give_file(self, record)
 	if options.has("load") and not OS.has_feature("web"):
@@ -144,7 +145,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		hud.settings.open(options["page"])
 	elif options.has("page"):
 		for i: int in 5:
-			record.take(Loot.roll(_rng, 3, 0.4))
+			record.take(Loot.roll(_rng, 3, 0.4, "", record.families()))
 		record.pages["gudeng"] = 2
 		ledger.open(options["page"])
 
@@ -161,7 +162,7 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	hero.qi = hero.most_qi
 	if record.points_left() > 0:
 		hud.toast(Words.say("属性: %d points to spend, in your book.") % record.points_left(), PaperTheme.SEAL, 6.0)
-	for id: String in Array(record.hands) + [record.inner]:
+	for id: String in record.in_use():
 		if not record.ways_unpicked(id).is_empty():
 			hud.toast(Words.say("%s: a 变招 to choose, in your book.") % Screen.art_name(id), PaperTheme.SEAL, 6.0)
 	if shared.keeps() and (place == 0 or not in_run() and area() != record.area and Party.friends().is_empty()):
@@ -179,17 +180,26 @@ func _show_the_way() -> void:
 ## The hero in the fight becomes what the record says.
 func wear_record() -> void:
 	hero.lay_down(record.unarmed())
-	if Array(record.in_hands()) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
+	if not record.in_hands().is_empty() and Array(record.in_hands()) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
 		hero.slot = 0 if not record.lent.is_empty() else hero.slot
 		hero.take_up(record.in_hands())
 	hero.appearance = record.appearance
-	hero.shown = Appearance.shown(record.worn)
-	hero.learn(_build(), record.life())
+	hero.shown = Appearance.shown(record.worn, record.place_of(hero.slot))
+	hero.learn(_build(), record.life(record.place_of(hero.slot)))
 	present()
 
 
+## The weapon of the other hand comes into use, with its own numbers, stones and colour. Friends hear of it with the next change.
+func _on_swapped(who: Fighter) -> void:
+	if who != hero or record == null or not record.lent.is_empty() or record.weapon_at(0) == record.weapon_at(1):
+		return
+	var place_now: int = record.place_of(hero.slot)
+	hero.change_numbers(_build(), record.life(place_now))
+	hero.dress_up(record.appearance, Appearance.shown(record.worn, place_now))
+
+
 func _build() -> Build:
-	var made: Build = record.build()
+	var made: Build = record.build(record.place_of(hero.slot))
 	made.epiphanies = epiphanies + made.epiphanies
 	if _awake > 0.0:
 		for id: String in record.in_hands():
@@ -1110,7 +1120,7 @@ func _reward(what: String, luck: float) -> void:
 			record.silver += found
 			hud.toast(Words.say("+%d silver") % found)
 		"insight":
-			for id: String in Array(record.hands) + [record.inner]:
+			for id: String in record.in_use():
 				_practise(id, 24.0 + 6.0 * tier)
 			hud.toast("What you saw here sharpens every art you use.")
 		"standing":
@@ -1123,7 +1133,7 @@ func _reward(what: String, luck: float) -> void:
 		"gear":
 			var items: Array[Dictionary] = []
 			for i: int in 2:
-				items.append(Loot.roll(_rng, tier, luck))
+				items.append(Loot.roll(_rng, tier, luck, "", record.families()))
 			_offers.append(_offer_gear.bind(items))
 		"page":
 			_offers.append(_offer_pages.bind(_pages(), 2 if room()["kind"] == "boss" else 1))
@@ -1132,9 +1142,9 @@ func _reward(what: String, luck: float) -> void:
 ## Three arts whose pages lie here: one that the hero waits for, the others by chance.
 func _pages() -> Array[String]:
 	var own: Array[String] = []
-	own.assign(Array(record.hands) + [record.inner])
+	own.assign(record.in_use())
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
-	var made: Array[String] = [own[0]]
+	var made: Array[String] = own.slice(0, 1)
 	var others: Array[String] = []
 	others.assign(record.within_reach() + dungeon()["pages"] + dungeon()["pages"])
 	while made.size() < 3:
@@ -1163,7 +1173,7 @@ func _finish_offers() -> void:
 func _offer_gear(items: Array[Dictionary]) -> void:
 	var cards: Array[Dictionary] = []
 	for item: Dictionary in items:
-		var worn: Dictionary = record.worn.get(Loot.slot_of(item), {})
+		var worn: Dictionary = record.weapon_at(record.place_for(item)) if Loot.slot_of(item) == "weapon" else record.worn.get(Loot.slot_of(item), {})
 		var lines: PackedStringArray = Loot.lines(item)
 		lines.append(Words.say("now: %s") % (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else Words.say("nothing worn")))
 		cards.append({"title": Loot.title(item), "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
@@ -1206,7 +1216,7 @@ func _offer_rest() -> void:
 			hero.qi = hero.most_qi
 			_taken("Rested.")},
 		{"title": "Practise", "lines": PackedStringArray(["Every art you use gains practice."]), "take": func() -> void:
-			for id: String in Array(record.hands) + [record.inner]:
+			for id: String in record.in_use():
 				_practise(id, 35.0)
 			_taken("Practised until the tea was cold.")},
 	] as Array[Dictionary])
@@ -1335,7 +1345,7 @@ func _practise(id: String, gain: float) -> void:
 	match record.practise(id, gain):
 		"level":
 			hud.toast("%s: %s" % [Screen.art_name(id), Mastery.name_of(record.level_in(id))], PaperTheme.SEAL)
-			hero.learn(_build(), record.life())
+			hero.learn(_build(), record.life(record.place_of(hero.slot)))
 		"ripe":
 			hud.toast(Words.say("%s needs a 突破 to go on. Look at its 经脉图 in your book.") % Screen.art_name(id), PaperTheme.SEAL)
 
@@ -1343,7 +1353,7 @@ func _practise(id: String, gain: float) -> void:
 ## A room in which nobody touched the hero.
 func _praise_the_untouched() -> void:
 	if _untouched and hero.alive() and room()["kind"] in ["horde", "elite", "boss"]:
-		for id: String in Array(record.hands) + [record.inner]:
+		for id: String in record.in_use():
 			_practise(id, Mastery.UNTOUCHED * _worthy(plan["tier"]))
 		hud.toast("Nobody touched you: every art you use gains practice.")
 
@@ -1649,11 +1659,11 @@ func _bot_learns() -> void:
 	for id: String in record.schools:
 		for art: String in StyleData.schools()[id]["styles"]:
 			record.be_taught(art)
-	for id: String in Array(record.hands) + [record.inner]:
+	for id: String in record.in_use():
 		for way: String in record.ways_to_break(id):
 			record.break_through(id, way)
 		_bot_picks(id)
-	record.spread(Attributes.suggest(record.level(), record.hands))
+	record.spread(Attributes.suggest(record.level(), record.in_hands()))
 	wear_record()
 
 
@@ -1667,7 +1677,7 @@ func _lead_the_bot() -> void:
 	if choice.open():
 		choice.pick(0)
 		if record != null and tide >= CLEARED:
-			for id: String in Array(record.hands) + [record.inner]:
+			for id: String in record.in_use():
 				for way: String in record.ways_to_break(id):
 					record.break_through(id, way)
 				_bot_picks(id)

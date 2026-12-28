@@ -31,7 +31,7 @@ static func stock(person: String, hero: HeroRecord) -> Array[Dictionary]:
 	rng.seed = hash([person, hero.name, hero.count])
 	var slots: Array = shop.get("slots", Array(Loot.SLOTS))
 	for i: int in int(shop.get("gear", 0)):
-		var item: Dictionary = Loot.roll(rng, tier_for(hero), 0.1, slots[i % slots.size()])
+		var item: Dictionary = Loot.roll(rng, tier_for(hero), 0.1, slots[i % slots.size()], hero.families())
 		made.append({"what": "gear", "item": item, "price": Loot.price(item) * MARKUP})
 	var arts: Array = hero.within_reach()
 	for i: int in mini(int(shop.get("pages", 0)), arts.size()):

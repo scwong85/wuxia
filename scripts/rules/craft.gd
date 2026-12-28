@@ -82,7 +82,9 @@ static func make(id: String, hero: HeroRecord, rng: RandomNumberGenerator) -> Di
 	for need: String in one["needs"]:
 		give(hero, need, -int(one["needs"][need]))
 	if str(one["makes"]).begins_with("gear:"):
-		var item: Dictionary = Loot.roll(rng, Shop.tier_for(hero), LUCK, one["makes"].get_slice(":", 1))
+		var item: Dictionary = Loot.roll(rng, Shop.tier_for(hero), LUCK, one["makes"].get_slice(":", 1), hero.families())
+		if item.has("family"):  # made to order
+			item["family"] = hero.families()[rng.randi() % hero.families().size()]
 		hero.take(item)
 		return item
 	give(hero, one["makes"], int(one.get("count", 1)))
@@ -101,6 +103,8 @@ static func remains(item: Dictionary) -> Dictionary[String, int]:
 
 static func break_up(index: int, hero: HeroRecord) -> Dictionary[String, int]:
 	var item: Dictionary = hero.gear[index]
+	if Loot.is_simple(item):
+		return {}
 	var made: Dictionary[String, int] = remains(item)
 	hero.gear.remove_at(index)
 	free_stones(item, hero)

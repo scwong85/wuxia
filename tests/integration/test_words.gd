@@ -55,6 +55,13 @@ func test_no_page_mixes_the_languages() -> void:
 		for tab: String in ["self", "points", "arts", "gear", "schools", "way"]:
 			game.ledger.open(tab)
 			_look_at(game.ledger, tab)
+		var kept: Dictionary = game.record.to_data()
+		game.record.wear(game.record.gear.find(game.record.gear.filter(func(item: Dictionary) -> bool: return Loot.slot_of(item) == "weapon" and not Loot.family_of(item) in game.record.families())[0]), 1)
+		game.record.worn.erase("jade")
+		for tab: String in ["self", "arts"]:
+			game.ledger.open(tab)
+			_look_at(game.ledger, "%s without a style" % tab)
+		game.record = HeroRecord.from_data(kept)
 		game.ledger.open("arts")
 		for place: int in 3:
 			game.ledger.arts._place = place

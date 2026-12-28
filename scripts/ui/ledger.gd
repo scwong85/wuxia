@@ -156,7 +156,7 @@ func _hero(hero: HeroRecord) -> void:
 	for id: String in hero.schools:
 		if hero.is_member(id):
 			plain(who, StyleData.schools()[id]["name"], 17, 0.9, Color(str(StyleData.schools()[id]["ink"])))
-	for slot: String in Loot.SLOTS:
+	for slot: String in Loot.PLACES:
 		_place(left, hero, slot)
 	var change: Button = button(left, "Change look", _change_look.bind(hero), game.may_change())
 	change.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE)
@@ -164,7 +164,7 @@ func _hero(hero: HeroRecord) -> void:
 	_points_block(side, hero)
 	var fights: VBoxContainer = slip(side)
 	words(fights, "Fighting with", 20)
-	var hands: PackedStringArray = PackedStringArray() if hero.unarmed() else hero.in_hands()
+	var hands: PackedStringArray = PackedStringArray() if hero.unarmed() else hero.hands if hero.lent.is_empty() else hero.lent
 	for place: int in 3:
 		var id: String = hero.inner if place == 2 else hands[place] if place < hands.size() else ""
 		_fights_with(fights, hero, ["First hand", "Second hand", "内功"][place], id)
@@ -193,18 +193,18 @@ func _change_look(hero: HeroRecord) -> void:
 func _place(around: Control, hero: HeroRecord, slot: String) -> void:
 	var item: Dictionary = hero.worn.get(slot, {})
 	var box: VBoxContainer = tile(around, "Slot_" + slot, func() -> void:
-		bag.kind = slot
+		bag.look_at_place(slot)
 		open("gear"), Vector2(152, 82), grade_ink(item) if not item.is_empty() else PaperTheme.LINE)
 	var top: HBoxContainer = row(box, 6)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	KindIcon.put(top, slot, 17.0)
-	plain(top, BagPage.kind_name(slot), 15, 0.75)
+	KindIcon.put(top, BagPage.kind_of(slot), 17.0)
+	words(top, BagPage.place_name(slot), 15, 0.75)
 	if item.is_empty():
 		plain(box, "nothing", 18, 0.5)
 	else:
-		plain(box, Loot.about(item)["name"], 20 if Words.language == "zh" else 17)
+		plain(box, Loot.name_of(item), 20 if Words.language == "zh" else 17)
 		plain(box, BagPage.grade_name(item), 15, 1.0, grade_ink(item))
-	var at: Vector2 = {"weapon": Vector2(0, 0.42), "robe": Vector2(1, 0.12), "jade": Vector2(1, 0.45), "shoes": Vector2(1, 0.80)}[slot]
+	var at: Vector2 = {"weapon": Vector2(0, 0.36), "weapon2": Vector2(0, 0.58), "robe": Vector2(1, 0.12), "jade": Vector2(1, 0.45), "shoes": Vector2(1, 0.80)}[slot]
 	var one: Button = of(box)
 	one.anchor_left = at.x
 	one.anchor_right = at.x
