@@ -8,7 +8,7 @@ const TOP: int = 3
 const DAMAGE: PackedFloat32Array = [1.0, 1.0, 1.025, 1.05, 1.07, 1.1, 1.125, 1.15, 1.18, 1.215, 1.25]
 const POSTURE: PackedFloat32Array = [1.0, 1.0, 1.017, 1.033, 1.05, 1.067, 1.083, 1.1, 1.125, 1.15, 1.18]
 const MIGHT: float = 0.02  ## what a level of a 内功 between two breakthroughs adds to its effect
-const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs", "mostQi"]
+const PLAIN: PackedStringArray = ["dodgeWindowMs", "qiOnKill", "cancelEarlyMs", "perfectMs", "mostQi", "keen", "thorns", "ailing", "mend", "lifeOnKill"]
 ## No sum of 内功, level, attributes and equipment goes past these.
 const LIMITS: Dictionary[String, Vector2] = {"wait": Vector2(0.65, 9.0), "speed": Vector2(0.1, 1.2), "harm": Vector2(0.6, 9.0), "leapCost": Vector2(0.5, 9.0)}
 const MOST_PERFECT_MS: float = 35.0  ## more, or an ordinary dash (230 ms) would always be a perfect one
@@ -83,7 +83,7 @@ func rule() -> Dictionary:
 		var factors: Dictionary = about()["ways"][inner_way]["factors"]
 		for key: String in factors:
 			if key in ["wide", "windborne"]:
-				made[key] = float(factors[key])
+				made[key] = float(made.get(key, 1.0)) * float(factors[key])
 			elif made.has(key):
 				made[key] = float(made[key]) * float(factors[key])
 	return made
@@ -169,11 +169,11 @@ static func from_wire(about_it: Dictionary) -> Build:
 		made.inner_tier = clampi(about_it["innerTier"], 0, TOP)
 	if about_it.get("tiers") is Dictionary:
 		for id: Variant in about_it["tiers"]:
-			if id is String and about_it["tiers"][id] is int and made.style_tiers.size() < 20:
+			if id is String and about_it["tiers"][id] is int and made.style_tiers.size() < 40:
 				made.style_tiers[id] = clampi(about_it["tiers"][id], 0, TOP)
 	if about_it.get("ways") is Dictionary:
 		for id: Variant in about_it["ways"]:
-			if id is String and made.ways.size() < 20:
+			if id is String and made.ways.size() < 40:
 				made.ways[id] = Ways.tidy(about_it["ways"][id])
 	made.epiphanies = Epiphanies.tidy(about_it.get("epiphanies"))
 	return made

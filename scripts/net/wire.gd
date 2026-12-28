@@ -30,7 +30,7 @@ const SHAPES: Dictionary[String, Array] = {
 }
 const LOSSY: PackedStringArray = ["move", "snap"]
 const HERO: int = 12  ## x z, heading x z, pace x z, health, down, weapon, help, height, lean
-const FOE: int = 12  ## x z, heading x z, pace x z, health, posture, state, life, frost, height
+const FOE: int = 14  ## x z, heading x z, pace x z, health, posture, state, life, frost, height, poison and how weak a layer makes
 
 
 static func fits(message: Array) -> bool:

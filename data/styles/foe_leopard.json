@@ -1,0 +1,126 @@
+{
+	"id": "foe_leopard",
+	"name": "豹影",
+	"english": "Leopard",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.6, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_leopard.claw": {
+			"name": "掠爪",
+			"clip": "claw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 848,
+			"hitWindowsMs": [[458, 512]],
+			"dodgeFromMs": 611,
+			"cancelFromMs": 729,
+			"shape": { "type": "arc", "radius": 2.1, "degrees": 120 },
+			"damage": 0.8,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 1.4, "fromMs": 300, "toMs": 490 },
+			"strokes": [
+				{
+					"ms": [448, 525],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.45,
+					"life": 0.4,
+					"reach": 0.3
+				}
+			],
+			"trackMs": 357
+		},
+		"foe_leopard.claw_left": {
+			"name": "回爪",
+			"clip": "claw_left",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 848,
+			"hitWindowsMs": [[458, 512]],
+			"dodgeFromMs": 611,
+			"cancelFromMs": 729,
+			"shape": { "type": "arc", "radius": 2.1, "degrees": 120 },
+			"damage": 0.8,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 1, "fromMs": 300, "toMs": 490 },
+			"strokes": [
+				{
+					"ms": [448, 525],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.45,
+					"life": 0.4,
+					"reach": 0.3
+				}
+			],
+			"trackMs": 357
+		},
+		"foe_leopard.bite": {
+			"name": "锁喉",
+			"clip": "bite",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 784,
+			"hitWindowsMs": [[432, 480]],
+			"dodgeFromMs": 564,
+			"cancelFromMs": 674,
+			"shape": { "type": "capsule", "length": 1.9, "radius": 0.45 },
+			"damage": 1,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 1, "fromMs": 370, "toMs": 460 },
+			"strokes": [
+				{
+					"ms": [424, 480],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.4,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"bleed": 0.3,
+			"trackMs": 337
+		},
+		"foe_leopard.pass": {
+			"name": "掠身",
+			"clip": "pounce",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1360,
+			"hitWindowsMs": [[745, 925]],
+			"dodgeFromMs": 979,
+			"cancelFromMs": 1330,
+			"shape": { "type": "capsule", "length": 1.2, "radius": 0.65 },
+			"damage": 1.3,
+			"posture": 30,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 6.5, "fromMs": 740, "toMs": 930 },
+			"strokes": [
+				{
+					"ms": [745, 930],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.5,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"through": true,
+			"heavy": true,
+			"turnMs": 1080,
+			"trackMs": 700
+		}
+	}
+}

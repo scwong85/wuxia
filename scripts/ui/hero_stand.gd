@@ -47,7 +47,7 @@ func dress(look: Dictionary, shown: Dictionary, sash: Color, style_id: String = 
 	person.dress(look, shown, sash)
 	var weapon: Dictionary = StyleData.load_style(style_id).get("weapon", {}) if style_id != "" else {}
 	var model: String = weapon.get("model", "")
-	person.wield(model)
+	person.wield(model, 0.98, bool(weapon.get("left", false)))
 	# Upright and at rest; a long weapon points up, or it would stand in the ground.
 	var clip: String = "bow_idle" if model == "Bow" else "idle" if model == "" else "lamp_idle" if float(weapon.get("tip", 1.0)) < 1.15 else "fan_idle"
 	if person.player.current_animation != clip:

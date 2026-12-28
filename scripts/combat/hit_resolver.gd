@@ -12,7 +12,7 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 		var there: Vector3 = target.stands_at()
 		if absf(there.y - attacker.position.y) > float(move.get("tall", Fighter.HEIGHT_REACH)):
 			continue
-		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), Fighter.flat(there), Fighter.RADIUS):
+		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), target.near(Fighter.flat(attacker.position)), target.girth):
 			continue
 		var away: Vector3 = target.position - attacker.position
 		away.y = 0.0
@@ -48,8 +48,14 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 			power.add_inner(times)
 	if attacker.way_art != null:
 		attacker.way_art.hit_landing(target, power, id)
+	var signature: Signature = attacker.signature()
+	if signature != null:
+		signature.hit_landing(target, move, power, id)
+	if attacker.kit != null and Signature.under_banner(attacker.position):
+		power.damage *= Signature.BANNER_GAIN
 	if attacker.feat_art != null:
 		attacker.feat_art.season(power)
+		attacker.passives.season(target, power)
 	var hit: Dictionary = settle(attacker, target, move, away, last, power)
 	if not hit["result"] in ["miss", "dodge", "parry"] and attacker.spend_swap():
 		attacker.show_art("fresh", target.position, away, 0.9)
@@ -59,9 +65,12 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	if attacker.way_art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.way_art.hit_landed(hit, id)
 		attacker.feat_art.hit_landed(hit, id)
+		attacker.passives.hit_landed(hit)
+	if signature != null and not hit["result"] in ["miss", "dodge", "parry"]:
+		signature.hit_landed(hit, id)
 	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.art.hit_landed(hit)
-		_mourn(attacker, hit)
+	_mourn(attacker, hit)
 	return hit
 
 
@@ -84,18 +93,28 @@ static func _tell(attacker: Fighter, target: Fighter, hit: Dictionary, id: Strin
 
 static func _mourn(attacker: Fighter, hit: Dictionary) -> void:
 	if hit["result"] in ["fell", "finish"]:
-		attacker.gain_qi(attacker.build.plus("qiOnKill"))
-		if attacker.art != null:
-			attacker.art.killed(hit["target"])
+		mourn(attacker, hit["target"])
+
+
+## `attacker` has felled this one, here or in the game that keeps the enemies.
+static func mourn(attacker: Fighter, target: Fighter) -> void:
+	attacker.gain_qi(attacker.build.plus("qiOnKill"))
+	if attacker.passives != null:
+		attacker.passives.killed()
+	if attacker.art != null:
+		attacker.art.killed(target)
+	if attacker.signature() != null:
+		attacker.signature().killed(target)
 
 
 ## One touch, wherever it was seen. Returns the hit with its `result`.
 static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: Vector3, last: bool, power: Power = Power.new()) -> Dictionary:
 	var was_broken: bool = target.state == Fighter.Kind.BROKEN
 	var iced: bool = target.state == Fighter.Kind.HELD and target.hold == Power.Hold.FROST
+	target.meets(attacker, move, power)
 	var hit: Dictionary = {
 		"attacker": attacker, "target": target, "move": move, "direction": away, "family": attacker.family(), "power": power,
-		"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, 1.15, 0), "last": last,
+		"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, target.breast, 0), "last": last,
 		"damage": Damage.health(move, was_broken, power, target.ward), "bite": 1.0 if was_broken else Damage.bite(power, target.ward),
 		"result": target.receive(attacker, move, away, power),
 	}

@@ -12,7 +12,7 @@ uniform float split = 0.0;  // the brush falls apart into single hairs, like rai
 uniform float wash = 0.0;  // thin, watery ink
 uniform float bump = 0.0;  // round, cloudy edges
 uniform float colouring = 0.0;  // how much of the stroke takes the colour
-uniform int spread = 0;  // 1 flame, 2 frost, 3 earth, 4 wind, 5 void
+uniform int spread = 0;  // 1 flame, 2 frost, 3 earth, 4 wind, 5 void, 6 plain
 
 void fragment() {
 	float age = clamp((clock - UV2.x) / life, 0.0, 1.0);

@@ -98,13 +98,49 @@ func _go_on(way: Vector3) -> void:
 	foe.begin(plan.pop_front(), way)
 	if plan.is_empty():
 		var pause: Array = choice.get("rest", [1.0, 2.0])
-		rest = _rng.randf_range(pause[0], pause[1]) * _calmness() * haste
+		rest = _rng.randf_range(pause[0], pause[1]) * _calmness() * haste * (0.65 if foe.heartened > 0.0 else 1.0)
+		if foe.about.get("pack", false):
+			_pass_on()
 		choice = {}
 		granted = false
 
 
+## In a pack the next one comes as soon as the last has bitten.
+func _pass_on() -> void:
+	for friend: Foe in foe.friends:
+		if friend != foe and friend.alive() and friend.about.get("pack", false) and friend.mind.rest > 0.3 and not friend.mind.busy():
+			friend.mind.rest = 0.3
+			return
+
+
+## An animal walks round its prey with its side towards it, so it can be surprised. A wolf wants to get behind the hero.
+func _prowl(delta: float, way: Vector3, far: float) -> void:
+	_turn_in -= delta
+	if _turn_in <= 0.0:
+		_turn_in = _rng.randf_range(2.5, 5.0)
+		_side = 1.0 if _rng.randf() < 0.5 else -1.0
+	var to: Vector3 = way.normalized()
+	var keep: Array = foe.about["keep"]
+	var round_it: Vector3 = to.cross(Vector3.UP)
+	var strength: float = 0.75
+	if foe.about.get("flanks", false):
+		var back: Vector3 = -target.facing()
+		if -to.dot(back) > 0.8:
+			strength = 0.0
+		else:
+			_side = 1.0 if round_it.dot(back) > 0.0 else -1.0
+	var gap: float = clampf((far - (float(keep[0]) + float(keep[1])) * 0.5) / 1.5, -1.0, 1.0)
+	var wish: Vector3 = round_it * _side * strength + to * (gap if absf(gap) > 0.3 else 0.0)
+	if wish.length() > 0.3:
+		foe.look = Vector3.ZERO  # it looks where it goes
+	foe.wish = around(wish.limit_length(1.0)) * _pace()
+
+
 ## Circles at its favourite distance.
 func _hover(delta: float, way: Vector3, far: float) -> void:
+	if foe.about.get("prowls", false):
+		_prowl(delta, way, far)
+		return
 	_turn_in -= delta
 	if _turn_in <= 0.0:
 		_turn_in = _rng.randf_range(1.2, 3.0)
@@ -181,8 +217,11 @@ func _calmness() -> float:
 	return float(foe.about["phases"][foe.phase - 2].get("rest", 1.0)) if foe.phase > 1 else 1.0
 
 
+## "when" keeps an attack for the time that a friend is "hurt", or that there are "friends" to give heart.
 ## "far" says that an attack reaches over walls and up to roofs: "also", or "only" when nothing else would.
 func _fits(one: Dictionary) -> bool:
+	if one.get("when", "") == "hurt" and foe.worst_hurt() == null or one.get("when", "") == "friends" and foe.friends.all(func(other: Foe) -> bool: return other == foe or not other.alive() or other.heartened > 0.0):
+		return false
 	return one.has("far") if _apart else str(one.get("far", "")) != "only"
 
 

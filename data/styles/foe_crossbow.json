@@ -1,0 +1,94 @@
+{
+	"id": "foe_crossbow",
+	"name": "神臂弩",
+	"english": "Crossbow",
+	"about": "",
+	"family": "hidden",
+	"school": "",
+	"stance": "crossbow_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Crossbow", "tip": 0.6 },
+	"moves": {
+		"foe_crossbow.bolt": {
+			"name": "穿云",
+			"clip": "crossbow_shoot",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1600,
+			"hitWindowsMs": [[1005, 1035]],
+			"dodgeFromMs": 1152,
+			"cancelFromMs": 1500,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 18,
+				"speed": 30,
+				"radius": 0.32,
+				"model": "Bolt"
+			},
+			"damage": 1,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 860
+		},
+		"foe_crossbow.three": {
+			"name": "连珠",
+			"clip": "crossbow_kneel",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1800,
+			"hitWindowsMs": [[1005, 1030], [1265, 1290], [1525, 1550]],
+			"dodgeFromMs": 1560,
+			"cancelFromMs": 1700,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 16,
+				"speed": 24,
+				"radius": 0.32,
+				"model": "Bolt"
+			},
+			"damage": 0.5,
+			"posture": 11,
+			"qi": 0,
+			"knockback": 0.7,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 1500
+		},
+		"foe_crossbow.kick": {
+			"name": "蹬开",
+			"clip": "kick_front",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 920,
+			"hitWindowsMs": [[470, 545]],
+			"dodgeFromMs": 662,
+			"cancelFromMs": 791,
+			"shape": { "type": "capsule", "length": 1.5, "radius": 0.45 },
+			"damage": 0.35,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 3.2,
+			"dash": { "metres": 0.4, "fromMs": 430, "toMs": 520 },
+			"strokes": [
+				{
+					"ms": [455, 550],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.4,
+					"life": 0.4,
+					"reach": 0.2
+				}
+			],
+			"wait": [45, 425],
+			"trackMs": 367
+		}
+	}
+}

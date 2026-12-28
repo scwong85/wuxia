@@ -11,6 +11,7 @@ static var _clips: PackedStringArray = []
 
 var body: MeshInstance3D
 var held: MeshInstance3D  ## the weapon in the hand; hidden when there is none, or when it is part of the body
+var other: MeshInstance3D  ## its twin in the left hand; only a few weapons have one
 var tip: float = 0.98  ## metres from the grip to its point
 var skeleton: Skeleton3D
 var player: AnimationPlayer
@@ -18,20 +19,24 @@ var step: float = 0.0  ## seconds between animation updates; 0 updates every fra
 var flash: float = 0.0
 var _glazed: float = 0.0
 var _waiting: float = 0.0
+var beast: bool = false  ## an animal from beasts.glb, see Beast
+var _late: float = 0.0  ## how far an animal's body is still behind its turn
 var _grip: int
 var _weapon: String = ""
 var _shown: Dictionary = {}  ## the equipment that can be seen
 
 
-## `kind` is a mesh in people.glb.
+## `kind` is a mesh in people.glb or beasts.glb.
 func _init(kind: String, weapon: String = "") -> void:
-	var model: Node = MODEL.instantiate()
+	beast = Beast.is_one(kind)
+	var model: Node = Beast.model(kind) if beast else MODEL.instantiate()
 	add_child(model)
 	skeleton = model.find_children("*", "Skeleton3D")[0]
 	player = model.find_children("*", "AnimationPlayer")[0]
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	for clip: String in LOOPS:
-		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		if player.has_animation(clip):
+			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_grip = skeleton.find_bone("weapon.R")
 	for found: Node in model.find_children("*", "MeshInstance3D"):
 		var piece: MeshInstance3D = found
@@ -49,13 +54,33 @@ func _init(kind: String, weapon: String = "") -> void:
 	wield(weapon)
 
 
-## Takes a weapon from people.glb into the hand; "" empties it.
-func wield(weapon: String, length: float = 0.98) -> void:
+## Takes a weapon from people.glb into the hand; "" empties it. `twin` puts the same into the left hand.
+func wield(weapon: String, length: float = 0.98, twin: bool = false) -> void:
 	held.visible = weapon != ""
+	if twin and other == null:
+		_grow_left()
+	if other != null:
+		other.visible = twin
 	tip = length
 	_weapon = weapon
 	if weapon != "":
 		held.mesh = Outfit.weapon(weapon, _shown)
+		if twin:
+			other.mesh = held.mesh
+
+
+## The left hand has no bone for a weapon: it holds one the way the right hand does, mirrored.
+func _grow_left() -> void:
+	var hand: BoneAttachment3D = BoneAttachment3D.new()
+	skeleton.add_child(hand)
+	hand.bone_idx = skeleton.find_bone("DEF-hand.L")
+	other = MeshInstance3D.new()
+	hand.add_child(other)
+	var right: Transform3D = skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hand.R"))
+	var grip: Transform3D = right.affine_inverse() * skeleton.get_bone_global_rest(_grip)
+	var mirror: Basis = Basis.from_scale(Vector3(-1, 1, 1))
+	other.transform = Transform3D(mirror * grip.basis * mirror, mirror * grip.origin)
+	_paint(other)
 
 
 static func weapon_mesh(kind: String) -> Mesh:
@@ -80,6 +105,9 @@ func play(clip: String, blend: float = 0.12, speed: float = 1.0, from: float = 0
 
 func tick(delta: float) -> void:
 	fade_flash(delta)
+	if _late != 0.0:
+		_late = move_toward(_late * exp(-delta * 8.0), 0.0, delta * 0.2)
+		skeleton.rotation.y = _late
 	_waiting += delta
 	if _waiting >= step:
 		player.advance(_waiting)
@@ -119,9 +147,9 @@ func line_of(point: String) -> PackedVector3Array:
 ## Puts on another body from people.glb. The skeleton, and whatever it is doing, stays.
 func wear(kind: String) -> void:
 	var model: Node = MODEL.instantiate()
-	var other: MeshInstance3D = model.find_child(kind)
-	body.mesh = other.mesh
-	body.skin = other.skin
+	var next: MeshInstance3D = model.find_child(kind)
+	body.mesh = next.mesh
+	body.skin = next.skin
 	model.free()
 
 
@@ -144,7 +172,11 @@ static func clips() -> PackedStringArray:
 
 func face(direction: Vector3) -> void:
 	if direction.length_squared() > 0.0001:
-		rotation.y = atan2(direction.x, direction.z)
+		var way: float = atan2(direction.x, direction.z)
+		if beast:  # four legs do not turn on the spot
+			_late = clampf(wrapf(_late + rotation.y - way, -PI, PI), -2.4, 2.4)
+			skeleton.rotation.y = _late
+		rotation.y = way
 
 
 func facing() -> Vector3:

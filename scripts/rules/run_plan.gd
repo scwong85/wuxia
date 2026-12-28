@@ -3,6 +3,8 @@ class_name RunPlan
 ## same rooms from the same seed and the doors taken so far, so only those have to be sent.
 
 const ROOMS: int = 7  ## before the boss
+const WILD: float = 0.25  ## how often a wave of a horde is one of the "packs" of animals
+const MOST: Dictionary[String, int] = {"archer": 2, "crossbowman": 1, "shieldman": 2, "drummer": 1, "healer": 1}  ## in one wave
 const REWARDS: Dictionary[String, String] = {"gear": "器", "epiphany": "顿", "page": "籍", "silver": "财", "insight": "悟", "standing": "名", "rest": "息"}
 const HINTS: Dictionary[String, String] = {"gear": "Equipment", "epiphany": "顿悟", "page": "秘籍 page", "silver": "Silver", "insight": "Practice", "standing": "贡献", "rest": "Rest"}
 const KINDS: Dictionary[String, String] = {"horde": "Horde", "elite": "Elite", "crossing": "轻功 crossing", "treasure": "Treasure", "rest": "Rest", "boss": "Duel"}
@@ -94,13 +96,18 @@ static func waves(run_seed: int, step: int, dungeon: Dictionary, kind: String, t
 		"horde":
 			var made: Array = []
 			for i: int in (2 if step < 3 else 3):
-				made.append(_pack(rng, small, 4 + mini(step / 2, 2)))
+				if dungeon.has("packs") and rng.randf() < WILD:
+					made.append((dungeon["packs"][rng.randi() % dungeon["packs"].size()] as Dictionary).duplicate())
+				else:
+					made.append(_pack(rng, small, 4 + mini(step / 2, 2)))
 			if tier >= 2 and step >= 3:
 				made[-1] = _pack(rng, small, 2)
 				made[-1][dungeon["elites"][rng.randi() % dungeon["elites"].size()]] = 1
 			return made
 		"elite":
 			var elite: String = dungeon["elites"][rng.randi() % dungeon["elites"].size()]
+			if dungeon.get("lone", []).has(elite):  # a great animal hunts by itself; what lives near it comes first
+				return [(dungeon["packs"][rng.randi() % dungeon["packs"].size()] as Dictionary).duplicate(), {elite: 1 if tier < 4 else 2}]
 			var last: Dictionary = _pack(rng, small, 1 + tier / 2)
 			last[elite] = 1
 			if tier >= 4:
@@ -117,7 +124,7 @@ static func _pack(rng: RandomNumberGenerator, from: Array, count: int) -> Dictio
 	var made: Dictionary = {}
 	for i: int in count:
 		var kind: String = from[rng.randi() % from.size()]
-		if kind == "archer" and made.get("archer", 0) >= 2:
+		if made.get(kind, 0) >= MOST.get(kind, count):
 			kind = from[0]
 		made[kind] = made.get(kind, 0) + 1
 	return made

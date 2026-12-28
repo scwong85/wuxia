@@ -3,14 +3,33 @@
 	"name": "朔风刀法",
 	"english": "North Wind",
 	"about": "Always forward, always turning. Many hits that never let the enemy breathe.",
+	"might": 0.78,
 	"family": "sabre",
-	"school": "beishuo",
+	"school": "",
 	"stance": "wind_idle",
+	"weapon": { "model": "Dao", "tip": 0.84 },
 	"brush": { "split": 0.6, "wash": 0, "bump": 0 },
+	"sign": {
+		"rule": "wind",
+		"name": "不停",
+		"english": "Without Rest",
+		"about": "While you go on hitting, small blows cannot stop you and yours grow stronger.",
+		"deed": { "text": "Reach the full wind %d times.", "needs": [15, 60, 150] },
+		"lasts": 1.4,
+		"gain": 0.035,
+		"sooner": 0
+	},
+	"accord": {
+		"inner": "yinfeng",
+		"name": "血风",
+		"english": "Red Wind",
+		"about": "Every kill brings the full wind at once, and 强 and 绝 sooner.",
+		"lasts": 2.4,
+		"sooner": 1.5
+	},
 	"chain": ["beishuo.light1", "beishuo.light2", "beishuo.light3"],
 	"counter": "beishuo.counter",
 	"finisher": "beishuo.finisher",
-	"weapon": { "model": "Dao", "tip": 0.84 },
 	"moves": {
 		"beishuo.light1": {
 			"name": "迎风",
@@ -474,6 +493,5 @@
 				"chill": 1
 			}
 		]
-	],
-	"might": 0.78
+	]
 }

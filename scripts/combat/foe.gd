@@ -20,6 +20,13 @@ var _since_broken: float = INF
 var _lure: Vector3 = Vector3.ZERO  ## an image it takes for the hero
 var _lured: float = 0.0  ## seconds
 var _wrong: float = 0.0
+var friends: Array[Foe] = []  ## who came with it, itself included
+var heartened: float = 0.0  ## seconds in which a drum or a howl makes it stronger
+var _heart: Foe  ## whose
+var _bare: float = 0.0  ## seconds in which its shield is down
+var _covered: bool = false  ## its shield has taken this blow
+var _done: FormClock  ## the move whose deed for its friends is done
+var _last: String = ""  ## its last move, for what is still flying
 
 
 ## `about` as in data/enemies.json.
@@ -97,10 +104,13 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	_since_broken = 0.0 if state == Kind.BROKEN else _since_broken + delta
 	_wrong += delta
 	_lured = maxf(_lured - delta, 0.0)
+	_bare = maxf(_bare - delta, 0.0)
+	heartened = maxf(heartened - delta, 0.0) if is_instance_valid(_heart) and _heart.alive() else 0.0
 	if not mine:
 		guide.steer(self, delta)
 	_track()
 	super(delta, now, view)
+	_care()
 	if state == Kind.DOWN and not rises and state_ms > GONE_AFTER_MS and visible:
 		visible = false
 		show_art("gone", position, facing(), 0.8)
@@ -136,6 +146,100 @@ func winding_up() -> bool:
 	return form != null and not form.windows.is_empty() and form.ms < float(form.windows[0]["from"]) and float(form.move["damage"]) > 0.0
 
 
+# --- What only some of them can do, see docs/enemies-design.md
+
+func start(id: String, heading: Vector3, dash: float) -> void:
+	_last = id
+	super(id, heading, dash)
+
+
+## A drum or a howl gives its friends heart, a flask closes their wounds. Every game sees it happen; the keeper counts the health.
+func _care() -> void:
+	if form == null or form == _done:
+		return
+	var rally: Dictionary = about.get("rally", {})
+	var mends: Dictionary = about.get("mends", {})
+	if form.id == rally.get("move", "") and form.ms >= float(rally["atMs"]):
+		_done = form
+		for friend: Foe in friends:
+			if friend.alive() and friend.position.distance_to(position) < float(rally["reach"]):
+				friend.heartened = float(rally["seconds"])
+				friend._heart = self
+				show_art("whet", friend.position, friend.facing(), 0.8)
+	elif form.id == mends.get("move", "") and form.ms >= float(mends["atMs"]):
+		_done = form
+		var friend: Foe = worst_hurt()
+		if friend != null:
+			show_art("mend", friend.position, friend.facing(), 1.0)
+			if mine:
+				friend.heal(friend.most_health * float(mends["share"]))
+
+
+## Who needs its flask most, or null.
+func worst_hurt() -> Foe:
+	var found: Foe = null
+	var least: float = 0.7
+	for friend: Foe in friends:
+		var share: float = friend.health / friend.most_health
+		if friend != self and friend.alive() and share < least and friend.position.distance_to(position) < float(about["mends"]["reach"]):
+			least = share
+			found = friend
+	return found
+
+
+func vigour() -> float:
+	return super() * (float(_heart.about["rally"]["damage"]) if heartened > 0.0 else 1.0)
+
+
+func power() -> Power:
+	var made: Power = super()
+	var sting: Dictionary = about.get("venom", {})
+	if _last in sting.get("moves", []):
+		made.venom = float(sting["layers"])
+		made.venom_bite = float(sting["bite"])
+		made.venom_s = float(sting["seconds"])
+	return made
+
+
+## A shield takes most of what comes from the front while its bearer is not striking. A heavy blow knocks it aside.
+func meets(attacker: Fighter, move: Dictionary, power_of_it: Power) -> void:
+	_covered = false
+	var guard: Dictionary = about.get("shield", {})
+	if guard.is_empty() or state != Kind.FREE or _bare > 0.0 or move.get("finisher", false):
+		return
+	if absf(flat(facing()).angle_to(flat(attacker.position - position))) > deg_to_rad(float(guard["degrees"])) * 0.5:
+		return
+	if move.get("heavy", false):
+		_bare = float(guard["bare"])
+		show_art("shove", position, -facing(), 0.7)
+		return
+	_covered = true
+	power_of_it.damage *= float(guard["leaves"])
+	power_of_it.posture *= 0.6
+	power_of_it.knock *= 0.3
+	power_of_it.pull = 0.0
+	power_of_it.hold = Power.Hold.NONE
+	show_art("firm", position + facing() * 0.5, facing(), 0.7)
+
+
+## Whoever charges into a wall has only itself to blame.
+func _settle(delta: float) -> void:
+	var wanted: Vector3 = position
+	super(delta)
+	if not mine or form == null or form.id != about.get("crashes", "") or form.ms > float(form.move["dash"]["toMs"]):
+		return
+	if (wanted - position).dot(_heading) > 0.06:
+		show_art("quake", position + _heading * fore * scale.x, _heading, 0.8)
+		var breaks: bool = posture.add(posture.most * 0.6)
+		push = -_heading * 4.0
+		stagger(true, _heading)
+		_hurt_ms = 1700.0
+		if mind != null:
+			mind.forget()
+		if breaks:
+			break_open()
+
+
 # --- Being hit
 
 func steady() -> bool:
@@ -143,12 +247,27 @@ func steady() -> bool:
 
 
 func _gives_way(heavy: bool) -> bool:
+	if _covered:
+		return false
 	match str(about.get("poise", "")):
 		"light":
 			return heavy and state != Kind.ATTACK
 		"heavy":
 			return false
 	return super(heavy)
+
+
+## The keeper of the enemies says how sick it is.
+func hear_venom(layers: float, weak: float) -> void:
+	venom = layers
+	if layers > 0.0:
+		feeble = weak
+		_venom_left = 1.0
+
+
+## Neither do they carry a boss past its next phase: that takes a blow.
+func _least() -> float:
+	return _floor() + 1.0
 
 
 ## The health at which the next phase begins, or 0.

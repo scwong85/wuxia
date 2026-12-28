@@ -2,15 +2,34 @@
 	"id": "gudeng",
 	"name": "孤灯剑法",
 	"english": "Lone Lamp",
-	"about": "Waits, answers, and ends it with one stroke. Forms give their own parry.",
+	"about": "Waits, answers a blow, and ends it in a few strokes.",
+	"might": 1.42,
 	"family": "sword",
-	"school": "wudeng",
+	"school": "",
+	"outer": 0.4,
 	"stance": "lamp_idle",
+	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.45, "wash": 0.35, "bump": 0 },
+	"sign": {
+		"rule": "stillness",
+		"name": "守",
+		"english": "Keeping Still",
+		"about": "Standing still for a second makes the next blow far stronger. Guards count.",
+		"deed": { "text": "Strike %d times out of full stillness.", "needs": [15, 60, 160] },
+		"needs": 1,
+		"gain": 0.5
+	},
+	"accord": {
+		"inner": "jianxi",
+		"name": "一念",
+		"english": "One Thought",
+		"about": "Stillness comes sooner, and the blow out of full stillness is 会心 for certain.",
+		"gain": 0.6,
+		"needs": 0.75
+	},
 	"chain": ["gudeng.light1", "gudeng.light2", "gudeng.light3"],
 	"counter": "gudeng.counter",
 	"finisher": "gudeng.finisher",
-	"weapon": { "model": "Sword", "tip": 0.98 },
 	"moves": {
 		"gudeng.light1": {
 			"name": "起灯",
@@ -496,7 +515,6 @@
 			]
 		}
 	},
-	"outer": 0.4,
 	"ways": [
 		[
 			{
@@ -550,6 +568,5 @@
 				"bleed": 0.25
 			}
 		]
-	],
-	"might": 1.42
+	]
 }

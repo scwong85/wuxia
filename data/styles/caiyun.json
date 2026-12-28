@@ -8,6 +8,23 @@
 	"stance": "cloud_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0, "wash": 0.75, "bump": 0.8 },
+	"sign": {
+		"rule": "cloud",
+		"name": "云势",
+		"english": "Gathering Clouds",
+		"about": "Everybody whom an arc touches makes the next ones wider and stronger, up to five.",
+		"deed": { "text": "Gather five clouds %d times.", "needs": [20, 80, 200] },
+		"lasts": 3,
+		"wide": 0.05,
+		"gain": 0.03
+	},
+	"accord": {
+		"inner": "chenke",
+		"name": "瘴云",
+		"english": "Sick Clouds",
+		"about": "From three clouds on, every blow passes poison to everybody around its target.",
+		"lasts": 4
+	},
 	"chain": ["caiyun.light1", "caiyun.light2", "caiyun.light3"],
 	"counter": "caiyun.counter",
 	"finisher": "caiyun.finisher",

@@ -8,6 +8,8 @@ extends Node3D
 ## style1=caiyun and style2=... choose the build. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
 
 const HOLD: float = 0.25  ## seconds after which a press of the attack counts as held
+const STEP: float = 0.1  ## seconds that the fight goes on at once, at most
+const HITCH: float = 0.25  ## a frame that took longer than this holds the fight up, so nobody is struck during a long stop
 
 var hero: Fighter
 var foes: Array[Foe] = []
@@ -120,6 +122,7 @@ func set_place(layout: Dictionary) -> void:
 	var from: Array = layout.get("start", [0.0, 0.0])
 	start_at = Vector3(from[0], 0, from[1])
 	marks.clear()
+	impact.planted.clear()
 	if ready_to_play:
 		camera.jump_to(start_at)
 
@@ -290,6 +293,7 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	build.inner_tier = clampi(int(options.get("inner_tier", options.get("tier", "0"))), 0, Build.TOP)
 	for id: String in StyleData.player_styles():
 		build.style_tiers[id] = clampi(int(options.get("tier", "0")), 0, Build.TOP)
+	Signature.deaf = options.get("accord", "") == "0"
 	var picks: Array[int] = Ways.tidy(Array(options.get("ways", "").split(",", false)).map(func(one: String) -> int: return int(one)))
 	for id: String in StyleData.player_styles():
 		build.ways[id] = picks.duplicate()
@@ -306,6 +310,8 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")
 		if StyleData.player_styles().has(wanted):
+			if options.has("ways%d" % (i + 1)):
+				build.ways[wanted] = Ways.tidy(Array(options["ways%d" % (i + 1)].split(",", false)).map(func(one: String) -> int: return int(one)))
 			hero.arm(i, wanted)
 
 
@@ -391,6 +397,8 @@ func clear_foes() -> void:
 	missiles.clear()
 	if hero.way_art != null:
 		hero.way_art.clear()
+		for id: String in hero.signs:
+			hero.signs[id].clear()
 		hero.feat_art.clear()
 	for foe: Foe in foes:
 		everyone.erase(foe)
@@ -494,7 +502,17 @@ func _process(delta: float) -> void:
 	music.want(fits[0], fits[1])
 	if rests():
 		return
-	delta = minf(delta, 0.1)
+	# A slow phone draws fewer frames, but its fight goes on at full speed: a long frame passes in several steps.
+	delta = minf(delta, HITCH)
+	var steps: int = maxi(ceili(delta / STEP - 0.001), 1)
+	for i: int in steps:
+		_go_on(delta / steps)
+	_show(delta)
+	_report(delta)
+
+
+## One step of the fight.
+func _go_on(delta: float) -> void:
 	now += delta
 	if auto_play:
 		bot.play(delta)
@@ -515,9 +533,14 @@ func _process(delta: float) -> void:
 		things().tick(delta, everyone)
 	_keep_apart()
 	shared.tick(delta)
-	var places: PackedVector3Array = []
 	for who: Fighter in everyone:
 		who.tick_strokes(now)
+
+
+## What is seen of it, once for every frame.
+func _show(delta: float) -> void:
+	var places: PackedVector3Array = []
+	for who: Fighter in everyone:
 		if who.visible:
 			var below: float = who.position.y
 			if who.leap != null or who.climbing:
@@ -529,7 +552,6 @@ func _process(delta: float) -> void:
 	impact.tick(now)
 	camera.follow(hero.position, delta)
 	Ink.look_at(hero.position)
-	_report(delta)
 
 
 ## Two feats of a hero change what the enemies do, in every game: an image draws them, and slow time holds them.
@@ -592,6 +614,9 @@ func _keep_apart() -> void:
 				continue
 			gap.y = 0.0
 			var close: float = Fighter.RADIUS * 1.9 - gap.length()
+			if a.beast or b.beast:
+				var here: Vector2 = a.near(Fighter.flat(b.position))
+				close = (a.girth + b.girth) * 0.95 - here.distance_to(b.near(here))
 			if close > 0.0:
 				var way: Vector3 = gap.normalized() if gap.length() > 0.01 else Vector3.RIGHT
 				# Somebody whom another game moves stays where that game puts them.

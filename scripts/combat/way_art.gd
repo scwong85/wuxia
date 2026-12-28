@@ -70,9 +70,10 @@ func hit_landing(target: Fighter, power: Power, id: String) -> void:
 	power.bleed += float(here.get("bleed", 0.0)) * Damage.BASE
 	power.chill += float(here.get("chill", 0.0))
 	power.pull = maxf(power.pull, float(here.get("pull", 0.0)))
-	if here.has("hold") and power.hold == Power.Hold.NONE:
-		power.hold = Power.Hold.POINT
-		power.hold_ms = float(here["hold"])
+	if here.has("hold"):
+		if power.hold == Power.Hold.NONE:
+			power.hold = Power.Hold.POINT
+		power.hold_ms = maxf(power.hold_ms, float(here["hold"]))
 
 
 func hit_landed(hit: Dictionary, id: String) -> void:
@@ -176,6 +177,14 @@ func touch(target: Fighter, direction: Vector3, strength: float, inner: float, h
 	power.chill = float(here.get("chill", 0.0))
 	power.pull = float(here.get("pull", 0.0))
 	power.bleed = float(here.get("bleed", 0.0)) * Damage.BASE
+	if here.has("by"):
+		power.hold = Power.Hold[str(here["by"]).to_upper()]
+		power.hold_ms = float(here["hold"])
+	if here.has("venom"):
+		power.venom = clampf(4.0 - target.venom, 0.0, float(here["venom"]))
+		power.venom_bite = Damage.BASE * who.build.power(who.style()["id"]).damage * 0.02
+		power.venom_s = 2.5
+		power.feeble = float(here.get("feeble", 0.0))
 	HitResolver.extra(who, target, move, direction.normalized() if direction.length() > 0.05 else who.facing(), power)
 
 

@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#ece4d2}text{font-family:"LXGW WenKai"}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs>
+<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="70"/><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="ink" x="-15%" y="-25%" width="130%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .12 0"/></filter>
+</defs>
+<rect width="1400" height="900" fill="#ece4d2"/><g id="map"></g><rect width="1400" height="900" filter="url(#paper)" opacity=".55"/>
+</svg>
+<script>
+const g=document.getElementById('map');let o='';
+const wash=(x,y,a,b,c,p=.5)=>o+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" opacity="${p}" filter="url(#wash)"/>`;
+wash(235,640,205,150,'#7fa07a');wash(560,520,175,130,'#c98a4a',.5);wash(610,790,190,85,'#a99464',.55);wash(850,215,300,150,'#a9c0cf',.75);wash(1235,560,190,250,'#93a9b3',.6);wash(1215,520,60,60,'#eef3f2',.95);
+// river
+const river='M60 560 C150 520 200 600 300 575 S420 470 540 500 S660 640 770 590 S800 400 890 385 S1010 520 1090 500 S1150 510 1175 506';
+o+=`<path d="${river}" fill="none" stroke="#6f93a6" stroke-width="30" opacity=".5" filter="url(#ink)" stroke-linecap="round"/><path d="${river}" fill="none" stroke="#2f4a58" stroke-width="3" opacity=".6" filter="url(#ink)"/>`;
+// mountains
+const peak=(x,y,s,c='#23201c')=>o+=`<g filter="url(#ink)"><path d="M${x-60*s} ${y} Q${x-25*s} ${y-45*s} ${x} ${y-95*s} Q${x+20*s} ${y-50*s} ${x+62*s} ${y}" fill="#d9ceb4" stroke="${c}" stroke-width="${3.5*s+1}"/><path d="M${x} ${y-93*s} Q${x+6*s} ${y-50*s} ${x-10*s} ${y-18*s} M${x+12*s} ${y-62*s} Q${x+22*s} ${y-34*s} ${x+18*s} ${y-12*s}" fill="none" stroke="${c}" stroke-width="2" opacity=".6"/></g>`;
+peak(440,765,.75);peak(520,745,1.1);peak(745,745,.7);peak(290,480,.5);peak(345,470,.65);peak(640,190,.7,'#48606e');peak(1050,330,.75,'#48606e');
+for(let i=0;i<34;i++){const x=70+(i*53)%250,y=700+(i*37)%75;o+=`<path d="M${x} ${y} q3 -22 1 -40 m0 12 q9 -4 13 -11 m-13 2 q-9 -3 -12 -9" stroke="#2f4a33" stroke-width="2" fill="none" opacity=".75"/>`}
+// the tower that is only a reflection, hanging below the waterline, and the moon above it
+o+=`<circle cx="1290" cy="425" r="26" fill="#f6f1e2" stroke="#8a8474" stroke-width="2" filter="url(#ink)"/>`;
+o+=`<path d="M1135 505 q100 -5 210 0" fill="none" stroke="#1d1a17" stroke-width="2.5" opacity=".7" filter="url(#ink)"/><g filter="url(#ink)" stroke="#2b3a44" stroke-width="3" fill="#dfe6e6" opacity=".8">`;for(let i=0;i<5;i++){const w=30-i*4,y=512+i*26;o+=`<rect x="${1225-w+5}" y="${y}" width="${2*w-10}" height="16"/><path d="M${1225-w-9} ${y+16} L${1225+w+9} ${y+16} L${1225+w-4} ${y+26} L${1225-w+4} ${y+26}Z" fill="#2b3a44"/>`}o+='</g>';
+for(let i=0;i<34;i++){const x=1085+(i*71)%260,y=520+(i*43)%235;if(Math.abs(x-1225)<62&&y<700||x<1190&&y>520&&y<625)continue;o+=`<path d="M${x-14-i%9} ${y} h${28+2*(i%9)}" stroke="#f6f1e2" stroke-width="2.5" opacity=".7"/>`}
+const t=(x,y,s,c,w,z='middle')=>o+=`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${z}" stroke="#ece4d2" stroke-width="5" paint-order="stroke" stroke-opacity=".75">${w}</text>`;
+const place=(x,y,n,e,isNew,left)=>{o+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${isNew?'#ece4d2':'#1d1a17'}" stroke="#1d1a17" stroke-width="2.5"/>`;const q=left?-13:13,z=left?'end':'start';t(x+q,y+3,18,'#1d1a17',n,z);t(x+q,y+18,12,'#4c453b',e,z)};
+const under=(x,y,n,e,isNew)=>{o+=`<circle cx="${x}" cy="${y}" r="20" fill="#f6f1e2" opacity=".75"/><circle cx="${x}" cy="${y}" r="10.5" fill="none" stroke="${isNew?'#c9dccf':'#2f7a63'}" stroke-width="9"/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#1f5a49" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#1f5a49" stroke-width="1.6"/>`;t(x+22,y+2,19,'#1f5a49',n,'start');t(x+22,y+18,12,'#2f6a58',e,'start')};
+const link=(...p)=>o+=`<polyline points="${p.join(' ')}" fill="none" stroke="#1d1a17" stroke-width="2" stroke-dasharray="3 7" opacity=".6"/>`;
+link('80,600','195,645','235,535');link('195,645','300,690','362,625');link('300,690','255,795');link('195,645','390,665','505,560');link('195,645','330,735','460,815','570,845','690,825','640,765');link('460,815','545,705');link('505,440','590,465','505,560','600,580','690,532');link('590,465','660,395','790,330');link('790,330','735,200');link('945,265','1000,200');link('1120,615','1160,555');link('790,330','700,280');link('790,330','945,265');link('790,330','850,140');link('945,265','1010,400','1120,615');
+place(80,600,'溪边村','Creekside village');place(195,645,'三岔茶亭','Crossroads Teahouse');place(235,535,'青檐书楼','Library',1);place(300,690,'幽篁谷口','Valley Mouth');place(255,795,'竹海','Bamboo Sea');under(365,612,'幽篁谷','Bamboo Valley');
+place(505,560,'渡口','The Docks',1);place(590,465,'浮市','Floating Market',1);place(505,440,'屋脊','The Ridges',1,1);place(600,580,'无月巷','Moonless Lane',1);under(700,520,'沉台','Sunken Stage',1);
+place(460,815,'云台山脚','Mountain Foot',0,1);place(570,845,'石阶集','Stair Market',1);place(690,825,'采石场','The Quarry',1);place(640,765,'悬松道','Hanging Pines',1);under(560,690,'云台寺','Cliff Monastery');
+place(790,330,'冰渡','Ice Ferry',1);place(700,280,'北朔营','Northern Camp',1,1);place(945,265,'寒汀','Cold Isle',1);place(850,140,'旧战场','The Old Field',1);under(735,185,'断烽台','Broken Beacon',1);under(1000,185,'冰下宫','Palace under the Ice',1);
+place(1120,615,'镜海','Mirror Sea',1);place(1160,555,'塔影','Shadow of the Tower',1,1);under(1225,672,'倒塔','Upturned Tower',1);
+const region=(x,y,n,e,l)=>{t(x,y,40,'#1d1a17',n);t(x,y+24,17,'#4c453b',e+' · '+l)};
+region(150,395,'溪山','Creek Hills','level 1–8');region(520,365,'双桥渡','Twin Bridges','level 6–15');region(890,735,'云台','Cloud Terrace','level 12–21');region(850,65,'北境','The North','level 18–27');region(1235,310,'镜海','Mirror Sea','level 26–30');
+t(60,70,46,'#1d1a17','沉璧江','start');t(60,100,18,'#4c453b','The Sunken Jade River · second draft','start');
+place(1010,810,'there today','area');place(1010,850,'new','area',1);under(1170,808,'there today','under the water');under(1170,855,'new','under the water',1);
+g.innerHTML=o;
+</script>

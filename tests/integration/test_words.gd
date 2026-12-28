@@ -72,8 +72,6 @@ func test_no_page_mixes_the_languages() -> void:
 			game.ledger.bag._choose(item)
 			_look_at(game.ledger, Loot.title(item))
 		game.ledger.open("schools")
-		game.ledger.school._ask_to_leave("qingyan")
-		_look_at(game.ledger, "leave")
 		game.ledger.school._ask_to_join("beishuo")
 		_look_at(game.ledger, "join")
 		game.ledger._change_look(game.record)

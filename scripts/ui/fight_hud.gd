@@ -272,6 +272,8 @@ func _draw_arts(hero: Fighter) -> void:
 				_bars.draw_circle(at, r + 8.0, Color(0.93, 0.70, 0.22, 0.55 + 0.35 * sin(hero.kit.opening * 24.0)), true, -1.0, true)
 			_bars.draw_circle(at, r, Color(PaperTheme.PAPER, 0.85), true, -1.0, true)
 			_bars.draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / hero.kit.whole(style, button)), 40, Color(ink, 1.0 if wait <= 0.0 else 0.6), 4.0, true)
+			if i == 0 and j == 0:
+				SignGauge.draw(_bars, at, r, hero.signature())
 			var text: String = Words.say(Settings.TOUCH_LABELS[button]) if wait <= 0.0 else str(ceili(wait))
 			var size: int = roundi(r * (0.95 if text.length() < 3 else 0.7))
 			_bars.draw_string(PaperTheme.font(), at + Vector2(-r, size * 0.36), text, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size, Color(ink, 1.0 if wait <= 0.0 else 0.6))
@@ -319,6 +321,8 @@ func _draw_bars() -> void:
 		_seal(Vector2(352, 40), str(hero.build.about()["name"]).left(1), hero.build.inner_ink())
 		if hero.art.stored() > 0.0:
 			_bars.draw_arc(Vector2(352, 40), 21.0, -PI * 0.5, -PI * 0.5 + TAU * hero.art.stored(), 24, hero.tint, 4.0, true)
+		for i: int in hero.art.marks():
+			_bars.draw_circle(Vector2(352, 40) + Vector2.DOWN.rotated((i - (hero.art.marks() - 1) * 0.5) * -0.42) * 30.0, 4.5, PaperTheme.SEAL)
 	if not Settings.on_touch:
 		_draw_arts(hero)
 	if not hero.alive() and Party.together():
@@ -341,7 +345,7 @@ func _draw_bars() -> void:
 		var great: bool = dummy.rank() == "boss"
 		if great:
 			_draw_boss(dummy)
-		var head: Vector3 = dummy.position + Vector3(0, 2.25 * dummy.scale.y, 0)
+		var head: Vector3 = dummy.position + Vector3(0, dummy.crown * dummy.scale.y, 0)
 		if _arena.camera.is_position_behind(head):
 			continue
 		var at: Vector2 = _arena.camera.unproject_position(head)
@@ -353,6 +357,8 @@ func _draw_bars() -> void:
 			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
 		for layer: int in roundi(dummy.chill):
 			_bars.draw_circle(at + Vector2(-28 + layer * 11, 18), 4.0, Color(0.20, 0.42, 0.62))
+		for layer: int in ceili(dummy.venom):
+			_bars.draw_circle(at + Vector2(-28 + layer * 8, 27 if dummy.chill > 0.0 else 18), 3.4, Color(0.44, 0.46, 0.18))
 		if dummy.state == Fighter.Kind.HELD:
 			_seal(at - Vector2(0, 24), {Power.Hold.FROST: "冰", Power.Hold.THREAD: "缚", Power.Hold.AIR: "空"}.get(dummy.hold, "定"), Color(0.20, 0.42, 0.62))
 		if dummy.state == Fighter.Kind.BROKEN:

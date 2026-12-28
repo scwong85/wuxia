@@ -4,54 +4,59 @@
 		"english": "Green Eaves Pavilion",
 		"character": "Elegant scholars",
 		"inner": "liulan",
-		"styles": ["tingyu", "caiyun", "tingsong"],
+		"styles": ["tingyu", "caiyun"],
 		"rival": "wudeng",
-		"about": "Light and quick. Dash through, and your afterimage strikes again.",
+		"about": "The school of the sword. Quick blows that never pause, and your afterimage strikes again.",
 		"ink": "#5f9d7e",
-		"master": { "name": "闻人先生", "english": "Master Wenren", "body": "Scholar" }
+		"master": { "name": "闻人先生", "english": "Master Wenren", "body": "Scholar" },
+		"weapon": "sword"
 	},
 	"wudeng": {
 		"name": "无灯巷",
 		"english": "Lampless Lane",
 		"character": "Night-time informants",
 		"inner": "guixu",
-		"styles": ["cangfeng", "liuying", "gudeng"],
+		"styles": ["cangfeng", "liuyingbi"],
 		"rival": "qingyan",
-		"about": "Knives in the dark. Draw enemies together, then strike all of them.",
+		"about": "The school of the short blade. Draw enemies together, and be behind them.",
 		"ink": "#6a5a8c",
-		"master": { "name": "九姨", "english": "Aunt Jiu", "body": "Assassin" }
+		"master": { "name": "九姨", "english": "Aunt Jiu", "body": "Assassin" },
+		"weapon": "short"
 	},
 	"beishuo": {
 		"name": "北朔营",
 		"english": "Northern Camp",
 		"character": "Former frontier soldiers",
 		"inner": "chiyao",
-		"styles": ["pozhen", "beishuo"],
+		"styles": ["pozhen", "tieshuan"],
 		"rival": "hanting",
-		"about": "Long weapons and fire. Wounds burst and burn whoever stands close.",
+		"about": "The school of the long weapon. Pierce the line, hold the gate, and burn what stands close.",
 		"ink": "#b5533a",
-		"master": { "name": "霍校尉", "english": "Captain Huo", "body": "Soldier" }
+		"master": { "name": "霍校尉", "english": "Captain Huo", "body": "Soldier" },
+		"weapon": "long"
 	},
 	"hanting": {
 		"name": "寒汀宫",
 		"english": "Cold Isle Palace",
 		"character": "A reclusive river sect",
 		"inner": "hantan",
-		"styles": ["duanjiang", "talang", "qiansi"],
+		"styles": ["duanjiang", "baobing"],
 		"rival": "beishuo",
-		"about": "Heavy strokes and frost. Freeze an enemy, then shatter the ice.",
+		"about": "The school of the sabre. Freeze an enemy, then break the ice with one heavy cut.",
 		"ink": "#3f6e96",
-		"master": { "name": "沈宫主", "english": "Mistress Shen", "body": "Lady" }
+		"master": { "name": "沈宫主", "english": "Mistress Shen", "body": "Lady" },
+		"weapon": "sabre"
 	},
 	"zhenyue": {
 		"name": "镇岳门",
 		"english": "Mountain Gate",
 		"character": "Mountain monks and labourers",
 		"inner": "panyue",
-		"styles": ["hanyue", "saoye"],
+		"styles": ["hanyue", "baoshi"],
 		"rival": "",
-		"about": "Steady as rock. Take the blow and give it back through the ground.",
+		"about": "The school of the bare hand. Steady as rock: walk through small blows and shake the ground.",
 		"ink": "#8a7440",
-		"master": { "name": "石长老", "english": "Elder Shi", "body": "Monk" }
+		"master": { "name": "石长老", "english": "Elder Shi", "body": "Monk" },
+		"weapon": "fist"
 	}
 }

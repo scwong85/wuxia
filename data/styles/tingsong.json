@@ -3,14 +3,36 @@
 	"name": "听松扇法",
 	"english": "Listening Pines",
 	"about": "Deflects, taps a pressure point, and shuts the fan. Its forms answer blows by themselves.",
+	"might": 1.25,
 	"family": "short",
-	"school": "qingyan",
+	"school": "",
+	"outer": 0.5,
 	"stance": "fan_idle",
+	"weapon": { "model": "Fan", "tip": 0.42 },
 	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
+	"sign": {
+		"rule": "fan",
+		"name": "开合",
+		"english": "Open and Shut",
+		"about": "强 opens and shuts the fan. Open it reaches further and turns a small blow away every six seconds. Shut it hits harder and breaks stances.",
+		"deed": { "text": "Turn %d blows away with the open fan.", "needs": [10, 40, 110] },
+		"wide": 1.25,
+		"rests": 6,
+		"posture": 0.35,
+		"gain": 0.15,
+		"chill": 0
+	},
+	"accord": {
+		"inner": "hantan",
+		"name": "雪压松",
+		"english": "Snow on the Pines",
+		"about": "The shut fan leaves frost, and the open one turns blows away sooner.",
+		"chill": 0.4,
+		"rests": 4.5
+	},
 	"chain": ["tingsong.light1", "tingsong.light2", "tingsong.light3"],
 	"counter": "tingsong.counter",
 	"finisher": "tingsong.finisher",
-	"weapon": { "model": "Fan", "tip": 0.42 },
 	"moves": {
 		"tingsong.light1": {
 			"name": "拂面",
@@ -527,7 +549,6 @@
 			]
 		}
 	},
-	"outer": 0.5,
 	"ways": [
 		[
 			{
@@ -581,6 +602,5 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.35, "follows": true }
 			}
 		]
-	],
-	"might": 1.25
+	]
 }

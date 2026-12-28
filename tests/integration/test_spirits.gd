@@ -23,6 +23,8 @@ func after_each() -> void:
 
 
 func _count(hit: Dictionary) -> void:
+	if hit["move"]["shape"]["type"] != "spirits":
+		return  # those whom the thrown ones knock over
 	hits[hit["target"]] = hits.get(hit["target"], 0) + 1
 
 

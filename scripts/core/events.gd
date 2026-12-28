@@ -21,3 +21,4 @@ signal short_of_qi(who: Fighter)
 signal not_ready(who: Fighter)  ## the strong attack or the ultimate still has to wait
 signal thing_struck(kind: String, at: Vector3, way: Vector3, from: Fighter, broke: bool)  ## bamboo, a jar: see Breakables
 signal art_shown(who: Fighter, what: String, at: Vector3, direction: Vector3, size: float)  ## a 内功 did something
+signal deed_done(who: Fighter, inner: String)  ## what the next 突破 of a wandering 内功 asks for

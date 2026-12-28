@@ -47,7 +47,7 @@ func _kinds(kind: String) -> Array:
 func _snap(term: int, number: int, state: K = K.FREE, life: int = 1, health: float = 420.0) -> Array:
 	var all: PackedFloat32Array = []
 	for dummy: Dummy in arena.dummies:
-		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life, 0, 0])
+		all.append_array([dummy.home.x, dummy.home.z, 0, 1, 0, 0, health, 0, state, life, 0, 0, 0, 0])
 	return ["snap", term, number, 0, 0, all]
 
 
@@ -192,3 +192,23 @@ func test_leaving_ends_it_cleanly() -> void:
 	assert_true(arena.shared.keeps())
 	assert_true(foe.mine and foe.rises and hero.rises)
 	assert_eq(arena.everyone.size(), 6)
+
+
+func test_a_guest_hears_of_its_kill_and_of_poison() -> void:
+	_sit_down(2, [1.0])
+	Party._hear(1, _snap(1, 1))
+	var build: Build = Build.new()
+	build.inner = "yinfeng"
+	hero.learn(build)
+	hero.position = foe.position + Vector3(0, 0, 1.4)
+	hero.aim = Vector3(0, 0, -1)
+	hero.press("light", arena.now)
+	_run(0.25)
+	assert_eq(hero.art.marks(), 0)
+	Party._hear(1, ["result", 1, 2, (_kinds("hit")[0] as Array)[1], 0, 1, "fell", 0.0, 0.0])
+	assert_eq(hero.art.marks(), 1, "the edge knows")
+	var news: Array = _snap(1, 2)
+	news[5][Wire.FOE + 12] = 6.0
+	news[5][Wire.FOE + 13] = 0.025
+	Party._hear(1, news)
+	assert_almost_eq(arena.foes[1].vigour(), 0.85, 0.001, "a friend's poison makes it weaker for everybody")

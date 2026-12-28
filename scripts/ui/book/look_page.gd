@@ -107,7 +107,7 @@ func _name_and_school(list: Node) -> void:
 	field.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	field.text_changed.connect(func(text: String) -> void: name = text)
 	list.add_child(field)
-	Screen.words(list, "拜师: choose your first school. It teaches you its 内功 and a weapon. Others can follow, but never two rivals.", 17, 0.85)
+	Screen.words(list, "拜师: choose your school. It teaches you its 内功 and its weapon. There is only one in a life; other styles find you on the road.", 17, 0.85)
 	for id: String in StyleData.schools():
 		var about: Dictionary = StyleData.schools()[id]
 		var line: HBoxContainer = Screen.row(Screen.slip(list))
@@ -117,8 +117,7 @@ func _name_and_school(list: Node) -> void:
 		line.add_child(text)
 		Screen.words(text, str(about["name"]), 22, 1.0, Color(str(about["ink"])))
 		Screen.words(text, about["about"], 17)
-		Screen.words(text, "%s   ·   %s%s" % [Screen.art_name(about["inner"]), Screen.art_name(about["styles"][0]),
-			Words.say("   ·   rival: %s") % StyleData.schools()[about["rival"]]["name"] if about["rival"] != "" else ""], 16, 0.75)
+		Screen.words(text, "%s   ·   %s" % [Screen.art_name(about["inner"]), "   ·   ".join(PackedStringArray(about["styles"].map(Screen.art_name)))], 16, 0.75)
 		Screen.main_button(line, "Join", func() -> void:
 			school = id
 			is_done.emit())

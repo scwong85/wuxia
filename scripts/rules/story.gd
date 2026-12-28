@@ -8,8 +8,8 @@ class_name Story
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them). A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
-const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff"]
+const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead"]
 const MOST: int = 500  ## of each kind in a save
 
@@ -44,6 +44,8 @@ func holds(condition: String, hero: HeroRecord) -> bool:
 			return hero.is_member(what)
 		"level":
 			return hero.level() >= int(what)
+		"knows":
+			return not hero.art(what).is_empty()
 		"has":
 			return items.get(what, 0) >= _amount(condition)
 	return false
@@ -84,6 +86,16 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 			"end":
 				if tasks.has(what):
 					news.append_array(_end(what, hero))
+			"learn":
+				if hero.art(what).is_empty():
+					var hands: int = hero.hands.size()
+					var family: bool = hero.is_new_weapon(what)
+					hero.learn(what)
+					news.append(Words.say("Learned: %s") % StyleData.told_name(what))
+					if hero.hands.size() > hands:
+						news.append(Words.say("A second weapon at your side. 换 changes to it, also in the middle of a chain."))
+					elif family:
+						news.append(Words.say("A new kind of weapon. Take it into your hands in the book, under 武学."))
 			"page":
 				hero.pages[what] = hero.pages.get(what, 0) + _amount(effect)
 				news.append(Words.say("A page of %s") % StyleData.told_name(what))

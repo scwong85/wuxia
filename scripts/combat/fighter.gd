@@ -30,6 +30,7 @@ const WATER_QI: float = 13.0  ## every second
 const WALL_QI: float = 18.0
 const SINKS_AFTER: float = 0.55  ## seconds without running on the water
 const HEIGHT_REACH: float = 1.7  ## a blow touches nobody further above or below
+const FASTEST: float = 1.4  ## nothing makes a hero strike faster than this
 const TOUCH: float = 1.05  ## a dash stops this far from the target it aims at
 
 static var land: Terrain = Terrain.new()  ## the place everybody is in
@@ -60,11 +61,15 @@ var shield: float = 0.0  ## seconds in which blows do half their harm
 var qi: float = QI
 var most_qi: float = QI
 var way_art: WayArt  ## the 变招 of a hero, only in the game of its owner
+var signs: Dictionary[String, Signature] = {}  ## the small rule of each style in hand, see Signature
+var passives: Passives  ## what lasts whichever 内功 is active
 var feat_art: FeatArt  ## and what the hero's attributes have brought
 var since_leap: float = INF
 var slowed: float = 0.0  ## seconds in which its own time runs slowly
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
+var venom: float = 0.0  ## layers of poison
+var feeble: float = 0.0  ## how much weaker each of them makes the blows of this fighter
 var hold: Power.Hold = Power.Hold.NONE
 var resist: float = 0.0  ## share of a hold that a strong enemy shakes off
 var bleed: float = 0.0
@@ -79,6 +84,11 @@ var rises: bool = true  ## gets up again without help
 var own_tint: Color = Color(0.36, 0.62, 0.50)  ## ink without a 内功
 var appearance: Dictionary = {}  ## see Appearance; empty for everybody who is not a hero
 var shown: Dictionary = {}
+var girth: float = RADIUS  ## half its width; an animal is longer than that, see near()
+var fore: float = 0.0
+var aft: float = 0.0
+var breast: float = 1.15  ## metres above the ground, where blows land
+var crown: float = 2.25  ## and where its bars float
 var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
@@ -99,11 +109,16 @@ var _fresh: float = 0.0  ## seconds in which the first hit after a swap is stron
 var _fresh_hits: int = 1
 var _hold_ms: float = 0.0
 var _chill_left: float = 0.0
+var _venom_left: float = 0.0
+var _venom_bite: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
 
 
 func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 8) -> void:
 	super(kind)
+	if beast:
+		for size: String in Beast.KINDS[kind]:
+			set(size, Beast.KINDS[kind][size])
 	_own_weapon = weapon
 	most_health = life
 	health = life
@@ -113,7 +128,7 @@ func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword",
 		var stroke: RibbonStroke = RibbonStroke.new()
 		strokes.append(stroke)
 		add_child(stroke)
-	_show_weapon()
+	show_weapon()
 	play(stance(), 0.0)
 
 
@@ -136,6 +151,8 @@ func learn(next: Build, life: float = 0.0) -> void:
 	if mine and kit != null and way_art == null:
 		way_art = WayArt.new(self)
 		feat_art = FeatArt.new(self)
+		passives = Passives.new(self)
+	_take_signs()
 	tint = build.inner_ink() if build.inner != "" else own_tint
 	if not appearance.is_empty():
 		dress_up(appearance, shown)
@@ -159,8 +176,9 @@ func dress_up(new_look: Dictionary, equipment: Dictionary) -> void:
 ## Changes a weapon slot.
 func arm(place: int, style_id: String) -> void:
 	styles[place] = StyleData.load_style(style_id)
+	_take_signs()
 	_leave()
-	_show_weapon()
+	show_weapon()
 	_rest()
 
 
@@ -170,10 +188,41 @@ func take_up(ids: PackedStringArray) -> void:
 	for id: String in ids:
 		styles.append(StyleData.load_style(id))
 	slot = mini(slot, styles.size() - 1)
+	_take_signs()
 	_leave()
-	_show_weapon()
+	show_weapon()
 	if state != Kind.DOWN:
 		_rest()
+
+
+## Every style in hand keeps its own signature; one that is put away forgets.
+func _take_signs() -> void:
+	if not mine or way_art == null:
+		return
+	var kept: Dictionary[String, Signature] = {}
+	for one: Dictionary in styles:
+		var made: Signature = signs.get(one["id"], null)
+		if made == null:
+			made = Signature.of(self, one)
+		if made != null:
+			kept[one["id"]] = made
+	for id: String in signs:
+		if not kept.has(id):
+			signs[id].clear()
+	signs = kept
+
+
+## A new start: nothing that a signature gathered or left standing remains.
+func forget_signs() -> void:
+	for id: String in signs:
+		signs[id].clear()
+	signs.clear()
+	_take_signs()
+
+
+## The signature of the style in hand, or null.
+func signature() -> Signature:
+	return signs.get(style()["id"], null)
 
 
 ## The button that a move belongs to, for equipment and 内功.
@@ -224,6 +273,8 @@ func busy() -> bool:
 
 func press(action: String, now: float) -> void:
 	buffer.press(action, now)
+	if signature() != null:
+		signature().pressed(action, true)
 
 
 ## The attack button stays down: the next blow of the chain comes as soon as it can. Any other press goes first, and in the
@@ -231,6 +282,8 @@ func press(action: String, now: float) -> void:
 func keep_striking(now: float) -> void:
 	if buffer.is_empty() and leap == null and not climbing and _allows("light"):
 		buffer.press("light", now)
+		if signature() != null:
+			signature().pressed("light", false)
 
 
 func _allows(wanted: String) -> bool:
@@ -296,6 +349,8 @@ func _strike_hard() -> void:
 		moves = Kit.strong(style(), tier(), "dash")
 	if moves.is_empty():
 		moves = Kit.strong(style(), tier())
+	if signature() != null:
+		moves = signature().strong(moves, "counter" if countering else "plain")
 	kit.spend(style(), "strong")
 	chain = 0
 	if styles.size() > 1 and Array(build.epiphanies).any(func(id: String) -> bool: return Epiphanies.about(id).get("borrow", false)):
@@ -336,6 +391,15 @@ func stands_at() -> Vector3:
 	return _dashed_from if _dashes_perfectly() else position
 
 
+## The part of its body that is closest to this place, on the ground. An animal is a line and not a point.
+func near(there: Vector2) -> Vector2:
+	var at: Vector2 = flat(stands_at())
+	if fore + aft == 0.0:
+		return at
+	var way: Vector2 = flat(facing()) * scale.x
+	return Geometry2D.get_closest_point_to_segment(there, at - way * aft, at + way * fore)
+
+
 func _dashes_perfectly() -> bool:
 	return kit != null and state == Kind.DODGE and state_ms <= Kit.PERFECT_MS + build.plus("perfectMs")
 
@@ -348,6 +412,11 @@ func _pay(cost: float) -> bool:
 		return false
 	qi -= cost
 	return true
+
+
+func heal(amount: float) -> void:
+	if alive() and amount > 0.0:
+		health = minf(health + amount, most_health)
 
 
 func gain_qi(amount: float) -> void:
@@ -365,6 +434,8 @@ func _light() -> void:
 	if _since_chain > CHAIN_MEMORY:
 		chain = 0
 	var moves: Array = Kit.chain(style(), tier())
+	if signature() != null:
+		moves = signature().chain(moves)
 	begin(moves[chain % moves.size()], aim)
 	chain += 1
 	_since_chain = 0.0
@@ -424,6 +495,8 @@ func _dodge() -> void:
 	Events.dodged.emit(self)
 	if feat_art != null:
 		feat_art.dashed()
+	if signature() != null:
+		signature().dashed(position)
 	acted.emit("dodge", "", 0.0)
 
 
@@ -441,15 +514,15 @@ func swap() -> void:
 		feat_art.swapped()
 		way_art.moment("swap")
 	acted.emit("swap", "", 0.0)
-	_show_weapon()
+	show_weapon()
 	_enter(Kind.FREE)
 	play(stance(), 0.1)
 	Events.swapped.emit(self)
 
 
-func _show_weapon() -> void:
+func show_weapon() -> void:
 	var weapon: Dictionary = style().get("weapon", {})
-	wield(str(weapon.get("model", _own_weapon if family() != "fist" else "")), float(weapon.get("tip", 0.98)))
+	wield(str(weapon.get("model", _own_weapon if family() != "fist" else "")), float(weapon.get("tip", 0.98)), bool(weapon.get("left", false)))
 
 
 # --- Moves
@@ -463,11 +536,11 @@ func begin(id: String, direction: Vector3) -> bool:
 
 
 func _begin(id: String, direction: Vector3) -> void:
-	var move: Dictionary = move_of(id)
+	var move: Dictionary = _shaped(id)
 	var spots: PackedVector2Array = []
 	for foe: Fighter in foes:
 		if foe.alive() and absf(foe.position.y - position.y) < HEIGHT_REACH:
-			spots.append(flat(foe.position))
+			spots.append(foe.near(flat(position)) if foe.beast else flat(foe.position))
 	if direction.length_squared() < 0.0001:
 		direction = facing()
 	var choice: Dictionary = SoftAim.pick(flat(position), flat(direction), spots, maxf(float(move["shape"].get("range", 0.0)), SoftAim.REACH))
@@ -483,10 +556,22 @@ func move_of(id: String) -> Dictionary:
 	return moves[id] if moves.has(id) else StyleData.find_move(id)
 
 
+func _shaped(id: String) -> Dictionary:
+	return signature().shaped(move_of(id), id) if signature() != null else move_of(id)
+
+
+## Looks and strikes this way from now on, in the middle of a form.
+func turn_to(way: Vector3) -> void:
+	way.y = 0.0
+	if way.length() > 0.05:
+		_heading = way.normalized()
+		face(_heading)
+
+
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = build.tune(move_of(id), style()["id"], part_of(id), build.way_for(style(), id))
+	var move: Dictionary = build.tune(_shaped(id), style()["id"], part_of(id), build.way_for(style(), id))
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
@@ -501,6 +586,8 @@ func start(id: String, heading: Vector3, dash: float) -> void:
 		art.form_started(form)
 	if way_art != null:
 		way_art.form_started(form)
+	if signature() != null:
+		signature().form_started(form)
 
 
 func _enter(next: Kind) -> void:
@@ -539,6 +626,13 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	if way_art != null:
 		way_art.tick(delta)
 		feat_art.tick(delta)
+		passives.tick(delta)
+		for id: String in signs:
+			signs[id].pass_time(delta)
+		for one: Dictionary in Signature.banners.duplicate():
+			one["left"] -= delta
+			if one["left"] <= 0.0:
+				Signature.banners.erase(one)
 	since_leap = 0.0 if leap != null else since_leap + delta
 	if kit != null:
 		kit.tick(delta)
@@ -602,7 +696,17 @@ func _suffer(delta: float) -> void:
 		var lost: float = minf(bleed, maxf(bleed, 6.0) * delta / BLEED_TIME)
 		bleed -= lost
 		if mine:
-			health = maxf(health - lost, 1.0)  # a wound alone never kills
+			health = maxf(health - lost, minf(_least(), health))
+	_venom_left -= delta
+	if _venom_left <= 0.0:
+		venom = 0.0
+	elif venom > 0.0 and alive() and mine:
+		health = maxf(health - venom * _venom_bite * delta, minf(_least(), health))
+
+
+## A wound or poison alone never kills.
+func _least() -> float:
+	return 1.0
 
 
 func _rest() -> void:
@@ -746,7 +850,7 @@ func _walk(delta: float) -> void:
 
 
 func _attack(delta: float, now: float, view: Vector3) -> void:
-	var left: float = delta * build.factor("speed")
+	var left: float = delta * minf(build.factor("speed") * (signature().pace() if signature() != null else 1.0), FASTEST)
 	while left > 0.0 and form != null and state == Kind.ATTACK:
 		var part: float = minf(left, FINE_STEP) if _near_stroke(left) else left
 		left -= part
@@ -810,7 +914,7 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 				strokes.append(fresh)
 				fresh.start(look, tint, faint, style().get("brush", {}), str(build.about().get("spread", "")))
 				_drawing[i] = fresh
-			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" else str(look["from"]))
+			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" and not beast else str(look["from"]))
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
 			var beyond: Vector3 = (line[0] - line[1]).normalized() * float(look.get("reach", 0.0))
 			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time + float(look.get("late", 0.0)))
@@ -841,9 +945,16 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		_turned_away("parry")
 		_answer(attacker)
 		return "parry"
+	if signature() != null and not move.get("heavy", false) and signature().slips(attacker, move):
+		_turned_away("dodge")
+		return "dodge"
+	if not move.get("unparryable", false) and (art != null and art.turns() or signature() != null and signature().turns()):
+		gain_qi(QI_PARRY)
+		_safe = 0.35
+		return "parry"
 	var was_broken: bool = state == Kind.BROKEN
 	var heavy: bool = move.get("heavy", false)
-	var lost: float = Damage.health(move, was_broken, power, ward) * build.harm(power.inner) * (0.5 if shield > 0.0 else 1.0)
+	var lost: float = Damage.health(move, was_broken, power, ward) * build.harm(power.inner) * (0.5 if shield > 0.0 else 1.0) * attacker.vigour() * _sheltered()
 	if feat_art != null and lost >= health and feat_art.clings():
 		lost = health - 1.0
 		_safe = 1.0
@@ -852,6 +963,10 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 	_feel(attacker, move, direction, power)
 	if art != null:
 		art.hit_taken(lost)
+	if passives != null:
+		passives.hit_taken(lost, attacker)
+	if signature() != null:
+		signature().hit_taken(lost, attacker)
 	if was_broken and move.get("finisher", false):
 		fall()
 		return "finish"
@@ -864,12 +979,25 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 	if was_broken:
 		return "hit"
 	if state == Kind.HELD and not heavy:
+		if hold == Power.Hold.AIR and power.hold == Power.Hold.AIR:  # kept up by more kicks
+			_hold_ms = clampf(_hold_ms + power.hold_ms, _hold_ms, state_ms + 900.0)
 		return "hit"
 	if power.hold != Power.Hold.NONE:
 		be_held(power.hold, power.hold_ms * (1.0 - resist))
 	elif _gives_way(heavy):
 		stagger(heavy, -direction)
 	return "hit"
+
+
+## What a signature or a banner leaves of harm.
+func _sheltered() -> float:
+	var left: float = signature().harm() if signature() != null else 1.0
+	return left * (Signature.BANNER_HARM if kit != null and Signature.under_banner(position) else 1.0)
+
+
+## A blow is about to land. Whoever holds something against it takes strength from `power`.
+func meets(_attacker: Fighter, _move: Dictionary, _power: Power) -> void:
+	pass
 
 
 func _gives_way(heavy: bool) -> bool:
@@ -912,7 +1040,12 @@ func deflects(at: Vector3) -> bool:
 		Events.deflected.emit(self, at)
 		return true
 	if not _answers({}):
-		return false
+		if not (art != null and art.turns() or signature() != null and signature().turns()):
+			return false
+		gain_qi(QI_PARRY)
+		_safe = 0.35
+		Events.deflected.emit(self, at)
+		return true
 	gain_qi(QI_PARRY)
 	_turned_away("parry")
 	_safe = 0.2
@@ -920,9 +1053,14 @@ func deflects(at: Vector3) -> bool:
 	return true
 
 
+## What is left of its blows while it is poisoned.
+func vigour() -> float:
+	return clampf(1.0 - venom * feeble, 0.5, 1.0)
+
+
 ## True while small hits do not interrupt this fighter.
 func steady() -> bool:
-	return shield > 0.0 or state == Kind.ATTACK and (art != null and art.steady() or form != null and form.move.get("steady", false))
+	return shield > 0.0 or state == Kind.ATTACK and (art != null and art.steady() or signature() != null and signature().steady() or form != null and form.move.get("steady", false))
 
 
 ## Knockback, frost, wounds and the white flash: everything a blow does besides health and posture.
@@ -934,6 +1072,13 @@ func _feel(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power
 		chill += power.chill
 		_chill_left = CHILL_LASTS
 	bleed = maxf(bleed, power.bleed)
+	if power.venom < 0.0:
+		venom = maxf(venom + power.venom, 0.0)
+	elif power.venom_bite > 0.0:
+		venom += power.venom
+		feeble = power.feeble
+		_venom_bite = power.venom_bite
+		_venom_left = power.venom_s
 	flash_white()
 
 
@@ -1020,6 +1165,7 @@ func rise(share: float = 1.0) -> void:
 	health = most_health * share
 	posture = Posture.new(posture.most)
 	push = Vector3.ZERO
+	venom = 0.0
 	leap = null
 	_sinking = 0.0
 	_leaps = 0

@@ -1,0 +1,510 @@
+{
+	"id": "xingcao",
+	"name": "行草剑法",
+	"english": "Running Script",
+	"about": "Writes with the sword: a dot, a stroke, a hook. Three of them make a sign.",
+	"might": 1,
+	"family": "sword",
+	"school": "",
+	"outer": 0.3,
+	"stance": "cloud_idle",
+	"weapon": { "model": "Sword", "tip": 0.98 },
+	"brush": { "split": 0, "wash": 0.85, "bump": 0.5 },
+	"sign": {
+		"rule": "script",
+		"name": "笔画",
+		"english": "Strokes",
+		"about": "攻 writes a dot, 强 a stroke, a dash a hook. Every three make a sign; one of each is the greatest.",
+		"deed": { "text": "Write %d signs with a dot, a stroke and a hook.", "needs": [15, 60, 150] },
+		"lasts": 4,
+		"dot": 0.7,
+		"line": 0.9,
+		"hook": 0.65,
+		"whole": 1.45,
+		"mends": 0,
+		"sooner": 0
+	},
+	"accord": {
+		"inner": "yangxi",
+		"name": "静写",
+		"english": "Quiet Writing",
+		"about": "The greatest sign draws a breath: health returns, and 强 and 绝 are ready sooner.",
+		"line": 1,
+		"mends": 0.025,
+		"sooner": 2.5
+	},
+	"chain": ["xingcao.light1", "xingcao.light2", "xingcao.light3"],
+	"counter": "xingcao.counter",
+	"finisher": "xingcao.finisher",
+	"moves": {
+		"xingcao.light1": {
+			"name": "点墨",
+			"clip": "cloud_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[88, 185]],
+			"dodgeFromMs": 190,
+			"cancelFromMs": 265,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 200 },
+			"damage": 0.75,
+			"posture": 8,
+			"qi": 0,
+			"knockback": 0.9,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 150 },
+			"strokes": [{ "ms": [70, 215], "kind": "cut", "from": "weapon", "width": 1.25, "life": 0.65 }]
+		},
+		"xingcao.light2": {
+			"name": "侧锋",
+			"clip": "lamp_fall",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 540,
+			"hitWindowsMs": [[88, 152]],
+			"dodgeFromMs": 165,
+			"cancelFromMs": 250,
+			"shape": { "type": "arc", "radius": 2.4, "degrees": 150 },
+			"damage": 0.75,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 130 },
+			"strokes": [{ "ms": [78, 162], "kind": "cut", "from": "weapon", "width": 0.65, "life": 0.45 }]
+		},
+		"xingcao.light3": {
+			"name": "悬针",
+			"clip": "sword_thrust",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[75, 130]],
+			"dodgeFromMs": 140,
+			"cancelFromMs": 225,
+			"shape": { "type": "capsule", "length": 2.7, "radius": 0.45 },
+			"damage": 0.9,
+			"posture": 11,
+			"qi": 0,
+			"knockback": 1.5,
+			"dash": { "metres": 1, "fromMs": 50, "toMs": 120 },
+			"strokes": [{ "ms": [65, 140], "kind": "thrust", "from": "weapon", "width": 0.3, "life": 0.4 }]
+		},
+		"xingcao.1": {
+			"name": "起笔",
+			"clip": "cloud_line",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 330,
+			"shape": { "type": "line", "length": 4.4, "width": 1.6 },
+			"damage": 1.6,
+			"posture": 24,
+			"qi": 10,
+			"knockback": 1.6,
+			"dash": { "metres": 1.2, "fromMs": 80, "toMs": 190 },
+			"strokes": [
+				{
+					"ms": [95, 235],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.8,
+					"reach": 0.9
+				}
+			],
+			"heavy": true,
+			"hint": "One long stroke straight ahead."
+		},
+		"xingcao.2": {
+			"name": "飞白",
+			"clip": "lamp_snip",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 700,
+			"hitWindowsMs": [[92, 140], [212, 264]],
+			"dodgeFromMs": 280,
+			"cancelFromMs": 380,
+			"shape": { "type": "arc", "radius": 2.5, "degrees": 170 },
+			"damage": 1.05,
+			"posture": 14,
+			"qi": 14,
+			"knockback": 0.7,
+			"dash": { "metres": 1.3, "fromMs": 40, "toMs": 230 },
+			"strokes": [
+				{ "ms": [82, 150], "kind": "cut", "from": "weapon", "width": 0.75, "life": 0.5 },
+				{ "ms": [202, 275], "kind": "cut", "from": "weapon", "width": 0.95, "life": 0.6 }
+			],
+			"final": { "damage": 1.6, "posture": 26, "knockback": 1.4, "heavy": true }
+		},
+		"xingcao.3": {
+			"name": "带钩",
+			"clip": "sword_dash_thrust",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[110, 195]],
+			"dodgeFromMs": 195,
+			"cancelFromMs": 240,
+			"shape": { "type": "capsule", "length": 3.2, "radius": 0.5 },
+			"damage": 1.3,
+			"posture": 10,
+			"qi": 15,
+			"knockback": 1,
+			"dash": { "metres": 2.8, "fromMs": 75, "toMs": 195 },
+			"strokes": [{ "ms": [90, 200], "kind": "thrust", "from": "weapon", "width": 0.34, "life": 0.55 }],
+			"through": true
+		},
+		"xingcao.4": {
+			"name": "连笔",
+			"clip": "cloud_layers",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1050,
+			"hitWindowsMs": [[72, 118], [178, 224], [283, 329], [388, 434], [493, 560]],
+			"dodgeFromMs": 650,
+			"cancelFromMs": 760,
+			"shape": { "type": "arc", "radius": 3.1, "degrees": 210 },
+			"damage": 0.5,
+			"posture": 8,
+			"qi": 20,
+			"knockback": 0.5,
+			"dash": { "metres": 2.6, "fromMs": 60, "toMs": 560 },
+			"strokes": [
+				{ "ms": [66, 122], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.8 },
+				{ "ms": [170, 228], "kind": "cut", "from": "weapon", "width": 1.2, "life": 0.8 },
+				{ "ms": [276, 332], "kind": "cut", "from": "weapon", "width": 1.3, "life": 0.8 },
+				{ "ms": [380, 438], "kind": "cut", "from": "weapon", "width": 1.4, "life": 0.8 },
+				{
+					"ms": [486, 580],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 0.9,
+					"reach": 0.4
+				}
+			],
+			"final": { "damage": 1.4, "posture": 20, "knockback": 3, "heavy": true }
+		},
+		"xingcao.light4": {
+			"name": "收笔",
+			"clip": "lamp_rise",
+			"clipFromMs": 38,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 105]],
+			"dodgeFromMs": 130,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 140 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 70 },
+			"strokes": [{ "ms": [28, 112], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.55 }],
+			"heavy": true
+		},
+		"xingcao.counter": {
+			"name": "顿笔",
+			"clip": "lamp_rise",
+			"clipFromMs": 38,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 105]],
+			"dodgeFromMs": 130,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 140 },
+			"damage": 1.6,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 70 },
+			"strokes": [{ "ms": [28, 112], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.55 }],
+			"heavy": true
+		},
+		"xingcao.counter2": {
+			"name": "顿笔",
+			"clip": "lamp_rise",
+			"clipFromMs": 38,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 105]],
+			"dodgeFromMs": 130,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 2.91, "degrees": 140 },
+			"damage": 1.95,
+			"posture": 32.4,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 70 },
+			"strokes": [{ "ms": [28, 112], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.55 }],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"xingcao.finisher": {
+			"name": "封笔",
+			"clip": "cloud_line",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 820,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 460,
+			"cancelFromMs": 560,
+			"shape": { "type": "arc", "radius": 3.4, "degrees": 120 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 1.8, "fromMs": 80, "toMs": 190 },
+			"strokes": [
+				{
+					"ms": [95, 235],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 1.1,
+					"reach": 0.8
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 190,
+			"finisher": true,
+			"shock": 1.4
+		},
+		"xingcao.5": {
+			"name": "一笔书",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[500, 600], [620, 740]],
+			"dodgeFromMs": 820,
+			"cancelFromMs": 980,
+			"shape": { "type": "circle", "radius": 5.2, "ahead": 0 },
+			"damage": 1.4,
+			"posture": 24,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.4,
+					"life": 1.3,
+					"reach": 2.2
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 1.4
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true }
+		},
+		"xingcao.5b": {
+			"name": "一笔书",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[500, 600], [620, 740]],
+			"dodgeFromMs": 820,
+			"cancelFromMs": 980,
+			"shape": { "type": "circle", "radius": 6.5, "ahead": 0 },
+			"damage": 1.54,
+			"posture": 24,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.76,
+					"life": 1.3,
+					"reach": 2.8
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.3,
+					"life": 1.3,
+					"reach": 2
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"xingcao.great": {
+			"name": "永字八法",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1770,
+			"hitWindowsMs": [[500, 600], [620, 740], [825, 875], [960, 1010]],
+			"dodgeFromMs": 1090,
+			"cancelFromMs": 1250,
+			"shape": { "type": "circle", "radius": 7.28, "ahead": 0 },
+			"damage": 0.89,
+			"posture": 11,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.98,
+					"life": 1.3,
+					"reach": 3.16
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.48,
+					"life": 1.3,
+					"reach": 2.36
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"xingcao.great2": {
+			"name": "永字八法",
+			"clip": "cloud_moon",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1875,
+			"hitWindowsMs": [[500, 600], [620, 740], [815, 865], [940, 990], [1065, 1115]],
+			"dodgeFromMs": 1195,
+			"cancelFromMs": 1355,
+			"shape": { "type": "circle", "radius": 8.32, "ahead": 0 },
+			"damage": 0.93,
+			"posture": 10.5,
+			"qi": 40,
+			"knockback": 0.3,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [480, 625],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.26,
+					"life": 1.3,
+					"reach": 3.64
+				},
+				{
+					"ms": [610, 750],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.72,
+					"life": 1.3,
+					"reach": 2.84
+				}
+			],
+			"hitStopMs": 130,
+			"shock": 2.4,
+			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
+			"glyph": "永",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["xingcao.light1", "xingcao.light2", "xingcao.light3"] },
+			{
+				"tier": 2,
+				"moves": ["xingcao.light1", "xingcao.light2", "xingcao.light3", "xingcao.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["xingcao.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["xingcao.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["xingcao.1", "xingcao.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["xingcao.1", "xingcao.2", "xingcao.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["xingcao.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["xingcao.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "xingcao.5" },
+				{ "tier": 1, "move": "xingcao.5b" },
+				{ "tier": 2, "move": "xingcao.great" },
+				{ "tier": 3, "move": "xingcao.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "藏头",
+				"english": "Hidden Head",
+				"about": "强 strikes the same enemy a second time.",
+				"part": "strong",
+				"again": { "count": 1, "share": 0.45 }
+			},
+			{
+				"name": "枯笔",
+				"english": "Dry Brush",
+				"about": "强 is wider and passes on to those beside the target.",
+				"part": "strong",
+				"wide": 1.3,
+				"damage": 1.12,
+				"splash": { "radius": 2, "share": 0.2 }
+			}
+		],
+		[
+			{
+				"name": "积墨",
+				"english": "Gathered Ink",
+				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
+				"part": "basic",
+				"same": 0.08
+			},
+			{
+				"name": "泼墨",
+				"english": "Splashed Ink",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2.2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "孤篇",
+				"english": "Single Page",
+				"about": "绝 is written for the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "长卷",
+				"english": "Long Scroll",
+				"about": "After 绝 the writing goes on around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.26, "follows": true }
+			}
+		]
+	]
+}

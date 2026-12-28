@@ -3,10 +3,32 @@
 	"name": "踏浪腿",
 	"english": "Wave Treader",
 	"about": "Kicks that throw enemies into the air and keep them there.",
+	"might": 1.1,
 	"family": "fist",
-	"school": "hanting",
+	"school": "",
 	"stance": "kick_idle",
 	"brush": { "split": 0, "wash": 0.5, "bump": 0 },
+	"sign": {
+		"rule": "wave",
+		"name": "浪",
+		"english": "Keep Them Up",
+		"about": "Every hit at somebody in the air keeps them there, and the next is stronger, up to six.",
+		"deed": { "text": "Hit somebody in the air six times in a row, %d times.", "needs": [6, 25, 70] },
+		"gain": 0.05,
+		"ms": 170,
+		"breath": 0,
+		"sooner": 0
+	},
+	"accord": {
+		"inner": "liulan",
+		"name": "御风",
+		"english": "Riding the Wind",
+		"about": "Hits in the air return 真气 and bring 强 and 绝 back sooner.",
+		"gain": 0.09,
+		"breath": 4,
+		"sooner": 0.35,
+		"ms": 230
+	},
 	"chain": ["talang.light1", "talang.light2", "talang.light3"],
 	"counter": "talang.counter",
 	"finisher": "talang.finisher",
@@ -694,6 +716,5 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true }
 			}
 		]
-	],
-	"might": 1.1
+	]
 }

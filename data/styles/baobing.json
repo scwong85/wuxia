@@ -1,0 +1,487 @@
+{
+	"id": "baobing",
+	"name": "薄冰刀法",
+	"english": "Thin Ice",
+	"about": "Light cuts gather ice on the blade. One heavy cut breaks it over everybody in front.",
+	"might": 0.8,
+	"family": "sabre",
+	"school": "hanting",
+	"outer": 0.6,
+	"stance": "wind_idle",
+	"weapon": { "model": "Dao", "tip": 0.84 },
+	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
+	"sign": {
+		"rule": "thin_ice",
+		"name": "薄冰",
+		"english": "Thin Ice",
+		"about": "攻 gathers ice on the blade, up to six. 强 breaks it over everybody around the target.",
+		"deed": { "text": "Break six layers of ice at once %d times.", "needs": [12, 50, 130] },
+		"shard": 0.16,
+		"chill": 0.25,
+		"burns": 0
+	},
+	"accord": {
+		"inner": "chiyao",
+		"name": "冰火",
+		"english": "Ice and Fire",
+		"about": "The breaking ice scalds: everybody it touches burns as well.",
+		"shard": 0.2,
+		"burns": 0.14
+	},
+	"chain": ["baobing.light1", "baobing.light2", "baobing.light3"],
+	"counter": "baobing.counter",
+	"finisher": "baobing.finisher",
+	"moves": {
+		"baobing.light1": {
+			"name": "凝霜",
+			"clip": "wind_cut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[82, 145]],
+			"dodgeFromMs": 155,
+			"cancelFromMs": 235,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 150 },
+			"damage": 0.8,
+			"posture": 10,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 1, "fromMs": 20, "toMs": 140 },
+			"strokes": [{ "ms": [70, 155], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+		},
+		"baobing.light2": {
+			"name": "薄刃",
+			"clip": "wind_back",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[78, 140]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 230,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 150 },
+			"damage": 0.8,
+			"posture": 10,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 1, "fromMs": 20, "toMs": 140 },
+			"strokes": [{ "ms": [66, 150], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+		},
+		"baobing.light3": {
+			"name": "履冰",
+			"clip": "wind_reap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 320,
+			"shape": { "type": "arc", "radius": 3, "degrees": 220 },
+			"damage": 1,
+			"posture": 14,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 170 },
+			"strokes": [{ "ms": [92, 220], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
+			"heavy": true
+		},
+		"baobing.1": {
+			"name": "破冰",
+			"clip": "sabre_back",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[108, 195]],
+			"dodgeFromMs": 215,
+			"cancelFromMs": 340,
+			"shape": { "type": "arc", "radius": 3.1, "degrees": 190 },
+			"damage": 1.7,
+			"posture": 30,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 0.9, "fromMs": 50, "toMs": 170 },
+			"strokes": [{ "ms": [98, 210], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.55 }],
+			"heavy": true,
+			"hint": "The ice on the blade bursts over everybody in front."
+		},
+		"baobing.2": {
+			"name": "碎琼",
+			"clip": "wind_reap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 320,
+			"shape": { "type": "arc", "radius": 3, "degrees": 220 },
+			"damage": 1.3,
+			"posture": 26,
+			"qi": 14,
+			"knockback": 0.8,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 170 },
+			"strokes": [{ "ms": [92, 220], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
+			"heavy": true
+		},
+		"baobing.3": {
+			"name": "滑刃",
+			"clip": "wind_rise",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[82, 135], [212, 265], [342, 400]],
+			"dodgeFromMs": 410,
+			"cancelFromMs": 510,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 160 },
+			"damage": 0.7,
+			"posture": 10,
+			"qi": 10,
+			"knockback": 0.6,
+			"dash": { "metres": 4, "fromMs": 30, "toMs": 390 },
+			"strokes": [
+				{ "ms": [68, 142], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 },
+				{ "ms": [198, 272], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 },
+				{ "ms": [328, 402], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }
+			],
+			"final": { "damage": 1.2, "posture": 20, "knockback": 2.4, "heavy": true }
+		},
+		"baobing.4": {
+			"name": "坠冰",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[355, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "circle", "radius": 2.8, "ahead": 1.2 },
+			"damage": 2,
+			"posture": 44,
+			"qi": 20,
+			"knockback": 2,
+			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [336, 420],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.6,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 2.4,
+			"safeMs": [140, 330]
+		},
+		"baobing.light4": {
+			"name": "叩冰",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.6 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.2, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"baobing.counter": {
+			"name": "凝刃",
+			"clip": "wind_reap",
+			"clipFromMs": 62,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[45, 125]],
+			"dodgeFromMs": 140,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 2.8, "degrees": 200 },
+			"damage": 1.5,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 80 },
+			"strokes": [{ "ms": [30, 135], "kind": "cut", "from": "weapon", "width": 1, "life": 0.55 }],
+			"heavy": true,
+			"hold": { "by": "frost", "ms": 700 }
+		},
+		"baobing.counter2": {
+			"name": "凝刃",
+			"clip": "wind_reap",
+			"clipFromMs": 62,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[45, 125]],
+			"dodgeFromMs": 140,
+			"cancelFromMs": 200,
+			"shape": { "type": "arc", "radius": 3.14, "degrees": 200 },
+			"damage": 1.83,
+			"posture": 27,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.8, "fromMs": 0, "toMs": 80 },
+			"strokes": [{ "ms": [30, 135], "kind": "cut", "from": "weapon", "width": 1, "life": 0.55 }],
+			"heavy": true,
+			"hold": { "by": "frost", "ms": 700 },
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"baobing.finisher": {
+			"name": "冰消",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 980,
+			"hitWindowsMs": [[355, 440]],
+			"dodgeFromMs": 560,
+			"cancelFromMs": 660,
+			"shape": { "type": "circle", "radius": 2, "ahead": 1.2 },
+			"damage": 5.5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 2.2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [336, 420],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1.1,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 230,
+			"finisher": true,
+			"shock": 2.6
+		},
+		"baobing.5": {
+			"name": "千里冰封",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1620,
+			"hitWindowsMs": [[770, 880]],
+			"dodgeFromMs": 1060,
+			"cancelFromMs": 1220,
+			"shape": { "type": "circle", "radius": 4.6, "ahead": 1 },
+			"damage": 4.8,
+			"posture": 110,
+			"qi": 40,
+			"knockback": 3,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.6,
+					"life": 1.5,
+					"reach": 2.6
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"hitStopMs": 190,
+			"shock": 3.4
+		},
+		"baobing.5b": {
+			"name": "千里冰封",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1620,
+			"hitWindowsMs": [[770, 880]],
+			"dodgeFromMs": 1060,
+			"cancelFromMs": 1220,
+			"shape": { "type": "circle", "radius": 5.52, "ahead": 1 },
+			"damage": 5.28,
+			"posture": 110,
+			"qi": 40,
+			"knockback": 3,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.99,
+					"life": 1.5,
+					"reach": 3.2
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"hitStopMs": 190,
+			"shock": 3.4,
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"baobing.great": {
+			"name": "冰河倒悬",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2160,
+			"hitWindowsMs": [[770, 880], [965, 1015], [1100, 1150], [1235, 1285], [1370, 1420]],
+			"dodgeFromMs": 1600,
+			"cancelFromMs": 1760,
+			"shape": { "type": "circle", "radius": 6.44, "ahead": 1 },
+			"damage": 1.12,
+			"posture": 22.62,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.22,
+					"life": 1.5,
+					"reach": 3.56
+				}
+			],
+			"heavy": false,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 3.4,
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"baobing.great2": {
+			"name": "冰河倒悬",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2370,
+			"hitWindowsMs": [
+				[770, 880],
+				[955, 1005],
+				[1080, 1130],
+				[1205, 1255],
+				[1330, 1380],
+				[1455, 1505],
+				[1580, 1630]
+			],
+			"dodgeFromMs": 1810,
+			"cancelFromMs": 1970,
+			"shape": { "type": "circle", "radius": 7.36, "ahead": 1 },
+			"damage": 0.94,
+			"posture": 17.83,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.54,
+					"life": 1.5,
+					"reach": 4.04
+				}
+			],
+			"heavy": false,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 3.4,
+			"glyph": "冰",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["baobing.light1", "baobing.light2", "baobing.light3"] },
+			{
+				"tier": 2,
+				"moves": ["baobing.light1", "baobing.light2", "baobing.light3", "baobing.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["baobing.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["baobing.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["baobing.1", "baobing.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["baobing.1", "baobing.2", "baobing.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["baobing.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["baobing.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "baobing.5" },
+				{ "tier": 1, "move": "baobing.5b" },
+				{ "tier": 2, "move": "baobing.great" },
+				{ "tier": 3, "move": "baobing.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "厚冰",
+				"english": "Thick Ice",
+				"about": "强 strikes one enemy far harder.",
+				"part": "strong",
+				"alone": 0.45
+			},
+			{
+				"name": "冻土",
+				"english": "Frozen Ground",
+				"about": "强 reaches further and leaves frost.",
+				"part": "strong",
+				"reach": 1.25,
+				"chill": 1.5
+			}
+		],
+		[
+			{
+				"name": "呵气",
+				"english": "Breath on the Blade",
+				"about": "Blows of 攻 leave frost.",
+				"part": "basic",
+				"chill": 0.5
+			},
+			{
+				"name": "春汛",
+				"english": "Spring Flood",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2.2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "冰棺",
+				"english": "Coffin of Ice",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "不化",
+				"english": "Never Melts",
+				"about": "After 绝 the cold stays around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.24, "follows": true },
+				"chill": 0.5
+			}
+		]
+	]
+}

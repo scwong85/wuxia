@@ -61,6 +61,7 @@ func _furnish() -> void:
 	hero.visible = false
 	Events.hit_landed.connect(_on_hit)
 	Events.felled.connect(_on_felled)
+	Events.deed_done.connect(_on_deed)
 	Events.thing_struck.connect(_on_thing)
 
 
@@ -575,7 +576,7 @@ func find_near() -> int:
 func pick_up(index: int) -> void:
 	var find: Dictionary = World.find(area(), index)
 	record.story.flags.append(World.found(area(), index))
-	_after_talk(record.story.act(["stuff:" + str(find["stuff"]) if find.has("stuff") else "item:" + str(find["thing"])], record))
+	_after_talk(record.story.act(["learn:" + str(find["art"]) if find.has("art") else "stuff:" + str(find["stuff"]) if find.has("stuff") else "item:" + str(find["thing"])], record))
 
 
 func speak_to(id: String) -> void:
@@ -917,7 +918,7 @@ func _pages() -> Array[String]:
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
 	var made: Array[String] = [own[0]]
 	var others: Array[String] = []
-	others.assign(Array(StyleData.player_styles()) + StyleData.inners().keys() + dungeon()["pages"] + dungeon()["pages"])
+	others.assign(record.within_reach() + dungeon()["pages"] + dungeon()["pages"])
 	while made.size() < 3:
 		var pick: String = others[_rng.randi() % others.size()]
 		if not made.has(pick):
@@ -1020,6 +1021,16 @@ func _on_hit(hit: Dictionary) -> void:
 	_practise(record.inner, worth * 0.8 * _worthy(_tier_of(hit["target"])))
 
 
+func _on_deed(who: Fighter, art: String) -> void:
+	if record == null or who != hero or record.art(art).is_empty() or not record.by_deeds(art):
+		return
+	var one: Dictionary = record.art(art)
+	var called: bool = record.calls(art)
+	one["deeds"] = record.deeds(art) + 1
+	if record.calls(art) and not called:
+		hud.toast(Words.say("%s is ready for its 突破.") % Screen.art_name(art), PaperTheme.SEAL)
+
+
 ## Half for who is far beyond the enemies of this difficulty.
 func _worthy(tier: int) -> float:
 	return 0.5 if record.level() > World.SUITS[clampi(tier, 1, World.SUITS.size()) - 1] + 8 else 1.0
@@ -1036,7 +1047,7 @@ func _on_felled(who: Fighter) -> void:
 	_tell_news(Bounties.happened("fell", (who as Foe).about.get("id", ""), record))
 	if (who as Foe).rank() != "fodder":
 		_tell_news(Bounties.happened("elite", (who as Foe).about.get("id", ""), record))
-	_pocket(Craft.drops(_rng, (who as Foe).rank()))
+	_pocket(Craft.drops(_rng, (who as Foe).rank(), (who as Foe).about.get("drops", {})))
 	if record.level() > before:
 		hud.toast(Words.say("Level %d. 属性: %d points to spend, in your book.") % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()

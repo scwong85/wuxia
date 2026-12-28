@@ -29,6 +29,13 @@
 			"about": "Good for a robe, or for a wound.",
 			"price": 4
 		},
+		"hide": {
+			"kind": "stuff",
+			"name": "兽皮",
+			"english": "Hide",
+			"about": "Warm and tough. Whoever carries one met its owner.",
+			"price": 9
+		},
 		"jade": {
 			"kind": "stuff",
 			"name": "玉屑",
@@ -151,6 +158,7 @@
 		"weapon": { "makes": "gear:weapon", "needs": { "iron": 8, "bamboo": 4 }, "silver": 60 },
 		"robe": { "makes": "gear:robe", "needs": { "cloth": 8, "leaf": 2 }, "silver": 80 },
 		"shoes": { "makes": "gear:shoes", "needs": { "cloth": 5, "bamboo": 4 }, "silver": 90 },
+		"boots": { "makes": "gear:shoes", "needs": { "hide": 5, "bamboo": 2 }, "silver": 60 },
 		"pendant": { "makes": "gear:jade", "needs": { "jade": 2, "cloth": 2 }, "silver": 70 },
 		"frost": { "makes": "frost", "count": 1, "needs": { "jade": 4, "iron": 4 }, "silver": 60 },
 		"lode": { "makes": "lode", "count": 1, "needs": { "jade": 3, "iron": 10 }, "silver": 60 },

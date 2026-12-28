@@ -3,13 +3,32 @@
 	"name": "断江刀法",
 	"english": "River Cleaver",
 	"about": "Slow, heavy single cuts. Gather, strike once, and watch it land.",
+	"might": 0.62,
 	"family": "sabre",
 	"school": "hanting",
 	"stance": "sabre_idle",
-	"brush": { "split": 0.1, "wash": 0, "bump": 0 },
-	"chain": ["duanjiang.light1", "duanjiang.light2", "duanjiang.light3"],
-	"finisher": "duanjiang.finisher",
 	"weapon": { "model": "Sabre", "tip": 1.04 },
+	"brush": { "split": 0.1, "wash": 0, "bump": 0 },
+	"sign": {
+		"rule": "cut_off",
+		"name": "截流",
+		"english": "Cut the Stream",
+		"about": "A cut into the enemy's own blow is far stronger and breaks more posture.",
+		"deed": { "text": "Cut into %d blows.", "needs": [20, 80, 200] },
+		"gain": 0.3,
+		"posture": 0.4,
+		"chill": 0
+	},
+	"accord": {
+		"inner": "hantan",
+		"name": "冰河",
+		"english": "Frozen River",
+		"about": "Enemies in frost or ice count as well, and cutting them off leaves more frost.",
+		"chill": 1
+	},
+	"chain": ["duanjiang.light1", "duanjiang.light2", "duanjiang.light3"],
+	"counter": "duanjiang.counter",
+	"finisher": "duanjiang.finisher",
 	"moves": {
 		"duanjiang.light1": {
 			"name": "斜劈",
@@ -429,7 +448,6 @@
 			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
 		}
 	},
-	"counter": "duanjiang.counter",
 	"arts": {
 		"chain": [
 			{ "tier": 0, "moves": ["duanjiang.light1", "duanjiang.light2", "duanjiang.light3"] },
@@ -515,6 +533,5 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false }
 			}
 		]
-	],
-	"might": 0.62
+	]
 }

@@ -32,5 +32,34 @@
 	"master_wudeng": { "name": "九姨", "english": "Aunt Jiu", "waves": [{ "master_wudeng": 1 }] },
 	"master_beishuo": { "name": "霍校尉", "english": "Captain Huo", "waves": [{ "master_beishuo": 1 }] },
 	"master_hanting": { "name": "沈宫主", "english": "Mistress Shen", "waves": [{ "master_hanting": 1 }] },
-	"master_zhenyue": { "name": "石长老", "english": "Elder Shi", "waves": [{ "master_zhenyue": 1 }] }
+	"master_zhenyue": { "name": "石长老", "english": "Elder Shi", "waves": [{ "master_zhenyue": 1 }] },
+	"wolves": { "name": "狼群", "english": "Wolf Pack", "waves": [{ "wolf": 3 }, { "wolf": 4 }] },
+	"boars": { "name": "野猪林", "english": "Boar Wood", "waves": [{ "boar": 2 }, { "boar": 3 }] },
+	"snakes": { "name": "蛇窟", "english": "Snake Hollow", "waves": [{ "snake": 2 }, { "snake": 3 }] },
+	"leopard": { "name": "云豹", "english": "Leopard", "waves": [{ "leopard": 1 }] },
+	"tiger": { "name": "山君", "english": "Mountain Tiger", "waves": [{ "tiger": 1 }] },
+	"bear": { "name": "月熊", "english": "Moon Bear", "waves": [{ "bear": 1 }] },
+	"heron": { "name": "影中鹭", "english": "Heron of the Reflection", "waves": [{ "heron": 1 }] },
+	"shields": {
+		"name": "藤牌阵",
+		"english": "Shield Wall",
+		"waves": [{ "shieldman": 3 }, { "shieldman": 2, "crossbowman": 2 }]
+	},
+	"drums": {
+		"name": "催战鼓",
+		"english": "War Drums",
+		"waves": [{ "cutter": 3, "drummer": 1 }, { "spearman": 2, "shieldman": 1, "drummer": 1 }]
+	},
+	"raiders": {
+		"name": "水寇",
+		"english": "River Raiders",
+		"waves": [{ "raider": 3 }, { "raider": 3, "healer": 1 }]
+	},
+	"hammerer": { "name": "链锤客", "english": "Chain Hammer", "waves": [{ "raider": 2 }, { "hammerer": 1 }] },
+	"fanlady": {
+		"name": "铁扇娘",
+		"english": "Lady of the Iron Fan",
+		"waves": [{ "cutter": 3 }, { "fanlady": 1 }]
+	},
+	"giant": { "name": "开山汉", "english": "Mountain Splitter", "waves": [{ "giant": 1, "cutter": 2 }] }
 }

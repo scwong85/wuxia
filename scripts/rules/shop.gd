@@ -33,7 +33,7 @@ static func stock(person: String, hero: HeroRecord) -> Array[Dictionary]:
 	for i: int in int(shop.get("gear", 0)):
 		var item: Dictionary = Loot.roll(rng, tier_for(hero), 0.1, slots[i % slots.size()])
 		made.append({"what": "gear", "item": item, "price": Loot.price(item) * MARKUP})
-	var arts: Array = Array(StyleData.player_styles()) + StyleData.inners().keys()
+	var arts: Array = hero.within_reach()
 	for i: int in mini(int(shop.get("pages", 0)), arts.size()):
 		made.append({"what": "page", "art": arts.pop_at(rng.randi() % arts.size()), "price": PAGE})
 	for id: String in shop.get("goods", {}):

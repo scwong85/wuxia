@@ -1,0 +1,523 @@
+{
+	"id": "guzhu",
+	"name": "孤注刀法",
+	"english": "All on One Cut",
+	"about": "强 costs health, and the less you have left, the more it does.",
+	"might": 0.7,
+	"family": "sabre",
+	"school": "",
+	"outer": 0.8,
+	"stance": "sabre_idle",
+	"weapon": { "model": "Sabre", "tip": 1.04 },
+	"brush": { "split": 0.65, "wash": 0, "bump": 0.15 },
+	"sign": {
+		"rule": "stake",
+		"name": "孤注",
+		"english": "The Stake",
+		"about": "强 costs 8% of your health. It is stronger, and more so the less health is left. A kill or a broken posture wins 6% back.",
+		"deed": { "text": "Win your stake back %d times.", "needs": [10, 40, 110] },
+		"price": 0.08,
+		"least": 0.15,
+		"gain": 0.45,
+		"won": 0.06,
+		"shares": 0
+	},
+	"accord": {
+		"inner": "huijing",
+		"name": "同归",
+		"english": "Together",
+		"about": "What you pay strikes everybody near as well.",
+		"shares": 0.9,
+		"won": 0.08
+	},
+	"chain": ["guzhu.light1", "guzhu.light2", "guzhu.light3"],
+	"counter": "guzhu.counter",
+	"finisher": "guzhu.finisher",
+	"moves": {
+		"guzhu.light1": {
+			"name": "敞怀",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 640,
+			"hitWindowsMs": [[128, 200]],
+			"dodgeFromMs": 220,
+			"cancelFromMs": 330,
+			"shape": { "type": "arc", "radius": 2.5, "degrees": 130 },
+			"damage": 1,
+			"posture": 14,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.8, "fromMs": 60, "toMs": 180 },
+			"strokes": [{ "ms": [112, 215], "kind": "cut", "from": "weapon", "width": 1, "life": 0.5 }]
+		},
+		"guzhu.light2": {
+			"name": "不顾",
+			"clip": "sabre_side",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 190]],
+			"dodgeFromMs": 210,
+			"cancelFromMs": 320,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 190 },
+			"damage": 1,
+			"posture": 14,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 0.8, "fromMs": 50, "toMs": 170 },
+			"strokes": [{ "ms": [95, 205], "kind": "cut", "from": "weapon", "width": 1, "life": 0.5 }]
+		},
+		"guzhu.light3": {
+			"name": "掷骰",
+			"clip": "sabre_back",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[108, 195]],
+			"dodgeFromMs": 215,
+			"cancelFromMs": 340,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 190 },
+			"damage": 1.4,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 0.9, "fromMs": 50, "toMs": 170 },
+			"strokes": [{ "ms": [98, 210], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.55 }],
+			"heavy": true
+		},
+		"guzhu.1": {
+			"name": "孤注",
+			"clip": "sabre_boat",
+			"clipFromMs": 120,
+			"clipSpeed": 1,
+			"lengthMs": 860,
+			"hitWindowsMs": [[275, 360]],
+			"dodgeFromMs": 430,
+			"cancelFromMs": 520,
+			"shape": { "type": "arc", "radius": 3.8, "degrees": 220 },
+			"damage": 2.6,
+			"posture": 46,
+			"qi": 10,
+			"knockback": 2.6,
+			"dash": { "metres": 1.6, "fromMs": 120, "toMs": 300 },
+			"strokes": [
+				{
+					"ms": [262, 380],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 0.9,
+					"reach": 0.8
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"hint": "Costs 8% of your health and never kills you."
+		},
+		"guzhu.2": {
+			"name": "再押",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[355, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "circle", "radius": 2.8, "ahead": 1.2 },
+			"damage": 2,
+			"posture": 44,
+			"qi": 20,
+			"knockback": 2,
+			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [336, 420],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.6,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 2.4,
+			"safeMs": [140, 330]
+		},
+		"guzhu.3": {
+			"name": "赴火",
+			"clip": "wind_rise",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[82, 135], [212, 265], [342, 400]],
+			"dodgeFromMs": 410,
+			"cancelFromMs": 510,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 160 },
+			"damage": 0.85,
+			"posture": 10,
+			"qi": 10,
+			"knockback": 0.6,
+			"dash": { "metres": 4, "fromMs": 30, "toMs": 390 },
+			"strokes": [
+				{ "ms": [68, 142], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 },
+				{ "ms": [198, 272], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 },
+				{ "ms": [328, 402], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }
+			],
+			"final": { "damage": 1.2, "posture": 20, "knockback": 2.4, "heavy": true },
+			"safeMs": [40, 260]
+		},
+		"guzhu.4": {
+			"name": "倾囊",
+			"clip": "sabre_rise",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 780,
+			"hitWindowsMs": [[205, 285]],
+			"dodgeFromMs": 310,
+			"cancelFromMs": 420,
+			"shape": { "type": "line", "length": 4.2, "width": 1.4 },
+			"damage": 2,
+			"posture": 30,
+			"qi": 15,
+			"knockback": 3.4,
+			"dash": { "metres": 2.4, "fromMs": 120, "toMs": 270 },
+			"strokes": [
+				{
+					"ms": [195, 300],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.8,
+					"reach": 0.6
+				}
+			],
+			"heavy": true
+		},
+		"guzhu.light4": {
+			"name": "加注",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.6 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.2, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"guzhu.counter": {
+			"name": "以伤换伤",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.6 },
+			"damage": 2.2,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.4, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"guzhu.counter2": {
+			"name": "以伤换伤",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[132, 205]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "capsule", "length": 3.14, "radius": 0.67 },
+			"damage": 2.68,
+			"posture": 54,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.4, "fromMs": 50, "toMs": 180 },
+			"strokes": [
+				{
+					"ms": [118, 215],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.3,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"guzhu.finisher": {
+			"name": "通杀",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 980,
+			"hitWindowsMs": [[355, 440]],
+			"dodgeFromMs": 560,
+			"cancelFromMs": 660,
+			"shape": { "type": "circle", "radius": 2, "ahead": 1.2 },
+			"damage": 5.5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 2.2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [336, 420],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1.1,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 230,
+			"finisher": true,
+			"shock": 2.6
+		},
+		"guzhu.5": {
+			"name": "沉舟",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1620,
+			"hitWindowsMs": [[770, 880]],
+			"dodgeFromMs": 1060,
+			"cancelFromMs": 1220,
+			"shape": { "type": "arc", "radius": 5.2, "degrees": 240 },
+			"damage": 6,
+			"posture": 110,
+			"qi": 40,
+			"knockback": 3,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.6,
+					"life": 1.5,
+					"reach": 2.6
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"hitStopMs": 190,
+			"shock": 3.4
+		},
+		"guzhu.5b": {
+			"name": "沉舟",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1620,
+			"hitWindowsMs": [[770, 880]],
+			"dodgeFromMs": 1060,
+			"cancelFromMs": 1220,
+			"shape": { "type": "arc", "radius": 6.24, "degrees": 240 },
+			"damage": 6.6,
+			"posture": 110,
+			"qi": 40,
+			"knockback": 3,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.99,
+					"life": 1.5,
+					"reach": 3.2
+				}
+			],
+			"heavy": true,
+			"steady": true,
+			"hitStopMs": 190,
+			"shock": 3.4,
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"guzhu.great": {
+			"name": "破釜沉舟",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2160,
+			"hitWindowsMs": [[770, 880], [965, 1015], [1100, 1150], [1235, 1285], [1370, 1420]],
+			"dodgeFromMs": 1600,
+			"cancelFromMs": 1760,
+			"shape": { "type": "arc", "radius": 7.28, "degrees": 240 },
+			"damage": 1.4,
+			"posture": 22.62,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.22,
+					"life": 1.5,
+					"reach": 3.56
+				}
+			],
+			"heavy": false,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 3.4,
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"guzhu.great2": {
+			"name": "破釜沉舟",
+			"clip": "sabre_river",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2370,
+			"hitWindowsMs": [
+				[770, 880],
+				[955, 1005],
+				[1080, 1130],
+				[1205, 1255],
+				[1330, 1380],
+				[1455, 1505],
+				[1580, 1630]
+			],
+			"dodgeFromMs": 1810,
+			"cancelFromMs": 1970,
+			"shape": { "type": "arc", "radius": 8.32, "degrees": 240 },
+			"damage": 1.18,
+			"posture": 17.83,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
+			"strokes": [
+				{
+					"ms": [756, 860],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 3.54,
+					"life": 1.5,
+					"reach": 4.04
+				}
+			],
+			"heavy": false,
+			"steady": true,
+			"hitStopMs": 45,
+			"shock": 3.4,
+			"glyph": "注",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["guzhu.light1", "guzhu.light2", "guzhu.light3"] },
+			{ "tier": 2, "moves": ["guzhu.light1", "guzhu.light2", "guzhu.light3", "guzhu.light4"] }
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["guzhu.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["guzhu.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["guzhu.1", "guzhu.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["guzhu.1", "guzhu.2", "guzhu.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["guzhu.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["guzhu.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "guzhu.5" },
+				{ "tier": 1, "move": "guzhu.5b" },
+				{ "tier": 2, "move": "guzhu.great" },
+				{ "tier": 3, "move": "guzhu.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "死地",
+				"english": "Dead Ground",
+				"about": "强 does far more to one enemy alone.",
+				"part": "strong",
+				"alone": 0.5
+			},
+			{
+				"name": "满盘",
+				"english": "The Whole Table",
+				"about": "强 passes on to those beside the target.",
+				"part": "strong",
+				"splash": { "radius": 2.4, "share": 0.3 }
+			}
+		],
+		[
+			{
+				"name": "快手",
+				"english": "Quick Hand",
+				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
+				"part": "basic",
+				"ready": 0.3,
+				"damage": 1.05
+			},
+			{
+				"name": "狠手",
+				"english": "Hard Hand",
+				"about": "Blows of 攻 do more to those who are nearly beaten.",
+				"part": "basic",
+				"low": 0.45,
+				"damage": 1.06
+			}
+		],
+		[
+			{
+				"name": "见底",
+				"english": "Bottom of the Purse",
+				"about": "绝 does far more to those who are nearly beaten.",
+				"part": "ultimate",
+				"low": 0.6,
+				"damage": 1.1
+			},
+			{
+				"name": "余生",
+				"english": "The Rest of a Life",
+				"about": "After 绝 the blade keeps swinging around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true }
+			}
+		]
+	]
+}

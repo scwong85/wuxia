@@ -1,0 +1,183 @@
+{
+	"id": "foe_ironfan",
+	"name": "铁扇",
+	"english": "Iron Fan",
+	"about": "",
+	"family": "short",
+	"school": "",
+	"stance": "fan_idle",
+	"brush": { "split": 0.1, "wash": 0.5, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Fan", "tip": 0.42 },
+	"moves": {
+		"foe_ironfan.brush": {
+			"name": "拂",
+			"clip": "fan_brush",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 860,
+			"hitWindowsMs": [[470, 535]],
+			"dodgeFromMs": 619,
+			"cancelFromMs": 740,
+			"shape": { "type": "arc", "radius": 2.1, "degrees": 130 },
+			"damage": 0.8,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 1, "fromMs": 300, "toMs": 500 },
+			"strokes": [
+				{
+					"ms": [455, 550],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.8,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"wait": [48, 436],
+			"trackMs": 367
+		},
+		"foe_ironfan.flick": {
+			"name": "撩",
+			"clip": "fan_flick",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 860,
+			"hitWindowsMs": [[420, 485]],
+			"dodgeFromMs": 619,
+			"cancelFromMs": 740,
+			"shape": { "type": "arc", "radius": 2.1, "degrees": 130 },
+			"damage": 0.8,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 1, "fromMs": 250, "toMs": 450 },
+			"strokes": [
+				{
+					"ms": [405, 500],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.8,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"wait": [48, 386],
+			"trackMs": 328
+		},
+		"foe_ironfan.veil": {
+			"name": "掩面",
+			"clip": "fan_open",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1560,
+			"hitWindowsMs": [[1190, 1250]],
+			"dodgeFromMs": 1260,
+			"cancelFromMs": 1342,
+			"shape": { "type": "arc", "radius": 2.4, "degrees": 130 },
+			"damage": 0.9,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 1, "fromMs": 1130, "toMs": 1220 },
+			"strokes": [
+				{
+					"ms": [1170, 1260],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 0.6,
+					"reach": 0.4
+				}
+			],
+			"answer": { "ms": [140, 1000], "move": "foe_ironfan.gale" },
+			"wait": [100, 800],
+			"trackMs": 1000
+		},
+		"foe_ironfan.gale": {
+			"name": "回风",
+			"clip": "fan_gale",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 900,
+			"hitWindowsMs": [[150, 240]],
+			"dodgeFromMs": 648,
+			"cancelFromMs": 774,
+			"shape": { "type": "arc", "radius": 3, "degrees": 150 },
+			"damage": 1.2,
+			"posture": 34,
+			"qi": 0,
+			"knockback": 4,
+			"dash": { "metres": 1.2, "fromMs": 60, "toMs": 200 },
+			"strokes": [
+				{
+					"ms": [130, 250],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.8,
+					"reach": 0.7
+				}
+			],
+			"heavy": true,
+			"trackMs": 60
+		},
+		"foe_ironfan.moon": {
+			"name": "飞扇",
+			"clip": "knife_throw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1250,
+			"hitWindowsMs": [[620, 650]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1075,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 8,
+				"speed": 11,
+				"radius": 0.55,
+				"model": "Fan",
+				"returns": true
+			},
+			"damage": 0.8,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"wait": [60, 555],
+			"trackMs": 560
+		},
+		"foe_ironfan.whirl": {
+			"name": "落霞",
+			"clip": "fan_dust",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1250,
+			"hitWindowsMs": [[590, 800]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1075,
+			"shape": { "type": "circle", "radius": 2.5, "ahead": 0 },
+			"damage": 1.1,
+			"posture": 26,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 1.6, "fromMs": 560, "toMs": 780 },
+			"strokes": [
+				{
+					"ms": [575, 810],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.6
+				}
+			],
+			"wait": [78, 540],
+			"trackMs": 460
+		}
+	}
+}

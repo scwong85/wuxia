@@ -42,12 +42,14 @@ var touch_leap: bool = false
 var touch_light: bool = false
 var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
 var _triggers: Vector2 = Vector2.ZERO  ## how far LT and RT are down
+var _finger_clicks: bool = false  ## the left mouse button was last pressed by a finger, see _note_click
 var _start: Dictionary[String, String] = StartOptions.all()
 var _kept: ConfigFile = ConfigFile.new()
 
 
 func _ready() -> void:
 	_kept.load(FILE)
+	get_window().window_input.connect(_note_click)
 	for way: Array in [["left", JOY_AXIS_LEFT_X, -1.0], ["right", JOY_AXIS_LEFT_X, 1.0], ["up", JOY_AXIS_LEFT_Y, -1.0], ["down", JOY_AXIS_LEFT_Y, 1.0]]:
 		InputMap.add_action(way[0], 0.25)
 	for press: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
@@ -83,6 +85,14 @@ func _input(event: InputEvent) -> void:
 			_triggers.x = motion.axis_value
 		elif motion.axis == JOY_AXIS_TRIGGER_RIGHT:
 			_triggers.y = motion.axis_value
+
+
+## The engine makes a click of the first finger on the screen, which panels need. In a fight that finger is mostly the thumb
+## on the stick, and its click must not count as a mouse button that holds the attack.
+func _note_click(event: InputEvent) -> void:
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		_finger_clicks = click.device == InputEvent.DEVICE_ID_EMULATION
 
 
 ## Somebody plays with something else now, and the labels on the screen follow.
@@ -159,7 +169,8 @@ func light_held() -> bool:
 
 func _is_down(action: String) -> bool:
 	var code: int = keys[action]
-	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 else Input.is_mouse_button_pressed(-code as MouseButton)
+	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 \
+			else Input.is_mouse_button_pressed(-code as MouseButton) and not (_finger_clicks and -code == MOUSE_BUTTON_LEFT)
 	return down or Input.is_joy_button_pressed(0, pad[action] as JoyButton)
 
 

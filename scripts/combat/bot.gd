@@ -71,11 +71,15 @@ func play(_delta: float) -> void:
 		hero.leap_goal = Fighter.land.landing(hero.position, near.position)
 		hero.press("leap", _stage.now)
 		return
-	if way.length() > 2.0 and hero.state == Fighter.Kind.FREE:
-		hero.wish = way.normalized()
+	var stands: Array = hero.style().get("stands", [0.0, 2.0])  # whoever throws keeps away
+	if hero.state == Fighter.Kind.FREE:
+		if way.length() > float(stands[1]) or not Fighter.land.clear(Fighter.flat(hero.position), Fighter.flat(near.position), hero.position.y):
+			hero.wish = way.normalized()
+		elif way.length() < float(stands[0]):
+			hero.wish = -way.normalized().rotated(Vector3.UP, 0.6)
 	if hero.kit.opening > 0.0:
 		hero.press("strong", _stage.now)
-	if _stage.now < _next or way.length() > 2.6:
+	if _stage.now < _next or way.length() > float(stands[1]) + 0.6:
 		return
 	hero.press("light" if near.state == Fighter.Kind.BROKEN else PLAN[_count % PLAN.size()], _stage.now)
 	_next = _stage.now + 0.3

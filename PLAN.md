@@ -12,8 +12,8 @@ A fixed-camera action RPG in a grounded 武侠 world drawn in ink wash. You cut 
 | --- | --- |
 | Fights | Hordes, plus duel-like bosses with a perfect dash and posture (架势) |
 | Character | No classes; the equipped weapon decides which styles you can use |
-| 内功 | Five at first; one active at a time, all can be mastered |
-| Martial arts | Six weapon families, 13 styles, each with a basic attack, a strong attack and an ultimate that grow with mastery |
+| 内功 | Ten: five of the schools and five wandering ones; one active at a time, all can be mastered |
+| Martial arts | Six weapon families with five styles each, 30 in all. Each has a basic attack, a strong attack and an ultimate that grow with mastery, and a small rule of its own (its signature) |
 | Movement | Real 轻功 across rooftops, walls and water |
 | Players | Solo, or online co-op for up to 4 |
 | Platforms | Browser and PC, with Android later |
@@ -325,7 +325,7 @@ Decided while building:
 ### Milestone 8: schools and full progression
 
 - [x] Five schools: 拜师, 贡献, teachers and trial dungeons
-- [x] Rival locks, leaving a school and 偷学
+- [x] Rival locks, leaving a school and 偷学 (since 0.19.0 a hero joins one school for good, and rivals only quarrel in the story)
 - [x] Breakthroughs for higher mastery tiers
 - [x] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
 - [x] Cliff monastery theme and a second boss
@@ -398,7 +398,7 @@ Decided while building:
 
 - [x] Ten levels (重) in place of the bare four tiers; old saves keep exactly what they have
 - [x] Practice for fighting well, a reserve in place of lost practice, and faster growth once one art is mastered
-- [x] 变招: a choice of two at each 突破, for all 13 styles (78 ways)
+- [x] 变招: a choice of two at each 突破, for all 13 styles of that time (78 ways; 180 since version 0.19.0)
 - [x] One choice for each 内功, and a passive that grows in three steps
 - [x] The chart 经脉图 in the hero's book
 - **Done when:** two heroes with the same mastered style can fight differently, and every session brings at least one new level.
@@ -411,6 +411,14 @@ More martial arts are planned here as well. Tried so far:
 
 - 双龙出海, twin ink dragons, as another last form for 扫叶棍法. They leave the staff, part, hunt through everybody within 16 m and climb back around the hero. It is the staff's ultimate at the top tier, and one dragon the tier below (`move=saoye.dragons` lets it loose once in the Training ground). The move is `saoye.dragons`; its shape `spirits` names the creature, how many there are and how fast they fly, so another art can let loose another creature built in `art/blender/build_spirits.py`. The 内功 gives the colour.
 - A simpler battle with six buttons: tried in the Training ground, approved, and since version 0.10 the only battle system. See "Six buttons" and "Perfect dash" below. It replaced the parry, the five form buttons and the 真气 cost of forms, which the notes of milestones 1 to 9 above still describe. Saves carry over: practice counts as before, and equipment that made forms cheaper or the parry easier now shortens waits and widens the perfect dash. Teachers sell lessons in place of forms. The strengths are first guesses, checked with a bot against the old system.
+
+### What comes next (proposal, December 2026)
+
+[docs/research-genre.md](docs/research-genre.md) compares the game with others. Fights and builds are its strength; what a fight is *about* is thin. Nine of its ten proposals need no world: goals of a room, traits of strong enemies, a first lesson that is played, rooms that take part, signs and joined arts in co-op, new kinds of 顿悟, vows, a gentler mode, learning from who beats you, own movements for the new styles. Nothing of it is decided.
+
+### Slow phones
+
+A frame longer than 0.1 s no longer slows the fight: it passes in several steps, up to 0.25 s (`Stage.STEP`, `Stage.HITCH`). What is held on the touch screen follows from the fingers alone, and the click that the engine makes of the first finger never counts as a held mouse button.
 
 ### Interface revamp (built, on `test`)
 
@@ -496,6 +504,7 @@ There is no parry. A blow that lands within 180 ms of the dash does no harm and 
 - **Fodder:** one or two hits, exaggerated reactions, and only a few attack at once.
 - **Elites:** a posture bar and one attack worth learning.
 - **Bosses:** weapon users with readable attacks and a phase change. Breaking posture opens a finisher.
+- **Since 0.19.0, fifteen more:** seven animals with their own skeletons (`art/blender/build_beasts.py`: wolf, boar, python, leopard, tiger, moon bear, heron) and eight people of the road, among them a shield bearer, a drummer who strengthens friends and a healer. [docs/enemies-design.md](docs/enemies-design.md) lists them with fifteen further ideas.
 
 ## Five 内功
 
@@ -521,56 +530,62 @@ Each 内功 changes a few numbers, adds one rule and recolours the ink. The move
 | 流岚诀 | A stronger afterimage | A perfect dash returns 真气 | Two afterimages |
 | 归墟诀 | A stronger pull | Hits return 真气 | The ultimate lets go of nearly twice what is stored |
 
-- Opposing natures and 走火入魔 can come later, once these five are fun.
+- Opposing natures and 走火入魔 can come later, once these are fun.
+
+### Five wandering 内功
+
+*Built in version 0.18.0. Numbers are first guesses, checked with the bot.*
+
+The five above belong to an element and add something to every blow. These five have no element, so their ink is neutral, and they leave the moves alone: they work on the hero and on the course of the fight. No school teaches them. They are found or shown by somebody on the road.
+
+| 内功 | What it is about | The player | 登堂入室 | 炉火纯青 | 登峰造极 | Passive once mastered |
+| --- | --- | --- | --- | --- | --- | --- |
+| 养息诀 Tended Breath | Lasting: every 5 s of a fight a breath returns 1.4% health and 8 真气 | stays unhurt between two breaths | Undisturbed breaths are 60% deeper | A perfect dash draws a breath; each shortens the waits | At full health a breath guards | 1% health every 10 s of a fight |
+| 见隙诀 Seeing the Gap | 会心: 18% of blows do +60% | dashes perfectly, then strikes with the strongest move | After a perfect dash the next blow is 会心 | Up to 15% more 会心 while unhurt | 会心 +75%, and it shortens the waits | 会心 +4% |
+| 回镜功 Returning Mirror | Turning harm back: losing 10% of health strikes back with 0.8 of a blow, and every 10 s a perfect dash raises a mirror that turns the next blow away by itself | stays close and lets the enemy come | More strikes back, the mirror holds 7 s | A turned blow hits everybody near | It turns two blows | A little harm strikes back |
+| 沉疴诀 Slow Sickness | Attrition: up to 5 layers of poison | spreads blows over many, then calls the poison out | 8 layers, each makes the enemy's blows 2.5% weaker | 强 or 绝 calls out 5 layers or more at once | Poison passes on | +4% to the poisoned, bleeding, chilled or held |
+| 饮锋诀 Drinking Edge | Momentum: each kill +6% damage and +2% 会心 for 12 s, up to 3 times; 破 counts twice | hurries from one enemy to the next | Up to 5 times | Blows return health | Fades layer by layer; a kill at the peak readies 强 | A kill returns 1.5% health |
+
+- **会心** adds up from blow to blow, so the rate is exactly the promised one and long dry spells cannot happen. There is still no luck in avoidance.
+- **Deeds in place of a master:** each asks for its own deed at a 突破 (breaths drawn, blows of 会心, blows turned, poisoned enemies felled, kills at the peak), or for 秘籍 pages. They grow at full speed.
+- **Healing and breaths need a fight.** Four seconds after the last blow they stop, so waiting is never worth it. Poison and wounds never kill by themselves.
+- **For now** they lie in the sample world: 养息诀 from the monk after the letter, 见隙诀 from the woodcutter, 饮锋诀 from the young bandit (or in the valley, if he was handed over), 沉疴诀 in the Bamboo Sea, 回镜功 on a rock at the foot of the mountain. They move once the world is designed. `learn:<id>` gives an art in a talk or task, `"art"` in the finds of an area, and `knows:<id>` asks for one.
+- **Measured** against the boss at level 20 with one hero, 4 to 7 fights each: all ten 内功 need between 31 and 40 s. 回镜功 is the safest by far (92% health left) because the bot dashes well; watch it in play.
+
+**What each of the ten asks of the player**
+
+| | Rhythm | Best against | Weak when |
+| --- | --- | --- | --- |
+| 赤曜诀 | Many hits, count to three | Groups that stand close | Enemies stand apart |
+| 寒潭心法 | Build up, then one heavy hit | One dangerous enemy | Slow weapons |
+| 磐岳功 | Strike through the enemy's blow | Crowds of small hits | Fast duels |
+| 流岚诀 | Never stop | Duels, long chains | Single heavy hits |
+| 归墟诀 | Take a blow, give it back doubled | Scattered groups | You are never hit |
+| 养息诀 | Clean play, long fights | Bosses, whole journeys | The fight is short |
+| 见隙诀 | Dash, then the largest blow | Duels | You are hit often |
+| 回镜功 | Let them come | Strong single attackers | Archers, crimson attacks |
+| 沉疴诀 | Touch everybody, then finish at once | Crowds and long duels | Enemies fall at once |
+| 饮锋诀 | From kill to kill | Waves | A lone boss that does not break |
 
 ## Martial styles and forms
 
-The full set is 13 styles with five named forms each. Forms 1–4 are the stages of the strong attack, and the 绝招 is the first step of the ultimate. The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release.
+**Built in version 0.19.0:** five styles for each weapon, 30 in all. [docs/styles-design.md](docs/styles-design.md) describes them, [docs/martial-arts-guide.md](docs/martial-arts-guide.md) has every move, [docs/builds.md](docs/builds.md) ranks builds, and [docs/story-beats.md](docs/story-beats.md) collects ways to find each art in the story.
 
-### 剑
+- **Signature:** every style has one small rule that asks the player a question, such as "can you keep the rain falling?" for 听雨剑法. It shows beside 强 as dots or a ring. Rules live in `scripts/signatures/`, texts and numbers under `sign` in the file of the style.
+- **相合, accord:** with one certain 内功 active, and both past their first 突破, the signature does something more (`accord` in the same file). Each 内功 has three such styles. The ring at 强 turns gold.
+- **Learning:** a school teaches the two styles of its one weapon, 暗器 is taught by nobody, the other twenty are found. Without a teacher an art grows at full speed, and a 突破 asks for the deed of its signature or for 秘籍 pages.
+- **Same weapon:** a hero may wear two styles of one weapon. The first style of a new weapon should come with a scene that puts the weapon into the hero's hand.
 
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 听雨剑法 | Fast, precise, many small hits | 檐前初滴 · 疏雨敲竹 · 斜风入帘 · 骤雨打荷 | 雨歇天青 |
-| 裁云剑法 | Wide, flowing arcs for crowds | 裁云一线 · 云开半山 · 卷云归岫 · 叠云千重 | 云散月明 |
-| 孤灯剑法 | Waiting, parrying, one deadly answer | 挑灯 · 剪烛 · 掩火 · 灯花落 | 长夜独明 |
+| Weapon | From the school | Found |
+| --- | --- | --- |
+| 剑 | 听雨剑法, 裁云剑法 | 孤灯剑法, 行草剑法, 离手剑 |
+| 刀 | 断江刀法, 薄冰刀法 | 朔风刀法, 退潮刀法, 孤注刀法 |
+| 拳脚 | 撼岳拳, 抱石手 | 踏浪腿, 问脉手, 扶醉拳 |
+| 长兵器 | 破阵枪法, 铁闩枪法 | 扫叶棍法, 坠星枪法, 立旗枪法 |
+| 短兵器 | 藏锋匕法, 留影匕法 | 听松扇法, 并蒂刺, 系舟钩 |
+| 暗器 | | 流萤飞刀, 牵丝针, 归雁弓, 落子手, 夜雾砂 |
 
-### 刀
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 断江刀法 | Charged, heavy single cuts | 横舟 · 截流 · 逆水 · 劈浪 | 一刀断江 |
-| 朔风刀法 | Advancing, spinning, relentless | 朔风起 · 卷蓬 · 折草 · 飞沙 | 万里雪 |
-
-### 拳脚
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 撼岳拳 | Close, heavy, breaks posture | 开山门 · 撞钟 · 崩石 · 连岳 | 山河倾 |
-| 踏浪腿 | Kicks, launches and air combat | 点水 · 逐波 · 回澜 · 千层浪 | 踏浪登天 |
-
-### 长兵器
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 破阵枪法 (枪) | Long thrusts that pierce a line | 出阵 · 挑旗 · 拒马 · 连营 | 破阵 |
-| 扫叶棍法 (棍) | Sweeps that control space | 扫阶 · 拨叶 · 旋风 · 落木 | 满山秋 |
-
-### 短兵器
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 藏锋匕法 (匕首) | Slip behind, bleed, finish | 露刃 · 贴影 · 错身 · 连环 | 藏锋 |
-| 听松扇法 (铁扇) | Deflects and interrupts with 点穴 | 开扇 · 拂尘 · 点穴 · 合扇 | 松涛 |
-
-### 暗器
-
-| Style | How it plays | Forms 1–4 | 绝招 |
-| --- | --- | --- | --- |
-| 流萤飞刀 | Blades that return and hit again | 一萤 · 双萤 · 逐光 · 回萤 | 满天流萤 |
-| 牵丝针 | Needles and threads that bind enemies | 穿线 · 引丝 · 缠结 · 收线 | 千丝 |
-
-**Build order:** 听雨剑法 and 撼岳拳 first, then 裁云剑法 to prove that two sword styles feel different. Next comes one style for each remaining family, then the rest.
+The names are newly written and avoid the 金庸 techniques I know of. Search each one before any public release. The seventeen new styles use animations of the older ones; own animations can follow.
 
 ## Ink-wash look and effects
 
@@ -608,21 +623,21 @@ Precise jumping is hard to judge from a fixed angle, so the game should help wit
 
 ## Schools
 
-Each school teaches one 内功 and two or three styles. You can join several schools, but never two rivals at the same time.
+Each school stands for one weapon. It teaches one 内功 and two styles. A hero joins one school at the start and stays; the arts of the others come later through the story.
 
-| School | Character | 内功 | Styles | Rival |
+| School | Character | Weapon | 内功 | Styles |
 | --- | --- | --- | --- | --- |
-| 青檐阁 | Elegant scholars | 流岚诀 | 听雨剑法, 裁云剑法, 听松扇法 | 无灯巷 |
-| 无灯巷 | Night-time informants | 归墟诀 | 孤灯剑法, 藏锋匕法, 流萤飞刀 | 青檐阁 |
-| 北朔营 | Former frontier soldiers | 赤曜诀 | 朔风刀法, 破阵枪法 | 寒汀宫 |
-| 寒汀宫 | Reclusive river sect | 寒潭心法 | 断江刀法, 踏浪腿, 牵丝针 | 北朔营 |
-| 镇岳门 | Mountain monks and labourers | 磐岳功 | 撼岳拳, 扫叶棍法 | None |
+| 青檐阁 | Elegant scholars | 剑 | 流岚诀 | 听雨剑法, 裁云剑法 |
+| 寒汀宫 | Reclusive river sect | 刀 | 寒潭心法 | 断江刀法, 薄冰刀法 |
+| 镇岳门 | Mountain monks and labourers | 拳脚 | 磐岳功 | 撼岳拳, 抱石手 |
+| 北朔营 | Former frontier soldiers | 长兵器 | 赤曜诀 | 破阵枪法, 铁闩枪法 |
+| 无灯巷 | Night-time informants | 短兵器 | 归墟诀 | 藏锋匕法, 留影匕法 |
 
-- **拜师:** joining gives cheaper training and the school’s trial dungeon. The game names the rival that will close before you confirm.
+- **拜师:** joining gives the first style and the 内功, cheaper training and the school's trial. It cannot be taken back.
 - **贡献:** dungeon goals earn standing, which pays for styles, lessons and breakthroughs.
-- **Leaving:** you keep what you learned but lose your standing and access to the trial. You can then join the rival.
-- **偷学:** 秘籍 pages found in dungeons teach a rival’s forms without joining, but mastery grows more slowly.
-- **Co-op:** friends from rival schools can still play together.
+- **Arts of other schools:** 秘籍 pages found on journeys teach them, without joining. Later the story decides who shows them to whom.
+- **Heroes from older saves** keep every art they know and every school they joined.
+- **Co-op:** friends from all schools play together.
 
 ## Progression
 
@@ -648,7 +663,7 @@ A level gives two points, so a hero of level 30 has spent 58. One attribute take
 | Attribute | Each point gives | At 40 points |
 | --- | --- | --- |
 | **力道** Force | 外功 of heavy weapons +1%, posture damage +0.8% | +40%, +32% |
-| **身法** Agility | 外功 of light weapons +1%, perfect dash window +0.75 ms, attack speed +0.15%, 轻功 cost −0.75% | +40%, 180 → 210 ms, +6%, −30% |
+| **身法** Agility | 外功 of light weapons +1%, perfect dash window +0.75 ms, attack speed +0.2%, 轻功 cost −0.7% | +40%, 180 → 210 ms, +8%, −28% |
 | **根骨** Constitution | Health +1.5%, own posture +1%, damage taken −0.3% | +60%, +40%, −12% |
 | **内息** Breath | 内劲 +1%, most 真气 +1, 真气 recovery +1% | +40%, 100 → 140, +40% |
 | **悟性** Insight | Waits of 强 and 绝 −0.4%, damage of 绝 +0.8% | −16%, +32% |
@@ -657,7 +672,7 @@ A level by itself gives damage +1% and health +2%, in place of +2%, +3.5% and �
 
 **Rules**
 
-- **No luck in avoidance.** No attribute, 内功 or equipment gives a chance to dodge. 身法 makes the perfect dash easier, and the player still has to do it. For the same reason there are no random critical hits: 破, the answer and the finisher are the critical hits of this game.
+- **No luck in avoidance.** No attribute, 内功 or equipment gives a chance to dodge. 身法 makes the perfect dash easier, and the player still has to do it. 破, the answer and the finisher are the critical hits everybody has. 会心 exists only through 见隙诀 and 饮锋诀, and its rate is kept exactly, without lucky or unlucky rows.
 - **真气 stays only for 轻功.** 内息 lets a hero leap further and more often, and strengthens 内劲; no attack costs 真气.
 - **Shares add up, they do not multiply.** Level, attributes and equipment go into the same sum (`Build.extra`), so no lucky combination runs away.
 - **Limits for the whole hero,** whatever the source: perfect dash window 215 ms (an ordinary dash protects for 230 ms, and must stay different from a perfect one), waits −35%, attack speed +20%, damage taken −40%, 轻功 cost −50%.
@@ -722,6 +737,11 @@ They stand under `ways` in the file of each style, as changes to moves that exis
 | 磐岳功 | 地裂: the wave runs further | 不动: the shield lasts longer |
 | 流岚诀 | 追影: the image strikes harder | 乘风: hits after a leap leave an image too |
 | 归墟诀 | 吞海: pulls from further away | 反噬: harm taken is stored faster |
+| 养息诀 | 养身: breaths return more health | 养气: more 真气 and shorter waits |
+| 见隙诀 | 一线: rare and far stronger | 连隙: often and a little weaker |
+| 回镜功 | 明鉴: far more harm strikes back | 静水: the mirror stays longer and answers harder |
+| 沉疴诀 | 缠绵: lasts longer, weakens more | 骤发: strikes harder when called out |
+| 饮锋诀 | 长锋: the edge stays longer | 嗜血: blows return more health |
 
 Every learned 内功 keeps its passive, now a third of it at each 突破. Trying another 内功 is then never wasted.
 
@@ -740,7 +760,7 @@ Every learned 内功 keeps its passive, now a third of it at each 突破. Trying
 | --- | --- |
 | Level 4 | A 秘籍 page, the teacher for 贡献, or a trial won |
 | Level 7 | The same, but two pages |
-| Level 10 | A duel with the school's master, using this art. Without a school (偷学): four pages |
+| Level 10 | A duel with the school's master, using this art. An art without a teacher: its third deed, or four pages |
 
 **How it is shown:** one chart for each art, 经脉图: ten points along a line through a painted figure, the three 突破 as large points where the line forks. A filled point is reached, a red one waits for a 突破. Touching a point tells what it brings, with a button that shows the move.
 
@@ -843,7 +863,7 @@ Built as a framework, with fourteen samples. A room can offer three 顿悟; one 
 
 ## World
 
-Built as a framework. The areas, people and tasks in it are placeholders; the real world is still to be designed.
+Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md). Three fresher worlds, found by mutation, stand beside it in [docs/research-world.md](docs/research-world.md).
 
 - `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
 - People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
@@ -880,7 +900,7 @@ Still open: day and night, more boards and recipes once the world is planned, an
 
 ## Story
 
-Story waits until the battle engine, schools and dungeons are fun. One idea to return to: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
+The draft of the world and its story, built on reflections in still water, is in [docs/world-design.md](docs/world-design.md) and is not decided yet. It grew out of an earlier idea: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
 
 ## Co-op for up to 4
 

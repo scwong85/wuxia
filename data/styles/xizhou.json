@@ -1,0 +1,583 @@
+{
+	"id": "xizhou",
+	"name": "系舟钩",
+	"english": "Mooring Hook",
+	"about": "Hooks an enemy from afar. The light ones come to you, you go to the heavy ones, and the rope makes the next blows harder.",
+	"might": 1,
+	"family": "short",
+	"school": "",
+	"outer": 0.6,
+	"stance": "dagger_idle",
+	"weapon": { "model": "Hook", "tip": 0.5 },
+	"brush": { "split": 0.3, "wash": 0.25, "bump": 0 },
+	"sign": {
+		"rule": "hook",
+		"name": "系",
+		"english": "The Rope",
+		"about": "强 ties an enemy to you. The next four blows at it are stronger.",
+		"deed": { "text": "Bring down %d enemies on the rope.", "needs": [10, 40, 110] },
+		"lasts": 4,
+		"gain": 0.3,
+		"mends": 0,
+		"next": 0
+	},
+	"accord": {
+		"inner": "yinfeng",
+		"name": "渡血",
+		"english": "Ferry of Blood",
+		"about": "A kill on the rope readies 强, returns health and drags everybody near to you.",
+		"gain": 0.42,
+		"mends": 0.02,
+		"next": 0.2
+	},
+	"chain": ["xizhou.light1", "xizhou.light2", "xizhou.light3"],
+	"counter": "xizhou.counter",
+	"finisher": "xizhou.finisher",
+	"moves": {
+		"xizhou.light1": {
+			"name": "抛绳",
+			"clip": "dagger_slash",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 360,
+			"hitWindowsMs": [[55, 105]],
+			"dodgeFromMs": 115,
+			"cancelFromMs": 160,
+			"shape": { "type": "arc", "radius": 2.16, "degrees": 160 },
+			"damage": 0.65,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.25,
+			"dash": { "metres": 0.6, "fromMs": 20, "toMs": 90 },
+			"strokes": [{ "ms": [48, 115], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.32 }]
+		},
+		"xizhou.light2": {
+			"name": "收缆",
+			"clip": "dagger_cross",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[55, 110], [170, 228]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 300,
+			"shape": { "type": "arc", "radius": 2.16, "degrees": 170 },
+			"damage": 0.62,
+			"posture": 8,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 200 },
+			"strokes": [
+				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
+				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
+			],
+			"final": { "damage": 1, "posture": 14, "knockback": 1.2, "heavy": true }
+		},
+		"xizhou.light3": {
+			"name": "横桨",
+			"clip": "wind_turn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[75, 150], [170, 280]],
+			"dodgeFromMs": 290,
+			"cancelFromMs": 360,
+			"shape": { "type": "circle", "radius": 1.95, "ahead": 0.2 },
+			"damage": 1.1,
+			"posture": 15,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 1.4, "fromMs": 20, "toMs": 260 },
+			"strokes": [{ "ms": [60, 285], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
+			"final": { "damage": 1, "posture": 16, "knockback": 2, "heavy": true }
+		},
+		"xizhou.1": {
+			"name": "系舟",
+			"clip": "needle_draw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[95, 130]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 250,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 9,
+				"speed": 26,
+				"radius": 0.6,
+				"model": "Hook"
+			},
+			"damage": 1.3,
+			"posture": 18,
+			"qi": 10,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hold": { "by": "thread", "ms": 650 },
+			"hint": "A hook on a rope. Light enemies fly to you, you fly to heavy ones.",
+			"pull": 5
+		},
+		"xizhou.2": {
+			"name": "拖网",
+			"clip": "wind_reap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 320,
+			"shape": { "type": "arc", "radius": 3.15, "degrees": 220 },
+			"damage": 1.3,
+			"posture": 26,
+			"qi": 14,
+			"knockback": 0.8,
+			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 170 },
+			"strokes": [{ "ms": [92, 220], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
+			"heavy": true
+		},
+		"xizhou.3": {
+			"name": "荡索",
+			"clip": "needle_draw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[95, 130]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 250,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 9,
+				"speed": 28,
+				"radius": 0.6,
+				"model": "Hook"
+			},
+			"damage": 1.6,
+			"posture": 14,
+			"qi": 10,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"pull": 3
+		},
+		"xizhou.4": {
+			"name": "旋锚",
+			"clip": "wind_turn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 620,
+			"hitWindowsMs": [[75, 150], [170, 280]],
+			"dodgeFromMs": 290,
+			"cancelFromMs": 360,
+			"shape": { "type": "circle", "radius": 2.99, "ahead": 0.2 },
+			"damage": 1,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 1.4, "fromMs": 20, "toMs": 260 },
+			"strokes": [{ "ms": [60, 285], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
+			"final": { "damage": 1, "posture": 16, "knockback": 2, "heavy": true }
+		},
+		"xizhou.light4": {
+			"name": "下锚",
+			"clip": "dagger_stab",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 170,
+			"shape": { "type": "capsule", "length": 2, "radius": 0.6 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
+			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
+			"heavy": true
+		},
+		"xizhou.counter": {
+			"name": "缠腕",
+			"clip": "dagger_stab",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 170,
+			"shape": { "type": "capsule", "length": 2, "radius": 0.6 },
+			"damage": 1.55,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
+			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
+			"heavy": true,
+			"hold": { "by": "thread", "ms": 800 }
+		},
+		"xizhou.counter2": {
+			"name": "缠腕",
+			"clip": "dagger_stab",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 170,
+			"shape": { "type": "capsule", "length": 2.24, "radius": 0.67 },
+			"damage": 1.89,
+			"posture": 32.4,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
+			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
+			"heavy": true,
+			"hold": { "by": "thread", "ms": 800 },
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"xizhou.finisher": {
+			"name": "沉锚",
+			"clip": "dagger_rush",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 780,
+			"hitWindowsMs": [[75, 175]],
+			"dodgeFromMs": 400,
+			"cancelFromMs": 500,
+			"shape": { "type": "capsule", "length": 2.4, "radius": 0.7 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 3, "fromMs": 65, "toMs": 170 },
+			"strokes": [
+				{
+					"ms": [70, 185],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 1,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"through": true,
+			"turnMs": 230,
+			"hitStopMs": 200,
+			"finisher": true,
+			"shock": 0.9
+		},
+		"xizhou.5": {
+			"name": "铁索连舟",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1560,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060]],
+			"dodgeFromMs": 1120,
+			"cancelFromMs": 1240,
+			"shape": { "type": "circle", "radius": 6.4, "ahead": 0 },
+			"damage": 1.05,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.4,
+					"life": 1.2,
+					"reach": 5
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.4,
+					"life": 1.2,
+					"reach": 5
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.4,
+					"life": 1,
+					"reach": 4
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.4,
+					"life": 1,
+					"reach": 4
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 3,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 }
+		},
+		"xizhou.5b": {
+			"name": "铁索连舟",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1560,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060]],
+			"dodgeFromMs": 1120,
+			"cancelFromMs": 1240,
+			"shape": { "type": "circle", "radius": 8, "ahead": 0 },
+			"damage": 1.16,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.61,
+					"life": 1.2,
+					"reach": 5.6
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.61,
+					"life": 1.2,
+					"reach": 5.6
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.61,
+					"life": 1,
+					"reach": 4.6
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.61,
+					"life": 1,
+					"reach": 4.6
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 3,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 },
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"xizhou.great": {
+			"name": "百舸争流",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1830,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060], [1145, 1195], [1280, 1330]],
+			"dodgeFromMs": 1390,
+			"cancelFromMs": 1510,
+			"shape": { "type": "circle", "radius": 8.96, "ahead": 0 },
+			"damage": 0.93,
+			"posture": 9.92,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.74,
+					"life": 1.2,
+					"reach": 5.96
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.74,
+					"life": 1.2,
+					"reach": 5.96
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.74,
+					"life": 1,
+					"reach": 4.96
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.74,
+					"life": 1,
+					"reach": 4.96
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 3,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"xizhou.great2": {
+			"name": "百舸争流",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1935,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060], [1135, 1185], [1260, 1310], [1385, 1435]],
+			"dodgeFromMs": 1495,
+			"cancelFromMs": 1615,
+			"shape": { "type": "circle", "radius": 10.24, "ahead": 0 },
+			"damage": 1.02,
+			"posture": 10.28,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 6.44
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 6.44
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.9,
+					"life": 1,
+					"reach": 5.44
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.9,
+					"life": 1,
+					"reach": 5.44
+				}
+			],
+			"steady": true,
+			"hold": { "by": "thread", "ms": 1100 },
+			"pull": 3,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
+			"glyph": "舟",
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["xizhou.light1", "xizhou.light2", "xizhou.light3"] },
+			{
+				"tier": 2,
+				"moves": ["xizhou.light1", "xizhou.light2", "xizhou.light3", "xizhou.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["xizhou.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["xizhou.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["xizhou.1", "xizhou.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["xizhou.1", "xizhou.2", "xizhou.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["xizhou.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["xizhou.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "xizhou.5" },
+				{ "tier": 1, "move": "xizhou.5b" },
+				{ "tier": 2, "move": "xizhou.great" },
+				{ "tier": 3, "move": "xizhou.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "收帆",
+				"english": "Take in the Sail",
+				"about": "强 passes on to those beside the target.",
+				"part": "strong",
+				"splash": { "radius": 2.6, "share": 0.4 }
+			},
+			{
+				"name": "倒刺",
+				"english": "Barbs",
+				"about": "强 leaves a wound that bleeds.",
+				"part": "strong",
+				"bleed": 1.1
+			}
+		],
+		[
+			{
+				"name": "短缆",
+				"english": "Short Rope",
+				"about": "Blows of 攻 break more posture.",
+				"part": "basic",
+				"posture": 1.45,
+				"damage": 1.1
+			},
+			{
+				"name": "长缆",
+				"english": "Long Rope",
+				"about": "Blows of 攻 reach further.",
+				"part": "basic",
+				"reach": 1.3,
+				"damage": 1.05
+			}
+		],
+		[
+			{
+				"name": "孤舟",
+				"english": "Lone Boat",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "风涛",
+				"english": "Wind and Waves",
+				"about": "After 绝 the chains go on dragging enemies in.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.24, "follows": true },
+				"pull": 0.7
+			}
+		]
+	]
+}

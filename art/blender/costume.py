@@ -324,6 +324,45 @@ def knife(shape):
     blade(shape, [(0.02, 0.012, 0.007, 0), (0.10, 0.022, 0.006, 0), (0.24, 0.002, 0.002, 0)], STEEL, line=1.0)
 
 
+def thorn(shape):
+    """峨眉刺: a rod with a point at either end and a ring for the finger."""
+    blade(shape, [(-0.24, 0.002, 0.002, 0), (-0.14, 0.013, 0.011, 0), (0.12, 0.013, 0.011, 0), (0.24, 0.016, 0.012, 0), (0.42, 0.002, 0.002, 0)], STEEL)
+    shape.tube([((0, d, 0), r, r) for d, r in ((-0.03, 0.016), (0.0, 0.026), (0.03, 0.016))], 6, WEAPON, RUST, 1.0, 0.7, axis="y")
+
+
+def hook(shape):
+    """钩: a short iron shaft that bends back on itself, and a rope at its end."""
+    rod(shape, -0.12, 0.10, 0.015, INK, 6)
+    blade(shape, [(0.08, 0.045, 0.018, 0), (0.105, 0.045, 0.018, 0)], GOLD)
+    rows = []
+    for x, y, w in ((0, 0.10, 0.013), (0, 0.36, 0.013), (0.02, 0.45, 0.016), (0.075, 0.50, 0.019), (0.135, 0.46, 0.018), (0.155, 0.38, 0.012), (0.15, 0.31, 0.002)):
+        out = 0.0 if y <= 0.36 and x == 0 else math.atan2(0.42 - y, x - 0.075)
+        a, b = (1, 0) if x == 0 else (-math.cos(out), math.sin(out))
+        rows.append([shape.add((x + a * w * u, y + b * w * u, 0.008 * v), WEAPON, STEEL, 0.0, 0.8) for u, v in ((1, 0), (0, 1), (-1, 0), (0, -1))])
+    shape.loft(rows)
+    shape.tube([((0.02 * i % 0.03, -0.12 - 0.05 * i, -0.03 * i), 0.007, 0.007) for i in range(5)], 5, WEAPON, OCHRE, 0.0, 0.5, axis="y")
+
+
+def banner(shape):
+    """旗: a pole with a long cloth on one side."""
+    rod(shape, -0.62, 1.42, 0.018, UMBER)
+    blade(shape, [(1.40, 0.016, 0.012, 0), (1.46, 0.034, 0.012, 0), (1.62, 0.002, 0.002, 0)], STEEL)
+    rows = []
+    for i in range(6):
+        x = 0.012 + 0.088 * i
+        z = 0.035 * math.sin(i * 1.25)
+        low = 0.50 + (0.07 * i if i % 2 else 0.045 * i)
+        rows.append([shape.add((x, y, z + d), WEAPON, tone, acc, 0.7) for y, d, tone, acc in
+                     ((1.36, 0.004, RUST, 1.0), (1.29, 0.004, GOLD, 0.0), (1.25, 0.004, RUST, 1.0), (low, 0.004, RUST, 1.0), (low, -0.004, RUST, 1.0), (1.36, -0.004, RUST, 1.0))])
+    shape.loft(rows)
+
+
+def purse(shape):
+    """A pouch of powder in the palm."""
+    shape.tube([((0, d, 0), r, r * 0.9) for d, r in ((-0.03, 0.02), (0.0, 0.055), (0.06, 0.068), (0.12, 0.040), (0.145, 0.022), (0.17, 0.040))], 8, WEAPON, MAUVE, axis="y")
+    shape.tube([((0, d, 0), r, r) for d, r in ((0.135, 0.028), (0.155, 0.028))], 8, WEAPON, GOLD, axis="y")
+
+
 def stone(shape):
     """Whatever lay on the ground."""
     shape.tube([((0, 0, z), r, r * 0.8) for z, r in ((-0.09, 0.03), (-0.05, 0.08), (0.02, 0.10), (0.08, 0.06), (0.10, 0.02))], 7, {}, rgb("#8c8f8a"))

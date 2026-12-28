@@ -236,7 +236,6 @@ func test_the_masters_wait_at_home() -> void:
 	assert_eq(game.teacher_near(), "zhenyue")
 	game.ledger.open("schools")
 	game.ledger.school._ask_to_join("zhenyue")
-	game.ledger.school._ask_to_leave("qingyan")
 	game.ledger.close()
 
 

@@ -1,0 +1,137 @@
+{
+	"id": "foe_axe",
+	"name": "开山斧",
+	"english": "Mountain Axe",
+	"about": "",
+	"family": "sabre",
+	"school": "",
+	"stance": "axe_idle",
+	"brush": { "split": 0.4, "wash": 0.2, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Axe", "tip": 1.1 },
+	"moves": {
+		"foe_axe.chop": {
+			"name": "劈",
+			"clip": "sabre_chop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1300,
+			"hitWindowsMs": [[690, 765]],
+			"dodgeFromMs": 936,
+			"cancelFromMs": 1118,
+			"shape": { "type": "arc", "radius": 3.1, "degrees": 120 },
+			"damage": 1.4,
+			"posture": 32,
+			"qi": 0,
+			"knockback": 1.8,
+			"dash": { "metres": 1.6, "fromMs": 520, "toMs": 740 },
+			"strokes": [
+				{
+					"ms": [675, 780],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.6,
+					"reach": 0.2
+				}
+			],
+			"wait": [100, 660],
+			"trackMs": 538
+		},
+		"foe_axe.side": {
+			"name": "斩",
+			"clip": "sabre_side",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1280,
+			"hitWindowsMs": [[670, 745]],
+			"dodgeFromMs": 922,
+			"cancelFromMs": 1101,
+			"shape": { "type": "arc", "radius": 3.2, "degrees": 170 },
+			"damage": 1.25,
+			"posture": 28,
+			"qi": 0,
+			"knockback": 2.2,
+			"dash": { "metres": 1, "fromMs": 520, "toMs": 720 },
+			"strokes": [
+				{
+					"ms": [650, 760],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.6,
+					"reach": 0.2
+				}
+			],
+			"wait": [88, 635],
+			"trackMs": 523
+		},
+		"foe_axe.whirl": {
+			"name": "旋斧",
+			"clip": "axe_whirl",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2100,
+			"hitWindowsMs": [[570, 860], [880, 1170]],
+			"dodgeFromMs": 1900,
+			"cancelFromMs": 2050,
+			"shape": { "type": "circle", "radius": 3, "ahead": 0 },
+			"damage": 1.2,
+			"posture": 28,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 3, "fromMs": 560, "toMs": 1180 },
+			"strokes": [
+				{
+					"ms": [560, 870],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.6,
+					"reach": 0.2
+				},
+				{
+					"ms": [880, 1180],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.4,
+					"life": 0.6,
+					"reach": 0.2
+				}
+			],
+			"unparryable": true,
+			"steady": true,
+			"trackMs": 520
+		},
+		"foe_axe.split": {
+			"name": "开山",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1900,
+			"hitWindowsMs": [[1205, 1290]],
+			"dodgeFromMs": 1368,
+			"cancelFromMs": 1634,
+			"shape": { "type": "circle", "radius": 2.4, "ahead": 1.2 },
+			"damage": 2.1,
+			"posture": 48,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 5, "fromMs": 960, "toMs": 1210 },
+			"strokes": [
+				{
+					"ms": [1180, 1275],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.9,
+					"life": 1,
+					"reach": 0.2
+				}
+			],
+			"wait": [88, 940],
+			"heavy": true,
+			"shock": 2.6,
+			"trackMs": 1020
+		}
+	}
+}

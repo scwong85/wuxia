@@ -142,7 +142,10 @@ func test_the_main_menu_does_not_bring_them_back() -> void:
 func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 	var hero: HeroRecord = game.record
 	var seen: int = 0
-	for left: int in [4, 1, 0]:
+	var all_bands: int = 0
+	for where: String in ["valley", "mountain", "grove"]:
+		all_bands += (World.area(where)["bands"] as Array).size()
+	for left: int in [all_bands, 1, 0]:
 		assert_eq(World.bands_left("any", hero), left)
 		for i: int in 60:
 			hero.paid = i
@@ -152,9 +155,11 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 				if one["kind"] == "roamers":
 					seen += 1
 					assert_lte(Bounties.needed(one), left)
-		if left == 4:
+		if left == all_bands:
 			for where: String in ["valley", "mountain", "grove"]:
-				World.beat(where, 0, hero)
+				for i: int in (World.area(where)["bands"] as Array).size():
+					if where != "grove" or i != 1:
+						World.beat(where, i, hero)
 		elif left == 1:
 			World.beat("grove", 1, hero)
 	assert_gt(seen, 0)

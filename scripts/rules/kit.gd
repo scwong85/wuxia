@@ -53,6 +53,9 @@ static func _last(entries: Array, tier: int) -> Dictionary:
 static func part(style: Dictionary, id: String) -> String:
 	if not style.has("arts"):
 		return ""
+	for button: String in style["arts"].get("more", {}):  # moves that only the signature of the style brings
+		if id in style["arts"]["more"][button]:
+			return button
 	for one: Dictionary in style["arts"]["chain"]:
 		if id in one["moves"]:
 			return "basic"

@@ -10,7 +10,7 @@
 		"name": "环环相扣",
 		"english": "Unbroken Chain",
 		"part": "basic",
-		"about": "Two more touches follow every 攻.",
+		"about": "One more touch follows every 攻.",
 		"again": { "count": 1, "share": 0.4 },
 		"needs": "chain"
 	},

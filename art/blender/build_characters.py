@@ -12,6 +12,7 @@ from mathutils import Matrix
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import costume as c  # noqa: E402
+import foes  # noqa: E402
 import forms  # noqa: E402
 import heads  # noqa: E402
 import heroes  # noqa: E402
@@ -246,6 +247,7 @@ HEADS = {
     "Assassin": ("w3", "Round", c.SKIN, c.INK, "", "", True),
     "Keeper": ("old", "Drooping", c.SKIN, c.PAPER, "open", "long", False),
     "Abbot": ("old", "Hooded", c.TAN, c.PAPER, "", "long", False),
+    **foes.HEADS,
 }
 
 
@@ -262,12 +264,14 @@ PEOPLE = {
     "Assassin": (1700, dressed(c.DARK, c.INK, boots=c.INK), 0.68, assassin, None),
     "Keeper": (2100, dressed(c.DARK, c.INK), 0.42, lamp_keeper, None),
     "Abbot": (2100, dressed(c.RUST, c.UMBER, c.TAN), 0.40, abbot, None),
+    **foes.people(dressed),
 }
 
 
 # Held in the right hand. The game picks one by the style's "weapon".
 WEAPONS = {"Sword": c.sword, "Sabre": c.great_sabre, "Dao": c.sabre, "Spear": c.spear, "Staff": c.staff, "Dagger": c.dagger, "Fan": c.fan, "Knife": c.knife,
-           "Needle": c.needle, "Bow": c.bow, "Arrow": c.arrow, "Stone": c.stone}
+           "Needle": c.needle, "Bow": c.bow, "Arrow": c.arrow, "Stone": c.stone,
+           "Thorn": c.thorn, "Hook": c.hook, "Banner": c.banner, "Purse": c.purse, **foes.WEAPONS}
 
 
 def main():
@@ -277,6 +281,7 @@ def main():
     r.finish_skeleton(rig)
     r.keep_actions(CLIPS)
     forms.build(rig, clip["Sword_Idle"], clip["Idle_Loop"])
+    foes.clips(rig, r.pose_at(rig, clip["Sword_Idle"], 0))
     for old, new in CLIPS.items():
         clip[old].name = new
 

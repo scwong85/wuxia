@@ -1,0 +1,86 @@
+{
+	"id": "foe_gourd",
+	"name": "药葫芦",
+	"english": "Gourd",
+	"about": "",
+	"family": "hidden",
+	"school": "",
+	"stance": "gourd_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Flask", "tip": 0.2 },
+	"moves": {
+		"foe_gourd.pour": {
+			"name": "回春",
+			"clip": "gourd_pour",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1700,
+			"hitWindowsMs": [[1000, 1060]],
+			"dodgeFromMs": 1224,
+			"cancelFromMs": 1462,
+			"shape": { "type": "circle", "radius": 0.1, "ahead": -40 },
+			"damage": 0,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 900
+		},
+		"foe_gourd.toss": {
+			"name": "掷葫",
+			"clip": "gourd_toss",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1350,
+			"hitWindowsMs": [[745, 775]],
+			"dodgeFromMs": 972,
+			"cancelFromMs": 1161,
+			"shape": {
+				"type": "throw",
+				"count": 1,
+				"spread": 0,
+				"range": 10,
+				"speed": 12,
+				"radius": 0.5,
+				"model": "Flask"
+			},
+			"damage": 0.35,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 660
+		},
+		"foe_gourd.dust": {
+			"name": "撒毒",
+			"clip": "needle_bind",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1200,
+			"hitWindowsMs": [[505, 600]],
+			"dodgeFromMs": 864,
+			"cancelFromMs": 1032,
+			"shape": { "type": "arc", "radius": 2.4, "degrees": 110 },
+			"damage": 0.25,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": -0.8, "fromMs": 60, "toMs": 460 },
+			"strokes": [
+				{
+					"ms": [495, 600],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1,
+					"life": 0.8,
+					"reach": 0.6
+				}
+			],
+			"wait": [105, 440],
+			"trackMs": 394
+		}
+	}
+}

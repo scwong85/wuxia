@@ -1,0 +1,634 @@
+{
+	"id": "bingdi",
+	"name": "并蒂刺",
+	"english": "Twin Stems",
+	"about": "Two blades, every blow twice. Press in time and the pace grows.",
+	"might": 1,
+	"family": "short",
+	"school": "",
+	"stance": "dagger_idle",
+	"weapon": { "model": "Thorn", "tip": 0.42, "left": true },
+	"brush": { "split": 0.5, "wash": 0.1, "bump": 0 },
+	"sign": {
+		"rule": "beat",
+		"name": "拍",
+		"english": "The Beat",
+		"about": "Press 攻 just as the last blow ends and the pace grows, up to six. Holding the button keeps a slow beat.",
+		"deed": { "text": "Reach the full beat %d times.", "needs": [15, 60, 150] },
+		"pace": 0.035,
+		"gain": 0.03
+	},
+	"accord": {
+		"inner": "jianxi",
+		"name": "同心",
+		"english": "One Heart",
+		"about": "From the fourth beat on, every fifth blow is 会心 for certain.",
+		"gain": 0.04
+	},
+	"chain": ["bingdi.light1", "bingdi.light2", "bingdi.light3"],
+	"counter": "bingdi.counter",
+	"finisher": "bingdi.finisher",
+	"moves": {
+		"bingdi.light1": {
+			"name": "并蒂",
+			"clip": "dagger_cross",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[55, 110], [170, 228]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 300,
+			"shape": { "type": "arc", "radius": 1.8, "degrees": 170 },
+			"damage": 0.5,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 200 },
+			"strokes": [
+				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
+				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
+			],
+			"final": { "damage": 1, "posture": 14, "knockback": 1.2, "heavy": true }
+		},
+		"bingdi.light2": {
+			"name": "交枝",
+			"clip": "fan_shut",
+			"clipFromMs": 0,
+			"clipSpeed": 2,
+			"lengthMs": 470,
+			"hitWindowsMs": [[68, 100], [173, 205]],
+			"dodgeFromMs": 205,
+			"cancelFromMs": 265,
+			"shape": { "type": "arc", "radius": 1.9, "degrees": 160 },
+			"damage": 0.5,
+			"posture": 6,
+			"qi": 20,
+			"knockback": 0.2,
+			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 150 },
+			"strokes": [
+				{
+					"ms": [62, 97],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.5,
+					"life": 0.5,
+					"reach": 0.3
+				},
+				{ "ms": [162, 205], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.7 }
+			]
+		},
+		"bingdi.light3": {
+			"name": "同根",
+			"clip": "dagger_cross",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[55, 110], [170, 228]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 300,
+			"shape": { "type": "arc", "radius": 1.8, "degrees": 170 },
+			"damage": 0.6,
+			"posture": 8,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 200 },
+			"strokes": [
+				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
+				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
+			],
+			"final": { "damage": 0.8, "posture": 10 }
+		},
+		"bingdi.1": {
+			"name": "缠枝",
+			"clip": "dagger_flurry",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 960,
+			"hitWindowsMs": [
+				[58, 86],
+				[124, 152],
+				[190, 218],
+				[256, 284],
+				[322, 350],
+				[388, 416],
+				[454, 482],
+				[585, 630]
+			],
+			"dodgeFromMs": 650,
+			"cancelFromMs": 730,
+			"shape": { "type": "capsule", "length": 1.8, "radius": 0.55 },
+			"damage": 0.45,
+			"posture": 5,
+			"qi": 20,
+			"knockback": 0.1,
+			"dash": { "metres": 1.6, "fromMs": 40, "toMs": 610 },
+			"strokes": [
+				{ "ms": [50, 88], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [116, 154], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [182, 220], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [248, 286], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [314, 352], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [380, 418], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [446, 484], "kind": "thrust", "from": "weapon", "width": 0.22, "life": 0.3 },
+				{ "ms": [566, 632], "kind": "thrust", "from": "weapon", "width": 0.5, "life": 0.5 }
+			],
+			"final": { "damage": 1.5, "posture": 18, "knockback": 1.6, "heavy": true },
+			"hint": "Eight quick stabs with both hands."
+		},
+		"bingdi.2": {
+			"name": "分花",
+			"clip": "dagger_spin",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[70, 150], [160, 250]],
+			"dodgeFromMs": 260,
+			"cancelFromMs": 320,
+			"shape": { "type": "circle", "radius": 2.1, "ahead": 0 },
+			"damage": 0.85,
+			"posture": 9,
+			"qi": 14,
+			"knockback": 0.5,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 240 },
+			"strokes": [{ "ms": [55, 255], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }],
+			"safeMs": [0, 220]
+		},
+		"bingdi.3": {
+			"name": "折枝",
+			"clip": "dagger_rush",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[210, 280]],
+			"dodgeFromMs": 300,
+			"cancelFromMs": 360,
+			"shape": { "type": "capsule", "length": 2, "radius": 0.7 },
+			"damage": 1.7,
+			"posture": 18,
+			"qi": 14,
+			"knockback": 0.3,
+			"dash": { "metres": 3.4, "fromMs": 65, "toMs": 170 },
+			"strokes": [
+				{ "ms": [75, 175], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.5 },
+				{ "ms": [205, 285], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }
+			],
+			"through": true,
+			"turnMs": 190,
+			"safeMs": [50, 190],
+			"heavy": true
+		},
+		"bingdi.4": {
+			"name": "落花",
+			"clip": "dagger_cross",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[55, 110], [170, 228]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 290,
+			"shape": { "type": "arc", "radius": 2, "degrees": 170 },
+			"damage": 1.1,
+			"posture": 10,
+			"qi": 10,
+			"knockback": 0.3,
+			"dash": { "metres": 1.4, "fromMs": 20, "toMs": 200 },
+			"strokes": [
+				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.65, "life": 0.4 },
+				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.75, "life": 0.5 }
+			],
+			"bleed": 1.6
+		},
+		"bingdi.light4": {
+			"name": "双开",
+			"clip": "dagger_cross",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[55, 110], [170, 228]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 290,
+			"shape": { "type": "arc", "radius": 2, "degrees": 170 },
+			"damage": 0.65,
+			"posture": 9,
+			"qi": 10,
+			"knockback": 0.3,
+			"dash": { "metres": 1.4, "fromMs": 20, "toMs": 200 },
+			"strokes": [
+				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.65, "life": 0.4 },
+				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.75, "life": 0.5 }
+			]
+		},
+		"bingdi.counter": {
+			"name": "剪",
+			"clip": "dagger_stab",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 170,
+			"shape": { "type": "capsule", "length": 2, "radius": 0.6 },
+			"damage": 1.55,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
+			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
+			"heavy": true
+		},
+		"bingdi.counter2": {
+			"name": "剪",
+			"clip": "dagger_stab",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[40, 100]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 170,
+			"shape": { "type": "capsule", "length": 2.24, "radius": 0.67 },
+			"damage": 1.89,
+			"posture": 32.4,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
+			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"bingdi.finisher": {
+			"name": "并谢",
+			"clip": "dagger_rush",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 780,
+			"hitWindowsMs": [[75, 175]],
+			"dodgeFromMs": 400,
+			"cancelFromMs": 500,
+			"shape": { "type": "capsule", "length": 2.4, "radius": 0.7 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 3, "fromMs": 65, "toMs": 170 },
+			"strokes": [
+				{
+					"ms": [70, 185],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 1,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"through": true,
+			"turnMs": 230,
+			"hitStopMs": 200,
+			"finisher": true,
+			"shock": 0.9
+		},
+		"bingdi.5": {
+			"name": "花开两面",
+			"clip": "dagger_hidden",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[345, 405], [435, 495], [525, 585], [615, 675], [705, 775]],
+			"dodgeFromMs": 870,
+			"cancelFromMs": 1050,
+			"shape": { "type": "circle", "radius": 3.4, "ahead": 0.6 },
+			"damage": 0.84,
+			"posture": 10,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
+			"strokes": [
+				{
+					"ms": [338, 410],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.9,
+					"reach": 1.4
+				},
+				{
+					"ms": [428, 500],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.9,
+					"reach": 1.4
+				},
+				{
+					"ms": [518, 590],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.9,
+					"reach": 1.4
+				},
+				{
+					"ms": [608, 680],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.2,
+					"life": 0.9,
+					"reach": 1.4
+				},
+				{
+					"ms": [698, 785],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.6,
+					"life": 1.2,
+					"reach": 1.8
+				}
+			],
+			"safeMs": [80, 800],
+			"hitStopMs": 130,
+			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
+			"shock": 1.4
+		},
+		"bingdi.5b": {
+			"name": "花开两面",
+			"clip": "dagger_hidden",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1500,
+			"hitWindowsMs": [[345, 405], [435, 495], [525, 585], [615, 675], [705, 775]],
+			"dodgeFromMs": 870,
+			"cancelFromMs": 1050,
+			"shape": { "type": "circle", "radius": 4.25, "ahead": 0.6 },
+			"damage": 0.92,
+			"posture": 10,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
+			"strokes": [
+				{
+					"ms": [338, 410],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.38,
+					"life": 0.9,
+					"reach": 2
+				},
+				{
+					"ms": [428, 500],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.38,
+					"life": 0.9,
+					"reach": 2
+				},
+				{
+					"ms": [518, 590],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.38,
+					"life": 0.9,
+					"reach": 2
+				},
+				{
+					"ms": [608, 680],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.38,
+					"life": 0.9,
+					"reach": 2
+				},
+				{
+					"ms": [698, 785],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.84,
+					"life": 1.2,
+					"reach": 2.4
+				}
+			],
+			"safeMs": [80, 800],
+			"hitStopMs": 130,
+			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
+			"shock": 1.4,
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"bingdi.great": {
+			"name": "万花齐放",
+			"clip": "dagger_hidden",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1770,
+			"hitWindowsMs": [[345, 405], [435, 495], [525, 585], [615, 675], [705, 775], [860, 910], [995, 1045]],
+			"dodgeFromMs": 1140,
+			"cancelFromMs": 1320,
+			"shape": { "type": "circle", "radius": 4.76, "ahead": 0.6 },
+			"damage": 0.85,
+			"posture": 8.67,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
+			"strokes": [
+				{
+					"ms": [338, 410],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.49,
+					"life": 0.9,
+					"reach": 2.36
+				},
+				{
+					"ms": [428, 500],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.49,
+					"life": 0.9,
+					"reach": 2.36
+				},
+				{
+					"ms": [518, 590],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.49,
+					"life": 0.9,
+					"reach": 2.36
+				},
+				{
+					"ms": [608, 680],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.49,
+					"life": 0.9,
+					"reach": 2.36
+				},
+				{
+					"ms": [698, 785],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.98,
+					"life": 1.2,
+					"reach": 2.76
+				}
+			],
+			"safeMs": [80, 800],
+			"hitStopMs": 130,
+			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
+			"shock": 1.4,
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"bingdi.great2": {
+			"name": "万花齐放",
+			"clip": "dagger_hidden",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1875,
+			"hitWindowsMs": [
+				[345, 405],
+				[435, 495],
+				[525, 585],
+				[615, 675],
+				[705, 775],
+				[850, 900],
+				[975, 1025],
+				[1100, 1150]
+			],
+			"dodgeFromMs": 1245,
+			"cancelFromMs": 1425,
+			"shape": { "type": "circle", "radius": 5.44, "ahead": 0.6 },
+			"damage": 0.95,
+			"posture": 9.14,
+			"qi": 40,
+			"knockback": 0.1,
+			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
+			"strokes": [
+				{
+					"ms": [338, 410],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.63,
+					"life": 0.9,
+					"reach": 2.84
+				},
+				{
+					"ms": [428, 500],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.63,
+					"life": 0.9,
+					"reach": 2.84
+				},
+				{
+					"ms": [518, 590],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.63,
+					"life": 0.9,
+					"reach": 2.84
+				},
+				{
+					"ms": [608, 680],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.63,
+					"life": 0.9,
+					"reach": 2.84
+				},
+				{
+					"ms": [698, 785],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.18,
+					"life": 1.2,
+					"reach": 3.24
+				}
+			],
+			"safeMs": [80, 800],
+			"hitStopMs": 130,
+			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
+			"shock": 1.4,
+			"glyph": "花",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["bingdi.light1", "bingdi.light2", "bingdi.light3"] },
+			{
+				"tier": 2,
+				"moves": ["bingdi.light1", "bingdi.light2", "bingdi.light3", "bingdi.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 6,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["bingdi.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["bingdi.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["bingdi.1", "bingdi.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["bingdi.1", "bingdi.2", "bingdi.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["bingdi.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["bingdi.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 45,
+			"moves": [
+				{ "tier": 0, "move": "bingdi.5" },
+				{ "tier": 1, "move": "bingdi.5b" },
+				{ "tier": 2, "move": "bingdi.great" },
+				{ "tier": 3, "move": "bingdi.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "相思",
+				"english": "Longing",
+				"about": "强 leaves a wound that bleeds.",
+				"part": "strong",
+				"bleed": 0.7
+			},
+			{
+				"name": "急管",
+				"english": "Hurried Flute",
+				"about": "Every hit of 强 brings your arts back sooner.",
+				"part": "strong",
+				"ready": 0.25,
+				"damage": 1.1
+			}
+		],
+		[
+			{
+				"name": "连理",
+				"english": "Grown Together",
+				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
+				"part": "basic",
+				"same": 0.07
+			},
+			{
+				"name": "散枝",
+				"english": "Scattered Twigs",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "独放",
+				"english": "Single Bloom",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "花期",
+				"english": "Season of Flowers",
+				"about": "After 绝 petals go on cutting around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.28, "follows": true }
+			}
+		]
+	]
+}

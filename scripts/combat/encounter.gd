@@ -43,6 +43,7 @@ static func plan(waves_of: Array, seed_of_it: int, players_now: int, level: int 
 			foe.position = foe.home
 			foe.wait()
 			made.foes.append(foe)
+			foe.friends = made.foes
 	return made
 
 

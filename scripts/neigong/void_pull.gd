@@ -1,6 +1,7 @@
 extends InnerArt
 ## 归墟诀: hits drag enemies closer. Damage taken charges the next strong attack or ultimate.
 
+const BLOW: float = 0.5  ## a move that does less is a guard and keeps the charge for the blow after it
 const FULL: float = 0.4  ## losing this share of health charges completely
 
 var charge: float = 0.0
@@ -11,7 +12,7 @@ var _bonus: float = 0.0
 func form_started(form: FormClock) -> void:
 	_spending = null
 	var part: String = who.part_of(form.id)
-	if charge < 0.05 or not part in ["strong", "ultimate"]:
+	if charge < 0.05 or not part in ["strong", "ultimate"] or float(form.move["damage"]) < BLOW:
 		return
 	_spending = form
 	_bonus = charge * (float(rule.get("release", 1.0)) if part == "ultimate" else 1.0) * might()

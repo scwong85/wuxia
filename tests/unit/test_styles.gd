@@ -7,9 +7,9 @@ func test_styles_have_no_mistakes() -> void:
 		var id: String = file.get_basename()
 		var style: Dictionary = StyleData.load_style(id)
 		assert_eq(style.get("id"), id)
-		assert_eq(DataCheck.style(id, style, Person.clips()), PackedStringArray())
+		assert_eq(DataCheck.style(id, style, Person.clips() + Beast.clips()), PackedStringArray())
 		assert_true(StyleData.family(style["family"]).has("hitStopMs"))
-		assert_has(Person.clips(), StyleData.family(style["family"])["parryClip"])
+		assert_has(Person.clips() + Beast.clips(), StyleData.family(style["family"])["parryClip"])
 
 
 func test_player_styles_are_complete() -> void:
@@ -30,9 +30,11 @@ func test_mistakes_name_file_and_field() -> void:
 	broken["moves"]["tingyu.4"]["strokes"][0]["from"] = "nose"
 	broken["moves"]["tingyu.5"]["hitWindowsMs"] = [[300.0, 200.0]]
 	broken["chain"].append("tingyu.9")
-	var found: String = "\n".join(DataCheck.style("x.json", broken, Person.clips()))
+	broken["moves"]["tingyu.4"]["stedy"] = true
+	broken["moves"]["tingyu.4"]["hold"] = {"by": "rope", "ms": 500.0, "for": 1.0}
+	var found: String = "\n".join(DataCheck.style("x.json", broken, Person.clips() + Beast.clips()))
 	for wanted: String in ["x.json: moves.tingyu.3.cancelFromMs is missing", "moves.tingyu.1.shape.type", "moves.tingyu.2.clip names nothing",
-			"moves.tingyu.4.strokes[0].from", "moves.tingyu.5.hitWindowsMs[0]", "chain names tingyu.9"]:
+			"moves.tingyu.4.strokes[0].from", "moves.tingyu.5.hitWindowsMs[0]", "moves.tingyu.4.stedy", "moves.tingyu.4.hold.by", "moves.tingyu.4.hold.for", "chain names tingyu.9"]:
 		assert_string_contains(found, wanted)
 	assert_gt(DataCheck.style("x.json", {}).size(), 3, "an empty file is no crash")
 
@@ -47,5 +49,5 @@ func test_data_files_are_written_the_way_the_game_saves_them() -> void:
 
 func test_inner_arts_have_no_mistakes() -> void:
 	assert_eq(DataCheck.inners("neigong.json", StyleData.inners()), PackedStringArray())
-	assert_eq(StyleData.inners().size(), 5)
+	assert_eq(StyleData.inners().size(), 10)
 	assert_gt(DataCheck.inners("x.json", {"a": {}}).size(), 5)
