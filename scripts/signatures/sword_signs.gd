@@ -85,7 +85,7 @@ class Cloud extends Signature:
 		return clampf(_left / num("lasts", 1.0), 0.0, 1.0) if _layers > 0 else 0.0
 
 
-## 孤灯: whoever stands still gathers strength for the next blow. Its guards count as standing still.
+## 孤影: whoever stands still gathers strength for the next blow. Its guards count as standing still.
 class Stillness extends Signature:
 	var _still: float = 0.0
 	var _spent: FormClock
@@ -193,6 +193,7 @@ class Unhanded extends Signature:
 	var _at: Vector3 = Vector3.INF
 	var _in: float = -1.0
 	var _left: float = 0.0
+	var _flown: bool = false
 
 	func away() -> bool:
 		return _at != Vector3.INF
@@ -214,7 +215,8 @@ class Unhanded extends Signature:
 				touch(foe, who.position - foe.position, num("returns") * might(), {}, "air.shove")
 			if row.size() >= 2:
 				did()
-			who.show_art("pass", _at, (who.position - _at).normalized(), minf(_at.distance_to(who.position), 4.0))
+			line("line", _at, who.position)
+			who.show_art("mark:slit", _at, who.position - _at, 0.9)
 			_take_back()
 
 	func _take_back() -> void:
@@ -229,7 +231,19 @@ class Unhanded extends Signature:
 			around(_at, 2.6, num("picked") * might())
 			_take_back()
 
+	## In its 绝 the sword is out of the hand from the first blow to the last.
+	func _let_go() -> void:
+		var form: FormClock = who.form
+		var out: bool = held() and form != null and who.part_of(form.id) == "ultimate" and form.ms > float(form.move["hitWindowsMs"][0][0]) and form.ms < float(form.move["hitWindowsMs"][-1][0]) - 60.0
+		if out != _flown:
+			_flown = out
+			if out:
+				who.wield("")
+			elif held() and not away():
+				who.show_weapon()
+
 	func tick(delta: float) -> void:
+		_let_go()
 		if _in > 0.0:
 			_in -= delta
 			if _in <= 0.0:

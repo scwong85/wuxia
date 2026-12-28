@@ -56,7 +56,7 @@ class Ties extends Signature:
 		for other: Fighter in _tied.keys():
 			if other == foe or not is_instance_valid(other) or not other.alive():
 				continue
-			who.show_art("pass", foe.position, (other.position - foe.position).normalized(), minf(foe.position.distance_to(other.position), 4.0))
+			line("thread", foe.position, other.position)
 			touch(other, foe.position - other.position, strength, {"pull": 0.5})
 			if chimes() and who.art != null and every([other], 0.6):  # 病丝
 				who.art.lay(other, foe.position - other.position, 0.03, 1.0)
@@ -109,6 +109,8 @@ class Board extends Signature:
 	func _put(at: Vector3) -> void:
 		if _stones.size() >= most():
 			_stones.pop_front()
+		if not _stones.is_empty():
+			line("chalk", _stones[-1]["at"], at)
 		_stones.append({"at": at, "left": num("stays")})
 		plant("Stone", at, num("stays"))
 
@@ -122,10 +124,12 @@ class Board extends Signature:
 			lift("Stone", one["at"])
 			who.show_art("again", one["at"], Vector3.UP, 0.7)
 		_stones.clear()
-		var line: PackedVector2Array = Geometry2D.convex_hull(corners)
+		var ring: PackedVector2Array = Geometry2D.convex_hull(corners)
+		for i: int in ring.size() - 1:
+			line("line", Vector3(ring[i].x, who.position.y, ring[i].y), Vector3(ring[i + 1].x, who.position.y, ring[i + 1].y))
 		var taken: int = 0
 		for foe: Fighter in who.foes.duplicate():
-			if foe.alive() and _inside(Fighter.flat(foe.position), line):
+			if foe.alive() and _inside(Fighter.flat(foe.position), ring):
 				taken += 1
 				who.show_art("shatter", foe.position, Vector3.UP, 1.0)
 				touch(foe, foe.position - who.position, (num("base") + num("stone") * count) * might(), {"hold": num("ms"), "by": "point"})

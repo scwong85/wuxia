@@ -9,6 +9,26 @@
 	"stance": "sword_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
+	"paint": {
+		"falls": "rain",
+		"trace": "ripple",
+		"second": {
+			"as": "one",
+			"stand": "column",
+			"how": "rise",
+			"size": 0.9,
+			"mark": "ripple",
+			"wide": 0.6
+		},
+		"full": {
+			"as": "all",
+			"stand": "column",
+			"how": "rise",
+			"size": 2.3,
+			"mark": "ripple",
+			"wide": 1.2
+		}
+	},
 	"sign": {
 		"rule": "rain",
 		"name": "雨势",
@@ -424,7 +444,17 @@
 				"english": "Dense Rain",
 				"about": "After the thrusts of 强, five quick drops drum on the same enemy.",
 				"part": "strong",
-				"again": { "count": 5, "share": 0.12 }
+				"again": { "count": 5, "share": 0.12 },
+				"show": {
+					"as": "one",
+					"stand": "column",
+					"how": "drop",
+					"size": 1.5,
+					"mark": "dark",
+					"wide": 0.35,
+					"falls": "rain",
+					"few": 16
+				}
 			},
 			{
 				"name": "斜雨",
@@ -443,7 +473,16 @@
 				"english": "Water Wears Stone",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.09
+				"same": 0.09,
+				"show": {
+					"as": "one",
+					"mark": "ripple",
+					"wide": 1.1,
+					"stand": "column",
+					"how": "drop",
+					"size": 1,
+					"grows": true
+				}
 			},
 			{
 				"name": "连雨",
@@ -462,7 +501,18 @@
 				"english": "Downpour",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "column",
+					"how": "drop",
+					"size": 3.6,
+					"mark": "ripple",
+					"wide": 0.6,
+					"falls": "rain",
+					"few": 40,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "满城",

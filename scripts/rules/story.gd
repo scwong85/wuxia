@@ -5,14 +5,14 @@ class_name Story
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
-## leads there. "lend:style" puts a borrowed weapon into the hands, "lend:" gives it back. "join:school". "lean:ask" and "lean:decide" count
+## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
 ## quietly how somebody treats others.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then". A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "scene", "go", "lend", "join", "lean"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
@@ -22,7 +22,7 @@ var seen: PackedStringArray = []
 var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
 var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
-var ahead: PackedStringArray = []  ## what still has to be shown: "scene:x", "go:area"
+var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "scene:x", "go:area"
 static var names: Callable  ## says what to press for "{strong}" in the text of a step
 
 var tasks: Dictionary[String, Dictionary] = {}  ## under way: {step, count, with: whether the person to be led walks along}
@@ -96,24 +96,28 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 					news.append_array(_end(what, hero))
 			"learn":
 				if hero.art(what).is_empty():
-					var hands: int = hero.hands.size()
+					var hands: int = hero.in_hands().size()
 					var family: bool = hero.is_new_weapon(what)
 					hero.learn(what)
 					news.append(Words.say("Learned: %s") % StyleData.told_name(what))
-					if hero.hands.size() > hands:
+					if hero.in_hands().size() > hands:
 						news.append(Words.say("A second weapon at your side. 换 changes to it, also in the middle of a chain."))
 					elif family:
-						news.append(Words.say("A new kind of weapon. Take it into your hands in the book, under 武学."))
+						news.append(Words.say("A new kind of weapon. It lies in your bag: equip it, and its style is ready."))
 			"heard":
 				news.append_array(happened("talk", what, hero))
 			"do":
 				news.append_array(happened("do", what, hero))
-			"scene", "go":
+			"film", "scene", "go":
 				ahead.append(effect)
 			"lend":
-				hero.lent = what
-				if what != "":
+				if what == "":
+					hero.lent.clear()
+				else:
+					hero.borrow(what)
 					news.append(Words.say("Borrowed: %s") % StyleData.told_name(what))
+					if hero.lent.size() > 1:
+						news.append_array(happened("do", "second", hero))
 			"join":
 				hero.join(what)
 			"lean":
@@ -245,7 +249,8 @@ func _go_on(id: String, hero: HeroRecord) -> PackedStringArray:
 	while tasks.has(id) and int(tasks[id]["step"]) < steps.size():
 		var goal: PackedStringArray = goal_of(id)
 		if not (goal[0] == "win" and holds("won:" + goal[1], hero) or goal[0] == "visit" and seen.has(goal[1]) or goal[0] == "flag" and flags.has(goal[1]) \
-				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0):
+				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0 \
+				or goal[0] == "do" and goal[1] == "second" and hero.lent.size() > 1):
 			if goal[0] == "lead":
 				tasks[id]["with"] = true
 			news.append(step_text(id))
@@ -267,7 +272,7 @@ func _end(id: String, hero: HeroRecord) -> PackedStringArray:
 # --- Saving
 
 func to_data() -> Dictionary:
-	return {"flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "tasks": tasks.duplicate(true)}
+	return {"edition": int(World.opening()["edition"]), "flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "tasks": tasks.duplicate(true)}
 
 
 ## Keeps what this version knows.
@@ -279,7 +284,7 @@ static func from_data(raw: Variant) -> Story:
 	made.seen = _list(raw.get("seen"), World.has_area)
 	made.done = _list(raw.get("done"), func(id: String) -> bool: return not World.task(id).is_empty())
 	made.ahead = _list(raw.get("ahead"), func(one: String) -> bool:
-		return one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
+		return one.begins_with("film:") and StyleData.films().has(one.get_slice(":", 1)) or one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
 	for one: String in LEANS:
 		if raw.get("leans") is Dictionary and raw["leans"].has(one):
 			made.leans[one] = clampi(int(Loot._number(raw["leans"][one])), 0, 999)

@@ -74,7 +74,8 @@ func test_the_book_and_the_settings() -> void:
 	assert_eq(journey.ledger.tab, "self")
 	await _press(JOY_BUTTON_RIGHT_SHOULDER)
 	assert_eq(journey.ledger.tab, "arts")
-	assert_true(await _walk_to("经脉图", JOY_BUTTON_DPAD_RIGHT))
+	assert_string_contains(_focus_text(), "兵器", "first the weapon of the first hand")
+	assert_true(await _walk_to("经脉图", JOY_BUTTON_DPAD_DOWN))
 	await _press(JOY_BUTTON_A)
 	assert_ne(journey.ledger.arts._chart, "", "A presses")
 	assert_not_null(_focus())
@@ -157,3 +158,70 @@ func test_the_training_ground() -> void:
 	assert_true(game.hud.party.is_ancestor_of(_focus()))
 	await _press(JOY_BUTTON_B)
 	assert_false(game.hud.party.visible)
+
+
+## A speaks, picks up and enters. Start only opens the book. With nobody near, and in a fight, A leaps.
+func test_a_speaks_and_start_does_not() -> void:
+	await _open("journey")
+	var journey: Journey = game as Journey
+	journey.title.visible = false
+	journey._on_chosen(0, HeroRecord.begin("Test", 0, "qingyan"))
+	await wait_process_frames(30)
+	var who: String = journey._people.keys()[0]
+	var beside: Vector3 = Fighter.land.footing(Fighter.flat(journey._people[who].position) + Vector2(0.9, 0.9), 0.6)
+	journey.hero.position = beside
+	await _press(JOY_BUTTON_START)
+	assert_true(journey.ledger.visible, "Start is the book, whoever is near")
+	assert_false(journey.talk.open())
+	await _press(JOY_BUTTON_START)
+	assert_false(journey.ledger.visible)
+	await wait_seconds(0.5)
+	assert_ne(journey.nearby(), {})
+	assert_string_contains(journey._set_out.text, "(A)")
+	assert_true(journey.signs().any(func(one: Dictionary) -> bool: return str(one["text"]).ends_with("A")))
+	assert_eq(Journey._what_to_press("talk"), "A")
+	await _press(JOY_BUTTON_A)
+	assert_true(journey.talk.open())
+	assert_null(journey.hero.leap, "the same press does not leap")
+	journey.talk.hush()
+	await wait_process_frames(2)
+	assert_null(journey.hero.leap)
+	await wait_seconds(0.5)
+	for x: int in range(-24, 24, 2):
+		journey.hero.position = Fighter.land.footing(Vector2(x, 12), 0.6)
+		if journey.nearby().is_empty():
+			break
+	await wait_process_frames(3)
+	assert_eq(journey.nearby(), {})
+	assert_string_contains(journey._set_out.text, "(Start)")
+	var leaps: Array[String] = []
+	journey.hero.acted.connect(func(what: String, _id: String, _dash: float) -> void: leaps.append(what))
+	await _press(JOY_BUTTON_A)
+	assert_true(leaps.has("leap"), "far from everybody A leaps")
+	await wait_seconds(1.2)
+	journey.hero.position = beside
+	var band: Band = Band.new()
+	band.mood = Band.Mood.FIGHT
+	journey.bands.append(band)
+	assert_true(journey.in_fight())
+	leaps.clear()
+	await _press(JOY_BUTTON_A)
+	assert_false(journey.talk.open(), "nobody chats in a fight")
+	journey.bands.erase(band)
+
+
+func test_a_picks_up_without_a_leap() -> void:
+	await _open("journey")
+	var journey: Journey = game as Journey
+	journey.title.visible = false
+	var one: HeroRecord = HeroRecord.begin("Test", 0, "")
+	one.story.ahead.clear()
+	journey._on_chosen(0, one)
+	await wait_seconds(0.5)
+	assert_gt(journey._finds.size(), 0)
+	journey.hero.position = journey._finds.values()[0].position + Vector3(0.5, 0, 0.5)
+	await wait_process_frames(3)
+	var before: int = journey._finds.size()
+	await _press(JOY_BUTTON_A)
+	assert_eq(journey._finds.size(), before - 1)
+	assert_null(journey.hero.leap)

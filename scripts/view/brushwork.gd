@@ -133,6 +133,19 @@ func wall(half: Vector2, top: float) -> void:
 
 
 ## Two posts and a small roof over the way on.
+func well(half: Vector2, top: float) -> void:
+	var thick: float = 0.2
+	for side: float in [-1.0, 1.0]:
+		box(Vector3(-half.x, -0.3, side * half.x - thick * maxf(side, 0.0)), Vector3(half.x, top, side * half.x - thick * minf(side, 0.0)), STONE)
+		box(Vector3(side * half.x - thick * maxf(side, 0.0), -0.3, -half.x + thick), Vector3(side * half.x - thick * minf(side, 0.0), top, half.x - thick), STONE)
+		box(Vector3(side * half.x - 0.07, top, -0.07), Vector3(side * half.x + 0.07, 2.05, 0.07), WOOD)
+	box(Vector3(-half.x + thick, 0, -half.x + thick), Vector3(half.x - thick, top - 0.32, half.x - thick), INK, 0.0)
+	box(Vector3(-half.x - 0.1, 1.5, -0.09), Vector3(half.x + 0.1, 1.68, 0.09), PLANK)
+	box(Vector3(-0.02, top + 0.1, -0.02), Vector3(0.02, 1.5, 0.02), WALL, 0.4)
+	box(Vector3(-0.15, top - 0.12, -0.15), Vector3(0.15, top + 0.2, 0.15), WOOD)
+	box(Vector3(-half.x - 0.25, 2.05, -half.x * 0.7), Vector3(half.x + 0.25, 2.18, half.x * 0.7), TILE)
+
+
 func gate() -> void:
 	for x: float in [-1.25, 1.25]:
 		box(Vector3(x - 0.13, 0, -0.13), Vector3(x + 0.13, 2.7, 0.13), RED, 1.1)

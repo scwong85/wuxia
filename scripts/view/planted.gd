@@ -2,10 +2,10 @@ class_name Planted
 extends Node3D
 ## What a style leaves standing on the ground for a while: a thrown sword, a spear for a gate, a banner, stones.
 
-const MOST: int = 24
+const MOST: int = 36
 const POSE: Dictionary[String, Dictionary] = {  ## how high the grip is, how it is turned, how large it is
 	"Sword": {"up": 1.2, "turn": Vector3(168, 0, 6), "size": 1.35}, "Spear": {"up": 0.62, "turn": Vector3(0, 0, 4), "size": 1.0},
-	"Banner": {"up": 1.0, "turn": Vector3(0, 0, 0), "size": 1.7}, "Stone": {"up": 0.06, "turn": Vector3(90, 0, 0), "size": 1.5}}
+	"Banner": {"up": 1.0, "turn": Vector3(0, 0, 0), "size": 1.7}, "Arrow": {"up": 0.42, "turn": Vector3(205, 0, 8), "size": 1.5}, "Stone": {"up": 0.06, "turn": Vector3(90, 0, 0), "size": 1.5}}
 
 var _standing: Array[Dictionary] = []  ## {node, what, until}
 var _free: Array[MeshInstance3D] = []

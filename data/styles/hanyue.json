@@ -5,10 +5,26 @@
 	"about": "Close and heavy. Breaks posture.",
 	"might": 0.78,
 	"family": "fist",
+	"weapon": { "model": "Guards", "tip": 0.12 },
 	"school": "zhenyue",
 	"outer": 0.8,
 	"stance": "fist_idle",
 	"brush": { "split": 0, "wash": 0, "bump": 0.25 },
+	"paint": {
+		"falls": "rubble",
+		"trace": "crack",
+		"second": { "as": "one", "stand": "peak", "how": "rise", "size": 0.8 },
+		"full": {
+			"as": "front",
+			"stand": "peak",
+			"how": "rise",
+			"size": 2.4,
+			"count": 5,
+			"far": 2.6,
+			"late": true,
+			"life": 1.3
+		}
+	},
 	"sign": {
 		"rule": "quake",
 		"name": "震",
@@ -436,7 +452,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"hanyue.5b": {
 			"name": "山河倾",
@@ -467,7 +483,7 @@
 			"hitStopMs": 160,
 			"shock": 4.2,
 			"hint": "Leap and bring the mountain down.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"hanyue.great": {
 			"name": "五岳齐崩",
@@ -500,7 +516,7 @@
 			"hint": "One mountain falls, and four more follow.",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"hanyue.great2": {
 			"name": "五岳齐崩",
@@ -542,7 +558,7 @@
 			"glyph": "山",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {
@@ -582,14 +598,25 @@
 				"about": "强 takes much more posture.",
 				"part": "strong",
 				"posture": 1.4,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": {
+					"as": "one",
+					"mark": "dark",
+					"wide": 0.9,
+					"stand": "cross",
+					"how": "open",
+					"size": 0.7,
+					"high": 0.7,
+					"touch": "#2b282d"
+				}
 			},
 			{
 				"name": "震山",
 				"english": "Shaken Mountain",
 				"about": "强 shakes everybody near the target.",
 				"part": "strong",
-				"splash": { "radius": 2.8, "share": 0.34 }
+				"splash": { "radius": 2.8, "share": 0.34 },
+				"show": { "as": "near", "mark": "crack", "wide": 1.3, "falls": "rubble", "few": 7 }
 			}
 		],
 		[
@@ -598,7 +625,8 @@
 				"english": "Layered Force",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.1
+				"same": 0.1,
+				"show": { "as": "one", "mark": "crack", "wide": 1, "grows": true }
 			},
 			{
 				"name": "推山",
@@ -606,7 +634,16 @@
 				"about": "The answer throws the whole crowd back.",
 				"part": "answer",
 				"splash": { "radius": 3.2, "share": 0.34 },
-				"knock": 1.7
+				"knock": 1.7,
+				"show": {
+					"as": "lane",
+					"falls": "dust",
+					"few": 7,
+					"mark": "dust",
+					"wide": 1.2,
+					"count": 4,
+					"far": 4.5
+				}
 			}
 		],
 		[
@@ -615,14 +652,35 @@
 				"english": "Falling Peak",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "peak",
+					"how": "rise",
+					"size": 3.6,
+					"mark": "crack",
+					"wide": 2.4,
+					"falls": "rubble",
+					"few": 16,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "余震",
 				"english": "Aftershock",
 				"about": "After 绝 the ground goes on shaking there.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false },
+				"show": {
+					"as": "round",
+					"stand": "peak",
+					"how": "rise",
+					"size": 1,
+					"count": 5,
+					"far": 3,
+					"mark": "crack",
+					"wide": 2.6
+				}
 			}
 		]
 	]

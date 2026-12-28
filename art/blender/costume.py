@@ -433,3 +433,24 @@ def armour(shape, tone, edge):
         shape.tube([((0, 0.02, z), 0.176 - i * 0.004, 0.150), ((0, 0.02, z - 0.085), 0.184 - i * 0.004, 0.158)], 14, "DEF-spine.003" if i < 2 else "DEF-spine.002", tone if i % 2 else edge, cap=False)
     for side, sign in ((".R", -1), (".L", 1)):
         shape.tube([((sign * x, 0.066, 1.455), r, r * 1.1) for x, r in ((0.17, 0.075), (0.24, 0.105), (0.34, 0.110), (0.36, 0.10))], 9, "DEF-upper_arm" + side, tone, axis="x")
+
+
+IRON = rgb("#8d9599")
+
+
+def guards(shape):
+    """铁护手 and 铁护腿: iron over both forearms, fists and shins. Worn like clothes, so it bends with the limbs; the game
+    ties the sleeves under it."""
+    for side, sign in ((".R", -1), (".L", 1)):
+        arm = lambda path: [((sign * x, 0.066, 1.441), r, r * 1.05) for x, r in path]
+        shape.tube(arm([(0.490, 0.070), (0.500, 0.092), (0.560, 0.094), (0.650, 0.084), (0.712, 0.080), (0.722, 0.062)]), 10, "DEF-forearm" + side, IRON, axis="x")
+        for x, r, tone in ((0.512, 0.100, STEEL), (0.605, 0.096, RUST), (0.702, 0.088, STEEL)):  # rims, and a strap between them
+            shape.tube(arm([(x - 0.012, r), (x + 0.012, r)]), 10, "DEF-forearm" + side, tone, 0.0, 0.7, axis="x")
+        shape.tube(arm([(0.730, 0.050), (0.745, 0.066), (0.810, 0.076), (0.850, 0.070), (0.866, 0.046)]), 9, "DEF-hand" + side, IRON, axis="x")
+        shape.tube(arm([(0.838, 0.079), (0.862, 0.075)]), 9, "DEF-hand" + side, STEEL, 0.0, 0.7, axis="x")  # over the knuckles
+        leg = lambda path: [((sign * 0.089, 0.002 + (0.50 - z) * 0.075, z), r, r * 1.08) for z, r in path]
+        shape.tube(leg([(0.500, 0.060), (0.490, 0.082), (0.400, 0.086), (0.260, 0.076), (0.140, 0.078), (0.128, 0.062)]), 10, "DEF-shin" + side, IRON)
+        for z, r, tone in ((0.482, 0.090, STEEL), (0.310, 0.086, RUST), (0.146, 0.084, STEEL)):
+            shape.tube(leg([(z - 0.012, r), (z + 0.012, r)]), 10, "DEF-shin" + side, tone, 0.0, 0.7)
+        knee = [((sign * 0.089, y, 0.500), a, b) for y, a, b in ((-0.050, 0.060, 0.066), (-0.085, 0.052, 0.058), (-0.104, 0.018, 0.020))]
+        shape.tube(knee, 8, "DEF-shin" + side, STEEL, axis="y")

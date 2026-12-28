@@ -33,7 +33,7 @@ The first style of each school is in accord with the 内功 of the school, so a 
 | --- | --- | --- | --- | --- | --- |
 | **听雨剑法** Listening to Rain | school, first | 50% | Can you keep the rain falling? | **雨势**: Blows without a pause come quicker and quicker, up to five drops. | **流岚诀, 双雨 Double Rain**: At its fullest, every third blow falls once more on everybody near, and the rain lasts longer. |
 | **裁云剑法** Cloud Shears | school, second | 50% | Can you carry the whole crowd along? | **云势**: Everybody whom an arc touches makes the next ones wider and stronger, up to five. | **沉疴诀, 瘴云 Sick Clouds**: From three clouds on, every blow passes poison to everybody around its target. |
-| **孤灯剑法** Lone Lamp | found | 60% | Can you wait? | **守**: Standing still for a second makes the next blow far stronger. Guards count. | **见隙诀, 一念 One Thought**: Stillness comes sooner, and the blow out of full stillness is 会心 for certain. |
+| **孤影剑法** Lone Shadow | found | 60% | Can you wait? | **守**: Standing still for a second makes the next blow far stronger. Guards count. | **见隙诀, 一念 One Thought**: Stillness comes sooner, and the blow out of full stillness is 会心 for certain. |
 | **行草剑法** Running Script | found | 70% | Which sign do you write? | **笔画**: 攻 writes a dot, 强 a stroke, a dash a hook. Every three make a sign; one of each is the greatest. | **养息诀, 静写 Quiet Writing**: The greatest sign draws a breath: health returns, and 强 and 绝 are ready sooner. |
 | **离手剑** Unhanded Sword | found | 60% | Where is your sword? | **离手**: The thrown sword stays where it lands. Dash to it, or call it back through the enemies. | **归墟诀, 剑冢 Sword Grave**: The standing sword drags enemies towards it. |
 
@@ -97,7 +97,7 @@ The first style of each school is in accord with the 内功 of the school, so a 
 | **流岚诀** Drifting Mist | 听雨剑法 (双雨), 踏浪腿 (御风), 留影匕法 (双影) | Never the same place twice, never a pause |
 | **归墟诀** Returning Void | 离手剑 (剑冢), 退潮刀法 (吞潮), 藏锋匕法 (噬影) | Draw them in, then close |
 | **养息诀** Tended Breath | 行草剑法 (静写), 问脉手 (回春), 夜雾砂 (吐纳) | Calm, and what calm gives back |
-| **见隙诀** Seeing the Gap | 孤灯剑法 (一念), 并蒂刺 (同心), 归雁弓 (一隙) | The right moment, once |
+| **见隙诀** Seeing the Gap | 孤影剑法 (一念), 并蒂刺 (同心), 归雁弓 (一隙) | The right moment, once |
 | **回镜功** Returning Mirror | 孤注刀法 (同归), 扶醉拳 (借力), 扫叶棍法 (风回叶) | What hurts you helps you |
 | **沉疴诀** Slow Sickness | 裁云剑法 (瘴云), 抱石手 (掷病), 牵丝针 (病丝) | Touch many, spread it further |
 | **饮锋诀** Drinking Edge | 朔风刀法 (血风), 立旗枪法 (血旗), 系舟钩 (渡血) | From one kill to the next |
@@ -111,7 +111,7 @@ A hero carries two styles, so the second question is what one prepares for the o
 | **Held**, frozen or tied | 薄冰刀法, 牵丝针, 听松扇法, 问脉手 | 断江刀法, 孤注刀法, 坠星枪法 |
 | **Gathered** in one place | 裁云剑法, 扫叶棍法, 系舟钩, 落子手 | 破阵枪法, 抱石手, 夜雾砂, 行草剑法 |
 | **Ground** that is yours | 立旗枪法, 夜雾砂, 落子手, 离手剑 | 退潮刀法, 铁闩枪法, 留影匕法 |
-| **Posture** nearly gone | 撼岳拳, 铁闩枪法, 朔风刀法 | 藏锋匕法, 孤灯剑法, 归雁弓 |
+| **Posture** nearly gone | 撼岳拳, 铁闩枪法, 朔风刀法 | 藏锋匕法, 孤影剑法, 归雁弓 |
 
 What a style has laid stays when you swap, so the banner, the gate, the stones and the cloud go on working for the other weapon.
 
@@ -123,6 +123,6 @@ What a style has laid stays when you swap, so the banner, the gate, the stones a
 
 ## 7. Still open
 
-1. **Names:** 孤灯剑法 has a lamp in its name and moves, 无灯巷 in its name. Suggestion: 孤影剑法 and 无月巷.
+1. **Names:** 孤灯剑法 became **孤影剑法** Lone Shadow, its moves too (0.24.0). 无灯巷 still has a lamp in its name; suggestion: 无月巷.
 2. The new styles use animations of the older ones, at other speeds and in another order. Own animations are worth making for 扶醉拳, 并蒂刺, 归雁弓, 系舟钩 and 坠星枪法 first.
 3. All new names are made up. They still have to be searched before a release.

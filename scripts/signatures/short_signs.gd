@@ -151,6 +151,7 @@ class Beat extends Signature:
 		if part(form.id) != "basic":
 			return
 		if _in_time:
+			who.show_art("mark:flower", who.position + who.facing() * 1.1, who.facing(), 0.45 + 0.13 * _pace)
 			if _pace == most() - 1:
 				did()
 			_pace = mini(_pace + 1, most())
@@ -202,9 +203,14 @@ class Hook extends Signature:
 			_blows = most()
 			_left = num("lasts")
 			var gap: float = _on.position.distance_to(who.position)
-			who.show_art("pass", who.position, (_on.position - who.position).normalized(), minf(gap, 4.0))
+			line("rope", who.position, _on.position)
 			if _on.resist >= 0.5 and gap > 1.8:
 				who.push = (_on.position - who.position).normalized() * sqrt(gap - 1.2) * 7.0
+
+	func form_started(form: FormClock) -> void:
+		if part(form.id) == "ultimate":  # a rope to everybody it is about to pull
+			for foe: Fighter in near(who.position, float(form.move["shape"].get("radius", 6.0))).slice(0, 8):
+				line("rope", who.position, foe.position)
 
 	func hit_landing(target: Fighter, _move: Dictionary, power: Power, id: String) -> void:
 		if not _tied() or target != _on or is_move(id, "1"):

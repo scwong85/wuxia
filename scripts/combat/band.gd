@@ -47,6 +47,9 @@ static func make(data: Dictionary, players: int) -> Band:
 		var foe: Foe = Foe.make(kinds[i], players, Encounter.LEVELS[made.tier - 1])
 		var out: Vector3 = Vector3(minf(made.roam, 1.6), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
 		foe.home = Fighter.land.footing(Fighter.flat(made.spot + out), made.spot.y + 0.6)
+		if data.has("stage") and foe.about.get("leads", false):  # who leads stands there for all to see, and stays there
+			foe.home = Fighter.land.footing(Terrain.pair(data["stage"]["at"]), 0.6)
+			foe.ground = Rect2(Terrain.pair(data["stage"]["from"]), Terrain.pair(data["stage"]["to"]) - Terrain.pair(data["stage"]["from"]))
 		foe.position = foe.home
 		foe.wait()
 		made.foes.append(foe)

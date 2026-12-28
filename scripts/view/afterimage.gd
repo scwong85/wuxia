@@ -83,12 +83,18 @@ func _put_on(who: Fighter) -> void:
 	of = who
 	body.mesh = who.body.mesh
 	body.skin = who.body.skin
+	_strap_on(who.iron != null and who.iron.visible)
+	body.mesh = who.body.mesh
 	held.visible = who.held.visible
 	held.mesh = who.held.mesh
-	for piece: MeshInstance3D in [body, held]:
+	for piece: MeshInstance3D in _pieces():
 		piece.set_instance_shader_parameter("mist", who.tint)
 
 
 func _thin(gone: float) -> void:
-	for piece: MeshInstance3D in [body, held]:
+	for piece: MeshInstance3D in _pieces():
 		piece.set_instance_shader_parameter("gone", gone)
+
+
+func _pieces() -> Array[MeshInstance3D]:
+	return [body, held] if iron == null else [body, held, iron]

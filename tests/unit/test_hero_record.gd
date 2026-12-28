@@ -98,9 +98,9 @@ func test_an_art_can_be_pieced_together_but_grows_slowly() -> void:
 
 func test_gear_adds_up() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
-	var item: Dictionary = {"base": "cold_iron", "grade": 2, "tier": 1, "traits": [["third", 25], ["ward", 20]]}
+	var item: Dictionary = {"base": "cold_iron", "grade": 2, "tier": 1, "traits": [["third", 25], ["ward", 20]], "family": "sword"}
 	assert_true(hero.take(item))
-	assert_eq(hero.worn["weapon"], item, "worn at once when the place is empty")
+	assert_eq(hero.worn["weapon"], item, "worn at once in place of the simple one")
 	var build: Build = hero.build()
 	assert_almost_eq(build.extra["strong.reach"], 0.25, 0.001)
 	assert_eq(build.plus("perfectMs"), 20.0)
@@ -113,6 +113,113 @@ func test_gear_adds_up() -> void:
 		hero.take(found)
 	assert_eq(hero.gear.size(), Loot.MOST)
 	assert_gt(hero.silver, 0, "what does not fit is sold")
+
+
+func _weapon(family: String, base: String = "cold_iron") -> Dictionary:
+	return {"base": base, "grade": 1, "tier": 1, "traits": [["keen", 5]], "family": family}
+
+
+func test_the_weapon_decides_the_style() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	assert_eq(hero.weapon_at(0), Loot.simple("sword"), "a school gives a weapon")
+	hero.take(_weapon("sabre"))
+	assert_eq(hero.weapon_at(0)["family"], "sword", "nothing to do with it yet")
+	hero.wear(hero.gear.size() - 1, 0)
+	assert_eq(hero.hand(0), "", "no style for a sabre")
+	assert_true(hero.unarmed())
+	assert_eq(hero.build().factor("damage"), hero.build(0).factor("damage"))
+	hero.hold(0, "tingyu")
+	assert_eq(hero.hand(0), "", "a sword style needs a sword")
+	hero.learn("duanjiang")
+	assert_eq(hero.hand(0), "duanjiang", "and now there is one")
+	assert_eq(hero.gear.filter(func(item: Dictionary) -> bool: return Loot.is_simple(item)).size(), 1, "there was a sabre already")
+	hero.wear(hero.gear.size() - 1, 1)
+	assert_eq(Array(hero.hands), ["duanjiang", "tingyu"])
+	assert_gt(hero.build(0).factor("damage"), 1.05)
+	assert_eq(hero.build(1).factor("damage"), 1.0, "each weapon counts for its own hand")
+	hero.hold(0, "tingyu")
+	assert_eq(Array(hero.hands), ["tingyu", "duanjiang"], "both hands change")
+	assert_eq(hero.weapon_at(1)["base"], "cold_iron", "with their weapons")
+	hero.take_off("weapon")
+	assert_eq(Array(hero.hands), ["", "duanjiang"])
+	assert_eq(Array(hero.in_hands()), ["duanjiang"])
+	assert_eq(hero.place_of(0), 1)
+	var again: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(hero.to_data())))
+	assert_eq(again.to_data(), hero.to_data())
+	hero.learn("fuzui")
+	assert_eq(hero.hand(0), "fuzui")
+
+
+func test_one_weapon_serves_two_styles() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	hero.learn("caiyun")
+	assert_eq(Array(hero.hands), ["tingyu", "caiyun"])
+	assert_eq(hero.weapon_at(1), {}, "no second one is needed")
+	assert_eq(hero.gear.size(), 0)
+	hero.take(_weapon("sword"))
+	assert_eq(hero.weapon_at(0)["base"], "cold_iron", "better than the simple one")
+	assert_gt(hero.build(0).factor("damage"), 1.05)
+	assert_eq(hero.build(1).factor("damage"), hero.build(0).factor("damage"), "it counts for both styles")
+	hero.learn("gudeng")
+	hero.hold(1, "gudeng")
+	assert_eq(Array(hero.hands), ["tingyu", "gudeng"])
+	hero.hold(0, "gudeng")
+	assert_eq(Array(hero.hands), ["gudeng", "tingyu"], "the hands change")
+	assert_eq(hero.weapon_for(0), hero.weapon_for(1))
+	hero.learn("duanjiang")
+	hero.wear(hero.gear.size() - 1, 0 if hero.weapon_at(1).is_empty() else 1)
+	assert_true(hero.hands.has("duanjiang"), "a sabre in one hand")
+	assert_eq([hero.weapon_for(0)["family"], hero.weapon_for(1)["family"]].count("sword"), 1, "and the other keeps the sword")
+	assert_eq(hero.in_hands().size(), 2)
+	hero.take_off("weapon")
+	hero.take_off("weapon2")
+	assert_eq(Array(hero.in_hands()), [], "nothing to fight with")
+
+
+func test_nobody_ends_up_without_a_weapon() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	hero.sell(0) if not hero.gear.is_empty() else hero.take_off("weapon")
+	hero.sell(0)
+	assert_eq(hero.gear.size(), 1, "the simple one is never sold")
+	hero.take(_weapon("sabre"))
+	hero.take_off("weapon2")
+	hero.learn("duanjiang")
+	for slot: String in Loot.HANDS:
+		hero.take_off(slot)
+	Shop.sell_up_to(3, hero)
+	assert_true(hero.gear.any(func(item: Dictionary) -> bool: return Loot.family_of(item) == "sabre"), "a simple sabre in place of the sold one")
+	hero.wear(0)
+	while hero.gear.size() < Loot.MOST:
+		hero.take(_weapon("sword"))
+	hero.learn("pozhen")
+	hero.learn("cangfeng")
+	assert_gt(hero.gear.size(), Loot.MOST)
+	assert_eq(HeroRecord.from_data(hero.to_data()).gear.size(), hero.gear.size(), "nothing is lost on loading")
+	Shop.sell_up_to(3, hero)
+	assert_true(hero.gear.all(Loot.is_simple))
+	var bare: HeroRecord = HeroRecord.begin("B", 0, "zhenyue")
+	bare.take_off("weapon")
+	assert_eq(bare.hand(0), "hanyue", "fists need nothing")
+
+
+func test_older_saves_get_weapons_of_a_kind() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "wudeng")
+	hero.learn("duanjiang")
+	var data: Dictionary = hero.to_data()
+	data["worn"] = {"weapon": {"base": "tassel", "grade": 0, "tier": 2, "traits": []}}
+	data["gear"] = [{"base": "cold_iron", "grade": 1, "tier": 1, "traits": []}, {"base": "whetstone", "grade": 0, "tier": 1, "traits": []}]
+	var read: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(data)))
+	assert_eq(Array(read.hands), ["cangfeng", "duanjiang"])
+	assert_eq([read.weapon_at(0)["base"], read.weapon_at(0)["family"]], ["tassel", "short"])
+	assert_eq(read.weapon_at(1)["family"], "sabre")
+	assert_eq(HeroRecord.from_data(read.to_data()).to_data(), read.to_data(), "only once")
+	data = HeroRecord.begin("A", 0, "qingyan").to_data()
+	data["styles"]["caiyun"] = data["styles"]["tingyu"].duplicate(true)
+	data["hands"] = ["tingyu", "caiyun"]
+	data["worn"] = {"weapon": Loot.simple("sword"), "weapon2": _weapon("sword")}
+	read = HeroRecord.from_data(JSON.parse_string(JSON.stringify(data)))
+	assert_eq(read.weapon_for(0)["base"], "cold_iron", "the simple one of 0.23.0 no longer keeps the better one away")
+	assert_eq(Array(read.hands), ["tingyu", "caiyun"])
 
 
 func test_worn_attributes_count_up_to_ten() -> void:

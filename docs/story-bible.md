@@ -27,6 +27,8 @@ They brought you back because the thing you died to end has begun again.
 
 ### What One Voice looks like
 
+What the five masters openly say after the prologue: they call it 同声, One Voice; whoever hears it speaks and acts with it and remembers nothing; since last autumn it has taken two villages in the north; it does not work on you, and it will come for you. They say that they do not know where it comes from or why you are spared. **That second part is a lie,** and each master's chapter takes a piece of it back.
+
 A market falls silent. Then everybody says the same sentence, in the same breath. They are not evil and not in pain; they are content. They move together and defend whoever sings. If nobody ends it, they forget what they wanted themselves, then their own names.
 
 ✚ **In a fight:** groups who strike in the same beat, with one **领唱 lead singer** among them. Bring that one down and the others wake up, frightened and alive. The hero is not killing villagers.
@@ -159,14 +161,26 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 
 ### Prologue
 
-**Built in version 0.20.0,** about half an hour, in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
+**Built in version 0.20.0, told anew in version 0.22.0** ([Chinese](script/prologue.zh.md), [English](script/prologue.en.md)), in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
+
+**The opening film** (version 0.21.0) comes before it, 53 seconds, painted. It was cut anew in version 0.26.0 after the user's notes. It says only what the world itself believes, and shows a little more than it says:
+
+| Second | Picture | What it holds back |
+| --- | --- | --- |
+| 0 to 7 | A drop of ink becomes the land | Six schools are named; the player will only ever meet five |
+| 7 to 15 | Three duels | Nobody remembers the reason |
+| 15 to 25 | Somebody in a white mask, already seated, appears between two armies. One sentence, and all of them kneel in the same moment | Who it was |
+| 25 to 31 | Nine years: a village by the water, children, neighbours, boats, birds | That nobody in it ever disagrees; only the line about the songs says so |
+| 31 to 38 | Nineteen strokes in red, washed away with a wet brush | The nineteen days of war |
+| 38 to 44 | Five backs in front of the white cloth of a stage, a free place between them. A shadow stands up behind the cloth | The five masters, and you |
+| 44 to 53 | A crowd, seen from behind. All of them turn round in one movement, in white masks, and come nearer with every beat. Black | One Voice |
 
 | Place | What happens | What is learned |
 | --- | --- | --- |
-| 老磨坊, morning | The dream in which everybody breathes in at once. The aunt, the old jars, a bout with 阿树. They remember the well in different places | Moving, talking, the chain, the strong blow, the perfect dash, the answer, medicine, points |
-| 溪边村 · 春试 | The five masters, who came "as every year". A mender of books asks what the flood was like. The players miss three rolls of white cloth | Tasks |
-| 溪上竹海 | Wolves, boars, and a man from the north who remembers a war that nobody else does | Leaping, searching |
-| 试武场 | Three bouts, each with the weapon of another master, then 阿树 again | Five of the weapons, changing them, the ultimate |
+| 老磨坊, morning | The dream in which everybody breathes in at once. A name tag that should have worn smooth long ago and has not. The aunt cannot remember your mother's tune | Moving, picking up, talking |
+| 溪边村 · 春试 | The five masters, who came "as every year". A mender of books asks what the flood was like. 阿树 is waiting for you | Paths, talking |
+| 试武场 | Empty hands until a master lends a weapon, and every weapon is as awkward as it is for any beginner (one small, deniable sign: a foot that already stands right). That the hands know more than the hero is kept for the last fight at dusk. A bout with 阿树, who remembers the well in another place. Then five bouts, one with the weapon of each master, without 内功, and 阿树 once more | The chain, the strong blow, the perfect dash, the answer, medicine, points, changing weapons, the ultimate, all five weapons |
+| 溪上竹海 | The players miss three bolts of white cloth. Wolves, boars, and a man from the north who remembers a war that nobody else does | Leaping, searching |
 | 溪边村 · 黄昏 | The play. The village speaks along. The chorus strikes in one breath, then rises again as long as somebody sings first, then 阿树 leads it, and for one moment your hands remember everything | Many enemies at once, finding the leader, what you will be one day |
 | After it | Nobody remembers. Five offers | The school |
 
@@ -256,7 +270,7 @@ The fate of the sixth school colours each of them. 落幕 after a willing sacrif
 
 | Region | Style | What its teacher saw |
 | --- | --- | --- |
-| 溪山 | 孤灯剑法 → **独白剑法** Monologue | Was to fight a duel that would have prevented it all. The other never came |
+| 溪山 | **孤影剑法** Lone Shadow (once 孤灯剑法) | Was to fight a duel that would have prevented it all. The other never came |
 | | 问脉手 | A physician who treated both sides and was asked by both whom they should let die |
 | | 归雁弓 ◆ | Carried the real letter, tied to an arrow. It was found too late |
 | | 流萤飞刀 ◆ | Grew up in the troupe, and plays catch alone since autumn |
@@ -299,7 +313,7 @@ The fate of the sixth school colours each of them. 落幕 after a willing sacrif
 | Today | Proposal |
 | --- | --- |
 | 无灯巷 Lampless Lane | 无声巷 Lane without a Sound |
-| 孤灯剑法 Lone Lamp | 独白剑法 Monologue: the one who speaks alone, against the chorus. Its moves need new names too |
+| 孤灯剑法 Lone Lamp | **孤影剑法** Lone Shadow, done in 0.24.0 with all its moves. 独白剑法 Monologue is free for later use |
 | 守灯人 Keeper of the Lamp | 守台人 Keeper of the Stage |
 
 ## 13. What stands close, and how we differ

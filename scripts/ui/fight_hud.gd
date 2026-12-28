@@ -226,7 +226,7 @@ func _process(delta: float) -> void:
 		if one["left"] <= 0.0:
 			_toasts.erase(one)
 	_news_left = maxf(_news_left - delta, 0.0)
-	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch
+	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch and not _arena.hero.bare
 	_corner.visible = not covered and not settings.visible
 	small_map.visible = _arena.ready_to_play and _arena.shows_map() and Settings.kept("small_map", true) and not covered and not settings.visible and not (Settings.on_touch and _menu_open)
 	small_map.position = Vector2(_bars.size.x - MiniMap.SIDE - 16.0, _corner.position.y + _corner.size.y + 8.0)
@@ -268,6 +268,8 @@ func _list_arts(style: Dictionary) -> void:
 func _draw_arts(hero: Fighter) -> void:
 	var middle: Vector2 = Vector2(_bars.size.x * 0.5, _bars.size.y - 52.0)
 	_draw_remedy(middle + Vector2(-104, 8))
+	if hero.bare:
+		return
 	for i: int in hero.styles.size():
 		var style: Dictionary = hero.styles[(hero.slot + i) % hero.styles.size()]
 		var r: float = 30.0 if i == 0 else 18.0
@@ -461,6 +463,14 @@ func _draw_signs() -> void:
 		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else Vector2(_bars.size.x * 0.5, 0)
 		var held: Vector2 = spot.clamp(Vector2(60, 70), _bars.size - Vector2(60, 90))
 		if taken.has_point(held):  # whoever stands there can still be seen
+			if not one.has("always"):
+				continue
+			held.y = taken.end.y + 30.0
+		var out: Vector2 = spot - held
+		if one.has("always") and out.length() > 1.0:  # an arrow to where they are; a name here would belong to whoever stands below it
+			var side: Vector2 = out.normalized().orthogonal() * 10.0
+			_bars.draw_colored_polygon(PackedVector2Array([held + out.normalized() * 19.0 - side, held + out.normalized() * 34.0, held + out.normalized() * 19.0 + side]), one["ink"])
+			_seal(held, one["seal"], one["ink"])
 			continue
 		_seal(held, one["seal"], one["ink"])
 		_words(held + Vector2(0, 38), one["text"], 17)

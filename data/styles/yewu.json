@@ -11,6 +11,22 @@
 	"stands": [2.8, 3.9],
 	"weapon": { "model": "Purse", "tip": 0.15 },
 	"brush": { "split": 0.9, "wash": 0.8, "bump": 0 },
+	"paint": {
+		"falls": "grains",
+		"trace": "settle",
+		"cloud": true,
+		"second": { "as": "front", "falls": "dust", "few": 6, "mark": "settle", "wide": 0.9 },
+		"full": {
+			"as": "all",
+			"stand": "double",
+			"how": "shut",
+			"size": 1.9,
+			"mark": "dark",
+			"wide": 1.3,
+			"touch": "#2b282d",
+			"life": 1.6
+		}
+	},
 	"sign": {
 		"rule": "mist",
 		"name": "雾",
@@ -37,8 +53,8 @@
 	"moves": {
 		"yewu.light1": {
 			"name": "扬砂",
-			"clip": "knife_throw",
-			"clipFromMs": 0,
+			"clip": "mist_sleeve",
+			"clipFromMs": 2,
 			"clipSpeed": 1,
 			"lengthMs": 380,
 			"hitWindowsMs": [[70, 100]],
@@ -54,9 +70,9 @@
 		},
 		"yewu.light2": {
 			"name": "拂砂",
-			"clip": "knife_low",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "needle_bind",
+			"clipFromMs": 404,
+			"clipSpeed": 1.4,
 			"lengthMs": 380,
 			"hitWindowsMs": [[72, 102]],
 			"dodgeFromMs": 112,
@@ -71,9 +87,9 @@
 		},
 		"yewu.light3": {
 			"name": "漫砂",
-			"clip": "knife_fan",
-			"clipFromMs": 25,
-			"clipSpeed": 1,
+			"clip": "fan_dust",
+			"clipFromMs": 464,
+			"clipSpeed": 1.4,
 			"lengthMs": 500,
 			"hitWindowsMs": [[90, 125]],
 			"dodgeFromMs": 135,
@@ -106,9 +122,9 @@
 		},
 		"yewu.2": {
 			"name": "迷目",
-			"clip": "knife_fan",
-			"clipFromMs": 25,
-			"clipSpeed": 1,
+			"clip": "needle_bind",
+			"clipFromMs": 379,
+			"clipSpeed": 1.4,
 			"lengthMs": 500,
 			"hitWindowsMs": [[90, 125]],
 			"dodgeFromMs": 135,
@@ -209,7 +225,7 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [],
 			"hold": { "by": "point", "ms": 700 },
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"yewu.finisher": {
 			"name": "夜尽",
@@ -243,7 +259,7 @@
 		},
 		"yewu.5": {
 			"name": "入夜",
-			"clip": "knife_sky",
+			"clip": "fog_turn",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1420,
@@ -262,7 +278,7 @@
 		},
 		"yewu.5b": {
 			"name": "入夜",
-			"clip": "knife_sky",
+			"clip": "fog_turn",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1420,
@@ -278,11 +294,11 @@
 			"strokes": [],
 			"hitStopMs": 50,
 			"shock": 1.6,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"yewu.great": {
 			"name": "长夜无月",
-			"clip": "knife_sky",
+			"clip": "fog_turn",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1690,
@@ -299,11 +315,11 @@
 			"hitStopMs": 50,
 			"shock": 1.6,
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"yewu.great2": {
 			"name": "长夜无月",
-			"clip": "knife_sky",
+			"clip": "fog_turn",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1795,
@@ -321,7 +337,7 @@
 			"shock": 1.6,
 			"glyph": "雾",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {
@@ -357,7 +373,15 @@
 				"english": "Thick Mist",
 				"about": "强 leaves its cloud for longer: it goes on striking.",
 				"part": "strong",
-				"linger": { "seconds": 3, "every": 0.6, "radius": 2.8, "share": 0.11 }
+				"linger": { "seconds": 3, "every": 0.6, "radius": 2.8, "share": 0.11 },
+				"show": {
+					"as": "one",
+					"falls": "dust",
+					"few": 14,
+					"mark": "dark",
+					"wide": 1.7,
+					"life": 1.8
+				}
 			},
 			{
 				"name": "风起",
@@ -365,7 +389,16 @@
 				"about": "强 reaches further.",
 				"part": "strong",
 				"reach": 1.3,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": {
+					"as": "lane",
+					"falls": "dust",
+					"few": 5,
+					"mark": "settle",
+					"wide": 1.2,
+					"count": 5,
+					"far": 5
+				}
 			}
 		],
 		[
@@ -374,7 +407,15 @@
 				"english": "Iron Sand",
 				"about": "Blows of 攻 leave a wound that bleeds.",
 				"part": "basic",
-				"bleed": 0.22
+				"bleed": 0.22,
+				"show": {
+					"as": "one",
+					"falls": "grains",
+					"few": 16,
+					"mark": "settle",
+					"wide": 0.8,
+					"touch": "#2b282d"
+				}
 			},
 			{
 				"name": "细砂",
@@ -382,7 +423,15 @@
 				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
 				"part": "basic",
 				"ready": 0.3,
-				"damage": 1.06
+				"damage": 1.06,
+				"show": {
+					"as": "one",
+					"falls": "dust",
+					"few": 7,
+					"mark": "settle",
+					"wide": 0.8,
+					"touch": "#f4efe2"
+				}
 			}
 		],
 		[
@@ -392,7 +441,17 @@
 				"about": "绝 does far more to those who are nearly beaten.",
 				"part": "ultimate",
 				"low": 0.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "slit",
+					"how": "shut",
+					"size": 2.6,
+					"mark": "dark",
+					"wide": 2.4,
+					"touch": "#2b282d",
+					"life": 1.6
+				}
 			},
 			{
 				"name": "不散",

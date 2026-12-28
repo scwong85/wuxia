@@ -8,6 +8,7 @@ extends Stage
 ## tell=1 prints where every button is, then BUTTONS, and FOES once there are some; tools/first_steps.mjs plays by it.
 ## runs=4 goes on with the same hero, home=1 stays in the village, area=valley begins there and fights whoever roams it.
 
+const AFTER_TALK: float = 0.3  ## seconds in which one more press of A does not begin the talk again
 const CLEARED: int = 90  ## the tide once a room is done
 const DOOR_REACH: float = 1.5
 ## What an epiphany changes, on its card.
@@ -20,6 +21,7 @@ var ledger: Ledger
 var title: TitlePanel
 var choice: ChoicePanel
 var talk: TalkPanel
+var film: FilmPanel
 var shop: ShopPanel
 var board: BoardPanel  ## the notices with the bounties
 var followers: Array[Follower] = []  ## who walks with this hero
@@ -34,6 +36,7 @@ var _offers: Array[Callable] = []  ## finds still to be shown
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
+var _quiet: float = 0.0  ## seconds without an open panel
 var _people: Dictionary[String, Person] = {}  ## who stands in this area, see World
 var _finds: Dictionary[int, Node3D] = {}  ## what lies here to be picked up, see World
 var _standing: String = ""  ## who and what is here, to notice when the story changes it
@@ -72,6 +75,7 @@ func _furnish() -> void:
 	Events.deed_done.connect(_on_deed)
 	Events.thing_struck.connect(_on_thing)
 	hero.acted.connect(_on_acted)
+	Events.swapped.connect(_on_swapped)
 	Events.parried.connect(func(hit: Dictionary) -> void:
 		if hit["target"] == hero:
 			did("perfect"))
@@ -82,12 +86,14 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "0.8"))
 	_again = int(options.get("runs", "1")) - 1
 	_tells = options.get("tell", "") == "1"
-	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new()]:
+	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new(), FilmPanel.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
 			_banner = panel
 		elif panel is ChoicePanel:
 			choice = panel
+		elif panel is FilmPanel:
+			film = panel
 		elif panel is TalkPanel:
 			talk = panel
 		elif panel is ShopPanel:
@@ -109,6 +115,10 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	hud.add_child(_set_out)
 	hud.move_child(_set_out, 2)  # over the signs, under every screen
 	PaperTheme.main(_set_out)
+	title.wants_film.connect(film.start)
+	film.ended.connect(func() -> void:
+		if record != null and not title.visible and not record.story.ahead.is_empty() and record.story.ahead[0].begins_with("film:"):
+			record.story.ahead.remove_at(0))
 	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
@@ -123,7 +133,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		title.show_heroes()
 	# To see that a hero travels: give=1 hands over the bot's hero as a file, load=<file> reads one and says who it is.
 	if options.get("give", "") == "1" and record != null:
-		record.take(Loot.roll(_rng, 3, 0.4))
+		record.take(Loot.roll(_rng, 3, 0.4, "", record.families()))
 		print("HERO_GIVEN ", hash(Saves.write(record)))
 		Saves.give_file(self, record)
 	if options.has("load") and not OS.has_feature("web"):
@@ -137,7 +147,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		hud.settings.open(options["page"])
 	elif options.has("page"):
 		for i: int in 5:
-			record.take(Loot.roll(_rng, 3, 0.4))
+			record.take(Loot.roll(_rng, 3, 0.4, "", record.families()))
 		record.pages["gudeng"] = 2
 		ledger.open(options["page"])
 
@@ -145,6 +155,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	slot = place_of_save
 	record = chosen
+	World.take_up_lessons(record.area, record)
 	Party.look = record.look
 	if slot > 0:
 		Settings.keep("name", record.name)
@@ -154,7 +165,7 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	hero.qi = hero.most_qi
 	if record.points_left() > 0:
 		hud.toast(Words.say("属性: %d points to spend, in your book.") % record.points_left(), PaperTheme.SEAL, 6.0)
-	for id: String in Array(record.hands) + [record.inner]:
+	for id: String in record.in_use():
 		if not record.ways_unpicked(id).is_empty():
 			hud.toast(Words.say("%s: a 变招 to choose, in your book.") % Screen.art_name(id), PaperTheme.SEAL, 6.0)
 	if shared.keeps() and (place == 0 or not in_run() and area() != record.area and Party.friends().is_empty()):
@@ -171,17 +182,27 @@ func _show_the_way() -> void:
 
 ## The hero in the fight becomes what the record says.
 func wear_record() -> void:
-	if Array(record.in_hands()) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
-		hero.slot = 0 if record.lent != "" else hero.slot
+	hero.lay_down(record.unarmed())
+	if not record.in_hands().is_empty() and Array(record.in_hands()) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
+		hero.slot = 0 if not record.lent.is_empty() else hero.slot
 		hero.take_up(record.in_hands())
 	hero.appearance = record.appearance
-	hero.shown = Appearance.shown(record.worn)
-	hero.learn(_build(), record.life())
+	hero.shown = Appearance.shown(record.worn, record.weapon_for(record.place_of(hero.slot)))
+	hero.learn(_build(), record.life(record.place_of(hero.slot)))
 	present()
 
 
+## The weapon of the other hand comes into use, with its own numbers, stones and colour. Friends hear of it with the next change.
+func _on_swapped(who: Fighter) -> void:
+	if who != hero or record == null or not record.lent.is_empty() or record.weapon_for(0) == record.weapon_for(1):
+		return
+	var place_now: int = record.place_of(hero.slot)
+	hero.change_numbers(_build(), record.life(place_now))
+	hero.dress_up(record.appearance, Appearance.shown(record.worn, record.weapon_for(place_now)))
+
+
 func _build() -> Build:
-	var made: Build = record.build()
+	var made: Build = record.build(record.place_of(hero.slot))
 	made.epiphanies = epiphanies + made.epiphanies
 	if _awake > 0.0:
 		for id: String in record.in_hands():
@@ -207,11 +228,14 @@ func _place_people() -> void:
 		var there: Dictionary = World.place_of(id, record)
 		var body: Person = Person.new(who["body"], who.get("weapon", ""))
 		scenery.add_child(body)
+		body.scale = Vector3.ONE * float(who.get("size", 1.0))
 		if who.has("look"):
 			body.dress(Appearance.stranger(int(who["look"])), {}, Color("#8d8a80"))
 		body.position = Fighter.land.footing(Terrain.pair(there["at"]), 0.6)
 		body.rotation.y = deg_to_rad(float(there.get("turn", 0.0)))
 		body.play(there.get("clip", who.get("clip", "idle")))
+		if there.has("carries"):
+			body.carry(there["carries"])
 		_people[id] = body
 	if not in_run() and World.area(area()).has("board"):
 		var about: Dictionary = World.area(area())["board"]
@@ -437,6 +461,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 func _place_bands() -> void:
 	if World.peaceful(area()):
 		_shelter = area()
+	if record != null:
+		World.take_up_lessons(area(), record)
 	var all: Array[Foe] = []
 	for i: int in World.area(area()).get("bands", []).size():
 		var about: Dictionary = World.area(area())["bands"][i]
@@ -618,7 +644,7 @@ static func _what_to_press(what: String) -> String:
 		"move":
 			return Words.say("the left thumb") if Settings.on_touch else Words.say("left stick") if Settings.on_pad else "WASD"
 		"talk":
-			return Words.say("the dark button above") if Settings.on_touch else "Start" if Settings.on_pad else "C"
+			return Words.say("the dark button above") if Settings.on_touch else "A" if Settings.on_pad else "C"
 	return Settings.label(what)
 
 
@@ -635,6 +661,9 @@ func _go_ahead() -> void:
 	if record.opening() and not World.in_opening(area()):
 		return  # in somebody else's world; the own prologue waits
 	var next: String = record.story.ahead[0]
+	if next.begins_with("film:"):
+		film.start(next.get_slice(":", 1))
+		return
 	if next.begins_with("scene:"):
 		_playing = next.get_slice(":", 1)
 		_scene = World.scene(_playing)["lines"].duplicate()
@@ -663,7 +692,7 @@ func _next_line() -> void:
 			_tell_news(record.story.act(one.get("then", []), record))
 			talk.hush()
 			if one.has("reply"):
-				talk.say(who, one["reply"], {}, _next_line)
+				_say_all(who, _pages_of(one["reply"]), {}, _next_line)
 			else:
 				_next_line()
 	talk.say(who, line["text"], answers, _next_line)
@@ -727,7 +756,7 @@ func start_again() -> void:
 
 func person_near() -> String:
 	for id: String in _people:
-		if _people[id].position.distance_to(hero.position) < 2.4:
+		if _people[id].position.distance_to(hero.position) < 2.4 and not World.place_of(id, record).get("mute", false):
 			return id
 	return ""
 
@@ -773,7 +802,22 @@ func speak_to(id: String) -> void:
 		if answers.size() == 1:
 			answers["Farewell."] = talk.cancel
 	_people[id].look_at(Vector3(hero.position.x, _people[id].position.y, hero.position.z), Vector3.UP, true)
-	talk.say(World.person(id)["name"], part["text"], answers, _heard_out.bind(id, part) if part.get("answers", []).is_empty() else Callable())
+	_say_all(World.person(id)["name"], _pages_of(part["text"]), answers, _heard_out.bind(id, part) if part.get("answers", []).is_empty() else Callable())
+
+
+## A longer speech comes page by page, and the answers with its last one.
+## What begins with ~ is not said by them, but told.
+func _say_all(who: String, pages: Array, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable()) -> void:
+	var text: String = str(pages[0])
+	var from: String = "" if text.begins_with("~") else who
+	if pages.size() > 1:
+		talk.say(from, text.trim_prefix("~"), {}, _say_all.bind(who, pages.slice(1), answers, closing))
+	else:
+		talk.say(from, text.trim_prefix("~"), answers, closing)
+
+
+static func _pages_of(text: Variant) -> Array:
+	return text if text is Array else [text]
 
 
 func _trade(id: String) -> void:
@@ -797,7 +841,7 @@ func _heard_out(id: String, part: Dictionary) -> void:
 func _answer(id: String, one: Dictionary) -> void:
 	_after_talk(record.story.act(one.get("then", []), record))
 	if one.has("reply"):
-		talk.say(World.person(id)["name"], one["reply"])
+		_say_all(World.person(id)["name"], _pages_of(one["reply"]))
 	else:
 		talk.cancel()
 
@@ -1084,7 +1128,7 @@ func _reward(what: String, luck: float) -> void:
 			record.silver += found
 			hud.toast(Words.say("+%d silver") % found)
 		"insight":
-			for id: String in Array(record.hands) + [record.inner]:
+			for id: String in record.in_use():
 				_practise(id, 24.0 + 6.0 * tier)
 			hud.toast("What you saw here sharpens every art you use.")
 		"standing":
@@ -1097,7 +1141,7 @@ func _reward(what: String, luck: float) -> void:
 		"gear":
 			var items: Array[Dictionary] = []
 			for i: int in 2:
-				items.append(Loot.roll(_rng, tier, luck))
+				items.append(Loot.roll(_rng, tier, luck, "", record.families()))
 			_offers.append(_offer_gear.bind(items))
 		"page":
 			_offers.append(_offer_pages.bind(_pages(), 2 if room()["kind"] == "boss" else 1))
@@ -1106,9 +1150,9 @@ func _reward(what: String, luck: float) -> void:
 ## Three arts whose pages lie here: one that the hero waits for, the others by chance.
 func _pages() -> Array[String]:
 	var own: Array[String] = []
-	own.assign(Array(record.hands) + [record.inner])
+	own.assign(record.in_use())
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
-	var made: Array[String] = [own[0]]
+	var made: Array[String] = own.slice(0, 1)
 	var others: Array[String] = []
 	others.assign(record.within_reach() + dungeon()["pages"] + dungeon()["pages"])
 	while made.size() < 3:
@@ -1137,7 +1181,7 @@ func _finish_offers() -> void:
 func _offer_gear(items: Array[Dictionary]) -> void:
 	var cards: Array[Dictionary] = []
 	for item: Dictionary in items:
-		var worn: Dictionary = record.worn.get(Loot.slot_of(item), {})
+		var worn: Dictionary = record.weapon_for(record.place_for(item)) if Loot.slot_of(item) == "weapon" else record.worn.get(Loot.slot_of(item), {})
 		var lines: PackedStringArray = Loot.lines(item)
 		lines.append(Words.say("now: %s") % (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else Words.say("nothing worn")))
 		cards.append({"title": Loot.title(item), "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
@@ -1180,7 +1224,7 @@ func _offer_rest() -> void:
 			hero.qi = hero.most_qi
 			_taken("Rested.")},
 		{"title": "Practise", "lines": PackedStringArray(["Every art you use gains practice."]), "take": func() -> void:
-			for id: String in Array(record.hands) + [record.inner]:
+			for id: String in record.in_use():
 				_practise(id, 35.0)
 			_taken("Practised until the tea was cold.")},
 	] as Array[Dictionary])
@@ -1309,7 +1353,7 @@ func _practise(id: String, gain: float) -> void:
 	match record.practise(id, gain):
 		"level":
 			hud.toast("%s: %s" % [Screen.art_name(id), Mastery.name_of(record.level_in(id))], PaperTheme.SEAL)
-			hero.learn(_build(), record.life())
+			hero.learn(_build(), record.life(record.place_of(hero.slot)))
 		"ripe":
 			hud.toast(Words.say("%s needs a 突破 to go on. Look at its 经脉图 in your book.") % Screen.art_name(id), PaperTheme.SEAL)
 
@@ -1317,7 +1361,7 @@ func _practise(id: String, gain: float) -> void:
 ## A room in which nobody touched the hero.
 func _praise_the_untouched() -> void:
 	if _untouched and hero.alive() and room()["kind"] in ["horde", "elite", "boss"]:
-		for id: String in Array(record.hands) + [record.inner]:
+		for id: String in record.in_use():
 			_practise(id, Mastery.UNTOUCHED * _worthy(plan["tier"]))
 		hud.toast("Nobody touched you: every art you use gains practice.")
 
@@ -1336,8 +1380,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif board.visible:
 			board.close()
 		elif not title.visible:
-			if not talk.open() and not _turn_to():
+			if not talk.open() and (pad != null or not _turn_to()):
 				ledger.open("self")
+		return
+	if pad != null and pad.pressed and pad.button_index == JOY_BUTTON_A and _a_turns_to():
+		Settings.use_up(JOY_BUTTON_A)
+		_turn_to()
+		get_viewport().set_input_as_handled()
 		return
 	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_M and Settings.keys.find_key(KEY_M) == null and record != null and not hud.busy():
 		open_map()
@@ -1345,6 +1394,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if ledger != null and (ledger.visible or shop.visible or board.visible or title.visible or choice.open() or talk.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return
 	super(event)
+
+
+## On a controller A is for whoever or whatever is near, and for 轻功 everywhere else. In a fight and in the air it only leaps.
+func _a_turns_to() -> bool:
+	return record != null and ready_to_play and _quiet > AFTER_TALK and not Settings.in_menu and not hud.busy() and not hud.covered and not in_fight() \
+			and hero.alive() and hero.leap == null and not hero.climbing and not nearby().is_empty()
 
 
 ## Esc and the settings also work while a screen is open.
@@ -1392,7 +1447,7 @@ func nearby() -> Dictionary:
 
 ## Alone, the world waits while its hero reads or talks.
 func rests() -> bool:
-	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible)
+	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible or film.visible)
 
 
 ## A phone may never come back to a game it has put aside.
@@ -1409,8 +1464,9 @@ func _process(delta: float) -> void:
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy
+		_quiet = 0.0 if busy or hud.busy() else _quiet + delta
 		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) or not nearby().is_empty()) and not in_fight() and not hud.busy()
-		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("Start" if Settings.on_pad else "C"))
+		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("C" if not Settings.on_pad else "Start" if nearby().is_empty() else "A"))
 		_set_out.reset_size()
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
@@ -1468,7 +1524,7 @@ func signs() -> Array[Dictionary]:
 			var far: float = _teachers[id].position.distance_to(hero.position)
 			if far < 9.0:
 				made.append({"at": _teachers[id].position + Vector3(0, 2.5, 0), "seal": str(StyleData.schools()[id]["name"]).left(1), "ink": Color(str(StyleData.schools()[id]["ink"])),
-					"text": StyleData.schools()[id]["master"]["name"] if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [StyleData.schools()[id]["master"]["name"], "Start" if Settings.on_pad else "C"]})
+					"text": StyleData.schools()[id]["master"]["name"] if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [StyleData.schools()[id]["master"]["name"], "A" if Settings.on_pad else "C"]})
 		if record != null:
 			made.append_array(_signs_of_the_world())
 		return made
@@ -1488,6 +1544,10 @@ func _signs_of_the_world() -> Array[Dictionary]:
 			for foe: Foe in band.foes:
 				if foe.alive():
 					made.append({"at": foe.position + Vector3(0, 2.3, 0), "seal": "!", "ink": PaperTheme.SEAL, "text": ""})
+		for foe: Foe in band.foes:
+			if foe.alive() and foe.rank() == "boss" and (band.mood != Band.Mood.FIGHT or band.since >= 1.3):
+				made.append({"at": foe.position + Vector3(0, 2.3, 0), "seal": foe.title().right(1) if Words.language == "zh" else foe.title().get_slice(" ", foe.title().count(" ")).left(1),
+					"ink": PaperTheme.SEAL, "text": foe.title(), "always": true})
 	var about: Dictionary = World.area(area())
 	for id: String in _people:
 		var far: float = _people[id].position.distance_to(hero.position)
@@ -1495,7 +1555,7 @@ func _signs_of_the_world() -> Array[Dictionary]:
 		if far < 9.0 or calls:
 			var name_of: String = World.person(id)["name"]
 			made.append({"at": _people[id].position + Vector3(0, 2.5, 0), "seal": "!" if calls else name_of.left(1), "ink": PaperTheme.SEAL if calls else PaperTheme.INK,
-				"text": name_of if far > 2.4 or Settings.on_touch else Words.say("%s: press %s") % [name_of, "Start" if Settings.on_pad else "C"]})
+				"text": name_of if far > 2.4 or Settings.on_touch or World.place_of(id, record).get("mute", false) else Words.say("%s: press %s") % [name_of, "A" if Settings.on_pad else "C"]})
 	for i: int in _finds:
 		if _finds[i].position.distance_to(hero.position) < 12.0:
 			made.append({"at": _finds[i].position + Vector3(0, 1.3, 0), "seal": "拾", "ink": PaperTheme.GOOD, "text": World.find_name(about["finds"][i])})
@@ -1520,8 +1580,9 @@ func _has_news(id: String) -> bool:
 			return true
 		if goal_now[1] == id and (goal_now[0] in ["talk", "lead"] or goal_now[0] == "bring" and record.story.items.get(goal_now[2], 0) >= int(goal_now[3])):
 			return true
+	var lends: bool = record.story.tasks.keys().any(func(task: String) -> bool: return record.story.goal_of(task)[1] in ["lend", "second"])
 	return ([World.words_of(id, record)] + World.words_of(id, record).get("answers", [])).any(func(part: Dictionary) -> bool:
-		return part.get("then", []).any(func(what: String) -> bool: return what.begins_with("start:")))
+		return part.get("then", []).any(func(what: String) -> bool: return what.begins_with("start:") or what.begins_with("flag:bout_") or lends and what.begins_with("lend:")))
 
 
 func shows_map() -> bool:
@@ -1562,12 +1623,20 @@ func map_points() -> Array[Dictionary]:
 	return made
 
 
+## Here one fight follows another, and the music of battle does not stop between them.
+func embattled() -> bool:
+	var while_so: Array = World.area(area()).get("battle_while", [])
+	return record != null and not while_so.is_empty() and Story.all_hold(while_so, record)
+
+
 func mood() -> PackedStringArray:
+	if film != null and film.visible:
+		return ["", ""]
 	var here: Dictionary = dungeon() if in_run() else World.area(area())
 	var track: String = here.get("music", "road")
 	if foes.any(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting and foe.rank() == "boss"):
 		track = "boss"
-	elif in_fight() or in_run() and tide > 0 and tide < CLEARED and room()["kind"] in ["horde", "elite"]:
+	elif in_fight() or not in_run() and embattled() or in_run() and tide > 0 and tide < CLEARED and room()["kind"] in ["horde", "elite"]:
 		track = "fight"
 	return [track, here.get("air", "wind")]
 
@@ -1620,11 +1689,11 @@ func _bot_learns() -> void:
 	for id: String in record.schools:
 		for art: String in StyleData.schools()[id]["styles"]:
 			record.be_taught(art)
-	for id: String in Array(record.hands) + [record.inner]:
+	for id: String in record.in_use():
 		for way: String in record.ways_to_break(id):
 			record.break_through(id, way)
 		_bot_picks(id)
-	record.spread(Attributes.suggest(record.level(), record.hands))
+	record.spread(Attributes.suggest(record.level(), record.in_hands()))
 	wear_record()
 
 
@@ -1638,7 +1707,7 @@ func _lead_the_bot() -> void:
 	if choice.open():
 		choice.pick(0)
 		if record != null and tide >= CLEARED:
-			for id: String in Array(record.hands) + [record.inner]:
+			for id: String in record.in_use():
 				for way: String in record.ways_to_break(id):
 					record.break_through(id, way)
 				_bot_picks(id)

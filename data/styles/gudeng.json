@@ -1,7 +1,7 @@
 {
 	"id": "gudeng",
-	"name": "孤灯剑法",
-	"english": "Lone Lamp",
+	"name": "孤影剑法",
+	"english": "Lone Shadow",
 	"about": "Waits, answers a blow, and ends it in a few strokes.",
 	"might": 1.42,
 	"family": "sword",
@@ -10,6 +10,11 @@
 	"stance": "lamp_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.45, "wash": 0.35, "bump": 0 },
+	"paint": {
+		"trace": "dark",
+		"second": { "as": "one", "stand": "slit", "how": "open", "size": 1.1, "high": 0.4 },
+		"full": { "as": "all", "stand": "slit", "how": "shut", "size": 2.6, "mark": "dark", "wide": 1.6 }
+	},
 	"sign": {
 		"rule": "stillness",
 		"name": "守",
@@ -32,7 +37,7 @@
 	"finisher": "gudeng.finisher",
 	"moves": {
 		"gudeng.light1": {
-			"name": "起灯",
+			"name": "起影",
 			"clip": "lamp_rise",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -49,7 +54,7 @@
 			"strokes": [{ "ms": [66, 150], "kind": "cut", "from": "weapon", "width": 0.65, "life": 0.45 }]
 		},
 		"gudeng.light2": {
-			"name": "落灯",
+			"name": "落影",
 			"clip": "lamp_fall",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -84,7 +89,7 @@
 			"heavy": true
 		},
 		"gudeng.1": {
-			"name": "挑灯",
+			"name": "候影",
 			"clip": "lamp_guard",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -100,10 +105,10 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [],
 			"answer": { "ms": [20, 620], "move": "gudeng.flare" },
-			"hint": "Raise the lamp and wait. Any blow that comes is answered for you."
+			"hint": "Stand as still as your shadow and wait. Any blow that comes is answered for you."
 		},
 		"gudeng.2": {
-			"name": "剪烛",
+			"name": "剪影",
 			"clip": "lamp_snip",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -125,7 +130,7 @@
 			"hint": "Two cuts that close like scissors."
 		},
 		"gudeng.3": {
-			"name": "掩火",
+			"name": "掩月",
 			"clip": "lamp_cover",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -151,10 +156,10 @@
 			],
 			"heavy": true,
 			"safeMs": [0, 260],
-			"hint": "Hide the flame while you step back, then cut low out of the dark."
+			"hint": "Step back out of the moonlight, then cut low out of the dark."
 		},
 		"gudeng.4": {
-			"name": "灯花落",
+			"name": "影落",
 			"clip": "lamp_drop",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -184,7 +189,7 @@
 			"hint": "Rise without a sound and fall on one enemy."
 		},
 		"gudeng.5": {
-			"name": "长夜独明",
+			"name": "长夜独立",
 			"clip": "lamp_night",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -200,12 +205,14 @@
 			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
 			"strokes": [
 				{
-					"ms": [905, 1000],
-					"kind": "cut",
+					"ms": [855, 970],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 1.9,
-					"life": 1.7,
-					"reach": 3
+					"path": "line",
+					"size": 9.5,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -214,10 +221,10 @@
 			"hitStopMs": 200,
 			"shock": 1.2,
 			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
-			"hint": "The night grows dark, and one line of light ends it. A blow that comes meanwhile brings the light at once."
+			"hint": "The dark closes in, and one stroke ends it. A blow that comes meanwhile brings the stroke at once."
 		},
 		"gudeng.flare": {
-			"name": "灯焰",
+			"name": "惊影",
 			"clip": "lamp_point",
 			"clipFromMs": 10,
 			"clipSpeed": 1,
@@ -275,7 +282,7 @@
 			"shock": 1.6
 		},
 		"gudeng.counter": {
-			"name": "还灯",
+			"name": "还影",
 			"clip": "lamp_rise",
 			"clipFromMs": 38,
 			"clipSpeed": 1,
@@ -323,7 +330,7 @@
 			"shock": 0.9
 		},
 		"gudeng.light4": {
-			"name": "残焰",
+			"name": "余影",
 			"clip": "lamp_rise",
 			"clipFromMs": 38,
 			"clipSpeed": 1,
@@ -341,7 +348,7 @@
 			"heavy": true
 		},
 		"gudeng.counter2": {
-			"name": "还灯",
+			"name": "还影",
 			"clip": "lamp_rise",
 			"clipFromMs": 38,
 			"clipSpeed": 1,
@@ -366,10 +373,10 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"gudeng.5b": {
-			"name": "长夜独明",
+			"name": "长夜独立",
 			"clip": "lamp_night",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -385,12 +392,14 @@
 			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
 			"strokes": [
 				{
-					"ms": [905, 1000],
-					"kind": "cut",
+					"ms": [855, 970],
+					"kind": "thrust",
+					"width": 0.9,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 2.18,
-					"life": 1.7,
-					"reach": 3.6
+					"path": "line",
+					"size": 9.5,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -399,11 +408,11 @@
 			"hitStopMs": 200,
 			"shock": 1.2,
 			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
-			"hint": "The night grows dark, and one line of light ends it. A blow that comes meanwhile brings the light at once.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"hint": "The dark closes in, and one stroke ends it. A blow that comes meanwhile brings the stroke at once.",
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"gudeng.great": {
-			"name": "万家灯火",
+			"name": "万籁俱寂",
 			"clip": "lamp_night",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -419,12 +428,54 @@
 			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
 			"strokes": [
 				{
-					"ms": [905, 1000],
-					"kind": "cut",
+					"ms": [855, 970],
+					"kind": "thrust",
+					"width": 0.98,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 2.36,
-					"life": 1.7,
-					"reach": 3.96
+					"path": "line",
+					"size": 9.5,
+					"turn": 0
+				},
+				{
+					"ms": [1025, 1140],
+					"kind": "thrust",
+					"width": 0.37,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 10
+				},
+				{
+					"ms": [1160, 1275],
+					"kind": "thrust",
+					"width": 0.37,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": -10
+				},
+				{
+					"ms": [1295, 1410],
+					"kind": "thrust",
+					"width": 0.37,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 16
+				},
+				{
+					"ms": [1430, 1545],
+					"kind": "thrust",
+					"width": 0.98,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 0
 				}
 			],
 			"heavy": false,
@@ -433,12 +484,12 @@
 			"hitStopMs": 45,
 			"shock": 1.2,
 			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
-			"hint": "One line of light, and then a thousand lamps.",
+			"hint": "One stroke, then your shadow strikes from every side. Then nothing makes a sound.",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"gudeng.great2": {
-			"name": "万家灯火",
+			"name": "万籁俱寂",
 			"clip": "lamp_night",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
@@ -462,12 +513,74 @@
 			"dash": { "metres": 6.5, "fromMs": 900, "toMs": 985 },
 			"strokes": [
 				{
-					"ms": [905, 1000],
-					"kind": "cut",
+					"ms": [855, 970],
+					"kind": "thrust",
+					"width": 1.06,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 2.58,
-					"life": 1.7,
-					"reach": 4.44
+					"path": "line",
+					"size": 9.5,
+					"turn": 0
+				},
+				{
+					"ms": [1015, 1130],
+					"kind": "thrust",
+					"width": 0.4,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 10
+				},
+				{
+					"ms": [1140, 1255],
+					"kind": "thrust",
+					"width": 0.4,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": -10
+				},
+				{
+					"ms": [1265, 1380],
+					"kind": "thrust",
+					"width": 0.4,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 16
+				},
+				{
+					"ms": [1390, 1505],
+					"kind": "thrust",
+					"width": 0.4,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": -16
+				},
+				{
+					"ms": [1515, 1630],
+					"kind": "thrust",
+					"width": 0.4,
+					"life": 1,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 5
+				},
+				{
+					"ms": [1640, 1755],
+					"kind": "thrust",
+					"width": 1.06,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "line",
+					"size": 9.5,
+					"turn": 0
 				}
 			],
 			"heavy": false,
@@ -476,10 +589,10 @@
 			"hitStopMs": 45,
 			"shock": 1.2,
 			"answer": { "ms": [120, 880], "move": "gudeng.dawn" },
-			"hint": "One line of light, and then a thousand lamps.",
-			"glyph": "灯",
+			"hint": "One stroke, then your shadow strikes from every side. Then nothing makes a sound.",
+			"glyph": "孤",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {
@@ -518,37 +631,64 @@
 	"ways": [
 		[
 			{
-				"name": "一灯",
-				"english": "One Lamp",
+				"name": "一线",
+				"english": "A Single Line",
 				"about": "强 is stronger, most of all against a wounded enemy.",
 				"part": "strong",
 				"damage": 1.15,
-				"low": 0.35
+				"low": 0.35,
+				"show": { "as": "one", "line": "cut", "mark": "slit", "wide": 1.4, "touch": "#f4efe2" }
 			},
 			{
-				"name": "分灯",
-				"english": "Lamp to Lamp",
+				"name": "分影",
+				"english": "Parted Shadow",
 				"about": "强 passes on to everybody near the target.",
 				"part": "strong",
-				"splash": { "radius": 2.6, "share": 0.34 }
+				"splash": { "radius": 2.6, "share": 0.34 },
+				"show": {
+					"as": "near",
+					"line": "line",
+					"stand": "double",
+					"how": "open",
+					"size": 1.1,
+					"touch": "#2b282d"
+				}
 			}
 		],
 		[
 			{
-				"name": "熄灯",
-				"english": "Lights Out",
+				"name": "无光",
+				"english": "No Light",
 				"about": "The answer ends a wounded enemy.",
 				"part": "answer",
 				"damage": 1.1,
-				"low": 0.7
+				"low": 0.7,
+				"show": {
+					"as": "one",
+					"stand": "double",
+					"how": "shut",
+					"size": 1.9,
+					"touch": "#2b282d",
+					"life": 1
+				}
 			},
 			{
-				"name": "灯影",
-				"english": "Lamplight",
+				"name": "回影",
+				"english": "Turning Shadow",
 				"about": "The answer strikes all around you.",
 				"part": "answer",
 				"around": true,
-				"reach": 1.3
+				"reach": 1.3,
+				"show": {
+					"as": "round",
+					"stand": "double",
+					"how": "open",
+					"size": 1.6,
+					"count": 3,
+					"far": 2.2,
+					"touch": "#2b282d",
+					"life": 0.9
+				}
 			}
 		],
 		[
@@ -557,15 +697,33 @@
 				"english": "Long Night",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "slit",
+					"how": "shut",
+					"size": 3.2,
+					"mark": "dark",
+					"wide": 2.4,
+					"life": 1.5
+				}
 			},
 			{
-				"name": "灯会",
-				"english": "Lantern Feast",
-				"about": "After 绝 the ground burns around you.",
+				"name": "月下",
+				"english": "Under the Moon",
+				"about": "After 绝 a circle of moonlight goes with you and wounds whoever stands in it.",
 				"part": "ultimate",
 				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.29, "follows": true },
-				"bleed": 0.25
+				"bleed": 0.25,
+				"show": {
+					"as": "round",
+					"stand": "double",
+					"how": "open",
+					"size": 1.8,
+					"count": 4,
+					"far": 2.6,
+					"touch": "#2b282d"
+				}
 			}
 		]
 	]

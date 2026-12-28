@@ -112,7 +112,7 @@ func _schooled(style: String) -> Vector2:
 
 
 ## A move as this fighter performs it: earlier cancels, longer reach, and strokes that grow with mastery.
-func tune(move: Dictionary, style: String, part: String = "", way: Dictionary = {}) -> Dictionary:
+func tune(move: Dictionary, style: String, part: String = "", way: Dictionary = {}, grown: float = 1.0) -> Dictionary:
 	var made: Dictionary = move.duplicate()
 	var early: float = minf(plus("cancelEarlyMs"), float(move["cancelFromMs"]) * 0.2)  # quick moves gain less
 	if early > 0.0:
@@ -128,16 +128,21 @@ func tune(move: Dictionary, style: String, part: String = "", way: Dictionary = 
 			if shape.has(size):
 				shape[size] = float(shape[size]) * reach
 		made["shape"] = shape
-	made["strokes"] = _strokes(move["strokes"], tier_of(style), reach)
+	made["strokes"] = _strokes(move["strokes"], tier_of(style), reach, grown, StyleData.load_style(style).get("brush", {}) if style != "" else {})
 	return made
 
 
-func _strokes(plain: Array, tier: int, reach: float) -> Array:
+## `grown` is how much larger the small rule of the style has made this move. The brush grows with it.
+func _strokes(plain: Array, tier: int, reach: float, grown: float, brush: Dictionary) -> Array:
 	var made: Array = []
 	for one: Dictionary in plain:
 		var look: Dictionary = one.duplicate()
-		look["width"] = float(one["width"]) * WIDTHS[tier]
-		look["reach"] = float(one.get("reach", 0.0)) + (reach - 1.0) * 2.0
+		look["width"] = float(one["width"]) * WIDTHS[tier] * grown
+		look["reach"] = float(one.get("reach", 0.0)) + (reach * grown - 1.0) * 2.0
+		if look.has("size"):
+			look["size"] = float(one["size"]) * reach * grown
+		if brush.has("late"):  # the cut opens when the blade is long past
+			look["late"] = float(brush["late"])
 		look["layer"] = 0
 		made.append(look)
 		if tier >= 2:  # a second brush in the colour of the 内功, further in and drier
@@ -145,8 +150,17 @@ func _strokes(plain: Array, tier: int, reach: float) -> Array:
 			under["width"] = float(look["width"]) * 0.55
 			under["reach"] = float(look["reach"]) - 0.45
 			under["life"] = float(look["life"]) * 1.35
+			if under.has("size"):
+				under["size"] = float(look["size"]) * 0.93
 			under["layer"] = 1
 			made.append(under)
+		if brush.has("echo"):  # the shadow strikes a moment later
+			var pale: Dictionary = look.duplicate()
+			pale["late"] = float(brush["echo"])
+			pale["reach"] = float(look["reach"]) + 0.35
+			pale["life"] = float(look["life"]) * 1.3
+			pale["layer"] = 3
+			made.append(pale)
 		if inner != "" and rule().has("echo"):
 			var late: Dictionary = look.duplicate()
 			late["width"] = float(look["width"]) * 0.7

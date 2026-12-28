@@ -8,7 +8,23 @@
 	"school": "beishuo",
 	"stance": "spear_idle",
 	"weapon": { "model": "Spear", "tip": 1.66 },
-	"brush": { "split": 0.15, "wash": 0, "bump": 0.3 },
+	"brush": { "split": 0.15, "wash": 0, "bump": 0.3, "form": "beam" },
+	"paint": {
+		"falls": "splinters",
+		"trace": "bars",
+		"second": { "as": "one", "stand": "gate", "how": "shut", "size": 1 },
+		"full": {
+			"as": "round",
+			"stand": "gate",
+			"how": "rise",
+			"size": 2,
+			"count": 4,
+			"far": 2.6,
+			"life": 1.6,
+			"mark": "bars",
+			"wide": 2.6
+		}
+	},
 	"sign": {
 		"rule": "gate",
 		"name": "闩",
@@ -36,54 +52,77 @@
 	"moves": {
 		"tieshuan.light1": {
 			"name": "探门",
-			"clip": "spear_thrust",
-			"clipFromMs": 0,
+			"clip": "gate_push",
+			"clipFromMs": 2,
 			"clipSpeed": 1,
-			"lengthMs": 460,
-			"hitWindowsMs": [[72, 125]],
-			"dodgeFromMs": 140,
-			"cancelFromMs": 225,
+			"lengthMs": 384,
+			"hitWindowsMs": [[60, 104]],
+			"dodgeFromMs": 117,
+			"cancelFromMs": 188,
 			"shape": { "type": "line", "length": 3.7, "width": 1.3 },
-			"damage": 0.8,
-			"posture": 9,
+			"damage": 0.667,
+			"posture": 7.5,
 			"qi": 0,
 			"knockback": 1,
-			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 110 },
-			"strokes": [{ "ms": [60, 130], "kind": "thrust", "from": "weapon", "width": 0.32, "life": 0.4 }]
+			"dash": { "metres": 0.7, "fromMs": 25, "toMs": 92 },
+			"strokes": [
+				{
+					"ms": [2, 98],
+					"kind": "thrust",
+					"width": 0.5,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "across",
+					"size": 2,
+					"out": 1.9
+				}
+			]
 		},
 		"tieshuan.light2": {
 			"name": "守门",
-			"clip": "spear_thrust",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 460,
-			"hitWindowsMs": [[72, 125]],
-			"dodgeFromMs": 140,
-			"cancelFromMs": 225,
+			"clip": "drum_ram",
+			"clipFromMs": 489,
+			"clipSpeed": 1.783,
+			"lengthMs": 361,
+			"hitWindowsMs": [[57, 98]],
+			"dodgeFromMs": 110,
+			"cancelFromMs": 177,
 			"shape": { "type": "line", "length": 3.7, "width": 1.3 },
-			"damage": 0.85,
-			"posture": 9,
+			"damage": 0.667,
+			"posture": 7.1,
 			"qi": 0,
 			"knockback": 1,
-			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 110 },
-			"strokes": [{ "ms": [60, 130], "kind": "thrust", "from": "weapon", "width": 0.32, "life": 0.4 }]
+			"dash": { "metres": 0.7, "fromMs": 24, "toMs": 86 },
+			"strokes": [
+				{
+					"ms": [2, 92],
+					"kind": "thrust",
+					"width": 0.5,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "across",
+					"size": 2.6,
+					"out": 2.6,
+					"high": -0.25
+				}
+			]
 		},
 		"tieshuan.light3": {
 			"name": "关门",
 			"clip": "spear_sweep",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 640,
-			"hitWindowsMs": [[95, 185]],
-			"dodgeFromMs": 205,
-			"cancelFromMs": 310,
+			"clipFromMs": 24,
+			"clipSpeed": 0.722,
+			"lengthMs": 852,
+			"hitWindowsMs": [[98, 223]],
+			"dodgeFromMs": 250,
+			"cancelFromMs": 396,
 			"shape": { "type": "arc", "radius": 3.4, "degrees": 190 },
-			"damage": 1.1,
-			"posture": 17,
+			"damage": 1.404,
+			"posture": 21.7,
 			"qi": 0,
 			"knockback": 1.2,
-			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 160 },
-			"strokes": [{ "ms": [85, 200], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
+			"dash": { "metres": 0.6, "fromMs": 41, "toMs": 188 },
+			"strokes": [{ "ms": [88, 243], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
 			"heavy": true
 		},
 		"tieshuan.1": {
@@ -101,7 +140,30 @@
 			"qi": 16,
 			"knockback": 2.6,
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
-			"strokes": [{ "ms": [105, 350], "kind": "cut", "from": "weapon", "width": 1, "life": 0.6 }],
+			"strokes": [
+				{
+					"ms": [50, 165],
+					"kind": "thrust",
+					"width": 0.75,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 3.4,
+					"out": 2.4,
+					"high": 0.45
+				},
+				{
+					"ms": [180, 295],
+					"kind": "thrust",
+					"width": 0.75,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 3.4,
+					"out": 2.4,
+					"high": -0.45
+				}
+			],
 			"heavy": true,
 			"steady": true,
 			"hint": "Plants the spear. For three seconds nobody comes through in front."
@@ -121,7 +183,18 @@
 			"qi": 14,
 			"knockback": 0.6,
 			"dash": { "metres": 1, "fromMs": 40, "toMs": 180 },
-			"strokes": [{ "ms": [125, 225], "kind": "cut", "from": "weapon", "width": 1, "life": 0.6 }],
+			"strokes": [
+				{
+					"ms": [65, 180],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.6,
+					"out": 2.2
+				}
+			],
 			"heavy": true,
 			"hold": { "by": "point", "ms": 600 }
 		},
@@ -159,49 +232,75 @@
 			"knockback": 0.3,
 			"dash": { "metres": 1.8, "fromMs": 60, "toMs": 660 },
 			"strokes": [
-				{ "ms": [60, 102], "kind": "thrust", "from": "weapon", "width": 0.28, "life": 0.35 },
 				{
-					"ms": [142, 184],
+					"ms": [0, 115],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": -9
 				},
 				{
-					"ms": [224, 266],
+					"ms": [82, 197],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": 7
 				},
 				{
-					"ms": [306, 348],
+					"ms": [164, 279],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": -4
 				},
 				{
-					"ms": [388, 430],
+					"ms": [246, 361],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": 10
 				},
 				{
-					"ms": [470, 512],
+					"ms": [328, 443],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": -7
 				},
 				{
-					"ms": [608, 690],
+					"ms": [410, 525],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.35,
 					"from": "weapon",
+					"path": "line",
+					"size": 3.6,
+					"turn": 3
+				},
+				{
+					"ms": [558, 673],
+					"kind": "thrust",
 					"width": 0.7,
 					"life": 0.7,
-					"reach": 0.6
+					"from": "weapon",
+					"path": "across",
+					"size": 2.8,
+					"out": 3.4
 				}
 			],
 			"final": { "damage": 1.5, "posture": 24, "knockback": 3.6, "heavy": true }
@@ -221,7 +320,18 @@
 			"qi": 0,
 			"knockback": 0.6,
 			"dash": { "metres": 1, "fromMs": 40, "toMs": 180 },
-			"strokes": [{ "ms": [125, 225], "kind": "cut", "from": "weapon", "width": 1, "life": 0.6 }],
+			"strokes": [
+				{
+					"ms": [65, 180],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 2.4
+				}
+			],
 			"heavy": true
 		},
 		"tieshuan.counter": {
@@ -277,7 +387,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"tieshuan.finisher": {
 			"name": "封门",
@@ -311,7 +421,7 @@
 		},
 		"tieshuan.5": {
 			"name": "万夫莫开",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -326,20 +436,100 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [385, 500],
+					"kind": "thrust",
+					"width": 1,
+					"life": 2.4,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 2.4
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 0,
+					"high": -0.35
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [555, 670],
+					"kind": "thrust",
+					"width": 1,
+					"life": 2.15,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 1.6
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 90,
+					"high": -0.35
+				},
+				{
+					"ms": [725, 840],
+					"kind": "thrust",
+					"width": 1,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 180,
+					"high": -0.35
+				},
+				{
+					"ms": [895, 1010],
+					"kind": "thrust",
+					"width": 1,
+					"life": 1.65,
+					"from": "weapon",
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 270,
+					"high": -0.35
+				},
+				{
+					"ms": [1065, 1180],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 0,
+					"high": 0.75
+				},
+				{
+					"ms": [1095, 1210],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 90,
+					"high": 0.75
+				},
+				{
+					"ms": [1125, 1240],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 180,
+					"high": 0.75
+				},
+				{
+					"ms": [1155, 1270],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 7.8,
+					"out": 3.74,
+					"turn": 270,
+					"high": 0.75
 				}
 			],
 			"steady": true,
@@ -349,7 +539,7 @@
 		},
 		"tieshuan.5b": {
 			"name": "万夫莫开",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -364,31 +554,111 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [385, 500],
+					"kind": "thrust",
+					"width": 1.12,
+					"life": 2.4,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 3.7
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 0,
+					"high": -0.35
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [555, 670],
+					"kind": "thrust",
+					"width": 1.12,
+					"life": 2.15,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 2.9
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 90,
+					"high": -0.35
+				},
+				{
+					"ms": [725, 840],
+					"kind": "thrust",
+					"width": 1.12,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 180,
+					"high": -0.35
+				},
+				{
+					"ms": [895, 1010],
+					"kind": "thrust",
+					"width": 1.12,
+					"life": 1.65,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 270,
+					"high": -0.35
+				},
+				{
+					"ms": [1065, 1180],
+					"kind": "thrust",
+					"width": 0.9,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 0,
+					"high": 0.75
+				},
+				{
+					"ms": [1095, 1210],
+					"kind": "thrust",
+					"width": 0.9,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 90,
+					"high": 0.75
+				},
+				{
+					"ms": [1125, 1240],
+					"kind": "thrust",
+					"width": 0.9,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 180,
+					"high": 0.75
+				},
+				{
+					"ms": [1155, 1270],
+					"kind": "thrust",
+					"width": 0.9,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 270,
+					"high": 0.75
 				}
 			],
 			"steady": true,
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"rain": { "tier": 1, "radius": 6, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 6, "count": 50 }
 		},
 		"tieshuan.great": {
 			"name": "铁壁千关",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -403,31 +673,111 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [385, 500],
+					"kind": "thrust",
+					"width": 1.22,
+					"life": 2.4,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 3.7
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 0,
+					"high": -0.35
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [555, 670],
+					"kind": "thrust",
+					"width": 1.22,
+					"life": 2.15,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 2.9
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 90,
+					"high": -0.35
+				},
+				{
+					"ms": [725, 840],
+					"kind": "thrust",
+					"width": 1.22,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 180,
+					"high": -0.35
+				},
+				{
+					"ms": [895, 1010],
+					"kind": "thrust",
+					"width": 1.22,
+					"life": 1.65,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 270,
+					"high": -0.35
+				},
+				{
+					"ms": [1065, 1180],
+					"kind": "thrust",
+					"width": 0.98,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 0,
+					"high": 0.75
+				},
+				{
+					"ms": [1095, 1210],
+					"kind": "thrust",
+					"width": 0.98,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 90,
+					"high": 0.75
+				},
+				{
+					"ms": [1125, 1240],
+					"kind": "thrust",
+					"width": 0.98,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 180,
+					"high": 0.75
+				},
+				{
+					"ms": [1155, 1270],
+					"kind": "thrust",
+					"width": 0.98,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 270,
+					"high": 0.75
 				}
 			],
 			"steady": true,
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"rain": { "tier": 2, "radius": 10, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 60, "each": true }
 		},
 		"tieshuan.great2": {
 			"name": "铁壁千关",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -442,27 +792,107 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [385, 500],
+					"kind": "thrust",
+					"width": 1.32,
+					"life": 2.4,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 3.7
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 0,
+					"high": -0.35
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [555, 670],
+					"kind": "thrust",
+					"width": 1.32,
+					"life": 2.15,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 2.9
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 90,
+					"high": -0.35
+				},
+				{
+					"ms": [725, 840],
+					"kind": "thrust",
+					"width": 1.32,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 180,
+					"high": -0.35
+				},
+				{
+					"ms": [895, 1010],
+					"kind": "thrust",
+					"width": 1.32,
+					"life": 1.65,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 270,
+					"high": -0.35
+				},
+				{
+					"ms": [1065, 1180],
+					"kind": "thrust",
+					"width": 1.06,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 0,
+					"high": 0.75
+				},
+				{
+					"ms": [1095, 1210],
+					"kind": "thrust",
+					"width": 1.06,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 90,
+					"high": 0.75
+				},
+				{
+					"ms": [1125, 1240],
+					"kind": "thrust",
+					"width": 1.06,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 180,
+					"high": 0.75
+				},
+				{
+					"ms": [1155, 1270],
+					"kind": "thrust",
+					"width": 1.06,
+					"life": 1.6,
+					"from": "weapon",
+					"path": "across",
+					"size": 9.9,
+					"out": 4.75,
+					"turn": 270,
+					"high": 0.75
 				}
 			],
 			"steady": true,
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"rain": { "tier": 2, "radius": 10, "count": 60, "kind": "flakes", "each": true },
+			"rain": { "tier": 2, "radius": 10, "count": 60, "each": true },
 			"glyph": "关"
 		}
 	},
@@ -503,7 +933,15 @@
 				"about": "强 breaks far more posture.",
 				"part": "strong",
 				"posture": 1.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "gate",
+					"how": "shut",
+					"size": 1.9,
+					"mark": "bars",
+					"wide": 1.4
+				}
 			},
 			{
 				"name": "开门",
@@ -512,7 +950,8 @@
 				"part": "strong",
 				"reach": 1.25,
 				"knock": 1.5,
-				"damage": 1.38
+				"damage": 1.38,
+				"show": { "as": "front", "stand": "gate", "how": "open", "size": 1.7, "count": 2, "far": 2 }
 			}
 		],
 		[
@@ -521,7 +960,16 @@
 				"english": "One Man",
 				"about": "Blows of 攻 are stronger among a crowd.",
 				"part": "basic",
-				"crowd": 0.35
+				"crowd": 0.35,
+				"show": {
+					"as": "feet",
+					"mark": "bars",
+					"wide": 1.8,
+					"stand": "gate",
+					"how": "rise",
+					"size": 1,
+					"far": 1
+				}
 			},
 			{
 				"name": "长关",
@@ -529,7 +977,8 @@
 				"about": "Blows of 攻 reach further.",
 				"part": "basic",
 				"reach": 1.2,
-				"damage": 1
+				"damage": 1,
+				"show": { "as": "lane", "mark": "bars", "wide": 0.9, "count": 4, "far": 4 }
 			}
 		],
 		[
@@ -538,14 +987,33 @@
 				"english": "Break the Pass",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "gate",
+					"how": "drop",
+					"size": 3.2,
+					"mark": "bars",
+					"wide": 2.2,
+					"falls": "splinters",
+					"few": 14,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "连关",
 				"english": "Pass after Pass",
 				"about": "After 绝 the spears go on around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.28, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.28, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "gate",
+					"how": "rise",
+					"size": 1.4,
+					"count": 4,
+					"far": 2.4
+				}
 			}
 		]
 	]

@@ -1,5 +1,6 @@
 """Makes the music and the sound of places in assets/music from plucked strings, a flute, drums and noise, so nothing has
 to be licensed. Everything is written into a ring, so each piece goes on without a seam.
+Its pieces calm, road, fight and boss are not in use at present (see PIECES in scripts/view/music.gd); water, birds, wind and bamboo are.
 
 Usage: python art/make_music.py   (needs numpy, and ffmpeg for the Ogg files)
 """

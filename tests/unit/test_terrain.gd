@@ -78,3 +78,41 @@ func test_leaps() -> void:
 	assert_lt(Leap.between(Vector3.ZERO, Vector3(2, 0, 0)).seconds, up.seconds)
 	var down: Leap = Leap.fall(Vector3(0, 4, 0), 0.0)
 	assert_lt(down.at(down.seconds * 0.5).y, 4.0)
+
+
+## Every river and pond: a step from dry ground, in any direction and as far as a dash goes in one frame, never ends in the
+## water nor beyond it. Bridges carry from bank to bank.
+func test_water_is_a_border_everywhere() -> void:
+	var found: int = 0
+	for file: String in DirAccess.get_files_at("res://data/places"):
+		var layout: Dictionary = StyleData.place(file.get_basename())
+		if layout.get("water", []).is_empty():
+			continue
+		found += 1
+		var place: Terrain = Terrain.from_layout(layout)
+		var wrong: PackedVector2Array = []
+		for x: int in range(-int(place.half.x), int(place.half.x) + 1):
+			for z: int in range(-int(place.half.y), int(place.half.y) + 1):
+				var from: Vector2 = Vector2(x, z)
+				var top: float = place.surface(from)
+				if place.over_water(from, top) or not place.over_water(from, 0.0, 2.6):  # far from any
+					continue
+				for i: int in 12:
+					var at: Vector2 = from
+					var y: float = top
+					for step: int in 10:
+						at = place.ashore(at, at + Vector2.RIGHT.rotated(TAU * i / 12.0) * 0.25, y)
+						y = place.surface(at, y)
+						if place.over_water(at, y):
+							wrong.append(at)
+							break
+		assert_eq(wrong.size(), 0, "%s: %s" % [file, wrong.slice(0, 4)])
+		for bridge: Dictionary in layout["solids"].filter(func(one: Dictionary) -> bool: return one["kind"] == "bridge"):
+			var middle: Vector2 = Terrain.pair(bridge["at"])
+			var along: Vector2 = Vector2.UP.rotated(-deg_to_rad(float(bridge.get("turn", 0.0))))
+			for way: Vector2 in [along, -along] as Array[Vector2]:
+				var at: Vector2 = middle
+				for step: int in 60:
+					at = place.ashore(at, at + way * 0.1, place.surface(at, 0.4))
+				assert_gt(at.distance_to(middle), 5.0, "%s: over the bridge" % file)
+	assert_gt(found, 7)

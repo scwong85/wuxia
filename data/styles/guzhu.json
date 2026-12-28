@@ -9,7 +9,14 @@
 	"outer": 0.8,
 	"stance": "sabre_idle",
 	"weapon": { "model": "Sabre", "tip": 1.04 },
-	"brush": { "split": 0.65, "wash": 0, "bump": 0.15 },
+	"brush": { "split": 0.65, "wash": 0, "bump": 0.15, "form": "torn", "edge": "#b3261c" },
+	"paint": {
+		"falls": "flecks",
+		"trace": "deep",
+		"touch": "#b3261c",
+		"second": { "as": "one", "falls": "flecks", "few": 9, "mark": "deep", "wide": 0.7 },
+		"full": { "as": "all", "mark": "deep", "wide": 1.9, "line": "cut", "falls": "flecks", "few": 12 }
+	},
 	"sign": {
 		"rule": "stake",
 		"name": "孤注",
@@ -36,54 +43,95 @@
 	"moves": {
 		"guzhu.light1": {
 			"name": "敞怀",
-			"clip": "sabre_chop",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 640,
-			"hitWindowsMs": [[128, 200]],
-			"dodgeFromMs": 220,
-			"cancelFromMs": 330,
+			"clip": "axe_whirl",
+			"clipFromMs": 427,
+			"clipSpeed": 1.112,
+			"lengthMs": 911,
+			"hitWindowsMs": [[128, 238]],
+			"dodgeFromMs": 269,
+			"cancelFromMs": 437,
 			"shape": { "type": "arc", "radius": 2.5, "degrees": 130 },
-			"damage": 1,
-			"posture": 14,
+			"damage": 1.324,
+			"posture": 18.5,
 			"qi": 0,
 			"knockback": 1.2,
-			"dash": { "metres": 0.8, "fromMs": 60, "toMs": 180 },
-			"strokes": [{ "ms": [112, 215], "kind": "cut", "from": "weapon", "width": 1, "life": 0.5 }]
+			"dash": { "metres": 0.8, "fromMs": 60, "toMs": 208 },
+			"strokes": [
+				{
+					"ms": [58, 197],
+					"kind": "thrust",
+					"width": 1.2,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "fan",
+					"size": 2.4
+				}
+			]
 		},
 		"guzhu.light2": {
 			"name": "不顾",
-			"clip": "sabre_side",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 620,
-			"hitWindowsMs": [[105, 190]],
-			"dodgeFromMs": 210,
-			"cancelFromMs": 320,
+			"clip": "drum_ram",
+			"clipFromMs": 443,
+			"clipSpeed": 2.039,
+			"lengthMs": 426,
+			"hitWindowsMs": [[72, 130]],
+			"dodgeFromMs": 144,
+			"cancelFromMs": 220,
 			"shape": { "type": "arc", "radius": 2.7, "degrees": 190 },
-			"damage": 1,
-			"posture": 14,
+			"damage": 0.686,
+			"posture": 9.6,
 			"qi": 0,
 			"knockback": 1.4,
-			"dash": { "metres": 0.8, "fromMs": 50, "toMs": 170 },
-			"strokes": [{ "ms": [95, 205], "kind": "cut", "from": "weapon", "width": 1, "life": 0.5 }]
+			"dash": { "metres": 0.8, "fromMs": 34, "toMs": 117 },
+			"strokes": [
+				{
+					"ms": [24, 103],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "across",
+					"size": 2.6,
+					"out": 1.7
+				}
+			]
 		},
 		"guzhu.light3": {
 			"name": "掷骰",
-			"clip": "sabre_back",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 620,
-			"hitWindowsMs": [[108, 195]],
-			"dodgeFromMs": 215,
-			"cancelFromMs": 340,
+			"clip": "hammer_drop",
+			"clipFromMs": 786,
+			"clipSpeed": 1.733,
+			"lengthMs": 608,
+			"hitWindowsMs": [[106, 191]],
+			"dodgeFromMs": 211,
+			"cancelFromMs": 333,
 			"shape": { "type": "arc", "radius": 2.7, "degrees": 190 },
-			"damage": 1.4,
-			"posture": 24,
+			"damage": 1.373,
+			"posture": 23.5,
 			"qi": 0,
 			"knockback": 2.4,
-			"dash": { "metres": 0.9, "fromMs": 50, "toMs": 170 },
-			"strokes": [{ "ms": [98, 210], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.55 }],
+			"dash": { "metres": 0.9, "fromMs": 49, "toMs": 167 },
+			"strokes": [
+				{
+					"ms": [37, 150],
+					"kind": "thrust",
+					"width": 1,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "fall",
+					"size": 2.8,
+					"out": 1.7
+				},
+				{
+					"ms": [86, 199],
+					"kind": "thrust",
+					"width": 0.5,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "low",
+					"size": 2.4
+				}
+			],
 			"heavy": true
 		},
 		"guzhu.1": {
@@ -132,12 +180,14 @@
 			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
 			"strokes": [
 				{
-					"ms": [336, 420],
-					"kind": "cut",
+					"ms": [285, 400],
+					"kind": "thrust",
+					"width": 1.2,
+					"life": 0.6,
 					"from": "weapon",
-					"width": 1.6,
-					"life": 0.9,
-					"reach": 0.3
+					"path": "fall",
+					"size": 3.4,
+					"out": 1.6
 				}
 			],
 			"heavy": true,
@@ -184,12 +234,23 @@
 			"dash": { "metres": 2.4, "fromMs": 120, "toMs": 270 },
 			"strokes": [
 				{
-					"ms": [195, 300],
-					"kind": "cut",
+					"ms": [135, 250],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 0.7,
 					"from": "weapon",
-					"width": 1.4,
-					"life": 0.8,
-					"reach": 0.6
+					"path": "low",
+					"size": 4.2
+				},
+				{
+					"ms": [175, 290],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.6,
+					"out": 2.6
 				}
 			],
 			"heavy": true
@@ -274,7 +335,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"guzhu.finisher": {
 			"name": "通杀",
@@ -308,7 +369,7 @@
 		},
 		"guzhu.5": {
 			"name": "沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -323,12 +384,15 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 1.5,
+					"life": 1.9,
 					"from": "weapon",
-					"width": 2.6,
-					"life": 1.5,
-					"reach": 2.6
+					"path": "across",
+					"size": 16,
+					"out": 2,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -338,7 +402,7 @@
 		},
 		"guzhu.5b": {
 			"name": "沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -353,23 +417,26 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 1.68,
+					"life": 1.9,
 					"from": "weapon",
-					"width": 2.99,
-					"life": 1.5,
-					"reach": 3.2
+					"path": "across",
+					"size": 16,
+					"out": 2,
+					"turn": 0
 				}
 			],
 			"heavy": true,
 			"steady": true,
 			"hitStopMs": 190,
 			"shock": 3.4,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"guzhu.great": {
 			"name": "破釜沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2160,
@@ -384,12 +451,63 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 1.83,
+					"life": 1.9,
 					"from": "weapon",
-					"width": 3.22,
-					"life": 1.5,
-					"reach": 3.56
+					"path": "across",
+					"size": 16,
+					"out": 2,
+					"turn": 0
+				},
+				{
+					"ms": [895, 1010],
+					"kind": "thrust",
+					"width": 0.61,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": 18,
+					"high": 0.5
+				},
+				{
+					"ms": [1030, 1145],
+					"kind": "thrust",
+					"width": 0.61,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": -18,
+					"high": -0.4
+				},
+				{
+					"ms": [1165, 1280],
+					"kind": "thrust",
+					"width": 0.61,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": 32,
+					"high": 0.8
+				},
+				{
+					"ms": [1300, 1415],
+					"kind": "thrust",
+					"width": 0.61,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": -32,
+					"high": -0.6
 				}
 			],
 			"heavy": false,
@@ -397,11 +515,11 @@
 			"hitStopMs": 45,
 			"shock": 3.4,
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"guzhu.great2": {
 			"name": "破釜沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2370,
@@ -424,12 +542,87 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 1.98,
+					"life": 1.9,
 					"from": "weapon",
-					"width": 3.54,
-					"life": 1.5,
-					"reach": 4.04
+					"path": "across",
+					"size": 16,
+					"out": 2,
+					"turn": 0
+				},
+				{
+					"ms": [885, 1000],
+					"kind": "thrust",
+					"width": 0.66,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": 18,
+					"high": 0.5
+				},
+				{
+					"ms": [1010, 1125],
+					"kind": "thrust",
+					"width": 0.66,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": -18,
+					"high": -0.4
+				},
+				{
+					"ms": [1135, 1250],
+					"kind": "thrust",
+					"width": 0.66,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": 32,
+					"high": 0.8
+				},
+				{
+					"ms": [1260, 1375],
+					"kind": "thrust",
+					"width": 0.66,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": -32,
+					"high": -0.6
+				},
+				{
+					"ms": [1385, 1500],
+					"kind": "thrust",
+					"width": 0.66,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": 10,
+					"high": 0.2
+				},
+				{
+					"ms": [1510, 1625],
+					"kind": "thrust",
+					"width": 0.66,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "across",
+					"size": 9,
+					"out": 2.2,
+					"turn": -10,
+					"high": 0
 				}
 			],
 			"heavy": false,
@@ -438,7 +631,7 @@
 			"shock": 3.4,
 			"glyph": "注",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {
@@ -474,14 +667,24 @@
 				"english": "Dead Ground",
 				"about": "强 does far more to one enemy alone.",
 				"part": "strong",
-				"alone": 0.5
+				"alone": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "cross",
+					"how": "shut",
+					"size": 1.7,
+					"high": 0.5,
+					"mark": "dark",
+					"wide": 1.2
+				}
 			},
 			{
 				"name": "满盘",
 				"english": "The Whole Table",
 				"about": "强 passes on to those beside the target.",
 				"part": "strong",
-				"splash": { "radius": 2.4, "share": 0.3 }
+				"splash": { "radius": 2.4, "share": 0.3 },
+				"show": { "as": "near", "line": "cut", "falls": "flecks", "few": 6 }
 			}
 		],
 		[
@@ -491,7 +694,8 @@
 				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
 				"part": "basic",
 				"ready": 0.3,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": { "as": "one", "line": "cut" }
 			},
 			{
 				"name": "狠手",
@@ -499,7 +703,8 @@
 				"about": "Blows of 攻 do more to those who are nearly beaten.",
 				"part": "basic",
 				"low": 0.45,
-				"damage": 1.06
+				"damage": 1.06,
+				"show": { "as": "one", "stand": "flame", "how": "rise", "size": 1.2, "grows": true }
 			}
 		],
 		[
@@ -509,14 +714,34 @@
 				"about": "绝 does far more to those who are nearly beaten.",
 				"part": "ultimate",
 				"low": 0.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "slit",
+					"how": "shut",
+					"size": 3,
+					"mark": "deep",
+					"wide": 2.4,
+					"falls": "flecks",
+					"few": 18,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "余生",
 				"english": "The Rest of a Life",
 				"about": "After 绝 the blade keeps swinging around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "flame",
+					"how": "drift",
+					"size": 0.8,
+					"count": 6,
+					"far": 2.2,
+					"high": 0.2
+				}
 			}
 		]
 	]

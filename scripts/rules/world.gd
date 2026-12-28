@@ -123,6 +123,18 @@ static func roams(id: String, index: int, hero: HeroRecord) -> bool:
 	return not _beaten.has("%s:%d:%s" % [id, index, hero.name]) and Story.all_hold(area(id)["bands"][index].get("if", []), hero)
 
 
+## Whoever was beaten before their lesson was over (possible before 0.25.1) comes back for it, or the task could never go on.
+static func take_up_lessons(id: String, hero: HeroRecord) -> void:
+	for i: int in area(id).get("bands", []).size():
+		var band: Dictionary = area(id)["bands"][i]
+		if not band.has("until") or not hero.opening() or Story.all_hold(band["until"], hero):
+			continue
+		for effect: String in band.get("gives", []):
+			if effect.begins_with("flag:"):
+				hero.story.flags.erase(effect.get_slice(":", 1))
+		_beaten.erase("%s:%d:%s" % [id, i, hero.name])
+
+
 ## How many bands are left to beat, in one area or in "any".
 static func bands_left(where: String, hero: HeroRecord) -> int:
 	var count: int = 0
@@ -157,4 +169,4 @@ static func arrival(plan: Dictionary) -> Vector2:
 		if one["to"] == plan.get("from", ""):
 			var at: Vector2 = Terrain.pair(one["at"])
 			return at - at.normalized() * 3.2
-	return Terrain.pair(StyleData.place(about["place"])["start"])
+	return Terrain.pair(about.get("start", StyleData.place(about["place"])["start"]))

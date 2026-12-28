@@ -9,6 +9,23 @@
 	"stance": "sabre_idle",
 	"weapon": { "model": "Sabre", "tip": 1.04 },
 	"brush": { "split": 0.1, "wash": 0, "bump": 0 },
+	"paint": {
+		"falls": "spray",
+		"trace": "gap",
+		"second": { "as": "front", "stand": "column", "how": "rise", "size": 0.9, "count": 2 },
+		"full": {
+			"as": "front",
+			"stand": "column",
+			"how": "rise",
+			"size": 3,
+			"count": 2,
+			"far": 2.4,
+			"mark": "gap",
+			"wide": 2.4,
+			"late": true,
+			"life": 1.3
+		}
+	},
 	"sign": {
 		"rule": "cut_off",
 		"name": "截流",
@@ -338,7 +355,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"duanjiang.5b": {
 			"name": "一刀断江",
@@ -370,7 +387,7 @@
 			"hitStopMs": 190,
 			"shock": 3.4,
 			"hint": "Everything in one cut: a line nearly ten metres long.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"duanjiang.great": {
 			"name": "大江倒流",
@@ -403,7 +420,7 @@
 			"shock": 3.4,
 			"hint": "The cut lands, and the river comes back over it.",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"duanjiang.great2": {
 			"name": "大江倒流",
@@ -445,7 +462,7 @@
 			"hint": "The cut lands, and the river comes back over it.",
 			"glyph": "江",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {
@@ -489,7 +506,17 @@
 				"about": "强 takes more posture, and hits a lone enemy harder.",
 				"part": "strong",
 				"posture": 1.35,
-				"alone": 0.18
+				"alone": 0.18,
+				"show": {
+					"as": "one",
+					"mark": "gap",
+					"wide": 1.6,
+					"stand": "column",
+					"how": "rise",
+					"size": 1.4,
+					"count": 2,
+					"far": 0.8
+				}
 			},
 			{
 				"name": "横江",
@@ -497,7 +524,15 @@
 				"about": "强 reaches further, and is stronger in a crowd.",
 				"part": "strong",
 				"reach": 1.25,
-				"crowd": 0.18
+				"crowd": 0.18,
+				"show": {
+					"as": "front",
+					"stand": "wave",
+					"how": "rise",
+					"size": 1.3,
+					"count": 4,
+					"far": 2.4
+				}
 			}
 		],
 		[
@@ -507,14 +542,23 @@
 				"about": "攻 takes more posture.",
 				"part": "basic",
 				"posture": 1.4,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": {
+					"as": "one",
+					"mark": "ripple",
+					"wide": 1.2,
+					"stand": "column",
+					"how": "drop",
+					"size": 1.1
+				}
 			},
 			{
 				"name": "回澜",
 				"english": "Returning Wave",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2.2, "share": 0.25 }
+				"splash": { "radius": 2.2, "share": 0.25 },
+				"show": { "as": "near", "falls": "spray", "few": 7, "mark": "tide", "wide": 0.8 }
 			}
 		],
 		[
@@ -523,14 +567,33 @@
 				"english": "Still River",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "column",
+					"how": "rise",
+					"size": 2.8,
+					"count": 2,
+					"far": 1.2,
+					"mark": "gap",
+					"wide": 2.4,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "决堤",
 				"english": "Broken Dam",
 				"about": "After 绝 the river goes on where it struck.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.44, "follows": false },
+				"show": {
+					"as": "round",
+					"stand": "wave",
+					"how": "rise",
+					"size": 1.2,
+					"count": 4,
+					"far": 2.6
+				}
 			}
 		]
 	]

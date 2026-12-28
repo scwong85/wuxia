@@ -265,7 +265,7 @@ Decided while building:
 - [x] Three fodder types, with attack turns so only a few strike at once
 - [x] Two elites with posture and one parryable special attack
 - [x] Ink warnings for enemy attacks, always drawn on top
-- [x] First boss, a master of 孤灯剑法, with two phases
+- [x] First boss, a master of 孤影剑法, with two phases
 - [x] Enemy numbers and boss posture that scale from one to four players
 - [x] A bot that fights each encounter and records its length
 
@@ -276,7 +276,7 @@ Decided while building:
 - Every place with fighting builds on `scripts/stage.gd`. Enemies are entries in `data/enemies.json`; `scripts/combat/mind.gd` decides what one does and `encounter.gd` lets waves in and hands out attack turns (two at once, one more for each friend).
 - Warnings are painted on the ground in the exact shape of the attack. Amber can be parried; crimson with the seal 危 cannot.
 - Small hits do not stop elites, and nothing but broken posture stops a boss. A finisher ends a phase of the boss, not the whole fight.
-- The master raises his lamp (挑灯): hitting him then is answered. The player will learn the same form in 孤灯剑法.
+- The master raises his lamp (挑灯): hitting him then is answered. The player will learn the same form in 孤影剑法.
 - With four players there are 2.5 times as many small enemies; elites and bosses have 3.1 times the health and 2.35 times the posture.
 - After a defeat the game names the attack that ended it and what helps against it.
 - `tools/trials.sh` lets the bot fight each encounter: 13 to 26 seconds for the small ones and 31 for the boss, attacking without a pause. Expect two or three times that by hand.
@@ -296,11 +296,11 @@ Decided while building:
 
 - Heights are plain numbers in `scripts/rules/terrain.gd`; layouts in `data/places` build both the picture and the ground one walks on. No physics engine is involved.
 - Hold Shift or A for the marker, let go to leap. The marker snaps to the nearest spot that carries a person, up to 8.5 m away and 7 m up.
-- Holding the button while running against a wall runs up it. Running onto water simply works while 真气 lasts; standing still sinks.
+- Holding the button while running against a wall runs up it. Water is a hard border for everybody on foot, for dashes, lunges and knockback too: only a leap crosses it. Aimed at water, a leap goes on to the far bank. One that ends in water touches it for 0.45 s, in which the next leap can begin; otherwise the hero is back on the last dry place without harm.
 - In the air, light attack cuts all around on the way up and dives as a heavy blow on the way down.
 - Blows only touch people within 1.7 m of height. Arrows and knives climb towards their target and stop at walls.
 - Bladesmen, the Night Walker and the Keeper leap after you. Spearmen and the Iron Tower pick up stones instead.
-- Attacks and knockback never carry anybody over an edge or into water; walking and dodging can.
+- Attacks and knockback never carry anybody over an edge or into water; walking and dodging carry over an edge, never into water.
 
 ### Milestone 7: dungeon loop
 
@@ -327,7 +327,7 @@ Decided while building:
 - [x] Five schools: 拜师, 贡献, teachers and trial dungeons
 - [x] Rival locks, leaving a school and 偷学 (since 0.19.0 a hero joins one school for good, and rivals only quarrel in the story)
 - [x] Breakthroughs for higher mastery tiers
-- [x] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
+- [x] The six remaining styles, one at a time; 孤影剑法 reuses the first boss’s forms
 - [x] Cliff monastery theme and a second boss
 - [x] Balance report for every style with every 内功
 
@@ -424,6 +424,27 @@ A frame longer than 0.1 s no longer slows the fight: it passes in several steps,
 
 Wishes for the interface are collected in [docs/interface-revamp.md](docs/interface-revamp.md). It is built: five clear tabs, the bag with categories and sorting, a full size hero in the clothes they wear, hero creation, and one language at a time (Mandarin, or English by choice). Every text a player sees has both languages in `data/words.json`; the two never appear together. Playing alone, the fight waits while the settings are open; with friends in the room it goes on. The afterimage of 流岚诀 is a figure of mist beside the hero that repeats the stroke (`scripts/view/afterimage.gd`).
 
+### Milestone 12: the script
+
+The user's verdict on the first prologue (December 2026): the lessons are clear and there is not too much talking, but the storytelling is weak. Sentences are short and do not hang together, and the Mandarin reads like a machine translation.
+
+- **Two scripts, not one and its translation.** The Chinese is written in Chinese, the way 金庸 tells a story; the English in English, the way Stephen King does. Events and choices are the same, sentences are not.
+- **Read first, build later.** Each chapter begins as a text to read in `docs/script`, and goes into the game once the user has approved it.
+- **First: the prologue,** [Chinese](docs/script/prologue.zh.md) and [English](docs/script/prologue.en.md), approved in its second version and **built into the game** (version 0.22.0). The user's notes on the way: the five offers were riddles and now say plainly what the school does, what it believes, how it fights and what its 内功 does; scenes now lead into each other. People may hint at what they hide, but whatever the player has to decide on is said plainly. The lines of the opening film are rewritten in the same voice. Next: all other talk in the world, and every new chapter.
+
+What the new prologue script changed in the game:
+
+- No fighting with the broom at the mill. The hero is empty-handed until the first weapon is borrowed at the Spring Trial; the lessons and the bout with 阿树 follow there.
+- Two borrowed weapons can be carried at once, so changing between them is learned without the broom.
+- Each master's weapon has its own passage on how it feels to a beginner, and each bout won has one too. (Until 0.24.0 every weapon felt familiar; playing showed that this gives the back story away. Now there is one small, deniable sign, and the hands remember only in the last fight.)
+- **镇岳门 gets a weapon that can be seen: 铁护手 and 铁护腿,** iron gauntlets and leg guards. Both fist styles (撼岳拳, 抱石手) wear them, on both hands and both shins, in the hero, the school's pupils and 石长老. They are the school's weapon like sword or spear: lent at the Trial, shown in the hero menu, found and improved as gear, set with stones. "Bare hand" goes from the texts of the school. Built as one skinned model, `Guards` in `people.glb`, which bends with the limbs while the sleeves are tied under it; a dull clank (`contact_iron`) lies over the blow. 踏浪腿 wears it too; 扶醉拳 and 问脉手, which need open hands, do not. The strength of the styles stays as it is.
+- **Five bouts, one with each master's weapon,** and nothing else in hand. No 内功 at the Trial.
+- Longer speeches come page by page (`text` as a list; a page that begins with `~` is told, not spoken).
+- `edition` in `opening`: whoever is in the middle of an older prologue starts the new one, with their experience kept.
+- The errand up the creek comes after the trial, with borrowed weapons in hand.
+- **After the user's first play test** (0.24.1): 阿树 was in the last fight, but began in front of the stage, pale like the chorus, and walked off into the crowd. Now 阿树 stands on the stage from the end of the first wave, never leaves it (`stage` of a band), keeps the usual clothes, and has a sign overhead that also points the way. The five masters stand before the stage, one line and one view for each; the book and the bowl can be seen (`carries`), and the stage has a creek behind it instead of a wall. On a controller A speaks, picks up and enters when something is near and no fight is on; Start only opens the book.
+- The first playthrough took less than 10 minutes, not the planned half hour. To be measured again by playing; five bouts and more to read make it longer.
+
 ## Design reference
 
 The sections below define the content and rules that the milestones build.
@@ -497,7 +518,7 @@ There is no parry. A blow that lands within 180 ms of the dash does no harm and 
 | 短兵器 | Slips behind the attacker |
 | 暗器 | Knocks projectiles back; melee attackers are pinned briefly |
 
-孤灯剑法 and 听松扇法 wait for the blow: their strong attack answers it by itself. Crimson attacks can be dashed past and answered, but the attacker does not stumble.
+孤影剑法 and 听松扇法 wait for the blow: their strong attack answers it by itself. Crimson attacks can be dashed past and answered, but the attacker does not stumble.
 
 ### Enemies
 
@@ -578,7 +599,7 @@ The five above belong to an element and add something to every blow. These five 
 
 | Weapon | From the school | Found |
 | --- | --- | --- |
-| 剑 | 听雨剑法, 裁云剑法 | 孤灯剑法, 行草剑法, 离手剑 |
+| 剑 | 听雨剑法, 裁云剑法 | 孤影剑法, 行草剑法, 离手剑 |
 | 刀 | 断江刀法, 薄冰刀法 | 朔风刀法, 退潮刀法, 孤注刀法 |
 | 拳脚 | 撼岳拳, 抱石手 | 踏浪腿, 问脉手, 扶醉拳 |
 | 长兵器 | 破阵枪法, 铁闩枪法 | 扫叶棍法, 坠星枪法, 立旗枪法 |
@@ -618,7 +639,7 @@ Precise jumping is hard to judge from a fixed angle, so the game should help wit
 
 - Hold the button to show a landing marker on valid ground, rooftops, branches or water.
 - Release to leap; chain leaps while 真气 lasts.
-- Running on water or walls drains 真气. Running out returns you to the nearest safe point, without death.
+- Leaping and running up walls drains 真气. A leap that falls short of the bank returns you to the nearest safe point, without death.
 - Roofs and trees fade to an ink outline when they hide a character.
 
 ## Schools
@@ -777,7 +798,7 @@ Every blow is partly 外功, the weapon, and partly 内劲, the inner force. The
 | 刀 | 90 / 10 | 力道 | |
 | 长兵器 | 80 / 20 | 力道 | |
 | 拳脚 | 60 / 40 | 力道 | 撼岳拳 80 / 20 |
-| 剑 | 50 / 50 | 身法 | 孤灯剑法 40 / 60 |
+| 剑 | 50 / 50 | 身法 | 孤影剑法 40 / 60 |
 | 短兵器 | 80 / 20 | 身法 | 听松扇法 50 / 50 |
 | 暗器 | 60 / 40 | 身法 | 牵丝针 30 / 70 |
 
@@ -804,6 +825,34 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Each piece can favour an attribute, such as +3 身法, up to +10 for one attribute from everything worn. These points count towards milestones and may pass the limit of 40.
 - The present traits stay. A robe is the place for resisting what enemies do.
 - Before wearing, the book shows what changes, in the words of the buttons: 强 +6%, health −20.
+
+**Each style paints with its own hand** (version 0.24.0, packages 1 and 2 of [the effects review](docs/effects-review.md)):
+
+- `paint` in a style's file says what falls (`falls`, one of `InkRain.KINDS`), what stays on the ground (`trace`, one of `InkMarks`), a fixed touch of colour (`touch`: only 孤注刀法, 藏锋匕法 red, 朔风刀法, 薄冰刀法 white) and, for some, `hit`, `quiet` and `cloud`.
+- `brush` may name a `form` (see `RibbonPath.FORMS`), an `edge` colour, `late` or `echo`. A stroke with a `path` is drawn along a way of its own (`BrushPath`: a gate bar, a wave, a petal, the eight strokes of 永) in place of the weapon's.
+- `InkLines` draws straight lines between two places or fighters: ropes, threads, beams, chalk. All pictures come from `art/make_marks.py`.
+- The first blow of a style still starts within 100 ms (sabres 130). A style's own rhythm stretches what comes after the blow, and damage follows, so its strength stays.
+- The web renderer keeps the numbers of small pictures as half floats. `InkPool` counts time from a start that moves along; do not hand it the bare clock of the game.
+- After any change of a style run `tools/guide.py`.
+
+**Own movements, visible mastery and choices, creatures and voices** (version 0.25.0, packages 3 to 5 of the review):
+
+- No two styles share the movement of a 绝. The seventeen new ones, and nine first blows, are in `art/blender/ultimates.py`; each of their blows lands on a `hitWindowsMs` of the greatest form, so moving a hit means moving a key there too. Hits, damage and times did not change.
+- `StylePicture` paints what mastery and choices add; it only shows, in every game of a party alike. Mastery 1 is the bare stroke, 4 brings the trace on the ground, 7 the second motif (`paint.second`), 10 the whole picture in 绝 with a small echo in the last blow of 攻 (`paint.full`). A 变招 has its picture in `show`. All three are recipes: *where* (`one`, `all`, `near`, `front`, `lane`, `feet`, `round`) and *what* (an upright picture, a trace, falling things, a line). See the head of `scripts/view/style_picture.gd`.
+- `InkStands` holds the upright pictures (`assets/textures/stands.png`, from `art/make_marks.py`), all in one draw call. The larger, the paler, so that enemies can be seen through them.
+- `Creatures` are for show: geese for 归雁弓, the great fish 鲲 for 踏浪腿 (`paint.creature`). The dragons of 扫叶棍法 strike and stay in `Spirits`. Not more than about eight kinds in all.
+- Each style has a voice, `assets/sounds/style_<id>.wav`: soft under 攻, clear with 强 and 绝.
+
+**Two weapons, and each decides its style** (version 0.23.0, asked for by the user):
+
+- The equipped page has two places for weapons, one for each set (第一套, 第二套: weapon and style together, 换 changes between them). Every weapon is of one of the six kinds, and a set can only use styles of the kind it holds. **One weapon is enough for two styles of its kind** (version 0.23.1): a set without its own weapon shares that of the other, with all its numbers and stones. An empty set can also use 拳脚.
+- A weapon without a learned style can be worn. The style page then says that no suitable style is known for it, and the hand is left out of the fight. If neither hand has a style, the hero cannot attack.
+- A change of weapon puts the best known style of that kind into the hand. Changing hands moves weapon and style together. When a shared weapon is replaced by another kind, the other hand takes it over.
+- Numbers, traits and stones of a weapon count only while its own hand is in use, so a second weapon does not double them.
+- Learning a style also gives a 寻常 (simple) weapon of its kind if the hero has none, and so does selling the last one. It cannot be sold or taken apart, so nobody is stuck.
+- 70% of found and sold weapons are of a kind the hero has learned; made weapons always are.
+- Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
+- The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
 Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.
 
@@ -894,7 +943,7 @@ Built in version 0.17.0. Numbers and texts are samples, like the rest of the con
 - **Stones** sit in weapons: one in each, two in the best grade. They are written like a 顿悟 and run through the same code, so a stone changes how blows behave and new ones need only data. They can be taken out at no cost and come back when the weapon is sold.
 - **Bounties** (`scripts/rules/bounties.gd`, `bounties` in `data/world.json`): boards in the village and at the teahouse show three notices, easy, usual and hard, made from the kinds in the data. Three can be under way at once. Goals are enemies, strong enemies, roaming bands, a dungeon, or materials to hand over. They are paid at any board, in silver and jade dust. New notices come after each journey and each payment.
 - **Small map** (`scripts/ui/mini_map.gd`): ground, water and houses around the hero, with people, tasks, exits, gates, herbs, boards, friends and enemies. News, exits and gates stand at its edge when they are far away. A press on it, or M, opens the map page. It can be turned off.
-- **Music** (`scripts/view/music.gd`, `assets/music`, made by `art/make_music.py`): `music` and `air` of an area or a dungeon name the piece and the sound of the place. A fight and a boss have pieces of their own, and everything fades over. It has its own volume. The pieces are generated placeholders until real music is chosen.
+- **Music** (`scripts/view/music.gd`, `assets/music`, made by `art/make_music.py`): `music` and `air` of an area or a dungeon name the piece and the sound of the place. A fight and a boss have pieces of their own, and everything fades over. It has its own volume. Since version 0.27.0 four stand-ins made from CC0 recordings play (`art/make_battle_music.py`, sources in `art/source/music`): `village` where it is peaceful, `road` elsewhere, `battle` (war drums and an erhu) in every fight, and a cut of the same players for the opening film. `battle_while` of an area holds conditions; while they are true the music of battle goes on between its fights, as on the last evening of the prologue. `Music.PIECES` says which file belongs to which name (`calm`, `road`, `fight`, `boss`), so the final music only needs new files and new lines there. It is made when the world is built and the scripts are final.
 
 Still open: day and night, more boards and recipes once the world is planned, and whether stones may also sit in other equipment.
 
@@ -902,12 +951,13 @@ Still open: day and night, more boards and recipes once the world is planned, an
 
 **The story is decided in outline:** [docs/story-bible.md](docs/story-bible.md), with the answers of December 2026. The next chapters are planned one at a time.
 
-**The prologue is built** (version 0.20.0): the task `spring` in `data/world.json`, about half an hour, from the first broom to the choice of a school. A new hero starts in it; "Skip the prologue" on the last page of hero creation leads to the old choice of a school. What it added to the framework, for every later chapter:
+**The prologue is built** (version 0.20.0): the task `spring` in `data/world.json`, from the well behind the mill to the choice of a school. A new hero starts in it; "Skip the prologue" on the last page of hero creation leads to the old choice of a school. What it added to the framework, for every later chapter:
 
+- **Painted films** (version 0.21.0): `data/films.json` holds shots of painted layers with their moves, and `FilmPanel` plays them: ink that spreads, writes itself, sways, and passes at different depths. The effect `film:x` shows one; it can be skipped, and one that was broken off comes again. The opening, 53 seconds, is made by `tools/film`: `opening_cast.py` and `cast.gd` photograph the models of the game, `opening_paint.py` paints them over, `opening_cut.py` is the cut, `opening_music.py` cuts the battle music to its length, so that the turn and the black fall on its last beats.
 - **Lessons:** the goal `do:strong:2` waits until something was done, and `{strong}` in a text becomes the button of this device. The step stands on a slip of paper at the top.
 - **Scenes** (`scenes`): several speakers one after another, answers with a reply, a look of the camera. `scene:x` and `go:area` are effects; one that was not seen comes again after loading.
 - **`lean:ask` and `lean:decide`** count 问 and 断, unseen.
-- **`lend:style`** puts a borrowed weapon into the first hand, `join:school` takes a hero in.
+- **`lend:style`** puts a borrowed weapon into the first hand and keeps the one before it in the second; without any the hero of the prologue is empty-handed; `join:school` takes a hero in.
 - **Bands that the story calls,** `until` (a foe who is not beaten before the lesson is over), `wakes` (the hero remembers everything for some seconds).
 - **One Voice in a fight:** `chorus` (all strike in one beat, so one dash answers all), `leads` (as long as this one stands the others get up again), `yields` (kneels in place of dying), `gentle` (hits less hard), `looks` (an ordinary face).
 - **People** with an ordinary look, their own pose and `away` in each place, and a colour of light for an area.

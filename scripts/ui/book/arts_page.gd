@@ -2,7 +2,7 @@ class_name ArtsPage
 extends RefCounted
 ## The page of the book with the arts: three large cards for what is in use, the choice of another, and the 经脉图 of each.
 
-const ROLES: PackedStringArray = ["First hand", "Second hand", "内功"]
+const ROLES: PackedStringArray = ["Set 1", "Set 2", "内功"]
 
 var _book: Ledger
 var _chart: String = ""  ## the art whose 经脉图 is open
@@ -30,6 +30,9 @@ func back() -> bool:
 
 
 func show_in(hero: HeroRecord) -> void:
+	if hero.opening():
+		Screen.words(_book.rows, "At the Spring Trial you fight with borrowed weapons, and without 内功. Once you have a master, their arts stand here.", 22)
+		return
 	if not hero.art(_chart).is_empty():
 		_chart_page(hero, _chart)
 	elif _place >= 0:
@@ -43,7 +46,7 @@ func show_in(hero: HeroRecord) -> void:
 func _cards(hero: HeroRecord) -> void:
 	var all: HBoxContainer = _book.columns()
 	for place: int in 3:
-		var id: String = hero.inner if place == 2 else hero.hands[place] if place < hero.hands.size() else ""
+		var id: String = hero.inner if place == 2 else hero.hand(place)
 		_card(all, hero, place, id)
 
 
@@ -72,9 +75,12 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 	card.add_child(box)
 	Screen.words(box, ROLES[place], 17, 0.7)
 	var others: Array = _others(hero, place)
+	if place != 2:
+		_weapon_line(box, hero, place)
 	if id == "":
 		Screen.words(box, "Empty", 28, 0.5)
-		Screen.words(box, "A second style finds you on the road, from a school or from pages, and with it a second weapon." if others.is_empty() else "You know a style that could go here.", 18, 0.8)
+		if place != 2:
+			Screen.words(box, _why_empty(hero, place), 18, 1.0 if hero.fitting(place).is_empty() else 0.8, PaperTheme.SEAL if not hero.weapon_at(place).is_empty() and hero.fitting(place).is_empty() else PaperTheme.INK)
 		Screen.space(box)
 		_change_button(Screen.row(box, 8), hero, place, others, "Choose")
 		return
@@ -95,6 +101,28 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 	if hero.calls(id):
 		PaperTheme.stand_out(chart)
 	_change_button(foot, hero, place, others, "Change")
+
+
+## The weapon of this hand. It decides which styles fit, and a touch leads to the bag.
+func _weapon_line(box: Node, hero: HeroRecord, place: int) -> void:
+	var weapon: Dictionary = hero.weapon_for(place)
+	var one: Button = Screen.button(box, Words.say("Weapon: %s") % (Loot.name_of(weapon) if not weapon.is_empty() else Words.say("none")), func() -> void:
+		_book.bag.look_at_place(Loot.HANDS[place])
+		_book.open("gear"))
+	one.name = "Weapon%d" % place
+
+
+## Why nothing is in this hand, and what can be done about it.
+static func _why_empty(hero: HeroRecord, place: int) -> String:
+	var weapon: Dictionary = hero.weapon_at(place)
+	var fitting: Array[String] = hero.fitting(place)
+	if fitting.any(func(id: String) -> bool: return id != hero.hand(1 - place)):
+		return "You know a style that could go here."
+	if weapon.is_empty():
+		return "Equip a weapon here first. An empty set can only use fists and feet, or a second style for the weapon of the other set."
+	if fitting.is_empty():
+		return Words.say("No suitable style: you have equipped %s, but have not learned any style for this kind of weapon. Learn one, or equip another weapon.") % Loot.name_of(weapon)
+	return Words.say("The only style you know for %s is in your other set. Learn another one, or equip another weapon.") % Loot.name_of(weapon)
 
 
 func _change_button(foot: Node, hero: HeroRecord, place: int, others: Array, text: String) -> void:
@@ -154,10 +182,10 @@ func _way_line(parent: Node, hero: HeroRecord, id: String, gate: int) -> void:
 
 # --- Another one
 
-## Arts that could go to this place.
+## Arts that could go to this place: styles that suit its weapon, and the one in the other hand, which then changes with its weapon.
 func _others(hero: HeroRecord, place: int) -> Array:
-	var now: String = hero.inner if place == 2 else hero.hands[place] if place < hero.hands.size() else ""
-	return (hero.inners if place == 2 else hero.styles).keys().filter(func(id: String) -> bool: return id != now and (place < hero.hands.size() or place == 2 or not hero.hands.has(id))) \
+	var now: String = hero.inner if place == 2 else hero.hand(place)
+	return (hero.inners if place == 2 else hero.styles).keys().filter(func(id: String) -> bool: return id != now and (place == 2 or hero.hand(1 - place) == id and now != "" or hero.hand(1 - place) != id and hero.fits(place, id))) \
 		+ (_pieces(hero) if place != 2 else hero.pages.keys().filter(func(id: String) -> bool: return StyleData.inners().has(id) and hero.pages[id] > 0 and hero.art(id).is_empty()))
 
 
@@ -172,6 +200,8 @@ func _change_page(hero: HeroRecord) -> void:
 	Screen.words(top, Words.say("Choose for: %s") % Words.say(ROLES[_place]), 24)
 	if not _book.game.may_change():
 		Screen.plain(top, "Not in the middle of a fight.", 18, 0.8)
+	if _place != 2:
+		_weapon_line(_book.rows, hero, _place)
 	if _place == 2:
 		Screen.words(_book.rows, "One 内功 is active. A part of the passive of every other one stays as well, a third for each 突破.", 18, 0.75)
 	for id: String in _others(hero, _place):
@@ -189,10 +219,20 @@ func _change_page(hero: HeroRecord) -> void:
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))
 		if hero.calls(id):
 			PaperTheme.stand_out(chart)
-		Screen.main_button(line, "Use" if not hero.hands.has(id) else "Change hands", _take.bind(hero, id), _book.game.may_change())
+		Screen.main_button(line, "Use" if not hero.hands.has(id) else "Swap sets", _take.bind(hero, id), _book.game.may_change())
 		Screen.words(card, (StyleData.inner(id) if _place == 2 else StyleData.load_style(id))["about"], 18, 0.85)
 		if _place != 2:
 			_about_sign(card, hero, id)
+	if _place != 2:
+		_elsewhere(hero)
+
+
+## The styles that this hand cannot use now, by the weapon that they need.
+func _elsewhere(hero: HeroRecord) -> void:
+	for family: String in hero.families():
+		var there: Array = hero.styles_for(family).filter(func(id: String) -> bool: return not hero.hands.has(id) and not hero.fits(_place, id))
+		if not there.is_empty():
+			Screen.words(_book.rows, Words.say("Needs another weapon (%s): %s") % [Loot.kind_name(family), Words.say(", ").join(PackedStringArray(there.map(Screen.art_name)))], 17, 0.7)
 
 
 func _take(hero: HeroRecord, id: String) -> void:
@@ -250,7 +290,7 @@ func _about_point(side: VBoxContainer, hero: HeroRecord, id: String, level: int)
 	var gate: int = Mastery.GATES.find(_point)
 	var top_line: HBoxContainer = Screen.row(side)
 	Screen.words(top_line, Mastery.name_of(_point) + ("   %s" % Words.say(Build.TIERS[gate + 1]) if gate >= 0 else ""), 25)
-	var place: int = hero.hands.find(id)
+	var place: int = hero.in_hands().find(id)
 	if gate >= 0 and place >= 0 and not _book.game.in_run():
 		var move: String = _new_move(id, gate + 1)
 		Screen.button(top_line, Words.say("Show %s") % StyleData.find_move(move)["name"], _show_move.bind(place, move))

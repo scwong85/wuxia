@@ -156,7 +156,7 @@ func _hero(hero: HeroRecord) -> void:
 	for id: String in hero.schools:
 		if hero.is_member(id):
 			plain(who, StyleData.schools()[id]["name"], 17, 0.9, Color(str(StyleData.schools()[id]["ink"])))
-	for slot: String in Loot.SLOTS:
+	for slot: String in Loot.PLACES:
 		_place(left, hero, slot)
 	var change: Button = button(left, "Change look", _change_look.bind(hero), game.may_change())
 	change.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE)
@@ -164,9 +164,10 @@ func _hero(hero: HeroRecord) -> void:
 	_points_block(side, hero)
 	var fights: VBoxContainer = slip(side)
 	words(fights, "Fighting with", 20)
+	var hands: PackedStringArray = PackedStringArray() if hero.unarmed() else hero.hands if hero.lent.is_empty() else hero.lent
 	for place: int in 3:
-		var id: String = hero.inner if place == 2 else hero.hands[place] if place < hero.hands.size() else ""
-		_fights_with(fights, hero, ["First hand", "Second hand", "内功"][place], id)
+		var id: String = hero.inner if place == 2 else hands[place] if place < hands.size() else ""
+		_fights_with(fights, hero, ["Set 1", "Set 2", "内功"][place], id)
 	var level: VBoxContainer = slip(side)
 	var line: HBoxContainer = row(level)
 	words(line, Words.say("Level %d") % hero.level(), 20)
@@ -179,7 +180,7 @@ func _change_look(hero: HeroRecord) -> void:
 	_looks = LookPage.new(self)
 	_looks.fresh = false
 	_looks.look = hero.appearance.duplicate()
-	_looks.shown = Appearance.shown(hero.worn)
+	_looks.shown = Appearance.shown(hero.worn, hero.weapon_for(hero.place_of(0)))
 	_looks.wants_away.connect(open.bind("self"))
 	_looks.is_done.connect(func() -> void:
 		hero.appearance = _looks.look
@@ -192,18 +193,21 @@ func _change_look(hero: HeroRecord) -> void:
 func _place(around: Control, hero: HeroRecord, slot: String) -> void:
 	var item: Dictionary = hero.worn.get(slot, {})
 	var box: VBoxContainer = tile(around, "Slot_" + slot, func() -> void:
-		bag.kind = slot
+		bag.look_at_place(slot)
 		open("gear"), Vector2(152, 82), grade_ink(item) if not item.is_empty() else PaperTheme.LINE)
 	var top: HBoxContainer = row(box, 6)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	KindIcon.put(top, slot, 17.0)
-	plain(top, BagPage.kind_name(slot), 15, 0.75)
+	KindIcon.put(top, BagPage.kind_of(slot), 17.0)
+	words(top, BagPage.place_name(slot), 15, 0.75)
 	if item.is_empty():
-		plain(box, "nothing", 18, 0.5)
+		var shared: Dictionary = hero.weapon_for(Loot.HANDS.find(slot)) if slot in Loot.HANDS else {}
+		plain(box, "nothing" if shared.is_empty() else Loot.name_of(shared), 18 if Words.language == "zh" or shared.is_empty() else 17, 0.5)
+		if not shared.is_empty():
+			plain(box, "shared", 15, 0.6)
 	else:
-		plain(box, Loot.about(item)["name"], 20 if Words.language == "zh" else 17)
+		plain(box, Loot.name_of(item), 20 if Words.language == "zh" else 17)
 		plain(box, BagPage.grade_name(item), 15, 1.0, grade_ink(item))
-	var at: Vector2 = {"weapon": Vector2(0, 0.42), "robe": Vector2(1, 0.12), "jade": Vector2(1, 0.45), "shoes": Vector2(1, 0.80)}[slot]
+	var at: Vector2 = {"weapon": Vector2(0, 0.36), "weapon2": Vector2(0, 0.58), "robe": Vector2(1, 0.12), "jade": Vector2(1, 0.45), "shoes": Vector2(1, 0.80)}[slot]
 	var one: Button = of(box)
 	one.anchor_left = at.x
 	one.anchor_right = at.x
@@ -251,6 +255,9 @@ func _fights_with(card: Node, hero: HeroRecord, role: String, id: String) -> voi
 	words(line, art_name(id), 21)
 	if hero.calls(id):
 		plain(line, "waits for you", 16, 1.0, PaperTheme.SEAL)
+	if hero.lent.has(id):
+		plain(line, "borrowed", 18, 0.85)
+		return
 	plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.85)
 
 
@@ -324,7 +331,7 @@ func _points_page(hero: HeroRecord) -> void:
 	button(top, "Back", cancel)
 	words(top, Words.say("%d points to spend. Every level brings %d; one attribute takes at most %d.") % [left, Attributes.EACH_LEVEL, Attributes.MOST], 19, 1.0, PaperTheme.SEAL if left > 0 else PaperTheme.INK)
 	button(top, "Suggested", func() -> void:
-		_draft = Attributes.suggest(hero.level(), hero.hands)
+		_draft = Attributes.suggest(hero.level(), hero.in_hands())
 		refresh(), free and hero.level() > 1)
 	button(top, "All back", func() -> void:
 		_draft = {}
@@ -390,9 +397,9 @@ func _feats(line: Node, feats: Array, now: int) -> void:
 ## What the hero can do now, and what the points on the page would make of it.
 func _compare(parent: Node, hero: HeroRecord) -> void:
 	var kept: Dictionary[String, int] = hero.points
-	var before: Array[Array] = Attributes.sheet(hero.build(), hero.hands)
+	var before: Array[Array] = Attributes.sheet(hero.build(), hero.in_hands())
 	hero.points = _draft
-	var after: Array[Array] = Attributes.sheet(hero.build(), hero.hands)
+	var after: Array[Array] = Attributes.sheet(hero.build(), hero.in_hands())
 	hero.points = kept
 	var card: VBoxContainer = slip(parent, 0.5)
 	for i: int in before.size():

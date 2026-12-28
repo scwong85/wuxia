@@ -9,9 +9,11 @@ const TILE: Vector2 = Vector2(150, 88)
 
 var kind: String = ""  ## only this place, or "" for all
 var order: String = "new"
+var hand: int = 0  ## the hand for which a weapon is looked at
 var _book: Ledger
 var _chosen: Dictionary = {}  ## the item that is looked at
 var _look: VBoxContainer
+var _asked: bool = false  ## the hand was picked by the player
 var _tiles: Dictionary[Button, Dictionary] = {}
 var _pouch: PouchPage
 
@@ -23,6 +25,28 @@ func _init(book: Ledger) -> void:
 
 static func kind_name(slot: String) -> String:
 	return StyleData.gear()["slots"][slot]["name"]
+
+
+static func kind_of(place: String) -> String:
+	return "weapon" if place in Loot.HANDS else place
+
+
+## Weapons are named by the hand that holds them.
+static func place_name(place: String) -> String:
+	return ["Weapon, set 1", "Weapon, set 2"][Loot.HANDS.find(place)] if place in Loot.HANDS else kind_name(place)
+
+
+## Opens with the things for one place of the body.
+func look_at_place(place: String) -> void:
+	kind = kind_of(place)
+	_chosen = _book.game.record.worn.get(place, {})
+	hand = maxi(Loot.HANDS.find(place), 0)
+	_asked = place in Loot.HANDS
+
+
+## Where the thing that is looked at is worn or would be.
+func _place() -> String:
+	return Loot.HANDS[hand] if Loot.slot_of(_chosen) == "weapon" else Loot.slot_of(_chosen)
 
 
 static func grade_name(item: Dictionary) -> String:
@@ -70,8 +94,8 @@ func show_in(hero: HeroRecord) -> void:
 
 func _worn(hero: HeroRecord) -> Array[Dictionary]:
 	var made: Array[Dictionary] = []
-	for slot: String in Loot.SLOTS:
-		if hero.worn.has(slot) and (kind == "" or kind == slot):
+	for slot: String in Loot.PLACES:
+		if hero.worn.has(slot) and (kind == "" or kind == kind_of(slot)):
 			made.append(hero.worn[slot])
 	return made
 
@@ -110,9 +134,10 @@ func _tile(grid: Node, hero: HeroRecord, item: Dictionary) -> void:
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	KindIcon.put(top, slot, 18.0)
 	Screen.words(top, StyleData.gear()["slots"][slot]["name"], 15, 0.75)
-	if is_same(hero.worn.get(slot, {}), item):
-		Screen.plain(top, "Worn", 15, 1.0, PaperTheme.GOOD)
-	Screen.plain(box, Loot.about(item)["name"], 21)
+	for place: String in Loot.PLACES:
+		if is_same(hero.worn.get(place, {}), item):
+			Screen.plain(top, {"weapon": "Set 1", "weapon2": "Set 2"}.get(place, "Worn"), 15, 1.0, PaperTheme.GOOD)
+	Screen.plain(box, Loot.name_of(item), 21 if Words.language == "zh" or slot != "weapon" else 16)
 	Screen.plain(box, grade_name(item), 15, 1.0, Screen.grade_ink(item))
 	var one: Button = Screen.of(box)
 	one.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -133,6 +158,7 @@ func _tile(grid: Node, hero: HeroRecord, item: Dictionary) -> void:
 func _choose(item: Dictionary) -> void:
 	if not is_same(item, _chosen):
 		_chosen = item
+		_asked = false
 		_mark()
 		_show_chosen()
 
@@ -152,11 +178,18 @@ func _show_chosen() -> void:
 		return
 	var hero: HeroRecord = _book.game.record
 	var slot: String = Loot.slot_of(_chosen)
-	var worn: Dictionary = hero.worn.get(slot, {})
+	if slot == "weapon":
+		if is_same(hero.weapon_at(0), _chosen) or is_same(hero.weapon_at(1), _chosen):
+			hand = int(is_same(hero.weapon_at(1), _chosen))
+		elif not _asked:
+			hand = hero.place_for(_chosen)
+	var worn: Dictionary = hero.worn.get(_place(), {})
 	var is_worn: bool = is_same(worn, _chosen)
+	if slot == "weapon" and not is_worn:
+		_ask_hand()
 	var card: VBoxContainer = Screen.slip(_look)
 	Screen.words(card, kind_name(slot), 16, 0.75)
-	Screen.words(card, Loot.about(_chosen)["name"], 27)
+	Screen.words(card, Loot.name_of(_chosen), 27 if Words.language == "zh" else 22)
 	Screen.words(card, grade_name(_chosen), 17, 1.0, Screen.grade_ink(_chosen))
 	for one: Dictionary in Loot.compare(_chosen, worn if not is_worn else _chosen):
 		card.add_child(HSeparator.new())
@@ -167,15 +200,41 @@ func _show_chosen() -> void:
 			Screen.plain(line, Words.say("better %s" if one["good"] > 0 else "worse %s") % one["by"], 16, 1.0, PaperTheme.GOOD if one["good"] > 0 else PaperTheme.BAD)
 	_stones(card, hero)
 	if not is_worn:
-		Screen.words(_look, Words.say("Compared with %s, which you wear.") % Loot.about(worn)["name"] if not worn.is_empty() else "You wear nothing there yet.", 16, 0.75)
-	for line: Array in _feats_lines(hero, slot, is_worn):
+		Screen.words(_look, Words.say("Compared with %s, which you wear.") % Loot.name_of(worn) if not worn.is_empty() else "You wear nothing there yet.", 16, 0.75)
+	if slot == "weapon":
+		_about_styles(hero, is_worn)
+	for line: Array in _feats_lines(hero, _place(), is_worn):
 		Screen.words(_look, line[0], 16, 1.0, line[1])
 	var both: HBoxContainer = Screen.row(_look, 8)
 	Screen.main_button(both, "Take off" if is_worn else "Wear", wear, _book.game.may_change() and (not is_worn or hero.gear.size() < Loot.MOST)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if not is_worn:
+	if not is_worn and not Loot.is_simple(_chosen):
 		Screen.button(both, Words.say("Sell for %d") % Loot.price(_chosen), sell)
 	if not _book.game.may_change():
 		Screen.words(_look, "Not in the middle of a fight.", 16, 0.75)
+
+
+## A weapon can go into either hand.
+func _ask_hand() -> void:
+	var line: HBoxContainer = Screen.row(_look, 6)
+	for place: int in 2:
+		var chip: Button = Screen.option(line, ArtsPage.ROLES[place], func() -> void:
+			hand = place
+			_asked = true
+			_show_chosen(), hand == place)
+		chip.name = "Hand%d" % place
+		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+
+## Which styles this weapon can be used with, and what becomes of the one in that hand.
+func _about_styles(hero: HeroRecord, is_worn: bool) -> void:
+	var fitting: Array[String] = hero.styles_for(Loot.family_of(_chosen))
+	if fitting.is_empty():
+		Screen.words(_look, "You have not learned a style for this kind of weapon yet.", 16, 1.0, PaperTheme.BAD)
+	else:
+		Screen.words(_look, Words.say("Styles for it: %s") % Words.say(", ").join(PackedStringArray(fitting.map(Screen.art_name))), 16, 0.85)
+	var now: String = hero.hand(hand)
+	if not is_worn and now != "" and HeroRecord.family_of(now) != Loot.family_of(_chosen):
+		Screen.words(_look, Words.say("%s needs another weapon and would be put away.") % Screen.art_name(now), 16, 1.0, PaperTheme.BAD)
 
 
 ## The stones in a weapon, and the room that is left.
@@ -196,14 +255,15 @@ func _stones(card: Node, hero: HeroRecord) -> void:
 
 ## What wearing it would bring or cost of the feats of the attributes: [text, ink].
 func _feats_lines(hero: HeroRecord, slot: String, is_worn: bool) -> Array[Array]:
-	var before: PackedStringArray = hero.build().feats
+	var place: int = hand if slot in Loot.HANDS else 0
+	var before: PackedStringArray = hero.build(place).feats
 	var kept: Dictionary[String, Dictionary] = hero.worn
 	hero.worn = kept.duplicate()
 	if is_worn:
 		hero.worn.erase(slot)
 	else:
 		hero.worn[slot] = _chosen
-	var after: PackedStringArray = hero.build().feats
+	var after: PackedStringArray = hero.build(place).feats
 	hero.worn = kept
 	var made: Array[Array] = []
 	for id: String in StyleData.attributes():
@@ -222,9 +282,9 @@ func wear() -> void:
 		return
 	var at: int = _place_in(hero.gear)
 	if at >= 0:
-		hero.wear(at)
+		hero.wear(at, hand)
 	else:
-		hero.take_off(Loot.slot_of(_chosen))
+		hero.take_off(_place())
 	_book.changed()
 
 

@@ -18,7 +18,7 @@
 | Region | Level | 内功 | Styles from the road | Arts of the school that lives there |
 | --- | --- | --- | --- | --- |
 | Start | 1 | that of the school | | first style of the school |
-| 溪山 Creek Hills | 1 – 8 | 养息诀, 见隙诀 | 孤灯剑法, 问脉手, 归雁弓, 流萤飞刀 | 青檐阁; and the second style of the hero's own school |
+| 溪山 Creek Hills | 1 – 8 | 养息诀, 见隙诀 | 孤影剑法, 问脉手, 归雁弓, 流萤飞刀 | 青檐阁; and the second style of the hero's own school |
 | 双桥渡 Twin Bridges | 6 – 15 | 沉疴诀, 饮锋诀 | 系舟钩, 退潮刀法, 夜雾砂, 牵丝针, 并蒂刺, 扶醉拳 | 无灯巷 |
 | 云台 Cloud Terrace | 12 – 21 | 回镜功 | 扫叶棍法, 听松扇法, 落子手, 行草剑法, 踏浪腿 | 镇岳门 |
 | 北境 The North | 18 – 27 | | 朔风刀法, 立旗枪法, 坠星枪法, 离手剑, 孤注刀法 | 北朔营, 寒汀宫 |
@@ -27,7 +27,7 @@
 **What this order does**
 
 - The first region gives one style for the sword, one for bare hands and two from afar. So whatever the school, a second weapon of another kind is there by level 5 or so.
-- **The measured strength changed the order.** 行草剑法 with 问脉手 and 养息诀 (静写) was the strongest of all builds when the order was made, and is still the best against crowds and among the first four in all (see [builds.md](builds.md)). It stood in the first region at first, so a beginner would have had the best build by level 8. Now its sword is found in the third region, and 孤灯剑法, which waits and is easy to understand, took its place.
+- **The measured strength changed the order.** 行草剑法 with 问脉手 and 养息诀 (静写) was the strongest of all builds when the order was made, and is still the best against crowds and among the first four in all (see [builds.md](builds.md)). It stood in the first region at first, so a beginner would have had the best build by level 8. Now its sword is found in the third region, and 孤影剑法, which waits and is easy to understand, took its place.
 - Two of the three fastest builds against the boss, 流火 and 同归, need a sabre style from the North. The third, 连环, can be complete in the second region. It is hard to play, and it asks for two short weapons, so it stays there as a reward for whoever looks for it.
 - Arts that forgive come first (养息诀, 问脉手), arts that ask for a plan in the middle (退潮刀法, 牵丝针, 落子手), arts that punish a mistake last (孤注刀法, 离手剑).
 - Nothing new comes at the very end. There the player should be good at something, not a beginner again.
@@ -77,7 +77,7 @@ The **first** style is taught on the first day. The **second** is given by the m
 
 | Style | Teacher | Beat | 相合 |
 | --- | --- | --- | --- |
-| **孤灯剑法** Lone Lamp (name still open) | A duellist who has not moved for a day | Sits by the bridge and waits for one person. The hero sits down opposite. Whoever strikes first has lost | 见隙诀, same region |
+| **孤影剑法** Lone Shadow | A duellist who has not moved for a day | Sits by the bridge and waits for one person. The hero sits down opposite. Whoever strikes first has lost | 见隙诀, same region |
 | **问脉手** Pulse Seeker | The physician who treats the ferry hand | The hero holds a wild patient by three points without hurting them. Bandits come for the medicine, and the same three points help | 养息诀, same region |
 | **归雁弓** Homing Goose Bow | A hunter who has stopped hunting | Each autumn one goose comes back too late, and the hunter shoots an arrow to show it the way. This year the hero has to do it | 见隙诀, same region |
 | **流萤飞刀** Firefly Knives | A child in the bamboo, quicker than anybody | Catch thrown knives as if they were fireflies, a game for summer nights. In the reflection of the valley the child is grown up, and still plays | 赤曜诀 |

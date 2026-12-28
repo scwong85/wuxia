@@ -6,6 +6,8 @@ uniform float size = 1.0;
 uniform float grown = 100.0;  // metres of it that have left the weapon
 uniform float gone = 0.0;  // 0..1: dissolving, from the tail to the head
 uniform float clock = 0.0;
+uniform float flap = 0.0;  // how far wings and fins beat
+uniform float beat = 11.0;
 
 vec3 spine_at(float s) {
 	float at = clamp(s / spacing, 0.0, float(BONES) - 1.001);
@@ -14,6 +16,9 @@ vec3 spine_at(float s) {
 }
 
 void bend(inout vec3 vertex, inout vec3 normal, float mane) {
+	float wing = max(abs(vertex.z) - 0.12, 0.0);
+	vertex.y += flap * wing * sin(clock * beat - wing * 1.2);
+	vertex.z *= 1.0 - 0.12 * flap * step(0.001, wing);
 	vertex *= size;
 	float s = -vertex.x;
 	// The head stays in one piece, so it looks where it goes and does not fold.

@@ -9,7 +9,7 @@
 			"kept": "art/source/ual1/LICENSE.txt"
 		},
 		{
-			"what": "Clothes, faces, hair, weapons, all other animation, scenery, textures, sounds, music and icon",
+			"what": "Clothes, faces, hair, weapons, all other animation, scenery, textures, sounds, music, film pictures and icon",
 			"by": "Made for this game by the scripts in its art folder",
 			"licence": "Part of the game",
 			"files": [
@@ -18,9 +18,25 @@
 				"assets/spirits/*",
 				"assets/textures/*",
 				"assets/sounds/*",
-				"assets/music/*",
-				"assets/icon/*"
+				"assets/music/bamboo.ogg",
+				"assets/music/birds.ogg",
+				"assets/music/water.ogg",
+				"assets/music/wind.ogg",
+				"assets/icon/*",
+				"assets/film/*"
 			]
+		},
+		{
+			"what": "Music: placeholders until the final music is made",
+			"by": "neolein (guzheng: Karst mountains, Ghuzheng Fantasie), Hybridkin and Chen (erhu), harrisonlace (war drums), freesound.org",
+			"licence": "CC0 1.0 (public domain); arranged by art/make_battle_music.py",
+			"files": [
+				"assets/music/battle.ogg",
+				"assets/music/village.ogg",
+				"assets/music/road.ogg",
+				"assets/music/opening.ogg"
+			],
+			"kept": "art/source/music/SOURCES.txt"
 		},
 		{
 			"what": "Font: cut down and renamed from LXGW WenKai",

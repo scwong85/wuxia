@@ -15,6 +15,7 @@ var about: Dictionary = {}  ## its entry in data/enemies.json
 var wave: int = 0
 var waiting: bool = false  ## has not entered yet
 var home: Vector3
+var ground: Rect2  ## it never leaves this part of the place, such as a stage; empty for everybody else
 var life: int = 0  ## counts how often it got up, so late news about an earlier life is recognised
 var phase: int = 1
 var guide: Guide = Guide.new()
@@ -47,7 +48,7 @@ static func make(kind: String, players: int = 1, level: int = 0) -> Foe:
 	if data.has("looks"):  # an ordinary person, each with a face of their own
 		_faces += 1
 		made.appearance = Appearance.stranger(int(data["looks"][_faces % data["looks"].size()]))
-	made.pale = PALE if data.get("chorus", false) or data.get("leads", false) else 0.0
+	made.pale = float(data.get("pale", PALE if data.get("chorus", false) or data.get("leads", false) else 0.0))
 	var next: Build = Build.new()
 	next.extra["pushed"] = -float(data.get("weight", 0.0))
 	next.extra["damage"] = 0.14 * level - float(data.get("gentle", 0.0))
@@ -119,6 +120,8 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 		guide.steer(self, delta)
 	_track()
 	super(delta, now, view)
+	if mine and ground.has_area():
+		position = Vector3(clampf(position.x, ground.position.x, ground.end.x), position.y, clampf(position.z, ground.position.y, ground.end.y))
 	_care()
 	if state != Kind.DOWN or rises or not visible:
 		return
@@ -314,7 +317,13 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 				_feel(attacker, move, direction, power)
 				_next_phase()
 				return "hit"
-		return super(attacker, move, direction, power)
+		if not spared:
+			return super(attacker, move, direction, power)
+		if finishes:
+			move = move.duplicate()
+			move.erase("finisher")
+		var felt: String = super(attacker, move, direction, power)
+		return "hit" if felt == "fell" else felt
 	if not alive() or _slips_away():
 		return "miss"
 	if _answers(move):
@@ -377,6 +386,9 @@ func was_parried(by: Fighter, amount: float) -> bool:
 
 
 func fall() -> void:
+	if spared:  # whatever it was, the lesson goes on
+		health = most_health
+		return
 	if mind != null:
 		mind.forget()
 	super()

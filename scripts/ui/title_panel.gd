@@ -4,6 +4,7 @@ extends Screen
 
 signal chosen(slot: int, hero: HeroRecord)
 signal wants_settings(tab: String)
+signal wants_film(id: String)
 
 var _slot: int = 0
 var _maker: LookPage
@@ -37,8 +38,10 @@ func show_heroes() -> void:
 		if hero != null:
 			words(card, hero.name if hero.name != "" else "Nameless", 28)
 			words(card, Words.say("Level %d   ·   %d journeys") % [hero.level(), hero.count])
-			for id: String in hero.hands:
+			for id: String in ([] if hero.opening() else Array(hero.in_hands())):
 				words(card, "%s   %s" % [art_name(id), Words.say(Build.TIERS[hero.tier(id)])], 18)
+			if hero.opening():
+				words(card, World.task(World.opening()["task"])["name"], 18)
 			if hero.inner != "":
 				words(card, art_name(hero.inner), 18)
 			main_button(card, "Play", func() -> void: _choose(slot, hero))
@@ -54,6 +57,7 @@ func show_heroes() -> void:
 	more.alignment = BoxContainer.ALIGNMENT_CENTER
 	button(more, "Training ground", func() -> void: Main.open("arena"))
 	button(more, "Single fights", func() -> void: Main.open("trial"))
+	button(more, "Opening", func() -> void: wants_film.emit("opening"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
 	for which: String in Words.LANGUAGES:
 		if which != Words.language:

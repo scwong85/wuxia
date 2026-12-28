@@ -16,6 +16,7 @@ static var _craft: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
 static var _looks: Dictionary = {}
+static var _films: Dictionary = {}
 static var _schools: Dictionary = {}
 static var _dungeons: Dictionary = {}
 static var _places: Dictionary[String, Dictionary] = {}
@@ -91,6 +92,14 @@ static func gear() -> Dictionary:
 	if _gear.is_empty():
 		_gear = told("res://data/gear.json")
 	return _gear
+
+
+## data/films.json: painted scenes that play over the game, see FilmPanel.
+static func films() -> Dictionary:
+	if _films.is_empty():
+		_films = told("res://data/films.json")
+		problems.append_array(DataCheck.films("data/films.json", _films))
+	return _films
 
 
 ## data/looks.json: what a hero can look like, and how equipment shows on them.

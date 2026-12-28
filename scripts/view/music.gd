@@ -4,6 +4,8 @@ extends Node
 ## They are read when they are first needed, and the player can turn them off apart from the sounds of a fight.
 
 const TRACKS: PackedStringArray = ["calm", "road", "fight", "boss"]
+## Which file belongs to a name. All of them stand in until the final music is made (art/make_battle_music.py).
+const PIECES: Dictionary[String, String] = {"calm": "village", "road": "road", "fight": "battle", "boss": "battle"}
 const AIRS: PackedStringArray = ["water", "birds", "wind", "bamboo"]
 const FADE: float = 1.6  ## seconds
 const LEVELS: Dictionary[String, float] = {"music": -9.0, "air": -15.0}  ## decibels at the usual setting
@@ -11,6 +13,10 @@ const LEVELS: Dictionary[String, float] = {"music": -9.0, "air": -15.0}  ## deci
 var _now: Dictionary[String, String] = {"music": "", "air": ""}
 var _voices: Dictionary[String, AudioStreamPlayer] = {}  ## file -> its player, kept so that a piece goes on where it was
 var _loud: Dictionary[AudioStreamPlayer, float] = {}  ## 0 to 1
+
+
+static func file_of(id: String) -> String:
+	return "res://assets/music/%s.ogg" % PIECES.get(id, id)
 
 
 static func has(kind: String, id: String) -> bool:
@@ -48,10 +54,11 @@ func _process(delta: float) -> void:
 
 
 func _voice(kind: String, id: String) -> AudioStreamPlayer:
+	id = PIECES.get(id, id)  # one piece for two names simply goes on
 	var file: String = "%s/%s" % [kind, id]
 	if not _voices.has(file):
 		var voice: AudioStreamPlayer = AudioStreamPlayer.new()
-		var stream: AudioStreamOggVorbis = load("res://assets/music/%s.ogg" % id)
+		var stream: AudioStreamOggVorbis = load(file_of(id))
 		stream.loop = true
 		voice.stream = stream
 		add_child(voice)

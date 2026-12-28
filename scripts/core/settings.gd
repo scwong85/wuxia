@@ -39,6 +39,7 @@ var pad: Dictionary[String, int] = {}
 ## What the fingers do, written by TouchControls.
 var touch_stick: Vector2 = Vector2.ZERO
 var touch_leap: bool = false
+var _used_up: JoyButton = JOY_BUTTON_INVALID  ## see use_up()
 var touch_light: bool = false
 var touch_leap_way: Vector2 = Vector2.ZERO  ## how far the finger was drawn from the button; zero leaps ahead
 var _triggers: Vector2 = Vector2.ZERO  ## how far LT and RT are down
@@ -152,6 +153,12 @@ static func code_of(event: InputEvent) -> int:
 	return 0 if key == null else (key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode)
 
 
+## A on a controller speaks, picks up and enters when there is something near. That press is used up: until the button is let go
+## it starts no leap and no blow.
+func use_up(button: JoyButton) -> void:
+	_used_up = button
+
+
 ## True while the button for 轻功 is down.
 func leap_held() -> bool:
 	if _is_typing() or in_menu:
@@ -171,7 +178,9 @@ func _is_down(action: String) -> bool:
 	var code: int = keys[action]
 	var down: bool = Input.is_physical_key_pressed(code as Key) if code > 0 \
 			else Input.is_mouse_button_pressed(-code as MouseButton) and not (_finger_clicks and -code == MOUSE_BUTTON_LEFT)
-	return down or Input.is_joy_button_pressed(0, pad[action] as JoyButton)
+	if _used_up != JOY_BUTTON_INVALID and not Input.is_joy_button_pressed(0, _used_up):
+		_used_up = JOY_BUTTON_INVALID
+	return down or pad[action] != _used_up and Input.is_joy_button_pressed(0, pad[action] as JoyButton)
 
 
 func stick() -> Vector2:

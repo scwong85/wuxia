@@ -1,7 +1,11 @@
 class_name Loot
 ## What a hero can find and what it is worth. An item is {base, grade, traits: [[id, amount], ...]}; the texts are in data/gear.json.
+## A weapon also has a "family", which decides the styles it can be used with.
 
 const SLOTS: PackedStringArray = ["weapon", "robe", "shoes", "jade"]
+const HANDS: PackedStringArray = ["weapon", "weapon2"]  ## where the weapons of the first and the second hand are worn
+const PLACES: PackedStringArray = ["weapon", "weapon2", "robe", "shoes", "jade"]  ## everywhere something can be worn
+const OWN_KIND: float = 0.7  ## chance that a weapon is of a kind the hero can use
 const MOST: int = 40  ## items in the bag
 
 
@@ -11,9 +15,9 @@ static func grade(rng: RandomNumberGenerator, tier: int, luck: float = 0.0) -> i
 	return 3 if roll > 1.12 else 2 if roll > 0.86 else 1 if roll > 0.40 else 0
 
 
-static func roll(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, slot: String = "") -> Dictionary:
+static func roll(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, slot: String = "", known: Array = []) -> Dictionary:
 	var data: Dictionary = StyleData.gear()
-	var bases: Array = data["items"].keys().filter(func(id: String) -> bool: return slot == "" or data["items"][id]["slot"] == slot)
+	var bases: Array = data["items"].keys().filter(func(id: String) -> bool: return not data["items"][id].get("given", false) and (slot == "" or data["items"][id]["slot"] == slot))
 	var level: int = grade(rng, tier, luck)
 	var item: Dictionary = {"base": bases[rng.randi() % bases.size()], "grade": level, "tier": tier, "traits": []}
 	var left: Array = data["traits"].keys()
@@ -23,7 +27,34 @@ static func roll(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, slot:
 		# Deeper dungeons roll in the upper part of the range.
 		var share: float = clampf(rng.randf() * 0.7 + (tier - 1) * 0.075, 0.0, 1.0)
 		item["traits"].append([id, roundi(lerpf(about["low"], about["high"], share))])
+	if slot_of(item) == "weapon":
+		var kinds: Array = known if not known.is_empty() and rng.randf() < OWN_KIND else StyleData.families().keys()
+		item["family"] = kinds[rng.randi() % kinds.size()]
 	return item
+
+
+## The simple weapon that comes with a style. It is never sold, so nobody ends up without one.
+static func simple(family: String) -> Dictionary:
+	return {"base": "plain", "grade": 0, "tier": 1, "traits": [], "family": family}
+
+
+static func is_simple(item: Dictionary) -> bool:
+	return not item.is_empty() and about(item).get("given", false)
+
+
+static func family_of(item: Dictionary) -> String:
+	return item.get("family", "sword")
+
+
+## The name with the kind of weapon: 寒铁剑, Cold Iron Sword.
+static func name_of(item: Dictionary) -> String:
+	if slot_of(item) != "weapon":
+		return about(item)["name"]
+	return ("%s%s" if Words.language == "zh" else "%s %s") % [about(item)["name"], kind_name(family_of(item))]
+
+
+static func kind_name(family: String) -> String:
+	return StyleData.gear()["kinds"][family]["name"]
 
 
 static func about(item: Dictionary) -> Dictionary:
@@ -124,11 +155,11 @@ static func sorted(gear: Array[Dictionary], how: String, only: String = "") -> A
 
 
 static func title(item: Dictionary) -> String:
-	return "%s·%s" % [StyleData.gear()["grades"][int(item["grade"])]["name"], about(item)["name"]]
+	return "%s·%s" % [StyleData.gear()["grades"][int(item["grade"])]["name"], name_of(item)]
 
 
 static func price(item: Dictionary) -> int:
-	return 6 * (int(item["grade"]) + 1) ** 2 + 4 * int(item["tier"])
+	return 0 if is_simple(item) else 6 * (int(item["grade"]) + 1) ** 2 + 4 * int(item["tier"])
 
 
 ## A copy that holds only what makes sense, or {}.
@@ -136,6 +167,8 @@ static func tidy(raw: Variant) -> Dictionary:
 	if not raw is Dictionary or not StyleData.gear()["items"].has(str(raw.get("base", ""))):
 		return {}
 	var item: Dictionary = {"base": str(raw["base"]), "grade": clampi(int(_number(raw.get("grade"))), 0, 3), "tier": clampi(int(_number(raw.get("tier"))), 1, 5), "traits": []}
+	if slot_of(item) == "weapon" and raw.get("family") is String and StyleData.families().has(raw["family"]):
+		item["family"] = raw["family"]
 	if raw.get("traits") is Array:
 		for one: Variant in raw["traits"]:
 			if one is Array and one.size() == 2 and StyleData.gear()["traits"].has(str(one[0])) and item["traits"].size() < item["grade"]:

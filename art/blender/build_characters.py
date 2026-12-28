@@ -17,6 +17,7 @@ import forms  # noqa: E402
 import heads  # noqa: E402
 import heroes  # noqa: E402
 import rig as r  # noqa: E402
+import ultimates  # noqa: E402
 
 SOURCE = HERE.parent / "source/ual1/AnimationLibrary_Godot_Standard.gltf"
 OUT = HERE.parents[1] / "assets/characters/people.glb"
@@ -182,7 +183,7 @@ def assassin(s):
 
 
 def lamp_keeper(s):
-    """守灯人, master of 孤灯剑法."""
+    """守灯人, master of 孤影剑法."""
     c.neckband(s, c.PAPER)
     c.robe(s, c.DARK, 0.20, 1.2, 20, hem=(c.GOLD, 0.0))
     c.robe(s, c.INK, 0.72, 0.95, 18)
@@ -282,6 +283,7 @@ def main():
     r.keep_actions(CLIPS)
     forms.build(rig, clip["Sword_Idle"], clip["Idle_Loop"])
     foes.clips(rig, r.pose_at(rig, clip["Sword_Idle"], 0))
+    ultimates.build(rig, r.pose_at(rig, clip["Sword_Idle"], 0), r.pose_at(rig, clip["Idle_Loop"], 0))
     for old, new in CLIPS.items():
         clip[old].name = new
 
@@ -289,6 +291,7 @@ def main():
     heroes.parts(body, body_part, lambda name, made: person(name, rig, made, ink), lambda make: costume(make, rig))
     for name, (triangles, paint, hem, clothes, weapon) in PEOPLE.items():
         person(name, rig, [body_part(body, triangles, paint, hem, lambda v: v.z > 1.575 and abs(v.x) < 0.2), costume(clothes, rig, weapon), costume(head(HEADS[name]), rig)], ink)
+    person("Guards", rig, [costume(c.guards, rig)], ink)  # worn and not held, see Person.wield
     for name, build in WEAPONS.items():
         held = c.Shape()
         build(held)

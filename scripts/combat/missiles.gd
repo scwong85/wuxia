@@ -67,7 +67,7 @@ func _fly(from: Fighter, window: Dictionary, targets: Array[Fighter], turn: floa
 	var node: MeshInstance3D = one["node"]
 	node.mesh = Person.weapon_mesh(str(shape.get("model", from.style().get("weapon", {}).get("model", "Knife"))))
 	node.visible = true
-	(one["stroke"] as RibbonStroke).start({"kind": "thrust", "width": 0.16, "life": 0.3}, from.tint, from.faint, from.style().get("brush", {}),
+	(one["stroke"] as RibbonStroke).start({"kind": "thrust", "width": 0.16, "life": 0.45 if from.style().get("brush", {}).get("form", "") == "grow" else 0.3}, from.tint, from.faint, from.style().get("brush", {}),
 		str(from.build.about().get("spread", "")))
 	_flying.append(one)
 
@@ -166,6 +166,8 @@ func _move(one: Dictionary, delta: float, time: float) -> void:
 		things.pierce(one["at"], Vector3(way.x, 0, way.z).normalized(), from)
 	_touch(one, way)
 	if _flying.has(one) and not one["home"] and one["gone"] >= float(shape["range"]):
+		if shape.get("model", "") == "Arrow" and not shape.get("returns", false):  # it stays where it comes down
+			Events.art_shown.emit(from, "plant:Arrow", Vector3(one["at"].x, maxf(one["at"].y - HEIGHT, 0.0), one["at"].z), -way, 0.7)
 		if shape.get("returns", false):
 			one["home"] = true
 			one["touched"] = {}

@@ -8,6 +8,7 @@ signal showed(what: String, at: Vector3, direction: Vector3, size: float)  ## th
 signal acted(what: String, id: String, dash: float)  ## something the other games have to be told
 
 const Kind := FightState.Kind
+const PATH_STEP: float = 0.04  ## a stroke with a way of its own has 25 points
 const RADIUS: float = 0.4
 const SPEED: float = 5.2
 const BLEND: float = 0.06
@@ -26,9 +27,8 @@ const BLEED_TIME: float = 3.0
 const SWAP_TIME: float = 1.6
 const SWAP_BONUS: float = 1.3
 const CLIMB_SPEED: float = 4.6
-const WATER_QI: float = 13.0  ## every second
 const WALL_QI: float = 18.0
-const SINKS_AFTER: float = 0.55  ## seconds without running on the water
+const SINKS_AFTER: float = 0.45  ## seconds on the water after a leap that fell short; only another leap helps
 const HEIGHT_REACH: float = 1.7  ## a blow touches nobody further above or below
 const FASTEST: float = 1.4  ## nothing makes a hero strike faster than this
 const TOUCH: float = 1.05  ## a dash stops this far from the target it aims at
@@ -40,8 +40,9 @@ var leap: Leap  ## the running leap or fall, or null
 var leap_goal: Vector3 = Vector3.INF  ## where the next leap goes
 var climbs: bool = false  ## runs up the wall in its way
 var climbing: bool = false
-var swims: bool = false  ## runs over water, and may fall off a roof
+var swims: bool = false  ## a hero: a leap may touch water, and an edge may be stepped over
 var slot: int = 0
+var bare: bool = false  ## nothing in the hands: walks, leaps and dashes, but cannot strike
 var state: Kind = Kind.FREE
 var state_ms: float = 0.0
 var health: float
@@ -115,7 +116,7 @@ var _venom_bite: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
 
 
-func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 8) -> void:
+func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 20) -> void:
 	super(kind)
 	if beast:
 		for size: String in Beast.KINDS[kind]:
@@ -142,7 +143,7 @@ func family() -> String:
 
 
 func stance() -> String:
-	return style()["stance"]
+	return style()["stance"] if not bare else "idle"
 
 
 ## Takes on another build. Health and posture keep their share.
@@ -157,6 +158,16 @@ func learn(next: Build, life: float = 0.0) -> void:
 	tint = build.inner_ink() if build.inner != "" else own_tint
 	if not appearance.is_empty():
 		dress_up(appearance, shown)
+	_measure(life)
+
+
+## Another weapon in the hand brings other numbers. What the fight has gathered so far stays.
+func change_numbers(next: Build, life: float) -> void:
+	build = next
+	_measure(life)
+
+
+func _measure(life: float) -> void:
 	if life > 0.0:
 		health = life * health / most_health
 		most_health = life
@@ -190,6 +201,17 @@ func take_up(ids: PackedStringArray) -> void:
 		styles.append(StyleData.load_style(id))
 	slot = mini(slot, styles.size() - 1)
 	_take_signs()
+	_leave()
+	show_weapon()
+	if state != Kind.DOWN:
+		_rest()
+
+
+## Lays the weapon down, or takes it up again.
+func lay_down(down: bool) -> void:
+	if bare == down:
+		return
+	bare = down
 	_leave()
 	show_weapon()
 	if state != Kind.DOWN:
@@ -312,6 +334,8 @@ func _act(now: float) -> void:
 
 ## With the six buttons a press may wait for its art, and dashes keep a little apart.
 func _may(wanted: String) -> bool:
+	if bare and wanted in ["light", "strong", "ultimate", "swap"]:
+		return false
 	if kit == null:
 		return true
 	if not _goes_on.is_empty() and wanted in ["light", "strong", "ultimate"]:
@@ -522,6 +546,9 @@ func swap() -> void:
 
 
 func show_weapon() -> void:
+	if bare:
+		wield("")
+		return
 	var weapon: Dictionary = style().get("weapon", {})
 	wield(str(weapon.get("model", _own_weapon if family() != "fist" else "")), float(weapon.get("tip", 0.98)), bool(weapon.get("left", false)))
 
@@ -572,7 +599,10 @@ func turn_to(way: Vector3) -> void:
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = build.tune(_shaped(id), style()["id"], part_of(id), build.way_for(style(), id))
+	var plain: Dictionary = move_of(id)
+	var shaped: Dictionary = _shaped(id)
+	var grown: float = float(shaped["shape"].get("radius", 1.0)) / maxf(float(plain["shape"].get("radius", 1.0)), 0.01)
+	var move: Dictionary = build.tune(shaped, style()["id"], part_of(id), build.way_for(style(), id), grown)
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
@@ -720,7 +750,7 @@ func _rest() -> void:
 	play(stance(), 0.15)
 
 
-## Puts it on the ground it has come to: over steps and roofs, around walls, off an edge, across water.
+## Puts it on the ground it has come to: over steps and roofs, around walls, off an edge, along water.
 func _settle(delta: float) -> void:
 	if leap != null:
 		position = leap.advance(delta)
@@ -730,8 +760,8 @@ func _settle(delta: float) -> void:
 	if not mine or climbing:
 		return
 	var free: bool = swims and state in [Kind.FREE, Kind.DODGE]
-	var wet: bool = land.wet(flat(position), position.y)
-	var p: Vector2 = land.push_out(flat(position), position.y, RADIUS * 0.8, not free and not (swims and _sinking > 0.0))
+	var p: Vector2 = land.ashore(flat(_stood), land.push_out(flat(position), position.y, RADIUS * 0.8, false), position.y)
+	var wet: bool = land.over_water(p, position.y)
 	var floor_height: float = land.surface(p, position.y)
 	if floor_height < position.y - Terrain.STEP:
 		if floor_height > Terrain.NOTHING and free:
@@ -746,12 +776,19 @@ func _settle(delta: float) -> void:
 	position = Vector3(p.x, move_toward(position.y, floor_height, delta * 9.0), p.y)
 	if swims:
 		_tread(delta, wet)
+	elif not wet:
+		_firm = position
+	else:  # thrown or pulled there
+		position = land.footing(p, position.y) if _firm == Vector3.ZERO else _firm
 
 
 func _drop(speed: Vector3) -> Leap:
 	var down: Leap = Leap.fall(position, maxf(land.surface(flat(position), position.y), 0.0), speed.limit_length(SPEED))
 	var p: Vector2 = land.push_out(flat(down.to), 0.0 if down.to.y < 0.5 else down.to.y, RADIUS, false)
 	var height: float = land.surface(p, position.y)
+	if land.over_water(p, position.y):  # an edge above water lets nobody in either
+		p = flat(position)
+		height = land.surface(p, position.y)
 	down.to = Vector3(p.x, height, p.y) if height > Terrain.NOTHING else Vector3(position.x, maxf(land.surface(flat(position), position.y), 0.0), position.z)
 	return down
 
@@ -770,7 +807,8 @@ func _touch_down() -> void:
 		go_back()
 
 
-## Water carries whoever runs and has breath left. Then it is back to the last dry place, without harm.
+## Water is a border for whoever is on foot. A leap that ends in it touches it for a moment, in which the next leap can begin.
+## Otherwise it is back to the last dry place, without harm.
 func _tread(delta: float, wet: bool) -> void:
 	if not wet:
 		_sinking = 0.0
@@ -780,10 +818,7 @@ func _tread(delta: float, wet: bool) -> void:
 			_firm = position
 		return
 	_dry = 0.0
-	var runs: bool = state == Kind.FREE and wish.length() > 0.3 and (qi > 0.0 or endless_qi)
-	if not endless_qi:
-		qi = maxf(qi - WATER_QI * build.factor("leapCost") * delta, 0.0)
-	_sinking = 0.01 if runs else _sinking + delta
+	_sinking += delta
 	if _sinking > SINKS_AFTER:
 		go_back()
 
@@ -915,12 +950,33 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 				strokes.append(fresh)
 				fresh.start(look, tint, faint, style().get("brush", {}), str(build.about().get("spread", "")))
 				_drawing[i] = fresh
+			if look.has("path"):
+				_draw_path(_drawing[i], look, running.ms, time)
+				continue
 			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" and not beast else str(look["from"]))
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
 			var beyond: Vector3 = (line[0] - line[1]).normalized() * float(look.get("reach", 0.0))
 			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time + float(look.get("late", 0.0)))
 		elif _drawing.has(i) and running.ms > float(look["ms"][1]):
+			if look.has("path"):
+				_draw_path(_drawing[i], look, INF, time)
 			_drawing[i].finish_now()
+
+
+## A stroke with a way of its own, see BrushPath. It hangs on where the hero stood when it began.
+func _draw_path(stroke: RibbonStroke, look: Dictionary, ms: float, time: float) -> void:
+	if stroke.ends_at != INF:
+		return
+	var what: String = look["path"]
+	if stroke.drawn == 0.0:
+		var turn: float = 0.0 if BrushPath.still(what) else atan2(_heading.x, _heading.z) + deg_to_rad(float(look.get("turn", 0.0)))
+		stroke.stands = Transform3D(Basis(Vector3.UP, turn), position)
+	var share: float = clampf((ms - float(look["ms"][0])) / (float(look["ms"][1]) - float(look["ms"][0])), 0.0, 1.0)
+	var beyond: Vector3 = Vector3(0, float(look.get("high", 0.0)), float(look.get("out", 0.0)))
+	while stroke.drawn < share or share == 1.0 and stroke.drawn <= 1.0:
+		var spot: Vector3 = stroke.stands * (BrushPath.at(what, stroke.drawn, float(look["size"])) + beyond)
+		stroke.add(spot, spot + Vector3.DOWN, time + float(look.get("late", 0.0)))
+		stroke.drawn += PATH_STEP if stroke.path.form != "beads" else PATH_STEP * 0.4
 
 
 func tick_strokes(now: float) -> void:

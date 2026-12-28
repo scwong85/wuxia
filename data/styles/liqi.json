@@ -9,7 +9,23 @@
 	"outer": 0.6,
 	"stance": "staff_idle",
 	"weapon": { "model": "Banner", "tip": 1.5 },
-	"brush": { "split": 0.1, "wash": 0.65, "bump": 0.1 },
+	"brush": { "split": 0.1, "wash": 0.65, "bump": 0.1, "form": "cloth" },
+	"paint": {
+		"falls": "cloth",
+		"trace": "flags",
+		"second": { "as": "front", "stand": "flag", "how": "rise", "size": 1 },
+		"full": {
+			"as": "round",
+			"stand": "flag",
+			"how": "rise",
+			"size": 2.2,
+			"count": 6,
+			"far": 3,
+			"life": 2,
+			"mark": "flags",
+			"wide": 2.6
+		}
+	},
 	"sign": {
 		"rule": "banner",
 		"name": "旗",
@@ -34,54 +50,86 @@
 	"moves": {
 		"liqi.light1": {
 			"name": "展旗",
-			"clip": "staff_swing",
+			"clip": "banner_swing",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
-			"lengthMs": 520,
-			"hitWindowsMs": [[88, 165]],
-			"dodgeFromMs": 175,
-			"cancelFromMs": 265,
+			"lengthMs": 609,
+			"hitWindowsMs": [[98, 189]],
+			"dodgeFromMs": 201,
+			"cancelFromMs": 307,
 			"shape": { "type": "arc", "radius": 2.9, "degrees": 180 },
-			"damage": 0.8,
-			"posture": 10,
+			"damage": 0.928,
+			"posture": 11.6,
 			"qi": 0,
 			"knockback": 1.2,
-			"dash": { "metres": 0.6, "fromMs": 30, "toMs": 140 },
-			"strokes": [{ "ms": [76, 175], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+			"dash": { "metres": 0.6, "fromMs": 33, "toMs": 159 },
+			"strokes": [
+				{
+					"ms": [20, 151],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "fan",
+					"size": 2.7
+				}
+			]
 		},
 		"liqi.light2": {
 			"name": "卷旗",
 			"clip": "staff_back",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 540,
-			"hitWindowsMs": [[88, 165]],
-			"dodgeFromMs": 175,
-			"cancelFromMs": 270,
+			"clipFromMs": 5,
+			"clipSpeed": 0.846,
+			"lengthMs": 632,
+			"hitWindowsMs": [[98, 189]],
+			"dodgeFromMs": 201,
+			"cancelFromMs": 313,
 			"shape": { "type": "arc", "radius": 2.9, "degrees": 180 },
-			"damage": 0.8,
-			"posture": 10,
+			"damage": 0.928,
+			"posture": 11.6,
 			"qi": 0,
 			"knockback": 1.2,
-			"dash": { "metres": 0.6, "fromMs": 30, "toMs": 140 },
-			"strokes": [{ "ms": [76, 175], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+			"dash": { "metres": 0.6, "fromMs": 33, "toMs": 159 },
+			"strokes": [
+				{
+					"ms": [20, 151],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "fan",
+					"size": 2.7,
+					"high": -0.2
+				}
+			]
 		},
 		"liqi.light3": {
 			"name": "点兵",
-			"clip": "staff_smash",
-			"clipFromMs": 0,
-			"clipSpeed": 1.26,
-			"lengthMs": 620,
-			"hitWindowsMs": [[96, 145]],
-			"dodgeFromMs": 160,
-			"cancelFromMs": 290,
+			"clip": "drum_beat",
+			"clipFromMs": 847,
+			"clipSpeed": 2.409,
+			"lengthMs": 438,
+			"hitWindowsMs": [[68, 102]],
+			"dodgeFromMs": 113,
+			"cancelFromMs": 205,
 			"shape": { "type": "capsule", "length": 3, "radius": 0.6 },
-			"damage": 1.4,
-			"posture": 24,
+			"damage": 0.988,
+			"posture": 16.9,
 			"qi": 0,
 			"knockback": 1.6,
-			"dash": { "metres": 0.8, "fromMs": 40, "toMs": 130 },
-			"strokes": [{ "ms": [82, 150], "kind": "cut", "from": "weapon", "width": 0.9, "life": 0.5 }],
+			"dash": { "metres": 0.8, "fromMs": 28, "toMs": 92 },
+			"strokes": [
+				{
+					"ms": [18, 100],
+					"kind": "thrust",
+					"width": 1,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "fall",
+					"size": 2.6,
+					"out": 2
+				}
+			],
 			"heavy": true,
 			"shock": 1
 		},
@@ -115,9 +163,9 @@
 		},
 		"liqi.2": {
 			"name": "击鼓",
-			"clip": "staff_smash",
-			"clipFromMs": 0,
-			"clipSpeed": 1.26,
+			"clip": "drum_beat",
+			"clipFromMs": 847,
+			"clipSpeed": 1.7,
 			"lengthMs": 620,
 			"hitWindowsMs": [[96, 145]],
 			"dodgeFromMs": 160,
@@ -128,7 +176,18 @@
 			"qi": 0,
 			"knockback": 1.6,
 			"dash": { "metres": 0.8, "fromMs": 40, "toMs": 130 },
-			"strokes": [{ "ms": [82, 150], "kind": "cut", "from": "weapon", "width": 0.9, "life": 0.5 }],
+			"strokes": [
+				{
+					"ms": [26, 141],
+					"kind": "thrust",
+					"width": 1.2,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "fall",
+					"size": 2.8,
+					"out": 2
+				}
+			],
 			"heavy": true,
 			"shock": 1
 		},
@@ -149,12 +208,13 @@
 			"dash": { "metres": 3.4, "fromMs": 40, "toMs": 170 },
 			"strokes": [
 				{
-					"ms": [62, 175],
+					"ms": [10, 125],
 					"kind": "thrust",
+					"width": 1.2,
+					"life": 0.9,
 					"from": "weapon",
-					"width": 0.6,
-					"life": 0.7,
-					"reach": 0.9
+					"path": "line",
+					"size": 4
 				}
 			],
 			"heavy": true
@@ -267,7 +327,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"liqi.finisher": {
 			"name": "夺旗",
@@ -301,7 +361,7 @@
 		},
 		"liqi.5": {
 			"name": "大旗不倒",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -316,20 +376,33 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [365, 795],
+					"kind": "thrust",
+					"width": 1.5,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 2.4
+					"path": "ring",
+					"size": 4.42
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [795, 1340],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 1.6
+					"path": "ring",
+					"size": 2.86,
+					"high": 0.6
+				},
+				{
+					"ms": [1270, 1385],
+					"kind": "thrust",
+					"width": 1.8,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "fall",
+					"size": 5,
+					"out": 1
 				}
 			],
 			"steady": true,
@@ -339,7 +412,7 @@
 		},
 		"liqi.5b": {
 			"name": "大旗不倒",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -354,31 +427,44 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [365, 795],
+					"kind": "thrust",
+					"width": 1.68,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 3.7
+					"path": "ring",
+					"size": 5.61
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [795, 1340],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 2.9
+					"path": "ring",
+					"size": 3.63,
+					"high": 0.6
+				},
+				{
+					"ms": [1270, 1385],
+					"kind": "thrust",
+					"width": 2.02,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "fall",
+					"size": 5,
+					"out": 1
 				}
 			],
 			"steady": true,
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"rain": { "tier": 1, "radius": 6, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 6, "count": 50 }
 		},
 		"liqi.great": {
 			"name": "山河一旗",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -393,31 +479,44 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [365, 795],
+					"kind": "thrust",
+					"width": 1.83,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 3.7
+					"path": "ring",
+					"size": 5.61
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [795, 1340],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 2.9
+					"path": "ring",
+					"size": 3.63,
+					"high": 0.6
+				},
+				{
+					"ms": [1270, 1385],
+					"kind": "thrust",
+					"width": 2.2,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "fall",
+					"size": 5,
+					"out": 1
 				}
 			],
 			"steady": true,
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"rain": { "tier": 2, "radius": 10, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 60, "each": true }
 		},
 		"liqi.great2": {
 			"name": "山河一旗",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -432,27 +531,40 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [444, 1310],
-					"kind": "cut",
+					"ms": [365, 795],
+					"kind": "thrust",
+					"width": 1.98,
+					"life": 1.6,
 					"from": "weapon",
-					"width": 1.8,
-					"life": 1,
-					"reach": 3.7
+					"path": "ring",
+					"size": 5.61
 				},
 				{
-					"ms": [1300, 1400],
-					"kind": "cut",
+					"ms": [795, 1340],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 2,
-					"life": 1.3,
-					"reach": 2.9
+					"path": "ring",
+					"size": 3.63,
+					"high": 0.6
+				},
+				{
+					"ms": [1270, 1385],
+					"kind": "thrust",
+					"width": 2.38,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "fall",
+					"size": 5,
+					"out": 1
 				}
 			],
 			"steady": true,
 			"shock": 4,
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
-			"rain": { "tier": 2, "radius": 10, "count": 60, "kind": "flakes", "each": true },
+			"rain": { "tier": 2, "radius": 10, "count": 60, "each": true },
 			"glyph": "旗"
 		}
 	},
@@ -490,14 +602,33 @@
 				"about": "Every hit of 强 brings your arts back sooner.",
 				"part": "strong",
 				"ready": 0.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "feet",
+					"stand": "drum",
+					"how": "open",
+					"size": 1.3,
+					"mark": "ripple",
+					"wide": 2,
+					"high": 0.1
+				}
 			},
 			{
 				"name": "列阵",
 				"english": "In Formation",
 				"about": "强 is stronger among a crowd.",
 				"part": "strong",
-				"crowd": 0.45
+				"crowd": 0.45,
+				"show": {
+					"as": "lane",
+					"stand": "flag",
+					"how": "rise",
+					"size": 1.1,
+					"count": 5,
+					"far": 4.5,
+					"mark": "flags",
+					"wide": 0.8
+				}
 			}
 		],
 		[
@@ -507,7 +638,8 @@
 				"about": "Blows of 攻 break more posture.",
 				"part": "basic",
 				"posture": 1.45,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": { "as": "one", "stand": "flag", "how": "shut", "size": 1.1, "high": 0.8 }
 			},
 			{
 				"name": "长旗",
@@ -515,7 +647,15 @@
 				"about": "Blows of 攻 reach further.",
 				"part": "basic",
 				"reach": 1.25,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": {
+					"as": "front",
+					"stand": "flag",
+					"how": "open",
+					"size": 1.8,
+					"far": 2.2,
+					"high": 0.3
+				}
 			}
 		],
 		[
@@ -524,14 +664,33 @@
 				"english": "Strike the General",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "flag",
+					"how": "drop",
+					"size": 3.4,
+					"mark": "flags",
+					"wide": 2,
+					"falls": "cloth",
+					"few": 12,
+					"life": 1.6
+				}
 			},
 			{
 				"name": "旌旗",
 				"english": "A Field of Flags",
 				"about": "After 绝 the banners go on sweeping around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.26, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.26, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "flag",
+					"how": "rise",
+					"size": 1.7,
+					"count": 5,
+					"far": 2.6
+				}
 			}
 		]
 	]

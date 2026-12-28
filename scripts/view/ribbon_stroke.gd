@@ -4,6 +4,8 @@ extends MeshInstance3D
 
 var path: RibbonPath = RibbonPath.new()
 var ends_at: float = -1.0
+var stands: Transform3D  ## where the hero stood when a stroke with a way of its own began
+var drawn: float = 0.0  ## how much of that way is painted, 0 to 1
 var _mesh: ImmediateMesh = ImmediateMesh.new()
 var _material: ShaderMaterial = Ink.material("ribbon").duplicate()
 var _life: float = 0.4
@@ -18,18 +20,23 @@ func _init() -> void:
 
 
 ## `look` is one of the "strokes" of a move.
-## `brush` is the style's own hand: split (dry hairs), wash (thin ink) and bump (cloudy edges), each 0 to 1.
+## `brush` is the style's own hand: split (dry hairs), wash (thin ink) and bump (cloudy edges), each 0 to 1; form, see RibbonPath;
+## edge, a colour that its rim keeps whatever the 内功.
 ## `spread` is how the ink of the 内功 behaves, or "".
 func start(look: Dictionary, tint: Color = Color(0.36, 0.62, 0.50), faint: float = 1.0, brush: Dictionary = {}, spread: String = "") -> void:
 	path.clear()
 	path.width = float(look["width"]) * lerpf(0.55, 1.0, faint)
-	path.thrust = look["kind"] == "thrust"
+	path.thrust = look["kind"] == "thrust" or look.has("path")
+	path.form = str(look.get("form", brush.get("form", "")))
+	drawn = 0.0
 	_life = float(look["life"])
 	_material.set_shader_parameter("life", _life)
 	_material.set_shader_parameter("accent_colour", tint)
-	_material.set_shader_parameter("strength", faint * (1.0 if int(look.get("layer", 0)) == 0 else 0.7))
+	_material.set_shader_parameter("strength", faint * [1.0, 0.7, 0.7, 0.45][int(look.get("layer", 0))])
 	for part: String in ["split", "wash", "bump"]:
 		_material.set_shader_parameter(part, float(brush.get(part, 0.0)))
+	_material.set_shader_parameter("edge_colour", Color(str(brush.get("edge", "#000000"))))
+	_material.set_shader_parameter("edged", 0.9 if brush.has("edge") else 0.0)
 	_material.set_shader_parameter("spread", DataCheck.SPREADS.find(spread) + 1)
 	_material.set_shader_parameter("colouring", 0.85 if int(look.get("layer", 0)) > 0 else (0.2 if spread == "plain" else 0.42 if spread != "" else 0.0))
 	_mesh.clear_surfaces()

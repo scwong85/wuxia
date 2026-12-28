@@ -38,11 +38,41 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	_ways(data.get("ways", []), str(data.get("id")), moves, say)
 	if data.has("arts"):
 		_sign(data, say)
+		_paint(_object(data.get("paint")), _object(data.get("brush")), say)
 	for id: String in moves:
 		if moves[id] is Dictionary:
 			_move("moves.%s." % id, moves[id], clips, say)
 		else:
 			say.call("moves.%s" % id, "must be an object")
+	return found
+
+
+## data/films.json, see FilmPanel: every picture is there, and every moment lies inside the film.
+static func films(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for id: String in data:
+		var film: Dictionary = _object(data[id])
+		var long: float = float(film.get("seconds", 0.0))
+		if long <= 0.0 or not ResourceLoader.exists("res://assets/music/%s.ogg" % film.get("track")):
+			say.call(id, "needs seconds and a track")
+		var last: float = 0.0
+		for shot: Dictionary in film.get("shots", []):
+			if float(shot["from"]) > last + 0.001 or float(shot["to"]) <= float(shot["from"]):
+				say.call(id, "shows nothing before second %s" % shot["from"])
+			last = float(shot["to"])
+			for layer: Dictionary in shot["layers"]:
+				if not ResourceLoader.exists("res://assets/film/%s.webp" % layer.get("art")):
+					say.call(id, "names a picture that does not exist: %s" % layer.get("art"))
+				if layer.has("reveal") and not FilmPanel.WAYS.has(layer["reveal"][2]):
+					say.call(id, "does not know how %s appears" % layer["art"])
+				for one: Array in layer.get("at", []):
+					if one.size() != 4:
+						say.call(id, "%s needs time, x, y and scale" % layer["art"])
+		if last < long:
+			say.call(id, "ends too early")
+		for line: Dictionary in film.get("lines", []):
+			_texts(id + ".lines", line, ["text"], say)
 	return found
 
 
@@ -63,6 +93,43 @@ static func _sign(data: Dictionary, say: Callable) -> void:
 				say.call("sign and accord." + field, "must be a text")
 
 
+## "paint": what falls when the style strikes, the trace it leaves on the ground, and perhaps one colour of its own.
+static func _paint(paint: Dictionary, brush: Dictionary, say: Callable) -> void:
+	_known("paint.", paint, ["falls", "trace", "touch", "hit", "quiet", "cloud", "second", "full", "creature"], say)
+	if paint.has("creature") and not Creatures.KINDS.has(str(paint["creature"])):
+		say.call("paint.creature", "must be one of %s" % ", ".join(Creatures.KINDS.keys()))
+	for step: String in ["second", "full"]:
+		if paint.has(step):
+			_picture("paint.%s." % step, _object(paint[step]), say)
+	_known("brush.", brush, ["split", "wash", "bump", "form", "edge", "late", "echo"], say)
+	if str(paint.get("falls", "")) != "" and not InkRain.KINDS.has(str(paint["falls"])):
+		say.call("paint.falls", "must be one of %s" % ", ".join(InkRain.KINDS.keys()))
+	if str(paint.get("trace", "")) != "" and not InkMarks.Mark.has(str(paint["trace"]).to_upper()):
+		say.call("paint.trace", "must be one of %s" % ", ".join(InkMarks.Mark.keys()))
+	if not str(paint.get("hit", "")) in ["", "cut", "thread", "mark"]:
+		say.call("paint.hit", "must be cut, thread or mark")
+	if not RibbonPath.FORMS.has(str(brush.get("form", ""))):
+		say.call("brush.form", "must be one of %s" % ", ".join(RibbonPath.FORMS))
+
+
+## A recipe for StylePicture.
+static func _picture(here: String, recipe: Dictionary, say: Callable) -> void:
+	_known(here, recipe, StylePicture.FIELDS, say)
+	if not StylePicture.PLACES.has(str(recipe.get("as"))):
+		say.call(here + "as", "must be one of %s" % ", ".join(StylePicture.PLACES))
+	if recipe.has("stand") and not (InkStands.PICTURES.has(str(recipe["stand"])) and InkStands.WAYS.has(str(recipe.get("how")))):
+		say.call(here + "stand", "must be one of %s, and how one of %s" % [", ".join(InkStands.PICTURES), ", ".join(InkStands.WAYS)])
+	if recipe.has("mark") and not InkMarks.Mark.has(str(recipe["mark"]).to_upper()):
+		say.call(here + "mark", "must be one of %s" % ", ".join(InkMarks.Mark.keys()))
+	if recipe.has("falls") and not InkRain.KINDS.has(str(recipe["falls"])):
+		say.call(here + "falls", "must be one of %s" % ", ".join(InkRain.KINDS.keys()))
+	if recipe.has("line") and not InkLines.KINDS.has(str(recipe["line"])):
+		say.call(here + "line", "must be one of %s" % ", ".join(InkLines.KINDS.keys()))
+	for field: String in ["size", "count", "wide", "few", "high", "life", "far"]:
+		if recipe.has(field) and not (recipe[field] is float or recipe[field] is int):
+			say.call(here + field, "must be a number")
+
+
 ## "ways": three pairs of 变招, see scripts/rules/ways.gd.
 static func _ways(all: Variant, id: String, moves: Dictionary, say: Callable) -> void:
 	if not all is Array or not all.size() in [0, 3]:
@@ -80,12 +147,14 @@ static func _ways(all: Variant, id: String, moves: Dictionary, say: Callable) ->
 			if not Ways.PARTS.has(str(way.get("part"))):
 				say.call(here + "part", "must be one of %s" % ", ".join(Ways.PARTS))
 			for key: String in way:
-				if not key in ["name", "english", "about", "part"] and not Ways.EFFECTS.has(key):
+				if not key in ["name", "english", "about", "part", "show"] and not Ways.EFFECTS.has(key):
 					say.call(here + key, "is not something that a way can do")
 			for move: Variant in way.get("moves", []):
 				if not moves.has("%s.%s" % [id, move]):
 					say.call(here + "moves", "names %s, which is not in moves" % move)
 			_change(here, way, say)
+			if way.has("show"):
+				_picture(here + "show.", _object(way["show"]), say)
 
 
 ## The numbers of a change to a style, in a 变招 or an epiphany.
@@ -189,7 +258,7 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump"]
+const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well"]
 
 
 static func place(file: String, data: Dictionary) -> PackedStringArray:
@@ -281,7 +350,7 @@ const MOVE: PackedStringArray = ["name", "clip", "shape", "hitWindowsMs", "strok
 const HOLDS: PackedStringArray = ["frost", "thread", "point", "air"]  ## as in Power.Hold
 const INSIDE: Dictionary[String, PackedStringArray] = {
 	"final": ["damage", "posture", "knockback", "heavy", "pull", "heldBonus"],
-	"rain": ["tier", "radius", "count", "kind", "each"],
+	"rain": ["tier", "radius", "count", "each"],
 	"answer": ["ms", "move"],
 	"hold": ["by", "ms"],
 	"dash": ["metres", "fromMs", "toMs"],
@@ -341,6 +410,13 @@ static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: C
 				say.call(here + "kind", "must be cut or thrust")
 			if not POINTS.has(str(stroke.get("from"))):
 				say.call(here + "from", "must be one of %s" % ", ".join(POINTS))
+			_known(here, stroke, ["ms", "kind", "from", "width", "life", "reach", "path", "size", "out", "high", "turn", "form"], say)
+			if stroke.has("path"):
+				_numbers(here, stroke, ["size"], say)
+				if not BrushPath.known(str(stroke["path"])):
+					say.call(here + "path", "must be one of %s" % ", ".join(BrushPath.NAMES))
+			if not RibbonPath.FORMS.has(str(stroke.get("form", ""))):
+				say.call(here + "form", "must be one of %s" % ", ".join(RibbonPath.FORMS))
 	if before == 0:
 		if move["dodgeFromMs"] > move["cancelFromMs"] or move["cancelFromMs"] > move["lengthMs"]:
 			say.call(at + "cancelFromMs", "must lie between dodgeFromMs and lengthMs")
@@ -377,6 +453,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 	var tasks: Dictionary = _object(data.get("tasks"))
 	var things: Dictionary = _object(data.get("things"))
 	var opening: Dictionary = _object(data.get("opening"))
+	if not opening.get("edition") is float:
+		say.call("opening.edition", "must be a number, another one whenever the steps of the prologue change")
 	if not areas.has(opening.get("area")) or not tasks.has(opening.get("task")) or not StyleData.player_styles().has(str(opening.get("style"))):
 		say.call("opening", "needs an area, a task and a style")
 	for id: String in _object(data.get("scenes")):
@@ -402,6 +480,7 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 			say.call("areas.%s.place" % id, "names a place that does not exist")
 		if not _is_spot(one.get("map")):
 			say.call("areas.%s.map" % id, "must be two numbers")
+		_story_words("areas.%s.battle_while" % id, one.get("battle_while", []), Story.CONDITIONS, tasks, say)
 		for exit: Variant in one.get("exits", []):
 			var here: String = "areas.%s.exits.%s" % [id, _object(exit).get("to")]
 			if not _is_spot(_object(exit).get("at")):
@@ -497,7 +576,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 
 static func _texts(here: String, one: Dictionary, fields: Array, say: Callable) -> void:
 	for field: String in fields:
-		if not one.get(field) is String:
+		var pages: Variant = one.get(field)
+		if not (pages is String or field == "text" and pages is Array and not pages.is_empty() and pages.all(func(page: Variant) -> bool: return page is String)):
 			say.call("%s.%s" % [here, field], "must be a text")
 
 
@@ -517,6 +597,8 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "names an art that does not exist: %s" % one)
 		elif kind == "scene" and not _object(all_of_it.get("scenes")).has(one.get_slice(":", 1)):
 			say.call(here, "names a scene that does not exist: %s" % one)
+		elif kind == "film" and not StyleData.films().has(one.get_slice(":", 1)):
+			say.call(here, "names a film that does not exist: %s" % one)
 		elif kind == "go" and not _object(all_of_it.get("areas")).has(one.get_slice(":", 1)):
 			say.call(here, "names an area that does not exist: %s" % one)
 		elif kind == "join" and not StyleData.schools().has(one.get_slice(":", 1)):

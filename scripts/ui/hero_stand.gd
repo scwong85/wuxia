@@ -39,7 +39,7 @@ func _init() -> void:
 
 static func of(record: HeroRecord) -> HeroStand:
 	var made: HeroStand = HeroStand.new()
-	made.dress(record.appearance, Appearance.shown(record.worn), Color(str(StyleData.inner(record.inner)["ink"])) if record.inner != "" else Ally.TINTS[0], record.hands[0] if not record.hands.is_empty() else "")
+	made.dress(record.appearance, Appearance.shown(record.worn, record.weapon_for(record.place_of(0))), Color(str(StyleData.inner(record.inner)["ink"])) if record.inner != "" else Ally.TINTS[0], "" if record.unarmed() else record.in_hands()[0])
 	return made
 
 
@@ -49,7 +49,7 @@ func dress(look: Dictionary, shown: Dictionary, sash: Color, style_id: String = 
 	var model: String = weapon.get("model", "")
 	person.wield(model, 0.98, bool(weapon.get("left", false)))
 	# Upright and at rest; a long weapon points up, or it would stand in the ground.
-	var clip: String = "bow_idle" if model == "Bow" else "idle" if model == "" else "lamp_idle" if float(weapon.get("tip", 1.0)) < 1.15 else "fan_idle"
+	var clip: String = "bow_idle" if model == "Bow" else "idle" if model in ["", Person.GUARDS] else "lamp_idle" if float(weapon.get("tip", 1.0)) < 1.15 else "fan_idle"
 	if person.player.current_animation != clip:
 		person.play(clip, 0.0)
 

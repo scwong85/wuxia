@@ -123,6 +123,11 @@ func plant(what: String, at: Vector3, seconds: float) -> void:
 	who.show_art("plant:" + what, at, who.facing(), minf(seconds / 4.0, 4.0))
 
 
+## A straight line of ink that all see: "rope", "thread", "line", "chalk" or "beam". An end at somebody's place goes along with them.
+func line(what: String, from: Vector3, to: Vector3) -> void:
+	who.show_art("line:" + what, from, (to - from).normalized() if from.distance_to(to) > 0.05 else who.facing(), from.distance_to(to))
+
+
 func lift(what: String, at: Vector3) -> void:
 	who.show_art("lift:" + what, at, who.facing(), 1.0)
 

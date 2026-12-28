@@ -175,9 +175,64 @@ def dragon(shape, rng):
     tail(shape, rng)
 
 
+def goose(shape, rng):
+    """A wild goose, 1.5 m from beak to tail. The shader beats whatever is far from its middle."""
+    limb(shape, [(-0.02, 0, 0.0), (-0.16, 0, 0.025), (-0.40, 0, -0.01), (-0.62, 0, -0.03), (-0.95, 0, -0.02), (-1.25, 0, 0.0), (-1.42, 0, 0.02)],
+         lambda t: 0.012 + 0.055 * c.smooth(0.0, 0.10, t) - 0.020 * c.smooth(0.12, 0.28, t) + 0.115 * c.smooth(0.30, 0.58, t) - 0.15 * c.smooth(0.70, 1.0, t), c.INK, 9, 20, 0.92, 0.0, 1.2)
+    limb(shape, [(0.02, 0, -0.01), (-0.06, 0, 0.0), (-0.11, 0, 0.01)], lambda t: 0.010 + 0.024 * t, BONE, 6, 4, 0.8, 0.0, 0.8)
+    for side in (-1, 1):
+        # Arm and hand of the wing, then the feathers that hang behind it.
+        limb(shape, [(-0.62, side * 0.08, 0.05), (-0.52, side * 0.45, 0.08), (-0.66, side * 0.85, 0.06), (-0.98, side * 1.22, 0.02)], lambda t: 0.055 * (1 - 0.8 * t) + 0.008, c.INK, 6, 10, 0.55, 0.0, 1.1)
+        for i in range(11):
+            t = i / 10
+            root = curve([(-0.62, side * 0.10, 0.05), (-0.54, side * 0.45, 0.08), (-0.66, side * 0.85, 0.06), (-0.95, side * 1.20, 0.02)], 11)[i]
+            far = 0.46 + 0.10 * math.sin(math.pi * t)
+            way = Vector((-1.0, side * (0.10 + 0.85 * t * t), -0.03)).normalized()
+            limb(shape, [root, root + way * far * 0.5, root + way * far], lambda u: 0.075 * math.sin(math.pi * (0.25 + 0.72 * u)), c.MID, 5, 4, 0.16, 1.0, 0.9)
+    for i in range(5):
+        y = (i - 2) * 0.055
+        limb(shape, [(-1.30, y * 0.6, 0.01), (-1.48, y * 1.6, 0.0), (-1.64, y * 2.4, -0.01)], lambda t: 0.036 * (1 - 0.7 * t), c.MID, 5, 4, 0.3, 1.0, 0.9)
+
+
+def great_fish(shape, rng):
+    """鲲: seven metres of dark back and pale belly, with fins that are nearly wings."""
+    def wide(s):
+        return 0.16 + 0.72 * c.smooth(0.0, 1.7, s) - 0.80 * c.smooth(2.4, 6.1, s)
+    rings, sides, count = [], 14, 44
+    for i in range(count):
+        s = 0.02 + 6.2 * i / (count - 1)
+        r = wide(s)
+        ring = []
+        for j in range(sides):
+            turn = math.tau * j / sides
+            low = -math.sin(turn)
+            tone = c.PAPER if low > 0.60 and s < 5 else (c.STRAW if low > 0.35 and s < 5 else c.INK)
+            ring.append(shape.add((-s, math.cos(turn) * r * 1.08, math.sin(turn) * r * (0.80 if low < 0 else 0.66)), {}, tone, 0.0, 1.5))
+        rings.append(ring)
+    shape.loft(rings)
+    for i in range(7):  # the folds of its throat
+        y = (i - 3) * 0.16
+        limb(shape, [(-0.35, y * 0.55, -0.24 + 0.05 * abs(i - 3)), (-1.2, y, -0.52 + 0.06 * abs(i - 3)), (-2.4, y * 0.9, -0.52 + 0.05 * abs(i - 3))], lambda t: 0.022 * math.sin(math.pi * (0.1 + 0.85 * t)) + 0.004, c.INK, 4, 8, 1.0, 0.0, 0.5)
+    for side in (-1, 1):
+        ball(shape, (-1.02, side * 0.66, 0.08), (0.11, 0.05, 0.085), c.rgb("#f6d25a"), 1.2)
+        ball(shape, (-0.98, side * 0.70, 0.08), (0.05, 0.03, 0.05), c.rgb("#3b3338"), 0.3, 6)
+        limb(shape, [(-0.10, side * 0.18, -0.02), (-0.55, side * 0.55, -0.10), (-1.0, side * 0.76, -0.14)], lambda t: 0.028 * math.sin(math.pi * (0.1 + 0.85 * t)) + 0.004, c.INK, 4, 7, 1.0, 0.0, 0.6)  # mouth
+        # Fins, long as wings, with rays of the lighter colour.
+        limb(shape, [(-1.65, side * 0.70, -0.15), (-2.10, side * 1.30, -0.10), (-2.80, side * 1.95, 0.0), (-3.75, side * 2.45, 0.08)], lambda t: 0.36 * math.sin(math.pi * (0.22 + 0.76 * t)), c.INK, 8, 12, 0.18, 0.0, 1.4, (0, 0, 1))
+        for i in range(6):
+            t = i / 5
+            root = curve([(-2.0, side * 0.85, -0.12), (-2.45, side * 1.35, -0.06), (-3.05, side * 1.90, 0.02), (-3.70, side * 2.35, 0.08)], 6)[i]
+            limb(shape, [root, root + Vector((-0.42, side * 0.06, 0)), root + Vector((-0.86 + 0.2 * t, side * 0.02, 0.02))], lambda u: 0.10 * math.sin(math.pi * (0.2 + 0.78 * u)), c.MID, 5, 5, 0.2, 1.0, 1.0)
+        # The fluke lies flat, as a whale's does.
+        limb(shape, [(-6.0, side * 0.05, 0), (-6.35, side * 0.55, 0.02), (-6.85, side * 1.10, 0.03), (-7.35, side * 1.35, 0.02)], lambda t: 0.27 * math.sin(math.pi * (0.25 + 0.73 * t)), c.INK, 7, 9, 0.2, 0.0, 1.3, (0, 0, 1))
+        for i in range(4):
+            limb(shape, [(-6.3 - 0.14 * i, side * (0.25 + 0.25 * i), 0), (-6.75 - 0.16 * i, side * (0.27 + 0.27 * i), 0.0), (-7.25 - 0.14 * i, side * (0.22 + 0.30 * i), 0)], lambda t: 0.085 * math.sin(math.pi * (0.2 + 0.78 * t)), c.MID, 5, 6, 0.25, 1.0, 1.0)
+    limb(shape, [(-3.5, 0, 0.42), (-3.95, 0, 0.72), (-4.45, 0, 0.78)], lambda t: 0.16 * (1 - 0.8 * t), c.INK, 6, 6, 0.4, 0.0, 1.2, (0, 1, 0))
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 ink = bpy.data.materials.new("Ink")
-for name, build in (("Dragon", dragon),):
+for name, build in (("Dragon", dragon), ("Goose", goose), ("Fish", great_fish)):
     shape = c.Shape()
     build(shape, random.Random(7))
     obj = shape.build(name)

@@ -254,4 +254,4 @@ func test_what_is_heard_follows_the_fight() -> void:
 	game.bands[0].mood = Band.Mood.FIGHT
 	assert_eq(game.mood()[0], "fight")
 	for id: String in Array(Music.TRACKS) + Array(Music.AIRS):
-		assert_true(ResourceLoader.exists("res://assets/music/%s.ogg" % id), id)
+		assert_true(ResourceLoader.exists(Music.file_of(id)), id)

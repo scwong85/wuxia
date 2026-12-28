@@ -9,7 +9,22 @@
 	"outer": 0.7,
 	"stance": "wind_idle",
 	"weapon": { "model": "Dao", "tip": 0.84 },
-	"brush": { "split": 0.2, "wash": 0.7, "bump": 0.2 },
+	"brush": { "split": 0.2, "wash": 0.7, "bump": 0.2, "form": "ebb" },
+	"paint": {
+		"falls": "spray",
+		"trace": "tide",
+		"second": { "as": "front", "stand": "wave", "how": "rise", "size": 0.9, "far": 1.9 },
+		"full": {
+			"as": "front",
+			"stand": "wave",
+			"how": "rise",
+			"size": 2.7,
+			"count": 5,
+			"far": 3.2,
+			"late": true,
+			"life": 1.3
+		}
+	},
 	"sign": {
 		"rule": "tide",
 		"name": "潮",
@@ -34,54 +49,87 @@
 	"moves": {
 		"tuichao.light1": {
 			"name": "退步",
-			"clip": "wind_cut",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 480,
-			"hitWindowsMs": [[82, 145]],
-			"dodgeFromMs": 155,
-			"cancelFromMs": 235,
+			"clip": "hooks_drag",
+			"clipFromMs": 483,
+			"clipSpeed": 1.033,
+			"lengthMs": 604,
+			"hitWindowsMs": [[103, 182]],
+			"dodgeFromMs": 195,
+			"cancelFromMs": 296,
 			"shape": { "type": "arc", "radius": 2.64, "degrees": 150 },
-			"damage": 0.95,
-			"posture": 10,
+			"damage": 1.195,
+			"posture": 12.6,
 			"qi": 0,
 			"knockback": 0.8,
-			"dash": { "metres": -0.5, "fromMs": 20, "toMs": 140 },
-			"strokes": [{ "ms": [70, 155], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+			"dash": { "metres": -0.5, "fromMs": 25, "toMs": 176 },
+			"strokes": [
+				{
+					"ms": [15, 160],
+					"kind": "thrust",
+					"width": 0.75,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 2.4,
+					"turn": 22
+				}
+			]
 		},
 		"tuichao.light2": {
 			"name": "回潮",
-			"clip": "wind_back",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 480,
-			"hitWindowsMs": [[78, 140]],
-			"dodgeFromMs": 150,
-			"cancelFromMs": 230,
+			"clip": "fan_flick",
+			"clipFromMs": 311,
+			"clipSpeed": 1.391,
+			"lengthMs": 483,
+			"hitWindowsMs": [[79, 141]],
+			"dodgeFromMs": 151,
+			"cancelFromMs": 232,
 			"shape": { "type": "arc", "radius": 2.64, "degrees": 150 },
-			"damage": 0.95,
-			"posture": 10,
+			"damage": 0.956,
+			"posture": 10.1,
 			"qi": 0,
 			"knockback": 0.8,
-			"dash": { "metres": -0.5, "fromMs": 20, "toMs": 140 },
-			"strokes": [{ "ms": [66, 150], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+			"dash": { "metres": -0.5, "fromMs": 20, "toMs": 141 },
+			"strokes": [
+				{
+					"ms": [8, 124],
+					"kind": "thrust",
+					"width": 0.75,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 2.4,
+					"turn": -22
+				}
+			]
 		},
 		"tuichao.light3": {
 			"name": "拖沙",
 			"clip": "wind_reap",
 			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 620,
-			"hitWindowsMs": [[105, 215]],
-			"dodgeFromMs": 230,
-			"cancelFromMs": 320,
+			"clipSpeed": 1.242,
+			"lengthMs": 499,
+			"hitWindowsMs": [[85, 173]],
+			"dodgeFromMs": 185,
+			"cancelFromMs": 258,
 			"shape": { "type": "arc", "radius": 3, "degrees": 220 },
-			"damage": 1.2,
-			"posture": 17,
+			"damage": 0.966,
+			"posture": 13.7,
 			"qi": 0,
 			"knockback": 0.8,
-			"dash": { "metres": -0.6, "fromMs": 30, "toMs": 170 },
-			"strokes": [{ "ms": [92, 220], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
+			"dash": { "metres": -0.6, "fromMs": 24, "toMs": 137 },
+			"strokes": [
+				{
+					"ms": [28, 121],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 0.55,
+					"from": "weapon",
+					"path": "front",
+					"size": 1.9,
+					"out": 1.9
+				}
+			],
 			"heavy": true
 		},
 		"tuichao.1": {
@@ -101,12 +149,24 @@
 			"dash": { "metres": 2, "fromMs": 120, "toMs": 270 },
 			"strokes": [
 				{
-					"ms": [195, 300],
-					"kind": "cut",
+					"ms": [135, 250],
+					"kind": "thrust",
+					"width": 0.9,
+					"life": 0.6,
 					"from": "weapon",
-					"width": 1.4,
+					"path": "front",
+					"size": 1.4,
+					"out": 1.6
+				},
+				{
+					"ms": [205, 320],
+					"kind": "thrust",
+					"width": 1.1,
 					"life": 0.8,
-					"reach": 0.6
+					"from": "weapon",
+					"path": "front",
+					"size": 1.9,
+					"out": 3.2
 				}
 			],
 			"heavy": true,
@@ -165,12 +225,24 @@
 			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
 			"strokes": [
 				{
-					"ms": [336, 420],
-					"kind": "cut",
+					"ms": [285, 400],
+					"kind": "thrust",
+					"width": 1.2,
+					"life": 0.8,
 					"from": "weapon",
-					"width": 1.6,
-					"life": 0.9,
-					"reach": 0.3
+					"path": "front",
+					"size": 2,
+					"out": 2.2
+				},
+				{
+					"ms": [245, 360],
+					"kind": "thrust",
+					"width": 0.8,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "front",
+					"size": 1.5,
+					"out": 1.3
 				}
 			],
 			"heavy": true,
@@ -194,12 +266,14 @@
 			"dash": { "metres": 0.6, "fromMs": 50, "toMs": 180 },
 			"strokes": [
 				{
-					"ms": [118, 215],
-					"kind": "cut",
+					"ms": [62, 177],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.5,
 					"from": "weapon",
-					"width": 1.3,
-					"life": 0.6,
-					"reach": 0.3
+					"path": "front",
+					"size": 1.6,
+					"out": 2.2
 				}
 			],
 			"heavy": true
@@ -257,7 +331,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"tuichao.finisher": {
 			"name": "潮尽",
@@ -291,7 +365,7 @@
 		},
 		"tuichao.5": {
 			"name": "千里潮",
-			"clip": "sabre_river",
+			"clip": "tide_flood",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -306,12 +380,78 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [150, 490],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
 					"from": "weapon",
-					"width": 2.6,
-					"life": 1.5,
-					"reach": 2.6
+					"path": "ebb",
+					"size": 6.3,
+					"turn": -20
+				},
+				{
+					"ms": [240, 580],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 6.3,
+					"turn": 20
+				},
+				{
+					"ms": [330, 670],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 6.3,
+					"turn": 0
+				},
+				{
+					"ms": [720, 880],
+					"kind": "thrust",
+					"width": 1.9,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 3.2,
+					"out": 1.6,
+					"form": ""
+				},
+				{
+					"ms": [830, 990],
+					"kind": "thrust",
+					"width": 2.4,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 4.2,
+					"out": 3.4,
+					"form": ""
+				},
+				{
+					"ms": [940, 1100],
+					"kind": "thrust",
+					"width": 2.9,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 5.2,
+					"out": 5.2,
+					"form": ""
+				},
+				{
+					"ms": [1050, 1210],
+					"kind": "thrust",
+					"width": 3.4,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 6.2,
+					"out": 7,
+					"form": ""
 				}
 			],
 			"heavy": true,
@@ -321,7 +461,7 @@
 		},
 		"tuichao.5b": {
 			"name": "千里潮",
-			"clip": "sabre_river",
+			"clip": "tide_flood",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -336,23 +476,89 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [150, 490],
+					"kind": "thrust",
+					"width": 0.78,
+					"life": 0.6,
 					"from": "weapon",
-					"width": 2.99,
-					"life": 1.5,
-					"reach": 3.2
+					"path": "ebb",
+					"size": 7.56,
+					"turn": -20
+				},
+				{
+					"ms": [240, 580],
+					"kind": "thrust",
+					"width": 0.78,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 7.56,
+					"turn": 20
+				},
+				{
+					"ms": [330, 670],
+					"kind": "thrust",
+					"width": 0.78,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 7.56,
+					"turn": 0
+				},
+				{
+					"ms": [720, 880],
+					"kind": "thrust",
+					"width": 2.13,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 3.2,
+					"out": 1.6,
+					"form": ""
+				},
+				{
+					"ms": [830, 990],
+					"kind": "thrust",
+					"width": 2.69,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 4.2,
+					"out": 3.76,
+					"form": ""
+				},
+				{
+					"ms": [940, 1100],
+					"kind": "thrust",
+					"width": 3.25,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 5.2,
+					"out": 5.92,
+					"form": ""
+				},
+				{
+					"ms": [1050, 1210],
+					"kind": "thrust",
+					"width": 3.81,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 6.2,
+					"out": 8.08,
+					"form": ""
 				}
 			],
 			"heavy": true,
 			"steady": true,
 			"hitStopMs": 190,
 			"shock": 3.4,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"tuichao.great": {
 			"name": "海立千寻",
-			"clip": "sabre_river",
+			"clip": "tide_flood",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2160,
@@ -367,12 +573,78 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [150, 490],
+					"kind": "thrust",
+					"width": 0.85,
+					"life": 0.6,
 					"from": "weapon",
-					"width": 3.22,
-					"life": 1.5,
-					"reach": 3.56
+					"path": "ebb",
+					"size": 8.82,
+					"turn": -20
+				},
+				{
+					"ms": [240, 580],
+					"kind": "thrust",
+					"width": 0.85,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 8.82,
+					"turn": 20
+				},
+				{
+					"ms": [330, 670],
+					"kind": "thrust",
+					"width": 0.85,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 8.82,
+					"turn": 0
+				},
+				{
+					"ms": [720, 880],
+					"kind": "thrust",
+					"width": 2.32,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 3.2,
+					"out": 1.6,
+					"form": ""
+				},
+				{
+					"ms": [830, 990],
+					"kind": "thrust",
+					"width": 2.93,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 4.2,
+					"out": 4.12,
+					"form": ""
+				},
+				{
+					"ms": [940, 1100],
+					"kind": "thrust",
+					"width": 3.54,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 5.2,
+					"out": 6.64,
+					"form": ""
+				},
+				{
+					"ms": [1050, 1210],
+					"kind": "thrust",
+					"width": 4.15,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 6.2,
+					"out": 9.16,
+					"form": ""
 				}
 			],
 			"heavy": false,
@@ -380,11 +652,11 @@
 			"hitStopMs": 45,
 			"shock": 3.4,
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"tuichao.great2": {
 			"name": "海立千寻",
-			"clip": "sabre_river",
+			"clip": "tide_flood",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2370,
@@ -407,12 +679,78 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [150, 490],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 0.6,
 					"from": "weapon",
-					"width": 3.54,
-					"life": 1.5,
-					"reach": 4.04
+					"path": "ebb",
+					"size": 10.08,
+					"turn": -20
+				},
+				{
+					"ms": [240, 580],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 10.08,
+					"turn": 20
+				},
+				{
+					"ms": [330, 670],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 10.08,
+					"turn": 0
+				},
+				{
+					"ms": [720, 880],
+					"kind": "thrust",
+					"width": 2.51,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 3.2,
+					"out": 1.6,
+					"form": ""
+				},
+				{
+					"ms": [830, 990],
+					"kind": "thrust",
+					"width": 3.17,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 4.2,
+					"out": 4.48,
+					"form": ""
+				},
+				{
+					"ms": [940, 1100],
+					"kind": "thrust",
+					"width": 3.83,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 5.2,
+					"out": 7.36,
+					"form": ""
+				},
+				{
+					"ms": [1050, 1210],
+					"kind": "thrust",
+					"width": 4.49,
+					"life": 1.9,
+					"from": "weapon",
+					"path": "front",
+					"size": 6.2,
+					"out": 10.24,
+					"form": ""
 				}
 			],
 			"heavy": false,
@@ -421,7 +759,7 @@
 			"shock": 3.4,
 			"glyph": "潮",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {
@@ -461,14 +799,23 @@
 				"about": "强 carries the crowd towards you.",
 				"part": "strong",
 				"pull": 1,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": {
+					"as": "one",
+					"mark": "tide",
+					"wide": 1.4,
+					"stand": "whirl",
+					"how": "shut",
+					"size": 1.1
+				}
 			},
 			{
 				"name": "连潮",
 				"english": "Wave on Wave",
 				"about": "强 strikes once more on its way back.",
 				"part": "strong",
-				"again": { "count": 1, "share": 0.45 }
+				"again": { "count": 1, "share": 0.45 },
+				"show": { "as": "front", "stand": "wave", "how": "rise", "size": 1.6, "count": 3, "far": 3 }
 			}
 		],
 		[
@@ -478,7 +825,8 @@
 				"about": "Blows of 攻 reach further.",
 				"part": "basic",
 				"reach": 1.25,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": { "as": "front", "mark": "tide", "wide": 1.8, "far": 1.9 }
 			},
 			{
 				"name": "漩涡",
@@ -486,7 +834,15 @@
 				"about": "Blows of 攻 drag the target after you.",
 				"part": "basic",
 				"pull": 0.8,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": {
+					"as": "one",
+					"mark": "ripple",
+					"wide": 1.4,
+					"stand": "whirl",
+					"how": "shut",
+					"size": 1.3
+				}
 			}
 		],
 		[
@@ -495,14 +851,35 @@
 				"english": "Over the Head",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "wave",
+					"how": "drop",
+					"size": 3.2,
+					"mark": "tide",
+					"wide": 2.4,
+					"falls": "spray",
+					"few": 18,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "夜潮",
 				"english": "Night Tide",
 				"about": "After 绝 the water goes on rising around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "wave",
+					"how": "rise",
+					"size": 1.3,
+					"count": 5,
+					"far": 2.8,
+					"mark": "tide",
+					"wide": 3
+				}
 			}
 		]
 	]
