@@ -563,7 +563,7 @@ The five above belong to an element and add something to every blow. These five 
 **Built in version 0.19.0:** five styles for each weapon, 30 in all. [docs/styles-design.md](docs/styles-design.md) describes them, [docs/martial-arts-guide.md](docs/martial-arts-guide.md) has every move, [docs/builds.md](docs/builds.md) ranks builds, and [docs/story-beats.md](docs/story-beats.md) collects ways to find each art in the story.
 
 - **Signature:** every style has one small rule that asks the player a question, such as "can you keep the rain falling?" for 听雨剑法. It shows beside 强 as dots or a ring. Rules live in `scripts/signatures/`, texts and numbers under `sign` in the file of the style.
-- **相合, accord:** with one certain 内功 active the signature does something more (`accord` in the same file). Each 内功 has three such styles. The ring at 强 turns gold.
+- **相合, accord:** with one certain 内功 active, and both past their first 突破, the signature does something more (`accord` in the same file). Each 内功 has three such styles. The ring at 强 turns gold.
 - **Learning:** a school teaches the two styles of its one weapon, 暗器 is taught by nobody, the other twenty are found. Without a teacher an art grows at full speed, and a 突破 asks for the deed of its signature or for 秘籍 pages.
 - **Same weapon:** a hero may wear two styles of one weapon. The first style of a new weapon should come with a scene that puts the weapon into the hero's hand.
 

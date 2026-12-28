@@ -3,7 +3,7 @@
 	"name": "流萤飞刀",
 	"english": "Firefly Knives",
 	"about": "Fights from a distance. The knives come back and hit again, so stand where they cross you.",
-	"might": 1.4,
+	"might": 1.5,
 	"family": "hidden",
 	"school": "",
 	"stance": "knife_idle",

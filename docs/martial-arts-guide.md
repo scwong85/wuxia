@@ -52,7 +52,7 @@ Levels also raise numbers: at level 10 a style does 25% more damage and 18% more
 
 There are 30 styles a hero can learn, five for each weapon. This part is written by `tools/guide.py` from the files in `data/`.
 
-Every style has a **signature**, one small rule of its own that works from the first level, and one 内功 it is in accord with (**相合**): with that 内功 active the signature does more.
+Every style has a **signature**, one small rule of its own that works from the first level, and one 内功 it is in accord with (**相合**): once both have passed their first 突破, the signature does more while that 内功 is active.
 
 | Style | Id | Weapon | Learned | 外功 / 内劲 | Factor | Signature | 相合 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Every style has a **signature**, one small rule of its own that works from the f
 | 听松扇法 Listening Pines | `tingsong` | 短兵器 | found | 50 / 50 | ×1.25 | 开合 Open and Shut | 寒潭心法: 雪压松 Snow on the Pines |
 | 并蒂刺 Twin Stems | `bingdi` | 短兵器 | found | 80 / 20 | ×1 | 拍 The Beat | 见隙诀: 同心 One Heart |
 | 系舟钩 Mooring Hook | `xizhou` | 短兵器 | found | 60 / 40 | ×1 | 系 The Rope | 饮锋诀: 渡血 Ferry of Blood |
-| 流萤飞刀 Firefly Knives | `liuying` | 暗器 | found | 60 / 40 | ×1.4 | 回 Caught Knives | 赤曜诀: 流火 Flowing Fire |
+| 流萤飞刀 Firefly Knives | `liuying` | 暗器 | found | 60 / 40 | ×1.5 | 回 Caught Knives | 赤曜诀: 流火 Flowing Fire |
 | 牵丝针 Thread Needle | `qiansi` | 暗器 | found | 30 / 70 | ×1.6 | 丝 On One Thread | 沉疴诀: 病丝 Sick Thread |
 | 归雁弓 Homing Goose Bow | `guiyan` | 暗器 | found | 70 / 30 | ×1.1 | 远 Distance | 见隙诀: 一隙 A Single Gap |
 | 落子手 Placed Stones | `luozi` | 暗器 | found | 40 / 60 | ×1.15 | 围 Surrounded | 磐岳功: 镇盘 Weight of the Board |
@@ -934,21 +934,21 @@ Fights from a distance. The knives come back and hit again, so stand where they 
 
 | Button | Move | Damage | Posture | Shape | Free after | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| 攻 1 | 弹指 Flick | 15 | 7 | throw, 1 × 8.5 × 17 × 0.4 m | 0.17 s | – |
-| 攻 2 | 反手 Backhand | 15 | 7 | throw, 1 × 8.5 × 17 × 0.4 m | 0.17 s | – |
-| 攻 3 | 散星 Scattered Stars | 14 | 8 | throw, 3 × 34 × 7.5 × 17 × 0.4 m | 0.23 s | – |
-| 攻 4 (level 7) | 三萤 Three Fireflies | 11 | 13 | throw, 3 × 46 × 8 × 16 × 0.5 × 1 × 1 × 1 m | 0.26 s | – |
-| 强 | 双萤 Two Fireflies | 18 | 14 | throw, 2 × 46 × 8 × 16 × 0.5 × 1 × 1 × 1 m | 0.26 s | – |
-| 强 (level 7) | 一萤 One Firefly | 34 | 20 | throw, 1 × 10 × 20 × 0.6 × 1 × 1 m | 0.2 s | – |
-| 强 (level 10) | 回萤 Homing Firefly | 28 in 2 hits | 20 | throw, 6 × 360 × 4.6 × 15 × 0.5 × 1 × 1 m | 0.42 s | – |
-| 强 after a dash (level 4) | 逐光 Chasing Light | 24 | 13 | throw, 3 × 16 × 9 × 21 × 0.4 m | 0.3 s | 2.6 m back |
-| answer | 还礼 Return the Gift | 20 | 11 | throw, 3 × 24 × 8 × 20 × 0.4 m | 0.16 s | – |
-| answer (level 10) | 还礼 Return the Gift | 27 | 15 | throw, 5 × 24 × 10 × 20 × 0.4 m | 0.16 s | – |
-| 绝 | 满天流萤 Sky of Fireflies | 50 in 3 hits | 38 | throw, 9 × 360 × 8.5 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
-| 绝 (level 4) | 满天流萤 Sky of Fireflies | 50 in 3 hits | 38 | throw, 12 × 360 × 10.6 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
-| 绝 (level 7) | 星河落 Falling River of Stars | 84 in 5 hits | 63 | throw, 13 × 360 × 11.9 × 17 × 0.6 × 1 × 1 × 1 m | 1.31 s | small hits do not stop you |
-| 绝 (level 10) | 星河落 Falling River of Stars | 101 in 6 hits | 76 | throw, 16 × 360 × 12 × 17 × 0.6 × 1 × 1 × 1 m | 1.42 s | small hits do not stop you |
-| finisher | 灭灯 Lights Out | 140 | 0 | narrow line, 3.2 m, 1.4 m wide | 0.52 s | heavy |
+| 攻 1 | 弹指 Flick | 16 | 8 | throw, 1 × 8.5 × 17 × 0.4 m | 0.17 s | – |
+| 攻 2 | 反手 Backhand | 16 | 8 | throw, 1 × 8.5 × 17 × 0.4 m | 0.17 s | – |
+| 攻 3 | 散星 Scattered Stars | 15 | 9 | throw, 3 × 34 × 7.5 × 17 × 0.4 m | 0.23 s | – |
+| 攻 4 (level 7) | 三萤 Three Fireflies | 12 | 14 | throw, 3 × 46 × 8 × 16 × 0.5 × 1 × 1 × 1 m | 0.26 s | – |
+| 强 | 双萤 Two Fireflies | 20 | 15 | throw, 2 × 46 × 8 × 16 × 0.5 × 1 × 1 × 1 m | 0.26 s | – |
+| 强 (level 7) | 一萤 One Firefly | 36 | 21 | throw, 1 × 10 × 20 × 0.6 × 1 × 1 m | 0.2 s | – |
+| 强 (level 10) | 回萤 Homing Firefly | 30 in 2 hits | 21 | throw, 6 × 360 × 4.6 × 15 × 0.5 × 1 × 1 m | 0.42 s | – |
+| 强 after a dash (level 4) | 逐光 Chasing Light | 26 | 14 | throw, 3 × 16 × 9 × 21 × 0.4 m | 0.3 s | 2.6 m back |
+| answer | 还礼 Return the Gift | 21 | 12 | throw, 3 × 24 × 8 × 20 × 0.4 m | 0.16 s | – |
+| answer (level 10) | 还礼 Return the Gift | 29 | 16 | throw, 5 × 24 × 10 × 20 × 0.4 m | 0.16 s | – |
+| 绝 | 满天流萤 Sky of Fireflies | 54 in 3 hits | 40 | throw, 9 × 360 × 8.5 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
+| 绝 (level 4) | 满天流萤 Sky of Fireflies | 54 in 3 hits | 40 | throw, 12 × 360 × 10.6 × 17 × 0.6 × 1 × 1 × 1 m | 1.04 s | – |
+| 绝 (level 7) | 星河落 Falling River of Stars | 90 in 5 hits | 68 | throw, 13 × 360 × 11.9 × 17 × 0.6 × 1 × 1 × 1 m | 1.31 s | small hits do not stop you |
+| 绝 (level 10) | 星河落 Falling River of Stars | 108 in 6 hits | 81 | throw, 16 × 360 × 12 × 17 × 0.6 × 1 × 1 × 1 m | 1.42 s | small hits do not stop you |
+| finisher | 灭灯 Lights Out | 150 | 0 | narrow line, 3.2 m, 1.4 m wide | 0.52 s | heavy |
 
 | 变招 at | One way | The other way |
 | --- | --- | --- |

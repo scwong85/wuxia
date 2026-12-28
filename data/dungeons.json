@@ -16,7 +16,7 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "keeper",
 		"boss_room": "bamboo_court",
-		"pages": ["liuying", "luozi", "guixu", "beishuo", "saoye", "fuzui", "lishou"],
+		"pages": ["liuying", "guiyan", "guixu", "beishuo", "gudeng", "fuzui", "lishou"],
 		"music": "road",
 		"air": "bamboo"
 	},
@@ -38,7 +38,7 @@
 		"elites": ["guardian", "nightwalker"],
 		"boss": "abbot",
 		"boss_room": "cliff_summit",
-		"pages": ["qiansi", "guiyan", "yewu", "gudeng", "tingsong", "zhuixing", "panyue"],
+		"pages": ["qiansi", "luozi", "yewu", "saoye", "tingsong", "zhuixing", "panyue"],
 		"music": "road",
 		"air": "wind"
 	},

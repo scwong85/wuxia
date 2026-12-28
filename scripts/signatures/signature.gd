@@ -41,10 +41,13 @@ static func raise_banner(at: Vector3, seconds: float) -> void:
 	banners.append({"at": at, "left": seconds})
 
 
+static var deaf: bool = false  ## for the measuring tools: nothing is in accord
+
+
 # --- For the rules
 
 func chimes() -> bool:
-	return in_accord(style, who.build)
+	return in_accord(style, who.build) and not deaf
 
 
 func num(key: String, otherwise: float = 0.0) -> float:

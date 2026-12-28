@@ -107,7 +107,7 @@ def main():
     path = f"{ROOT}/docs/martial-arts-guide.md"
     text = open(path).read()
     head = ["## 2. Styles", "", f"There are {len(styles)} styles a hero can learn, five for each weapon. This part is written by `tools/guide.py` from the files in `data/`.", "",
-            "Every style has a **signature**, one small rule of its own that works from the first level, and one 内功 it is in accord with (**相合**): with that 内功 active the signature does more.", "",
+            "Every style has a **signature**, one small rule of its own that works from the first level, and one 内功 it is in accord with (**相合**): once both have passed their first 突破, the signature does more while that 内功 is active.", "",
             "| Style | Id | Weapon | Learned | 外功 / 内劲 | Factor | Signature | 相合 |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for st in styles:
         where = next((s for s in schools.values() if st["id"] in s["styles"]), None)

@@ -293,6 +293,7 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	build.inner_tier = clampi(int(options.get("inner_tier", options.get("tier", "0"))), 0, Build.TOP)
 	for id: String in StyleData.player_styles():
 		build.style_tiers[id] = clampi(int(options.get("tier", "0")), 0, Build.TOP)
+	Signature.deaf = options.get("accord", "") == "0"
 	var picks: Array[int] = Ways.tidy(Array(options.get("ways", "").split(",", false)).map(func(one: String) -> int: return int(one)))
 	for id: String in StyleData.player_styles():
 		build.ways[id] = picks.duplicate()

@@ -5,7 +5,7 @@
 ## 1. The ideas
 
 - **Every style has a signature:** one small rule that asks the player a question. It works from the first level, grows a little with each 突破, and shows beside 强 as a row of dots or a ring. The 内功 says what your blows do, the signature says how you want to fight.
-- **相合, accord:** every style is made for one 内功. With that 内功 active the signature does something more, and the ring turns gold. Each of the ten 内功 has exactly three such styles. All other pairs work as well; they are only not special.
+- **相合, accord:** every style is made for one 内功. Once both have passed their first 突破 and that 内功 is active, the signature does something more, and the ring turns gold. Each of the ten 内功 has exactly three such styles. All other pairs work as well; they are only not special.
 - **One school, one weapon.** A school teaches one 内功 and two styles of its weapon.
 - **A hero joins one school,** for good. Styles of other schools come later through the story, and so does everything else.
 - **Two styles of the same weapon** can be worn together.

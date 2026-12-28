@@ -4,6 +4,7 @@ Usage: tools/heroes.py [repeats] [fight ...]
        tools/heroes.py styles [repeats] [fight]   every style in both hands, without a 内功
        tools/heroes.py inners [repeats] [fight]   every 内功 with the same sword; SOME=yangxi,jianxi for a few
        tools/heroes.py pairs [repeats] [fight]   every style with every 内功, 300 fights: some minutes
+       tools/heroes.py accords [repeats] [fight]   every style with its own 内功, once with and once without what 相合 adds
        tools/heroes.py builds [repeats] [fight]   the builds of tools/builds.json, ranked; SOME= as above
        LEVEL=30 for another level, JOBS=2 for fewer at a time, OUT=file.json to keep the results
        tools/heroes.py insights [repeats] [fight]   every 顿悟 alone, and some that come together, with the same hero"""
@@ -34,6 +35,7 @@ FIGHTS = {"bandits": "ordinary", "tower": "elite", "keeper": "boss"}
 
 INNER_WAYS = {}
 WAYS = {}  # hero: the 变招 of both styles, where they are not the first ones
+PLAIN = set()  # heroes who go without what 相合 adds
 BRINGS = {}  # hero: the 顿悟 it has
 STACKS = {"blows": "chain,chain2,whirl,cold", "strong": "spill,draw,embers,borrow", "moments": "trail,draw_new,meteor", "last": "storm,seal,embers", "eight": "chain,chain2,cold,spill,embers,borrow,trail,storm"}
 
@@ -45,7 +47,7 @@ def one(job):
     points = " ".join("%s=%d" % (k, round(v * 2 * (level - 1))) for k, v in share.items())
     first_ways, second_ways = WAYS.get(hero, ["0,0,0", "0,0,0"])
     more = "epiphanies=" + BRINGS[hero] if hero in BRINGS else ""
-    line = f"scene=trial auto=1 fight={fight} skill=0.8 difficulty={difficulty} level={level} tier={tier} inner={inner} ways1={first_ways} ways2={second_ways} inner_way={INNER_WAYS.get(hero, 0)} style1={first} style2={second} extra={extra} {points} {more}"
+    line = f"scene=trial auto=1 fight={fight} skill=0.8 difficulty={difficulty} level={level} tier={tier} inner={inner} ways1={first_ways} ways2={second_ways} inner_way={INNER_WAYS.get(hero, 0)} style1={first} style2={second} extra={extra} {points} {more}{' accord=0' if hero in PLAIN else ''}"
     done = subprocess.run([os.environ.get("GODOT", "godot"), "--headless", "--fixed-fps", "60", "--quit-after", "9000", "--"] + line.split(),
                           cwd=ROOT, capture_output=True, text=True, timeout=110)
     for bad in sorted(set(re.findall(r"SCRIPT ERROR: .*\n.*", done.stdout + done.stderr))):
@@ -72,6 +74,16 @@ def compare(kind, repeats, fight):
             grows = families[json.load(open(f"{ROOT}/data/styles/{n}.json"))["family"]]["grows"]
             for i in json.load(open(f"{ROOT}/data/neigong.json")):
                 HEROES[n + "+" + i] = (n, n, i, {grows: 0.4, "breath": 0.3, "body": 0.3})
+    elif kind == "accords":
+        families = json.load(open(f"{ROOT}/data/weapons.json"))
+        HEROES = {}
+        for n in json.load(open(f"{ROOT}/data/progress.json"))["styles"]:
+            if "SOME" in os.environ and n not in os.environ["SOME"].split(","):
+                continue
+            style = json.load(open(f"{ROOT}/data/styles/{n}.json"))
+            for name in (n, n + "-"):
+                HEROES[name] = (n, n, style["accord"]["inner"], {families[style["family"]]["grows"]: 0.4, "breath": 0.3, "body": 0.3})
+            PLAIN.add(n + "-")
     elif kind == "builds":
         for n, b in json.load(open(f"{ROOT}/tools/builds.json")).items():
             if "SOME" not in os.environ or n in os.environ["SOME"].split(","):
@@ -104,7 +116,7 @@ def compare(kind, repeats, fight):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("styles", "inners", "insights", "pairs", "builds"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("styles", "inners", "insights", "pairs", "accords", "builds"):
         return compare(sys.argv[1], int((sys.argv + ["3"])[2]) if len(sys.argv) > 2 else 3, sys.argv[3] if len(sys.argv) > 3 else "keeper")
     repeats = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     fights = sys.argv[2:] or list(FIGHTS)
