@@ -179,3 +179,34 @@ func test_bot_fight() -> void:
 		assert_gt(arena.counts[what], 0, what)
 	assert_eq(StyleData.problems, PackedStringArray())
 	assert_lt(hero.position.length(), 30.0)
+
+
+# --- Slow frames must not make a slow fight
+
+func test_long_frames_do_not_slow_the_fight_down() -> void:
+	for long: float in [0.016, 0.1, 0.12, 0.2, 0.25]:
+		var before: float = arena.now
+		for i: int in 8:
+			arena._process(long)
+		assert_almost_eq(arena.now - before, long * 8.0, 0.001, "%s seconds a frame" % long)
+	assert_gt(float(Engine.max_physics_steps_per_frame) / Engine.physics_ticks_per_second, Stage.HITCH, "the engine hands over the whole frame")
+
+
+func test_running_covers_as_much_ground_with_long_frames() -> void:
+	arena.auto_play = false
+	var ways: PackedFloat32Array = []
+	for long: float in [1.0 / 60.0, 0.2]:
+		hero.position = Vector3(-8, 0, -8)
+		Settings._use(false, true)
+		Settings.touch_stick = Vector2(1, 0)
+		for i: int in roundi(2.0 / long):
+			arena._process(long)
+		ways.append(hero.position.x + 8.0)
+	Settings._use(false, false)
+	assert_almost_eq(ways[1], ways[0], ways[0] * 0.05)
+
+
+func test_a_stop_of_many_seconds_passes_as_a_short_one() -> void:
+	var before: float = arena.now
+	arena._process(20.0)
+	assert_almost_eq(arena.now - before, Stage.HITCH, 0.001)
