@@ -193,6 +193,7 @@ class Unhanded extends Signature:
 	var _at: Vector3 = Vector3.INF
 	var _in: float = -1.0
 	var _left: float = 0.0
+	var _flown: bool = false
 
 	func away() -> bool:
 		return _at != Vector3.INF
@@ -230,7 +231,19 @@ class Unhanded extends Signature:
 			around(_at, 2.6, num("picked") * might())
 			_take_back()
 
+	## In its 绝 the sword is out of the hand from the first blow to the last.
+	func _let_go() -> void:
+		var form: FormClock = who.form
+		var out: bool = held() and form != null and who.part_of(form.id) == "ultimate" and form.ms > float(form.move["hitWindowsMs"][0][0]) and form.ms < float(form.move["hitWindowsMs"][-1][0]) - 60.0
+		if out != _flown:
+			_flown = out
+			if out:
+				who.wield("")
+			elif held() and not away():
+				who.show_weapon()
+
 	func tick(delta: float) -> void:
+		_let_go()
 		if _in > 0.0:
 			_in -= delta
 			if _in <= 0.0:

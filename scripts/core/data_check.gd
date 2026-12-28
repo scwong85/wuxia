@@ -95,7 +95,12 @@ static func _sign(data: Dictionary, say: Callable) -> void:
 
 ## "paint": what falls when the style strikes, the trace it leaves on the ground, and perhaps one colour of its own.
 static func _paint(paint: Dictionary, brush: Dictionary, say: Callable) -> void:
-	_known("paint.", paint, ["falls", "trace", "touch", "hit", "quiet", "cloud"], say)
+	_known("paint.", paint, ["falls", "trace", "touch", "hit", "quiet", "cloud", "second", "full", "creature"], say)
+	if paint.has("creature") and not Creatures.KINDS.has(str(paint["creature"])):
+		say.call("paint.creature", "must be one of %s" % ", ".join(Creatures.KINDS.keys()))
+	for step: String in ["second", "full"]:
+		if paint.has(step):
+			_picture("paint.%s." % step, _object(paint[step]), say)
 	_known("brush.", brush, ["split", "wash", "bump", "form", "edge", "late", "echo"], say)
 	if str(paint.get("falls", "")) != "" and not InkRain.KINDS.has(str(paint["falls"])):
 		say.call("paint.falls", "must be one of %s" % ", ".join(InkRain.KINDS.keys()))
@@ -105,6 +110,24 @@ static func _paint(paint: Dictionary, brush: Dictionary, say: Callable) -> void:
 		say.call("paint.hit", "must be cut, thread or mark")
 	if not RibbonPath.FORMS.has(str(brush.get("form", ""))):
 		say.call("brush.form", "must be one of %s" % ", ".join(RibbonPath.FORMS))
+
+
+## A recipe for StylePicture.
+static func _picture(here: String, recipe: Dictionary, say: Callable) -> void:
+	_known(here, recipe, StylePicture.FIELDS, say)
+	if not StylePicture.PLACES.has(str(recipe.get("as"))):
+		say.call(here + "as", "must be one of %s" % ", ".join(StylePicture.PLACES))
+	if recipe.has("stand") and not (InkStands.PICTURES.has(str(recipe["stand"])) and InkStands.WAYS.has(str(recipe.get("how")))):
+		say.call(here + "stand", "must be one of %s, and how one of %s" % [", ".join(InkStands.PICTURES), ", ".join(InkStands.WAYS)])
+	if recipe.has("mark") and not InkMarks.Mark.has(str(recipe["mark"]).to_upper()):
+		say.call(here + "mark", "must be one of %s" % ", ".join(InkMarks.Mark.keys()))
+	if recipe.has("falls") and not InkRain.KINDS.has(str(recipe["falls"])):
+		say.call(here + "falls", "must be one of %s" % ", ".join(InkRain.KINDS.keys()))
+	if recipe.has("line") and not InkLines.KINDS.has(str(recipe["line"])):
+		say.call(here + "line", "must be one of %s" % ", ".join(InkLines.KINDS.keys()))
+	for field: String in ["size", "count", "wide", "few", "high", "life", "far"]:
+		if recipe.has(field) and not (recipe[field] is float or recipe[field] is int):
+			say.call(here + field, "must be a number")
 
 
 ## "ways": three pairs of 变招, see scripts/rules/ways.gd.
@@ -124,12 +147,14 @@ static func _ways(all: Variant, id: String, moves: Dictionary, say: Callable) ->
 			if not Ways.PARTS.has(str(way.get("part"))):
 				say.call(here + "part", "must be one of %s" % ", ".join(Ways.PARTS))
 			for key: String in way:
-				if not key in ["name", "english", "about", "part"] and not Ways.EFFECTS.has(key):
+				if not key in ["name", "english", "about", "part", "show"] and not Ways.EFFECTS.has(key):
 					say.call(here + key, "is not something that a way can do")
 			for move: Variant in way.get("moves", []):
 				if not moves.has("%s.%s" % [id, move]):
 					say.call(here + "moves", "names %s, which is not in moves" % move)
 			_change(here, way, say)
+			if way.has("show"):
+				_picture(here + "show.", _object(way["show"]), say)
 
 
 ## The numbers of a change to a style, in a 变招 or an epiphany.

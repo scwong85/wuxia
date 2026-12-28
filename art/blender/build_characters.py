@@ -17,6 +17,7 @@ import forms  # noqa: E402
 import heads  # noqa: E402
 import heroes  # noqa: E402
 import rig as r  # noqa: E402
+import ultimates  # noqa: E402
 
 SOURCE = HERE.parent / "source/ual1/AnimationLibrary_Godot_Standard.gltf"
 OUT = HERE.parents[1] / "assets/characters/people.glb"
@@ -282,6 +283,7 @@ def main():
     r.keep_actions(CLIPS)
     forms.build(rig, clip["Sword_Idle"], clip["Idle_Loop"])
     foes.clips(rig, r.pose_at(rig, clip["Sword_Idle"], 0))
+    ultimates.build(rig, r.pose_at(rig, clip["Sword_Idle"], 0), r.pose_at(rig, clip["Idle_Loop"], 0))
     for old, new in CLIPS.items():
         clip[old].name = new
 

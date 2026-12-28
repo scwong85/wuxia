@@ -10,7 +10,20 @@
 	"stance": "dagger_idle",
 	"weapon": { "model": "Hook", "tip": 0.5 },
 	"brush": { "split": 0.3, "wash": 0.25, "bump": 0 },
-	"paint": { "falls": "spray", "trace": "ripple" },
+	"paint": {
+		"falls": "spray",
+		"trace": "ripple",
+		"second": { "as": "one", "stand": "hook", "how": "shut", "size": 0.9, "high": 0.4, "line": "thread" },
+		"full": {
+			"as": "all",
+			"stand": "hook",
+			"how": "drop",
+			"size": 1.7,
+			"line": "rope",
+			"mark": "ripple",
+			"wide": 1.2
+		}
+	},
 	"sign": {
 		"rule": "hook",
 		"name": "系",
@@ -121,9 +134,9 @@
 		},
 		"xizhou.1": {
 			"name": "系舟",
-			"clip": "hammer_cast",
-			"clipFromMs": 658,
-			"clipSpeed": 1.5,
+			"clip": "rope_swing",
+			"clipFromMs": 0,
+			"clipSpeed": 0.737,
 			"lengthMs": 620,
 			"hitWindowsMs": [[95, 130]],
 			"dodgeFromMs": 150,
@@ -351,7 +364,7 @@
 		},
 		"xizhou.5": {
 			"name": "铁索连舟",
-			"clip": "needle_thousand",
+			"clip": "haul_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1560,
@@ -495,7 +508,7 @@
 		},
 		"xizhou.5b": {
 			"name": "铁索连舟",
-			"clip": "needle_thousand",
+			"clip": "haul_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1560,
@@ -640,7 +653,7 @@
 		},
 		"xizhou.great": {
 			"name": "百舸争流",
-			"clip": "needle_thousand",
+			"clip": "haul_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1830,
@@ -785,7 +798,7 @@
 		},
 		"xizhou.great2": {
 			"name": "百舸争流",
-			"clip": "needle_thousand",
+			"clip": "haul_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1935,
@@ -966,14 +979,26 @@
 				"english": "Take in the Sail",
 				"about": "强 passes on to those beside the target.",
 				"part": "strong",
-				"splash": { "radius": 2.6, "share": 0.4 }
+				"splash": { "radius": 2.6, "share": 0.4 },
+				"show": { "as": "near", "line": "rope", "mark": "ripple", "wide": 0.9 }
 			},
 			{
 				"name": "倒刺",
 				"english": "Barbs",
 				"about": "强 leaves a wound that bleeds.",
 				"part": "strong",
-				"bleed": 1.1
+				"bleed": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "hook",
+					"how": "shut",
+					"size": 1.3,
+					"high": 0.3,
+					"touch": "#b3261c",
+					"falls": "flecks",
+					"few": 6,
+					"line": "rope"
+				}
 			}
 		],
 		[
@@ -983,7 +1008,8 @@
 				"about": "Blows of 攻 break more posture.",
 				"part": "basic",
 				"posture": 1.45,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": { "as": "one", "line": "beam", "mark": "ripple", "wide": 0.8 }
 			},
 			{
 				"name": "长缆",
@@ -991,7 +1017,8 @@
 				"about": "Blows of 攻 reach further.",
 				"part": "basic",
 				"reach": 1.3,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": { "as": "lane", "mark": "ripple", "wide": 0.7, "count": 5, "far": 5 }
 			}
 		],
 		[
@@ -1000,7 +1027,19 @@
 				"english": "Lone Boat",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "hook",
+					"how": "drop",
+					"size": 3,
+					"line": "rope",
+					"mark": "ripple",
+					"wide": 2.2,
+					"falls": "spray",
+					"few": 14,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "风涛",
@@ -1008,7 +1047,18 @@
 				"about": "After 绝 the chains go on dragging enemies in.",
 				"part": "ultimate",
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.24, "follows": true },
-				"pull": 0.7
+				"pull": 0.7,
+				"show": {
+					"as": "round",
+					"stand": "hook",
+					"how": "drift",
+					"size": 1.3,
+					"count": 4,
+					"far": 2.7,
+					"high": 0.4,
+					"mark": "ripple",
+					"wide": 2.8
+				}
 			}
 		]
 	]

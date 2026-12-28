@@ -9,7 +9,22 @@
 	"stance": "spear_idle",
 	"weapon": { "model": "Spear", "tip": 1.66 },
 	"brush": { "split": 0.15, "wash": 0, "bump": 0.3, "form": "beam" },
-	"paint": { "falls": "splinters", "trace": "bars" },
+	"paint": {
+		"falls": "splinters",
+		"trace": "bars",
+		"second": { "as": "one", "stand": "gate", "how": "shut", "size": 1 },
+		"full": {
+			"as": "round",
+			"stand": "gate",
+			"how": "rise",
+			"size": 2,
+			"count": 4,
+			"far": 2.6,
+			"life": 1.6,
+			"mark": "bars",
+			"wide": 2.6
+		}
+	},
 	"sign": {
 		"rule": "gate",
 		"name": "闩",
@@ -37,9 +52,9 @@
 	"moves": {
 		"tieshuan.light1": {
 			"name": "探门",
-			"clip": "shield_ram",
-			"clipFromMs": 489,
-			"clipSpeed": 1.678,
+			"clip": "gate_push",
+			"clipFromMs": 2,
+			"clipSpeed": 1,
 			"lengthMs": 384,
 			"hitWindowsMs": [[60, 104]],
 			"dodgeFromMs": 117,
@@ -406,7 +421,7 @@
 		},
 		"tieshuan.5": {
 			"name": "万夫莫开",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -524,7 +539,7 @@
 		},
 		"tieshuan.5b": {
 			"name": "万夫莫开",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -643,7 +658,7 @@
 		},
 		"tieshuan.great": {
 			"name": "铁壁千关",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -762,7 +777,7 @@
 		},
 		"tieshuan.great2": {
 			"name": "铁壁千关",
-			"clip": "staff_autumn",
+			"clip": "gate_shut",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -918,7 +933,15 @@
 				"about": "强 breaks far more posture.",
 				"part": "strong",
 				"posture": 1.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "gate",
+					"how": "shut",
+					"size": 1.9,
+					"mark": "bars",
+					"wide": 1.4
+				}
 			},
 			{
 				"name": "开门",
@@ -927,7 +950,8 @@
 				"part": "strong",
 				"reach": 1.25,
 				"knock": 1.5,
-				"damage": 1.38
+				"damage": 1.38,
+				"show": { "as": "front", "stand": "gate", "how": "open", "size": 1.7, "count": 2, "far": 2 }
 			}
 		],
 		[
@@ -936,7 +960,16 @@
 				"english": "One Man",
 				"about": "Blows of 攻 are stronger among a crowd.",
 				"part": "basic",
-				"crowd": 0.35
+				"crowd": 0.35,
+				"show": {
+					"as": "feet",
+					"mark": "bars",
+					"wide": 1.8,
+					"stand": "gate",
+					"how": "rise",
+					"size": 1,
+					"far": 1
+				}
 			},
 			{
 				"name": "长关",
@@ -944,7 +977,8 @@
 				"about": "Blows of 攻 reach further.",
 				"part": "basic",
 				"reach": 1.2,
-				"damage": 1
+				"damage": 1,
+				"show": { "as": "lane", "mark": "bars", "wide": 0.9, "count": 4, "far": 4 }
 			}
 		],
 		[
@@ -953,14 +987,33 @@
 				"english": "Break the Pass",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "gate",
+					"how": "drop",
+					"size": 3.2,
+					"mark": "bars",
+					"wide": 2.2,
+					"falls": "splinters",
+					"few": 14,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "连关",
 				"english": "Pass after Pass",
 				"about": "After 绝 the spears go on around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.28, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.28, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "gate",
+					"how": "rise",
+					"size": 1.4,
+					"count": 4,
+					"far": 2.4
+				}
 			}
 		]
 	]

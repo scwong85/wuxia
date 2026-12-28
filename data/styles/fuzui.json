@@ -9,7 +9,21 @@
 	"outer": 0.7,
 	"stance": "kick_idle",
 	"brush": { "split": 0.15, "wash": 0.55, "bump": 0.35, "form": "curl" },
-	"paint": { "falls": "wine", "trace": "wine" },
+	"paint": {
+		"falls": "wine",
+		"trace": "wine",
+		"second": { "as": "one", "falls": "wine", "few": 6, "mark": "wine", "wide": 0.7 },
+		"full": {
+			"as": "round",
+			"stand": "cup",
+			"how": "open",
+			"size": 1.6,
+			"count": 1,
+			"far": 0.01,
+			"high": 2.4,
+			"life": 1.6
+		}
+	},
 	"sign": {
 		"rule": "cups",
 		"name": "杯",
@@ -379,7 +393,7 @@
 		},
 		"fuzui.5": {
 			"name": "长醉",
-			"clip": "wind_snow",
+			"clip": "drunk_mountain",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1700,
@@ -471,7 +485,7 @@
 		},
 		"fuzui.5b": {
 			"name": "长醉",
-			"clip": "wind_snow",
+			"clip": "drunk_mountain",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1700,
@@ -564,7 +578,7 @@
 		},
 		"fuzui.great": {
 			"name": "玉山倾倒",
-			"clip": "wind_snow",
+			"clip": "drunk_mountain",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1970,
@@ -667,7 +681,7 @@
 		},
 		"fuzui.great2": {
 			"name": "玉山倾倒",
-			"clip": "wind_snow",
+			"clip": "drunk_mountain",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2075,
@@ -804,14 +818,36 @@
 				"english": "A Thousand Cups",
 				"about": "强 is stronger among a crowd.",
 				"part": "strong",
-				"crowd": 0.45
+				"crowd": 0.45,
+				"show": {
+					"as": "round",
+					"stand": "cup",
+					"how": "drift",
+					"size": 0.8,
+					"count": 5,
+					"far": 2.2,
+					"high": 0.9,
+					"life": 0.9,
+					"falls": "wine",
+					"few": 12,
+					"wide": 2.2
+				}
 			},
 			{
 				"name": "独酌",
 				"english": "Drinking Alone",
 				"about": "强 does far more to one enemy alone.",
 				"part": "strong",
-				"alone": 0.45
+				"alone": 0.45,
+				"show": {
+					"as": "one",
+					"stand": "cup",
+					"how": "drop",
+					"size": 1.7,
+					"mark": "wine",
+					"wide": 1.6,
+					"high": 0.2
+				}
 			}
 		],
 		[
@@ -821,14 +857,16 @@
 				"about": "Blows of 攻 break more posture.",
 				"part": "basic",
 				"posture": 1.45,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": { "as": "one", "mark": "wine", "wide": 1.4, "falls": "wine", "few": 9 }
 			},
 			{
 				"name": "乱步",
 				"english": "Wild Steps",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2, "share": 0.25 }
+				"splash": { "radius": 2, "share": 0.25 },
+				"show": { "as": "near", "mark": "wine", "wide": 0.9, "falls": "wine", "few": 5 }
 			}
 		],
 		[
@@ -837,14 +875,34 @@
 				"english": "Never Sober",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"mark": "wine",
+					"wide": 3,
+					"stand": "cup",
+					"how": "drop",
+					"size": 2.4,
+					"falls": "wine",
+					"few": 20,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "余香",
 				"english": "Lingering Scent",
 				"about": "After 绝 you go on swaying through the crowd.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.24, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.24, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "cup",
+					"how": "drift",
+					"size": 0.9,
+					"count": 4,
+					"far": 2.3,
+					"high": 0.8
+				}
 			}
 		]
 	]

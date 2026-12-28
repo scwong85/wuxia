@@ -60,6 +60,13 @@ func show_state(clock: float, grown: float, gone: float) -> void:
 	_say("gone", gone)
 
 
+## How far and how fast wings or fins beat, and how large it is.
+func beat(flap: float, speed: float, size: float) -> void:
+	_say("flap", flap)
+	_say("beat", speed)
+	_say("size", size)
+
+
 func _say(field: String, value: Variant) -> void:
 	_ink.set_shader_parameter(field, value)
 	_line.set_shader_parameter(field, value)

@@ -8,7 +8,21 @@
 	"stance": "cloud_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0, "wash": 0.75, "bump": 0.8 },
-	"paint": { "falls": "scraps", "trace": "cloud" },
+	"paint": {
+		"falls": "scraps",
+		"trace": "cloud",
+		"second": { "as": "front", "stand": "cloud", "how": "open", "size": 0.9, "high": 0.5 },
+		"full": {
+			"as": "round",
+			"stand": "moon",
+			"how": "open",
+			"size": 2.6,
+			"count": 1,
+			"far": 0.01,
+			"high": 2.4,
+			"life": 1.8
+		}
+	},
 	"sign": {
 		"rule": "cloud",
 		"name": "云势",
@@ -512,7 +526,16 @@
 				"english": "Parted Cloud",
 				"about": "强 cuts the same enemy once more.",
 				"part": "strong",
-				"again": { "count": 1, "share": 0.5 }
+				"again": { "count": 1, "share": 0.5 },
+				"show": {
+					"as": "one",
+					"stand": "cloud",
+					"how": "shut",
+					"size": 1.4,
+					"count": 2,
+					"far": 0.8,
+					"high": 0.3
+				}
 			},
 			{
 				"name": "层云",
@@ -520,7 +543,15 @@
 				"about": "强 is wider and carries the crowd towards you.",
 				"part": "strong",
 				"reach": 1.25,
-				"pull": 0.8
+				"pull": 0.8,
+				"show": {
+					"as": "front",
+					"stand": "cloud",
+					"how": "rise",
+					"size": 1.4,
+					"count": 3,
+					"far": 2.2
+				}
 			}
 		],
 		[
@@ -530,14 +561,23 @@
 				"about": "The answer holds its target and takes more posture.",
 				"part": "answer",
 				"posture": 1.4,
-				"hold": 700
+				"hold": 700,
+				"show": { "as": "one", "stand": "cloud", "how": "shut", "size": 1.9, "life": 1.2 }
 			},
 			{
 				"name": "流云",
 				"english": "Drifting Cloud",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2.2, "share": 0.25 }
+				"splash": { "radius": 2.2, "share": 0.25 },
+				"show": {
+					"as": "near",
+					"stand": "cloud",
+					"how": "open",
+					"size": 0.9,
+					"falls": "scraps",
+					"few": 4
+				}
 			}
 		],
 		[
@@ -546,7 +586,16 @@
 				"english": "Falling Moon",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "moon",
+					"how": "drop",
+					"size": 2.2,
+					"mark": "cloud",
+					"wide": 1.6,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "云海",
@@ -554,7 +603,16 @@
 				"about": "After 绝 the clouds go on drawing enemies in.",
 				"part": "ultimate",
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.24, "follows": true },
-				"pull": 0.7
+				"pull": 0.7,
+				"show": {
+					"as": "round",
+					"stand": "cloud",
+					"how": "open",
+					"size": 1.6,
+					"count": 5,
+					"far": 3,
+					"high": -0.3
+				}
 			}
 		]
 	]

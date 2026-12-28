@@ -10,7 +10,21 @@
 	"stance": "wind_idle",
 	"weapon": { "model": "Dao", "tip": 0.84 },
 	"brush": { "split": 0.7, "wash": 0.85, "bump": 0, "form": "facets" },
-	"paint": { "falls": "ice", "trace": "ice", "touch": "#8fb4c8" },
+	"paint": {
+		"falls": "ice",
+		"trace": "ice",
+		"touch": "#8fb4c8",
+		"second": { "as": "one", "stand": "ice", "how": "rise", "size": 0.8 },
+		"full": {
+			"as": "all",
+			"stand": "ice",
+			"how": "rise",
+			"size": 2.3,
+			"mark": "ice",
+			"wide": 1.4,
+			"late": true
+		}
+	},
 	"sign": {
 		"rule": "thin_ice",
 		"name": "薄冰",
@@ -317,7 +331,7 @@
 		},
 		"baobing.5": {
 			"name": "千里冰封",
-			"clip": "sabre_river",
+			"clip": "ice_silence",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -427,7 +441,7 @@
 		},
 		"baobing.5b": {
 			"name": "千里冰封",
-			"clip": "sabre_river",
+			"clip": "ice_silence",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -538,7 +552,7 @@
 		},
 		"baobing.great": {
 			"name": "冰河倒悬",
-			"clip": "sabre_river",
+			"clip": "ice_silence",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2160,
@@ -650,7 +664,7 @@
 		},
 		"baobing.great2": {
 			"name": "冰河倒悬",
-			"clip": "sabre_river",
+			"clip": "ice_silence",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2370,
@@ -806,7 +820,16 @@
 				"english": "Thick Ice",
 				"about": "强 strikes one enemy far harder.",
 				"part": "strong",
-				"alone": 0.45
+				"alone": 0.45,
+				"show": {
+					"as": "one",
+					"stand": "ice",
+					"how": "shut",
+					"size": 2.1,
+					"mark": "ice",
+					"wide": 1.3,
+					"life": 1.3
+				}
 			},
 			{
 				"name": "冻土",
@@ -814,7 +837,17 @@
 				"about": "强 reaches further and leaves frost.",
 				"part": "strong",
 				"reach": 1.25,
-				"chill": 1.5
+				"chill": 1.5,
+				"show": {
+					"as": "lane",
+					"mark": "ice",
+					"wide": 1.3,
+					"stand": "ice",
+					"how": "rise",
+					"size": 0.8,
+					"count": 4,
+					"far": 4.5
+				}
 			}
 		],
 		[
@@ -823,14 +856,23 @@
 				"english": "Breath on the Blade",
 				"about": "Blows of 攻 leave frost.",
 				"part": "basic",
-				"chill": 0.5
+				"chill": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "cloud",
+					"how": "open",
+					"size": 0.9,
+					"touch": "#f4efe2",
+					"high": 0.8
+				}
 			},
 			{
 				"name": "春汛",
 				"english": "Spring Flood",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2.2, "share": 0.25 }
+				"splash": { "radius": 2.2, "share": 0.25 },
+				"show": { "as": "near", "falls": "spray", "few": 6, "mark": "tide", "wide": 0.8 }
 			}
 		],
 		[
@@ -839,7 +881,18 @@
 				"english": "Coffin of Ice",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "ice",
+					"how": "shut",
+					"size": 3,
+					"mark": "ice",
+					"wide": 2.2,
+					"falls": "ice",
+					"few": 16,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "不化",
@@ -847,7 +900,17 @@
 				"about": "After 绝 the cold stays around you.",
 				"part": "ultimate",
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.24, "follows": true },
-				"chill": 0.5
+				"chill": 0.5,
+				"show": {
+					"as": "round",
+					"mark": "ice",
+					"wide": 3.4,
+					"stand": "ice",
+					"how": "rise",
+					"size": 1,
+					"count": 5,
+					"far": 2.8
+				}
 			}
 		]
 	]

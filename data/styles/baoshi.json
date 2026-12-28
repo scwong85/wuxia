@@ -10,7 +10,24 @@
 	"outer": 0.7,
 	"stance": "fist_idle",
 	"brush": { "split": 0, "wash": 0.2, "bump": 0.5 },
-	"paint": { "falls": "stones", "trace": "hollow" },
+	"paint": {
+		"falls": "stones",
+		"trace": "hollow",
+		"second": { "as": "one", "stand": "boulder", "how": "drop", "size": 0.6 },
+		"full": {
+			"as": "front",
+			"stand": "boulder",
+			"how": "drop",
+			"size": 2.4,
+			"far": 2.6,
+			"late": true,
+			"life": 1.6,
+			"mark": "hollow",
+			"wide": 2,
+			"falls": "dust",
+			"few": 12
+		}
+	},
 	"sign": {
 		"rule": "lift",
 		"name": "抱",
@@ -410,7 +427,7 @@
 		},
 		"baoshi.5": {
 			"name": "移山",
-			"clip": "fist_ultimate",
+			"clip": "boulder_hurl",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1350,
@@ -485,7 +502,7 @@
 		},
 		"baoshi.5b": {
 			"name": "移山",
-			"clip": "fist_ultimate",
+			"clip": "boulder_hurl",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1350,
@@ -561,7 +578,7 @@
 		},
 		"baoshi.great": {
 			"name": "担山赶月",
-			"clip": "fist_ultimate",
+			"clip": "boulder_hurl",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1890,
@@ -639,7 +656,7 @@
 		},
 		"baoshi.great2": {
 			"name": "担山赶月",
-			"clip": "fist_ultimate",
+			"clip": "boulder_hurl",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2100,
@@ -763,14 +780,32 @@
 				"about": "强 breaks far more posture.",
 				"part": "strong",
 				"posture": 1.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"mark": "hollow",
+					"wide": 1.6,
+					"falls": "stones",
+					"few": 10,
+					"stand": "boulder",
+					"how": "drop",
+					"size": 1.1
+				}
 			},
 			{
 				"name": "连珠",
 				"english": "String of Stones",
 				"about": "强 passes on to those beside the target.",
 				"part": "strong",
-				"splash": { "radius": 2.6, "share": 0.35 }
+				"splash": { "radius": 2.6, "share": 0.35 },
+				"show": {
+					"as": "near",
+					"stand": "boulder",
+					"how": "open",
+					"size": 0.8,
+					"mark": "hollow",
+					"wide": 0.8
+				}
 			}
 		],
 		[
@@ -779,7 +814,15 @@
 				"english": "A Thousand Pounds",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.08
+				"same": 0.08,
+				"show": {
+					"as": "one",
+					"mark": "hollow",
+					"wide": 1,
+					"grows": true,
+					"falls": "dust",
+					"few": 4
+				}
 			},
 			{
 				"name": "推山门",
@@ -787,7 +830,16 @@
 				"about": "Blows of 攻 throw enemies far back.",
 				"part": "basic",
 				"knock": 2.4,
-				"damage": 1.12
+				"damage": 1.12,
+				"show": {
+					"as": "lane",
+					"mark": "hollow",
+					"wide": 0.9,
+					"falls": "dust",
+					"few": 3,
+					"count": 5,
+					"far": 5
+				}
 			}
 		],
 		[
@@ -796,14 +848,33 @@
 				"english": "Weighing Stone",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "boulder",
+					"how": "drop",
+					"size": 2.8,
+					"mark": "hollow",
+					"wide": 2.4,
+					"falls": "stones",
+					"few": 16,
+					"life": 1.8
+				}
 			},
 			{
 				"name": "滚石",
 				"english": "Rolling Stones",
 				"about": "After 绝 stones go on rolling around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "boulder",
+					"how": "drift",
+					"size": 1,
+					"count": 4,
+					"far": 2.6
+				}
 			}
 		]
 	]

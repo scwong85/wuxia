@@ -9,7 +9,12 @@
 	"outer": 0.2,
 	"stance": "fist_idle",
 	"brush": { "split": 0.1, "wash": 0.6, "bump": 0, "form": "beads" },
-	"paint": { "trace": "ripple", "hit": "thread" },
+	"paint": {
+		"trace": "ripple",
+		"hit": "thread",
+		"second": { "as": "one", "mark": "ripple", "wide": 0.7, "line": "thread" },
+		"full": { "as": "all", "stand": "knot", "how": "shut", "size": 1.6, "high": 0.5, "line": "thread" }
+	},
 	"sign": {
 		"rule": "points",
 		"name": "穴",
@@ -34,9 +39,9 @@
 	"moves": {
 		"wenmai.light1": {
 			"name": "问寸",
-			"clip": "fan_point",
+			"clip": "pulse_tap",
 			"clipFromMs": 0,
-			"clipSpeed": 1.316,
+			"clipSpeed": 0.945,
 			"lengthMs": 334,
 			"hitWindowsMs": [[55, 95]],
 			"dodgeFromMs": 106,
@@ -63,9 +68,9 @@
 		},
 		"wenmai.light2": {
 			"name": "问关",
-			"clip": "fan_flick",
-			"clipFromMs": 342,
-			"clipSpeed": 1.711,
+			"clip": "pulse_tap_left",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
 			"lengthMs": 289,
 			"hitWindowsMs": [[46, 84]],
 			"dodgeFromMs": 87,
@@ -365,7 +370,7 @@
 		},
 		"wenmai.5": {
 			"name": "百脉俱寂",
-			"clip": "fist_ultimate",
+			"clip": "pulse_break",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1350,
@@ -439,7 +444,7 @@
 		},
 		"wenmai.5b": {
 			"name": "百脉俱寂",
-			"clip": "fist_ultimate",
+			"clip": "pulse_break",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1350,
@@ -514,7 +519,7 @@
 		},
 		"wenmai.great": {
 			"name": "一掌太虚",
-			"clip": "fist_ultimate",
+			"clip": "pulse_break",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1890,
@@ -591,7 +596,7 @@
 		},
 		"wenmai.great2": {
 			"name": "一掌太虚",
-			"clip": "fist_ultimate",
+			"clip": "pulse_break",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2100,
@@ -712,7 +717,16 @@
 				"english": "Dead Point",
 				"about": "强 strikes the same enemy a second time.",
 				"part": "strong",
-				"again": { "count": 1, "share": 0.45 }
+				"again": { "count": 1, "share": 0.45 },
+				"show": {
+					"as": "one",
+					"stand": "knot",
+					"how": "shut",
+					"size": 0.9,
+					"high": 0.8,
+					"mark": "ripple",
+					"wide": 1
+				}
 			},
 			{
 				"name": "通脉",
@@ -720,7 +734,8 @@
 				"about": "Every hit of 强 brings your arts back sooner.",
 				"part": "strong",
 				"ready": 0.9,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": { "as": "one", "line": "rope", "mark": "ripple", "wide": 0.8, "touch": "#f4efe2" }
 			}
 		],
 		[
@@ -729,7 +744,8 @@
 				"english": "Inch by Inch",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.09
+				"same": 0.09,
+				"show": { "as": "one", "mark": "ripple", "wide": 1, "grows": true }
 			},
 			{
 				"name": "游走",
@@ -737,7 +753,8 @@
 				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
 				"part": "basic",
 				"ready": 0.3,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": { "as": "feet", "mark": "shade", "wide": 0.9 }
 			}
 		],
 		[
@@ -746,14 +763,36 @@
 				"english": "One Pulse",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "knot",
+					"how": "shut",
+					"size": 2.6,
+					"high": 0.2,
+					"line": "rope",
+					"mark": "ripple",
+					"wide": 2.2,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "余韵",
 				"english": "After-Sound",
 				"about": "After 绝 the stillness follows you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true },
+				"show": {
+					"as": "round",
+					"mark": "ripple",
+					"wide": 3.2,
+					"stand": "knot",
+					"how": "drift",
+					"size": 0.8,
+					"count": 4,
+					"far": 2.4,
+					"high": 0.6
+				}
 			}
 		]
 	]

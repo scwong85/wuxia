@@ -9,7 +9,21 @@
 	"stance": "wind_idle",
 	"weapon": { "model": "Dao", "tip": 0.84 },
 	"brush": { "split": 0.6, "wash": 0, "bump": 0 },
-	"paint": { "falls": "snow", "trace": "wind", "touch": "#a3b8c9" },
+	"paint": {
+		"falls": "snow",
+		"trace": "wind",
+		"touch": "#a3b8c9",
+		"second": { "as": "front", "stand": "whirl", "how": "open", "size": 1.1, "far": 1.4 },
+		"full": {
+			"as": "round",
+			"stand": "whirl",
+			"how": "open",
+			"size": 2,
+			"count": 4,
+			"far": 2.8,
+			"life": 2
+		}
+	},
 	"sign": {
 		"rule": "wind",
 		"name": "不停",
@@ -447,7 +461,15 @@
 				"english": "Chasing Wind",
 				"about": "Every hit of 强 at the same enemy is stronger than the last.",
 				"part": "strong",
-				"same": 0.07
+				"same": 0.07,
+				"show": {
+					"as": "one",
+					"mark": "wind",
+					"wide": 1.4,
+					"grows": true,
+					"falls": "snow",
+					"few": 4
+				}
 			},
 			{
 				"name": "风卷",
@@ -455,7 +477,17 @@
 				"about": "强 is wider and draws enemies in.",
 				"part": "strong",
 				"reach": 1.25,
-				"pull": 0.8
+				"pull": 0.8,
+				"show": {
+					"as": "front",
+					"stand": "whirl",
+					"how": "rise",
+					"size": 2.4,
+					"mark": "wind",
+					"wide": 2,
+					"falls": "snow",
+					"few": 14
+				}
 			}
 		],
 		[
@@ -464,7 +496,8 @@
 				"english": "Restless",
 				"about": "Every hit of 攻 brings 强 and 绝 back sooner still.",
 				"part": "basic",
-				"ready": 0.25
+				"ready": 0.25,
+				"show": { "as": "feet", "mark": "wind", "wide": 1.2, "falls": "snow", "few": 6 }
 			},
 			{
 				"name": "旋雪",
@@ -483,7 +516,17 @@
 				"english": "Cold Edge",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "slit",
+					"how": "shut",
+					"size": 3,
+					"touch": "#f4efe2",
+					"mark": "wind",
+					"wide": 2.4,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "风雪",
@@ -491,7 +534,18 @@
 				"about": "After 绝 the snow follows you and slows whom it touches.",
 				"part": "ultimate",
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.34, "follows": true },
-				"chill": 1
+				"chill": 1,
+				"show": {
+					"as": "round",
+					"stand": "whirl",
+					"how": "rise",
+					"size": 2.2,
+					"count": 3,
+					"far": 2.8,
+					"falls": "snow",
+					"few": 20,
+					"wide": 3
+				}
 			}
 		]
 	]

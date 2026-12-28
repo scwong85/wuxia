@@ -9,7 +9,22 @@
 	"school": "",
 	"stance": "kick_idle",
 	"brush": { "split": 0, "wash": 0.5, "bump": 0 },
-	"paint": { "falls": "spray", "trace": "surf" },
+	"paint": {
+		"falls": "spray",
+		"trace": "surf",
+		"creature": "Fish",
+		"second": { "as": "front", "stand": "wave", "how": "rise", "size": 1, "far": 1.5 },
+		"full": {
+			"as": "feet",
+			"stand": "wave",
+			"how": "rise",
+			"size": 2.6,
+			"mark": "surf",
+			"wide": 2.6,
+			"falls": "spray",
+			"few": 16
+		}
+	},
 	"sign": {
 		"rule": "wave",
 		"name": "浪",
@@ -672,7 +687,8 @@
 				"english": "Chasing Waves",
 				"about": "强 kicks the same enemy twice more.",
 				"part": "strong",
-				"again": { "count": 2, "share": 0.28 }
+				"again": { "count": 2, "share": 0.28 },
+				"show": { "as": "one", "stand": "wave", "how": "rise", "size": 1.5, "count": 2, "far": 0.5 }
 			},
 			{
 				"name": "叠浪",
@@ -680,7 +696,8 @@
 				"about": "强 reaches further, and is stronger in a crowd.",
 				"part": "strong",
 				"reach": 1.25,
-				"crowd": 0.18
+				"crowd": 0.18,
+				"show": { "as": "front", "stand": "wave", "how": "rise", "size": 1, "count": 4, "far": 2.2 }
 			}
 		],
 		[
@@ -690,7 +707,8 @@
 				"about": "攻 is stronger, most of all against a lone enemy.",
 				"part": "basic",
 				"damage": 1.12,
-				"alone": 0.15
+				"alone": 0.15,
+				"show": { "as": "feet", "stand": "swallow", "how": "open", "size": 0.7, "high": 0.2 }
 			},
 			{
 				"name": "涌潮",
@@ -708,14 +726,35 @@
 				"english": "Sunk in the Sea",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "column",
+					"how": "rise",
+					"size": 3.2,
+					"mark": "surf",
+					"wide": 2.2,
+					"falls": "spray",
+					"few": 20,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "潮生",
 				"english": "The Tide Comes In",
 				"about": "After 绝 the tide follows you for three seconds.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "wave",
+					"how": "rise",
+					"size": 1.4,
+					"count": 4,
+					"far": 2.4,
+					"mark": "surf",
+					"wide": 2.8
+				}
 			}
 		]
 	]

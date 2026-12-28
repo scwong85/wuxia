@@ -1,10 +1,11 @@
-"""Paints the two sheets of small ink pictures that the styles leave behind.
+"""Paints the three sheets of small ink pictures that the styles leave behind.
 
 assets/textures/marks.png  what stays on the ground, 6 x 5 pictures; the top of each points where the blow went
 assets/textures/falls.png  what falls through the air, 6 x 4 pictures
+assets/textures/stands.png  what stands up for a moment, 6 x 5 pictures; the bottom is the ground
 
 Red: how much ink. Green: when it appears, 0 first and 1 last. Blue: 0 ink, half the colour of the style, 1 bare paper.
-The order must be that of InkMarks.Mark and InkRain.KINDS.
+The order must be that of InkMarks.Mark, InkRain.KINDS and InkStands.PICTURES.
 Usage: python art/make_marks.py   (needs numpy and pillow)
 """
 from pathlib import Path
@@ -486,6 +487,259 @@ FALLS = [f_leaf, f_scrap, f_spray, f_snow, f_rubble, f_dust, f_pine, f_glow, f_d
          f_petal, f_feather, f_grain, f_black, f_white]
 
 
+# --- What stands up for a moment: y = -1 is the ground. The order is that of InkStands.PICTURES.
+
+def block(p, points, tone, when=(0, 0), soft=0.02):
+    """A filled shape with these corners, darker at its rim."""
+    inside = np.full((p.n, p.n), 9.0)
+    crossed = np.zeros((p.n, p.n), bool)
+    for (ax, ay), (bx, by) in zip(points, [*points[1:], points[0]]):
+        long = max((bx - ax) ** 2 + (by - ay) ** 2, 1e-9)
+        t = np.clip(((p.x - ax) * (bx - ax) + (p.y - ay) * (by - ay)) / long, 0, 1)
+        inside = np.minimum(inside, np.hypot(p.x - ax - (bx - ax) * t, p.y - ay - (by - ay) * t))
+        if ay != by:
+            crossed ^= ((ay > p.y) != (by > p.y)) & (p.x < (bx - ax) * (p.y - ay) / (by - ay) + ax)
+    gap = np.where(crossed, inside, -inside) + (p.blot - 0.5) * 0.06
+    p.add(smooth(-soft, soft, gap) * (0.75 + 0.25 * p.blot), when[0], tone)
+    return p.add(smooth(-soft, soft, gap) * smooth(0.09, 0.02, gap) * 0.85, when[0], max(tone - 0.35, 0.0))
+
+
+def s_column(p):
+    half = 0.27 + 0.045 * np.sin(p.y * 6) + 0.22 * smooth(-0.6, -1.0, p.y) + 0.10 * smooth(0.5, 0.95, p.y)
+    gap = half - abs(p.x) + (p.blot - 0.5) * 0.10
+    inside = smooth(-0.03, 0.03, gap) * smooth(0.98, 0.80, p.y + 0.12 * p.blot)
+    streak = smooth(0.35, 0.65, 0.5 + 0.5 * np.sin(p.x * 34 + 4 * p.blot))
+    p.add(inside * (0.45 + 0.45 * streak), 0, 0.45 + 0.35 * streak)
+    p.add(inside * smooth(0.09, 0.02, gap) * 0.85, 0, 0.1)
+    for side in (-1, 1):
+        for i in range(6):
+            x, y = 0.30 + 0.10 * i, -0.95 + 0.11 * i - 0.004 * i * i
+            p.add(smooth(0.075 - 0.007 * i, 0.03, np.hypot(p.x - side * x, p.y - y)) * 0.85, 0, 0.6)
+            p.add(smooth(0.07 - 0.007 * i, 0.02, np.hypot(p.x - side * (0.16 + 0.09 * i), p.y - 0.86 + 0.015 * i * i)) * 0.85, 0, 0.75)
+
+
+def s_peak(p):
+    top = 0.95 - 1.15 * abs(p.x + 0.05) ** 0.8 - 0.35 * abs(p.x) + 0.16 * np.sin(p.x * 13) * abs(p.x) + 0.08 * np.sin(p.x * 31)
+    depth = top - p.y
+    folds = 0.35 + 0.65 * smooth(0.35, 0.75, 0.5 + 0.5 * np.sin((p.x * 1.5 + p.y * 0.35) * 16 + p.blot * 5))
+    p.add(smooth(-0.02, 0.02, depth) * folds * (0.9 - 0.45 * smooth(0.2, 1.7, depth)), 0, 0.35)
+    p.add(smooth(-0.02, 0.02, depth) * smooth(0.14, 0.03, depth), 0, 0.0)
+
+
+def s_ice(p):
+    block(p, [(-0.55, -0.98), (-0.72, -0.2), (-0.38, 0.75), (0.05, 0.98), (0.5, 0.6), (0.70, -0.3), (0.5, -0.98)], 0.85)
+    p.cut(0.35 * smooth(0.6, 0.0, p.r))
+    for line in ([(-0.38, 0.75), (-0.15, 0.2), (-0.25, -0.98)], [(-0.15, 0.2), (0.5, 0.6)], [(-0.15, 0.2), (0.70, -0.3)], [(0.2, -0.05), (0.15, -0.98)]):
+        p.line(line, 0.022, (0, 0), 0.35, 0.2)
+
+
+def s_moon(p):
+    p.add(smooth(0.03, -0.03, p.r - 0.74), 0, 1.0)
+    p.add(smooth(0.35, 0.7, p.blot) * smooth(0.7, 0.4, p.r) * 0.22, 0, 0.5)
+    p.add(smooth(0.05, 0.0, abs(p.r - 0.78) - 0.05 * (0.5 + p.blot)) * 0.9, 0, 0.35)
+    p.add(smooth(1.05, 0.8, p.r) * smooth(0.74, 0.8, p.r) * 0.25, 0, 0.6)
+
+
+def s_pine(p):
+    p.line([(0.02, -1.0), (0.08, -0.4), (-0.06, 0.2), (0.04, 0.8)], [0.10, 0.08, 0.06, 0.03], (0, 0), 0.0, 0.25)
+    for y, half in ((-0.35, 0.82), (0.0, 0.70), (0.33, 0.55), (0.62, 0.38), (0.85, 0.2)):
+        for side in (-1, 1):
+            p.line([(0, y + 0.05), (side * half * 0.6, y + 0.1), (side * half, y - 0.02)], [0.03, 0.03, 0.015], (0, 0), 0.0, 0.2)
+            for i in range(9):
+                x = side * half * (0.15 + 0.85 * i / 8)
+                for lean in (-0.12, 0.0, 0.12):
+                    p.line([(x, y + 0.06), (x + lean, y + 0.24)], [0.022, 0.008], (0, 0), 0.4, 0.1)
+
+
+def s_gate(p):
+    for x in (-0.72, 0.72):
+        p.line([(x, -1.0), (x, 0.92)], 0.11, (0, 0), 0.1, 0.25, ends="square")
+    for y in (-0.55, 0.0, 0.55):
+        p.line([(-0.98, y), (0.98, y + 0.02)], 0.10, (0, 0), 0.35, 0.3, ends="square")
+    p.line([(-0.95, 0.9), (0.95, 0.9)], 0.09, (0, 0), 0.0, 0.2, ends="square")
+
+
+def s_flag(p):
+    p.line([(-0.62, -1.0), (-0.62, 0.98)], 0.045, (0, 0), 0.0, 0.1)
+    top = 0.84 + 0.10 * np.sin((p.x + 0.6) * 4.2)
+    low = 0.02 + 0.12 * np.sin((p.x + 0.6) * 4.2 + 0.6) + 0.16 * (p.x + 0.6)
+    end = 0.75 - 0.22 * abs(np.sin(p.y * 9)) - 0.25 * p.blot
+    p.add(smooth(0.03, -0.03, np.maximum(p.y - top, low - p.y)) * (p.x > -0.60) * smooth(0.03, -0.03, p.x - end) * (0.8 + 0.2 * p.fine), 0, 0.55 + 0.25 * np.sin(p.x * 8))
+
+
+def s_boulder(p):
+    block(p, [(-0.85, -0.75), (-0.95, -0.1), (-0.6, 0.6), (0.0, 0.85), (0.6, 0.65), (0.92, 0.05), (0.8, -0.7), (0.2, -0.97), (-0.4, -0.95)], 0.42)
+    for line in ([(-0.6, 0.6), (-0.2, 0.15), (-0.35, -0.5)], [(-0.2, 0.15), (0.45, 0.2), (0.6, 0.65)], [(0.45, 0.2), (0.4, -0.5)]):
+        p.line(line, [0.05, 0.03, 0.015][:len(line)], (0, 0), 0.0, 0.3)
+
+
+def s_flower(p):
+    for turn in (-1.25, 1.25, -0.85, 0.85, -0.42, 0.42, 0.0):
+        x, y = p.x, p.y + 0.85
+        along, across = x * np.sin(turn) + y * np.cos(turn), x * np.cos(turn) - y * np.sin(turn)
+        far = 1.55 - 0.3 * abs(turn)
+        half = 0.30 * np.sin(np.clip(along / far, 0, 1) * 3.1415) ** 0.8
+        inside = half - abs(across)
+        p.add(smooth(-0.02, 0.02, inside) * (along > 0.02) * (along < far) * 0.85, 0, 0.5 + 0.35 * np.clip(along / far, 0, 1))
+        p.add(smooth(-0.02, 0.02, inside) * smooth(0.06, 0.01, inside) * (along > 0.02) * (along < far) * 0.8, 0, 0.1)
+
+
+def s_wave(p):
+    curl = np.hypot(p.x - 0.30, p.y - 0.28)
+    body = np.minimum(p.y + 1.0, -0.9 + 1.75 * smooth(-1.1, 0.35, p.x) - p.y)
+    hollow = 0.46 - np.hypot(p.x - 0.62, p.y - 0.10)
+    p.add(smooth(-0.03, 0.03, np.minimum(body, -hollow)) * (p.x < 0.72) * (0.55 + 0.45 * smooth(0.3, 0.7, 0.5 + 0.5 * np.sin(curl * 34 + p.blot * 4))), 0, 0.5)
+    for i in range(7):
+        turn = -0.9 + i * 0.42
+        x, y = 0.34 + 0.52 * np.sin(turn), 0.34 + 0.50 * np.cos(turn)
+        p.line([(x, y), (x + 0.20, y + 0.05), (x + 0.24, y - 0.14)], [0.07, 0.05, 0.02], (0, 0), 0.95, 0.0)
+    p.line([(-0.62, -0.72), (-0.30, -0.10), (-0.14, 0.42), (0.10, 0.76), (0.42, 0.84), (0.70, 0.70)], [0.01, 0.03, 0.04, 0.045, 0.035, 0.01], (0, 0), 0.05, 0.2)
+    p.cut(smooth(-0.62, -1.0, p.y) * 0.4)
+
+
+def s_star(p):
+    p.line([(0.42, 1.0), (0.05, -0.5)], [0.02, 0.20], (0, 0), 0.6, 0.55, 0.8)
+    p.line([(0.30, 1.0), (0.0, -0.4)], [0.01, 0.07], (0, 0), 0.0, 0.3)
+    for i in range(8):
+        turn = i * 0.7854
+        far = 0.42 if i % 2 == 0 else 0.24
+        p.line([(0, -0.6), (np.sin(turn) * far, -0.6 + np.cos(turn) * far)], [0.13, 0.01], (0, 0), 0.7, 0.0)
+    p.add(smooth(0.16, 0.08, np.hypot(p.x, p.y + 0.6)), 0, 1.0)
+
+
+def s_cloud(p):
+    lumps = ((-0.55, -0.35, 0.36), (0.0, -0.10, 0.50), (0.52, -0.38, 0.38), (-0.30, 0.18, 0.34), (0.32, 0.20, 0.30), (0.0, -0.50, 0.42))
+    gap = np.max([r - np.hypot(p.x - x, (p.y - y) * 1.1) for x, y, r in lumps], 0) + (p.blot - 0.5) * 0.14
+    p.add(smooth(-0.05, 0.10, gap) * (0.75 - 0.35 * smooth(0.1, 0.4, gap)) * smooth(-0.95, -0.55, p.y), 0, 0.75)
+    p.add(smooth(0.05, 0.0, abs(gap - 0.02)) * smooth(-0.35, 0.1, p.y) * (0.4 + 0.6 * p.fine), 0, 0.2)
+    for x, y, r, side in ((-0.42, -0.02, 0.17, 1), (0.36, -0.10, 0.19, -1)):
+        turn = np.linspace(0.3, 5.2, 14)
+        p.line([(x + side * np.cos(t) * r * (1 - t * 0.13), y + np.sin(t) * r * (1 - t * 0.13)) for t in turn], [0.008 + 0.02 * np.sin(t / 5.2 * 3.14) for t in turn], (0, 0), 0.2, 0.2)
+
+
+def s_cup(p):
+    block(p, [(-0.62, 0.45), (-0.40, -0.45), (-0.18, -0.62), (0.18, -0.62), (0.40, -0.45), (0.62, 0.45)], 0.45)
+    p.line([(-0.30, -0.80), (0.30, -0.80)], 0.07, (0, 0), 0.1, 0.1)
+    p.add(smooth(0.03, -0.03, np.hypot(p.x / 0.62, (p.y - 0.45) / 0.16) - 1) * 0.95, 0, 0.9)
+
+
+def s_goose(p):
+    p.line([(0.95, 0.12), (0.62, 0.10), (0.30, -0.02), (-0.30, -0.08), (-0.72, 0.0)], [0.025, 0.05, 0.13, 0.12, 0.02], (0, 0), 0.2, 0.0)
+    p.line([(0.10, 0.02), (-0.10, 0.50), (-0.45, 0.88), (-0.85, 0.95)], [0.13, 0.15, 0.10, 0.02], (0, 0), 0.35, 0.3)
+    p.line([(0.12, -0.02), (0.18, -0.42), (0.0, -0.78), (-0.35, -0.95)], [0.11, 0.12, 0.08, 0.02], (0, 0), 0.5, 0.35)
+
+
+def s_swallow(p):
+    p.line([(0.75, 0.25), (0.35, 0.18), (-0.15, -0.05)], [0.03, 0.11, 0.04], (0, 0), 0.1, 0.0)
+    for end in ((-0.85, 0.05), (-0.62, -0.42)):
+        p.line([(-0.1, -0.03), (-0.45, (end[1] - 0.03) / 2 - 0.02), end], [0.05, 0.03, 0.008], (0, 0), 0.0, 0.1)
+    p.line([(0.30, 0.2), (0.05, 0.62), (-0.55, 0.90)], [0.10, 0.09, 0.01], (0, 0), 0.4, 0.1)
+    p.line([(0.32, 0.12), (0.40, -0.35), (0.15, -0.85)], [0.09, 0.08, 0.01], (0, 0), 0.4, 0.1)
+
+
+def s_drum(p):
+    p.add(smooth(0.03, -0.03, np.maximum(abs(p.x) - 0.72 - 0.10 * np.cos(p.y * 2.2), abs(p.y + 0.15) - 0.45)) * (0.75 + 0.25 * p.fine), 0, 0.5)
+    p.add(smooth(0.03, -0.03, np.hypot(p.x / 0.80, (p.y - 0.32) / 0.28) - 1), 0, 0.95)
+    p.add(smooth(0.05, 0.0, abs(np.hypot(p.x / 0.80, (p.y - 0.32) / 0.28) - 1)), 0, 0.0)
+    for i in range(-3, 4):
+        p.line([(i * 0.22, 0.0 - 0.04 * (9 - i * i) / 9), (i * 0.22, -0.52)], 0.02, (0, 0), 0.0, 0.1)
+
+
+def s_cross(p):
+    p.line([(-0.72, 0.74), (0.75, -0.72)], [0.12, 0.05], (0, 0), 0.5, 0.35)
+    p.line([(0.74, 0.70), (-0.76, -0.74)], [0.13, 0.04], (0, 0), 0.3, 0.35)
+
+
+def s_flame(p):
+    y = (p.y + 1) / 2
+    half = 0.50 * np.sin(np.clip(y, 0, 1) ** 0.6 * 3.1415) ** 0.9 * (1.05 - 0.5 * y)
+    gap = half - abs(p.x - 0.14 * np.sin(y * 7)) + (p.blot - 0.5) * 0.16
+    p.add(smooth(-0.03, 0.05, gap) * 0.9, 0, 0.5)
+    p.add(smooth(0.14, 0.26, gap) * 0.8, 0, 0.85)
+
+
+def s_sword(p):
+    p.line([(0.0, 0.50), (0.0, -0.75), (0.0, -1.0)], [0.075, 0.065, 0.01], (0, 0), 0.75, 0.05)
+    p.line([(0.02, 0.50), (0.02, -0.9)], [0.015, 0.008], (0, 0), 0.0, 0.0)
+    p.line([(-0.24, 0.52), (0.24, 0.52)], 0.055, (0, 0), 0.0, 0.0)
+    p.line([(0.0, 0.52), (0.0, 0.92)], 0.045, (0, 0), 0.45, 0.1)
+
+
+def s_arrow(p):
+    p.line([(0.0, 0.95), (0.0, -0.8)], 0.025, (0, 0), 0.0, 0.0)
+    p.line([(0.0, -0.72), (0.0, -1.0)], [0.10, 0.005], (0, 0), 0.0, 0.0)
+    for side in (-1, 1):
+        for y in (0.45, 0.57, 0.69, 0.81):
+            p.line([(0, y), (side * 0.19, y + 0.17)], [0.04, 0.015], (0, 0), 0.65, 0.2)
+
+
+def s_double(p):
+    shape(p, oval(p, 0.02, 0.76, 0.13, 0.15), 0.04, 0.3)
+    p.line([(0.0, 0.70), (0.0, 0.40)], [0.07, 0.17], (0, 0), 0.35, 0.1)
+    half = 0.16 + 0.10 * smooth(0.55, 0.35, p.y) + 0.20 * smooth(0.1, -0.95, p.y)
+    p.add(smooth(0.05, -0.05, abs(p.x) - half + (p.blot - 0.5) * 0.14) * smooth(0.62, 0.45, p.y) * (p.y > -1.0) * (0.55 + 0.45 * p.blot), 0, 0.35)
+    p.line([(0.18, 0.42), (0.52, 0.20), (0.92, 0.34)], [0.10, 0.07, 0.015], (0, 0), 0.3, 0.1)
+    p.line([(-0.18, 0.42), (-0.46, 0.08), (-0.55, -0.35)], [0.10, 0.10, 0.05], (0, 0), 0.3, 0.3)
+
+
+def s_fan(p):
+    y = p.y + 0.85
+    r, turn = np.hypot(p.x, y), np.arctan2(p.x, y)
+    inside = (abs(turn) < 1.12)
+    folds = 0.55 + 0.45 * smooth(0.3, 0.7, 0.5 + 0.5 * np.sin(turn * 26))
+    p.add(smooth(0.02, -0.02, abs(r - 1.12) - 0.52) * inside * folds * 0.9, 0, 0.6)
+    p.add(smooth(0.05, 0.02, abs(r - 1.62)) * inside, 0, 0.0)
+    for i in range(-4, 5):
+        p.line([(0, -0.85), (np.sin(i * 0.27) * 0.65, -0.85 + np.cos(i * 0.27) * 0.65)], 0.018, (0, 0), 0.0, 0.0)
+
+
+def s_slit(p):
+    p.add(smooth(1.0, 0.35, np.hypot(p.x / 0.62, p.y)) * (0.6 + 0.4 * p.blot) * 0.85, 0, 0.0)
+    p.line([(0.03, 0.95), (0.0, 0.0), (-0.02, -0.97)], [0.008, 0.055, 0.008], (0, 0), 1.0, 0.0)
+
+
+def s_hook(p):
+    p.line([(0.05, 1.0), (0.05, -0.35), (-0.05, -0.75), (-0.42, -0.85), (-0.68, -0.55), (-0.66, -0.2)], [0.045, 0.07, 0.09, 0.09, 0.07, 0.01], (0, 0), 0.15, 0.05)
+    p.line([(-0.66, -0.2), (-0.42, -0.42)], [0.012, 0.045], (0, 0), 0.0, 0.0)
+    ring(p, (0.05, 0.78), 0.15, 0.03, 0.5)
+
+
+def s_butterfly(p):
+    for side in (-1, 1):
+        for x, y, a, b, turn in ((0.46, 0.34, 0.46, 0.30, 0.75), (0.34, -0.36, 0.33, 0.24, -0.75)):
+            shape(p, oval(p, side * x, y, a, b, side * turn), 0.04, 0.72, 0.1)
+    p.line([(0, 0.5), (0, -0.55)], [0.05, 0.03], (0, 0), 0.0, 0.0)
+    for side in (-1, 1):
+        p.line([(0, 0.5), (side * 0.2, 0.9)], [0.02, 0.012], (0, 0), 0.0, 0.0)
+
+
+def s_whirl(p):
+    for i in range(9):
+        y = -0.92 + i * 0.23
+        half = 0.14 + 0.085 * i
+        far = np.hypot((p.x - 0.09 * np.sin(i * 1.9)) / half, (p.y - y) / (0.07 + 0.012 * i))
+        p.add(smooth(0.34, 0.0, abs(far - 1)) * (0.45 + 0.55 * smooth(0.3, 0.6, p.fine * 0.5 + p.blot * 0.5)), 0, 0.5)
+
+
+def s_knife(p):
+    p.line([(0.0, 0.35), (0.06, -0.45), (0.0, -1.0)], [0.10, 0.11, 0.005], (0, 0), 0.8, 0.05)
+    p.line([(0.09, 0.32), (0.13, -0.4), (0.0, -1.0)], [0.02, 0.03, 0.005], (0, 0), 0.0, 0.0)
+    p.line([(0.0, 0.38), (0.0, 0.75)], 0.06, (0, 0), 0.1, 0.1)
+    ring(p, (0.0, 0.86), 0.09, 0.03, 0.2)
+
+
+def s_heart(p):
+    """A thread tied round something, pulled tight."""
+    for i in range(4):
+        turn = i * 0.785 + 0.2
+        p.add(smooth(0.05, 0.0, abs(np.hypot((p.x * np.cos(turn) + p.y * np.sin(turn)) / 0.80, (p.y * np.cos(turn) - p.x * np.sin(turn)) / 0.26) - 1)) * 0.9, 0, 0.6)
+    p.line([(-1.0, -0.1), (1.0, 0.1)], 0.018, (0, 0), 0.4, 0.0)
+
+
+STANDS = [s_column, s_peak, s_ice, s_moon, s_pine, s_gate, s_flag, s_boulder, s_flower, s_wave, s_star, s_cloud, s_cup, s_goose, s_swallow, s_drum, s_cross, s_flame,
+          s_sword, s_arrow, s_double, s_fan, s_slit, s_hook, s_butterfly, s_whirl, s_knife, s_heart]
+
+
 def sheet(name, all, cell, across, down):
     whole = np.zeros((cell * down, cell * across, 3), np.uint8)
     whole[..., 2] = 60
@@ -502,3 +756,4 @@ def sheet(name, all, cell, across, down):
 if __name__ == "__main__":
     sheet("marks.png", MARKS, 192, 6, 5)
     sheet("falls.png", FALLS, 64, 6, 4)
+    sheet("stands.png", STANDS, 160, 6, 5)

@@ -11,7 +11,11 @@
 	"stands": [5.5, 8.5],
 	"weapon": { "model": "Bow", "tip": 0.2 },
 	"brush": { "split": 0.2, "wash": 0.1, "bump": 0, "form": "grow" },
-	"paint": { "falls": "feathers" },
+	"paint": {
+		"falls": "feathers",
+		"creature": "Goose",
+		"second": { "as": "one", "stand": "arrow", "how": "drop", "size": 1.1, "falls": "feathers", "few": 2 }
+	},
 	"sign": {
 		"rule": "far",
 		"name": "远",
@@ -326,7 +330,7 @@
 		},
 		"guiyan.5": {
 			"name": "雁归",
-			"clip": "knife_sky",
+			"clip": "geese_sky",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1420,
@@ -355,7 +359,7 @@
 		},
 		"guiyan.5b": {
 			"name": "雁归",
-			"clip": "knife_sky",
+			"clip": "geese_sky",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1420,
@@ -385,7 +389,7 @@
 		},
 		"guiyan.great": {
 			"name": "万雁回翔",
-			"clip": "knife_sky",
+			"clip": "geese_sky",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1690,
@@ -416,7 +420,7 @@
 		},
 		"guiyan.great2": {
 			"name": "万雁回翔",
-			"clip": "knife_sky",
+			"clip": "geese_sky",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1795,
@@ -483,7 +487,17 @@
 				"english": "One Arrow",
 				"about": "强 seeks the strongest enemy.",
 				"part": "strong",
-				"focus": 0.45
+				"focus": 0.45,
+				"show": {
+					"as": "one",
+					"stand": "arrow",
+					"how": "drop",
+					"size": 2,
+					"line": "line",
+					"mark": "ripple",
+					"wide": 1.6,
+					"life": 1.3
+				}
 			},
 			{
 				"name": "连弩",
@@ -500,14 +514,25 @@
 				"english": "Cold Arrow",
 				"about": "The answer strikes the same enemy again.",
 				"part": "answer",
-				"again": { "count": 1, "share": 0.45 }
+				"again": { "count": 1, "share": 0.45 },
+				"show": { "as": "one", "line": "cut", "falls": "feathers", "few": 5 }
 			},
 			{
 				"name": "贯羽",
 				"english": "Feather after Feather",
 				"about": "Every arrow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.08
+				"same": 0.08,
+				"show": {
+					"as": "one",
+					"falls": "feathers",
+					"few": 8,
+					"grows": true,
+					"stand": "goose",
+					"how": "open",
+					"size": 0.8,
+					"high": 0.8
+				}
 			}
 		],
 		[
@@ -516,14 +541,34 @@
 				"english": "Lead Goose",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "goose",
+					"how": "shut",
+					"size": 2.8,
+					"high": 0.6,
+					"falls": "feathers",
+					"few": 14,
+					"line": "line",
+					"life": 1.4
+				}
 			},
 			{
 				"name": "雁阵",
 				"english": "Skein",
 				"about": "After 绝 arrows go on falling around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 6, "share": 0.45, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 6, "share": 0.45, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "goose",
+					"how": "drift",
+					"size": 1.4,
+					"count": 5,
+					"far": 3,
+					"high": 1.2
+				}
 			}
 		]
 	]

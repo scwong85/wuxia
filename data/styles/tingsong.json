@@ -10,7 +10,23 @@
 	"stance": "fan_idle",
 	"weapon": { "model": "Fan", "tip": 0.42 },
 	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
-	"paint": { "falls": "needles", "trace": "pine" },
+	"paint": {
+		"falls": "needles",
+		"trace": "pine",
+		"second": { "as": "front", "stand": "fan", "how": "open", "size": 1.1, "high": 0.4 },
+		"full": {
+			"as": "round",
+			"stand": "pine",
+			"how": "rise",
+			"size": 3.6,
+			"count": 1,
+			"far": 0.01,
+			"life": 1.7,
+			"falls": "needles",
+			"few": 16,
+			"wide": 2.4
+		}
+	},
 	"sign": {
 		"rule": "fan",
 		"name": "开合",
@@ -558,7 +574,17 @@
 				"about": "强 is stronger and holds its target for a moment.",
 				"part": "strong",
 				"damage": 1.12,
-				"hold": 500
+				"hold": 500,
+				"show": {
+					"as": "one",
+					"stand": "cross",
+					"how": "shut",
+					"size": 0.6,
+					"high": 0.9,
+					"touch": "#2b282d",
+					"mark": "ripple",
+					"wide": 0.7
+				}
 			},
 			{
 				"name": "松风",
@@ -567,7 +593,17 @@
 				"part": "strong",
 				"reach": 1.3,
 				"knock": 1.5,
-				"crowd": 0.15
+				"crowd": 0.15,
+				"show": {
+					"as": "front",
+					"stand": "fan",
+					"how": "open",
+					"size": 2.2,
+					"far": 2.4,
+					"falls": "needles",
+					"few": 14,
+					"wide": 1.6
+				}
 			}
 		],
 		[
@@ -577,14 +613,23 @@
 				"about": "The answer holds its target for longer.",
 				"part": "answer",
 				"damage": 1.15,
-				"hold": 1300
+				"hold": 1300,
+				"show": {
+					"as": "one",
+					"stand": "cross",
+					"how": "shut",
+					"size": 1.8,
+					"high": 0.4,
+					"life": 1.2
+				}
 			},
 			{
 				"name": "扇影",
 				"english": "Shadow of the Fan",
 				"about": "The answer passes on to everybody near.",
 				"part": "answer",
-				"splash": { "radius": 3.2, "share": 0.34 }
+				"splash": { "radius": 3.2, "share": 0.34 },
+				"show": { "as": "near", "stand": "fan", "how": "open", "size": 1.1 }
 			}
 		],
 		[
@@ -593,14 +638,36 @@
 				"english": "Lone Pine",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "pine",
+					"how": "drop",
+					"size": 3.8,
+					"mark": "pine",
+					"wide": 2.2,
+					"falls": "needles",
+					"few": 20,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "松涛",
 				"english": "Roar of the Pines",
 				"about": "After 绝 the wind follows you for three seconds.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.35, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.35, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "pine",
+					"how": "rise",
+					"size": 1.5,
+					"count": 4,
+					"far": 2.8,
+					"falls": "needles",
+					"few": 14,
+					"wide": 2.6
+				}
 			}
 		]
 	]

@@ -10,7 +10,22 @@
 	"stance": "spear_idle",
 	"weapon": { "model": "Spear", "tip": 1.66 },
 	"brush": { "split": 0.5, "wash": 0.2, "bump": 0.2, "form": "comet" },
-	"paint": { "falls": "sparks", "trace": "crater" },
+	"paint": {
+		"falls": "sparks",
+		"trace": "crater",
+		"second": { "as": "one", "stand": "star", "how": "drop", "size": 1 },
+		"full": {
+			"as": "front",
+			"stand": "star",
+			"how": "drop",
+			"size": 2.8,
+			"count": 3,
+			"far": 2.4,
+			"late": true,
+			"mark": "crater",
+			"wide": 2
+		}
+	},
 	"sign": {
 		"rule": "falling",
 		"name": "坠",
@@ -363,7 +378,7 @@
 		},
 		"zhuixing.5": {
 			"name": "七星",
-			"clip": "staff_autumn",
+			"clip": "star_three",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -451,7 +466,7 @@
 		},
 		"zhuixing.5b": {
 			"name": "七星",
-			"clip": "staff_autumn",
+			"clip": "star_three",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -540,7 +555,7 @@
 		},
 		"zhuixing.great": {
 			"name": "天河倒泻",
-			"clip": "staff_autumn",
+			"clip": "star_three",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -629,7 +644,7 @@
 		},
 		"zhuixing.great2": {
 			"name": "天河倒泻",
-			"clip": "staff_autumn",
+			"clip": "star_three",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -754,7 +769,17 @@
 				"english": "Fire from Heaven",
 				"about": "强 leaves a wound that burns on.",
 				"part": "strong",
-				"bleed": 1
+				"bleed": 1,
+				"show": {
+					"as": "one",
+					"stand": "flame",
+					"how": "rise",
+					"size": 1.5,
+					"touch": "#b3261c",
+					"mark": "crater",
+					"wide": 1.3,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "连星",
@@ -762,7 +787,8 @@
 				"about": "Every hit of 强 brings your arts back sooner.",
 				"part": "strong",
 				"ready": 0.7,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": { "as": "one", "stand": "star", "how": "drop", "size": 1.2, "count": 2, "far": 0.8 }
 			}
 		],
 		[
@@ -772,14 +798,31 @@
 				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
 				"part": "basic",
 				"ready": 0.35,
-				"damage": 1.06
+				"damage": 1.06,
+				"show": {
+					"as": "feet",
+					"mark": "ripple",
+					"wide": 1.4,
+					"stand": "star",
+					"how": "open",
+					"size": 0.8,
+					"high": 1.6
+				}
 			},
 			{
 				"name": "望气",
 				"english": "Read the Sky",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2, "share": 0.25 }
+				"splash": { "radius": 2, "share": 0.25 },
+				"show": {
+					"as": "near",
+					"stand": "star",
+					"how": "open",
+					"size": 0.8,
+					"falls": "sparks",
+					"few": 4
+				}
 			}
 		],
 		[
@@ -788,14 +831,33 @@
 				"english": "Lone Star",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "star",
+					"how": "drop",
+					"size": 4,
+					"mark": "crater",
+					"wide": 2.4,
+					"falls": "sparks",
+					"few": 16,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "星雨",
 				"english": "Rain of Stars",
 				"about": "After 绝 stars go on falling around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.28, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.28, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "star",
+					"how": "drop",
+					"size": 1.4,
+					"count": 6,
+					"far": 2.8
+				}
 			}
 		]
 	]

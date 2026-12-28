@@ -10,7 +10,20 @@
 	"stance": "dagger_idle",
 	"weapon": { "model": "Dagger", "tip": 0.4 },
 	"brush": { "split": 0.45, "wash": 0.45, "bump": 0, "echo": 0.2 },
-	"paint": { "trace": "shade" },
+	"paint": {
+		"trace": "shade",
+		"second": { "as": "feet", "stand": "double", "how": "open", "size": 1.4, "touch": "#2b282d" },
+		"full": {
+			"as": "round",
+			"stand": "double",
+			"how": "open",
+			"size": 2,
+			"count": 5,
+			"far": 2.6,
+			"life": 1.1,
+			"touch": "#2b282d"
+		}
+	},
 	"sign": {
 		"rule": "shadow",
 		"name": "影",
@@ -273,7 +286,7 @@
 		},
 		"liuyingbi.5": {
 			"name": "千身",
-			"clip": "dagger_hidden",
+			"clip": "doubles_star",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1500,
@@ -345,7 +358,7 @@
 		},
 		"liuyingbi.5b": {
 			"name": "千身",
-			"clip": "dagger_hidden",
+			"clip": "doubles_star",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1500,
@@ -418,7 +431,7 @@
 		},
 		"liuyingbi.great": {
 			"name": "影满空山",
-			"clip": "dagger_hidden",
+			"clip": "doubles_star",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1770,
@@ -492,7 +505,7 @@
 		},
 		"liuyingbi.great2": {
 			"name": "影满空山",
-			"clip": "dagger_hidden",
+			"clip": "doubles_star",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1875,
@@ -615,14 +628,16 @@
 				"english": "Shadow Stab",
 				"about": "强 strikes the same enemy a second time.",
 				"part": "strong",
-				"again": { "count": 1, "share": 0.45 }
+				"again": { "count": 1, "share": 0.45 },
+				"show": { "as": "one", "stand": "double", "how": "shut", "size": 1.7, "touch": "#2b282d" }
 			},
 			{
 				"name": "群影",
 				"english": "Many Shadows",
 				"about": "强 passes on to those beside the target.",
 				"part": "strong",
-				"splash": { "radius": 2.4, "share": 0.3 }
+				"splash": { "radius": 2.4, "share": 0.3 },
+				"show": { "as": "near", "stand": "double", "how": "open", "size": 1.4, "touch": "#2b282d" }
 			}
 		],
 		[
@@ -632,7 +647,15 @@
 				"about": "The answer holds its target.",
 				"part": "answer",
 				"hold": 900,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "double",
+					"how": "open",
+					"size": 1.8,
+					"falls": "dust",
+					"few": 6
+				}
 			},
 			{
 				"name": "疾影",
@@ -640,7 +663,18 @@
 				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
 				"part": "basic",
 				"ready": 0.22,
-				"damage": 1.06
+				"damage": 1.06,
+				"show": {
+					"as": "feet",
+					"stand": "double",
+					"how": "drift",
+					"size": 1.7,
+					"count": 1,
+					"mark": "shade",
+					"wide": 1.2,
+					"life": 0.6,
+					"touch": "#2b282d"
+				}
 			}
 		],
 		[
@@ -649,14 +683,33 @@
 				"english": "One Shadow",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "double",
+					"how": "shut",
+					"size": 1.9,
+					"count": 5,
+					"far": 1,
+					"touch": "#2b282d",
+					"life": 1.2
+				}
 			},
 			{
 				"name": "残影",
 				"english": "What Remains",
 				"about": "After 绝 shadows go on cutting around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.28, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.28, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "double",
+					"how": "drift",
+					"size": 1.8,
+					"count": 3,
+					"far": 2.3,
+					"touch": "#2b282d"
+				}
 			}
 		]
 	]

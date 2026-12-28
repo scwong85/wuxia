@@ -10,7 +10,22 @@
 	"stance": "staff_idle",
 	"weapon": { "model": "Banner", "tip": 1.5 },
 	"brush": { "split": 0.1, "wash": 0.65, "bump": 0.1, "form": "cloth" },
-	"paint": { "falls": "cloth", "trace": "flags" },
+	"paint": {
+		"falls": "cloth",
+		"trace": "flags",
+		"second": { "as": "front", "stand": "flag", "how": "rise", "size": 1 },
+		"full": {
+			"as": "round",
+			"stand": "flag",
+			"how": "rise",
+			"size": 2.2,
+			"count": 6,
+			"far": 3,
+			"life": 2,
+			"mark": "flags",
+			"wide": 2.6
+		}
+	},
 	"sign": {
 		"rule": "banner",
 		"name": "旗",
@@ -35,9 +50,9 @@
 	"moves": {
 		"liqi.light1": {
 			"name": "展旗",
-			"clip": "hammer_ring",
-			"clipFromMs": 499,
-			"clipSpeed": 1.438,
+			"clip": "banner_swing",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
 			"lengthMs": 609,
 			"hitWindowsMs": [[98, 189]],
 			"dodgeFromMs": 201,
@@ -346,7 +361,7 @@
 		},
 		"liqi.5": {
 			"name": "大旗不倒",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -397,7 +412,7 @@
 		},
 		"liqi.5b": {
 			"name": "大旗不倒",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -449,7 +464,7 @@
 		},
 		"liqi.great": {
 			"name": "山河一旗",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -501,7 +516,7 @@
 		},
 		"liqi.great2": {
 			"name": "山河一旗",
-			"clip": "staff_autumn",
+			"clip": "banner_march",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1820,
@@ -587,14 +602,33 @@
 				"about": "Every hit of 强 brings your arts back sooner.",
 				"part": "strong",
 				"ready": 0.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "feet",
+					"stand": "drum",
+					"how": "open",
+					"size": 1.3,
+					"mark": "ripple",
+					"wide": 2,
+					"high": 0.1
+				}
 			},
 			{
 				"name": "列阵",
 				"english": "In Formation",
 				"about": "强 is stronger among a crowd.",
 				"part": "strong",
-				"crowd": 0.45
+				"crowd": 0.45,
+				"show": {
+					"as": "lane",
+					"stand": "flag",
+					"how": "rise",
+					"size": 1.1,
+					"count": 5,
+					"far": 4.5,
+					"mark": "flags",
+					"wide": 0.8
+				}
 			}
 		],
 		[
@@ -604,7 +638,8 @@
 				"about": "Blows of 攻 break more posture.",
 				"part": "basic",
 				"posture": 1.45,
-				"damage": 1.08
+				"damage": 1.08,
+				"show": { "as": "one", "stand": "flag", "how": "shut", "size": 1.1, "high": 0.8 }
 			},
 			{
 				"name": "长旗",
@@ -612,7 +647,15 @@
 				"about": "Blows of 攻 reach further.",
 				"part": "basic",
 				"reach": 1.25,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": {
+					"as": "front",
+					"stand": "flag",
+					"how": "open",
+					"size": 1.8,
+					"far": 2.2,
+					"high": 0.3
+				}
 			}
 		],
 		[
@@ -621,14 +664,33 @@
 				"english": "Strike the General",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "flag",
+					"how": "drop",
+					"size": 3.4,
+					"mark": "flags",
+					"wide": 2,
+					"falls": "cloth",
+					"few": 12,
+					"life": 1.6
+				}
 			},
 			{
 				"name": "旌旗",
 				"english": "A Field of Flags",
 				"about": "After 绝 the banners go on sweeping around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.26, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.26, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "flag",
+					"how": "rise",
+					"size": 1.7,
+					"count": 5,
+					"far": 2.6
+				}
 			}
 		]
 	]

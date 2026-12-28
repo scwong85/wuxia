@@ -9,7 +9,23 @@
 	"stance": "dagger_idle",
 	"weapon": { "model": "Thorn", "tip": 0.42, "left": true },
 	"brush": { "split": 0.5, "wash": 0.1, "bump": 0, "form": "petal" },
-	"paint": { "falls": "petals", "trace": "flower", "quiet": true },
+	"paint": {
+		"falls": "petals",
+		"trace": "flower",
+		"quiet": true,
+		"second": { "as": "one", "stand": "flower", "how": "open", "size": 0.8, "high": 0.3 },
+		"full": {
+			"as": "feet",
+			"stand": "flower",
+			"how": "open",
+			"size": 3.2,
+			"life": 1.5,
+			"mark": "flower",
+			"wide": 2.6,
+			"falls": "petals",
+			"few": 16
+		}
+	},
 	"sign": {
 		"rule": "beat",
 		"name": "拍",
@@ -414,7 +430,7 @@
 		},
 		"bingdi.5": {
 			"name": "花开两面",
-			"clip": "dagger_hidden",
+			"clip": "flower_open",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1500,
@@ -516,7 +532,7 @@
 		},
 		"bingdi.5b": {
 			"name": "花开两面",
-			"clip": "dagger_hidden",
+			"clip": "flower_open",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1500,
@@ -619,7 +635,7 @@
 		},
 		"bingdi.great": {
 			"name": "万花齐放",
-			"clip": "dagger_hidden",
+			"clip": "flower_open",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1770,
@@ -723,7 +739,7 @@
 		},
 		"bingdi.great2": {
 			"name": "万花齐放",
-			"clip": "dagger_hidden",
+			"clip": "flower_open",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1875,
@@ -872,7 +888,16 @@
 				"english": "Longing",
 				"about": "强 leaves a wound that bleeds.",
 				"part": "strong",
-				"bleed": 0.7
+				"bleed": 0.7,
+				"show": {
+					"as": "one",
+					"line": "thread",
+					"touch": "#b3261c",
+					"stand": "flower",
+					"how": "open",
+					"size": 0.8,
+					"high": 0.6
+				}
 			},
 			{
 				"name": "急管",
@@ -880,7 +905,16 @@
 				"about": "Every hit of 强 brings your arts back sooner.",
 				"part": "strong",
 				"ready": 0.25,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "flower",
+					"how": "open",
+					"size": 0.7,
+					"count": 2,
+					"far": 0.5,
+					"high": 0.4
+				}
 			}
 		],
 		[
@@ -889,14 +923,31 @@
 				"english": "Grown Together",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.07
+				"same": 0.07,
+				"show": {
+					"as": "one",
+					"stand": "flower",
+					"how": "open",
+					"size": 1.1,
+					"grows": true,
+					"mark": "flower",
+					"wide": 0.9
+				}
 			},
 			{
 				"name": "散枝",
 				"english": "Scattered Twigs",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2, "share": 0.25 }
+				"splash": { "radius": 2, "share": 0.25 },
+				"show": {
+					"as": "near",
+					"stand": "butterfly",
+					"how": "open",
+					"size": 0.8,
+					"falls": "petals",
+					"few": 4
+				}
 			}
 		],
 		[
@@ -905,14 +956,33 @@
 				"english": "Single Bloom",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "flower",
+					"how": "shut",
+					"size": 3,
+					"mark": "flower",
+					"wide": 2,
+					"falls": "petals",
+					"few": 16,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "花期",
 				"english": "Season of Flowers",
 				"about": "After 绝 petals go on cutting around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.28, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.28, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "flower",
+					"how": "open",
+					"size": 1.2,
+					"count": 5,
+					"far": 2.4
+				}
 			}
 		]
 	]

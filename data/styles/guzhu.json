@@ -10,7 +10,13 @@
 	"stance": "sabre_idle",
 	"weapon": { "model": "Sabre", "tip": 1.04 },
 	"brush": { "split": 0.65, "wash": 0, "bump": 0.15, "form": "torn", "edge": "#b3261c" },
-	"paint": { "falls": "flecks", "trace": "deep", "touch": "#b3261c" },
+	"paint": {
+		"falls": "flecks",
+		"trace": "deep",
+		"touch": "#b3261c",
+		"second": { "as": "one", "falls": "flecks", "few": 9, "mark": "deep", "wide": 0.7 },
+		"full": { "as": "all", "mark": "deep", "wide": 1.9, "line": "cut", "falls": "flecks", "few": 12 }
+	},
 	"sign": {
 		"rule": "stake",
 		"name": "孤注",
@@ -363,7 +369,7 @@
 		},
 		"guzhu.5": {
 			"name": "沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -396,7 +402,7 @@
 		},
 		"guzhu.5b": {
 			"name": "沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1620,
@@ -430,7 +436,7 @@
 		},
 		"guzhu.great": {
 			"name": "破釜沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2160,
@@ -513,7 +519,7 @@
 		},
 		"guzhu.great2": {
 			"name": "破釜沉舟",
-			"clip": "sabre_river",
+			"clip": "wager_all",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2370,
@@ -661,14 +667,24 @@
 				"english": "Dead Ground",
 				"about": "强 does far more to one enemy alone.",
 				"part": "strong",
-				"alone": 0.5
+				"alone": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "cross",
+					"how": "shut",
+					"size": 1.7,
+					"high": 0.5,
+					"mark": "dark",
+					"wide": 1.2
+				}
 			},
 			{
 				"name": "满盘",
 				"english": "The Whole Table",
 				"about": "强 passes on to those beside the target.",
 				"part": "strong",
-				"splash": { "radius": 2.4, "share": 0.3 }
+				"splash": { "radius": 2.4, "share": 0.3 },
+				"show": { "as": "near", "line": "cut", "falls": "flecks", "few": 6 }
 			}
 		],
 		[
@@ -678,7 +694,8 @@
 				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
 				"part": "basic",
 				"ready": 0.3,
-				"damage": 1.05
+				"damage": 1.05,
+				"show": { "as": "one", "line": "cut" }
 			},
 			{
 				"name": "狠手",
@@ -686,7 +703,8 @@
 				"about": "Blows of 攻 do more to those who are nearly beaten.",
 				"part": "basic",
 				"low": 0.45,
-				"damage": 1.06
+				"damage": 1.06,
+				"show": { "as": "one", "stand": "flame", "how": "rise", "size": 1.2, "grows": true }
 			}
 		],
 		[
@@ -696,14 +714,34 @@
 				"about": "绝 does far more to those who are nearly beaten.",
 				"part": "ultimate",
 				"low": 0.6,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "slit",
+					"how": "shut",
+					"size": 3,
+					"mark": "deep",
+					"wide": 2.4,
+					"falls": "flecks",
+					"few": 18,
+					"life": 1.5
+				}
 			},
 			{
 				"name": "余生",
 				"english": "The Rest of a Life",
 				"about": "After 绝 the blade keeps swinging around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "flame",
+					"how": "drift",
+					"size": 0.8,
+					"count": 6,
+					"far": 2.2,
+					"high": 0.2
+				}
 			}
 		]
 	]

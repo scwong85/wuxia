@@ -10,7 +10,20 @@
 	"stance": "sword_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.6, "wash": 0.45, "bump": 0 },
-	"paint": { "trace": "slit" },
+	"paint": {
+		"trace": "slit",
+		"second": { "as": "front", "stand": "sword", "how": "drop", "size": 1, "far": 1.6 },
+		"full": {
+			"as": "lane",
+			"stand": "sword",
+			"how": "drop",
+			"size": 1.9,
+			"count": 5,
+			"far": 6.5,
+			"mark": "slit",
+			"wide": 0.8
+		}
+	},
 	"sign": {
 		"rule": "unhanded",
 		"name": "离手",
@@ -95,7 +108,7 @@
 		},
 		"lishou.1": {
 			"name": "脱手",
-			"clip": "knife_throw",
+			"clip": "unhand_throw",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 460,
@@ -448,7 +461,7 @@
 		},
 		"lishou.5": {
 			"name": "十步",
-			"clip": "lamp_night",
+			"clip": "unhand_return",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1900,
@@ -492,7 +505,7 @@
 		},
 		"lishou.5b": {
 			"name": "十步",
-			"clip": "lamp_night",
+			"clip": "unhand_return",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 1900,
@@ -537,7 +550,7 @@
 		},
 		"lishou.great": {
 			"name": "千里不留",
-			"clip": "lamp_night",
+			"clip": "unhand_return",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2440,
@@ -627,7 +640,7 @@
 		},
 		"lishou.great2": {
 			"name": "千里不留",
-			"clip": "lamp_night",
+			"clip": "unhand_return",
 			"clipFromMs": 0,
 			"clipSpeed": 1,
 			"lengthMs": 2650,
@@ -786,14 +799,35 @@
 				"part": "strong",
 				"moves": ["1", "recall"],
 				"hold": 700,
-				"damage": 1.1
+				"damage": 1.1,
+				"show": {
+					"as": "one",
+					"stand": "sword",
+					"how": "drop",
+					"size": 1.8,
+					"mark": "slit",
+					"wide": 1,
+					"line": "thread",
+					"life": 1.4
+				}
 			},
 			{
 				"name": "留锋",
 				"english": "Edge Left Behind",
 				"about": "强 leaves a wound that bleeds.",
 				"part": "strong",
-				"bleed": 0.9
+				"bleed": 0.9,
+				"show": {
+					"as": "one",
+					"stand": "sword",
+					"how": "drop",
+					"size": 1.5,
+					"touch": "#b3261c",
+					"mark": "slit",
+					"wide": 1,
+					"falls": "flecks",
+					"few": 6
+				}
 			}
 		],
 		[
@@ -802,14 +836,29 @@
 				"english": "Both Hands",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.08
+				"same": 0.08,
+				"show": {
+					"as": "one",
+					"stand": "cross",
+					"how": "open",
+					"size": 1,
+					"high": 0.7,
+					"line": "thread"
+				}
 			},
 			{
 				"name": "空山",
 				"english": "Empty Mountain",
 				"about": "Blows of 攻 pass on to those beside the target.",
 				"part": "basic",
-				"splash": { "radius": 2, "share": 0.25 }
+				"splash": { "radius": 2, "share": 0.25 },
+				"show": {
+					"as": "near",
+					"mark": "ripple",
+					"wide": 1.1,
+					"line": "thread",
+					"touch": "#f4efe2"
+				}
 			}
 		],
 		[
@@ -818,14 +867,33 @@
 				"english": "Gone for Good",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "sword",
+					"how": "drop",
+					"size": 3.4,
+					"mark": "slit",
+					"wide": 2,
+					"line": "line",
+					"life": 1.4
+				}
 			},
 			{
 				"name": "百回",
 				"english": "A Hundred Returns",
 				"about": "After 绝 the sword circles you for three seconds.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.3, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "sword",
+					"how": "drift",
+					"size": 1.7,
+					"count": 3,
+					"far": 2.6,
+					"high": 0.3
+				}
 			}
 		]
 	]

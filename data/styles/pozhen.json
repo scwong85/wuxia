@@ -9,7 +9,21 @@
 	"stance": "spear_idle",
 	"weapon": { "model": "Spear", "tip": 1.66 },
 	"brush": { "split": 0.35, "wash": 0, "bump": 0 },
-	"paint": { "falls": "dust", "trace": "dust" },
+	"paint": {
+		"falls": "dust",
+		"trace": "dust",
+		"second": { "as": "one", "line": "line", "falls": "dust", "few": 4 },
+		"full": {
+			"as": "lane",
+			"stand": "arrow",
+			"how": "drop",
+			"size": 1.8,
+			"count": 6,
+			"far": 8,
+			"mark": "dust",
+			"wide": 1
+		}
+	},
 	"sign": {
 		"rule": "row",
 		"name": "阵",
@@ -695,14 +709,16 @@
 				"about": "强 is stronger, most of all against a lone enemy.",
 				"part": "strong",
 				"damage": 1.1,
-				"alone": 0.2
+				"alone": 0.2,
+				"show": { "as": "one", "line": "cut", "mark": "dust", "wide": 1.5 }
 			},
 			{
 				"name": "横扫",
 				"english": "Broad Sweep",
 				"about": "强 passes on to those beside the target.",
 				"part": "strong",
-				"splash": { "radius": 2.5, "share": 0.28 }
+				"splash": { "radius": 2.5, "share": 0.28 },
+				"show": { "as": "near", "line": "line", "falls": "dust", "few": 4 }
 			}
 		],
 		[
@@ -711,7 +727,15 @@
 				"english": "Name the General",
 				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
 				"part": "basic",
-				"same": 0.09
+				"same": 0.09,
+				"show": {
+					"as": "one",
+					"stand": "cross",
+					"how": "open",
+					"size": 0.8,
+					"high": 0.7,
+					"grows": true
+				}
 			},
 			{
 				"name": "拒马",
@@ -730,14 +754,36 @@
 				"english": "Take the King",
 				"about": "绝 seeks the strongest enemy.",
 				"part": "ultimate",
-				"focus": 0.5
+				"focus": 0.5,
+				"show": {
+					"as": "one",
+					"stand": "arrow",
+					"how": "drop",
+					"size": 3.4,
+					"line": "line",
+					"mark": "dust",
+					"wide": 2.2,
+					"falls": "dust",
+					"few": 12,
+					"life": 1.4
+				}
 			},
 			{
 				"name": "鼓阵",
 				"english": "War Drums",
 				"about": "After 绝 the drums go on around you.",
 				"part": "ultimate",
-				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true }
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true },
+				"show": {
+					"as": "round",
+					"stand": "drum",
+					"how": "open",
+					"size": 1,
+					"count": 4,
+					"far": 2.6,
+					"mark": "dust",
+					"wide": 2.8
+				}
 			}
 		]
 	]
