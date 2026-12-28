@@ -5,6 +5,7 @@ extends GutTest
 
 
 func look(tier: int, wandering: bool) -> void:
+	seed(19)  # the same 会心 in every run
 	var ground: ProvingGround = add_child_autofree(ProvingGround.new())
 	var inners: PackedStringArray = [""]
 	inners.append_array(PackedStringArray(StyleData.inners().keys().filter(func(id: String) -> bool: return HeroRecord.wanders(id) == wandering)))
