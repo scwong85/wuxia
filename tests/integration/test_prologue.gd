@@ -268,3 +268,15 @@ func test_a_chorus_gets_up_until_its_singer_is_down() -> void:
 	assert_false(band.up(), "and now they all wake")
 	_run(6.0)
 	assert_false(voice.alive())
+
+
+func test_every_lesson_names_a_button_on_every_device() -> void:
+	var touch: bool = Settings.on_touch
+	var pad: bool = Settings.on_pad
+	for device: String in ["keys", "pad", "touch"]:
+		Settings.on_touch = device == "touch"
+		Settings.on_pad = device == "pad"
+		for what: String in ["move", "talk", "light", "strong", "ultimate", "dodge", "swap", "leap", "remedy"]:
+			assert_ne(Journey._what_to_press(what), "", "%s with %s" % [what, device])
+	Settings.on_touch = touch
+	Settings.on_pad = pad
