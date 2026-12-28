@@ -58,7 +58,7 @@ try {
 		await press('Go on');
 		await browser.close(); console.log('PASS'); process.exit(0);
 	}
-	await press('Skip the prologue and choose a school');
+	await press('Skip the prologue and choose a sect');
 	await press('Join');
 	await page.waitForTimeout(1500); await picture('way');
 	await press('Close');
