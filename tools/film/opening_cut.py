@@ -62,10 +62,10 @@ def armies(which, show, near=1.0):
 
 
 field = [layer("a_far", [800, 280, 0.95], depth=0.3, alpha=[[0, 0.6]]), layer("c_mist", [800, 470, 2.0], depth=0.5)]
-shot(15.2, 25.4, [[15.2, 0, -10, 1.0], [21.2, 0, 60, 1.26], [21.75, 0, 60, 1.27], [25.4, 0, 5, 1.03]], field + [
-    layer("c_sit", [800, 598, 0.36], alpha=[[16.3, 0], [18.3, 1]]),
-    layer("d_ring", [[21.3, 800, 610, 0.1], [22.7, 800, 600, 2.6]], show=[21.3, 22.7], alpha=[[21.3, 0.8], [22.7, 0]]),
-] + armies(0, [0, 21.75]) + armies(1, [21.75, 21.89]) + armies(2, [21.89, 99]) + [layer("c_mist", [[15, 640, 850, 2.2], [26, 960, 850, 2.2]], even=True, depth=1.3)], paper=0.9)
+shot(15.2, 25.4, [[15.2, 0, -10, 1.0], [20.9, 0, 60, 1.26], [21.43, 0, 60, 1.27], [25.4, 0, 5, 1.03]], field + [
+    layer("c_sit", [800, 598, 0.36], alpha=[[16.29, 0], [18.3, 1]]),
+    layer("d_ring", [[21.0, 800, 610, 0.1], [22.4, 800, 600, 2.6]], show=[21.0, 22.4], alpha=[[21.0, 0.8], [22.4, 0]]),
+] + armies(0, [0, 21.43]) + armies(1, [21.43, 21.57]) + armies(2, [21.57, 99]) + [layer("c_mist", [[15, 640, 850, 2.2], [26, 960, 850, 2.2]], even=True, depth=1.3)], paper=0.9)
 say(16.0, 19.7, "Then one day somebody in a white mask walked out between two armies and sat down.")
 say(20.0, 22.1, "It only took one sentence.")
 say(22.7, 24.9, "And everybody agreed.")
@@ -105,11 +105,11 @@ shot(38.2, 44.7, [[38.2, 0, 40, 1.0], [44.7, 0, -30, 1.16]], [
 say(38.8, 41.6, "Last autumn five people sat down and left a sixth place empty.", light=True)
 say(42.2, 44.3, "Somebody took it.", light=True)
 
-# 7. The dream. The turn, each step nearer and the black fall on beats of the music, see opening_music.py
-TURN, BLACK, END = 48.05, 51.19, 53.0
+# 7. The dream. The turn, each step nearer and the black fall on beats of the music, see art/make_battle_music.py: 28 bars and 30 bars at 140 beats a minute
+TURN, BLACK, END = 48.0, 51.43, 53.0
 turns = [0, TURN, TURN + 0.09, TURN + 0.18, TURN + 0.27, 99]
 nearer = [[TURN + 0.27, 1.14], [TURN + 0.45, 1.24]]
-for at, zoom in ((48.96, 1.34), (49.63, 1.48), (50.30, 1.66), (50.54, 1.84)):
+for at, zoom in ((48.86, 1.34), (49.71, 1.48), (50.14, 1.66), (50.57, 1.84)):
     nearer += [[at, nearer[-1][1] + 0.02], [at + 0.07, zoom]]
 nearer.append([BLACK, 2.0])
 shot(44.3, BLACK + 0.02, [[44.3, 0, 0, 1.0], [TURN, 0, -8, 1.09]] + [[t, 0, round(-10 - 40 * (z - 1.14), 1), z] for t, z in nearer], [

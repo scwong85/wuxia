@@ -4,8 +4,8 @@ extends Node
 ## They are read when they are first needed, and the player can turn them off apart from the sounds of a fight.
 
 const TRACKS: PackedStringArray = ["calm", "road", "fight", "boss"]
-## Which file belongs to a name. Placeholders given by the author: one piece for every place and one for every fight, until the final music is chosen.
-const PIECES: Dictionary[String, String] = {"calm": "valley", "road": "valley", "fight": "battle", "boss": "battle"}
+## Which file belongs to a name. All of them stand in until the final music is made (art/make_battle_music.py).
+const PIECES: Dictionary[String, String] = {"calm": "village", "road": "road", "fight": "battle", "boss": "battle"}
 const AIRS: PackedStringArray = ["water", "birds", "wind", "bamboo"]
 const FADE: float = 1.6  ## seconds
 const LEVELS: Dictionary[String, float] = {"music": -9.0, "air": -15.0}  ## decibels at the usual setting

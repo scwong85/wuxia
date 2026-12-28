@@ -343,6 +343,7 @@
 					"gives": ["flag:calm", "xp:60"]
 				}
 			],
+			"battle_while": ["flag:chorus", "!flag:calm"],
 			"music": "calm",
 			"air": "wind"
 		}

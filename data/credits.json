@@ -28,9 +28,15 @@
 		},
 		{
 			"what": "Music: placeholders until the final music is made",
-			"by": "Supplied by the author of this game",
-			"licence": "Not recorded; to be settled or replaced before a release",
-			"files": ["assets/music/battle.ogg", "assets/music/valley.ogg", "assets/music/opening.ogg"]
+			"by": "neolein (guzheng: Karst mountains, Ghuzheng Fantasie), Hybridkin and Chen (erhu), harrisonlace (war drums), freesound.org",
+			"licence": "CC0 1.0 (public domain); arranged by art/make_battle_music.py",
+			"files": [
+				"assets/music/battle.ogg",
+				"assets/music/village.ogg",
+				"assets/music/road.ogg",
+				"assets/music/opening.ogg"
+			],
+			"kept": "art/source/music/SOURCES.txt"
 		},
 		{
 			"what": "Font: cut down and renamed from LXGW WenKai",

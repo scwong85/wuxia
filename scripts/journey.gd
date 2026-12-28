@@ -1623,6 +1623,12 @@ func map_points() -> Array[Dictionary]:
 	return made
 
 
+## Here one fight follows another, and the music of battle does not stop between them.
+func embattled() -> bool:
+	var while_so: Array = World.area(area()).get("battle_while", [])
+	return record != null and not while_so.is_empty() and Story.all_hold(while_so, record)
+
+
 func mood() -> PackedStringArray:
 	if film != null and film.visible:
 		return ["", ""]
@@ -1630,7 +1636,7 @@ func mood() -> PackedStringArray:
 	var track: String = here.get("music", "road")
 	if foes.any(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting and foe.rank() == "boss"):
 		track = "boss"
-	elif in_fight() or in_run() and tide > 0 and tide < CLEARED and room()["kind"] in ["horde", "elite"]:
+	elif in_fight() or not in_run() and embattled() or in_run() and tide > 0 and tide < CLEARED and room()["kind"] in ["horde", "elite"]:
 		track = "fight"
 	return [track, here.get("air", "wind")]
 
