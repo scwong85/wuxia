@@ -63,7 +63,7 @@ func _process(_delta: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_EXIT_TREE]:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_EXIT_TREE]:
 		let_go()
 
 
@@ -73,8 +73,13 @@ func let_go() -> void:
 		_stage.hero.leap_goal = Vector3.INF
 	_fingers.clear()
 	Settings.touch_stick = Vector2.ZERO
-	Settings.touch_leap = false
-	Settings.touch_light = false
+	_tell()
+
+
+## What is held follows from the fingers alone, so nothing stays down without one.
+func _tell() -> void:
+	Settings.touch_leap = _fingers.values().has("leap")
+	Settings.touch_light = _fingers.values().has("light")
 
 
 func _input(event: InputEvent) -> void:
@@ -93,6 +98,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _down(finger: int, at: Vector2) -> bool:
+	if _fingers.has(finger):
+		_up(finger)  # nobody told us that it was lifted
 	var id: String = _pad_at(at)
 	if id == "near":
 		(_near["call"] as Callable).call()
@@ -102,10 +109,8 @@ func _down(finger: int, at: Vector2) -> bool:
 		if id == "leap":
 			_from = at
 			Settings.touch_leap_way = Vector2.ZERO
-			Settings.touch_leap = true
-		else:
-			if id == "light":
-				Settings.touch_light = true
+		_tell()
+		if id != "leap":
 			_stage.act(id)
 		return true
 	# The stick starts wherever the thumb lands on its side.
@@ -129,14 +134,10 @@ func _move(finger: int, at: Vector2) -> void:
 
 
 func _up(finger: int) -> void:
-	match _fingers[finger]:
-		"stick":
-			Settings.touch_stick = Vector2.ZERO
-		"leap":
-			Settings.touch_leap = false
-		"light":
-			Settings.touch_light = false
+	if _fingers[finger] == "stick":
+		Settings.touch_stick = Vector2.ZERO
 	_fingers.erase(finger)
+	_tell()
 
 
 func _reach() -> float:

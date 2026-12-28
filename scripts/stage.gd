@@ -8,6 +8,8 @@ extends Node3D
 ## style1=caiyun and style2=... choose the build. For tests: relay=<address>, lag=100 and loss=5 (ms and percent), direct=0.
 
 const HOLD: float = 0.25  ## seconds after which a press of the attack counts as held
+const STEP: float = 0.1  ## seconds that the fight goes on at once, at most
+const HITCH: float = 0.25  ## a frame that took longer than this holds the fight up, so nobody is struck during a long stop
 
 var hero: Fighter
 var foes: Array[Foe] = []
@@ -499,7 +501,17 @@ func _process(delta: float) -> void:
 	music.want(fits[0], fits[1])
 	if rests():
 		return
-	delta = minf(delta, 0.1)
+	# A slow phone draws fewer frames, but its fight goes on at full speed: a long frame passes in several steps.
+	delta = minf(delta, HITCH)
+	var steps: int = maxi(ceili(delta / STEP - 0.001), 1)
+	for i: int in steps:
+		_go_on(delta / steps)
+	_show(delta)
+	_report(delta)
+
+
+## One step of the fight.
+func _go_on(delta: float) -> void:
 	now += delta
 	if auto_play:
 		bot.play(delta)
@@ -520,9 +532,14 @@ func _process(delta: float) -> void:
 		things().tick(delta, everyone)
 	_keep_apart()
 	shared.tick(delta)
-	var places: PackedVector3Array = []
 	for who: Fighter in everyone:
 		who.tick_strokes(now)
+
+
+## What is seen of it, once for every frame.
+func _show(delta: float) -> void:
+	var places: PackedVector3Array = []
+	for who: Fighter in everyone:
 		if who.visible:
 			var below: float = who.position.y
 			if who.leap != null or who.climbing:
@@ -534,7 +551,6 @@ func _process(delta: float) -> void:
 	impact.tick(now)
 	camera.follow(hero.position, delta)
 	Ink.look_at(hero.position)
-	_report(delta)
 
 
 ## Two feats of a hero change what the enemies do, in every game: an image draws them, and slow time holds them.

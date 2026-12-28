@@ -99,3 +99,83 @@ func test_the_panel_of_styles_can_always_be_closed() -> void:
 		way.call()
 		assert_false(arena.practice.visible)
 		assert_false(arena.hud.busy(), "and no menu is left open")
+
+
+# --- Fingers as a phone sends them: through the whole of the game, with the click that the engine makes of the first one
+
+func _real(index: int, at: Vector2, down: bool, cancelled: bool = false) -> void:
+	var event: InputEventScreenTouch = InputEventScreenTouch.new()
+	event.index = index
+	event.position = arena.get_viewport().get_screen_transform() * at
+	event.pressed = down
+	event.canceled = cancelled
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+## How many blows begin in this time.
+func _blows(seconds: float) -> int:
+	var seen: Array[int] = [0]
+	var count: Callable = func(who: Fighter, _move: Dictionary) -> void: seen[0] += int(who == arena.hero)
+	Events.began_form.connect(count)
+	await wait_process_frames(roundi(seconds * 60.0))
+	Events.began_form.disconnect(count)
+	return seen[0]
+
+
+func test_one_tap_while_running_is_one_blow() -> void:
+	_real(0, touch.home, true)
+	_real(1, touch.pads["light"]["at"], true)
+	await wait_process_frames(4)
+	_real(1, touch.pads["light"]["at"], false)
+	assert_false(Settings.light_held(), "the thumb on the stick is no attack")
+	await wait_process_frames(30)
+	assert_eq(await _blows(2.0), 0, "nobody presses the attack")
+	_real(0, touch.home, false)
+
+
+func test_holding_goes_on_until_the_finger_is_gone() -> void:
+	for way: String in ["lifted", "cancelled", "focus"]:
+		_real(0, touch.home, true)
+		_real(1, touch.pads["light"]["at"], true)
+		assert_gt(await _blows(2.0), 2, way)
+		match way:
+			"lifted":
+				_real(1, touch.pads["light"]["at"], false)
+			"cancelled":
+				_real(1, touch.pads["light"]["at"], false, true)
+			"focus":
+				get_window().propagate_notification(NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+		assert_false(Settings.light_held(), way)
+		await wait_process_frames(30)
+		assert_eq(await _blows(1.0), 0, way)
+		_real(1, touch.pads["light"]["at"], false)
+		_real(0, touch.home, false)
+
+
+func test_a_finger_whose_end_was_never_told_holds_nothing_for_ever() -> void:
+	_real(1, touch.pads["light"]["at"], true)
+	assert_true(Settings.light_held())
+	_real(1, touch.pads["dodge"]["at"], true)  # the same number again: it must have been lifted
+	assert_false(Settings.light_held())
+	_real(1, touch.pads["dodge"]["at"], false)
+
+
+func test_the_second_of_two_fingers_still_holds_the_attack() -> void:
+	_real(1, touch.pads["light"]["at"], true)
+	_real(2, touch.pads["light"]["at"], true)
+	_real(1, touch.pads["light"]["at"], false)
+	assert_true(Settings.light_held())
+	_real(2, touch.pads["light"]["at"], false)
+	assert_false(Settings.light_held())
+
+
+func test_a_mouse_button_still_holds_the_attack() -> void:
+	Settings._use(false, false)
+	for down: bool in [true, false]:
+		var click: InputEventMouseButton = InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = down
+		Input.parse_input_event(click)
+		Input.flush_buffered_events()
+		assert_eq(Settings.light_held(), down)
