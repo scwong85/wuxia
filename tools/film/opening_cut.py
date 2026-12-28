@@ -74,11 +74,11 @@ say(22.7, 24.9, "And everybody agreed.")
 shot(25.0, 31.7, [[25.0, -50, 0, 1.02], [31.7, 50, 4, 1.10]], [
     layer("a_far", [800, 270], depth=0.3, alpha=[[0, 0.8]], reveal=[25.1, 26.3, "right"]),
     layer("a_sun", [600, 205, 0.6], depth=0.25, reveal=[25.3, 26.3, "spread"]),
-    layer("e_far", [[25.0, 1290, 150, 0.6], [31.7, 1440, 110, 0.55]], even=True, depth=0.4, frames=8, fps=9),
-    layer("e_birds", [[25.0, 60, 190, 0.8], [28.4, 330, 130, 0.78], [31.7, 640, 92, 0.72]], even=True, depth=0.5, frames=8, fps=10),
+    layer("e_far", [[25.0, 1290, 150, 0.6], [31.7, 1440, 110, 0.55]], even=True, depth=0.4, frames=8, fps=9, alpha=[[25.6, 0], [26.4, 1]]),
+    layer("e_birds", [[25.0, 60, 190, 0.8], [28.4, 330, 130, 0.78], [31.7, 640, 92, 0.72]], even=True, depth=0.5, frames=8, fps=10, alpha=[[25.5, 0], [26.3, 1]]),
     layer("e_smoke", [190, 150, 0.62], depth=0.9, sway=[0.05, "bottom"], alpha=[[26.0, 0], [27.2, 0.75]]),
     layer("e_village", [800, 510, 0.86], reveal=[25.2, 26.5, "right"]),
-    layer("a_water", [800, 800], depth=1.1),
+    layer("a_water", [800, 800], depth=1.1, alpha=[[25.4, 0], [26.1, 1]]),
     layer("e_boat", [[25.0, 1390, 694, 0.4], [31.7, 1345, 694, 0.4]], even=True, depth=1.05, alpha=[[25.9, 0], [26.7, 0.9]]),
     layer("a_boat", [[25.0, 215, 700, 0.6], [31.7, 400, 704, 0.61]], even=True, depth=1.25, alpha=[[25.6, 0], [26.4, 1]]),
 ], paper=0.7)
