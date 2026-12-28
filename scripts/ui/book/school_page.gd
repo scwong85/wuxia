@@ -27,7 +27,9 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 	var home: bool = not _book.game.in_run()
 	if not hero.is_member(id):
 		Screen.words(card, "%s   ·   %s" % [Screen.art_name(school["inner"]), "   ·   ".join(PackedStringArray(school["styles"].map(Screen.art_name)))], 17, 0.75)
-		if hero.school() != "":
+		if hero.opening():
+			Screen.words(card, "You meet the masters at the Spring Trial.", 18, 0.85)
+		elif hero.school() != "":
 			Screen.words(card, "One master in a life. What this school knows can still find you on the road.", 18, 0.85)
 		else:
 			Screen.button(card, Words.say("拜师: join %s") % school["name"], _ask_to_join.bind(id), home)

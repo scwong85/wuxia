@@ -153,6 +153,197 @@
 			],
 			"music": "road",
 			"air": "bamboo"
+		},
+		"yard": {
+			"name": "老磨坊",
+			"english": "The Old Mill",
+			"place": "old_mill",
+			"map": [0.18, 0.62],
+			"opening": true,
+			"exits": [
+				{
+					"to": "fair",
+					"at": [15.4, 1.5],
+					"needs": ["flag:ready"],
+					"closed": "Your aunt is not done with you yet."
+				}
+			],
+			"bands": [
+				{
+					"at": [3.5, 2.5],
+					"foes": { "shu": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:spar", "!flag:won_shu"],
+					"until": ["flag:answered"],
+					"gives": ["flag:won_shu", "xp:40"]
+				}
+			],
+			"music": "calm",
+			"air": "birds"
+		},
+		"fair": {
+			"name": "溪边村 · 春试",
+			"english": "Creekside, Spring Trial",
+			"place": "creekside_fair",
+			"map": [0.42, 0.55],
+			"opening": true,
+			"exits": [
+				{ "to": "yard", "at": [-25.6, 6] },
+				{
+					"to": "creek",
+					"at": [-5.4, -14.4],
+					"needs": ["flag:errand"],
+					"closed": "The path up the creek. There is nothing to do there today."
+				},
+				{
+					"to": "ring",
+					"at": [25.4, 1],
+					"needs": ["flag:trial"],
+					"closed": "The trial ground. First give your name to the village elder."
+				}
+			],
+			"music": "calm",
+			"air": "water"
+		},
+		"creek": {
+			"name": "溪上竹海",
+			"english": "Up the Creek",
+			"place": "up_the_creek",
+			"map": [0.4, 0.2],
+			"opening": true,
+			"exits": [{ "to": "fair", "at": [-1, 11.4] }],
+			"bands": [
+				{
+					"at": [-9, -3],
+					"foes": { "wolf": 3 },
+					"roam": 3,
+					"if": ["task:spring"],
+					"gives": ["xp:15"]
+				},
+				{
+					"at": [13.4, 2.8],
+					"foes": { "boar": 2 },
+					"roam": 2.5,
+					"if": ["task:spring"],
+					"gives": ["xp:15"]
+				}
+			],
+			"finds": [
+				{
+					"thing": "white_cloth",
+					"at": [-12.5, -6],
+					"prop": "Crate",
+					"if": ["flag:errand"]
+				},
+				{
+					"thing": "white_cloth",
+					"at": [4.2, -7.6],
+					"prop": "Crate",
+					"if": ["flag:errand"]
+				},
+				{ "stuff": "salve", "at": [15.4, -0.4], "prop": "Jar" }
+			],
+			"music": "calm",
+			"air": "bamboo"
+		},
+		"ring": {
+			"name": "试武场",
+			"english": "The Trial Ground",
+			"place": "trial_ground",
+			"map": [0.72, 0.45],
+			"opening": true,
+			"exits": [{ "to": "fair", "at": [-14.4, 1] }],
+			"bands": [
+				{
+					"at": [0, -0.5],
+					"foes": { "pupil_qingyan": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:bout_qingyan", "!flag:won_qingyan"],
+					"gives": ["item:tally", "flag:won_qingyan", "xp:15"]
+				},
+				{
+					"at": [0, -0.5],
+					"foes": { "pupil_wudeng": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:bout_wudeng", "!flag:won_wudeng"],
+					"gives": ["item:tally", "flag:won_wudeng", "xp:15"]
+				},
+				{
+					"at": [0, -0.5],
+					"foes": { "pupil_beishuo": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:bout_beishuo", "!flag:won_beishuo"],
+					"gives": ["item:tally", "flag:won_beishuo", "xp:15"]
+				},
+				{
+					"at": [0, -0.5],
+					"foes": { "pupil_hanting": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:bout_hanting", "!flag:won_hanting"],
+					"gives": ["item:tally", "flag:won_hanting", "xp:15"]
+				},
+				{
+					"at": [0, -0.5],
+					"foes": { "pupil_zhenyue": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:bout_zhenyue", "!flag:won_zhenyue"],
+					"gives": ["item:tally", "flag:won_zhenyue", "xp:15"]
+				},
+				{
+					"at": [0, -0.5],
+					"foes": { "shu_rival": 1 },
+					"roam": 1,
+					"sight": 40,
+					"if": ["task:spring", "flag:last_bout", "!flag:won_last"],
+					"gives": ["flag:won_last", "xp:30"]
+				}
+			],
+			"music": "road",
+			"air": "wind"
+		},
+		"dusk": {
+			"name": "溪边村 · 黄昏",
+			"english": "Creekside, Dusk",
+			"place": "creekside_fair",
+			"map": [0.5, 0.8],
+			"opening": true,
+			"exits": [],
+			"light": "#d9b39c",
+			"bands": [
+				{
+					"at": [13, 2.5],
+					"foes": { "voice": 5 },
+					"roam": 3,
+					"sight": 40,
+					"if": ["task:spring", "flag:chorus", "!flag:held"],
+					"gives": ["flag:held"]
+				},
+				{
+					"at": [10, 6],
+					"foes": { "voice": 4, "singer": 1 },
+					"roam": 3,
+					"sight": 40,
+					"if": ["task:spring", "flag:second", "!flag:silent"],
+					"gives": ["flag:silent"]
+				},
+				{
+					"at": [15, -2.5],
+					"foes": { "shu_leads": 1, "voice": 3 },
+					"roam": 2,
+					"sight": 40,
+					"wakes": 16,
+					"if": ["task:spring", "flag:third", "!flag:calm"],
+					"gives": ["flag:calm", "xp:60"]
+				}
+			],
+			"music": "calm",
+			"air": "wind"
 		}
 	},
 	"people": {
@@ -427,6 +618,668 @@
 					]
 				}
 			]
+		},
+		"aunt": {
+			"name": "茶娘",
+			"english": "Tea Aunt",
+			"body": "Lady",
+			"area": "yard",
+			"at": [-3.6, -0.6],
+			"turn": 20,
+			"here": ["task:spring"],
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [10.2, 5.6], "turn": 150 },
+				{
+					"if": ["flag:chorus"],
+					"area": "dusk",
+					"at": [5.6, 11.6],
+					"turn": 0,
+					"away": true
+				},
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [10.4, 2.2], "turn": 170 },
+				{ "if": ["flag:ready", "seen:creek"], "area": "fair", "at": [6.4, 8.6], "turn": 60 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "Nothing that anybody says tonight has to be answered tonight."
+				},
+				{ "if": ["flag:dusk"], "text": "Sit. It begins when the light goes." },
+				{
+					"if": ["flag:ready"],
+					"text": "Show them the broom. Then show them that you can do without it."
+				},
+				{
+					"if": ["task:spring=9"],
+					"text": "You are bleeding, and you did not notice. Take this salve, and take the book as well. Whoever writes down what they have learned gets more out of it.\nYour mother wrote in it. She used to hum while she did.",
+					"answers": [
+						{
+							"text": "What did she hum?",
+							"then": ["lean:ask", "stuff:salve:3", "heard:aunt"],
+							"reply": "Something slow. I forget how it went on.\n…No. I never knew how it went on."
+						},
+						{
+							"text": "I still know the tune.",
+							"then": ["lean:decide", "stuff:salve:3", "heard:aunt"],
+							"reply": "Do you? Then hum it to me some day. I would like to hear it."
+						}
+					]
+				},
+				{
+					"if": ["task:spring=0"],
+					"text": "Those old jars leak, all of them. Break them for me, before I trip over one again.\nWith the broom, the way you sweep the yard every morning. It is only sweeping. You just mean it a little more."
+				},
+				{ "text": "Go on. I am watching." }
+			]
+		},
+		"shu": {
+			"name": "阿树",
+			"english": "Ah Shu",
+			"body": "Hero",
+			"area": "yard",
+			"at": [7.2, 3.6],
+			"turn": -100,
+			"here": ["task:spring"],
+			"weapon": "Staff",
+			"clip": "staff_idle",
+			"look": 21,
+			"moves": [
+				{
+					"if": ["flag:spar", "!flag:won_shu"],
+					"area": "yard",
+					"at": [3.5, 2.5],
+					"turn": 0,
+					"away": true
+				},
+				{
+					"if": ["flag:last_bout", "!flag:won_last"],
+					"area": "ring",
+					"at": [0, -0.5],
+					"turn": 0,
+					"away": true
+				},
+				{
+					"if": ["flag:calm"],
+					"area": "dusk",
+					"at": [14, -4.6],
+					"turn": 0,
+					"clip": "broken"
+				},
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [14, -4.6], "turn": 0, "away": true },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [14.6, 1.2], "turn": 180 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [-8.6, 4.6], "turn": 130 },
+				{ "if": ["flag:ready"], "area": "fair", "at": [8.6, 0.8], "turn": 40 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "I dreamt that I said something very beautiful, and everybody agreed with me.\nWhy is my throat so sore?"
+				},
+				{
+					"if": ["flag:dusk"],
+					"text": "There you are. I kept a place for you, right at the front. Funny, the row before us is empty, and nobody may sit in it."
+				},
+				{
+					"if": ["flag:won_last"],
+					"text": "I had you. I really had you, and then you were not there any more.\nYou never fought like that behind the mill. Whatever. Tonight there is a play, and I sit next to whoever beat me!"
+				},
+				{
+					"if": ["task:spring=26", "!flag:last_bout"],
+					"text": "Three tallies! And with borrowed weapons. One more bout, the last one. You with whatever you like, me with my staff. Whoever loses carries the benches tonight.",
+					"answers": [
+						{ "text": "The last one, then.", "then": ["flag:last_bout"] },
+						{ "text": "Let me get my breath." }
+					]
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "Did you see Captain Huo? I am going to ask him tonight. Do not laugh."
+				},
+				{
+					"if": ["flag:ready"],
+					"text": "They want you to write your name in the list. As if anybody here did not know it."
+				},
+				{
+					"if": ["flag:won_shu"],
+					"text": "Ow. Where did you learn that last step? You were in front of me, and then you were not.\nNever mind. Do you remember how we fell into the well, behind the mill?",
+					"answers": [
+						{
+							"text": "Behind it? The well is in front.",
+							"then": ["lean:ask", "heard:shu"],
+							"reply": "In front? …You are right, there it is. But I remember it behind.\nIt was cold, anyway."
+						},
+						{
+							"text": "Of course I remember.",
+							"then": ["lean:decide", "heard:shu"],
+							"reply": "You screamed louder than me!\n…Your aunt is waving. I will run ahead to the village."
+						}
+					]
+				},
+				{
+					"if": ["task:spring=4"],
+					"text": "All five masters are here for the Trial. All five! And you stand there with a broom.\nCome on, one bout. I want to know whether I am any good.",
+					"answers": [
+						{ "text": "Come on, then.", "then": ["flag:spar"] },
+						{ "text": "In a moment." }
+					]
+				},
+				{ "text": "I practise. You sweep. We will see." }
+			]
+		},
+		"headman": {
+			"name": "里正",
+			"english": "Village Elder",
+			"body": "Scholar",
+			"area": "fair",
+			"at": [13.4, 3.4],
+			"turn": -10,
+			"here": ["task:spring"],
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [17.6, 4.4], "turn": -150 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [17, 4], "turn": 0, "away": true },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [18, 2], "turn": 180 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [-5.4, -5.4], "turn": 40 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "Nobody is hurt. Nobody remembers. I would like to call that good luck."
+				},
+				{
+					"if": ["task:spring=25"],
+					"text": "Three tallies. When did you learn all that?\n…This morning? The masters have stopped talking to each other. They are all looking at you.\nOne bout is left. Shu asks for you."
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "Five masters, five weapons. Borrow one, win a bout with it, and bring me the tally. Three will do."
+				},
+				{
+					"if": ["task:spring=19"],
+					"text": "The cloth is back, and nobody was eaten. Good.\nThen let us begin. Out there, past the last house. You will borrow a weapon from a master, as every year, and win a bout with it."
+				},
+				{
+					"if": ["flag:errand"],
+					"text": "Three rolls of white cloth, up the creek. Do not lose any."
+				},
+				{
+					"if": ["task:spring=13"],
+					"text": "Your name for the list. Write it yourself, I… have it on the tip of my tongue.\nThere is time before the first bout. The players over there need somebody with strong arms. Ask their leader."
+				},
+				{ "text": "Once a year no school counts, only the bout. That is the Spring Trial." }
+			]
+		},
+		"player": {
+			"name": "班主",
+			"english": "Leader of the Players",
+			"body": "Hero",
+			"area": "fair",
+			"at": [12.4, -1.6],
+			"turn": -20,
+			"here": ["task:spring"],
+			"look": 14,
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [15, -6], "turn": 0, "away": true },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [15, -6], "turn": 0, "away": true },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [15, -6], "turn": 0 }
+			],
+			"talk": [
+				{
+					"if": ["task:spring=18"],
+					"text": "That is all of it, and hardly torn. Thank you.\nThere are guests who only come if something white hangs behind us. …An old habit of our trade.\nTonight you sit right behind the first row."
+				},
+				{
+					"if": ["flag:errand", "!flag:trial"],
+					"text": "Up the creek, where the bamboo is thick. The cart must still be there."
+				},
+				{
+					"if": ["task:spring=14"],
+					"text": "Our cart lies up the creek. Wolves came, the porter ran, and three rolls of white cloth are still up there. Without the cloth there is no play tonight.",
+					"answers": [
+						{
+							"text": "What do you play?",
+							"then": ["lean:ask", "flag:errand", "heard:player"],
+							"reply": "An old piece. Somebody sits down between two armies and says one sentence.\nHow it ends? A little different every evening. That is why we still play it."
+						},
+						{
+							"text": "Leave it to me.",
+							"then": ["lean:decide", "flag:errand", "heard:player"],
+							"reply": "Just like that? You did not even ask what it is for.\n…No matter. Thank you."
+						}
+					]
+				},
+				{ "text": "The stage is not ready. Please do not walk on it." }
+			]
+		},
+		"mender": {
+			"name": "修书人",
+			"english": "Book Mender",
+			"body": "Healer",
+			"area": "fair",
+			"at": [5.8, 4.2],
+			"turn": 70,
+			"here": ["task:spring"],
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [6.6, 3.4], "turn": 100 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [5, 6], "turn": 0, "away": true },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [7, 1], "turn": 160 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm", "!flag:told"],
+					"text": "I have heard this evening told by six people now, and it was a different evening every time. It tires me, you know.\nYou are the only one who does not say anything. What was it like, for you?",
+					"answers": [
+						{
+							"text": "They all spoke at once. I did not.",
+							"then": ["flag:told"],
+							"reply": "Only you.\n…Thank you. I will write it down exactly like that."
+						},
+						{
+							"text": "What did the others tell you?",
+							"then": ["lean:ask", "flag:told"],
+							"reply": "One says there was a storm. One says there was no play at all. One cried, and could not say why.\nIf only there were a single page that everybody could believe."
+						}
+					]
+				},
+				{
+					"if": ["flag:calm"],
+					"text": "Go home and sleep. Tomorrow it will be easier to remember. It always is."
+				},
+				{
+					"if": ["flag:dusk"],
+					"text": "I know this piece by heart. I still like to hear what they make of it."
+				},
+				{
+					"if": ["!flag:flood"],
+					"text": "I mend old books. This one has lost nine pages, always the same nine, in every copy I find.\nTell me, how was the flood here, when you were small? Everybody tells me something else.",
+					"answers": [
+						{
+							"text": "We sat on the roof for two days.",
+							"then": ["flag:flood"],
+							"reply": "On the roof. The elder says there was never a flood.\nDo not worry. You can both be right. That is the trouble with it."
+						},
+						{
+							"text": "Why do you want to know?",
+							"then": ["lean:ask", "flag:flood"],
+							"reply": "Because somebody should. Things that everybody remembers differently are lost, in the end."
+						}
+					]
+				},
+				{ "text": "Paste, thread and patience. More is not needed." }
+			]
+		},
+		"vagrant": {
+			"name": "北边来的人",
+			"english": "Man from the North",
+			"body": "Hero",
+			"area": "creek",
+			"at": [10.6, -7.4],
+			"turn": -120,
+			"here": ["task:spring"],
+			"look": 16,
+			"talk": [
+				{
+					"if": ["flag:met_vagrant"],
+					"text": "Go now. I will not be here tomorrow. Two of them were asking for me, in grey, at night."
+				},
+				{
+					"if": ["flag:errand"],
+					"text": "I know, I know, it is yours. I was cold, that is all. It makes a good blanket.",
+					"answers": [
+						{
+							"text": "Why do you sleep out here?",
+							"then": ["lean:ask", "item:white_cloth", "flag:met_vagrant"],
+							"reply": "I was up north. In the war.\n…Yes. That is what they all say. There was no war. I had a brother in it.\nHere, take your cloth."
+						},
+						{
+							"text": "Keep it. We manage with two.",
+							"then": ["item:white_cloth", "flag:met_vagrant", "flag:kind"],
+							"reply": "Two are not enough. I know that play.\nTake it. But you offered, and I will remember that. I remember everything. That is my trouble."
+						},
+						{
+							"text": "Give it back.",
+							"then": ["lean:decide", "item:white_cloth", "flag:met_vagrant"],
+							"reply": "There. You have a voice for that, do you know? One does it before one has thought about it."
+						}
+					]
+				},
+				{ "text": "I have nothing. Go on." }
+			]
+		},
+		"washer": {
+			"name": "洗衣妇",
+			"english": "Washerwoman",
+			"body": "Hero",
+			"area": "fair",
+			"at": [-4.4, 3.2],
+			"turn": 90,
+			"here": ["task:spring", "!flag:dusk"],
+			"look": 3,
+			"talk": [
+				{
+					"text": "Good luck today! Your mother would have been proud. She never spoke a word in her life, but how she could look at one!"
+				}
+			]
+		},
+		"carpenter": {
+			"name": "木匠",
+			"english": "Carpenter",
+			"body": "Hero",
+			"area": "fair",
+			"at": [18.4, -1.4],
+			"turn": -70,
+			"here": ["task:spring", "!flag:dusk"],
+			"look": 17,
+			"talk": [
+				{
+					"text": "A bench too few, every year. This time I have counted twice.\nI came here… when was it? In autumn, I believe. No. I was born here. How silly."
+				}
+			]
+		},
+		"boatman": {
+			"name": "船夫",
+			"english": "Boatman",
+			"body": "Hero",
+			"area": "fair",
+			"at": [3.9, 1.4],
+			"turn": -90,
+			"here": ["task:spring", "!flag:dusk"],
+			"look": 15,
+			"talk": [
+				{
+					"text": "The water is low for spring. I could walk across. You always leapt, as a child."
+				}
+			]
+		},
+		"noodles": {
+			"name": "面摊老板",
+			"english": "Noodle Seller",
+			"body": "Hero",
+			"area": "fair",
+			"at": [19.6, 8.6],
+			"turn": -120,
+			"here": ["task:spring", "!flag:dusk"],
+			"look": 13,
+			"talk": [
+				{
+					"text": "First the bout, then the noodles. The other way round is a mistake one makes only once."
+				}
+			]
+		},
+		"m_wenren": {
+			"name": "闻人先生",
+			"english": "Master Wenren",
+			"body": "Scholar",
+			"area": "fair",
+			"at": [17.2, 5.6],
+			"turn": -60,
+			"here": ["task:spring"],
+			"weapon": "Sword",
+			"clip": "sword_idle",
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [12.4, 3.4], "turn": 60 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [7.4, -6], "turn": 20 },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [12.2, 4.4], "turn": 180 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [-9.4, -1.6], "turn": 90 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "I carried out the books first. You may think badly of me for that. But whoever burns the books decides what happened.\nIn 青檐阁 we argue, and we write it down. I would like to have you there.",
+					"answers": [
+						{
+							"text": "I go with you.",
+							"then": ["join:qingyan", "flag:chosen"],
+							"reply": "Then pack light. The books are heavy enough."
+						},
+						{ "text": "I want to hear the others first." }
+					]
+				},
+				{ "if": ["flag:dusk"], "text": "Quiet. They are about to begin." },
+				{
+					"if": ["flag:trial", "flag:won_qingyan"],
+					"text": "You closed your eyes at the last blow. Who taught you to listen?",
+					"answers": [
+						{ "text": "Lend it to me once more.", "then": ["lend:tingyu", "do:lend"] },
+						{ "text": "Thank you." }
+					]
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "The sword does not wait for an opening. It rains until there is one. Would you like to try?",
+					"answers": [
+						{
+							"text": "Lend it to me, and call your pupil.",
+							"then": ["lend:tingyu", "do:lend", "flag:bout_qingyan"]
+						},
+						{ "text": "Later." }
+					]
+				},
+				{ "text": "Ah. You are the one with the broom. We have… heard of you." }
+			]
+		},
+		"m_jiu": {
+			"name": "九姨",
+			"english": "Aunt Jiu",
+			"body": "Assassin",
+			"area": "fair",
+			"at": [-11.6, 1.6],
+			"turn": 30,
+			"here": ["task:spring"],
+			"weapon": "Dagger",
+			"clip": "dagger_idle",
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [18.8, 2.6], "turn": -70 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [3.8, 12.4], "turn": 150 },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [18.2, 5.4], "turn": 190 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [9.4, -2.4], "turn": -90 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "Eleven children were in that crowd. I counted them on the way in, and I counted them on the way out. That is what we do in my lane: we know who is there.\nCome with me, if you want to know who is not.",
+					"answers": [
+						{
+							"text": "I go with you.",
+							"then": ["join:wudeng", "flag:chosen"],
+							"reply": "Do not say goodbye to everybody. Somebody always counts."
+						},
+						{ "text": "I want to hear the others first." }
+					]
+				},
+				{ "if": ["flag:dusk"], "text": "Quiet. They are about to begin." },
+				{
+					"if": ["flag:trial", "flag:won_wudeng"],
+					"text": "Hm. You turned up exactly where I would have stood. I do not like that at all.",
+					"answers": [
+						{ "text": "Lend it to me once more.", "then": ["lend:cangfeng", "do:lend"] },
+						{ "text": "Thank you." }
+					]
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "Short blade, short way. Pull them close, and be somewhere else. Here.",
+					"answers": [
+						{
+							"text": "Lend it to me, and call your pupil.",
+							"then": ["lend:cangfeng", "do:lend", "flag:bout_wudeng"]
+						},
+						{ "text": "Later." }
+					]
+				},
+				{
+					"text": "Do not look at me, look at the fellow behind me. …There is none? Good, you did look."
+				}
+			]
+		},
+		"m_huo": {
+			"name": "霍校尉",
+			"english": "Captain Huo",
+			"body": "Soldier",
+			"area": "fair",
+			"at": [21.6, 3.6],
+			"turn": -90,
+			"here": ["task:spring"],
+			"weapon": "Spear",
+			"clip": "spear_idle",
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [20, 0.4], "turn": -90 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [18.6, -1.2], "turn": -120 },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [20, 3.4], "turn": 190 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [7.6, 4.6], "turn": -140 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "I had their first singer by the collar, and I could not strike. He had the face of my own drummer.\nI need people who stay on their feet when everybody else sits down. That was you.",
+					"answers": [
+						{
+							"text": "I go with you.",
+							"then": ["join:beishuo", "flag:chosen"],
+							"reply": "We march at dawn. You may still be afraid until then."
+						},
+						{ "text": "I want to hear the others first." }
+					]
+				},
+				{ "if": ["flag:dusk"], "text": "Quiet. They are about to begin." },
+				{
+					"if": ["flag:trial", "flag:won_beishuo"],
+					"text": "Who drilled you? Nobody? That was the third form of a company that does not exist any more.",
+					"answers": [
+						{ "text": "Lend it to me once more.", "then": ["lend:pozhen", "do:lend"] },
+						{ "text": "Thank you." }
+					]
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "A spear is honest. It points where you want to go. Take it, and do not poke.",
+					"answers": [
+						{
+							"text": "Lend it to me, and call your pupil.",
+							"then": ["lend:pozhen", "do:lend", "flag:bout_beishuo"]
+						},
+						{ "text": "Later." }
+					]
+				},
+				{ "text": "Stand straight. …You already do. Good." }
+			]
+		},
+		"m_shen": {
+			"name": "沈宫主",
+			"english": "Mistress Shen",
+			"body": "Lady",
+			"area": "fair",
+			"at": [4.6, 11.4],
+			"turn": -60,
+			"here": ["task:spring"],
+			"weapon": "Dao",
+			"clip": "sabre_idle",
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [8.6, 1.8], "turn": 90 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [-3.9, 6.2], "turn": 90 },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [9.4, 5.8], "turn": 170 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [-6.4, 6.2], "turn": 150 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "I froze the bridge, so that nobody could leave. You need not like it. Somebody had to do what cannot be excused.\nWith me you learn to carry such things. I promise you nothing else.",
+					"answers": [
+						{
+							"text": "I go with you.",
+							"then": ["join:hanting", "flag:chosen"],
+							"reply": "Good. Dress warmly. That is meant kindly."
+						},
+						{ "text": "I want to hear the others first." }
+					]
+				},
+				{ "if": ["flag:dusk"], "text": "Quiet. They are about to begin." },
+				{
+					"if": ["flag:trial", "flag:won_hanting"],
+					"text": "You waited. That cannot be taught, only remembered.",
+					"answers": [
+						{
+							"text": "Lend it to me once more.",
+							"then": ["lend:duanjiang", "do:lend"]
+						},
+						{ "text": "Thank you." }
+					]
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "One heavy cut, and before it a long quiet. Most people cannot bear the quiet. Try.",
+					"answers": [
+						{
+							"text": "Lend it to me, and call your pupil.",
+							"then": ["lend:duanjiang", "do:lend", "flag:bout_hanting"]
+						},
+						{ "text": "Later." }
+					]
+				},
+				{ "text": "The water remembers who has crossed it. You it knows well." }
+			]
+		},
+		"m_shi": {
+			"name": "石长老",
+			"english": "Elder Shi",
+			"body": "Monk",
+			"area": "fair",
+			"at": [10.6, 9.4],
+			"turn": -10,
+			"here": ["task:spring"],
+			"weapon": "",
+			"clip": "fist_idle",
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [14.4, 6.2], "turn": 170 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [8.6, -7.2], "turn": 0 },
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [15.8, 6.4], "turn": 180 },
+				{ "if": ["flag:trial"], "area": "ring", "at": [2.6, -6.6], "turn": 0 }
+			],
+			"talk": [
+				{
+					"if": ["flag:calm"],
+					"text": "A roof wanted to come down, so I held it up. It was not clever. But there was a dog under it.\nOur mountain is like that. Come up, carry stones, eat with us. The rest shows.",
+					"answers": [
+						{
+							"text": "I go with you.",
+							"then": ["join:zhenyue", "flag:chosen"],
+							"reply": "Good! Then first we eat."
+						},
+						{ "text": "I want to hear the others first." }
+					]
+				},
+				{ "if": ["flag:dusk"], "text": "Quiet. They are about to begin." },
+				{
+					"if": ["flag:trial", "flag:won_zhenyue"],
+					"text": "Ha! You stand like an old man. I mean that as praise.",
+					"answers": [
+						{ "text": "Lend it to me once more.", "then": ["lend:hanyue", "do:lend"] },
+						{ "text": "Thank you." }
+					]
+				},
+				{
+					"if": ["flag:trial"],
+					"text": "I have no weapon to lend you. Put yours down, that is all. The ground will do the rest.",
+					"answers": [
+						{
+							"text": "Lend it to me, and call your pupil.",
+							"then": ["lend:hanyue", "do:lend", "flag:bout_zhenyue"]
+						},
+						{ "text": "Later." }
+					]
+				},
+				{ "text": "Have you eaten? One should not decide anything before." }
+			]
+		},
+		"shu_voice": {
+			"name": "阿树？",
+			"english": "Ah Shu?",
+			"body": "Hero",
+			"area": "dusk",
+			"at": [15, -5],
+			"turn": 0,
+			"here": ["flag:never"],
+			"look": 21,
+			"talk": [{ "text": "“Say it with us.”" }]
 		}
 	},
 	"tasks": {
@@ -498,6 +1351,123 @@
 					"gives": ["xp:60"]
 				}
 			]
+		},
+		"spring": {
+			"name": "春试",
+			"english": "The Spring Trial",
+			"about": "Once a year the masters of five schools come to Creekside and look for pupils.",
+			"story": true,
+			"steps": [
+				{
+					"text": "{move}: walk over to your aunt. Speak to her with {talk}",
+					"goal": "talk:aunt"
+				},
+				{ "text": "{light}: strike the old jars", "goal": "broke:any:3" },
+				{
+					"text": "{light} again and again, or held down: strike through to the end of the chain",
+					"goal": "do:chain:2"
+				},
+				{
+					"text": "{strong}: the strong blow. Afterwards it needs a moment to come back",
+					"goal": "do:strong:2"
+				},
+				{ "text": "Shu waits by the path. Speak to him", "goal": "flag:spar", "who": "shu" },
+				{
+					"text": "A ring closes around Shu before each blow. {dodge} just as it is shut",
+					"goal": "do:perfect:2"
+				},
+				{
+					"text": "Dash like that again, and then {strong} at once: the answer",
+					"goal": "do:answer:1",
+					"then": ["flag:answered"]
+				},
+				{ "text": "Now win the bout", "goal": "flag:won_shu" },
+				{ "text": "Speak to Shu", "goal": "talk:shu" },
+				{ "text": "Your aunt is calling", "goal": "talk:aunt" },
+				{ "text": "{remedy}: use the salve", "goal": "do:remedy" },
+				{
+					"text": "Open your hero's book and spend the points that you have earned",
+					"goal": "do:points",
+					"then": ["flag:ready"]
+				},
+				{
+					"text": "Follow the path east to the village",
+					"goal": "visit:fair",
+					"then": ["scene:fair"]
+				},
+				{ "text": "Give your name to the village elder", "goal": "talk:headman" },
+				{ "text": "Ask the leader of the players what they need", "goal": "talk:player" },
+				{
+					"text": "Go up the creek, past the bridge and north",
+					"goal": "visit:creek",
+					"then": ["scene:creek"]
+				},
+				{
+					"text": "{leap}, point over the water, and let go: leap across",
+					"goal": "do:leap"
+				},
+				{ "text": "Look for the three rolls of white cloth", "goal": "have:white_cloth:3" },
+				{
+					"text": "Bring the cloth to the leader of the players",
+					"goal": "bring:player:white_cloth:3",
+					"then": ["silver:20"]
+				},
+				{
+					"text": "Tell the village elder that you are ready",
+					"goal": "talk:headman",
+					"then": ["flag:trial"]
+				},
+				{
+					"text": "Go east to the trial ground",
+					"goal": "visit:ring",
+					"then": ["scene:ring"]
+				},
+				{
+					"text": "Speak to one of the five masters and borrow a weapon",
+					"goal": "do:lend"
+				},
+				{
+					"text": "{swap}: change between the borrowed weapon and your broom",
+					"goal": "do:swap:2"
+				},
+				{
+					"text": "{ultimate}: the ultimate. It takes long to come back, and every hit makes it sooner",
+					"goal": "do:ultimate"
+				},
+				{
+					"text": "Win three bouts, each with the weapon of another master",
+					"goal": "have:tally:3"
+				},
+				{ "text": "Show the tallies to the village elder", "goal": "talk:headman" },
+				{ "text": "One bout is left: Shu", "goal": "flag:won_last", "who": "shu" },
+				{ "text": "Speak to Shu", "goal": "talk:shu", "then": ["flag:dusk", "go:dusk"] },
+				{
+					"text": "Dusk. Sit down next to Shu, before the stage",
+					"goal": "talk:shu",
+					"then": ["scene:play"]
+				},
+				{
+					"text": "They breathe in together and strike together. One dash at the right moment answers them all",
+					"goal": "flag:held",
+					"then": ["scene:deeds"]
+				},
+				{
+					"text": "The others get up again as long as one of them sings first. Find the lead singer",
+					"goal": "flag:silent",
+					"then": ["scene:stage"]
+				},
+				{
+					"text": "Shu stands on the stage and speaks for everybody. Reach him",
+					"goal": "flag:calm",
+					"then": ["scene:after"]
+				},
+				{
+					"text": "Hear what the five masters have to say, and go with one of them",
+					"goal": "flag:chosen",
+					"then": ["scene:leave"]
+				}
+			],
+			"gives": ["silver:50"]
 		}
 	},
 	"things": {
@@ -506,6 +1476,16 @@
 			"name": "七叶兰",
 			"english": "Seven-Leaf Orchid",
 			"about": "Grows in the shade of old bamboo."
+		},
+		"white_cloth": {
+			"name": "白布",
+			"english": "White Cloth",
+			"about": "A roll of white cloth that the players hang behind their stage."
+		},
+		"tally": {
+			"name": "木筹",
+			"english": "Wooden Tally",
+			"about": "For one bout won at the Spring Trial."
 		}
 	},
 	"bounties": {
@@ -562,6 +1542,190 @@
 			"goal": "win:bamboo",
 			"count": [1, 1, 1],
 			"silver": [60, 100, 160]
+		}
+	},
+	"opening": { "task": "spring", "style": "saoye", "area": "yard", "then": ["scene:wake"] },
+	"scenes": {
+		"wake": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You were awake before the rooster. It was the same dream again: a wide field, and more people than you can count, and all of them breathe in at the same moment."
+				},
+				{
+					"who": "aunt",
+					"text": "Are you going to stand there until the leaves sweep themselves? Today is the Spring Trial.\nCome here a moment."
+				}
+			]
+		},
+		"fair": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The whole village is out in the square. Behind the well stands a stage without a back wall, and in front of it five people whom everybody pretends not to look at.",
+					"at": [15, -5]
+				},
+				{
+					"who": "headman",
+					"text": "As every year! Once a year no school counts, and no old quarrel. Whoever can hold a weapon may show it."
+				},
+				{ "who": "m_shi", "text": "As every year." },
+				{
+					"who": "",
+					"text": "He says it a little too late, as if somebody had pushed him."
+				}
+			]
+		},
+		"creek": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The cart lies on its side, and the bamboo is quiet. Too quiet: something with grey fur walks around in it.",
+					"at": [-9, -3]
+				}
+			]
+		},
+		"ring": {
+			"lines": [
+				{
+					"who": "headman",
+					"text": "Five masters, five weapons! Borrow one, win a bout with it, and you get a tally. Three tallies, and you have passed."
+				},
+				{ "who": "m_huo", "text": "And nobody dies. My recruits are expensive." },
+				{ "who": "m_jiu", "text": "Let the one with the broom begin." }
+			]
+		},
+		"play": {
+			"then": ["flag:chorus"],
+			"lines": [
+				{
+					"who": "",
+					"text": "The light is going. Behind the players hangs the white cloth, and their shadows are taller than they are.",
+					"at": [15, -5]
+				},
+				{
+					"who": "player",
+					"text": "“Two armies stood here, and nobody knew any more why.”",
+					"at": [15, -5]
+				},
+				{
+					"who": "player",
+					"text": "“Then somebody came and sat down between them, on the bare ground.”",
+					"at": [15, -5]
+				},
+				{ "who": "shu", "text": "“And asked: who speaks for the river?”" },
+				{
+					"who": "",
+					"text": "That was not the player. That was Shu. He is looking straight ahead, and he does not blink."
+				},
+				{ "who": "headman", "text": "“Nobody speaks for the river.”" },
+				{ "who": "noodles", "text": "“Then I will speak.”", "at": [13, 3] },
+				{ "who": "aunt", "text": "“For the river, and for all of you.”" },
+				{
+					"who": "",
+					"text": "The whole village says it, in one breath: the children, the elder, your aunt. They are not afraid. They look happy.\nYou are the only one who did not speak along.",
+					"at": [13, 3]
+				},
+				{ "who": "", "text": "They all turn their heads at once.", "at": [13, 3] }
+			]
+		},
+		"deeds": {
+			"then": ["flag:second"],
+			"lines": [
+				{
+					"who": "m_huo",
+					"text": "Do not kill them! They are asleep on their feet. Beat them down, no more!"
+				},
+				{ "who": "m_wenren", "text": "The books! Whoever does this will want the books!" },
+				{ "who": "m_jiu", "text": "Nine, ten… One child is missing." },
+				{ "who": "m_shi", "text": "Take your time. I am holding the roof." },
+				{ "who": "m_shen", "text": "The bridge is ice. Nobody leaves until this is over." },
+				{
+					"who": "m_huo",
+					"text": "One of them always sings first, half a breath before the others. Bring that one down, and the rest wake up!"
+				}
+			]
+		},
+		"stage": {
+			"then": ["flag:third"],
+			"lines": [
+				{
+					"who": "",
+					"text": "Four people sit on the ground and hold their heads. It is quiet, for as long as one breath.",
+					"at": [10, 6]
+				},
+				{
+					"who": "shu_voice",
+					"text": "“You are the last one. Why do you make it so hard for yourself?”",
+					"at": [15, -5]
+				},
+				{
+					"who": "",
+					"text": "Shu stands on the stage. It is his mouth. It is not his voice.",
+					"at": [15, -5]
+				},
+				{
+					"who": "shu_voice",
+					"text": "“It is so simple. You only have to say it with us. You know the words better than anybody.”",
+					"at": [15, -5],
+					"answers": [
+						{
+							"text": "Whose words are they?",
+							"then": ["lean:ask"],
+							"reply": "“Yours.”"
+						},
+						{
+							"text": "Let go of him!",
+							"then": ["lean:decide"],
+							"reply": "“But he is happy. Ask him.”"
+						}
+					]
+				}
+			]
+		},
+		"after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Shu falls to his knees. All over the square people sit up, look at their hands, and begin to talk, each about something else. It is the most beautiful noise that you have ever heard."
+				},
+				{
+					"who": "aunt",
+					"text": "Who has knocked over my bench? What are you looking at me like that for?"
+				},
+				{
+					"who": "",
+					"text": "The stage is empty. The players are gone, and the white cloth with them.",
+					"at": [15, -5]
+				},
+				{ "who": "m_huo", "text": "You did not speak along." },
+				{ "who": "m_wenren", "text": "Captain. Not here." },
+				{
+					"who": "m_shen",
+					"text": "The child has a right to know at least this much: it will come again, and it will look for whoever did not listen. You cannot stay in this village."
+				}
+			]
+		},
+		"leave": {
+			"then": ["go:village"],
+			"lines": [
+				{
+					"who": "aunt",
+					"text": "Leave the broom here. I will sweep, until you come back."
+				},
+				{
+					"who": "aunt",
+					"text": "I am opening a teahouse, out at the crossroads. Somebody should be there when people come home. …I am good at that. At being somebody's aunt."
+				},
+				{
+					"who": "",
+					"text": "At the last bend you turn around. The well stands in front of the mill.\nOr behind it."
+				},
+				{
+					"who": "",
+					"text": "End of the prologue. The first chapter in your school is still being written. Until then the road, the dungeons and your master's trial are open to you."
+				}
+			]
 		}
 	}
 }

@@ -376,6 +376,21 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 	var people: Dictionary = _object(data.get("people"))
 	var tasks: Dictionary = _object(data.get("tasks"))
 	var things: Dictionary = _object(data.get("things"))
+	var opening: Dictionary = _object(data.get("opening"))
+	if not areas.has(opening.get("area")) or not tasks.has(opening.get("task")) or not StyleData.player_styles().has(str(opening.get("style"))):
+		say.call("opening", "needs an area, a task and a style")
+	for id: String in _object(data.get("scenes")):
+		var one: Dictionary = _object(data["scenes"][id])
+		if one.get("lines", []).is_empty():
+			say.call("scenes." + id, "has no lines")
+		_story_words("scenes.%s.then" % id, one.get("then", []), Story.EFFECTS, tasks, say, things, data)
+		for line: Variant in one.get("lines", []):
+			_texts("scenes.%s.lines" % id, _object(line), ["text", "who"], say)
+			if _object(line).get("who") != "" and not people.has(_object(line).get("who")):
+				say.call("scenes.%s.lines" % id, "nobody is called %s" % _object(line).get("who"))
+			for answer: Variant in _object(line).get("answers", []):
+				_texts("scenes.%s.answers" % id, _object(answer), ["text"], say)
+				_story_words("scenes.%s.answers.then" % id, _object(answer).get("then", []), Story.EFFECTS, tasks, say, things, data)
 	for id: String in things:
 		_texts("things." + id, _object(things[id]), ["name", "english", "about"], say)
 	if not areas.has(data.get("home")):
@@ -409,7 +424,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 				if not StyleData.enemies().has(kind):
 					say.call(where, "do not know the enemy %s" % kind)
 			_story_words(where + ".if", they.get("if", []), Story.CONDITIONS, tasks, say)
-			_story_words(where + ".gives", they.get("gives", []), Story.EFFECTS, tasks, say)
+			_story_words(where + ".until", they.get("until", []), Story.CONDITIONS, tasks, say, things)
+			_story_words(where + ".gives", they.get("gives", []), Story.EFFECTS, tasks, say, things, data)
 		if one.has("board") and not _is_spot(_object(one["board"]).get("at")):
 			say.call("areas.%s.board" % id, "needs a place")
 		_sounds("areas." + id, one, say)
@@ -447,7 +463,7 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 			_story_words(here + ".talk.if", _object(part).get("if", []), Story.CONDITIONS, tasks, say, things)
 			for source: Variant in [part] + _object(part).get("answers", []):
 				_texts(here + ".talk.answers", _object(source), ["text"], say)
-				_story_words(here + ".talk.then", _object(source).get("then", []), Story.EFFECTS, tasks, say, things)
+				_story_words(here + ".talk.then", _object(source).get("then", []), Story.EFFECTS, tasks, say, things, data)
 	for id: String in _object(data.get("bounties")):
 		var one: Dictionary = _object(data["bounties"][id])
 		_texts("bounties." + id, one, ["name", "english", "about", "text"], say)
@@ -470,6 +486,7 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 			say.call("tasks.%s.steps" % id, "needs at least one")
 		for step: Variant in one.get("steps", []):
 			_texts("tasks.%s.steps" % id, _object(step), ["text"], say)
+			_story_words("tasks.%s.steps.then" % id, _object(step).get("then", []), Story.EFFECTS, tasks, say, things, data)
 			var goal: PackedStringArray = str(_object(step).get("goal")).split(":")
 			if goal.size() < 2 or not Story.GOALS.has(goal[0]) or goal[0] == "visit" and not areas.has(goal[1]) or goal[0] == "talk" and not people.has(goal[1]) or goal[0] == "broke" and goal[1] != "any" and not StyleData.breakables().has(goal[1]) \
 					or goal[0] == "have" and not things.has(goal[1]) or goal[0] == "bring" and (goal.size() < 3 or not people.has(goal[1]) or not things.has(goal[2])) \
@@ -489,7 +506,7 @@ static func _is_spot(value: Variant) -> bool:
 
 
 ## Conditions or effects, see Story.
-static func _story_words(here: String, all: Variant, known: PackedStringArray, tasks: Dictionary, say: Callable, things: Dictionary = {}) -> void:
+static func _story_words(here: String, all: Variant, known: PackedStringArray, tasks: Dictionary, say: Callable, things: Dictionary = {}, all_of_it: Dictionary = {}) -> void:
 	for one: Variant in (all if all is Array else [all]):
 		var kind: String = str(one).trim_prefix("!").get_slice(":", 0)
 		if not one is String or not known.has(kind) or one.get_slice_count(":") < 2:
@@ -498,6 +515,16 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "names a thing that does not exist: %s" % one)
 		elif kind in ["learn", "knows"] and not _is_art(one.get_slice(":", 1)):
 			say.call(here, "names an art that does not exist: %s" % one)
+		elif kind == "scene" and not _object(all_of_it.get("scenes")).has(one.get_slice(":", 1)):
+			say.call(here, "names a scene that does not exist: %s" % one)
+		elif kind == "go" and not _object(all_of_it.get("areas")).has(one.get_slice(":", 1)):
+			say.call(here, "names an area that does not exist: %s" % one)
+		elif kind == "join" and not StyleData.schools().has(one.get_slice(":", 1)):
+			say.call(here, "names a school that does not exist: %s" % one)
+		elif kind == "lend" and one != "lend:" and not StyleData.player_styles().has(one.get_slice(":", 1)):
+			say.call(here, "names a style that does not exist: %s" % one)
+		elif kind == "lean" and not Story.LEANS.has(one.get_slice(":", 1)):
+			say.call(here, "knows only ask and decide: %s" % one)
 		elif kind == "stuff" and not _is_supply(one.get_slice(":", 1)):
 			say.call(here, "names a supply that does not exist: %s" % one)
 		elif kind in ["task", "done", "start", "step", "end"] and not tasks.has(one.get_slice(":", 1).get_slice("=", 0)):

@@ -900,9 +900,23 @@ Still open: day and night, more boards and recipes once the world is planned, an
 
 ## Story
 
-The draft of the world and its story, built on reflections in still water, is in [docs/world-design.md](docs/world-design.md) and is not decided yet. It grew out of an earlier idea: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
+**The story is decided in outline:** [docs/story-bible.md](docs/story-bible.md), with the answers of December 2026. The next chapters are planned one at a time.
+
+**The prologue is built** (version 0.20.0): the task `spring` in `data/world.json`, about half an hour, from the first broom to the choice of a school. A new hero starts in it; "Skip the prologue" on the last page of hero creation leads to the old choice of a school. What it added to the framework, for every later chapter:
+
+- **Lessons:** the goal `do:strong:2` waits until something was done, and `{strong}` in a text becomes the button of this device. The step stands on a slip of paper at the top.
+- **Scenes** (`scenes`): several speakers one after another, answers with a reply, a look of the camera. `scene:x` and `go:area` are effects; one that was not seen comes again after loading.
+- **`lean:ask` and `lean:decide`** count 问 and 断, unseen.
+- **`lend:style`** puts a borrowed weapon into the first hand, `join:school` takes a hero in.
+- **Bands that the story calls,** `until` (a foe who is not beaten before the lesson is over), `wakes` (the hero remembers everything for some seconds).
+- **One Voice in a fight:** `chorus` (all strike in one beat, so one dash answers all), `leads` (as long as this one stands the others get up again), `yields` (kneels in place of dying), `gentle` (hits less hard), `looks` (an ordinary face).
+- **People** with an ordinary look, their own pose and `away` in each place, and a colour of light for an area.
+
+An older draft, built on reflections in still water, is in [docs/world-design.md](docs/world-design.md). It grew out of an earlier idea: a forbidden 内功 absorbs the 功力 of anyone its user kills, and dungeon enemies are the people it has consumed.
 
 ## Co-op for up to 4
+
+**Co-op and the story** (decided): as in Diablo. The host picks a chapter, everybody plays from there, and who has finished it plays along for the fight. Friends of a host in the prologue already join it like this; choosing a chapter comes with the first chapters.
 
 Friends join with a room code, as in Aurora Wood. Traffic goes over direct WebRTC lines when possible and through the relay when not.
 

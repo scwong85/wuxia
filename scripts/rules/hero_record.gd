@@ -24,6 +24,7 @@ var silver: int = 0
 var styles: Dictionary[String, Dictionary] = {}  ## id -> {points, opened, ways, proved}
 var inners: Dictionary[String, Dictionary] = {}  ## the same
 var hands: PackedStringArray = []  ## one or two styles
+var lent: String = ""  ## a style whose weapon is only borrowed, see "lend" in Story
 var inner: String = ""
 var gear: Array[Dictionary] = []
 var worn: Dictionary[String, Dictionary] = {}  ## slot -> item
@@ -60,15 +61,30 @@ static func deed_of(art: String) -> Dictionary:
 	return about.get("deed", {})
 
 
-## Starts a hero as a pupil of this school.
+## Starts a hero as a pupil of this school, or without one at the beginning of the prologue.
 static func begin(new_name: String, new_look: int, school: String) -> HeroRecord:
 	var made: HeroRecord = HeroRecord.new()
 	made.name = new_name
 	World.forget(new_name)
 	made.look = new_look
 	made.appearance = Appearance.usual(new_look)
-	made.join(school)
+	if school != "":
+		made.join(school)
+		return made
+	made.learn(World.opening()["style"])
+	made.area = World.opening()["area"]
+	made.story.act(["start:" + str(World.opening()["task"])] + World.opening().get("then", []), made)
 	return made
+
+
+## Still in the prologue.
+func opening() -> bool:
+	return story.tasks.has(World.opening()["task"])
+
+
+## The styles in the hands: a borrowed one goes first.
+func in_hands() -> PackedStringArray:
+	return PackedStringArray([lent, hands[0]]) if lent != "" and hands[0] != lent else hands
 
 
 # --- Level
@@ -363,13 +379,18 @@ func school() -> String:
 	return ""
 
 
-## 拜师. Teaches the 内功 and the first style.
+## 拜师. Teaches the 内功 and the first style. What the hero could do before stays behind with the broom.
 func join(wanted: String) -> bool:
 	if school() != "":
 		return false
 	schools[wanted] = {"member": true, "standing": 0, "trials": int(schools.get(wanted, {}).get("trials", 0))}
 	learn(StyleData.schools()[wanted]["inner"])
 	learn(StyleData.schools()[wanted]["styles"][0])
+	if opening():
+		lent = ""
+		area = World.home()
+		styles.erase(World.opening()["style"])
+		hands = PackedStringArray([StyleData.schools()[wanted]["styles"][0]])
 	return true
 
 
@@ -468,7 +489,7 @@ func buy_page(id: String) -> bool:
 
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
-		"hands": Array(hands), "inner": inner, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
+		"hands": Array(hands), "inner": inner, "lent": lent, "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
 		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data(), "bought": bought.duplicate(true),
 		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "bounties": bounties.duplicate(true), "paid": paid}
 
@@ -500,6 +521,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	if made.hands.is_empty():
 		made.hands.append(made.styles.keys()[0])
 	made.inner = str(raw.get("inner", "")) if made.inners.has(str(raw.get("inner", ""))) else ""
+	made.lent = raw["lent"] if raw.get("lent") is String and StyleData.player_styles().has(raw["lent"]) else ""
 	for item: Variant in (raw["gear"] if raw.get("gear") is Array else []):
 		var clean: Dictionary = Loot.tidy(item)
 		if not clean.is_empty() and made.gear.size() < Loot.MOST:

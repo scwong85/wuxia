@@ -4,19 +4,27 @@ class_name Story
 ## "seen:area", "won:dungeon", "member:school", "level:8", "has:letter" or "has:herb:3", each also with "!" before it for the opposite.
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
+## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
+## leads there. "lend:style" puts a borrowed weapon into the hands, "lend:" gives it back. "join:school". "lean:ask" and "lean:decide" count
+## quietly how somebody treats others.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
-## there with them). A task ends with the first of its "endings" whose conditions hold, or else with "gives".
+## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then". A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn"]
-const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "scene", "go", "lend", "join", "lean"]
+const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead", "do"]
+const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
 
 var flags: PackedStringArray = []
 var seen: PackedStringArray = []
 var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
+var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
+var ahead: PackedStringArray = []  ## what still has to be shown: "scene:x", "go:area"
+static var names: Callable  ## says what to press for "{strong}" in the text of a step
+
 var tasks: Dictionary[String, Dictionary] = {}  ## under way: {step, count, with: whether the person to be led walks along}
 
 
@@ -96,6 +104,20 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 						news.append(Words.say("A second weapon at your side. 换 changes to it, also in the middle of a chain."))
 					elif family:
 						news.append(Words.say("A new kind of weapon. Take it into your hands in the book, under 武学."))
+			"heard":
+				news.append_array(happened("talk", what, hero))
+			"do":
+				news.append_array(happened("do", what, hero))
+			"scene", "go":
+				ahead.append(effect)
+			"lend":
+				hero.lent = what
+				if what != "":
+					news.append(Words.say("Borrowed: %s") % StyleData.told_name(what))
+			"join":
+				hero.join(what)
+			"lean":
+				leans[what] = leans.get(what, 0) + 1
 			"page":
 				hero.pages[what] = hero.pages.get(what, 0) + _amount(effect)
 				news.append(Words.say("A page of %s") % StyleData.told_name(what))
@@ -139,7 +161,7 @@ func happened(kind: String, what: String, hero: HeroRecord) -> PackedStringArray
 					tasks[id]["count"] = int(tasks[id]["count"]) + 1
 					there = int(tasks[id]["count"]) >= int(goal[2])
 		if there:
-			tasks[id] = {"step": int(tasks[id]["step"]) + 1, "count": 0}
+			news.append_array(_pass(id, hero))
 			news.append_array(_go_on(id, hero))
 	return news
 
@@ -187,11 +209,25 @@ func goal_of(id: String) -> PackedStringArray:
 
 ## The line for the present step, with a count where there is one.
 func step_text(id: String) -> String:
-	var text: String = World.task(id)["steps"][int(tasks[id]["step"])]["text"]
+	var text: String = _named(World.task(id)["steps"][int(tasks[id]["step"])]["text"])
 	var goal: PackedStringArray = goal_of(id)
 	if goal[0] in ["bring", "lead"] or int(goal[2]) < 2:
 		return text
 	return "%s   %d/%d" % [text, items.get(goal[1], 0) if goal[0] == "have" else int(tasks[id]["count"]), int(goal[2])]
+
+
+static func _named(text: String) -> String:
+	while names.is_valid() and text.contains("{"):
+		var what: String = text.get_slice("{", 1).get_slice("}", 0)
+		text = text.replace("{%s}" % what, names.call(what))
+	return text
+
+
+## The present step is behind the hero, and brings what it brings.
+func _pass(id: String, hero: HeroRecord) -> PackedStringArray:
+	var step: Dictionary = World.task(id)["steps"][int(tasks[id]["step"])]
+	tasks[id] = {"step": int(tasks[id]["step"]) + 1, "count": 0}
+	return act(step.get("then", []), hero)
 
 
 ## The task that is shown while walking: the story first.
@@ -205,15 +241,17 @@ func leading() -> String:
 ## Passes over steps that this hero has done before, and ends the task after its last.
 func _go_on(id: String, hero: HeroRecord) -> PackedStringArray:
 	var steps: Array = World.task(id)["steps"]
-	while int(tasks[id]["step"]) < steps.size():
+	var news: PackedStringArray = []
+	while tasks.has(id) and int(tasks[id]["step"]) < steps.size():
 		var goal: PackedStringArray = goal_of(id)
 		if not (goal[0] == "win" and holds("won:" + goal[1], hero) or goal[0] == "visit" and seen.has(goal[1]) or goal[0] == "flag" and flags.has(goal[1]) \
-				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2])):
+				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0):
 			if goal[0] == "lead":
 				tasks[id]["with"] = true
-			return [step_text(id)]
-		tasks[id]["step"] = int(tasks[id]["step"]) + 1
-	return _end(id, hero)
+			news.append(step_text(id))
+			return news
+		news.append_array(_pass(id, hero))
+	return news + _end(id, hero) if tasks.has(id) else news
 
 
 func _end(id: String, hero: HeroRecord) -> PackedStringArray:
@@ -229,7 +267,7 @@ func _end(id: String, hero: HeroRecord) -> PackedStringArray:
 # --- Saving
 
 func to_data() -> Dictionary:
-	return {"flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "tasks": tasks.duplicate(true)}
+	return {"flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "tasks": tasks.duplicate(true)}
 
 
 ## Keeps what this version knows.
@@ -240,6 +278,11 @@ static func from_data(raw: Variant) -> Story:
 	made.flags = _list(raw.get("flags"), func(_id: String) -> bool: return true)
 	made.seen = _list(raw.get("seen"), World.has_area)
 	made.done = _list(raw.get("done"), func(id: String) -> bool: return not World.task(id).is_empty())
+	made.ahead = _list(raw.get("ahead"), func(one: String) -> bool:
+		return one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
+	for one: String in LEANS:
+		if raw.get("leans") is Dictionary and raw["leans"].has(one):
+			made.leans[one] = clampi(int(Loot._number(raw["leans"][one])), 0, 999)
 	var carried: Variant = raw.get("items")
 	for id: Variant in (carried if carried is Dictionary else {}):
 		if id is String and not World.thing(id).is_empty() and int(Loot._number(carried[id])) > 0:

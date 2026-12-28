@@ -1,0 +1,66 @@
+{
+	"name": "溪上竹海",
+	"english": "Up the Creek",
+	"half": [18, 13],
+	"start": [-1, 8.6],
+	"goal": [4.2, -7.6],
+	"solids": [
+		{ "kind": "rock", "at": [1.6, 2.2], "size": [2.4, 2.2], "round": true, "top": 0.9 },
+		{ "kind": "rock", "at": [4.2, -7.6], "size": [4.2, 3.6], "round": true, "top": 1.5 },
+		{ "kind": "rock", "at": [-15, -8], "size": [3, 2.8], "round": true, "top": 1.6 },
+		{ "kind": "rock", "at": [15.6, 7.4], "size": [2.8, 2.6], "round": true, "top": 1.3 },
+		{ "kind": "stump", "at": [8, 6.2], "size": [0.8, 0.8], "top": 0.5 },
+		{ "kind": "stump", "at": [-5, 5.4], "size": [0.8, 0.8], "top": 0.5 },
+		{
+			"kind": "pine",
+			"at": [-14.6, 5.6],
+			"size": [3.2, 3.2],
+			"round": true,
+			"top": 3.2,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"tree": false,
+			"at": [-14.6, 5.6],
+			"size": [2.4, 2.4],
+			"round": true,
+			"top": 5.4,
+			"base": 5.1
+		},
+		{
+			"kind": "pine",
+			"at": [12.6, -4],
+			"size": [3.2, 3.2],
+			"round": true,
+			"top": 3.2,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"tree": false,
+			"at": [12.6, -4],
+			"size": [2.4, 2.4],
+			"round": true,
+			"top": 5.4,
+			"base": 5.1
+		}
+	],
+	"water": [{ "at": [2.6, -1.4], "size": [5, 30], "turn": 24 }],
+	"props": [
+		{ "kind": "Crate", "at": [-11.4, -7], "turn": 30 },
+		{ "kind": "Crate", "at": [-13.4, -4.8], "turn": 10 },
+		{ "kind": "Banner", "at": [-10.6, -7.6], "turn": 40 },
+		{ "kind": "Jar", "at": [-10.4, -6] }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [-6, -11.4], "size": [24, 2.6], "count": 16, "clump": true },
+		{ "kind": "Bamboo", "at": [12, -11.4], "size": [12, 2.6], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [-10, 0], "size": [10, 8], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [11.6, 2], "size": [9, 8], "count": 7, "clump": true },
+		{ "kind": "Bamboo", "at": [17, 0], "size": [1.6, 22], "count": 7, "clump": true },
+		{ "kind": "Bamboo", "at": [-17.2, 0], "size": [1.4, 22], "count": 7, "clump": true },
+		{ "kind": "Grass", "at": [0, 0], "size": [36, 26], "count": 110 },
+		{ "kind": "Rock", "at": [2, 8], "size": [10, 6], "count": 4 }
+	]
+}

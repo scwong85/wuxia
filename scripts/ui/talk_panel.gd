@@ -13,7 +13,8 @@ func _init() -> void:
 func say(who: String, text: String, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable()) -> void:
 	_closing = closing
 	clear()
-	words(rows, who, 26, 1.0, PaperTheme.SEAL)
+	if who != "":
+		words(rows, who, 26, 1.0, PaperTheme.SEAL)
 	words(rows, text, 22)
 	var list: VBoxContainer = VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
@@ -24,6 +25,19 @@ func say(who: String, text: String, answers: Dictionary[String, Callable] = {}, 
 		button(list, "Go on", cancel)
 	(list.get_child(0) as Button).set_meta("first", true)
 	visible = true
+
+
+## Closes without what would have come after it.
+func hush() -> void:
+	_closing = Callable()
+	cancel()
+
+
+## Low on the screen, so that whoever speaks can be seen.
+func _process(delta: float) -> void:
+	super(delta)
+	if visible:
+		position.y = maxf(get_viewport_rect().size.y - size.y * scale.y - 14.0, 0.0)
 
 
 func open() -> bool:

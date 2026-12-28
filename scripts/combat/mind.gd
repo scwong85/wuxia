@@ -32,7 +32,7 @@ func cost() -> int:
 
 
 func wants_turn() -> bool:
-	return rest <= 0.0 and foe.state == Fighter.Kind.FREE
+	return rest <= 0.0 and foe.state == Fighter.Kind.FREE and not foe.about.get("chorus", false)
 
 
 func busy() -> bool:
@@ -88,6 +88,14 @@ func think(delta: float, hero: Fighter) -> void:
 		foe.wish = around(way.normalized() * (1.0 if far > float(reach[1]) else -1.0)) * _pace() * 1.25
 		return
 	_hover(delta, way, far)
+
+
+## One of a chorus strikes when all the others do.
+func join_in(attack: Dictionary, hero: Fighter) -> void:
+	target = hero
+	choice = attack
+	plan = (attack["moves"] as Array).duplicate()
+	_go_on((foe.sees(hero) - foe.position) * Vector3(1, 0, 1))
 
 
 ## Starts the next move of the combination as soon as the last one allows it.

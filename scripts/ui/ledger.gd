@@ -280,6 +280,9 @@ func _way(hero: HeroRecord) -> void:
 			close()
 			game.go_home(), game.shared.keeps())
 		return
+	if hero.opening():
+		words(rows, "The Spring Trial is today. The road can wait.", 22)
+		return
 	if not game.shared.keeps():
 		words(rows, "Whoever opened the room chooses the journey.", 22)
 		return
@@ -328,7 +331,8 @@ func _points_page(hero: HeroRecord) -> void:
 		refresh(), free and not _draft.is_empty())
 	var keep: Button = button(top, "Confirm", func() -> void:
 		hero.spread(_draft)
-		changed(), free and not _same(_draft, hero.points))
+		changed()
+		game.did("points"), free and not _same(_draft, hero.points))
 	if not keep.disabled:
 		PaperTheme.main(keep)
 	if not free:

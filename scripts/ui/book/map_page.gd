@@ -23,6 +23,8 @@ func show_in(hero: HeroRecord) -> void:
 	var here: String = _book.game.area()
 	var areas: Dictionary = StyleData.world()["areas"]
 	for id: String in areas:
+		if World.in_opening(id) != hero.opening():
+			continue
 		var known: bool = hero.story.seen.has(id)
 		var beside: bool = areas[id]["exits"].any(func(one: Dictionary) -> bool: return hero.story.seen.has(one["to"]))
 		if not known and not beside:
@@ -33,7 +35,7 @@ func show_in(hero: HeroRecord) -> void:
 		var at: Button = Screen.button(sheet, areas[id]["name"] if known else "?", func() -> void:
 			_book.close()
 			if id != here:
-				_book.game.walk_to(id), known and not _book.game.in_run() and not _book.game.in_fight() and (id == here or _book.game.shared.keeps()))
+				_book.game.walk_to(id), known and not hero.opening() and not _book.game.in_run() and not _book.game.in_fight() and (id == here or _book.game.shared.keeps()))
 		at.custom_minimum_size = Vector2(56, 48)
 		if id == here and not _book.game.in_run():
 			at.text = Words.say("%s (here)") % areas[id]["name"]

@@ -6,6 +6,9 @@ extends Fighter
 const LATE_FINISHER: float = 0.4  ## a friend's finisher still counts this long after the posture has recovered
 const GONE_AFTER_MS: float = 1900.0
 const PLACE: int = 1000  ## lives of the enemies in place n start at n * PLACE, so news about another place is recognised
+const YIELDS_MS: float = 1300.0  ## who only trains kneels for so long
+const VOICE_DOWN_MS: float = 5000.0  ## one of a chorus gets up again after this, as long as somebody leads it
+const PALE: float = 0.42
 const WAITING: int = 9  ## how SharedFight writes that an enemy has not come yet; one more than the last state
 
 var about: Dictionary = {}  ## its entry in data/enemies.json
@@ -26,6 +29,8 @@ var _heart: Foe  ## whose
 var _bare: float = 0.0  ## seconds in which its shield is down
 var _covered: bool = false  ## its shield has taken this blow
 var _done: FormClock  ## the move whose deed for its friends is done
+var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
+static var _faces: int = 0
 var _last: String = ""  ## its last move, for what is still flying
 
 
@@ -39,9 +44,13 @@ static func make(kind: String, players: int = 1, level: int = 0) -> Foe:
 	made.resist = float(data.get("resist", 0.0))
 	made.ward = Damage.ward_of(data.get("ward", ""))
 	made.mind = Mind.new(made)
+	if data.has("looks"):  # an ordinary person, each with a face of their own
+		_faces += 1
+		made.appearance = Appearance.stranger(int(data["looks"][_faces % data["looks"].size()]))
+	made.pale = PALE if data.get("chorus", false) or data.get("leads", false) else 0.0
 	var next: Build = Build.new()
 	next.extra["pushed"] = -float(data.get("weight", 0.0))
-	next.extra["damage"] = 0.14 * level
+	next.extra["damage"] = 0.14 * level - float(data.get("gentle", 0.0))
 	var big: bool = data["rank"] != "fodder"
 	made.learn(next)
 	made.most_health = float(data["health"]) * (1.0 + 0.12 * level) * (1.0 + (0.7 if big else 0.15) * (players - 1))
@@ -111,7 +120,16 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	_track()
 	super(delta, now, view)
 	_care()
-	if state == Kind.DOWN and not rises and state_ms > GONE_AFTER_MS and visible:
+	if state != Kind.DOWN or rises or not visible:
+		return
+	if about.get("chorus", false) and led():
+		if mine and state_ms > VOICE_DOWN_MS:
+			var here: Vector3 = position
+			rise(0.6)
+			position = here
+	elif about.get("yields", false):
+		visible = state_ms < YIELDS_MS
+	elif state_ms > GONE_AFTER_MS:
 		visible = false
 		show_art("gone", position, facing(), 0.8)
 
@@ -173,6 +191,11 @@ func _care() -> void:
 			show_art("mend", friend.position, friend.facing(), 1.0)
 			if mine:
 				friend.heal(friend.most_health * float(mends["share"]))
+
+
+## Somebody sings first, and the others follow.
+func led() -> bool:
+	return friends.any(func(friend: Foe) -> bool: return friend.about.get("leads", false) and friend.alive())
 
 
 ## Who needs its flask most, or null.
@@ -279,6 +302,8 @@ func _floor() -> float:
 func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power = Power.new()) -> String:
 	if waiting:
 		return "miss"
+	if spared:
+		health = most_health
 	var finishes: bool = move.get("finisher", false)
 	if mine:
 		if finishes and alive() and state != Kind.BROKEN and _since_broken < LATE_FINISHER:
@@ -355,6 +380,13 @@ func fall() -> void:
 	if mind != null:
 		mind.forget()
 	super()
+	if about.get("yields", false):
+		play("broken", 0.1)
+	if about.get("leads", false):  # and the others wake up
+		for friend: Foe in friends:
+			if friend.alive() and friend.about.get("chorus", false):
+				friend.fall()
+				friend.play("broken", 0.2)
 
 
 func rise(share: float = 1.0) -> void:

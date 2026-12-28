@@ -80,6 +80,7 @@ var tint: Color = Color(0.36, 0.62, 0.50)
 var strokes: Array[RibbonStroke] = []
 var push: Vector3 = Vector3.ZERO
 var mine: bool = true  ## false when another game moves this fighter
+var pale: float = 0.0  ## how white the face and clothes are, for who speaks with one voice
 var rises: bool = true  ## gets up again without help
 var own_tint: Color = Color(0.36, 0.62, 0.50)  ## ink without a 内功
 var appearance: Dictionary = {}  ## see Appearance; empty for everybody who is not a hero
@@ -691,7 +692,7 @@ func _suffer(delta: float) -> void:
 	_chill_left -= delta
 	if chill > 0.0 and _chill_left <= 0.0:
 		chill = 0.0
-	glaze(maxf(clampf(chill * 0.12, 0.0, 0.6), 0.45 if slowed > 0.0 else 0.0) if state != Kind.HELD or hold != Power.Hold.FROST else 0.9)
+	glaze(maxf(maxf(pale, clampf(chill * 0.12, 0.0, 0.6)), 0.45 if slowed > 0.0 else 0.0) if state != Kind.HELD or hold != Power.Hold.FROST else 0.9)
 	if bleed > 0.0 and alive():
 		var lost: float = minf(bleed, maxf(bleed, 6.0) * delta / BLEED_TIME)
 		bleed -= lost

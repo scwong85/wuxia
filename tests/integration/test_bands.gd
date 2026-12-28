@@ -41,6 +41,8 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 		var land: Terrain = Terrain.from_layout(StyleData.place(World.area(id)["place"]))
 		Fighter.land = land
 		for one: Dictionary in World.area(id).get("bands", []):
+			if Array(one.get("if", [])).any(func(needs: String) -> bool: return needs.begins_with("flag:")):
+				continue  # the story calls them, and they are meant to come
 			var band: Band = Band.make(one, 4)
 			var ground: float = band.roam + float(one.get("sight", Band.SIGHT))
 			var calm: Array = [Terrain.pair(StyleData.place(World.area(id)["place"])["start"])]

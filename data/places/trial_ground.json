@@ -1,0 +1,45 @@
+{
+	"name": "试武场",
+	"english": "The Trial Ground",
+	"half": [16, 10.5],
+	"start": [-11.4, 1],
+	"goal": [0, 0],
+	"solids": [
+		{ "kind": "wall", "at": [0, -10.2], "size": [26, 0.6], "top": 1.9 },
+		{ "kind": "rock", "at": [13.4, 6.4], "size": [3, 2.6], "round": true, "top": 1.4 },
+		{ "kind": "rock", "at": [-13.6, -7], "size": [2.8, 2.6], "round": true, "top": 1.3 },
+		{
+			"kind": "pine",
+			"at": [13, -6.6],
+			"size": [3.2, 3.2],
+			"round": true,
+			"top": 3.2,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"tree": false,
+			"at": [13, -6.6],
+			"size": [2.4, 2.4],
+			"round": true,
+			"top": 5.4,
+			"base": 5.1
+		}
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Banner", "at": [-8, -8.2] },
+		{ "kind": "Banner", "at": [-4, -8.6] },
+		{ "kind": "Banner", "at": [0, -8.8] },
+		{ "kind": "Banner", "at": [4, -8.6] },
+		{ "kind": "Banner", "at": [8, -8.2] },
+		{ "kind": "Jar", "at": [11.4, 2.6] },
+		{ "kind": "Jar", "at": [12, 2] },
+		{ "kind": "Crate", "at": [-11.4, -4.6], "turn": 20 }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [0, -11.2], "size": [30, 0.8], "count": 9, "clump": true },
+		{ "kind": "Bamboo", "at": [15.6, 0], "size": [0.8, 18], "count": 6, "clump": true },
+		{ "kind": "Grass", "at": [0, 1], "size": [31, 19], "count": 70 }
+	]
+}
