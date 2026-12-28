@@ -1,5 +1,7 @@
 # World design: second draft
 
+**Set aside: the story now follows [story-bible.md](story-bible.md).** Regions, areas and people from here are used again there; the reflections are not.
+
 **A draft to review. Nothing here is built.** The first draft was built on lamps; this one keeps its story and its regions and puts a new idea at the heart. Names marked * exist in the game today; everything else can be changed freely.
 
 ![Map of the river](world-map.png)

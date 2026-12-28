@@ -1,5 +1,7 @@
 # Story beats for every 内功 and every style
 
+**The world has changed since: see [story-bible.md](story-bible.md), section 10, for the styles of the road. The order of the arts and the beats of the schools still hold.**
+
 **Ideas to choose from. None of them is built.** They use the regions and people of the second world draft (`world-design.md`), where the water remembers. Each beat rests on a person and an action, so most of them would survive another world. Today every art already has a place in the sample world, so that it can be tried (see `martial-arts-guide.md`).
 
 ## 1. How arts are found
