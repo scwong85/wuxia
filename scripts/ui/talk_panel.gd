@@ -2,6 +2,9 @@ class_name TalkPanel
 extends Screen
 ## Somebody speaks to the hero: a name, what they say, and answers to choose from.
 
+const LEAST: float = 130.0
+const EDGES: float = 56.0  ## room above and below the words, with the line for a controller
+
 var _closing: Callable
 
 
@@ -33,10 +36,13 @@ func hush() -> void:
 	cancel()
 
 
-## Low on the screen, so that whoever speaks can be seen.
+## Low on the screen, so that whoever speaks can be seen. As tall as the words need, so that every answer is in sight.
 func _process(delta: float) -> void:
 	super(delta)
 	if visible:
+		var room: float = get_viewport_rect().size.y / scale.y - 28.0 - EDGES
+		_scroll.custom_minimum_size.y = minf(maxf(rows.get_combined_minimum_size().y, LEAST), room)
+		reset_size()
 		position.y = maxf(get_viewport_rect().size.y - size.y * scale.y - 14.0, 0.0)
 
 

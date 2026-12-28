@@ -164,8 +164,9 @@ func _hero(hero: HeroRecord) -> void:
 	_points_block(side, hero)
 	var fights: VBoxContainer = slip(side)
 	words(fights, "Fighting with", 20)
+	var hands: PackedStringArray = PackedStringArray() if hero.unarmed() else hero.in_hands()
 	for place: int in 3:
-		var id: String = hero.inner if place == 2 else hero.hands[place] if place < hero.hands.size() else ""
+		var id: String = hero.inner if place == 2 else hands[place] if place < hands.size() else ""
 		_fights_with(fights, hero, ["First hand", "Second hand", "内功"][place], id)
 	var level: VBoxContainer = slip(side)
 	var line: HBoxContainer = row(level)
@@ -251,6 +252,9 @@ func _fights_with(card: Node, hero: HeroRecord, role: String, id: String) -> voi
 	words(line, art_name(id), 21)
 	if hero.calls(id):
 		plain(line, "waits for you", 16, 1.0, PaperTheme.SEAL)
+	if hero.lent.has(id):
+		plain(line, "borrowed", 18, 0.85)
+		return
 	plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.85)
 
 
@@ -324,7 +328,7 @@ func _points_page(hero: HeroRecord) -> void:
 	button(top, "Back", cancel)
 	words(top, Words.say("%d points to spend. Every level brings %d; one attribute takes at most %d.") % [left, Attributes.EACH_LEVEL, Attributes.MOST], 19, 1.0, PaperTheme.SEAL if left > 0 else PaperTheme.INK)
 	button(top, "Suggested", func() -> void:
-		_draft = Attributes.suggest(hero.level(), hero.hands)
+		_draft = Attributes.suggest(hero.level(), hero.in_hands())
 		refresh(), free and hero.level() > 1)
 	button(top, "All back", func() -> void:
 		_draft = {}
@@ -390,9 +394,9 @@ func _feats(line: Node, feats: Array, now: int) -> void:
 ## What the hero can do now, and what the points on the page would make of it.
 func _compare(parent: Node, hero: HeroRecord) -> void:
 	var kept: Dictionary[String, int] = hero.points
-	var before: Array[Array] = Attributes.sheet(hero.build(), hero.hands)
+	var before: Array[Array] = Attributes.sheet(hero.build(), hero.in_hands())
 	hero.points = _draft
-	var after: Array[Array] = Attributes.sheet(hero.build(), hero.hands)
+	var after: Array[Array] = Attributes.sheet(hero.build(), hero.in_hands())
 	hero.points = kept
 	var card: VBoxContainer = slip(parent, 0.5)
 	for i: int in before.size():

@@ -87,6 +87,8 @@ func _on_hit(hit: Dictionary) -> void:
 		spill.call()
 	var quiet: float = _quiet(attacker)
 	sound.play("contact_" + family["sound"], (0.0 if heavy else -3.0) + quiet, 0.9 if heavy else 1.0)
+	if attacker.style().get("weapon", {}).get("model", "") == Person.GUARDS:
+		sound.play("contact_iron", (-4.0 if heavy else -8.0) + quiet, 0.85 if heavy else 1.0)
 	sound.play("body_heavy" if heavy else "body", (0.0 if heavy else -4.0) + quiet)
 	if watched in [attacker, hit["target"]]:
 		camera.kick(hit["direction"], 0.75 if heavy else (0.2 if hit["last"] else 0.08))

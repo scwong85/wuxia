@@ -226,7 +226,7 @@ func _process(delta: float) -> void:
 		if one["left"] <= 0.0:
 			_toasts.erase(one)
 	_news_left = maxf(_news_left - delta, 0.0)
-	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch
+	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch and not _arena.hero.bare
 	_corner.visible = not covered and not settings.visible
 	small_map.visible = _arena.ready_to_play and _arena.shows_map() and Settings.kept("small_map", true) and not covered and not settings.visible and not (Settings.on_touch and _menu_open)
 	small_map.position = Vector2(_bars.size.x - MiniMap.SIDE - 16.0, _corner.position.y + _corner.size.y + 8.0)
@@ -268,6 +268,8 @@ func _list_arts(style: Dictionary) -> void:
 func _draw_arts(hero: Fighter) -> void:
 	var middle: Vector2 = Vector2(_bars.size.x * 0.5, _bars.size.y - 52.0)
 	_draw_remedy(middle + Vector2(-104, 8))
+	if hero.bare:
+		return
 	for i: int in hero.styles.size():
 		var style: Dictionary = hero.styles[(hero.slot + i) % hero.styles.size()]
 		var r: float = 30.0 if i == 0 else 18.0

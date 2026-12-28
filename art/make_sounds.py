@@ -99,6 +99,8 @@ SOUNDS = {
     "dragon": (mix(roar(1.7), 0.55 * noise(1.7, 160, 1500) * swell(time(1.7), 0.42, 0.38), 0.5 * tone(1.2, 120, 38, 3) * fall(time(1.2), 0.03, 3)), 0.75),
     # Three swallows from a gourd.
     "drink": (sum(np.pad(tone(0.13, 210 + 40 * i, 430 + 60 * i, 22) * swell(time(0.13), 0.05, 0.03), (int(RATE * 0.15 * i), int(RATE * 0.15 * (2 - i)))) for i in range(3)), 0.4),
+    # Iron gauntlets and leg guards: a short, dull clank over the blow of a fist. The last one, so that the others stay as they were.
+    "contact_iron": (mix(ring(0.26, [(980, 1), (1530, 0.7), (2470, 0.45), (3320, 0.2)], 24), 0.5 * noise(0.05, 1500, 6000) * fall(time(0.05), 0.001, 90)), 0.5),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)

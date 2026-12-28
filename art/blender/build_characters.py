@@ -289,6 +289,7 @@ def main():
     heroes.parts(body, body_part, lambda name, made: person(name, rig, made, ink), lambda make: costume(make, rig))
     for name, (triangles, paint, hem, clothes, weapon) in PEOPLE.items():
         person(name, rig, [body_part(body, triangles, paint, hem, lambda v: v.z > 1.575 and abs(v.x) < 0.2), costume(clothes, rig, weapon), costume(head(HEADS[name]), rig)], ink)
+    person("Guards", rig, [costume(c.guards, rig)], ink)  # worn and not held, see Person.wield
     for name, build in WEAPONS.items():
         held = c.Shape()
         build(held)

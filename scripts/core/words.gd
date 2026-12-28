@@ -71,7 +71,7 @@ static func teach(data: Variant) -> void:
 			var what: Variant = data[key]
 			if what is String and (key == "name" or FIELDS.has(key) or key == "english" and not data.has("name")):
 				_keep(data, key, what, str(data.get("english", "")) if key == "name" else "")
-			elif key == "milestones":
+			elif key == "milestones" or key in ["text", "reply"] and what is Array:
 				for i: int in what.size():
 					_keep(what, i, what[i], "")
 			else:

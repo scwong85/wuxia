@@ -4,6 +4,7 @@
 	"english": "Elder Shi",
 	"about": "",
 	"family": "fist",
+	"weapon": { "model": "Guards", "tip": 0.12 },
 	"school": "",
 	"stance": "fist_idle",
 	"brush": { "split": 0, "wash": 0, "bump": 0.25 },

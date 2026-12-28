@@ -178,8 +178,9 @@ func _show_the_way() -> void:
 
 ## The hero in the fight becomes what the record says.
 func wear_record() -> void:
+	hero.lay_down(record.unarmed())
 	if Array(record.in_hands()) != hero.styles.map(func(style: Dictionary) -> String: return style["id"]):
-		hero.slot = 0 if record.lent != "" else hero.slot
+		hero.slot = 0 if not record.lent.is_empty() else hero.slot
 		hero.take_up(record.in_hands())
 	hero.appearance = record.appearance
 	hero.shown = Appearance.shown(record.worn)
@@ -673,7 +674,7 @@ func _next_line() -> void:
 			_tell_news(record.story.act(one.get("then", []), record))
 			talk.hush()
 			if one.has("reply"):
-				talk.say(who, one["reply"], {}, _next_line)
+				_say_all(who, _pages_of(one["reply"]), {}, _next_line)
 			else:
 				_next_line()
 	talk.say(who, line["text"], answers, _next_line)
@@ -783,7 +784,22 @@ func speak_to(id: String) -> void:
 		if answers.size() == 1:
 			answers["Farewell."] = talk.cancel
 	_people[id].look_at(Vector3(hero.position.x, _people[id].position.y, hero.position.z), Vector3.UP, true)
-	talk.say(World.person(id)["name"], part["text"], answers, _heard_out.bind(id, part) if part.get("answers", []).is_empty() else Callable())
+	_say_all(World.person(id)["name"], _pages_of(part["text"]), answers, _heard_out.bind(id, part) if part.get("answers", []).is_empty() else Callable())
+
+
+## A longer speech comes page by page, and the answers with its last one.
+## What begins with ~ is not said by them, but told.
+func _say_all(who: String, pages: Array, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable()) -> void:
+	var text: String = str(pages[0])
+	var from: String = "" if text.begins_with("~") else who
+	if pages.size() > 1:
+		talk.say(from, text.trim_prefix("~"), {}, _say_all.bind(who, pages.slice(1), answers, closing))
+	else:
+		talk.say(from, text.trim_prefix("~"), answers, closing)
+
+
+static func _pages_of(text: Variant) -> Array:
+	return text if text is Array else [text]
 
 
 func _trade(id: String) -> void:
@@ -807,7 +823,7 @@ func _heard_out(id: String, part: Dictionary) -> void:
 func _answer(id: String, one: Dictionary) -> void:
 	_after_talk(record.story.act(one.get("then", []), record))
 	if one.has("reply"):
-		talk.say(World.person(id)["name"], one["reply"])
+		_say_all(World.person(id)["name"], _pages_of(one["reply"]))
 	else:
 		talk.cancel()
 
@@ -1530,8 +1546,9 @@ func _has_news(id: String) -> bool:
 			return true
 		if goal_now[1] == id and (goal_now[0] in ["talk", "lead"] or goal_now[0] == "bring" and record.story.items.get(goal_now[2], 0) >= int(goal_now[3])):
 			return true
+	var lends: bool = record.story.tasks.keys().any(func(task: String) -> bool: return record.story.goal_of(task)[1] in ["lend", "second"])
 	return ([World.words_of(id, record)] + World.words_of(id, record).get("answers", [])).any(func(part: Dictionary) -> bool:
-		return part.get("then", []).any(func(what: String) -> bool: return what.begins_with("start:")))
+		return part.get("then", []).any(func(what: String) -> bool: return what.begins_with("start:") or what.begins_with("flag:bout_") or lends and what.begins_with("lend:")))
 
 
 func shows_map() -> bool:

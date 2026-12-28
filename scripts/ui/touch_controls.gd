@@ -3,6 +3,7 @@ extends Control
 ## A stick and buttons for fingers. Fingers are read here and not through Button nodes, because those only follow the first one.
 
 const STICK: float = 84.0
+const ARMED: PackedStringArray = ["light", "strong", "ultimate", "swap"]  ## not there without a weapon
 const EDGE: float = 22.0
 const DRAW_TO: float = 110.0  ## how far a finger is drawn for the longest leap
 
@@ -148,7 +149,7 @@ func _pad_at(at: Vector2) -> String:
 	var best: String = ""
 	var closest: float = 1.18  # a little beside a button still counts
 	for id: String in pads:
-		if id == "near" and _near.is_empty() or id == "remedy" and _stage.remedy().is_empty():
+		if _stage.hero.bare and id in ARMED or id == "near" and _near.is_empty() or id == "remedy" and _stage.remedy().is_empty():
 			continue
 		var far: float = at.distance_to(pads[id]["at"]) / float(pads[id]["r"])
 		if id == "near":
@@ -171,7 +172,7 @@ func _draw() -> void:
 	draw_circle(middle + Settings.touch_stick * _reach() * 0.7, _reach() * 0.42, Color(PaperTheme.INK, 0.65), true, -1.0, true)
 	var hero: Fighter = _stage.hero
 	for id: String in pads:
-		if id == "near":
+		if id == "near" or hero.bare and id in ARMED:
 			continue
 		var there: float = 0.9
 		var ink: Color = PaperTheme.INK

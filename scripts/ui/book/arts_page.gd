@@ -30,6 +30,9 @@ func back() -> bool:
 
 
 func show_in(hero: HeroRecord) -> void:
+	if hero.opening():
+		Screen.words(_book.rows, "At the Spring Trial you fight with borrowed weapons, and without 内功. Once you have a master, their arts stand here.", 22)
+		return
 	if not hero.art(_chart).is_empty():
 		_chart_page(hero, _chart)
 	elif _place >= 0:

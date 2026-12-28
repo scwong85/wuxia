@@ -218,7 +218,7 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump"]
+const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well"]
 
 
 static func place(file: String, data: Dictionary) -> PackedStringArray:
@@ -406,6 +406,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 	var tasks: Dictionary = _object(data.get("tasks"))
 	var things: Dictionary = _object(data.get("things"))
 	var opening: Dictionary = _object(data.get("opening"))
+	if not opening.get("edition") is float:
+		say.call("opening.edition", "must be a number, another one whenever the steps of the prologue change")
 	if not areas.has(opening.get("area")) or not tasks.has(opening.get("task")) or not StyleData.player_styles().has(str(opening.get("style"))):
 		say.call("opening", "needs an area, a task and a style")
 	for id: String in _object(data.get("scenes")):
@@ -526,7 +528,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 
 static func _texts(here: String, one: Dictionary, fields: Array, say: Callable) -> void:
 	for field: String in fields:
-		if not one.get(field) is String:
+		var pages: Variant = one.get(field)
+		if not (pages is String or field == "text" and pages is Array and not pages.is_empty() and pages.all(func(page: Variant) -> bool: return page is String)):
 			say.call("%s.%s" % [here, field], "must be a text")
 
 

@@ -42,6 +42,7 @@ var climbs: bool = false  ## runs up the wall in its way
 var climbing: bool = false
 var swims: bool = false  ## runs over water, and may fall off a roof
 var slot: int = 0
+var bare: bool = false  ## nothing in the hands: walks, leaps and dashes, but cannot strike
 var state: Kind = Kind.FREE
 var state_ms: float = 0.0
 var health: float
@@ -142,7 +143,7 @@ func family() -> String:
 
 
 func stance() -> String:
-	return style()["stance"]
+	return style()["stance"] if not bare else "idle"
 
 
 ## Takes on another build. Health and posture keep their share.
@@ -190,6 +191,17 @@ func take_up(ids: PackedStringArray) -> void:
 		styles.append(StyleData.load_style(id))
 	slot = mini(slot, styles.size() - 1)
 	_take_signs()
+	_leave()
+	show_weapon()
+	if state != Kind.DOWN:
+		_rest()
+
+
+## Lays the weapon down, or takes it up again.
+func lay_down(down: bool) -> void:
+	if bare == down:
+		return
+	bare = down
 	_leave()
 	show_weapon()
 	if state != Kind.DOWN:
@@ -312,6 +324,8 @@ func _act(now: float) -> void:
 
 ## With the six buttons a press may wait for its art, and dashes keep a little apart.
 func _may(wanted: String) -> bool:
+	if bare and wanted in ["light", "strong", "ultimate", "swap"]:
+		return false
 	if kit == null:
 		return true
 	if not _goes_on.is_empty() and wanted in ["light", "strong", "ultimate"]:
@@ -522,6 +536,9 @@ func swap() -> void:
 
 
 func show_weapon() -> void:
+	if bare:
+		wield("")
+		return
 	var weapon: Dictionary = style().get("weapon", {})
 	wield(str(weapon.get("model", _own_weapon if family() != "fist" else "")), float(weapon.get("tip", 0.98)), bool(weapon.get("left", false)))
 

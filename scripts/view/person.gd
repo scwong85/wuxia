@@ -4,11 +4,17 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
+const GUARDS: String = "Guards"  ## 铁护手 and 铁护腿: a weapon that is worn on the arms and legs and not held
+const ARM: Vector2 = Vector2(1.441, -0.066)  ## height and depth of the arms in the pose in which people.glb is made
+const KEPT: int = 16  ## bodies with tied sleeves that are remembered
 const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "wind_idle", "kick_idle", "staff_idle", "fan_idle", "needle_idle", "lamp_idle", "bow_idle", "run"]
 
 static var _weapons: Dictionary[String, Mesh] = {}
 static var _clips: PackedStringArray = []
+static var _guards_skin: Skin
+static var _tied: Dictionary[Mesh, Mesh] = {}
 
+var iron: MeshInstance3D  ## what is worn as a weapon, see GUARDS
 var body: MeshInstance3D
 var held: MeshInstance3D  ## the weapon in the hand; hidden when there is none, or when it is part of the body
 var other: MeshInstance3D  ## its twin in the left hand; only a few weapons have one
@@ -23,6 +29,7 @@ var beast: bool = false  ## an animal from beasts.glb, see Beast
 var _late: float = 0.0  ## how far an animal's body is still behind its turn
 var _grip: int
 var _weapon: String = ""
+var _loose: Mesh  ## the body with its sleeves as they were sewn
 var _shown: Dictionary = {}  ## the equipment that can be seen
 
 
@@ -42,6 +49,7 @@ func _init(kind: String, weapon: String = "") -> void:
 		var piece: MeshInstance3D = found
 		if piece.name == kind:
 			body = piece
+			_loose = piece.mesh
 			_paint(piece)
 		else:
 			piece.free()
@@ -56,17 +64,59 @@ func _init(kind: String, weapon: String = "") -> void:
 
 ## Takes a weapon from people.glb into the hand; "" empties it. `twin` puts the same into the left hand.
 func wield(weapon: String, length: float = 0.98, twin: bool = false) -> void:
-	held.visible = weapon != ""
+	held.visible = weapon != "" and weapon != GUARDS
+	_strap_on(weapon == GUARDS)
 	if twin and other == null:
 		_grow_left()
 	if other != null:
 		other.visible = twin
 	tip = length
 	_weapon = weapon
-	if weapon != "":
+	if held.visible:
 		held.mesh = Outfit.weapon(weapon, _shown)
 		if twin:
 			other.mesh = held.mesh
+
+
+## Puts the iron on or off. It bends with the arms and legs, and the sleeves are tied under it.
+func _strap_on(on: bool) -> void:
+	if beast:
+		return
+	if on:
+		if iron == null:
+			iron = MeshInstance3D.new()
+			body.get_parent().add_child(iron)
+			iron.skeleton = body.skeleton
+			_paint(iron)
+		iron.mesh = Outfit.weapon(GUARDS, _shown)
+		iron.skin = _guards_skin
+	if iron != null:
+		iron.visible = on
+	body.mesh = _tie(_loose) if on else _loose
+
+
+## The same body with narrow sleeves from the elbows on.
+static func _tie(loose: Mesh) -> Mesh:
+	if _tied.has(loose):
+		return _tied[loose]
+	if _tied.size() >= KEPT:
+		_tied.erase(_tied.keys()[0])
+	var arrays: Array = loose.surface_get_arrays(0)
+	var places: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	for i: int in places.size():
+		var out: float = absf(places[i].x)
+		if out < 0.45 or out > 0.80 or places[i].y < 1.1:
+			continue
+		var off: Vector2 = Vector2(places[i].y, places[i].z) - ARM
+		var most: float = lerpf(0.082, 0.070, clampf((out - 0.5) / 0.2, 0.0, 1.0)) if out > 0.5 else 0.12
+		if off.length() > most:
+			off = ARM + off.normalized() * most
+			places[i] = Vector3(places[i].x, off.x, off.y)
+	arrays[Mesh.ARRAY_VERTEX] = places
+	var made: ArrayMesh = ArrayMesh.new()
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_tied[loose] = made
+	return made
 
 
 ## The left hand has no bone for a weapon: it holds one the way the right hand does, mirrored.
@@ -86,7 +136,10 @@ func _grow_left() -> void:
 static func weapon_mesh(kind: String) -> Mesh:
 	if not _weapons.has(kind):
 		var model: Node = MODEL.instantiate()
-		_weapons[kind] = (model.find_child(kind) as MeshInstance3D).mesh
+		var piece: MeshInstance3D = model.find_child(kind)
+		_weapons[kind] = piece.mesh
+		if kind == GUARDS:
+			_guards_skin = piece.skin
 		model.free()
 	return _weapons[kind]
 
@@ -148,17 +201,18 @@ func line_of(point: String) -> PackedVector3Array:
 func wear(kind: String) -> void:
 	var model: Node = MODEL.instantiate()
 	var next: MeshInstance3D = model.find_child(kind)
-	body.mesh = next.mesh
+	_loose = next.mesh
 	body.skin = next.skin
 	model.free()
+	wield(_weapon, tip, other != null and other.visible)
 
 
 ## Puts on a hero of one's own, see Appearance and Outfit.
 func dress(look: Dictionary, shown: Dictionary, sash: Color) -> void:
-	body.mesh = Outfit.mesh(look, shown, sash)
+	_loose = Outfit.mesh(look, shown, sash)
 	body.skin = Outfit.skin
 	_shown = shown
-	wield(_weapon, tip)
+	wield(_weapon, tip, other != null and other.visible)
 
 
 ## The names of all animations.

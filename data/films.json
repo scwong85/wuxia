@@ -456,33 +456,33 @@
 			{
 				"from": 2.4,
 				"to": 6.8,
-				"text": "A land of rivers, six schools, and every one of them was right."
+				"text": "There were six schools in the river country, and all six were right."
 			},
-			{ "from": 7.7, "to": 11.1, "text": "For sixty years they fought." },
-			{ "from": 11.7, "to": 15, "text": "In the end nobody remembered why." },
+			{ "from": 7.7, "to": 11.1, "text": "They fought about it for sixty years." },
+			{ "from": 11.7, "to": 15, "text": "By the end, nobody could have told you why." },
 			{
 				"from": 16.1,
 				"to": 19.8,
 				"text": "Then somebody in a white mask walked out between two armies,"
 			},
-			{ "from": 20.2, "to": 23.2, "text": "and sat down on the bare ground." },
-			{ "from": 23.9, "to": 26.6, "text": "One sentence was enough." },
-			{ "from": 28, "to": 30.3, "text": "Everybody agreed." },
-			{ "from": 30.9, "to": 33.7, "text": "Nine years of peace followed." },
-			{ "from": 34, "to": 37, "text": "Not one quarrel. And not one new song." },
-			{ "from": 37.9, "to": 41.7, "text": "About the nineteen days after that" },
-			{ "from": 42.7, "to": 44.3, "text": "nobody says a word." },
+			{ "from": 20.2, "to": 23.2, "text": "and sat down on the ground." },
+			{ "from": 23.9, "to": 26.6, "text": "It only took one sentence." },
+			{ "from": 28, "to": 30.3, "text": "And everybody agreed." },
+			{ "from": 30.9, "to": 33.7, "text": "They had nine years of peace after that." },
+			{ "from": 34, "to": 37, "text": "Not one fight. Not one new song, either." },
+			{ "from": 37.9, "to": 41.7, "text": "As for the nineteen days that came next," },
+			{ "from": 42.7, "to": 44.3, "text": "people don't talk about them." },
 			{
 				"from": 44.9,
 				"to": 47.7,
-				"text": "Last autumn, five of them kept a place empty.",
+				"text": "Last autumn five people sat down and left a sixth place empty.",
 				"light": true
 			},
-			{ "from": 48.3, "to": 50.4, "text": "Somebody came.", "light": true },
+			{ "from": 48.3, "to": 50.4, "text": "Somebody took it.", "light": true },
 			{
 				"from": 51,
 				"to": 53.9,
-				"text": "And ever since, every night, the same dream.",
+				"text": "And you've had the same dream every night since.",
 				"light": true
 			},
 			{ "from": 57.4, "to": 59.7, "text": "Prologue: The Spring Trial", "title": true }

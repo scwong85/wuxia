@@ -38,8 +38,10 @@ func show_heroes() -> void:
 		if hero != null:
 			words(card, hero.name if hero.name != "" else "Nameless", 28)
 			words(card, Words.say("Level %d   ·   %d journeys") % [hero.level(), hero.count])
-			for id: String in hero.hands:
+			for id: String in ([] if hero.opening() else Array(hero.hands)):
 				words(card, "%s   %s" % [art_name(id), Words.say(Build.TIERS[hero.tier(id)])], 18)
+			if hero.opening():
+				words(card, World.task(World.opening()["task"])["name"], 18)
 			if hero.inner != "":
 				words(card, art_name(hero.inner), 18)
 			main_button(card, "Play", func() -> void: _choose(slot, hero))

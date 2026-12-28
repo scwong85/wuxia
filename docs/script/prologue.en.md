@@ -98,7 +98,7 @@ He'd set up a little table by the wall. He had paste on his fingers, and a face 
 
 The trial ground was a square of sand on the east side of the village. Each of the five masters had a flag and a corner of it, and everybody who'd come to watch was squeezed in along the wall.
 
-The elder walked out to the middle and gave them the rules. "Before you fight, you go to one of the masters and you borrow a weapon! Everybody fights with a borrowed one! That way nobody can say it was the sword that won!"
+The elder walked out to the middle and gave them the rules. "Before you fight, you go to one of the masters and you borrow a weapon! Everybody fights with a borrowed one! That way nobody can say it was the sword that won! Beat a master's pupil with that master's own weapon, and you get a tally. Five masters, five weapons, five tallies! And no inner arts! Today it's hands and eyes, nothing else!"
 
 "And nobody dies!" added Captain Huo, who only had the one volume, and it was loud. "I walked three hundred miles for recruits, and dead ones don't march!"
 
@@ -196,13 +196,13 @@ It made you happy. It also scared you a little, because you couldn't think where
 
 [Use the salve, and write what you've learned into the book]
 
-### Three bouts
+### Five bouts
 
-After that came the real thing: three bouts, each with the weapon of a different master and against that master's own pupil, and a wooden tally for each one you won. So you went and borrowed a second weapon from a second master.
+After that came the real thing: five bouts, each with the weapon of a different master and against that master's own pupil, no inner arts allowed, and a wooden tally for each one you won. Most people who came to the Trial won one, and were proud of it till the day they died. Before it started you went and borrowed a second weapon from a second master, to get used to changing from one to the other.
 
 It should have got in the way of the first one. Ask anybody who's tried it: your hands have to half forget the one thing to make room for the other. Yours didn't. One was long and one was short, one was quick and one was slow, and it was like hearing the same sentence twice, in two different accents, in a language you'd been speaking since before you could talk.
 
-[Win three bouts, each with a different master's weapon. Each win has a passage of its own]
+[Win five bouts, each with only one master's weapon, until you have used all five. Each win has a passage of its own]
 
 **Green Eaves.** The pupil bowed and told you that he'd started at six and was nineteen now. He was good. It was like standing under a gutter in a storm, steel everywhere, and all of it ringing. So you shut your eyes. (You'd wonder about that afterward. Who *does* that?) You listened to it rain, and in the middle of the rain there was a hole, exactly one beat long, and you put the sword through it. When you looked again the point was three inches from his throat, and he'd gone the color of milk.
 
@@ -234,7 +234,7 @@ The wagon stopped. He sat down in the sand with a puzzled look, like a man who's
 
 ### The last bout
 
-"Three tallies," said the elder. "Three weapons, and this morning you'd never touched a one of them." He turned the tallies over and over in his fingers. "I've been running this Trial for thirty years. We had one like you back in, oh, it must have been… there was that girl, the year of the…" You could see him in there, going from room to room and opening doors. "Now, isn't that funny," he said finally. "I can't come up with a single one."
+"Five tallies," said the elder. "Five weapons, and this morning you'd never touched a one of them." He turned the tallies over and over in his fingers. "I've been running this Trial for thirty years. We had one like you back in, oh, it must have been… there was that girl, the year of the…" You could see him in there, going from room to room and opening doors. "Now, isn't that funny," he said finally. "I can't come up with a single one."
 
 You looked up. Everybody knew the five schools couldn't stand each other, and that their masters hardly said good morning when they met. Now all five were standing side by side at the edge of the sand. They weren't talking. They were looking at you.
 

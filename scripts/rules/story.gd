@@ -5,7 +5,7 @@ class_name Story
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
-## leads there. "lend:style" puts a borrowed weapon into the hands, "lend:" gives it back. "join:school". "lean:ask" and "lean:decide" count
+## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
 ## quietly how somebody treats others.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
@@ -111,9 +111,13 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 			"film", "scene", "go":
 				ahead.append(effect)
 			"lend":
-				hero.lent = what
-				if what != "":
+				if what == "":
+					hero.lent.clear()
+				else:
+					hero.borrow(what)
 					news.append(Words.say("Borrowed: %s") % StyleData.told_name(what))
+					if hero.lent.size() > 1:
+						news.append_array(happened("do", "second", hero))
 			"join":
 				hero.join(what)
 			"lean":
@@ -245,7 +249,8 @@ func _go_on(id: String, hero: HeroRecord) -> PackedStringArray:
 	while tasks.has(id) and int(tasks[id]["step"]) < steps.size():
 		var goal: PackedStringArray = goal_of(id)
 		if not (goal[0] == "win" and holds("won:" + goal[1], hero) or goal[0] == "visit" and seen.has(goal[1]) or goal[0] == "flag" and flags.has(goal[1]) \
-				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0):
+				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0 \
+				or goal[0] == "do" and goal[1] == "second" and hero.lent.size() > 1):
 			if goal[0] == "lead":
 				tasks[id]["with"] = true
 			news.append(step_text(id))
@@ -267,7 +272,7 @@ func _end(id: String, hero: HeroRecord) -> PackedStringArray:
 # --- Saving
 
 func to_data() -> Dictionary:
-	return {"flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "tasks": tasks.duplicate(true)}
+	return {"edition": int(World.opening()["edition"]), "flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "tasks": tasks.duplicate(true)}
 
 
 ## Keeps what this version knows.

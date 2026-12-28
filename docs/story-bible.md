@@ -161,7 +161,7 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 
 ### Prologue
 
-**Built in version 0.20.0,** about half an hour, in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
+**Built in version 0.20.0, told anew in version 0.22.0** ([Chinese](script/prologue.zh.md), [English](script/prologue.en.md)), in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
 
 **The opening film** (version 0.21.0) comes before it, one minute, painted. It says only what the world itself believes, and shows a little more than it says:
 
@@ -178,10 +178,10 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 
 | Place | What happens | What is learned |
 | --- | --- | --- |
-| 老磨坊, morning | The dream in which everybody breathes in at once. The aunt, the old jars, a bout with 阿树. They remember the well in different places | Moving, talking, the chain, the strong blow, the perfect dash, the answer, medicine, points |
-| 溪边村 · 春试 | The five masters, who came "as every year". A mender of books asks what the flood was like. The players miss three rolls of white cloth | Tasks |
-| 溪上竹海 | Wolves, boars, and a man from the north who remembers a war that nobody else does | Leaping, searching |
-| 试武场 | Three bouts, each with the weapon of another master, then 阿树 again | Five of the weapons, changing them, the ultimate |
+| 老磨坊, morning | The dream in which everybody breathes in at once. A name tag that should have worn smooth long ago and has not. The aunt cannot remember your mother's tune | Moving, picking up, talking |
+| 溪边村 · 春试 | The five masters, who came "as every year". A mender of books asks what the flood was like. 阿树 is waiting for you | Paths, talking |
+| 试武场 | Empty hands until a master lends a weapon, and every weapon feels like an old friend. A bout with 阿树, who remembers the well in another place. Then five bouts, one with the weapon of each master, without 内功, and 阿树 once more | The chain, the strong blow, the perfect dash, the answer, medicine, points, changing weapons, the ultimate, all five weapons |
+| 溪上竹海 | The players miss three bolts of white cloth. Wolves, boars, and a man from the north who remembers a war that nobody else does | Leaping, searching |
 | 溪边村 · 黄昏 | The play. The village speaks along. The chorus strikes in one breath, then rises again as long as somebody sings first, then 阿树 leads it, and for one moment your hands remember everything | Many enemies at once, finding the leader, what you will be one day |
 | After it | Nobody remembers. Five offers | The school |
 

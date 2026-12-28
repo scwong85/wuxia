@@ -31,7 +31,7 @@ shot(0, 7.6, [[0, 0, 10, 1.0], [7.6, 60, -20, 1.14]], [
     layer("a_drop", [[0.15, 800, -60, 0.05], [0.7, 800, 360, 0.09]], show=[0.15, 0.7]),
     layer("a_drop", [[0.7, 800, 360, 0.25], [1.1, 800, 360, 0.8], [3.4, 800, 360, 0.95]], show=[0.7, 3.5], alpha=[[1.5, 1], [3.3, 0]], reveal=[0.62, 1.1, "spread"]),
 ])
-say(2.4, 6.8, "A land of rivers, six schools, and every one of them was right.")
+say(2.4, 6.8, "There were six schools in the river country, and all six were right.")
 
 # 2. Sixty years
 shot(7.1, 9.75, [[7.1, 0, 0, 1.0], [7.9, 0, 0, 1.04], [8.02, 14, -10, 1.10], [8.2, 0, 0, 1.07], [9.75, 20, 0, 1.12]], [
@@ -52,8 +52,8 @@ shot(11.85, 15.6, [[11.85, 0, 0, 1.0], [12.7, 0, 0, 1.04], [12.82, 14, 12, 1.10]
     layer("b3_l", [[11.85, 260, 560, 0.95], [12.75, 500, 410, 0.95], [15.6, 530, 425, 0.95]], alpha=[[12.0, 0], [12.25, 1]]),
     layer("b3_cut", [800, 450], reveal=[12.66, 12.95, "right"], alpha=[[14.2, 1], [15.4, 0.4]]),
 ], paper=0.4)
-say(7.7, 11.1, "For sixty years they fought.")
-say(11.7, 15.0, "In the end nobody remembered why.")
+say(7.7, 11.1, "They fought about it for sixty years.")
+say(11.7, 15.0, "By the end, nobody could have told you why.")
 
 
 # 3. Somebody sits down
@@ -67,7 +67,7 @@ shot(15.2, 23.7, [[15.2, 0, -10, 1.0], [19.8, 0, 20, 1.08], [23.7, 0, 105, 1.55]
     layer("c_sit", [800, 598, 0.36], show=[20.15, 99], reveal=[20.1, 20.7, "spread"]),
 ] + armies(0, [0, 99]) + [layer("c_mist", [[15, 640, 850, 2.2], [24, 960, 850, 2.2]], even=True, depth=1.3)], paper=0.9)
 say(16.1, 19.8, "Then somebody in a white mask walked out between two armies,")
-say(20.2, 23.2, "and sat down on the bare ground.")
+say(20.2, 23.2, "and sat down on the ground.")
 
 # 4. One sentence
 shot(23.3, 27.0, [[23.3, 0, 0, 1.0], [27.0, 0, -14, 1.13]], [
@@ -81,8 +81,8 @@ shot(26.75, 30.7, [[26.75, 0, 40, 1.22], [30.7, 0, 0, 1.0]], field + [
     layer("c_sit", [800, 598, 0.36]),
     layer("d_ring", [[27.3, 800, 610, 0.1], [28.5, 800, 600, 2.6]], show=[27.3, 28.5], alpha=[[27.3, 0.8], [28.5, 0]]),
 ] + armies(0, [0, 27.62]) + armies(1, [27.62, 27.76]) + armies(2, [27.76, 99]) + [layer("c_mist", [800, 850, 2.2], depth=1.3)], paper=0.35)
-say(23.9, 26.6, "One sentence was enough.")
-say(28.0, 30.3, "Everybody agreed.")
+say(23.9, 26.6, "It only took one sentence.")
+say(28.0, 30.3, "And everybody agreed.")
 
 # 5. Nine years
 shot(30.3, 37.7, [[30.3, -60, 0, 1.02], [37.7, 60, 0, 1.10]], [
@@ -92,8 +92,8 @@ shot(30.3, 37.7, [[30.3, -60, 0, 1.02], [37.7, 60, 0, 1.10]], [
     layer("e_row", [800, 560, 1.0], reveal=[30.6, 32.0, "right"]),
     layer("a_water", [800, 800], depth=1.1),
 ] + [layer("a_boat", [[30.3, 60 + i * 370, 725, 0.62], [37.7, 140 + i * 370, 725, 0.62]], even=True, depth=1.2, alpha=[[31.0, 0], [31.8, 1]]) for i in range(5)], paper=0.7)
-say(30.9, 33.7, "Nine years of peace followed.")
-say(34.0, 37.0, "Not one quarrel. And not one new song.")
+say(30.9, 33.7, "They had nine years of peace after that.")
+say(34.0, 37.0, "Not one fight. Not one new song, either.")
 
 # 6. Nineteen days
 shot(37.3, 44.5, [[37.3, 0, 0, 1.0], [42.2, 0, 0, 1.08], [44.5, 0, 0, 1.08]], [
@@ -101,8 +101,8 @@ shot(37.3, 44.5, [[37.3, 0, 0, 1.0], [42.2, 0, 0, 1.08], [44.5, 0, 0, 1.08]], [
     layer("f_tally", [800, 420, 0.98], reveal=[37.9, 41.7, "written"]),
     layer("f_wipe", [800, 450, 2.0], reveal=[42.1, 43.0, "right"], still=1),
 ], paper=0.5)
-say(37.9, 41.7, "About the nineteen days after that")
-say(42.7, 44.3, "nobody says a word.")
+say(37.9, 41.7, "As for the nineteen days that came next,")
+say(42.7, 44.3, "people don't talk about them.")
 
 # 7. An empty place
 shot(44.3, 50.8, [[44.3, 0, 40, 1.0], [50.8, 0, -30, 1.16]], [
@@ -112,8 +112,8 @@ shot(44.3, 50.8, [[44.3, 0, 40, 1.0], [50.8, 0, -30, 1.16]], [
     layer("g_seats", [800, 690, 0.82], depth=0.95),
     layer("g_five", [800, 700, 1.0], depth=1.25),
 ], paper=0.7, colour="#4c4d55")
-say(44.9, 47.7, "Last autumn, five of them kept a place empty.", light=True)
-say(48.3, 50.4, "Somebody came.", light=True)
+say(44.9, 47.7, "Last autumn five people sat down and left a sixth place empty.", light=True)
+say(48.3, 50.4, "Somebody took it.", light=True)
 
 # 8. The dream
 shot(50.4, 56.9, [[50.4, 0, 0, 1.0], [54.2, 0, 0, 1.06], [55.35, 0, -12, 1.10], [55.42, 0, 10, 1.32], [56.9, 0, 20, 1.42]], [
@@ -122,7 +122,7 @@ shot(50.4, 56.9, [[50.4, 0, 0, 1.0], [54.2, 0, 0, 1.06], [55.35, 0, -12, 1.10], 
     layer("h_turn", [800, 488, 1.06], show=[55.4, 99]),
     layer("c_mist", [[50, 700, 330, 2.1], [57, 900, 330, 2.1]], even=True, depth=0.5, alpha=[[0, 0.35]]),
 ], paper=0.6, colour="#2a2930")
-say(51.0, 53.9, "And ever since, every night, the same dream.", light=True)
+say(51.0, 53.9, "And you've had the same dream every night since.", light=True)
 
 # 9. Morning
 shot(56.5, 60, [[56.5, 0, 20, 1.0], [60, 20, 0, 1.08]], [

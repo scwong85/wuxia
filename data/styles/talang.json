@@ -5,6 +5,7 @@
 	"about": "Kicks that throw enemies into the air and keep them there.",
 	"might": 1.1,
 	"family": "fist",
+	"weapon": { "model": "Guards", "tip": 0.12 },
 	"school": "",
 	"stance": "kick_idle",
 	"brush": { "split": 0, "wash": 0.5, "bump": 0 },

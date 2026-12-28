@@ -5,6 +5,7 @@
 	"about": "Close and heavy. Breaks posture.",
 	"might": 0.78,
 	"family": "fist",
+	"weapon": { "model": "Guards", "tip": 0.12 },
 	"school": "zhenyue",
 	"outer": 0.8,
 	"stance": "fist_idle",

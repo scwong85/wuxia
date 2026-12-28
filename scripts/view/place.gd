@@ -4,7 +4,7 @@ extends Node3D
 ## can walk come from the same numbers.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate"]
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post"]
 
 var terrain: Terrain
 var things: Breakables
@@ -66,6 +66,8 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 				_put("Pine", Vector3(solid["at"].x, 0, solid["at"].y), float(plain.get("turn", 0.0)), float(plain.get("scale", 1.0)))
 		"boat":
 			_put("Boat", Vector3(solid["at"].x, 0, solid["at"].y), solid["turn"], 1.0)
+		"well":
+			paint.well(half, solid["top"])
 		"stump":
 			paint.box(Vector3(-half.x, -0.4, -half.x), Vector3(half.x, solid["top"], half.x), Brushwork.WOOD, 1.0, Brushwork.PLANK)
 
@@ -115,7 +117,7 @@ func _plant() -> void:
 			continue
 		var many: MultiMesh = MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind != "Crate" else _crate()
+		many.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind not in ["Crate", "Post"] else _built(kind)
 		many.instance_count = _spots[kind].size()
 		for i: int in many.instance_count:
 			many.set_instance_transform(i, _spots[kind][i])
@@ -129,8 +131,12 @@ func _plant() -> void:
 	source.free()
 
 
-static func _crate() -> Mesh:
+static func _built(kind: String) -> Mesh:
 	var paint: Brushwork = Brushwork.new()
+	if kind == "Post":  # with a name tag on a nail
+		paint.box(Vector3(-0.08, 0, -0.08), Vector3(0.08, 1.25, 0.08), Brushwork.WOOD)
+		paint.box(Vector3(-0.13, 0.72, 0.09), Vector3(0.13, 1.1, 0.13), Brushwork.WALL)
+		return paint.mesh()
 	# Built a little higher and set down, because boxes that stand on the ground get no underside.
 	paint.frame(Vector2.ZERO, 0.0, -1.0)
 	paint.box(Vector3(-0.4, 1.05, -0.4), Vector3(0.4, 1.75, 0.4), Brushwork.PLANK)
@@ -159,7 +165,7 @@ static func notices() -> MeshInstance3D:
 static func single(kind: String) -> MeshInstance3D:
 	var source: Node = SCENERY.instantiate()
 	var made: MeshInstance3D = MeshInstance3D.new()
-	made.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind != "Crate" else _crate()
+	made.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind not in ["Crate", "Post"] else _built(kind)
 	made.material_override = Ink.material("scenery")
 	source.free()
 	return made
