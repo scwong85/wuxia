@@ -29,6 +29,7 @@
 		"name": "静写",
 		"english": "Quiet Writing",
 		"about": "The greatest sign draws a breath: health returns, and 强 and 绝 are ready sooner.",
+		"line": 1,
 		"mends": 0.025,
 		"sooner": 2.5
 	},

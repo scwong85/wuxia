@@ -24,6 +24,7 @@
 		"name": "山鸣",
 		"english": "The Mountain Answers",
 		"about": "The fourth blow throws everybody around the target off their feet.",
+		"gain": 0.7,
 		"posture": 2.2,
 		"wave": 0.7
 	},

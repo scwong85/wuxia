@@ -24,6 +24,7 @@
 		"name": "一念",
 		"english": "One Thought",
 		"about": "Stillness comes sooner, and the blow out of full stillness is 会心 for certain.",
+		"gain": 0.6,
 		"needs": 0.75
 	},
 	"chain": ["gudeng.light1", "gudeng.light2", "gudeng.light3"],

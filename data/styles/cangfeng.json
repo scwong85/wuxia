@@ -24,6 +24,8 @@
 		"name": "噬影",
 		"english": "Swallowed by the Shadow",
 		"about": "A blow from behind drags everybody near towards its target and brings your arts back sooner.",
+		"gain": 0.32,
+		"bleed": 0.28,
 		"drags": 0.25
 	},
 	"chain": ["cangfeng.light1", "cangfeng.light2", "cangfeng.light3"],

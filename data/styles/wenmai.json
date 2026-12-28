@@ -24,6 +24,7 @@
 		"name": "回春",
 		"english": "Spring Returns",
 		"about": "With all three points closed, 强 returns health and 真气 to you.",
+		"gain": 1.15,
 		"mends": 0.035
 	},
 	"chain": ["wenmai.light1", "wenmai.light2", "wenmai.light3"],

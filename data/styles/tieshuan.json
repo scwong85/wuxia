@@ -26,6 +26,7 @@
 		"name": "山门",
 		"english": "Mountain Gate",
 		"about": "The gate stands longer, nothing moves you behind it, and it shakes everybody near whom it stops.",
+		"reach": 2.7,
 		"stands": 5,
 		"wave": 0.2
 	},

@@ -24,6 +24,7 @@
 		"name": "御风",
 		"english": "Riding the Wind",
 		"about": "Hits in the air return 真气 and bring 强 and 绝 back sooner.",
+		"gain": 0.09,
 		"breath": 4,
 		"sooner": 0.35,
 		"ms": 230

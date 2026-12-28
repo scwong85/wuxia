@@ -26,6 +26,7 @@
 		"name": "霜坠",
 		"english": "Falling Frost",
 		"about": "Every landing leaves frost on everybody around it.",
+		"gain": 0.22,
 		"chill": 1.6
 	},
 	"chain": ["zhuixing.light1", "zhuixing.light2", "zhuixing.light3"],
