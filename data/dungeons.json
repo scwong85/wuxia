@@ -37,14 +37,14 @@
 		},
 		"fodder": ["novice", "novice", "novice", "spearman", "archer", "crossbowman", "shieldman", "drummer"],
 		"guards": ["archer", "novice"],
-		"elites": ["guardian", "nightwalker", "hammerer", "giant", "bear"],
+		"elites": ["guardian", "nightwalker", "hammerer", "giant", "bear", "leopard"],
 		"boss": "abbot",
 		"boss_room": "cliff_summit",
 		"pages": ["qiansi", "guiyan", "yewu", "gudeng", "tingsong", "zhuixing", "panyue"],
 		"music": "road",
 		"air": "wind",
 		"packs": [{ "wolf": 5 }, { "wolf": 3, "boar": 2 }],
-		"lone": ["bear"]
+		"lone": ["bear", "leopard"]
 	},
 	"trial_qingyan": {
 		"name": "青檐阁试炼",

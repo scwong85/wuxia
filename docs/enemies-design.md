@@ -4,7 +4,7 @@ What the world needs is not more health to cut through but more questions to ans
 
 **Built** = model, clips, moves and encounters are in the game. **Idea** = only written down here.
 
-The four numbers of difficulty are left to the data: `data/enemies.json` (body, health, temper), `data/styles/foe_*.json` (moves), `data/encounters.json`, `data/dungeons.json` and the `bands` of `data/world.json`.
+Numbers live in the data: `data/enemies.json` (body, health, temper), `data/styles/foe_*.json` (moves), `data/encounters.json`, `data/dungeons.json` and the `bands` of `data/world.json`.
 
 ## 1. People of the road
 
@@ -13,9 +13,9 @@ The four numbers of difficulty are left to the data: `data/enemies.json` (body, 
 | 刀手 Bladesman | Everywhere | One cut, one step | The first lesson | The dash | Built before |
 | 水寇 River Raider | Reeds, landings, bamboo dungeon | Two hooks: drags you close, then rakes twice. Barefoot and quick, leaps after you | Distance is not safe | Archers' and needle styles; a dash through the pull | **Built** |
 | 链锤客 Chain Hammer | Cloud Stairs dungeon, quarries | A spiked ball on a chain: ring, falling star, long cast | The ring has a safe middle. Go **in**, not away, and mind the knee | Short weapons and fists; courage | **Built**, elite |
-| 开山汉 Mountain Splitter | Quarries, log roads | A huge axe. Whirls through two turns, then is dizzy | Slow, long, cannot be staggered; the opening comes after the crimson whirl | Patience, posture styles, 内劲 against the armour | **Built**, elite |
+| 开山汉 Mountain Splitter | Cloud Stairs dungeon, later quarries | A huge axe. Whirls through two turns, then is dizzy | Slow, long, cannot be staggered; the opening comes after the crimson whirl | Patience, posture styles, 内劲 against the armour | **Built**, elite |
 | 铁扇娘 Lady of the Iron Fan | Bamboo dungeon, later the theatre boats | Fan before the face; whoever strikes then gets the gale. Throws the fan and it comes back | Punishes hammering the attack button | Watching; 外功 against her guard | **Built**, elite |
-| 药婆婆 Gourd Granny | Travels with any band | Pours for whoever is hurt; throws gourds of poison | Who falls first? She keeps away and must be reached | Movement, long weapons, killing one enemy fast | **Built** |
+| 药婆婆 Gourd Granny | Bamboo dungeon, with any band | Pours for whoever is hurt; throws gourds of poison | Who falls first? She keeps away and must be reached | Movement, long weapons, killing one enemy fast | **Built** |
 | 纤夫 Boat Hauler | Twin Bridges | Three men on one rope: they run past on both sides of you and trip you with it | One enemy made of three; cutting any of them ends the rope | Leaping, wide cuts | Idea |
 | 货郎 False Pedlar | Market, forest road | Looks like a person to talk to. His pack is full of knives | Is a person until you come close at dusk | Attention; the parry | Idea |
 | 渔网婆 Net Caster | Lotus Creek, Mirror Sea | Throws a net that slows; a spear follows | Holds you as you hold others | Dash charges, freeing oneself early | Idea |
@@ -28,7 +28,7 @@ The four numbers of difficulty are left to the data: `data/enemies.json` (body, 
 | 弓手 Archer | Rocks and roofs | One arrow, then three | Has to be reached | 轻功 | Built before |
 | 藤牌手 Shield Bearer | Bamboo and cliff dungeons, border posts | Hides behind a painted rattan shield, rams, cuts from behind it | From the front only a fifth gets through. A heavy blow knocks the shield aside for 2.6 s; the back is always open | 强, 身法 styles that pass through, holds only once the shield is down | **Built** |
 | 弩手 Crossbowman | Cliff dungeon, watchtowers | A very fast bolt after a long aim; kneels for three | One big shot instead of many: dash when he stops moving | Timing of the perfect dash | **Built** |
-| 战鼓手 War Drummer | With soldiers | His drum gives friends 25% more damage and shorter rests until he falls | A target worth crossing the room for | Choosing whom to strike; ground-breaking 强 | **Built** |
+| 战鼓手 War Drummer | Cliff dungeon, with soldiers | His drum gives friends 25% more damage and shorter rests until he falls | A target worth crossing the room for | Choosing whom to strike; ground-breaking 强 | **Built** |
 | 链锁双卫 Chained Guards | Border fort | Two men with one chain between them. Hurt one and the other grows angry | Best brought down together | Area styles, damage carried over | Idea |
 | 阵师 Banner Master | The North | Plants banners; between them friends cannot be broken | The enemy is a place | Moving the fight elsewhere, pulls | Idea |
 | 冰河骑 Ice Rider | Frozen river | Rides past, turns, rides past again | Only within reach for a moment | Answers and parries, freezing | Idea |
@@ -36,16 +36,16 @@ The four numbers of difficulty are left to the data: `data/enemies.json` (body, 
 
 ## 3. Animals
 
-Animals have their own skeletons. They turn with their whole length: the nose is farther ahead than the feet and the flank is long, and one can hit any part of it. They leave hides, not iron. A shoemaker makes hides into shoes.
+Animals have their own skeletons. They turn with their whole length: the nose is farther ahead than the feet and the flank is long, and one can hit any part of it. They leave hides, not iron. The smith makes five hides and two pieces of bamboo into shoes.
 
 | Animal | Lives | Fights | What makes it different | What it tests | |
 |---|---|---|---|---|---|
 | 灰狼 Grey Wolf | Forest road, packs in both dungeons | Circles, looks for the back, bites in turns; a howl hurries the pack | Weak alone. The pack passes the turn on | Wide cuts, keeping them in front of you | **Built** |
 | 野猪 Wild Boar | Bamboo Sea | Paws the ground, then runs ten metres in a straight line | Runs into a rock or a wall and is dazed | Standing in the right place | **Built** |
 | 竹林青蟒 Bamboo Python | Bamboo Sea | Stays where it is, strikes far, sweeps low, spits | Poison goes on biting | Range, short visits, keeping healthy | **Built** |
-| 云豹 Leopard | Woods of the cliff | Runs circles, passes right through you, claws on the way back | Hardly any health; it is never where it was | The perfect dash, quick styles, holds | **Built**, elite |
-| 山君 Mountain Tiger | Deep in the Bamboo Sea | Circles out of reach, pounces, throws you back with a roar | The pounce comes from outside of your reach; the opening is where it lands | Reading the wind-up; posture | **Built**, elite |
-| 月熊 Moon Bear | Cloud Stairs | Paws that throw you back; rises and falls on you in crimson | Never staggers; rising means leaving | Posture styles, bleeding, patience | **Built**, elite |
+| 云豹 Leopard | Cloud Stairs dungeon | Runs circles, passes right through you, claws on the way back | Hardly any health; it is never where it was | The perfect dash, quick styles, holds | **Built**, elite |
+| 山君 Mountain Tiger | Deep in the Bamboo Sea, bamboo dungeon | Circles out of reach, pounces, throws you back with a roar | The pounce comes from outside of your reach; the opening is where it lands | Reading the wind-up; posture | **Built**, elite |
+| 月熊 Moon Bear | Cloud Stairs, and its dungeon | Paws that throw you back; rises and falls on you in crimson | Never staggers; rising means leaving | Posture styles, bleeding, patience | **Built**, elite |
 | 雪雕 Snow Eagle | The North | Cannot be reached until it dives | Fights in the air | 轻功 styles, arrows of 内功 | Idea |
 | 猿群 Macaques | Bamboo Sea, Cloud Terrace | Throw stones from the bamboo, steal a medicine and flee with it | Wants your bag, not your life | Speed | Idea |
 | 水牛 Water Buffalo | Fields by the creek | Peaceful until the drum or a fight comes near; then the whole herd runs | A danger for both sides | Leading enemies into its way | Idea |
