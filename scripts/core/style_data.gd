@@ -67,6 +67,8 @@ static func player_styles() -> PackedStringArray:
 static func enemies() -> Dictionary:
 	if _enemies.is_empty():
 		_enemies = read("res://data/enemies.json")
+		for id: String in _enemies:
+			_enemies[id]["id"] = id
 		problems.append_array(DataCheck.foes("data/enemies.json", _enemies))
 		Words.teach(_enemies)
 	return _enemies

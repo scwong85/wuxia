@@ -9,6 +9,7 @@ enum Mood { AWAY, CALM, FIGHT, BACK }
 const SIGHT: float = 7.5
 const BEHIND: float = 0.45  ## how much of its sight it has at its back
 const FOLLOWS: float = 9.0  ## metres that it goes beyond its own ground
+const DUEL: float = 30.0  ## a band with more sight than this was called by the story: it knows where you are and never gives up
 const STROLL: float = 0.4
 
 var about: Dictionary
@@ -79,13 +80,13 @@ func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) 
 			elif leads:
 				_stroll(delta)
 		Mood.FIGHT:
-			_lost = 0.0 if _near(heroes, spot, roam + FOLLOWS) else _lost + delta
+			_lost = 0.0 if _near(heroes, spot, _reach()) else _lost + delta
 			if _lost > 1.5:
 				_be(Mood.BACK)
 			elif leads:
 				_fight.think(delta, nearest)
 		Mood.BACK:
-			if since > 1.0 and _near(heroes, spot, roam + FOLLOWS - 3.0) and _notices(heroes):
+			if since > 1.0 and _near(heroes, spot, _reach() - 3.0) and _notices(heroes):
 				_be(Mood.FIGHT)
 			elif _is_home(leads, heroes):
 				_be(Mood.CALM)
@@ -108,8 +109,14 @@ func _come() -> void:
 		foe.enter()
 
 
+func _reach() -> float:
+	return INF if float(about.get("sight", SIGHT)) > DUEL else roam + FOLLOWS
+
+
 func _notices(heroes: Array[Fighter]) -> bool:
 	var sight: float = float(about.get("sight", SIGHT))
+	if sight > DUEL:
+		return _near(heroes, spot, INF)
 	for foe: Foe in foes:
 		if not foe.alive():
 			continue

@@ -1,0 +1,70 @@
+{
+	"name": "老磨坊",
+	"english": "The Old Mill",
+	"half": [17, 11],
+	"start": [-5.6, 3],
+	"goal": [14, 1.5],
+	"solids": [
+		{ "kind": "house", "at": [-6, -5.4], "size": [8, 5], "top": 3.1, "ridge": 4.6 },
+		{ "kind": "wall", "at": [2.6, -7.6], "size": [8, 0.6], "top": 1.9 },
+		{ "kind": "stump", "at": [0.2, -2.4], "size": [1.3, 1.3], "top": 0.7 },
+		{ "kind": "rock", "at": [-14.6, 4], "size": [2.4, 2.2], "round": true, "top": 1.1 },
+		{ "kind": "deck", "at": [11.4, -5.4], "size": [4, 3.4], "top": 0.4 },
+		{
+			"kind": "pine",
+			"at": [-12.6, -1.4],
+			"size": [3.2, 3.2],
+			"round": true,
+			"top": 3.2,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"tree": false,
+			"at": [-12.6, -1.4],
+			"size": [2.4, 2.4],
+			"round": true,
+			"top": 5.4,
+			"base": 5.1
+		},
+		{
+			"kind": "pine",
+			"at": [8.4, 8.8],
+			"size": [3.2, 3.2],
+			"round": true,
+			"top": 3.2,
+			"base": 2.8
+		},
+		{
+			"kind": "pine",
+			"tree": false,
+			"at": [8.4, 8.8],
+			"size": [2.4, 2.4],
+			"round": true,
+			"top": 5.4,
+			"base": 5.1
+		}
+	],
+	"water": [{ "at": [-14.6, -8], "size": [4, 9] }],
+	"props": [
+		{ "kind": "Jar", "at": [-9.4, -1.6] },
+		{ "kind": "Jar", "at": [-8.7, -2] },
+		{ "kind": "Jar", "at": [-9.8, -0.8] },
+		{ "kind": "Jar", "at": [-1.3, -4] },
+		{ "kind": "Jar", "at": [-0.6, -4.5] },
+		{ "kind": "Jar", "at": [-8, -1.2] },
+		{ "kind": "Jar", "at": [10.4, -4.6] },
+		{ "kind": "Jar", "at": [11.2, -5.2] },
+		{ "kind": "Jar", "at": [1.4, -6] },
+		{ "kind": "Crate", "at": [12.4, -5.6] },
+		{ "kind": "Crate", "at": [11.6, -6.2], "turn": 15 },
+		{ "kind": "Banner", "at": [13.4, 3.4] }
+	],
+	"plants": [
+		{ "kind": "Bamboo", "at": [3, -9.8], "size": [28, 1.8], "count": 12, "clump": true },
+		{ "kind": "Bamboo", "at": [-3, 9.6], "size": [14, 1.6], "count": 6, "clump": true },
+		{ "kind": "Bamboo", "at": [16, -5], "size": [1.4, 7], "count": 4, "clump": true },
+		{ "kind": "Grass", "at": [0, 1], "size": [32, 20], "count": 90 },
+		{ "kind": "Rock", "at": [-14, 8], "size": [4, 3], "count": 3 }
+	]
+}

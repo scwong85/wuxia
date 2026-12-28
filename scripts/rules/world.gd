@@ -30,6 +30,21 @@ static func thing(id: String) -> Dictionary:
 	return StyleData.world()["things"].get(id, {})
 
 
+## The prologue: {task, style, area}. A hero without a school begins there.
+static func opening() -> Dictionary:
+	return StyleData.world()["opening"]
+
+
+## Whether an area belongs to the prologue. It is not on the map of the world.
+static func in_opening(id: String) -> bool:
+	return area(id).get("opening", false)
+
+
+## What several people say one after another: {lines: [{who, text, at, answers}], then}.
+static func scene(id: String) -> Dictionary:
+	return StyleData.world()["scenes"].get(id, {})
+
+
 ## Where somebody is for this hero: {area, at, turn}. The first of their "moves" whose conditions hold, or their own place.
 static func place_of(id: String, hero: HeroRecord) -> Dictionary:
 	for one: Dictionary in person(id).get("moves", []):
@@ -73,7 +88,7 @@ static func task(id: String) -> Dictionary:
 static func people_in(id: String, hero: HeroRecord) -> Array[String]:
 	var made: Array[String] = []
 	for one: String in StyleData.world()["people"]:
-		if place_of(one, hero)["area"] == id and not hero.story.led().has(one) and Story.all_hold(person(one).get("here", []), hero):
+		if place_of(one, hero)["area"] == id and not place_of(one, hero).get("away", false) and not hero.story.led().has(one) and Story.all_hold(person(one).get("here", []), hero):
 			made.append(one)
 	return made
 

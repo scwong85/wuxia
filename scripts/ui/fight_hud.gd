@@ -34,6 +34,7 @@ var _news: PackedStringArray = ["", ""]
 var _news_left: float = 0.0
 var _dark: float = 0.0  ## how deep the night of a boss is
 var _night: ColorRect
+var _dusk: ColorRect
 var _toasts: Array[Dictionary] = []
 var _pulses: Dictionary[Fighter, Vector2] = {}  ## seconds left and what the last blow was worth, for the sign of a ward
 var _lack: float = 0.0  ## the 真气 bar blinks for a moment when a form costs too much
@@ -44,6 +45,13 @@ func _init(arena: Stage) -> void:
 
 
 func _ready() -> void:
+	_dusk = ColorRect.new()
+	_dusk.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dusk.color = Color.WHITE
+	_dusk.material = CanvasItemMaterial.new()
+	(_dusk.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	add_child(_dusk)
 	_night = ColorRect.new()
 	_night.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_night.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -423,6 +431,8 @@ func _grow_dark(delta: float) -> void:
 		if foe.alive() and foe.phase > 1:
 			wanted = float(foe.about["phases"][foe.phase - 2].get("gloom", 0.0))
 	_dark = move_toward(_dark, wanted, delta * 0.7)
+	_dusk.color = _dusk.color.lerp(_arena.light(), minf(delta * 2.0, 1.0))
+	_dusk.visible = not _dusk.color.is_equal_approx(Color.WHITE)
 	_night.visible = _dark > 0.0
 	if _night.visible:
 		_night.material.set_shader_parameter("depth", _dark)
@@ -434,12 +444,14 @@ func _draw_news() -> void:
 	if _news_left <= 0.0:
 		return
 	var there: float = clampf((NEWS - _news_left) * 5.0, 0.0, 1.0) * clampf(_news_left * 1.6, 0.0, 1.0)
-	_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.24), _news[0], 58, there)
-	_words(Vector2(_bars.size.x * 0.5, _bars.size.y * 0.24 + 34), _news[1], 22, there)
+	var top: float = _bars.size.y * 0.24 if _arena.lesson() == "" else maxf(_bars.size.y * 0.24, 222.0)
+	_words(Vector2(_bars.size.x * 0.5, top), _news[0], 58, there)
+	_words(Vector2(_bars.size.x * 0.5, top + 34), _news[1], 22, there)
 
 
 func _draw_signs() -> void:
 	_words(Vector2(_bars.size.x * 0.5, 34), _arena.status(), 20)
+	var taken: Rect2 = _draw_lesson()
 	for i: int in _toasts.size():
 		var there: float = clampf(_toasts[i]["left"] * 1.5, 0.0, 1.0)
 		var at: Vector2 = Vector2(24, 104 + i * 26)
@@ -448,8 +460,29 @@ func _draw_signs() -> void:
 	for one: Dictionary in _arena.signs():
 		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else Vector2(_bars.size.x * 0.5, 0)
 		var held: Vector2 = spot.clamp(Vector2(60, 70), _bars.size - Vector2(60, 90))
+		if taken.has_point(held):  # whoever stands there can still be seen
+			continue
 		_seal(held, one["seal"], one["ink"])
 		_words(held + Vector2(0, 38), one["text"], 17)
+
+
+## What to do now, on a slip of paper under the button. It makes room for the bar of a boss. Tells what must stay free for it.
+func _draw_lesson() -> Rect2:
+	var text: String = _arena.lesson()
+	if text == "":
+		return Rect2()
+	var size: int = 22
+	var wide: float = minf(560.0, _bars.size.x * 0.46)
+	var need: Vector2 = PaperTheme.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, wide, size)
+	var top: float = 112.0
+	if _arena.foes.any(func(foe: Foe) -> bool: return foe.alive() and foe.rank() == "boss"):
+		top = 152.0 if Settings.on_touch else 118.0
+	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, top)
+	var paper: Rect2 = Rect2(Vector2((_bars.size.x - need.x) * 0.5 - 16.0, top - 6.0), need + Vector2(32, 14))
+	_bars.draw_rect(paper, Color(PaperTheme.PAPER, 0.9))
+	_bars.draw_rect(Rect2(paper.position, Vector2(4, paper.size.y)), PaperTheme.SEAL)
+	_bars.draw_multiline_string(PaperTheme.font(), at + Vector2(0, size * 0.9), text, HORIZONTAL_ALIGNMENT_CENTER, wide, size, -1, PaperTheme.INK)
+	return paper.grow_individual(40, paper.position.y, 40, 10)
 
 
 ## Shows how far a fallen hero has been helped up.

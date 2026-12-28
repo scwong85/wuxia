@@ -1076,5 +1076,286 @@
 		"leaps": true,
 		"xp": 50,
 		"drops": { "jade": 1.4 }
+	},
+	"shu": {
+		"name": "阿树",
+		"english": "Ah Shu",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "fodder",
+		"health": 120,
+		"posture": 90,
+		"speed": 0.5,
+		"keep": [2.4, 3.6],
+		"attacks": [
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.2], "weight": 2, "rest": [1.9, 2.6] },
+			{ "moves": ["foe_staff.swing"], "reach": [0, 2.8], "weight": 2, "rest": [1.9, 2.6] }
+		],
+		"xp": 10,
+		"looks": [21],
+		"yields": true,
+		"gentle": 0.45
+	},
+	"shu_rival": {
+		"name": "阿树",
+		"english": "Ah Shu",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "elite",
+		"health": 420,
+		"posture": 150,
+		"speed": 0.66,
+		"keep": [2.4, 3.8],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.2], "weight": 2, "rest": [1.2, 1.9] },
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back", "foe_staff.smash"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.8, 2.4]
+			}
+		],
+		"xp": 30,
+		"looks": [21],
+		"yields": true,
+		"gentle": 0.25
+	},
+	"shu_leads": {
+		"name": "领唱 · 阿树",
+		"english": "Lead Singer, Ah Shu",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "boss",
+		"health": 1000,
+		"posture": 240,
+		"speed": 0.72,
+		"keep": [2.4, 3.8],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.1, 1.7]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.2], "weight": 2, "rest": [1.1, 1.7] },
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back", "foe_staff.smash"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.5, 2.1]
+			}
+		],
+		"xp": 60,
+		"looks": [21],
+		"yields": true,
+		"leads": true,
+		"gentle": 0.1,
+		"resist": 0.4,
+		"weight": 0.4,
+		"poise": "light",
+		"phases": [
+			{
+				"below": 0.55,
+				"enter": "foe_drum.beat",
+				"says": "我替你们所有人开口",
+				"rest": 0.85,
+				"speed": 0.08
+			}
+		]
+	},
+	"voice": {
+		"name": "合声",
+		"english": "Chorus",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "fodder",
+		"health": 70,
+		"posture": 60,
+		"speed": 0.62,
+		"keep": [1.9, 2.7],
+		"attacks": [
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.6], "weight": 2, "rest": [1, 1.2] },
+			{ "moves": ["foe_staff.swing"], "reach": [0, 3.4], "weight": 2, "rest": [1, 1.2] }
+		],
+		"xp": 3,
+		"looks": [3, 17, 15, 13, 4],
+		"chorus": true,
+		"gentle": 0.4
+	},
+	"singer": {
+		"name": "领唱",
+		"english": "Lead Singer",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "elite",
+		"health": 260,
+		"posture": 110,
+		"speed": 0.7,
+		"keep": [3.4, 5.2],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.2], "weight": 2, "rest": [1.6, 2.4] }
+		],
+		"xp": 20,
+		"looks": [14],
+		"leads": true,
+		"gentle": 0.3,
+		"yields": true
+	},
+	"pupil_qingyan": {
+		"name": "青檐阁弟子",
+		"english": "Pupil of Green Eaves",
+		"body": "Hero",
+		"style": "master_qingyan",
+		"rank": "elite",
+		"health": 230,
+		"posture": 110,
+		"speed": 0.62,
+		"keep": [2.4, 3.75],
+		"attacks": [
+			{
+				"moves": ["master_qingyan.one", "master_qingyan.two"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.4, 2.2]
+			},
+			{
+				"moves": ["master_qingyan.one", "master_qingyan.slow"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			}
+		],
+		"xp": 14,
+		"looks": [8],
+		"yields": true,
+		"gentle": 0.35
+	},
+	"pupil_wudeng": {
+		"name": "无灯巷弟子",
+		"english": "Pupil of Lampless Lane",
+		"body": "Hero",
+		"style": "master_wudeng",
+		"rank": "elite",
+		"health": 230,
+		"posture": 110,
+		"speed": 0.62,
+		"keep": [1.76, 2.75],
+		"attacks": [
+			{
+				"moves": ["master_wudeng.one", "master_wudeng.two"],
+				"reach": [0, 2.2],
+				"weight": 3,
+				"rest": [1.4, 2.2]
+			},
+			{
+				"moves": ["master_wudeng.one", "master_wudeng.slow"],
+				"reach": [0, 2.2],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			}
+		],
+		"xp": 14,
+		"looks": [12],
+		"yields": true,
+		"gentle": 0.35
+	},
+	"pupil_beishuo": {
+		"name": "北朔营新兵",
+		"english": "Recruit of the Northern Camp",
+		"body": "Hero",
+		"style": "master_beishuo",
+		"rank": "elite",
+		"health": 230,
+		"posture": 110,
+		"speed": 0.62,
+		"keep": [3.04, 4.75],
+		"attacks": [
+			{
+				"moves": ["master_beishuo.one", "master_beishuo.two"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.4, 2.2]
+			},
+			{
+				"moves": ["master_beishuo.one", "master_beishuo.slow"],
+				"reach": [0, 3.8],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			}
+		],
+		"xp": 14,
+		"looks": [11],
+		"yields": true,
+		"gentle": 0.35
+	},
+	"pupil_hanting": {
+		"name": "寒汀宫弟子",
+		"english": "Pupil of Cold Isle",
+		"body": "Hero",
+		"style": "master_hanting",
+		"rank": "elite",
+		"health": 230,
+		"posture": 110,
+		"speed": 0.62,
+		"keep": [2.4, 3.75],
+		"attacks": [
+			{
+				"moves": ["master_hanting.one", "master_hanting.two"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.4, 2.2]
+			},
+			{
+				"moves": ["master_hanting.one", "master_hanting.slow"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			}
+		],
+		"xp": 14,
+		"looks": [18],
+		"yields": true,
+		"gentle": 0.35
+	},
+	"pupil_zhenyue": {
+		"name": "镇岳门弟子",
+		"english": "Pupil of Mountain Gate",
+		"body": "Hero",
+		"style": "master_zhenyue",
+		"rank": "elite",
+		"health": 230,
+		"posture": 110,
+		"speed": 0.62,
+		"keep": [1.76, 2.75],
+		"attacks": [
+			{
+				"moves": ["master_zhenyue.one", "master_zhenyue.two"],
+				"reach": [0, 2.2],
+				"weight": 3,
+				"rest": [1.4, 2.2]
+			},
+			{
+				"moves": ["master_zhenyue.one", "master_zhenyue.slow"],
+				"reach": [0, 2.2],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			}
+		],
+		"xp": 14,
+		"looks": [23],
+		"yields": true,
+		"gentle": 0.35
 	}
 }

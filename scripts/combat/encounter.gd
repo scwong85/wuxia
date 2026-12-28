@@ -5,6 +5,7 @@ extends RefCounted
 
 const HIGH: float = 1.3  ## metres; blows from the ground reach a little higher
 const LEVELS: PackedInt32Array = [0, 1, 3, 7, 12]  ## how much stronger enemies are at each of the five difficulties
+const BEAT: float = 3.3
 const TURNS: int = 2  ## how many fodder attack at once against one hero
 
 var foes: Array[Foe] = []
@@ -12,6 +13,7 @@ var waves: int = 0
 var players: int = 1
 var tier: int = 1  ## harder dungeons let more strike at once, and sooner
 var _breath: float = 0.0
+var _beat: float = 1.6  ## seconds until the chorus strikes, see "chorus" in data/enemies.json
 
 
 ## `waves` is a list of {enemy id: how many}. Fodder grows with the party. `spots` are places to stand, nearest first.
@@ -102,3 +104,20 @@ func think(delta: float, nearest: Callable) -> void:
 		if foe.alive():
 			foe.mind.haste = 1.0 - 0.07 * (tier - 1)
 			foe.mind.think(delta, nearest.call(foe))
+	_sing(delta, nearest)
+
+
+## Those who speak with one voice strike in one breath, so one dash answers them all.
+func _sing(delta: float, nearest: Callable) -> void:
+	var voices: Array[Foe] = foes.filter(func(foe: Foe) -> bool: return foe.alive() and foe.about.get("chorus", false))
+	_beat -= delta
+	if voices.is_empty() or _beat > 0.0:
+		return
+	var attacks: Array = voices[0].about["attacks"]
+	var next: Dictionary = attacks[randi() % attacks.size()]
+	if not voices.any(func(foe: Foe) -> bool: return foe.state == Fighter.Kind.FREE and foe.position.distance_to(nearest.call(foe).position) < float(next["reach"][1])):
+		return
+	_beat = BEAT
+	for foe: Foe in voices:
+		if foe.state == Fighter.Kind.FREE:
+			foe.mind.join_in(next, nearest.call(foe))

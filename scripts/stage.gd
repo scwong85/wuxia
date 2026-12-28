@@ -219,6 +219,16 @@ func status() -> String:
 	return ""
 
 
+## What to do now, in larger letters than the line at the top.
+func lesson() -> String:
+	return ""
+
+
+## The colour of the light, laid over everything that is not paper.
+func light() -> Color:
+	return Color.WHITE
+
+
 ## Somebody or something the hero can turn to here: {text, call}, or {}.
 func nearby() -> Dictionary:
 	return {}

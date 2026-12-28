@@ -1,12 +1,12 @@
 class_name LookPage
 extends RefCounted
-## Choosing how a hero looks, on a screen of its own: for a new hero with a name and a school at the end, and later in the
+## Choosing how a hero looks, on a screen of its own: for a new hero with a name at the end, and later in the
 ## book. The hero stands beside the choices and changes at once.
 
 signal wants_away
-signal is_done  ## the look is chosen; for a new hero `school` says where they begin
+signal is_done  ## the look is chosen; `school` is only set for a new hero who skips the prologue
 
-const STEPS: Dictionary[String, String] = {"body": "身 Body", "face": "容 Face", "clothes": "衣 Clothes", "name": "名 Name and school"}
+const STEPS: Dictionary[String, String] = {"body": "身 Body", "face": "容 Face", "clothes": "衣 Clothes", "name": "名 Name"}
 const CHOICES: Dictionary[String, Array] = {"body": [["gender", "Gender"], ["skin", "Skin"]], "face": [["face", "Face"], ["eyes", "Eyes"], ["eye_colour", "Eye colour"], ["hair", "Hair"], ["hair_colour", "Hair colour"], ["beard", "Beard"]], "clothes": [["outfit", "Clothes"], ["dye", "Colour"]]}
 const INKS: Dictionary[String, String] = {"skin": "ink", "hair_colour": "ink", "eye_colour": "ink", "dye": "cloth"}
 
@@ -14,7 +14,8 @@ var look: Dictionary = Appearance.usual(0)
 var name: String = ""
 var school: String = ""
 var step: String = "body"
-var fresh: bool = true  ## a new hero, who still needs a name and a school
+var _skips: bool = false  ## chooses a school at once, without the prologue
+var fresh: bool = true  ## a new hero, who still needs a name
 var shown: Dictionary = {}  ## the equipment of a hero who has some
 var _screen: Screen
 var _stand: HeroStand
@@ -107,6 +108,15 @@ func _name_and_school(list: Node) -> void:
 	field.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	field.text_changed.connect(func(text: String) -> void: name = text)
 	list.add_child(field)
+	if not _skips:
+		Screen.words(list, "You grew up in Creekside, a village by the water. Today is the Spring Trial, and the masters of five schools have come to look for pupils.", 21)
+		Screen.words(list, "The prologue teaches everything that a hero needs. It takes about half an hour, and at its end you choose your school.", 17, 0.8)
+		Screen.main_button(list, "Begin the story", is_done.emit).custom_minimum_size = Vector2(280, 60)
+		Screen.words(list, "For whoever has played it before:", 17, 0.7)
+		Screen.button(list, "Skip the prologue and choose a school", func() -> void:
+			_skips = true
+			open())
+		return
 	Screen.words(list, "拜师: choose your school. It teaches you its 内功 and its weapon. There is only one in a life; other styles find you on the road.", 17, 0.85)
 	for id: String in StyleData.schools():
 		var about: Dictionary = StyleData.schools()[id]

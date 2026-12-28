@@ -85,12 +85,13 @@ These nine lines are the outline that hangs behind the stage. **The whole game f
 - **You are the Unifier,** dead for twenty years, in a new body. Nobody ever saw the face under the mask, so you can look like anybody. The masters recognise how you stand.
 - **✚ The school you choose is the one you once left.** You choose it a second time without knowing. So every choice is right.
 
-### ✚ Why there can be four of you
+### Playing together
 
-Legend says one. Old soldiers say the Unifier stood in four places in the same hour. Both are true: **the mask was worn by five sworn friends in turn,** so that nobody could kill the peace by killing one person. Four of them died on the last day. The fifth lived.
+**Decided:** a party does not have to fit the story. It works as in Diablo: the host picks a chapter and everybody plays it from there. Whoever has finished that chapter already plays along for the fight and the finds, and nothing of their own story changes. The story always speaks to the host as *the* Unifier.
 
-- **Playing alone,** you are the one who answered the rite. The three others did not come, and their seats stay empty. In the plays you sometimes hear them.
-- **Playing together,** each friend is one of the four, with their own school and origin. All have the same secret and nobody is the helper.
+### ✚ The five friends under the mask
+
+Not needed for co-op any more. It stays as what the Corrector knows and nobody believes. Legend says one. Old soldiers say the Unifier stood in four places in the same hour. Both are true: **the mask was worn by five sworn friends in turn,** so that nobody could kill the peace by killing one person. Four of them died on the last day. The fifth lived. You are the one who answered the rite; the seats of the others stay empty, and in the plays you sometimes hear them.
 
 ### The childhood that never happened
 
@@ -157,6 +158,19 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 | 5 | Under the ice lies the place of the rite, with sixty-three cushions. You know now |
 
 ### Prologue
+
+**Built in version 0.20.0,** about half an hour, in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
+
+| Place | What happens | What is learned |
+| --- | --- | --- |
+| 老磨坊, morning | The dream in which everybody breathes in at once. The aunt, the old jars, a bout with 阿树. They remember the well in different places | Moving, talking, the chain, the strong blow, the perfect dash, the answer, medicine, points |
+| 溪边村 · 春试 | The five masters, who came "as every year". A mender of books asks what the flood was like. The players miss three rolls of white cloth | Tasks |
+| 溪上竹海 | Wolves, boars, and a man from the north who remembers a war that nobody else does | Leaping, searching |
+| 试武场 | Three bouts, each with the weapon of another master, then 阿树 again | Five of the weapons, changing them, the ultimate |
+| 溪边村 · 黄昏 | The play. The village speaks along. The chorus strikes in one breath, then rises again as long as somebody sings first, then 阿树 leads it, and for one moment your hands remember everything | Many enemies at once, finding the leader, what you will be one day |
+| After it | Nobody remembers. Five offers | The school |
+
+问 and 断 are counted from the first talks on, and nothing on the screen says so. The mender of books is the Corrector; nothing says that either.
 
 Spring Trial in 溪边村. All five masters are there, as every year, you think. (They have come to see whether you woke.) At dusk a small troupe plays an old piece. In the middle of it the audience begins to speak along, then the whole village, in one breath. **You are the only one who does not.**
 
@@ -300,19 +314,19 @@ From my own knowledge, not searched:
 
 | | New |
 | --- | --- |
-| Framework | Chapters in a free order, enemies that follow progress, a count of 问 and 断, scenes with several speakers, a played outline that remembers its lines |
+| Framework | Built with the prologue: a count of 问 and 断, scenes with several speakers, One Voice in a fight. Still missing: chapters in a free order, enemies that follow progress, a played outline that remembers its lines |
 | Content | 5 origins, 5 chapters, 3 new plays besides the 2 dungeons there are, the finale, about 5 bosses |
-| First step | ✚ One slice: prologue, origin of 青檐阁, chapter 溪山 with the first play. If that is good, the rest has its measure |
+| First step | ✚ One slice: prologue (built), origin of 青檐阁, chapter 溪山 with the first play. If that is good, the rest has its measure |
 
 The expensive part is writing: five origins, and ten views on five chapters. It can shrink: origins of 20 to 30 minutes, and in the chapters only the beginning and one scene differ for its own pupils.
 
 ## 15. Questions
 
-Each has the answer that this draft assumes. "As drafted" is enough.
+**Answered in December 2026:** co-op does not follow the story (1 and 11, see "Playing together"); hints early, certainty after the fifth chapter (2); the Unifier meant well, did harm and saw it too late (3); the sixth school's fate follows how you play, unnoticed (5); an enemy who is partly right is enough (7); the south in any order, then the north (9). **Open:** how long an origin is (10), and whatever else is listed here, which goes by the draft.
 
 **About the hero**
 
-1. **Five friends under one mask,** so that four players share the secret? *Draft: yes. Otherwise only one player is the Unifier, and the others need another origin.*
+1. **Five friends under one mask,** so that four players share the secret? *Answered: not needed.*
 2. **When may the player know?** *Draft: hints from the first hour, certainty after the fifth chapter.*
 3. **Was the Unifier good?** *Draft: they meant well, did harm, and saw it too late.*
 4. **Does the hero keep the false memories?** *Draft: that is what the endings decide.*
@@ -331,6 +345,6 @@ Each has the answer that this draft assumes. "As drafted" is enough.
 
 9. **Order of the chapters:** free in the south, then free in the north, or fully free, or fixed? *Draft: the first.*
 10. **How long is an origin?** *Draft: 20 to 30 minutes.*
-11. **In a party with heroes of different schools, whose chapter counts?** *Draft: the host's story is played, and each player takes the truth and the arts home.*
+11. **In a party with heroes of different schools, whose chapter counts?** *Answered: the host's. Who has finished it plays along for the fight.*
 12. **May masters die or become enemies** through your choices? *Draft: enemies yes, death only in the last part.*
 13. **Romance or close companions?** *Draft: neither. A handful of people of the troupe who travel along.*

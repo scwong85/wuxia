@@ -129,8 +129,9 @@ func test_every_text_in_the_data_has_both_languages() -> void:
 	for which: String in Words.LANGUAGES:
 		_speak(which)
 		var wrong: RegEx = RegEx.create_from_string("[A-Za-z]{2,}" if which == "zh" else "[\\x{4e00}-\\x{9fff}]")
+		var button: RegEx = RegEx.create_from_string("\\{\\w+\\}")  # replaced by the button on this device
 		for one: Array in Words._texts:
-			var text: String = str(one[0][one[1]]).replace("%d", "")
+			var text: String = button.sub(str(one[0][one[1]]).replace("%d", ""), "", true)
 			assert_null(wrong.search(text), "%s: %s" % [which, text])
 
 

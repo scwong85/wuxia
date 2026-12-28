@@ -44,6 +44,13 @@ static func by_chance(rng: RandomNumberGenerator) -> Dictionary:
 	return tidy(made)
 
 
+## One of the people of the world: the same number is always the same person.
+static func stranger(number: int) -> Dictionary:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 7919 * (number + 1)
+	return by_chance(rng)
+
+
 ## A new gender proposes a hair and clothes to begin with. Everything stays open to all.
 static func of_gender(look: Dictionary, gender: int) -> Dictionary:
 	var made: Dictionary = look.duplicate()

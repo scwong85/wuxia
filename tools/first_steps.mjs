@@ -1,4 +1,4 @@
-// What a newcomer does: make a hero, join a school, choose the first journey, and meet somebody to fight.
+// What a newcomer does: make a hero, skip the prologue, join a school, choose the first journey, and meet somebody to fight.
 // Usage: node tools/first_steps.mjs [--phone] [--pictures folder]   (after tools/web.sh)
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -50,6 +50,7 @@ try {
 	await page.goto(`http://127.0.0.1:${server.address().port}/?tell=1`);
 	await press('New hero');
 	for (const step of ['body', 'face', 'clothes']) { await page.waitForTimeout(1200); await picture(step); await press('Next'); }
+	await press('Skip the prologue and choose a school');
 	await press('Join');
 	await page.waitForTimeout(1500); await picture('way');
 	await press('Close');
