@@ -1,0 +1,87 @@
+{
+	"id": "foe_wolf",
+	"name": "狼群",
+	"english": "Wolf",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_wolf.bite": {
+			"name": "咬",
+			"clip": "bite",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 725,
+			"hitWindowsMs": [[400, 448]],
+			"dodgeFromMs": 522,
+			"cancelFromMs": 624,
+			"shape": { "type": "capsule", "length": 1.75, "radius": 0.4 },
+			"damage": 0.5,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 1.2, "fromMs": 330, "toMs": 430 },
+			"strokes": [
+				{
+					"ms": [392, 450],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"bleed": 0.15,
+			"trackMs": 312
+		},
+		"foe_wolf.leap": {
+			"name": "腾扑",
+			"clip": "pounce",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1258,
+			"hitWindowsMs": [[825, 885]],
+			"dodgeFromMs": 906,
+			"cancelFromMs": 1082,
+			"shape": { "type": "circle", "radius": 1, "ahead": 0.8 },
+			"damage": 0.75,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 4.2, "fromMs": 690, "toMs": 860 },
+			"strokes": [
+				{
+					"ms": [800, 885],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.4,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 660
+		},
+		"foe_wolf.howl": {
+			"name": "长嚎",
+			"clip": "howl",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1800,
+			"hitWindowsMs": [[700, 760]],
+			"dodgeFromMs": 1296,
+			"cancelFromMs": 1548,
+			"shape": { "type": "circle", "radius": 0.1, "ahead": -40 },
+			"damage": 0,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 300
+		}
+	}
+}

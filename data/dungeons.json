@@ -11,14 +11,16 @@
 			"treasure": ["bamboo_spring"],
 			"rest": ["bamboo_tea"]
 		},
-		"fodder": ["cutter", "cutter", "spearman", "archer"],
+		"fodder": ["cutter", "cutter", "cutter", "spearman", "archer", "raider", "shieldman", "healer"],
 		"guards": ["archer", "cutter"],
-		"elites": ["brute", "nightwalker"],
+		"elites": ["brute", "nightwalker", "fanlady", "tiger", "heron"],
 		"boss": "keeper",
 		"boss_room": "bamboo_court",
 		"pages": ["liuying", "luozi", "guixu", "beishuo", "saoye", "fuzui", "lishou"],
 		"music": "road",
-		"air": "bamboo"
+		"air": "bamboo",
+		"packs": [{ "wolf": 4 }, { "boar": 3 }, { "snake": 3 }, { "wolf": 2, "boar": 2 }],
+		"lone": ["tiger", "heron"]
 	},
 	"cliff": {
 		"name": "云台寺",
@@ -33,14 +35,16 @@
 			"treasure": ["cliff_cave"],
 			"rest": ["cliff_tea"]
 		},
-		"fodder": ["novice", "novice", "spearman", "archer"],
+		"fodder": ["novice", "novice", "novice", "spearman", "archer", "crossbowman", "shieldman", "drummer"],
 		"guards": ["archer", "novice"],
-		"elites": ["guardian", "nightwalker"],
+		"elites": ["guardian", "nightwalker", "hammerer", "giant", "bear"],
 		"boss": "abbot",
 		"boss_room": "cliff_summit",
 		"pages": ["qiansi", "guiyan", "yewu", "gudeng", "tingsong", "zhuixing", "panyue"],
 		"music": "road",
-		"air": "wind"
+		"air": "wind",
+		"packs": [{ "wolf": 5 }, { "wolf": 3, "boar": 2 }],
+		"lone": ["bear"]
 	},
 	"trial_qingyan": {
 		"name": "青檐阁试炼",

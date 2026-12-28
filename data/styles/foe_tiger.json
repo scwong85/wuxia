@@ -1,0 +1,153 @@
+{
+	"id": "foe_tiger",
+	"name": "虎扑",
+	"english": "Tiger",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.5, "wash": 0.1, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_tiger.claw": {
+			"name": "掌击",
+			"clip": "claw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1060,
+			"hitWindowsMs": [[572, 640]],
+			"dodgeFromMs": 763,
+			"cancelFromMs": 912,
+			"shape": { "type": "arc", "radius": 2.5, "degrees": 130 },
+			"damage": 0.95,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 1.2, "fromMs": 430, "toMs": 620 },
+			"strokes": [
+				{
+					"ms": [560, 655],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.55,
+					"life": 0.5,
+					"reach": 0.35
+				}
+			],
+			"trackMs": 446
+		},
+		"foe_tiger.claw_left": {
+			"name": "反掌",
+			"clip": "claw_left",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1060,
+			"hitWindowsMs": [[572, 640]],
+			"dodgeFromMs": 763,
+			"cancelFromMs": 912,
+			"shape": { "type": "arc", "radius": 2.5, "degrees": 130 },
+			"damage": 0.95,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 1, "fromMs": 430, "toMs": 620 },
+			"strokes": [
+				{
+					"ms": [560, 655],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.55,
+					"life": 0.5,
+					"reach": 0.35
+				}
+			],
+			"trackMs": 446
+		},
+		"foe_tiger.bite": {
+			"name": "撕咬",
+			"clip": "bite",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 980,
+			"hitWindowsMs": [[540, 600]],
+			"dodgeFromMs": 706,
+			"cancelFromMs": 843,
+			"shape": { "type": "capsule", "length": 2.2, "radius": 0.5 },
+			"damage": 1.15,
+			"posture": 28,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 1.1, "fromMs": 470, "toMs": 570 },
+			"strokes": [
+				{
+					"ms": [530, 600],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.5,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"bleed": 0.35,
+			"trackMs": 421
+		},
+		"foe_tiger.pounce": {
+			"name": "饿虎扑食",
+			"clip": "pounce",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1700,
+			"hitWindowsMs": [[1115, 1200]],
+			"dodgeFromMs": 1224,
+			"cancelFromMs": 1462,
+			"shape": { "type": "circle", "radius": 1.5, "ahead": 1 },
+			"damage": 1.7,
+			"posture": 42,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 5.6, "fromMs": 930, "toMs": 1160 },
+			"strokes": [
+				{
+					"ms": [1080, 1190],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.6,
+					"life": 0.7,
+					"reach": 0.3
+				},
+				{
+					"ms": [1080, 1190],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.6,
+					"life": 0.7,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 1.6,
+			"trackMs": 900
+		},
+		"foe_tiger.roar": {
+			"name": "啸谷",
+			"clip": "roar",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1600,
+			"hitWindowsMs": [[900, 1000]],
+			"dodgeFromMs": 1152,
+			"cancelFromMs": 1376,
+			"shape": { "type": "circle", "radius": 4.2, "ahead": 0 },
+			"damage": 0.45,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 3.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"unparryable": true,
+			"shock": 4,
+			"trackMs": 500
+		}
+	}
+}

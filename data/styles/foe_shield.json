@@ -1,0 +1,87 @@
+{
+	"id": "foe_shield",
+	"name": "藤牌",
+	"english": "Rattan Shield",
+	"about": "",
+	"family": "sabre",
+	"school": "",
+	"stance": "shield_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Dao", "tip": 0.84 },
+	"moves": {
+		"foe_shield.ram": {
+			"name": "撞牌",
+			"clip": "shield_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1150,
+			"hitWindowsMs": [[590, 670]],
+			"dodgeFromMs": 828,
+			"cancelFromMs": 989,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.5 },
+			"damage": 0.5,
+			"posture": 26,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 2.2, "fromMs": 540, "toMs": 650 },
+			"strokes": [
+				{
+					"ms": [580, 680],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.8,
+					"life": 0.4,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 460
+		},
+		"foe_shield.cut": {
+			"name": "牌后刀",
+			"clip": "shield_cut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1050,
+			"hitWindowsMs": [[505, 575]],
+			"dodgeFromMs": 756,
+			"cancelFromMs": 903,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 120 },
+			"damage": 0.65,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 1.1, "fromMs": 400, "toMs": 560 },
+			"strokes": [{ "ms": [490, 590], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.45 }],
+			"trackMs": 394
+		},
+		"foe_shield.roll": {
+			"name": "滚牌",
+			"clip": "shield_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1150,
+			"hitWindowsMs": [[590, 640]],
+			"dodgeFromMs": 828,
+			"cancelFromMs": 989,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.5 },
+			"damage": 0.45,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 3.8, "fromMs": 470, "toMs": 640 },
+			"strokes": [
+				{
+					"ms": [580, 650],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.8,
+					"life": 0.4,
+					"reach": 0.2
+				}
+			],
+			"through": false,
+			"trackMs": 460
+		}
+	}
+}
