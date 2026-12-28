@@ -48,6 +48,11 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 			power.add_inner(times)
 	if attacker.way_art != null:
 		attacker.way_art.hit_landing(target, power, id)
+	var signature: Signature = attacker.signature()
+	if signature != null:
+		signature.hit_landing(target, move, power, id)
+	if attacker.kit != null and Signature.under_banner(attacker.position):
+		power.damage *= Signature.BANNER_GAIN
 	if attacker.feat_art != null:
 		attacker.feat_art.season(power)
 		attacker.passives.season(target, power)
@@ -61,9 +66,11 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 		attacker.way_art.hit_landed(hit, id)
 		attacker.feat_art.hit_landed(hit, id)
 		attacker.passives.hit_landed(hit)
+	if signature != null and not hit["result"] in ["miss", "dodge", "parry"]:
+		signature.hit_landed(hit, id)
 	if attacker.art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.art.hit_landed(hit)
-		_mourn(attacker, hit)
+	_mourn(attacker, hit)
 	return hit
 
 
@@ -96,6 +103,8 @@ static func mourn(attacker: Fighter, target: Fighter) -> void:
 		attacker.passives.killed()
 	if attacker.art != null:
 		attacker.art.killed(target)
+	if attacker.signature() != null:
+		attacker.signature().killed(target)
 
 
 ## One touch, wherever it was seen. Returns the hit with its `result`.

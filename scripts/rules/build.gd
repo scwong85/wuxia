@@ -169,11 +169,11 @@ static func from_wire(about_it: Dictionary) -> Build:
 		made.inner_tier = clampi(about_it["innerTier"], 0, TOP)
 	if about_it.get("tiers") is Dictionary:
 		for id: Variant in about_it["tiers"]:
-			if id is String and about_it["tiers"][id] is int and made.style_tiers.size() < 20:
+			if id is String and about_it["tiers"][id] is int and made.style_tiers.size() < 40:
 				made.style_tiers[id] = clampi(about_it["tiers"][id], 0, TOP)
 	if about_it.get("ways") is Dictionary:
 		for id: Variant in about_it["ways"]:
-			if id is String and made.ways.size() < 20:
+			if id is String and made.ways.size() < 40:
 				made.ways[id] = Ways.tidy(about_it["ways"][id])
 	made.epiphanies = Epiphanies.tidy(about_it.get("epiphanies"))
 	return made

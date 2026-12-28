@@ -27,9 +27,8 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 	var home: bool = not _book.game.in_run()
 	if not hero.is_member(id):
 		Screen.words(card, "%s   ·   %s" % [Screen.art_name(school["inner"]), "   ·   ".join(PackedStringArray(school["styles"].map(Screen.art_name)))], 17, 0.75)
-		var rival: String = hero.rival_in_the_way(id)
-		if rival != "":
-			Screen.words(card, Words.say("Closed to you while you belong to %s. Leave it first.") % StyleData.schools()[rival]["name"], 18, 1.0, PaperTheme.SEAL)
+		if hero.school() != "":
+			Screen.words(card, "One master in a life. What this school knows can still find you on the road.", 18, 0.85)
 		else:
 			Screen.button(card, Words.say("拜师: join %s") % school["name"], _ask_to_join.bind(id), home)
 		return
@@ -62,36 +61,18 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 		Ledger.tier_button(duel, tier, won, func() -> void:
 			_book.close()
 			_book.game.set_out("trial_" + id, tier), home and _book.game.shared.keeps())
-	Screen.button(card, "Leave the school", _ask_to_leave.bind(id), home)
 
 
-## Says which door closes before anybody walks through the other one.
+## Says that there is only one school before anybody chooses it.
 func _ask_to_join(id: String) -> void:
 	var school: Dictionary = StyleData.schools()[id]
 	_book.clear()
 	Screen.words(_book.rows, Words.say("拜师: %s") % school["name"], 34, 1.0, Color(str(school["ink"])))
 	Screen.words(_book.rows, Words.say("%s will teach you %s and %s.") % [school["master"]["name"], Screen.art_name(school["inner"]), Screen.art_name(school["styles"][0])], 21)
-	if school["rival"] != "":
-		Screen.words(_book.rows, Words.say("%s closes to you for as long as you stay.") % StyleData.schools()[school["rival"]]["name"], 21, 1.0, PaperTheme.SEAL)
-	else:
-		Screen.words(_book.rows, "This school has no rival. No other door closes.", 21)
+	Screen.words(_book.rows, "One master in a life: no other school will take you after this. Their arts can still find you on the road.", 21, 1.0, PaperTheme.SEAL)
 	var both: HBoxContainer = Screen.row(_book.rows)
 	Screen.button(both, "Not now", _book.refresh)
 	Screen.button(both, "Become a pupil", func() -> void:
 		_book.game.record.join(id)
 		_book.game.hud.announce("拜师", school["name"])
-		_book.changed())
-
-
-func _ask_to_leave(id: String) -> void:
-	var school: Dictionary = StyleData.schools()[id]
-	_book.clear()
-	Screen.words(_book.rows, Words.say("Leave %s?") % school["name"], 34, 1.0, PaperTheme.SEAL)
-	Screen.words(_book.rows, Words.say("You keep what you have learned, but it grows at half speed. Your 贡献 of %d is lost, and the trial closes.") % _book.game.record.standing(id), 21)
-	if school["rival"] != "":
-		Screen.words(_book.rows, Words.say("%s would then take you.") % StyleData.schools()[school["rival"]]["name"], 21)
-	var both: HBoxContainer = Screen.row(_book.rows)
-	Screen.button(both, "Stay", _book.refresh)
-	Screen.button(both, "Leave", func() -> void:
-		_book.game.record.leave(id)
 		_book.changed())

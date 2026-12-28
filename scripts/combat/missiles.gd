@@ -139,6 +139,8 @@ func _move(one: Dictionary, delta: float, time: float) -> void:
 		way = from.position + Vector3(0, HEIGHT, 0) - one["at"]
 		if way.length() < 0.7:
 			_land(one)
+			if from.signature() != null:
+				from.signature().caught()
 			return
 		way = way.normalized()
 	else:

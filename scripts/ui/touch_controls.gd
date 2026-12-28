@@ -207,6 +207,8 @@ func _art(id: String, hero: Fighter) -> void:
 	_seal(at, r, Words.say(Settings.TOUCH_LABELS[id]) if wait <= 0.0 else str(ceili(wait)), ink, 0.95 if wait <= 0.0 else 0.5, _fingers.values().has(id))
 	if wait > 0.0:
 		draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / hero.kit.whole(hero.style(), id)), 36, ink, 5.0, true)
+	if id == "strong":
+		SignGauge.draw(self, at, r, hero.signature())
 
 
 ## The medicine, with how many are left for this journey.

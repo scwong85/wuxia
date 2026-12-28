@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSION: int = 1
 const TOP_LEVEL: int = 30
-const STOLEN: float = 0.5  ## share of practice that counts for a style without a teacher
+const STOLEN: float = 0.5  ## share of practice that counts for an art of another school that nobody has shown
 const PAGES_TO_LEARN: int = 3
 const BREAK_STANDING: PackedInt32Array = [60, 140]  ## what a teacher asks for the first two breakthroughs
 const BREAK_PAGES: PackedInt32Array = [1, 2, 4]  ## the last one is only for who has no school to duel in
@@ -51,7 +51,13 @@ static func school_of(art: String) -> String:
 
 ## An art that no school teaches: it is found, or somebody on the road shows it.
 static func wanders(art: String) -> bool:
-	return StyleData.inners().has(art) and StyleData.inner(art)["school"] == ""
+	return art != "" and school_of(art) == ""
+
+
+## What an art asks to be done with it, in place of a teacher, or {}: {text, needs}. Every style has one, and the wandering 内功.
+static func deed_of(art: String) -> Dictionary:
+	var about: Dictionary = StyleData.inner(art) if StyleData.inners().has(art) else StyleData.load_style(art)["sign"]
+	return about.get("deed", {})
 
 
 ## Starts a hero as a pupil of this school.
@@ -198,16 +204,22 @@ func arts_calling() -> int:
 	return (styles.keys() + inners.keys()).filter(calls).size()
 
 
-func learn(id: String) -> void:
+## `shown` is false for whoever has it only from pages.
+func learn(id: String, shown: bool = true) -> void:
 	if StyleData.inners().has(id):
 		if not inners.has(id):
-			inners[id] = _art({})
+			inners[id] = _art({"shown": shown})
 		if inner == "":
 			inner = id
 	elif not styles.has(id):
-		styles[id] = _art({})
+		styles[id] = _art({"shown": shown})
 		if hands.size() < 2:
 			hands.append(id)
+
+
+## A style whose kind of weapon the hero has never learned.
+func is_new_weapon(id: String) -> bool:
+	return StyleData.player_styles().has(id) and not styles.keys().any(func(known: String) -> bool: return StyleData.load_style(known)["family"] == StyleData.load_style(id)["family"])
 
 
 ## Practice from a fight. Returns what is new: "", "level" or "ripe".
@@ -217,10 +229,15 @@ func practise(id: String, gain: float) -> String:
 		return ""
 	var before: int = level_in(id)
 	var was_ripe: bool = ripe(id)
-	one["points"] = Mastery.practise(one["points"], one["opened"], gain, (1.0 if wanders(id) or is_member(school_of(id)) else STOLEN) * (Mastery.KINDRED if kindred(id) else 1.0))
+	one["points"] = Mastery.practise(one["points"], one["opened"], gain, (STOLEN if is_stolen(id) else 1.0) * (Mastery.KINDRED if kindred(id) else 1.0))
 	if ripe(id) and not was_ripe:
 		return "ripe"
 	return "level" if level_in(id) > before else ""
+
+
+## An art of another school, learned from pages alone.
+func is_stolen(id: String) -> bool:
+	return not wanders(id) and not is_member(school_of(id)) and not bool(art(id).get("shown", false))
 
 
 ## 触类旁通: who has mastered one style learns the others faster, and the same with 内功.
@@ -238,31 +255,36 @@ func pages_to_break(id: String) -> int:
 	return BREAK_PAGES[clampi(int(art(id)["opened"]), 0, 2)]
 
 
-## Deeds done with a wandering 内功, and how many its next breakthrough asks for.
+## Whoever has no teacher for an art comes further by deeds.
+func by_deeds(id: String) -> bool:
+	return not deed_of(id).is_empty() and not is_member(school_of(id))
+
+
+## Deeds done with an art, and how many its next breakthrough asks for.
 func deeds(id: String) -> int:
 	return int(art(id).get("deeds", 0))
 
 
 static func deeds_to_break(id: String, opened: int) -> int:
-	return int(StyleData.inner(id)["deed"]["needs"][clampi(opened, 0, 2)])
+	return int(deed_of(id)["needs"][clampi(opened, 0, 2)])
 
 
-## How a breakthrough can be had now: "deed" for a wandering 内功, "page", "teacher" or "trial" (won against the master of its school). The last one asks
+## How a breakthrough can be had now: "deed" for an art without a teacher, "page", "teacher" or "trial" (won against the master of its school). The last one asks
 ## a pupil for a duel in which this very art was used.
 func ways_to_break(id: String) -> PackedStringArray:
 	var ways: PackedStringArray = []
 	if not ripe(id):
 		return ways
 	var opened: int = int(art(id)["opened"])
-	var school: String = school_of(id)
-	var pupil: bool = is_member(school)
+	var home: String = school_of(id)
+	var pupil: bool = is_member(home)
 	if (opened < 2 or not pupil) and pages.get(id, 0) >= pages_to_break(id):
 		ways.append("page")
-	if wanders(id) and deeds(id) >= deeds_to_break(id, opened):
+	if by_deeds(id) and deeds(id) >= deeds_to_break(id, opened):
 		ways.append("deed")
-	if pupil and opened < 2 and standing(school) >= BREAK_STANDING[opened]:
+	if pupil and opened < 2 and standing(home) >= BREAK_STANDING[opened]:
 		ways.append("teacher")
-	if pupil and (bool(art(id)["proved"]) if opened == 2 else int(schools[school]["trials"]) > 0):
+	if pupil and (bool(art(id)["proved"]) if opened == 2 else int(schools[home]["trials"]) > 0):
 		ways.append("trial")
 	return ways
 
@@ -291,6 +313,11 @@ func prove(school: String) -> PackedStringArray:
 	return proved
 
 
+## Arts whose pages are sold or lie anywhere: those of the schools, and what the hero has met on the road.
+func within_reach() -> Array:
+	return (Array(StyleData.player_styles()) + StyleData.inners().keys()).filter(func(id: String) -> bool: return not wanders(id) or not art(id).is_empty())
+
+
 ## 偷学: pages of an unknown art, put together.
 func can_piece_together(id: String) -> bool:
 	return art(id).is_empty() and pages.get(id, 0) >= PAGES_TO_LEARN
@@ -300,7 +327,7 @@ func piece_together(id: String) -> bool:
 	if not can_piece_together(id):
 		return false
 	pages[id] -= PAGES_TO_LEARN
-	learn(id)
+	learn(id, false)
 	return true
 
 
@@ -328,27 +355,21 @@ func standing(school: String) -> int:
 	return int(schools.get(school, {}).get("standing", 0))
 
 
-## The school that keeps this one closed, or "".
-func rival_in_the_way(school: String) -> String:
-	var rival: String = StyleData.schools()[school]["rival"]
-	return rival if rival != "" and is_member(rival) else ""
+## The school of the hero, or "". There is only one in a life; heroes of older versions may have two.
+func school() -> String:
+	for id: String in schools:
+		if is_member(id):
+			return id
+	return ""
 
 
 ## 拜师. Teaches the 内功 and the first style.
-func join(school: String) -> bool:
-	if is_member(school) or rival_in_the_way(school) != "":
+func join(wanted: String) -> bool:
+	if school() != "":
 		return false
-	schools[school] = {"member": true, "standing": 0, "trials": int(schools.get(school, {}).get("trials", 0))}
-	learn(StyleData.schools()[school]["inner"])
-	learn(StyleData.schools()[school]["styles"][0])
-	return true
-
-
-## Keeps what was learned; standing is gone.
-func leave(school: String) -> bool:
-	if not is_member(school):
-		return false
-	schools[school] = {"member": false, "standing": 0, "trials": int(schools[school]["trials"])}
+	schools[wanted] = {"member": true, "standing": 0, "trials": int(schools.get(wanted, {}).get("trials", 0))}
+	learn(StyleData.schools()[wanted]["inner"])
+	learn(StyleData.schools()[wanted]["styles"][0])
 	return true
 
 
@@ -493,7 +514,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	for id: String in _table(raw.get("schools")):
 		if StyleData.schools().has(id):
 			var one: Dictionary = _table(raw["schools"][id])
-			made.schools[id] = {"member": one.get("member") is bool and one["member"] and made.rival_in_the_way(id) == "", "standing": clampi(int(Loot._number(one.get("standing"))), 0, 99999), "trials": clampi(int(Loot._number(one.get("trials"))), 0, 5)}
+			made.schools[id] = {"member": one.get("member") is bool and one["member"], "standing": clampi(int(Loot._number(one.get("standing"))), 0, 99999), "trials": clampi(int(Loot._number(one.get("trials"))), 0, 5)}
 	for id: String in _table(raw.get("runs")):
 		made.runs[id] = clampi(int(Loot._number(raw["runs"][id])), 0, 5)
 	made.points = Attributes.tidy(_table(raw.get("points")), made.level())
@@ -512,7 +533,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 static func _art(raw: Variant) -> Dictionary:
 	var one: Dictionary = _table(raw)
 	return {"points": clampf(Loot._number(one.get("points")), 0.0, 1.0e6), "opened": clampi(int(Loot._number(one.get("opened"))), 0, Build.TOP),
-		"ways": Ways.tidy(one.get("ways")), "proved": one.get("proved") is bool and one["proved"], "deeds": clampi(int(Loot._number(one.get("deeds"))), 0, 99999)}
+		"ways": Ways.tidy(one.get("ways")), "proved": one.get("proved") is bool and one["proved"], "shown": one.get("shown") is bool and one["shown"], "deeds": clampi(int(Loot._number(one.get("deeds"))), 0, 99999)}
 
 
 static func _table(value: Variant) -> Dictionary:

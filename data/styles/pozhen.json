@@ -3,14 +3,34 @@
 	"name": "破阵枪法",
 	"english": "Line Breaker",
 	"about": "Long thrusts that pierce a whole line, and sweeps that keep the crowd away.",
+	"might": 1.03,
 	"family": "long",
 	"school": "beishuo",
 	"stance": "spear_idle",
+	"weapon": { "model": "Spear", "tip": 1.66 },
 	"brush": { "split": 0.35, "wash": 0, "bump": 0 },
+	"sign": {
+		"rule": "row",
+		"name": "阵",
+		"english": "In a Row",
+		"about": "Each further enemy on one thrust is hit harder than the one before.",
+		"deed": { "text": "Pierce three enemies at once %d times.", "needs": [10, 40, 110] },
+		"gain": 0.18,
+		"alone": 0,
+		"fire": 0,
+		"burns": 0
+	},
+	"accord": {
+		"inner": "chiyao",
+		"name": "火阵",
+		"english": "Line of Fire",
+		"about": "Rows and heavy thrusts burst into flame behind the target.",
+		"fire": 0.3,
+		"burns": 0.35
+	},
 	"chain": ["pozhen.light1", "pozhen.light2", "pozhen.light3"],
 	"counter": "pozhen.counter",
 	"finisher": "pozhen.finisher",
-	"weapon": { "model": "Spear", "tip": 1.66 },
 	"moves": {
 		"pozhen.light1": {
 			"name": "直刺",
@@ -527,6 +547,5 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.39, "follows": true }
 			}
 		]
-	],
-	"might": 1.03
+	]
 }

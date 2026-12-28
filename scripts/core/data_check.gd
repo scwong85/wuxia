@@ -36,12 +36,31 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 			say.call(field, "names %s, which is not in moves" % data[field])
 	_arts(_object(data.get("arts")), moves, say)
 	_ways(data.get("ways", []), str(data.get("id")), moves, say)
+	if data.has("arts"):
+		_sign(data, say)
 	for id: String in moves:
 		if moves[id] is Dictionary:
 			_move("moves.%s." % id, moves[id], clips, say)
 		else:
 			say.call("moves.%s" % id, "must be an object")
 	return found
+
+
+## "sign" is the small rule of the style, "accord" the 内功 that it goes with best, see scripts/signatures.
+static func _sign(data: Dictionary, say: Callable) -> void:
+	var own: Dictionary = _object(data.get("sign"))
+	if not Signatures.FILES.has(str(own.get("rule"))):
+		say.call("sign.rule", "must be one of %s" % ", ".join(Signatures.FILES.keys()))
+	var deed: Dictionary = _object(own.get("deed"))
+	if not str(deed.get("text")).contains("%d") or not deed.get("needs") is Array or deed["needs"].size() != 3:
+		say.call("sign.deed", "needs a text with %d and three numbers")
+	var pair: Dictionary = _object(data.get("accord"))
+	if not pair.get("inner") is String:
+		say.call("accord.inner", "must name a 内功")
+	for part: Dictionary in [own, pair]:
+		for field: String in ["name", "english", "about"]:
+			if not part.get(field) is String:
+				say.call("sign and accord." + field, "must be a text")
 
 
 ## "ways": three pairs of 变招, see scripts/rules/ways.gd.
@@ -109,6 +128,8 @@ static func _arts(arts: Dictionary, moves: Dictionary, say: Callable) -> void:
 	for one: Variant in arts.get("chain", []):
 		_numbers("arts.chain.", _object(one), ["tier"], say)
 		all.append_array(_object(one).get("moves", []))
+	for button: String in _object(arts.get("more")):
+		all.append_array(arts["more"][button])
 	for button: String in ["strong", "ultimate"]:
 		var art: Dictionary = _object(arts.get(button))
 		_numbers("arts.%s." % button, art, ["seconds"], say)

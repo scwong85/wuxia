@@ -1,0 +1,533 @@
+{
+	"id": "guiyan",
+	"name": "归雁弓",
+	"english": "Homing Goose Bow",
+	"about": "The arrow gains with every metre. Keep away, and shoot through the row.",
+	"might": 1.1,
+	"family": "hidden",
+	"school": "",
+	"outer": 0.7,
+	"stance": "bow_idle",
+	"stands": [5.5, 8.5],
+	"weapon": { "model": "Bow", "tip": 0.2 },
+	"brush": { "split": 0.2, "wash": 0.1, "bump": 0 },
+	"sign": {
+		"rule": "far",
+		"name": "远",
+		"english": "Distance",
+		"about": "The arrow gains with every metre, up to eleven.",
+		"deed": { "text": "Hit from far away with 强 %d times.", "needs": [12, 50, 130] },
+		"gain": 0.035,
+		"apart": 3
+	},
+	"accord": {
+		"inner": "jianxi",
+		"name": "一隙",
+		"english": "A Single Gap",
+		"about": "强 from far away makes the next blow 会心 for certain.",
+		"gain": 0.04
+	},
+	"chain": ["guiyan.light1", "guiyan.light2", "guiyan.light3"],
+	"counter": "guiyan.counter",
+	"finisher": "guiyan.finisher",
+	"moves": {
+		"guiyan.light1": {
+			"name": "试弦",
+			"clip": "bow_shoot",
+			"clipFromMs": 700,
+			"clipSpeed": 2.1,
+			"lengthMs": 430,
+			"hitWindowsMs": [[88, 118]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 240,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 11.5,
+				"speed": 27,
+				"radius": 0.4
+			},
+			"damage": 0.75,
+			"posture": 5,
+			"qi": 0,
+			"knockback": 0.35,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"guiyan.light2": {
+			"name": "再弦",
+			"clip": "bow_shoot",
+			"clipFromMs": 700,
+			"clipSpeed": 2.1,
+			"lengthMs": 430,
+			"hitWindowsMs": [[88, 118]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 240,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 11.5,
+				"speed": 27,
+				"radius": 0.4
+			},
+			"damage": 0.75,
+			"posture": 5,
+			"qi": 0,
+			"knockback": 0.35,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"guiyan.light3": {
+			"name": "雁行",
+			"clip": "bow_shoot",
+			"clipFromMs": 700,
+			"clipSpeed": 2.1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[92, 122]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 280,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 3,
+				"spread": 22,
+				"range": 10,
+				"speed": 25,
+				"radius": 0.4
+			},
+			"damage": 0.55,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.7,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"guiyan.1": {
+			"name": "引弓",
+			"clip": "bow_shoot",
+			"clipFromMs": 640,
+			"clipSpeed": 1,
+			"lengthMs": 720,
+			"hitWindowsMs": [[250, 290]],
+			"dodgeFromMs": 300,
+			"cancelFromMs": 420,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 13,
+				"speed": 32,
+				"radius": 0.6,
+				"pierce": true
+			},
+			"damage": 2.7,
+			"posture": 30,
+			"qi": 10,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hint": "One arrow through the whole row. The further, the harder.",
+			"heavy": true,
+			"steady": true
+		},
+		"guiyan.2": {
+			"name": "落羽",
+			"clip": "knife_fan",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[90, 125]],
+			"dodgeFromMs": 135,
+			"cancelFromMs": 235,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 5,
+				"spread": 46,
+				"range": 9,
+				"speed": 24,
+				"radius": 0.4
+			},
+			"damage": 0.7,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.7,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"guiyan.3": {
+			"name": "回身射",
+			"clip": "knife_hop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 580,
+			"hitWindowsMs": [[135, 175]],
+			"dodgeFromMs": 210,
+			"cancelFromMs": 300,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 2,
+				"spread": 8,
+				"range": 11,
+				"speed": 27,
+				"radius": 0.45
+			},
+			"damage": 1,
+			"posture": 9,
+			"qi": 14,
+			"knockback": 0.9,
+			"dash": { "metres": -3.6, "fromMs": 50, "toMs": 230 },
+			"strokes": [],
+			"safeMs": [40, 210]
+		},
+		"guiyan.4": {
+			"name": "穿云",
+			"clip": "bow_shoot",
+			"clipFromMs": 640,
+			"clipSpeed": 1.4,
+			"lengthMs": 600,
+			"hitWindowsMs": [[180, 220]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 340,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 14,
+				"speed": 34,
+				"radius": 0.8,
+				"pierce": true
+			},
+			"damage": 2,
+			"posture": 24,
+			"qi": 10,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"heavy": true
+		},
+		"guiyan.light4": {
+			"name": "惊弦",
+			"clip": "bow_shoot",
+			"clipFromMs": 700,
+			"clipSpeed": 2.1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[92, 122]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 280,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 12,
+				"speed": 30,
+				"radius": 0.5,
+				"pierce": true
+			},
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.35,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"heavy": true
+		},
+		"guiyan.counter": {
+			"name": "夺矢",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 160,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 12,
+				"speed": 30,
+				"radius": 0.6,
+				"pierce": true
+			},
+			"damage": 1.35,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"guiyan.counter2": {
+			"name": "夺矢",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 160,
+			"shape": {
+				"type": "throw",
+				"model": "Arrow",
+				"count": 1,
+				"spread": 0,
+				"range": 12,
+				"speed": 30,
+				"radius": 0.67,
+				"pierce": true
+			},
+			"damage": 1.65,
+			"posture": 29.7,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"guiyan.finisher": {
+			"name": "落雁",
+			"clip": "knife_throw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[72, 120]],
+			"dodgeFromMs": 420,
+			"cancelFromMs": 520,
+			"shape": { "type": "capsule", "length": 3.6, "radius": 0.8 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [60, 135],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.5,
+					"life": 0.8,
+					"reach": 1.6
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 170,
+			"finisher": true,
+			"shock": 0.9
+		},
+		"guiyan.5": {
+			"name": "雁归",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1420,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1040,
+			"shape": {
+				"type": "throw",
+				"count": 9,
+				"spread": 360,
+				"range": 8.5,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true,
+				"model": "Arrow"
+			},
+			"damage": 0.63,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6
+		},
+		"guiyan.5b": {
+			"name": "雁归",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1420,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1040,
+			"shape": {
+				"type": "throw",
+				"count": 12,
+				"spread": 360,
+				"range": 10.62,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true,
+				"model": "Arrow"
+			},
+			"damage": 0.63,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6,
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"guiyan.great": {
+			"name": "万雁回翔",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1690,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800], [885, 935], [1020, 1070]],
+			"dodgeFromMs": 1170,
+			"cancelFromMs": 1310,
+			"shape": {
+				"type": "throw",
+				"count": 13,
+				"spread": 360,
+				"range": 11.9,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true,
+				"model": "Arrow"
+			},
+			"damage": 0.63,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6,
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"guiyan.great2": {
+			"name": "万雁回翔",
+			"clip": "knife_sky",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1795,
+			"hitWindowsMs": [[480, 520], [620, 660], [750, 800], [875, 925], [1000, 1050], [1125, 1175]],
+			"dodgeFromMs": 1275,
+			"cancelFromMs": 1415,
+			"shape": {
+				"type": "throw",
+				"count": 16,
+				"spread": 360,
+				"range": 12,
+				"speed": 17,
+				"radius": 0.55,
+				"returns": true,
+				"pierce": true,
+				"curve": true,
+				"model": "Arrow"
+			},
+			"damage": 0.63,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"hitStopMs": 50,
+			"shock": 1.6,
+			"glyph": "雁",
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["guiyan.light1", "guiyan.light2", "guiyan.light3"] },
+			{
+				"tier": 2,
+				"moves": ["guiyan.light1", "guiyan.light2", "guiyan.light3", "guiyan.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["guiyan.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["guiyan.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["guiyan.1", "guiyan.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["guiyan.1", "guiyan.2", "guiyan.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["guiyan.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["guiyan.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "guiyan.5" },
+				{ "tier": 1, "move": "guiyan.5b" },
+				{ "tier": 2, "move": "guiyan.great" },
+				{ "tier": 3, "move": "guiyan.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "一箭",
+				"english": "One Arrow",
+				"about": "强 seeks the strongest enemy.",
+				"part": "strong",
+				"focus": 0.45
+			},
+			{
+				"name": "连弩",
+				"english": "Three Side by Side",
+				"about": "强 sends more arrows.",
+				"part": "strong",
+				"count": 1,
+				"damage": 0.62
+			}
+		],
+		[
+			{
+				"name": "冷箭",
+				"english": "Cold Arrow",
+				"about": "The answer strikes the same enemy again.",
+				"part": "answer",
+				"again": { "count": 1, "share": 0.45 }
+			},
+			{
+				"name": "贯羽",
+				"english": "Feather after Feather",
+				"about": "Every arrow of 攻 at the same enemy is stronger than the last.",
+				"part": "basic",
+				"same": 0.08
+			}
+		],
+		[
+			{
+				"name": "头雁",
+				"english": "Lead Goose",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "雁阵",
+				"english": "Skein",
+				"about": "After 绝 arrows go on falling around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 6, "share": 0.45, "follows": true }
+			}
+		]
+	]
+}

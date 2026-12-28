@@ -1,0 +1,560 @@
+{
+	"id": "zhuixing",
+	"name": "坠星枪法",
+	"english": "Falling Star",
+	"about": "Vaults on the spear and comes down on the crowd. Each landing that hits brings the next one closer.",
+	"might": 1,
+	"family": "long",
+	"school": "",
+	"outer": 0.7,
+	"stance": "spear_idle",
+	"weapon": { "model": "Spear", "tip": 1.66 },
+	"brush": { "split": 0.5, "wash": 0.2, "bump": 0.2 },
+	"sign": {
+		"rule": "falling",
+		"name": "坠",
+		"english": "Falling",
+		"about": "A landing that hits makes the next 强 come sooner and harder, up to three in a row.",
+		"deed": { "text": "Land three times in a row %d times.", "needs": [8, 35, 90] },
+		"lasts": 7,
+		"gain": 0.14,
+		"sooner": 2.2,
+		"chill": 0
+	},
+	"accord": {
+		"inner": "hantan",
+		"name": "霜坠",
+		"english": "Falling Frost",
+		"about": "Every landing leaves frost on everybody around it.",
+		"chill": 1.6
+	},
+	"chain": ["zhuixing.light1", "zhuixing.light2", "zhuixing.light3"],
+	"counter": "zhuixing.counter",
+	"finisher": "zhuixing.finisher",
+	"moves": {
+		"zhuixing.light1": {
+			"name": "仰刺",
+			"clip": "spear_thrust",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[72, 125]],
+			"dodgeFromMs": 140,
+			"cancelFromMs": 225,
+			"shape": { "type": "line", "length": 3.7, "width": 0.8 },
+			"damage": 0.8,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 110 },
+			"strokes": [{ "ms": [60, 130], "kind": "thrust", "from": "weapon", "width": 0.32, "life": 0.4 }]
+		},
+		"zhuixing.light2": {
+			"name": "双星",
+			"clip": "spear_double",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[68, 105], [178, 215]],
+			"dodgeFromMs": 230,
+			"cancelFromMs": 310,
+			"shape": { "type": "line", "length": 3.7, "width": 0.8 },
+			"damage": 0.5,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 0.9, "fromMs": 30, "toMs": 200 },
+			"strokes": [
+				{ "ms": [56, 108], "kind": "thrust", "from": "weapon", "width": 0.28, "life": 0.35 },
+				{
+					"ms": [162, 218],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.34,
+					"life": 0.45
+				}
+			]
+		},
+		"zhuixing.light3": {
+			"name": "起势",
+			"clip": "spear_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 640,
+			"hitWindowsMs": [[95, 185]],
+			"dodgeFromMs": 205,
+			"cancelFromMs": 310,
+			"shape": { "type": "arc", "radius": 3.4, "degrees": 190 },
+			"damage": 1.1,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 160 },
+			"strokes": [{ "ms": [85, 200], "kind": "cut", "from": "weapon", "width": 0.8, "life": 0.5 }],
+			"heavy": true
+		},
+		"zhuixing.1": {
+			"name": "坠星",
+			"clip": "staff_fall",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[360, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "circle", "radius": 2.5, "ahead": 1.3 },
+			"damage": 1.9,
+			"posture": 34,
+			"qi": 20,
+			"knockback": 1.8,
+			"dash": { "metres": 4, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [342, 425],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.5,
+					"life": 0.8,
+					"reach": 0.8
+				}
+			],
+			"heavy": true,
+			"shock": 2.6,
+			"safeMs": [150, 330],
+			"hint": "Leaps and comes down ahead. Nothing touches you on the way."
+		},
+		"zhuixing.2": {
+			"name": "流火",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[355, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "circle", "radius": 2.8, "ahead": 1.2 },
+			"damage": 1.6,
+			"posture": 44,
+			"qi": 20,
+			"knockback": 2,
+			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [336, 420],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.6,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 2.4,
+			"safeMs": [140, 330]
+		},
+		"zhuixing.3": {
+			"name": "踏杆",
+			"clip": "staff_fall",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[360, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "circle", "radius": 2.3, "ahead": 0.6 },
+			"damage": 1.8,
+			"posture": 30,
+			"qi": 20,
+			"knockback": 1.8,
+			"dash": { "metres": 5, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [342, 425],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.5,
+					"life": 0.8,
+					"reach": 0.8
+				}
+			],
+			"heavy": true,
+			"shock": 2.6,
+			"safeMs": [150, 330],
+			"through": true
+		},
+		"zhuixing.4": {
+			"name": "陨落",
+			"clip": "sabre_leap",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 940,
+			"hitWindowsMs": [[355, 440]],
+			"dodgeFromMs": 520,
+			"cancelFromMs": 620,
+			"shape": { "type": "circle", "radius": 3.36, "ahead": 1.2 },
+			"damage": 2.2,
+			"posture": 44,
+			"qi": 20,
+			"knockback": 2,
+			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [336, 420],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.6,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 2.4,
+			"safeMs": [140, 330]
+		},
+		"zhuixing.light4": {
+			"name": "踏地",
+			"clip": "staff_smash",
+			"clipFromMs": 0,
+			"clipSpeed": 1.26,
+			"lengthMs": 620,
+			"hitWindowsMs": [[96, 145]],
+			"dodgeFromMs": 160,
+			"cancelFromMs": 290,
+			"shape": { "type": "capsule", "length": 3, "radius": 0.6 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 0.8, "fromMs": 40, "toMs": 130 },
+			"strokes": [{ "ms": [82, 150], "kind": "cut", "from": "weapon", "width": 0.9, "life": 0.5 }],
+			"heavy": true,
+			"shock": 1
+		},
+		"zhuixing.counter": {
+			"name": "拔地",
+			"clip": "spear_sweep",
+			"clipFromMs": 55,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[50, 150]],
+			"dodgeFromMs": 170,
+			"cancelFromMs": 250,
+			"shape": { "type": "arc", "radius": 3.8, "degrees": 200 },
+			"damage": 1.3,
+			"posture": 26,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [30, 165],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.1,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"zhuixing.counter2": {
+			"name": "拔地",
+			"clip": "spear_sweep",
+			"clipFromMs": 55,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[50, 150]],
+			"dodgeFromMs": 170,
+			"cancelFromMs": 250,
+			"shape": { "type": "arc", "radius": 4.26, "degrees": 200 },
+			"damage": 1.59,
+			"posture": 35.1,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [30, 165],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.1,
+					"life": 0.6,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"zhuixing.finisher": {
+			"name": "星沉",
+			"clip": "staff_fall",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 920,
+			"hitWindowsMs": [[360, 440]],
+			"dodgeFromMs": 540,
+			"cancelFromMs": 640,
+			"shape": { "type": "circle", "radius": 2.2, "ahead": 1.4 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2.2,
+			"dash": { "metres": 2, "fromMs": 110, "toMs": 370 },
+			"strokes": [
+				{
+					"ms": [342, 425],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.7,
+					"life": 1.1,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 220,
+			"finisher": true,
+			"shock": 2.6
+		},
+		"zhuixing.5": {
+			"name": "七星",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560], [625, 730], [795, 900], [965, 1070], [1135, 1240], [1340, 1420]],
+			"dodgeFromMs": 1500,
+			"cancelFromMs": 1620,
+			"shape": { "type": "circle", "radius": 5.2, "ahead": 0 },
+			"damage": 0.75,
+			"posture": 12,
+			"qi": 40,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [444, 1310],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 2.4
+				},
+				{
+					"ms": [1300, 1400],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 1.6
+				}
+			],
+			"steady": true,
+			"shock": 4,
+			"hitStopMs": 110,
+			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
+			"safeMs": [60, 900]
+		},
+		"zhuixing.5b": {
+			"name": "七星",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560], [625, 730], [795, 900], [965, 1070], [1135, 1240], [1340, 1420]],
+			"dodgeFromMs": 1500,
+			"cancelFromMs": 1620,
+			"shape": { "type": "circle", "radius": 6.6, "ahead": 0 },
+			"damage": 0.85,
+			"posture": 12,
+			"qi": 40,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [444, 1310],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 3.7
+				},
+				{
+					"ms": [1300, 1400],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 2.9
+				}
+			],
+			"steady": true,
+			"shock": 4,
+			"hitStopMs": 110,
+			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
+			"rain": { "tier": 1, "radius": 6, "count": 50, "kind": "flakes" },
+			"safeMs": [60, 900]
+		},
+		"zhuixing.great": {
+			"name": "天河倒泻",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560], [625, 730], [795, 900], [965, 1070], [1135, 1240], [1340, 1420]],
+			"dodgeFromMs": 1500,
+			"cancelFromMs": 1620,
+			"shape": { "type": "circle", "radius": 6.6, "ahead": 0 },
+			"damage": 1.02,
+			"posture": 12,
+			"qi": 40,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [444, 1310],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 3.7
+				},
+				{
+					"ms": [1300, 1400],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 2.9
+				}
+			],
+			"steady": true,
+			"shock": 4,
+			"hitStopMs": 110,
+			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
+			"rain": { "tier": 2, "radius": 10, "count": 60, "kind": "flakes", "each": true },
+			"safeMs": [60, 900]
+		},
+		"zhuixing.great2": {
+			"name": "天河倒泻",
+			"clip": "staff_autumn",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1820,
+			"hitWindowsMs": [[455, 560], [625, 730], [795, 900], [965, 1070], [1135, 1240], [1340, 1420]],
+			"dodgeFromMs": 1500,
+			"cancelFromMs": 1620,
+			"shape": { "type": "circle", "radius": 6.6, "ahead": 0 },
+			"damage": 1.19,
+			"posture": 12,
+			"qi": 40,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [444, 1310],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.8,
+					"life": 1,
+					"reach": 3.7
+				},
+				{
+					"ms": [1300, 1400],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2,
+					"life": 1.3,
+					"reach": 2.9
+				}
+			],
+			"steady": true,
+			"shock": 4,
+			"hitStopMs": 110,
+			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
+			"rain": { "tier": 2, "radius": 10, "count": 60, "kind": "flakes", "each": true },
+			"safeMs": [60, 900],
+			"glyph": "星"
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["zhuixing.light1", "zhuixing.light2", "zhuixing.light3"] },
+			{
+				"tier": 2,
+				"moves": ["zhuixing.light1", "zhuixing.light2", "zhuixing.light3", "zhuixing.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["zhuixing.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["zhuixing.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["zhuixing.1", "zhuixing.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["zhuixing.1", "zhuixing.2", "zhuixing.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["zhuixing.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["zhuixing.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "zhuixing.5" },
+				{ "tier": 1, "move": "zhuixing.5b" },
+				{ "tier": 2, "move": "zhuixing.great" },
+				{ "tier": 3, "move": "zhuixing.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "天火",
+				"english": "Fire from Heaven",
+				"about": "强 leaves a wound that burns on.",
+				"part": "strong",
+				"bleed": 1
+			},
+			{
+				"name": "连星",
+				"english": "Row of Stars",
+				"about": "Every hit of 强 brings your arts back sooner.",
+				"part": "strong",
+				"ready": 0.7,
+				"damage": 1.1
+			}
+		],
+		[
+			{
+				"name": "登高",
+				"english": "Climb",
+				"about": "Blows of 攻 bring 强 and 绝 back sooner.",
+				"part": "basic",
+				"ready": 0.35,
+				"damage": 1.06
+			},
+			{
+				"name": "望气",
+				"english": "Read the Sky",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "孤星",
+				"english": "Lone Star",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "星雨",
+				"english": "Rain of Stars",
+				"about": "After 绝 stars go on falling around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.28, "follows": true }
+			}
+		]
+	]
+}

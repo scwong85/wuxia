@@ -151,6 +151,8 @@ func _refresh() -> void:
 			lines.append("%s: %s" % [feat["name"], feat["about"]])
 	for style: Dictionary in hero.styles:
 		lines.append("%s: %s" % [style["name"], style["about"]])
+		lines.append("%s: %s" % [style["sign"]["name"], style["sign"]["about"]])
+		lines.append("%s   %s: %s" % [Words.say("相合 with %s") % StyleData.inner(style["accord"]["inner"])["name"], style["accord"]["name"], style["accord"]["about"]])
 		for way: Dictionary in Ways.chosen(style, hero.build.ways.get(style["id"], []), hero.build.tier_of(style["id"])):
 			lines.append("%s: %s" % [way["name"], way["about"]])
 	_about.text = "\n".join(lines)

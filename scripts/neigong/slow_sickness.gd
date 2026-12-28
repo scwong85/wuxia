@@ -58,10 +58,10 @@ func _pass_on(from: Fighter) -> void:
 	who.show_art("outbreak", from.position, Vector3.UP, REACH * 0.7)
 	for foe: Fighter in who.way_art.near(from.position, REACH):
 		if foe != from:
-			_touch(foe, foe.position - from.position, 0.1, float(rule["spread"]))
+			lay(foe, foe.position - from.position, 0.1, float(rule["spread"]))
 
 
-func _touch(foe: Fighter, way: Vector3, strength: float, layers: float) -> void:
+func lay(foe: Fighter, way: Vector3, strength: float, layers: float) -> void:
 	var power: Power = who.build.power(who.style()["id"])
 	power.damage *= strength
 	power.posture *= strength
@@ -81,4 +81,4 @@ func tick(delta: float) -> void:
 func release(at: Vector3, _way: Vector3, share: float) -> void:
 	who.show_art("outbreak", at, Vector3.UP, REACH * 0.7)
 	for foe: Fighter in who.way_art.near(at, REACH):
-		_touch(foe, foe.position - at, 0.3 * share, 3.0)
+		lay(foe, foe.position - at, 0.3 * share, 3.0)

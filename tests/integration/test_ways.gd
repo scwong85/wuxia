@@ -39,7 +39,7 @@ func test_all_of_them() -> void:
 				if OS.has_environment("SHOW_WAYS"):
 					print("WAY %-9s %d%s %-14s x%.2f  posture x%.2f" % [id, place + 1, "ab"[pick], way["name"], share, made["posture"] / maxf(plain["posture"], 1.0)])
 				assert_between(share, 0.84, 1.75, "%s of %s" % [way["name"], id])
-	assert_eq(names.size(), 78)
+	assert_eq(names.size(), 180)
 	for one: String in names:
 		assert_eq(names.count(one), 1, "%s stands once" % one)
 	assert_eq(StyleData.problems, PackedStringArray())

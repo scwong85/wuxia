@@ -52,17 +52,39 @@ func test_a_teacher_gives_lessons() -> void:
 	assert_false(hero.can_have_lesson("tingyu"), "now only a breakthrough helps")
 
 
-func test_rivals_close_each_other() -> void:
+func test_there_is_one_school_in_a_life() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
-	assert_eq(hero.rival_in_the_way("wudeng"), "qingyan")
+	assert_eq(hero.school(), "qingyan")
 	assert_false(hero.join("wudeng"))
-	assert_true(hero.join("zhenyue"))
-	hero.earn_standing("qingyan", 50)
-	assert_true(hero.leave("qingyan"))
-	assert_eq(hero.standing("qingyan"), 0)
-	assert_true(hero.styles.has("tingyu"), "what was learned stays")
-	assert_true(hero.join("wudeng"))
-	assert_false(hero.join("qingyan"))
+	assert_false(hero.join("zhenyue"))
+	assert_eq(hero.hands.size(), 1, "one weapon to begin with")
+	assert_false(hero.by_deeds("tingyu"), "a pupil has a teacher")
+
+
+func test_the_road_teaches_what_other_schools_know() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	assert_true(hero.is_new_weapon("duanjiang"))
+	assert_false(hero.is_new_weapon("gudeng"), "another sword")
+	assert_eq(hero.story.act(["learn:duanjiang"], hero).size(), 2, "it also says how to change weapons")
+	assert_eq(Array(hero.hands), ["tingyu", "duanjiang"])
+	assert_eq(hero.story.act(["learn:gudeng"], hero).size(), 1)
+	hero.practise("duanjiang", 20.0)
+	assert_eq(hero.styles["duanjiang"]["points"], 20.0, "somebody showed it: full speed")
+	hero.styles["duanjiang"]["points"] = 120.0
+	assert_eq(Array(hero.ways_to_break("duanjiang")), [])
+	hero.styles["duanjiang"]["deeds"] = HeroRecord.deeds_to_break("duanjiang", 0)
+	assert_eq(Array(hero.ways_to_break("duanjiang")), ["deed"])
+	assert_true(hero.break_through("duanjiang", "deed"))
+	var again: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(hero.to_data())))
+	assert_false(again.is_stolen("duanjiang"), "the save remembers")
+
+
+func test_pages_of_unknown_styles_are_not_sold() -> void:
+	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
+	assert_true(hero.within_reach().has("cangfeng"))
+	assert_false(hero.within_reach().has("liuying"))
+	hero.learn("liuying")
+	assert_true(hero.within_reach().has("liuying"))
 
 
 func test_an_art_can_be_pieced_together_but_grows_slowly() -> void:
@@ -150,7 +172,7 @@ func test_nonsense_and_newer_saves_are_refused() -> void:
 	var odd: HeroRecord = Saves.read('{"game":"wuxia","hero":{"version":1,"styles":{"tingyu":7,"nothing":{}},"gear":[5,{"base":"x"}],"worn":{"weapon":3},"schools":{"qingyan":{"member":true},"wudeng":{"member":true}},"xp":"many","inner":"liulan"}}')
 	assert_eq(odd.styles.keys(), ["tingyu"] as Array[String])
 	assert_eq(odd.gear.size(), 0)
-	assert_false(odd.is_member("wudeng"), "never two rivals")
+	assert_true(odd.is_member("wudeng"), "a hero of an older version keeps both schools")
 	assert_eq(odd.inner, "")
 
 

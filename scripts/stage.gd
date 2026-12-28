@@ -120,6 +120,7 @@ func set_place(layout: Dictionary) -> void:
 	var from: Array = layout.get("start", [0.0, 0.0])
 	start_at = Vector3(from[0], 0, from[1])
 	marks.clear()
+	impact.planted.clear()
 	if ready_to_play:
 		camera.jump_to(start_at)
 
@@ -306,6 +307,8 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	for i: int in 2:
 		var wanted: String = options.get("style%d" % (i + 1), "")
 		if StyleData.player_styles().has(wanted):
+			if options.has("ways%d" % (i + 1)):
+				build.ways[wanted] = Ways.tidy(Array(options["ways%d" % (i + 1)].split(",", false)).map(func(one: String) -> int: return int(one)))
 			hero.arm(i, wanted)
 
 
@@ -391,6 +394,8 @@ func clear_foes() -> void:
 	missiles.clear()
 	if hero.way_art != null:
 		hero.way_art.clear()
+		for id: String in hero.signs:
+			hero.signs[id].clear()
 		hero.feat_art.clear()
 	for foe: Foe in foes:
 		everyone.erase(foe)

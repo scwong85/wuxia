@@ -9,6 +9,24 @@
 	"stance": "sword_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
+	"sign": {
+		"rule": "rain",
+		"name": "雨势",
+		"english": "Rainfall",
+		"about": "Blows without a pause come quicker and quicker, up to five drops.",
+		"deed": { "text": "Bring the rain to its fullest %d times.", "needs": [30, 120, 300] },
+		"lasts": 1.5,
+		"pace": 0.03,
+		"falls": 0
+	},
+	"accord": {
+		"inner": "liulan",
+		"name": "双雨",
+		"english": "Double Rain",
+		"about": "At its fullest, every third blow falls once more on everybody near, and the rain lasts longer.",
+		"lasts": 2.4,
+		"falls": 0.28
+	},
 	"chain": ["tingyu.light1", "tingyu.light2", "tingyu.light3"],
 	"counter": "tingyu.counter",
 	"finisher": "tingyu.finisher",

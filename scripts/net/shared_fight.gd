@@ -380,6 +380,8 @@ func _on_heard(from: int, message: Array) -> void:
 		"act":
 			ally.hear_act(message[1], message[2], message[3], message[4], message[5], message[6])
 		"art":
+			if message[1] == "plant:Banner":
+				Signature.raise_banner(_deep(message[2]), minf(message[4], 4.0) * 4.0)
 			Events.art_shown.emit(ally, message[1], _deep(message[2]), _deep(message[3]), clampf(message[4], 0.0, 4.0))
 		"hit":
 			if message[2] in range(_stage.foes.size()) and _knows(message[4], message[5]):

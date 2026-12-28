@@ -74,7 +74,7 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 	var others: Array = _others(hero, place)
 	if id == "":
 		Screen.words(box, "Empty", 28, 0.5)
-		Screen.words(box, "A school teaches more styles, and pages found on the road can be pieced together." if others.is_empty() else "You know a style that could go here.", 18, 0.8)
+		Screen.words(box, "A second style finds you on the road, from a school or from pages, and with it a second weapon." if others.is_empty() else "You know a style that could go here.", 18, 0.8)
 		Screen.space(box)
 		_change_button(Screen.row(box, 8), hero, place, others, "Choose")
 		return
@@ -84,6 +84,7 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 	Screen.words(text, about["about"], 17, 0.9)
 	if place != 2:
 		Screen.words(text, kinds_of(id), 17, 1.0, PaperTheme.SEAL)
+		_about_sign(text, hero, id)
 	_steps(text, hero, id)
 	for gate: int in 3:
 		if not HeroRecord.ways_at(id, gate).is_empty():
@@ -104,6 +105,20 @@ func _change_button(foot: Node, hero: HeroRecord, place: int, others: Array, tex
 	change.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var calling: int = others.filter(func(id: String) -> bool: return hero.calls(id) and not hero.hands.has(id)).size()
 	Badge.pin(change, calling if place != 1 else 0)
+
+
+## The small rule of a style, and the 内功 that it goes with best.
+static func _about_sign(parent: Node, hero: HeroRecord, id: String) -> void:
+	var style: Dictionary = StyleData.load_style(id)
+	Screen.words(parent, "%s: %s" % [style["sign"]["name"], style["sign"]["about"]], 17, 0.9)
+	var pair: Dictionary = style["accord"]
+	var with: String = StyleData.inner(pair["inner"])["name"]
+	var on: bool = hero.inner == pair["inner"]
+	if on or not hero.art(pair["inner"]).is_empty():
+		var needs: String = "" if not on or hero.tier(id) >= Signature.FROM and hero.tier(hero.inner) >= Signature.FROM else " (%s)" % Words.say("both from 登堂入室 on")
+		Screen.words(parent, "%s   %s: %s%s" % [Words.say("相合 with %s") % with, pair["name"], pair["about"], needs], 17, 1.0 if on else 0.6, SignGauge.GOLD if on and needs == "" else PaperTheme.INK)
+	else:
+		Screen.words(parent, Words.say("相合 with %s") % "?", 17, 0.5)
 
 
 ## Ten steps, the three breakthroughs a little higher.
@@ -168,7 +183,7 @@ func _change_page(hero: HeroRecord) -> void:
 			Screen.button(line, "Piece together", func() -> void:
 				hero.piece_together(id)
 				_book.changed(), hero.can_piece_together(id))
-			Screen.words(card, "With all pages you can piece it together (偷学). It grows at half speed until its school accepts you.", 17, 0.8)
+			Screen.words(card, "With all pages you can piece it together (偷学). What belongs to another school then grows at half speed.", 17, 0.8)
 			continue
 		Screen.plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.8)
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))
@@ -176,6 +191,8 @@ func _change_page(hero: HeroRecord) -> void:
 			PaperTheme.stand_out(chart)
 		Screen.main_button(line, "Use" if not hero.hands.has(id) else "Change hands", _take.bind(hero, id), _book.game.may_change())
 		Screen.words(card, (StyleData.inner(id) if _place == 2 else StyleData.load_style(id))["about"], 18, 0.85)
+		if _place != 2:
+			_about_sign(card, hero, id)
 
 
 func _take(hero: HeroRecord, id: String) -> void:
@@ -306,14 +323,14 @@ static func _brings(id: String, at: int) -> PackedStringArray:
 
 static func _what_it_takes(hero: HeroRecord, id: String, gate: int) -> String:
 	var pages: int = HeroRecord.BREAK_PAGES[gate]
-	if HeroRecord.wanders(id):
+	if hero.by_deeds(id):
 		var needs: int = HeroRecord.deeds_to_break(id, gate)
-		return "%s (%d/%d)" % [Words.say(StyleData.inner(id)["deed"]["text"]) % needs, mini(hero.deeds(id), needs), needs] + Words.say(", or %d 秘籍 pages.") % pages
+		return "%s (%d/%d)" % [Words.say(HeroRecord.deed_of(id)["text"]) % needs, mini(hero.deeds(id), needs), needs] + Words.say(", or %d 秘籍 pages.") % pages
+	if not hero.is_member(HeroRecord.school_of(id)):
+		return Words.say("%d 秘籍 pages.") % pages
 	if gate < 2:
 		return Words.say("%d 秘籍 pages, its teacher (贡献 %d), or a trial won.") % [pages, HeroRecord.BREAK_STANDING[gate]]
-	if hero.is_member(HeroRecord.school_of(id)):
-		return Words.say("a won duel with %s, with this art in use.") % StyleData.schools()[HeroRecord.school_of(id)]["master"]["name"]
-	return Words.say("%d 秘籍 pages, or its school and a won duel with the master.") % pages
+	return Words.say("a won duel with %s, with this art in use.") % StyleData.schools()[HeroRecord.school_of(id)]["master"]["name"]
 
 
 func _offer_breakthrough(side: VBoxContainer, hero: HeroRecord, id: String) -> void:

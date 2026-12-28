@@ -3,14 +3,34 @@
 	"name": "流萤飞刀",
 	"english": "Firefly Knives",
 	"about": "Fights from a distance. The knives come back and hit again, so stand where they cross you.",
+	"might": 1.4,
 	"family": "hidden",
-	"school": "wudeng",
+	"school": "",
 	"stance": "knife_idle",
+	"weapon": { "model": "Knife", "tip": 0.24 },
 	"brush": { "split": 0.2, "wash": 0.2, "bump": 0 },
+	"sign": {
+		"rule": "catch",
+		"name": "回",
+		"english": "Caught Knives",
+		"about": "Every knife that comes back to your hand makes the next ones stronger, up to four.",
+		"deed": { "text": "Catch four knives in a row %d times.", "needs": [15, 60, 150] },
+		"lasts": 5,
+		"gain": 0.06,
+		"fire": 0,
+		"burns": 0
+	},
+	"accord": {
+		"inner": "chiyao",
+		"name": "流火",
+		"english": "Flowing Fire",
+		"about": "With three knives caught, your knives burst into flame where they hit.",
+		"fire": 0.3,
+		"burns": 0.2
+	},
 	"chain": ["liuying.light1", "liuying.light2", "liuying.light3"],
 	"counter": "liuying.counter",
 	"finisher": "liuying.finisher",
-	"weapon": { "model": "Knife", "tip": 0.24 },
 	"moves": {
 		"liuying.light1": {
 			"name": "弹指",
@@ -463,6 +483,5 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.52, "follows": true }
 			}
 		]
-	],
-	"might": 1.4
+	]
 }

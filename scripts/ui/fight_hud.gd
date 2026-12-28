@@ -272,6 +272,8 @@ func _draw_arts(hero: Fighter) -> void:
 				_bars.draw_circle(at, r + 8.0, Color(0.93, 0.70, 0.22, 0.55 + 0.35 * sin(hero.kit.opening * 24.0)), true, -1.0, true)
 			_bars.draw_circle(at, r, Color(PaperTheme.PAPER, 0.85), true, -1.0, true)
 			_bars.draw_arc(at, r, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait / hero.kit.whole(style, button)), 40, Color(ink, 1.0 if wait <= 0.0 else 0.6), 4.0, true)
+			if i == 0 and j == 0:
+				SignGauge.draw(_bars, at, r, hero.signature())
 			var text: String = Words.say(Settings.TOUCH_LABELS[button]) if wait <= 0.0 else str(ceili(wait))
 			var size: int = roundi(r * (0.95 if text.length() < 3 else 0.7))
 			_bars.draw_string(PaperTheme.font(), at + Vector2(-r, size * 0.36), text, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, size, Color(ink, 1.0 if wait <= 0.0 else 0.6))

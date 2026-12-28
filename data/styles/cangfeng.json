@@ -3,14 +3,32 @@
 	"name": "藏锋匕法",
 	"english": "Hidden Edge",
 	"about": "Slip behind, make them bleed, finish. Short reach, very quick.",
+	"might": 1.12,
 	"family": "short",
 	"school": "wudeng",
 	"stance": "dagger_idle",
+	"weapon": { "model": "Dagger", "tip": 0.4 },
 	"brush": { "split": 0.55, "wash": 0, "bump": 0 },
+	"sign": {
+		"rule": "back",
+		"name": "背",
+		"english": "Behind Them",
+		"about": "Blows from behind, or at the helpless, are stronger and leave a wound.",
+		"deed": { "text": "Strike %d times from behind.", "needs": [25, 100, 260] },
+		"gain": 0.2,
+		"bleed": 0.18,
+		"drags": 0
+	},
+	"accord": {
+		"inner": "guixu",
+		"name": "噬影",
+		"english": "Swallowed by the Shadow",
+		"about": "A blow from behind drags everybody near towards its target and brings your arts back sooner.",
+		"drags": 0.25
+	},
 	"chain": ["cangfeng.light1", "cangfeng.light2", "cangfeng.light3"],
 	"counter": "cangfeng.counter",
 	"finisher": "cangfeng.finisher",
-	"weapon": { "model": "Dagger", "tip": 0.4 },
 	"moves": {
 		"cangfeng.light1": {
 			"name": "点刺",
@@ -620,6 +638,5 @@
 				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.39, "follows": true }
 			}
 		]
-	],
-	"might": 1.12
+	]
 }

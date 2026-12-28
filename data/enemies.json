@@ -227,12 +227,12 @@
 				"weight": 2,
 				"rest": [1.1, 1.7]
 			},
-			{ "moves": ["master_qingyan.f3"], "reach": [1, 4.6], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["master_qingyan.f3"], "reach": [1.5, 5], "weight": 3, "rest": [1.2, 1.8] },
 			{ "moves": ["master_qingyan.f4"], "reach": [0, 4.2], "weight": 3, "rest": [1.2, 1.8] },
 			{ "moves": ["master_qingyan.f2"], "reach": [0, 3], "weight": 2, "rest": [1.2, 1.8] },
 			{
 				"moves": ["master_qingyan.last"],
-				"reach": [1.5, 6.5],
+				"reach": [0, 5],
 				"weight": 2,
 				"rest": [2, 2.6],
 				"phase": 2
@@ -242,7 +242,7 @@
 			{
 				"below": 0.45,
 				"enter": "master_qingyan.stand",
-				"says": "且听松声",
+				"says": "且听雨声",
 				"rest": 0.78,
 				"speed": 0.08,
 				"gloom": 0.35
@@ -374,29 +374,29 @@
 		"attacks": [
 			{
 				"moves": ["master_hanting.one", "master_hanting.two", "master_hanting.three"],
-				"reach": [0, 2.8],
+				"reach": [0, 2.9],
 				"weight": 4,
 				"rest": [1, 1.6]
 			},
 			{
 				"moves": ["master_hanting.one", "master_hanting.slow"],
-				"reach": [0, 2.8],
+				"reach": [0, 2.9],
 				"weight": 2,
 				"rest": [1.1, 1.7]
 			},
 			{ "moves": ["master_hanting.f2"], "reach": [2, 5.6], "weight": 4, "rest": [1.2, 1.8] },
 			{ "moves": ["master_hanting.f3"], "reach": [0, 2.6], "weight": 3, "rest": [1.2, 1.8] },
-			{ "moves": ["master_hanting.f1"], "reach": [0, 2.8], "weight": 2, "rest": [1.2, 1.8] },
+			{ "moves": ["master_hanting.f1"], "reach": [1, 5], "weight": 2, "rest": [1.2, 1.8] },
 			{
 				"moves": ["master_hanting.f4"],
-				"reach": [0, 3.4],
+				"reach": [1.5, 5],
 				"weight": 2,
 				"rest": [1.2, 1.8],
 				"phase": 2
 			},
 			{
 				"moves": ["master_hanting.last"],
-				"reach": [0, 4],
+				"reach": [0, 6],
 				"weight": 2,
 				"rest": [2, 2.6],
 				"phase": 2
@@ -406,7 +406,7 @@
 			{
 				"below": 0.45,
 				"enter": "master_hanting.stand",
-				"says": "潮来了",
+				"says": "冰要裂了",
 				"rest": 0.78,
 				"speed": 0.08,
 				"gloom": 0.35

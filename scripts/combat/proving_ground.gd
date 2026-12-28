@@ -41,6 +41,7 @@ func measure(style: String, inner: String, tier: int, move: String, picks: Array
 	hero.clock = FightClock.new()
 	missiles.clear()
 	hero.way_art.clear()
+	hero.forget_signs()
 	for target: Dummy in targets:
 		target.most_health = 100000.0
 		target.rise()
@@ -121,7 +122,7 @@ func report() -> void:
 
 ## Forms that do far more or less than others of the same price. "might" is left out: it lifts or lowers a whole style, by
 ## what real fights show (tools/heroes.py styles), and says nothing about one form.
-static func extremes(rows: Array[Dictionary], most: float = 3.0, least: float = 0.3) -> PackedStringArray:
+static func extremes(rows: Array[Dictionary], most: float = 3.3, least: float = 0.3) -> PackedStringArray:
 	var kinds: Dictionary[String, Array] = {}
 	for row: Dictionary in rows:
 		if HeroRecord.wanders(row["inner"]):  # they add little to a single form, and would lower what counts as usual

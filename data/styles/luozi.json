@@ -1,0 +1,640 @@
+{
+	"id": "luozi",
+	"name": "落子手",
+	"english": "Placed Stones",
+	"about": "Every hit leaves a stone on the ground. 强 closes the line around them and takes whoever is inside.",
+	"might": 1.15,
+	"family": "hidden",
+	"school": "",
+	"outer": 0.4,
+	"stance": "knife_idle",
+	"stands": [3.5, 6.5],
+	"weapon": { "model": "Stone", "tip": 0.1 },
+	"brush": { "split": 0, "wash": 0.5, "bump": 0.3 },
+	"sign": {
+		"rule": "board",
+		"name": "围",
+		"english": "Surrounded",
+		"about": "Hits and dashes leave stones, up to nine. With three or more, 强 takes everybody inside their line, harder for each stone.",
+		"deed": { "text": "Take two enemies at once %d times.", "needs": [12, 50, 130] },
+		"stays": 12,
+		"base": 0.45,
+		"stone": 0.13,
+		"ms": 600,
+		"weight": 0,
+		"shield": 0
+	},
+	"accord": {
+		"inner": "panyue",
+		"name": "镇盘",
+		"english": "Weight of the Board",
+		"about": "Closing the line throws down everybody taken and halves the harm you take for two seconds.",
+		"weight": 0.35,
+		"shield": 2
+	},
+	"chain": ["luozi.light1", "luozi.light2", "luozi.light3"],
+	"counter": "luozi.counter",
+	"finisher": "luozi.finisher",
+	"moves": {
+		"luozi.light1": {
+			"name": "小飞",
+			"clip": "knife_throw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[70, 100]],
+			"dodgeFromMs": 110,
+			"cancelFromMs": 170,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 1,
+				"spread": 0,
+				"range": 8.5,
+				"speed": 19,
+				"radius": 0.4
+			},
+			"damage": 0.7,
+			"posture": 5,
+			"qi": 0,
+			"knockback": 0.35,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"luozi.light2": {
+			"name": "大飞",
+			"clip": "knife_low",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[72, 102]],
+			"dodgeFromMs": 112,
+			"cancelFromMs": 170,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 1,
+				"spread": 0,
+				"range": 8.5,
+				"speed": 19,
+				"radius": 0.4
+			},
+			"damage": 0.7,
+			"posture": 5,
+			"qi": 0,
+			"knockback": 0.35,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"luozi.light3": {
+			"name": "三连星",
+			"clip": "knife_fan",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[90, 125]],
+			"dodgeFromMs": 135,
+			"cancelFromMs": 235,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 3,
+				"spread": 34,
+				"range": 7.5,
+				"speed": 18,
+				"radius": 0.4
+			},
+			"damage": 0.55,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.7,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"luozi.1": {
+			"name": "围",
+			"clip": "needle_bind",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[130, 200]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "circle", "radius": 3, "ahead": 3.2 },
+			"damage": 1.2,
+			"posture": 18,
+			"qi": 16,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 20, "toMs": 120 },
+			"strokes": [
+				{
+					"ms": [118, 205],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1,
+					"life": 0.8,
+					"reach": 2.6
+				},
+				{
+					"ms": [118, 205],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1,
+					"life": 0.8,
+					"reach": 2.6
+				}
+			],
+			"hint": "Takes everybody inside the line of your stones."
+		},
+		"luozi.2": {
+			"name": "打吃",
+			"clip": "knife_fan",
+			"clipFromMs": 25,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[90, 125]],
+			"dodgeFromMs": 135,
+			"cancelFromMs": 235,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 5,
+				"spread": 60,
+				"range": 8,
+				"speed": 20,
+				"radius": 0.4
+			},
+			"damage": 0.7,
+			"posture": 6,
+			"qi": 0,
+			"knockback": 0.7,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"luozi.3": {
+			"name": "飞",
+			"clip": "knife_hop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 580,
+			"hitWindowsMs": [[135, 175]],
+			"dodgeFromMs": 210,
+			"cancelFromMs": 300,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 3,
+				"spread": 20,
+				"range": 9,
+				"speed": 21,
+				"radius": 0.4
+			},
+			"damage": 0.85,
+			"posture": 9,
+			"qi": 14,
+			"knockback": 0.9,
+			"dash": { "metres": -2.6, "fromMs": 50, "toMs": 230 },
+			"strokes": [],
+			"safeMs": [40, 210]
+		},
+		"luozi.4": {
+			"name": "提",
+			"clip": "needle_bind",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[130, 200]],
+			"dodgeFromMs": 240,
+			"cancelFromMs": 340,
+			"shape": { "type": "circle", "radius": 3, "ahead": 3.2 },
+			"damage": 1.3,
+			"posture": 20,
+			"qi": 16,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 20, "toMs": 120 },
+			"strokes": [
+				{
+					"ms": [118, 205],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1,
+					"life": 0.8,
+					"reach": 2.6
+				},
+				{
+					"ms": [118, 205],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1,
+					"life": 0.8,
+					"reach": 2.6
+				}
+			]
+		},
+		"luozi.light4": {
+			"name": "镇",
+			"clip": "knife_fan",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[115, 150]],
+			"dodgeFromMs": 170,
+			"cancelFromMs": 260,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 3,
+				"spread": 20,
+				"range": 8,
+				"speed": 20,
+				"radius": 0.45
+			},
+			"damage": 0.5,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.5,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"luozi.counter": {
+			"name": "挡",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 160,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 3,
+				"spread": 20,
+				"range": 8,
+				"speed": 22,
+				"radius": 0.45
+			},
+			"damage": 0.9,
+			"posture": 8,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": []
+		},
+		"luozi.counter2": {
+			"name": "挡",
+			"clip": "knife_fan",
+			"clipFromMs": 80,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[40, 75]],
+			"dodgeFromMs": 90,
+			"cancelFromMs": 160,
+			"shape": {
+				"type": "throw",
+				"model": "Stone",
+				"count": 3,
+				"spread": 20,
+				"range": 8,
+				"speed": 22,
+				"radius": 0.5
+			},
+			"damage": 1.1,
+			"posture": 10.8,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"luozi.finisher": {
+			"name": "收官",
+			"clip": "knife_throw",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 760,
+			"hitWindowsMs": [[72, 120]],
+			"dodgeFromMs": 420,
+			"cancelFromMs": 520,
+			"shape": { "type": "capsule", "length": 3.4, "radius": 0.8 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [60, 135],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.5,
+					"life": 0.8,
+					"reach": 1.6
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 170,
+			"finisher": true,
+			"shock": 0.9
+		},
+		"luozi.5": {
+			"name": "天元",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1560,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060]],
+			"dodgeFromMs": 1120,
+			"cancelFromMs": 1240,
+			"shape": { "type": "circle", "radius": 6.4, "ahead": 0 },
+			"damage": 1.2,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.4,
+					"life": 1.2,
+					"reach": 5
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.4,
+					"life": 1.2,
+					"reach": 5
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.4,
+					"life": 1,
+					"reach": 4
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.4,
+					"life": 1,
+					"reach": 4
+				}
+			],
+			"steady": true,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 }
+		},
+		"luozi.5b": {
+			"name": "天元",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1560,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060]],
+			"dodgeFromMs": 1120,
+			"cancelFromMs": 1240,
+			"shape": { "type": "circle", "radius": 8, "ahead": 0 },
+			"damage": 1.32,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.61,
+					"life": 1.2,
+					"reach": 5.6
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.61,
+					"life": 1.2,
+					"reach": 5.6
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.61,
+					"life": 1,
+					"reach": 4.6
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.61,
+					"life": 1,
+					"reach": 4.6
+				}
+			],
+			"steady": true,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 },
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+		},
+		"luozi.great": {
+			"name": "满盘皆落",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1830,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060], [1145, 1195], [1280, 1330]],
+			"dodgeFromMs": 1390,
+			"cancelFromMs": 1510,
+			"shape": { "type": "circle", "radius": 8.96, "ahead": 0 },
+			"damage": 1.07,
+			"posture": 9.92,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.74,
+					"life": 1.2,
+					"reach": 5.96
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.74,
+					"life": 1.2,
+					"reach": 5.96
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.74,
+					"life": 1,
+					"reach": 4.96
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.74,
+					"life": 1,
+					"reach": 4.96
+				}
+			],
+			"steady": true,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+		},
+		"luozi.great2": {
+			"name": "满盘皆落",
+			"clip": "needle_thousand",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1935,
+			"hitWindowsMs": [[410, 520], [640, 720], [985, 1060], [1135, 1185], [1260, 1310], [1385, 1435]],
+			"dodgeFromMs": 1495,
+			"cancelFromMs": 1615,
+			"shape": { "type": "circle", "radius": 10.24, "ahead": 0 },
+			"damage": 1.16,
+			"posture": 10.28,
+			"qi": 40,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 6.44
+				},
+				{
+					"ms": [400, 540],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 1.9,
+					"life": 1.2,
+					"reach": 6.44
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 1.9,
+					"life": 1,
+					"reach": 5.44
+				},
+				{
+					"ms": [970, 1060],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 1.9,
+					"life": 1,
+					"reach": 5.44
+				}
+			],
+			"steady": true,
+			"hitStopMs": 120,
+			"shock": 1.4,
+			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
+			"glyph": "弈",
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["luozi.light1", "luozi.light2", "luozi.light3"] },
+			{ "tier": 2, "moves": ["luozi.light1", "luozi.light2", "luozi.light3", "luozi.light4"] }
+		],
+		"strong": {
+			"seconds": 8,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["luozi.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["luozi.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["luozi.1", "luozi.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["luozi.1", "luozi.2", "luozi.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["luozi.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["luozi.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 55,
+			"moves": [
+				{ "tier": 0, "move": "luozi.5" },
+				{ "tier": 1, "move": "luozi.5b" },
+				{ "tier": 2, "move": "luozi.great" },
+				{ "tier": 3, "move": "luozi.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "劫",
+				"english": "Ko",
+				"about": "强 strikes the same enemy a second time.",
+				"part": "strong",
+				"again": { "count": 1, "share": 0.45 }
+			},
+			{
+				"name": "大场",
+				"english": "Open Board",
+				"about": "强 is wider.",
+				"part": "strong",
+				"reach": 1.35,
+				"damage": 1.06
+			}
+		],
+		[
+			{
+				"name": "紧气",
+				"english": "Short of Breath",
+				"about": "Blows of 攻 do more to those who are nearly beaten.",
+				"part": "basic",
+				"low": 0.45,
+				"damage": 1.06
+			},
+			{
+				"name": "厚势",
+				"english": "Thickness",
+				"about": "攻 throws one more stone.",
+				"part": "basic",
+				"count": 1,
+				"damage": 0.72
+			}
+		],
+		[
+			{
+				"name": "屠龙",
+				"english": "Slay the Dragon",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "官子",
+				"english": "Last Points",
+				"about": "After 绝 stones go on falling around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5.5, "share": 0.35, "follows": true }
+			}
+		]
+	]
+}

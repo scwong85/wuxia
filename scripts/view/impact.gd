@@ -14,6 +14,7 @@ var sound: FightSound
 var watched: Fighter  ## the camera only answers to this fighter's fights
 var rain: InkRain = InkRain.new()
 var glyph: GroundGlyph = GroundGlyph.new()
+var planted: Planted = Planted.new()
 var now: float = 0.0
 var _rained: Dictionary[Fighter, FormClock] = {}  ## whose running form has brought its rain
 var _later: Array[Dictionary] = []
@@ -31,6 +32,7 @@ func _init(ink: InkMarks, eye: FightCamera, ear: FightSound, hero: Fighter) -> v
 func _ready() -> void:
 	add_child(rain)
 	add_child(glyph)
+	add_child(planted)
 	Events.hit_landed.connect(_on_hit)
 	Events.thing_struck.connect(_on_thing)
 	Events.parried.connect(_on_parried)
@@ -65,6 +67,7 @@ func tick(time: float) -> void:
 	now = time
 	rain.tick(time)
 	glyph.tick(time)
+	planted.tick(time)
 	for i: int in range(_later.size() - 1, -1, -1):
 		if time >= _later[i]["at"]:
 			(_later[i]["do"] as Callable).call()
@@ -103,7 +106,24 @@ func _on_thing(kind: String, at: Vector3, way: Vector3, from: Fighter, broke: bo
 func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: float) -> void:
 	var ink: Color = Color(who.tint, 1.0)
 	var wide: float = size * lerpf(0.7, 1.0, who.faint)
+	if what.begins_with("plant:"):
+		planted.plant(what.get_slice(":", 1), at, direction, now + size * 4.0)
+		marks.stain(at, 0.6, now, Color(ink, 0.6), InkMarks.Mark.RING)
+		if what != "plant:Stone":
+			sound.play("land", _quiet(who) - 2.0, 0.8)
+		return
+	if what.begins_with("lift:"):
+		planted.lift(what.get_slice(":", 1), at)
+		return
 	match what:
+		"banner":
+			marks.stain(at, Signature.BANNER_REACH, now, Color(ink, 0.55), InkMarks.Mark.RING)
+		"fog":
+			for i: int in 5 if Settings.low_detail() else 9:
+				var side: float = TAU * i / 9.0 + now
+				var spot: Vector3 = at + Vector3(cos(side), 0, sin(side)) * size * (0.35 + 0.5 * fmod(i * 0.37, 1.0))
+				marks.splash(spot + Vector3(0, 0.5, 0), Vector3(cos(side + 1.6), 0.5, sin(side + 1.6)), now, Color(ink.lerp(Color(0.55, 0.55, 0.58), 0.5), 0.4), 1.5 * who.faint)
+			marks.stain(at, size, now, Color(ink, 0.35), InkMarks.Mark.RING)
 		"burst":
 			marks.sparks(at + Vector3(0, 0.9, 0), wide, now, ink)
 			marks.stain(at, wide, now, Color(ink, 0.8), InkMarks.Mark.RING)
@@ -145,7 +165,7 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 						for spot: Vector3 in rain.fall(row + side * across, 0.35, roundi(4 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint):
 							marks.splash(spot + Vector3(0, 0.15, 0), direction, now, ink, 0.25 * who.faint)})
 		"fall":  # what goes on after an ultimate
-			var kind: String = "rain" if _rains(who) or who.style()["id"] in ["duanjiang", "talang"] else "flakes"
+			var kind: String = "rain" if _rains(who) or who.style()["id"] in ["duanjiang", "talang", "tuichao"] else "flakes"
 			var drops: int = roundi((26.0 if Settings.low_detail() else 44.0) * lerpf(0.4, 1.0, who.faint))
 			for spot: Vector3 in rain.fall(at, size, drops, now, who.tint, who.faint, kind):
 				marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(ink, 0.8), 0.25 * who.faint)
@@ -305,7 +325,7 @@ func _step_out(who: Fighter, at: Vector3) -> void:
 
 ## Needles suit the sword of rain and what flies.
 static func _rains(who: Fighter) -> bool:
-	return who.style()["id"] in ["tingyu", "liuying", "qiansi"]
+	return who.style()["id"] in ["tingyu", "liuying", "qiansi", "guiyan"]
 
 
 ## What only a high tier brings: rain over the field, and a character under it all.

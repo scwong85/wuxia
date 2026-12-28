@@ -82,4 +82,4 @@ func hear_act(what: String, id: String, place: Vector3, heading: Vector3, weapon
 
 func _take(weapon: int) -> void:
 	slot = clampi(weapon, 0, styles.size() - 1)
-	_show_weapon()
+	show_weapon()

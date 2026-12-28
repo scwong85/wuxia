@@ -1,0 +1,588 @@
+{
+	"id": "fuzui",
+	"name": "扶醉拳",
+	"english": "Leaning Drunkard",
+	"about": "Every dash is a cup. A cup makes the blows harder and lets a small blow slip past.",
+	"might": 1,
+	"family": "fist",
+	"school": "",
+	"outer": 0.7,
+	"stance": "kick_idle",
+	"brush": { "split": 0.15, "wash": 0.55, "bump": 0.35 },
+	"sign": {
+		"rule": "cups",
+		"name": "杯",
+		"english": "Cups",
+		"about": "A dash is a cup, up to three. Cups make you stronger, and each lets one small blow slip past.",
+		"deed": { "text": "Let %d blows slip past.", "needs": [12, 50, 130] },
+		"lasts": 6,
+		"gain": 0.06,
+		"back": 0
+	},
+	"accord": {
+		"inner": "huijing",
+		"name": "借力",
+		"english": "Borrowed Force",
+		"about": "Whoever you slip past is struck by their own force.",
+		"back": 1.2,
+		"lasts": 8
+	},
+	"chain": ["fuzui.light1", "fuzui.light2", "fuzui.light3"],
+	"counter": "fuzui.counter",
+	"finisher": "fuzui.finisher",
+	"moves": {
+		"fuzui.light1": {
+			"name": "举杯",
+			"clip": "kick_round",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 520,
+			"hitWindowsMs": [[72, 170]],
+			"dodgeFromMs": 180,
+			"cancelFromMs": 275,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 220 },
+			"damage": 0.95,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 1,
+			"dash": { "metres": 0.6, "fromMs": 20, "toMs": 130 },
+			"strokes": [{ "ms": [60, 180], "kind": "cut", "from": "foot.R", "width": 0.8, "life": 0.5 }]
+		},
+		"fuzui.light2": {
+			"name": "让席",
+			"clip": "fist_cross",
+			"clipFromMs": 135,
+			"clipSpeed": 1,
+			"lengthMs": 420,
+			"hitWindowsMs": [[62, 115]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 180,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.45 },
+			"damage": 0.85,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 0.5, "fromMs": 20, "toMs": 90 },
+			"strokes": [
+				{
+					"ms": [40, 115],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.22,
+					"life": 0.3,
+					"reach": 0.3
+				}
+			]
+		},
+		"fuzui.light3": {
+			"name": "推盏",
+			"clip": "fist_uppercut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[88, 150]],
+			"dodgeFromMs": 165,
+			"cancelFromMs": 240,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.55 },
+			"damage": 1.1,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 1.3,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 125 },
+			"strokes": [
+				{
+					"ms": [76, 150],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.42,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"fuzui.1": {
+			"name": "醉倒",
+			"clip": "fist_slam",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 720,
+			"hitWindowsMs": [[205, 275]],
+			"dodgeFromMs": 300,
+			"cancelFromMs": 380,
+			"shape": { "type": "circle", "radius": 2.1, "ahead": 0.9 },
+			"damage": 1.9,
+			"posture": 40,
+			"qi": 18,
+			"knockback": 1.2,
+			"dash": { "metres": 1.8, "fromMs": 100, "toMs": 220 },
+			"strokes": [
+				{
+					"ms": [178, 240],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.36,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [178, 240],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.36,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 1.5,
+			"hint": "Falls onto the enemy, elbow first."
+		},
+		"fuzui.2": {
+			"name": "卧榻",
+			"clip": "kick_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 680,
+			"hitWindowsMs": [[85, 330]],
+			"dodgeFromMs": 345,
+			"cancelFromMs": 430,
+			"shape": { "type": "circle", "radius": 2.6, "ahead": 0 },
+			"damage": 1.3,
+			"posture": 34,
+			"qi": 14,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [74, 345],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 0.9,
+					"life": 0.55,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"safeMs": [0, 170]
+		},
+		"fuzui.3": {
+			"name": "踉跄",
+			"clip": "kick_chase",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 720,
+			"hitWindowsMs": [[78, 130], [208, 262], [338, 400]],
+			"dodgeFromMs": 410,
+			"cancelFromMs": 500,
+			"shape": { "type": "line", "length": 2.4, "width": 1.2 },
+			"damage": 0.75,
+			"posture": 10,
+			"qi": 13,
+			"knockback": 0.4,
+			"dash": { "metres": 4.4, "fromMs": 40, "toMs": 380 },
+			"strokes": [
+				{
+					"ms": [62, 138],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.6,
+					"life": 0.5,
+					"reach": 0.5
+				},
+				{
+					"ms": [192, 268],
+					"kind": "thrust",
+					"from": "foot.L",
+					"width": 0.6,
+					"life": 0.5,
+					"reach": 0.5
+				},
+				{
+					"ms": [322, 398],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.6,
+					"life": 0.5,
+					"reach": 0.5
+				}
+			],
+			"final": { "damage": 1.5, "posture": 22, "knockback": 3.4, "heavy": true }
+		},
+		"fuzui.4": {
+			"name": "酒令",
+			"clip": "fist_barrage",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 860,
+			"hitWindowsMs": [[48, 80], [116, 150], [186, 220], [256, 290], [425, 490]],
+			"dodgeFromMs": 500,
+			"cancelFromMs": 590,
+			"shape": { "type": "capsule", "length": 1.7, "radius": 0.55 },
+			"damage": 0.45,
+			"posture": 8,
+			"qi": 20,
+			"knockback": 0.2,
+			"dash": { "metres": 1.4, "fromMs": 40, "toMs": 440 },
+			"strokes": [
+				{
+					"ms": [30, 75],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.18,
+					"life": 0.25,
+					"reach": 0.3
+				},
+				{
+					"ms": [98, 145],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.18,
+					"life": 0.25,
+					"reach": 0.3
+				},
+				{
+					"ms": [168, 215],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.18,
+					"life": 0.25,
+					"reach": 0.3
+				},
+				{
+					"ms": [238, 285],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.18,
+					"life": 0.25,
+					"reach": 0.3
+				},
+				{
+					"ms": [404, 480],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.42,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"final": { "damage": 1.6, "posture": 28, "knockback": 3, "heavy": true }
+		},
+		"fuzui.light4": {
+			"name": "扫案",
+			"clip": "kick_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 680,
+			"hitWindowsMs": [[85, 330]],
+			"dodgeFromMs": 345,
+			"cancelFromMs": 430,
+			"shape": { "type": "circle", "radius": 2.6, "ahead": 0 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 0.4,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [74, 345],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 0.9,
+					"life": 0.55,
+					"reach": 0.5
+				}
+			],
+			"heavy": true
+		},
+		"fuzui.counter": {
+			"name": "借酒",
+			"clip": "kick_round",
+			"clipFromMs": 34,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[40, 135]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 215,
+			"shape": { "type": "arc", "radius": 2.4, "degrees": 220 },
+			"damage": 1.5,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 80 },
+			"strokes": [{ "ms": [26, 145], "kind": "cut", "from": "foot.R", "width": 0.9, "life": 0.55 }],
+			"heavy": true
+		},
+		"fuzui.counter2": {
+			"name": "借酒",
+			"clip": "kick_round",
+			"clipFromMs": 34,
+			"clipSpeed": 1,
+			"lengthMs": 480,
+			"hitWindowsMs": [[40, 135]],
+			"dodgeFromMs": 150,
+			"cancelFromMs": 215,
+			"shape": { "type": "arc", "radius": 2.69, "degrees": 220 },
+			"damage": 1.83,
+			"posture": 29.7,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 80 },
+			"strokes": [{ "ms": [26, 145], "kind": "cut", "from": "foot.R", "width": 0.9, "life": 0.55 }],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"fuzui.finisher": {
+			"name": "大醉",
+			"clip": "fist_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 820,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 440,
+			"cancelFromMs": 540,
+			"shape": { "type": "capsule", "length": 1.8, "radius": 0.9 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 4,
+			"dash": { "metres": 1.6, "fromMs": 80, "toMs": 200 },
+			"strokes": [
+				{
+					"ms": [92, 210],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.66,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 200,
+			"finisher": true,
+			"shock": 2
+		},
+		"fuzui.5": {
+			"name": "长醉",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1700,
+			"hitWindowsMs": [[410, 500], [532, 622], [654, 744], [776, 866], [898, 988], [1020, 1110], [1142, 1232]],
+			"dodgeFromMs": 1290,
+			"cancelFromMs": 1400,
+			"shape": { "type": "circle", "radius": 3.4, "ahead": 0.4 },
+			"damage": 0.85,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.6,
+					"life": 0.9,
+					"reach": 1.2
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true }
+		},
+		"fuzui.5b": {
+			"name": "长醉",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1700,
+			"hitWindowsMs": [[410, 500], [532, 622], [654, 744], [776, 866], [898, 988], [1020, 1110], [1142, 1232]],
+			"dodgeFromMs": 1290,
+			"cancelFromMs": 1400,
+			"shape": { "type": "circle", "radius": 4.25, "ahead": 0.4 },
+			"damage": 0.94,
+			"posture": 9,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.84,
+					"life": 0.9,
+					"reach": 1.8
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"fuzui.great": {
+			"name": "玉山倾倒",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1970,
+			"hitWindowsMs": [
+				[410, 500],
+				[532, 622],
+				[654, 744],
+				[776, 866],
+				[898, 988],
+				[1020, 1110],
+				[1142, 1232],
+				[1317, 1367],
+				[1452, 1502]
+			],
+			"dodgeFromMs": 1560,
+			"cancelFromMs": 1670,
+			"shape": { "type": "circle", "radius": 4.76, "ahead": 0.4 },
+			"damage": 0.93,
+			"posture": 8.59,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1.98,
+					"life": 0.9,
+					"reach": 2.16
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"fuzui.great2": {
+			"name": "玉山倾倒",
+			"clip": "wind_snow",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2075,
+			"hitWindowsMs": [
+				[410, 500],
+				[532, 622],
+				[654, 744],
+				[776, 866],
+				[898, 988],
+				[1020, 1110],
+				[1142, 1232],
+				[1307, 1357],
+				[1432, 1482],
+				[1557, 1607]
+			],
+			"dodgeFromMs": 1665,
+			"cancelFromMs": 1775,
+			"shape": { "type": "circle", "radius": 5.44, "ahead": 0.4 },
+			"damage": 1.04,
+			"posture": 9.27,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 8, "fromMs": 400, "toMs": 1240 },
+			"strokes": [
+				{
+					"ms": [396, 1270],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 2.18,
+					"life": 0.9,
+					"reach": 2.64
+				}
+			],
+			"steady": true,
+			"shock": 2,
+			"hitStopMs": 90,
+			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
+			"glyph": "醉",
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["fuzui.light1", "fuzui.light2", "fuzui.light3"] },
+			{ "tier": 2, "moves": ["fuzui.light1", "fuzui.light2", "fuzui.light3", "fuzui.light4"] }
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["fuzui.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["fuzui.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["fuzui.1", "fuzui.2"] },
+				{ "when": "plain", "tier": 3, "moves": ["fuzui.1", "fuzui.2", "fuzui.4"] },
+				{ "when": "counter", "tier": 0, "moves": ["fuzui.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["fuzui.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "fuzui.5" },
+				{ "tier": 1, "move": "fuzui.5b" },
+				{ "tier": 2, "move": "fuzui.great" },
+				{ "tier": 3, "move": "fuzui.great2" }
+			]
+		}
+	},
+	"ways": [
+		[
+			{
+				"name": "千杯",
+				"english": "A Thousand Cups",
+				"about": "强 is stronger among a crowd.",
+				"part": "strong",
+				"crowd": 0.45
+			},
+			{
+				"name": "独酌",
+				"english": "Drinking Alone",
+				"about": "强 does far more to one enemy alone.",
+				"part": "strong",
+				"alone": 0.45
+			}
+		],
+		[
+			{
+				"name": "酒力",
+				"english": "Strength of Wine",
+				"about": "Blows of 攻 break more posture.",
+				"part": "basic",
+				"posture": 1.45,
+				"damage": 1.1
+			},
+			{
+				"name": "乱步",
+				"english": "Wild Steps",
+				"about": "Blows of 攻 pass on to those beside the target.",
+				"part": "basic",
+				"splash": { "radius": 2, "share": 0.25 }
+			}
+		],
+		[
+			{
+				"name": "不醒",
+				"english": "Never Sober",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "余香",
+				"english": "Lingering Scent",
+				"about": "After 绝 you go on swaying through the crowd.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 4.5, "share": 0.24, "follows": true }
+			}
+		]
+	]
+}

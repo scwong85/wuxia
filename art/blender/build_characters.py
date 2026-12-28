@@ -267,7 +267,8 @@ PEOPLE = {
 
 # Held in the right hand. The game picks one by the style's "weapon".
 WEAPONS = {"Sword": c.sword, "Sabre": c.great_sabre, "Dao": c.sabre, "Spear": c.spear, "Staff": c.staff, "Dagger": c.dagger, "Fan": c.fan, "Knife": c.knife,
-           "Needle": c.needle, "Bow": c.bow, "Arrow": c.arrow, "Stone": c.stone}
+           "Needle": c.needle, "Bow": c.bow, "Arrow": c.arrow, "Stone": c.stone,
+           "Thorn": c.thorn, "Hook": c.hook, "Banner": c.banner, "Purse": c.purse}
 
 
 def main():

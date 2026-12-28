@@ -62,6 +62,11 @@ func broke(_target: Fighter) -> void:
 	pass
 
 
+## Leaves layers on this one with a light touch. Only 沉疴诀 has any.
+func lay(_foe: Fighter, _way: Vector3, _strength: float, _layers: float) -> void:
+	pass
+
+
 ## What it adds to the chance of 会心, and how strong such a blow is.
 func keen() -> float:
 	return 0.0

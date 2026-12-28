@@ -1,0 +1,620 @@
+{
+	"id": "baoshi",
+	"name": "抱石手",
+	"english": "Stone Bearer",
+	"about": "Seizes an enemy, hides behind them, and hurls them into the others.",
+	"might": 1,
+	"family": "fist",
+	"school": "zhenyue",
+	"outer": 0.7,
+	"stance": "fist_idle",
+	"brush": { "split": 0, "wash": 0.2, "bump": 0.5 },
+	"sign": {
+		"rule": "lift",
+		"name": "抱",
+		"english": "In Your Arms",
+		"about": "强 seizes an enemy, who takes part of the blows for you. 强 again hurls it into the others. Great ones lose their stance instead.",
+		"deed": { "text": "Hurl an enemy into two others %d times.", "needs": [8, 30, 80] },
+		"holds": 2.4,
+		"shield": 0.65,
+		"hurled": 1.1,
+		"heavy": 1.5,
+		"layers": 0
+	},
+	"accord": {
+		"inner": "chenke",
+		"name": "掷病",
+		"english": "Hurled Sickness",
+		"about": "Whoever is hurled carries poison into everybody they hit.",
+		"layers": 3,
+		"hurled": 1.3
+	},
+	"chain": ["baoshi.light1", "baoshi.light2", "baoshi.light3"],
+	"counter": "baoshi.counter",
+	"finisher": "baoshi.finisher",
+	"moves": {
+		"baoshi.light1": {
+			"name": "推磨",
+			"clip": "fist_cross",
+			"clipFromMs": 135,
+			"clipSpeed": 1,
+			"lengthMs": 420,
+			"hitWindowsMs": [[62, 115]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 180,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.45 },
+			"damage": 0.8,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 0.5, "fromMs": 20, "toMs": 90 },
+			"strokes": [
+				{
+					"ms": [40, 115],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.22,
+					"life": 0.3,
+					"reach": 0.3
+				}
+			]
+		},
+		"baoshi.light2": {
+			"name": "抵门",
+			"clip": "fist_jab",
+			"clipFromMs": 95,
+			"clipSpeed": 1,
+			"lengthMs": 380,
+			"hitWindowsMs": [[60, 110]],
+			"dodgeFromMs": 115,
+			"cancelFromMs": 165,
+			"shape": { "type": "capsule", "length": 1.5, "radius": 0.45 },
+			"damage": 0.75,
+			"posture": 9,
+			"qi": 0,
+			"knockback": 0.45,
+			"dash": { "metres": 0.5, "fromMs": 20, "toMs": 90 },
+			"strokes": [
+				{
+					"ms": [40, 110],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.18,
+					"life": 0.28,
+					"reach": 0.3
+				}
+			]
+		},
+		"baoshi.light3": {
+			"name": "靠山",
+			"clip": "fist_uppercut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[88, 150]],
+			"dodgeFromMs": 165,
+			"cancelFromMs": 240,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.55 },
+			"damage": 1.15,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 1.3,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 125 },
+			"strokes": [
+				{
+					"ms": [76, 150],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.42,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"baoshi.1": {
+			"name": "抱石",
+			"clip": "fist_open_gate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[115, 185]],
+			"dodgeFromMs": 200,
+			"cancelFromMs": 280,
+			"shape": { "type": "capsule", "length": 2.4, "radius": 0.8 },
+			"damage": 0.9,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 0,
+			"dash": { "metres": 1.8, "fromMs": 70, "toMs": 160 },
+			"strokes": [
+				{
+					"ms": [100, 175],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [100, 175],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"hint": "Seizes one enemy, who shields you. 强 again hurls it.",
+			"hold": { "by": "point", "ms": 2400 }
+		},
+		"baoshi.2": {
+			"name": "撞门",
+			"clip": "fist_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 215,
+			"cancelFromMs": 285,
+			"shape": { "type": "capsule", "length": 1.5, "radius": 0.75 },
+			"damage": 1.4,
+			"posture": 32,
+			"qi": 15,
+			"knockback": 2.4,
+			"dash": { "metres": 2.6, "fromMs": 85, "toMs": 215 },
+			"strokes": [
+				{
+					"ms": [92, 210],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.51,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"baoshi.3": {
+			"name": "肩山",
+			"clip": "fist_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 215,
+			"cancelFromMs": 285,
+			"shape": { "type": "capsule", "length": 1.5, "radius": 0.75 },
+			"damage": 1.5,
+			"posture": 32,
+			"qi": 15,
+			"knockback": 2.4,
+			"dash": { "metres": 4, "fromMs": 85, "toMs": 215 },
+			"strokes": [
+				{
+					"ms": [92, 210],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.51,
+					"life": 0.5,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"baoshi.4": {
+			"name": "落磐",
+			"clip": "fist_slam",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 720,
+			"hitWindowsMs": [[205, 275]],
+			"dodgeFromMs": 300,
+			"cancelFromMs": 380,
+			"shape": { "type": "circle", "radius": 2.1, "ahead": 0.9 },
+			"damage": 1.7,
+			"posture": 40,
+			"qi": 18,
+			"knockback": 1.2,
+			"dash": { "metres": 0.6, "fromMs": 100, "toMs": 220 },
+			"strokes": [
+				{
+					"ms": [178, 240],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.36,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [178, 240],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.36,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"shock": 1.5
+		},
+		"baoshi.hurl": {
+			"name": "投石",
+			"clip": "fist_uppercut",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 500,
+			"hitWindowsMs": [[88, 150]],
+			"dodgeFromMs": 165,
+			"cancelFromMs": 240,
+			"shape": { "type": "capsule", "length": 2.8, "radius": 0.9 },
+			"damage": 2.3,
+			"posture": 36,
+			"qi": 0,
+			"knockback": 6,
+			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 125 },
+			"strokes": [
+				{
+					"ms": [76, 150],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.42,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"hint": "The seized enemy flies into the others."
+		},
+		"baoshi.light4": {
+			"name": "夯土",
+			"clip": "fist_open_gate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 560,
+			"hitWindowsMs": [[115, 185]],
+			"dodgeFromMs": 200,
+			"cancelFromMs": 280,
+			"shape": { "type": "arc", "radius": 2.3, "degrees": 130 },
+			"damage": 1.15,
+			"posture": 17,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.9, "fromMs": 70, "toMs": 160 },
+			"strokes": [
+				{
+					"ms": [100, 175],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [100, 175],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"baoshi.counter": {
+			"name": "借力",
+			"clip": "fist_open_gate",
+			"clipFromMs": 75,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[45, 110]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 200,
+			"shape": { "type": "capsule", "length": 1.9, "radius": 0.8 },
+			"damage": 1.4,
+			"posture": 30,
+			"qi": 0,
+			"knockback": 4.2,
+			"dash": { "metres": 0.5, "fromMs": 10, "toMs": 80 },
+			"strokes": [
+				{
+					"ms": [20, 100],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [20, 100],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true
+		},
+		"baoshi.counter2": {
+			"name": "借力",
+			"clip": "fist_open_gate",
+			"clipFromMs": 75,
+			"clipSpeed": 1,
+			"lengthMs": 460,
+			"hitWindowsMs": [[45, 110]],
+			"dodgeFromMs": 120,
+			"cancelFromMs": 200,
+			"shape": { "type": "capsule", "length": 2.13, "radius": 0.9 },
+			"damage": 1.71,
+			"posture": 40.5,
+			"qi": 0,
+			"knockback": 4.2,
+			"dash": { "metres": 0.5, "fromMs": 10, "toMs": 80 },
+			"strokes": [
+				{
+					"ms": [20, 100],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [20, 100],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.3,
+					"life": 0.45,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+		},
+		"baoshi.finisher": {
+			"name": "立碑",
+			"clip": "fist_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 820,
+			"hitWindowsMs": [[105, 215]],
+			"dodgeFromMs": 440,
+			"cancelFromMs": 540,
+			"shape": { "type": "capsule", "length": 1.8, "radius": 0.9 },
+			"damage": 5,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 4,
+			"dash": { "metres": 1.6, "fromMs": 80, "toMs": 200 },
+			"strokes": [
+				{
+					"ms": [92, 210],
+					"kind": "thrust",
+					"from": "hand.L",
+					"width": 0.66,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 200,
+			"finisher": true,
+			"shock": 2
+		},
+		"baoshi.5": {
+			"name": "移山",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1350,
+			"hitWindowsMs": [[555, 640]],
+			"dodgeFromMs": 760,
+			"cancelFromMs": 900,
+			"shape": { "type": "circle", "radius": 4.6, "ahead": 0.6 },
+			"damage": 4.41,
+			"posture": 80,
+			"qi": 40,
+			"knockback": 2.6,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.72,
+					"life": 0.9,
+					"reach": 0.3
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 160,
+			"shock": 4.2
+		},
+		"baoshi.5b": {
+			"name": "移山",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1350,
+			"hitWindowsMs": [[555, 640]],
+			"dodgeFromMs": 760,
+			"cancelFromMs": 900,
+			"shape": { "type": "circle", "radius": 5.75, "ahead": 0.6 },
+			"damage": 4.85,
+			"posture": 80,
+			"qi": 40,
+			"knockback": 2.6,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.83,
+					"life": 0.9,
+					"reach": 0.9
+				}
+			],
+			"heavy": true,
+			"hitStopMs": 160,
+			"shock": 4.2,
+			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+		},
+		"baoshi.great": {
+			"name": "担山赶月",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1890,
+			"hitWindowsMs": [[555, 640], [725, 775], [860, 910], [995, 1045], [1130, 1180]],
+			"dodgeFromMs": 1300,
+			"cancelFromMs": 1440,
+			"shape": { "type": "circle", "radius": 6.44, "ahead": 0.6 },
+			"damage": 0.86,
+			"posture": 14,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.89,
+					"life": 0.9,
+					"reach": 1.26
+				}
+			],
+			"heavy": false,
+			"hitStopMs": 45,
+			"shock": 4.2,
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"steady": true,
+			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+		},
+		"baoshi.great2": {
+			"name": "担山赶月",
+			"clip": "fist_ultimate",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2100,
+			"hitWindowsMs": [
+				[555, 640],
+				[715, 765],
+				[840, 890],
+				[965, 1015],
+				[1090, 1140],
+				[1215, 1265],
+				[1340, 1390]
+			],
+			"dodgeFromMs": 1510,
+			"cancelFromMs": 1650,
+			"shape": { "type": "circle", "radius": 7.36, "ahead": 0.6 },
+			"damage": 0.76,
+			"posture": 11.33,
+			"qi": 40,
+			"knockback": 0.4,
+			"dash": { "metres": 1.6, "fromMs": 200, "toMs": 560 },
+			"strokes": [
+				{
+					"ms": [505, 585],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.98,
+					"life": 0.9,
+					"reach": 1.74
+				}
+			],
+			"heavy": false,
+			"hitStopMs": 45,
+			"shock": 4.2,
+			"glyph": "石",
+			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
+			"steady": true,
+			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+		}
+	},
+	"arts": {
+		"chain": [
+			{ "tier": 0, "moves": ["baoshi.light1", "baoshi.light2", "baoshi.light3"] },
+			{
+				"tier": 2,
+				"moves": ["baoshi.light1", "baoshi.light2", "baoshi.light3", "baoshi.light4"]
+			}
+		],
+		"strong": {
+			"seconds": 7,
+			"moves": [
+				{ "when": "plain", "tier": 0, "moves": ["baoshi.1"] },
+				{ "when": "dash", "tier": 1, "moves": ["baoshi.3"] },
+				{ "when": "plain", "tier": 2, "moves": ["baoshi.2", "baoshi.1"] },
+				{ "when": "plain", "tier": 3, "moves": ["baoshi.2", "baoshi.4", "baoshi.1"] },
+				{ "when": "counter", "tier": 0, "moves": ["baoshi.counter"] },
+				{ "when": "counter", "tier": 3, "moves": ["baoshi.counter2"] }
+			]
+		},
+		"ultimate": {
+			"seconds": 50,
+			"moves": [
+				{ "tier": 0, "move": "baoshi.5" },
+				{ "tier": 1, "move": "baoshi.5b" },
+				{ "tier": 2, "move": "baoshi.great" },
+				{ "tier": 3, "move": "baoshi.great2" }
+			]
+		},
+		"more": { "strong": ["baoshi.hurl"] }
+	},
+	"ways": [
+		[
+			{
+				"name": "举鼎",
+				"english": "Lift the Cauldron",
+				"about": "强 breaks far more posture.",
+				"part": "strong",
+				"posture": 1.6,
+				"damage": 1.1
+			},
+			{
+				"name": "连珠",
+				"english": "String of Stones",
+				"about": "强 passes on to those beside the target.",
+				"part": "strong",
+				"splash": { "radius": 2.6, "share": 0.35 }
+			}
+		],
+		[
+			{
+				"name": "千斤",
+				"english": "A Thousand Pounds",
+				"about": "Every blow of 攻 at the same enemy is stronger than the last.",
+				"part": "basic",
+				"same": 0.08
+			},
+			{
+				"name": "推山门",
+				"english": "Push the Mountain Gate",
+				"about": "Blows of 攻 throw enemies far back.",
+				"part": "basic",
+				"knock": 2.4,
+				"damage": 1.12
+			}
+		],
+		[
+			{
+				"name": "镇石",
+				"english": "Weighing Stone",
+				"about": "绝 seeks the strongest enemy.",
+				"part": "ultimate",
+				"focus": 0.5
+			},
+			{
+				"name": "滚石",
+				"english": "Rolling Stones",
+				"about": "After 绝 stones go on rolling around you.",
+				"part": "ultimate",
+				"linger": { "seconds": 3, "every": 0.5, "radius": 5, "share": 0.3, "follows": true }
+			}
+		]
+	]
+}

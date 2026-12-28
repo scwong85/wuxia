@@ -918,7 +918,7 @@ func _pages() -> Array[String]:
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
 	var made: Array[String] = [own[0]]
 	var others: Array[String] = []
-	others.assign(Array(StyleData.player_styles()) + StyleData.inners().keys().filter(func(id: String) -> bool: return not HeroRecord.wanders(id) or not record.art(id).is_empty()) + dungeon()["pages"] + dungeon()["pages"])
+	others.assign(record.within_reach() + dungeon()["pages"] + dungeon()["pages"])
 	while made.size() < 3:
 		var pick: String = others[_rng.randi() % others.size()]
 		if not made.has(pick):
@@ -1021,14 +1021,14 @@ func _on_hit(hit: Dictionary) -> void:
 	_practise(record.inner, worth * 0.8 * _worthy(_tier_of(hit["target"])))
 
 
-func _on_deed(who: Fighter, inner: String) -> void:
-	if record == null or who != hero or not HeroRecord.wanders(inner) or record.art(inner).is_empty():
+func _on_deed(who: Fighter, art: String) -> void:
+	if record == null or who != hero or record.art(art).is_empty() or not record.by_deeds(art):
 		return
-	var one: Dictionary = record.art(inner)
-	var called: bool = record.calls(inner)
-	one["deeds"] = record.deeds(inner) + 1
-	if record.calls(inner) and not called:
-		hud.toast(Words.say("%s is ready for its 突破.") % Screen.art_name(inner), PaperTheme.SEAL)
+	var one: Dictionary = record.art(art)
+	var called: bool = record.calls(art)
+	one["deeds"] = record.deeds(art) + 1
+	if record.calls(art) and not called:
+		hud.toast(Words.say("%s is ready for its 突破.") % Screen.art_name(art), PaperTheme.SEAL)
 
 
 ## Half for who is far beyond the enemies of this difficulty.

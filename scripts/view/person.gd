@@ -11,6 +11,7 @@ static var _clips: PackedStringArray = []
 
 var body: MeshInstance3D
 var held: MeshInstance3D  ## the weapon in the hand; hidden when there is none, or when it is part of the body
+var other: MeshInstance3D  ## its twin in the left hand; only a few weapons have one
 var tip: float = 0.98  ## metres from the grip to its point
 var skeleton: Skeleton3D
 var player: AnimationPlayer
@@ -49,13 +50,33 @@ func _init(kind: String, weapon: String = "") -> void:
 	wield(weapon)
 
 
-## Takes a weapon from people.glb into the hand; "" empties it.
-func wield(weapon: String, length: float = 0.98) -> void:
+## Takes a weapon from people.glb into the hand; "" empties it. `twin` puts the same into the left hand.
+func wield(weapon: String, length: float = 0.98, twin: bool = false) -> void:
 	held.visible = weapon != ""
+	if twin and other == null:
+		_grow_left()
+	if other != null:
+		other.visible = twin
 	tip = length
 	_weapon = weapon
 	if weapon != "":
 		held.mesh = Outfit.weapon(weapon, _shown)
+		if twin:
+			other.mesh = held.mesh
+
+
+## The left hand has no bone for a weapon: it holds one the way the right hand does, mirrored.
+func _grow_left() -> void:
+	var hand: BoneAttachment3D = BoneAttachment3D.new()
+	skeleton.add_child(hand)
+	hand.bone_idx = skeleton.find_bone("DEF-hand.L")
+	other = MeshInstance3D.new()
+	hand.add_child(other)
+	var right: Transform3D = skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hand.R"))
+	var grip: Transform3D = right.affine_inverse() * skeleton.get_bone_global_rest(_grip)
+	var mirror: Basis = Basis.from_scale(Vector3(-1, 1, 1))
+	other.transform = Transform3D(mirror * grip.basis * mirror, mirror * grip.origin)
+	_paint(other)
 
 
 static func weapon_mesh(kind: String) -> Mesh:
@@ -119,9 +140,9 @@ func line_of(point: String) -> PackedVector3Array:
 ## Puts on another body from people.glb. The skeleton, and whatever it is doing, stays.
 func wear(kind: String) -> void:
 	var model: Node = MODEL.instantiate()
-	var other: MeshInstance3D = model.find_child(kind)
-	body.mesh = other.mesh
-	body.skin = other.skin
+	var next: MeshInstance3D = model.find_child(kind)
+	body.mesh = next.mesh
+	body.skin = next.skin
 	model.free()
 
 
