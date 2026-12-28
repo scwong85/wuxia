@@ -863,7 +863,7 @@ Built as a framework, with fourteen samples. A room can offer three 顿悟; one 
 
 ## World
 
-Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md). Three fresher worlds, found by mutation, stand beside it in [docs/research-world.md](docs/research-world.md).
+Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md). Three fresher worlds, found by mutation, stand beside it in [docs/research-world.md](docs/research-world.md). The user chose the third, 空座, with ideas of their own; the draft of the story is [docs/story-bible.md](docs/story-bible.md).
 
 - `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
 - People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
