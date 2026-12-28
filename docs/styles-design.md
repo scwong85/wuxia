@@ -244,7 +244,7 @@ One pair of 变招 is given for each, to show the direction. All need three pair
 **抱石手 Stone Bearer**
 
 - 攻: Two pushes and a shoulder
-- 强: 抱 seizes one enemy; again: 投石 throws it 6 m
+- 强: 抱 seizes one enemy; again: 抛石 throws it 6 m
 - 强 after a dash: 撞门 runs through with the shoulder
 - 强 after a perfect dash: 借力 takes the arm that struck and throws its owner
 - 绝: 移山 lifts the greatest of them, boss or not, and lets go
