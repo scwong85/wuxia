@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqc32vgogg7d6"
-path="res://.godot/imported/c_walk.webp-339b0c2ca3051742cd7636e4dc4cb9e0.ctex"
+uid="uid://cg2mlq5vq1b71"
+path="res://.godot/imported/e_village.webp-aa0140a86aeff157ecd8b8eca323686d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/film/c_walk.webp"
-dest_files=["res://.godot/imported/c_walk.webp-339b0c2ca3051742cd7636e4dc4cb9e0.ctex"]
+source_file="res://assets/film/e_village.webp"
+dest_files=["res://.godot/imported/e_village.webp-aa0140a86aeff157ecd8b8eca323686d.ctex"]
 
 [params]
 

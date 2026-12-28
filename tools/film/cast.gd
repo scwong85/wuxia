@@ -82,7 +82,7 @@ func _figure(one: Dictionary, view: Node) -> void:
 		for i: int in before.size():
 			body.skeleton.set_bone_pose_rotation(i, body.skeleton.get_bone_pose_rotation(i).slerp(before[i], 1.0 - float(one["mix"]["by"])))
 	if one.get("mask", false):
-		_mask(body)
+		_mask(body, float(one.get("stare", 1.0)))
 	for bone: String in one.get("bones", {}):
 		var id: int = body.skeleton.find_bone("DEF-" + bone)
 		var turn: Array = one["bones"][bone]
@@ -90,11 +90,11 @@ func _figure(one: Dictionary, view: Node) -> void:
 
 
 ## The plain white mask of somebody who is spoken of, but not named.
-func _mask(body: Node3D) -> void:
+func _mask(body: Node3D, stare: float) -> void:
 	var head: BoneAttachment3D = BoneAttachment3D.new()
 	body.skeleton.add_child(head)
 	head.bone_idx = body.skeleton.find_bone("DEF-head")
-	for part: Array in [[Vector3(0, 0.095, 0.085), Vector3(0.1, 0.14, 0.05), Color("#f6f1e4")], [Vector3(-0.036, 0.108, 0.126), Vector3(0.016, 0.011, 0.012), Color("#1b191d")], [Vector3(0.036, 0.108, 0.126), Vector3(0.016, 0.011, 0.012), Color("#1b191d")]]:
+	for part: Array in [[Vector3(0, 0.095, 0.085), Vector3(0.1, 0.14, 0.05), Color("#f6f1e4")], [Vector3(-0.036, 0.108, 0.126), Vector3(0.016 * stare, 0.011 * stare, 0.012), Color("#1b191d")], [Vector3(0.036, 0.108, 0.126), Vector3(0.016 * stare, 0.011 * stare, 0.012), Color("#1b191d")]]:
 		var piece: MeshInstance3D = MeshInstance3D.new()
 		piece.mesh = SphereMesh.new()
 		var paint: StandardMaterial3D = StandardMaterial3D.new()

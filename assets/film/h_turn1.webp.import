@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duhkuujlf1nea"
-path="res://.godot/imported/i_mill.webp-f5efc5534a851ee453a8a042bffd8348.ctex"
+uid="uid://btkuqodrkmt41"
+path="res://.godot/imported/h_turn1.webp-b7536a1ada3e5270fe37e5a0afd940b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/film/i_mill.webp"
-dest_files=["res://.godot/imported/i_mill.webp-f5efc5534a851ee453a8a042bffd8348.ctex"]
+source_file="res://assets/film/h_turn1.webp"
+dest_files=["res://.godot/imported/h_turn1.webp-b7536a1ada3e5270fe37e5a0afd940b7.ctex"]
 
 [params]
 

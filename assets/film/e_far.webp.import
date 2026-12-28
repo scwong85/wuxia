@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4jipctr7t0cb"
-path="res://.godot/imported/i_leaf.webp-9aa28673896b8e5aad5013efa9b08e8f.ctex"
+uid="uid://c2f62wfhrwms2"
+path="res://.godot/imported/e_far.webp-4b83c5bb33a2d687816a91abcb64648d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/film/i_leaf.webp"
-dest_files=["res://.godot/imported/i_leaf.webp-9aa28673896b8e5aad5013efa9b08e8f.ctex"]
+source_file="res://assets/film/e_far.webp"
+dest_files=["res://.godot/imported/e_far.webp-4b83c5bb33a2d687816a91abcb64648d.ctex"]
 
 [params]
 

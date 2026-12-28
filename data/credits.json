@@ -18,10 +18,19 @@
 				"assets/spirits/*",
 				"assets/textures/*",
 				"assets/sounds/*",
-				"assets/music/*",
+				"assets/music/bamboo.ogg",
+				"assets/music/birds.ogg",
+				"assets/music/water.ogg",
+				"assets/music/wind.ogg",
 				"assets/icon/*",
 				"assets/film/*"
 			]
+		},
+		{
+			"what": "Music: placeholders until the final music is made",
+			"by": "Supplied by the author of this game",
+			"licence": "Not recorded; to be settled or replaced before a release",
+			"files": ["assets/music/battle.ogg", "assets/music/valley.ogg", "assets/music/opening.ogg"]
 		},
 		{
 			"what": "Font: cut down and renamed from LXGW WenKai",

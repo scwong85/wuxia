@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da63gfxsy5jch"
-path="res://.godot/imported/i_broom.webp-ac4af83b156261f100b15883499377f6.ctex"
+uid="uid://dyk2dcifk4cxx"
+path="res://.godot/imported/e_smoke.webp-5d14a593b51d48ab7deccf40e0497244.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/film/i_broom.webp"
-dest_files=["res://.godot/imported/i_broom.webp-ac4af83b156261f100b15883499377f6.ctex"]
+source_file="res://assets/film/e_smoke.webp"
+dest_files=["res://.godot/imported/e_smoke.webp-5d14a593b51d48ab7deccf40e0497244.ctex"]
 
 [params]
 

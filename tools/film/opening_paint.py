@@ -185,11 +185,6 @@ def c_mist():
     keep("c_mist", paint(np.clip(veil * 1.5 - 0.15, 0, 1) * np.sin(np.pi * np.clip(y / h, 0, 1)) ** 1.4 * 0.92, PAPER), 60)
 
 
-def c_walk():
-    sheet = np.concatenate([fit(inkify(raw("c_walk%d" % i), 6, colour=0.35, dab=4, fade=0, shake=1.6), 210) for i in range(6)], axis=1)
-    keep("c_walk", sheet)
-
-
 def seated(picture, seed):
     """Whoever sits in a wide robe: the upper body, and the cloth spread over crossed legs."""
     h, w = picture.shape[:2]
@@ -220,55 +215,6 @@ def c_sit():
     keep("c_sit", out)
 
 
-# --- The mask
-
-def d_mask():
-    h, w = 900, 800
-    y, x = np.mgrid[0:h, 0:w].astype(float)
-    cx = 400
-    # Wide at the brow, narrower at the chin.
-    half = 205 - 78 * smooth(430, 800, y) ** 1.5
-    top, low = 110.0, 800.0
-    edge = np.maximum(np.abs(x - cx) / half, 0) ** 2.4 + np.abs((y - (top + low) / 2) / ((low - top) / 2)) ** 2.6
-    inside = 1 - smooth(0.985, 1.01, edge + (noise(h, w, 90, 3, 3) - 0.5) * 0.02)
-    shade = 0.985 - 0.13 * smooth(-0.1, 1.0, (x - cx) / half) - 0.10 * smooth(0.55, 1.0, edge) - 0.05 * noise(h, w, 160, 5, 5)
-    face = np.dstack([shade[..., None] * np.array([1.0, 0.975, 0.925]), inside])
-    for eye in (-1, 1):  # round, level and empty
-        ex, ey = cx + eye * 84, 420
-        hole = np.hypot((x - ex) / 37, (y - ey) / 21)
-        face = over(face, paint(np.exp(-np.clip(hole - 0.8, 0, 9) * 3.2) * 0.26 * inside, INDIGO * 0.8))
-        face = over(face, paint(1 - smooth(0.93, 1.03, hole + (noise(h, w, 30, 9, 3) - 0.5) * 0.1), INK * 0.8))
-    lines = [([(cx + 6, 400), (cx + 20, 500), (cx + 34, 560), (cx + 4, 578)], 9, 0.4), ([(cx - 50, 664), (cx - 4, 670), (cx + 52, 663)], 9, 0.75), ([(cx - 20, 700), (cx + 2, 704), (cx + 24, 699)], 7, 0.28)]
-    for i, (points, width, dark) in enumerate(lines):
-        ink, _ = stroke((h, w), points, width, 60 + i, dry=0.35)
-        face = over(face, paint(ink * dark))
-    # One hairline crack, which nobody has noticed yet.
-    crack, _ = stroke((h, w), [(cx + 96, 118), (cx + 82, 190), (cx + 108, 252), (cx + 92, 318)], 4, 77, dry=0.2, press=[(0, 1), (1, 0.15)])
-    face = over(face, paint(crack * 0.8))
-    rim = inside * smooth(0.9, 1.0, edge) * 0.55
-    keep("d_mask", trim(over(face, paint(rim * noise(h, w, 50, 8, 3) * 1.4)))[0], 88)
-
-
-def hair(name, seed, strands):
-    h, w = 900, 1100
-    out = np.zeros((h, w))
-    rng = np.random.default_rng(seed)
-    for i, (x0, y0, x1, y1, bend, width) in enumerate(strands):
-        for j in range(3):
-            o = rng.normal(0, width * 0.3, 2)
-            ink, _ = stroke((h, w), [(x0 + o[0], y0), ((x0 + x1) / 2 + bend + o[0], (y0 + y1) / 2 + o[1]), (x1 + o[0] * 2, y1 + o[1])], width, seed * 9 + i * 3 + j, dry=0.62, press=[(0, 0.9), (0.4, 1), (0.8, 0.5), (1, 0.05)])
-            out = np.maximum(out, ink)
-    keep(name, trim(paint(out * 0.96))[0])
-
-
-def d_back():
-    hair("d_back", 4, [(500, 90, 330, 890, -135, 130), (600, 90, 770, 890, 135, 130), (470, 110, 265, 800, -110, 110), (630, 110, 835, 800, 110, 110), (540, 60, 400, 880, -190, 120), (560, 60, 700, 880, 190, 120), (550, 20, 550, 330, 0, 330), (520, 80, 210, 640, -60, 60), (580, 80, 900, 600, 60, 60)])
-
-
-def d_front():
-    hair("d_front", 6, [(440, 60, 350, 800, -90, 34), (480, 50, 390, 640, -110, 22), (660, 60, 760, 840, 90, 36), (620, 50, 700, 560, 90, 20), (560, 40, 610, 330, 40, 14)])
-
-
 def d_ring():
     h = 900
     turn = np.linspace(-1.9, 4.15, 40)
@@ -278,29 +224,58 @@ def d_ring():
 
 # --- Peace
 
-def e_row():
-    one = trim(inkify(raw("e_house"), 21, colour=0.7, dab=4, shake=1.6, fade=16))[0]
-    one = fit(one, 400)
-    row = np.concatenate([one] * 5, axis=1)  # the very same house, five times
-    h, w = row.shape[:2]
-    y = np.mgrid[0:h, 0:w][0]
-    under = nd.gaussian_filter1d(wobble(row[::-1], 5, 30, 3), 5, axis=0)
-    under[..., 3] *= 0.42 * (1 - smooth(0.2, 0.85, y / h))
-    keep("e_row", np.concatenate([row, under], axis=0), 78)
+def e_village():
+    made = inkify(raw("e_village"), 21, colour=0.62, dab=4, shake=1.8, fade=14, wash=0.4)
+    h, w = made.shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    foot = 640 / 900 * h  # the bank, where those in front stand
+    bank = smooth(0.38, 0.75, noise(h, w, 300, 92, 5, (0.3, 2.4))) * 0.34 * smooth(foot - 130, foot - 60, y) * (1 - smooth(foot + 10, foot + 60, y))
+    made = over(paint(bank, OCHRE), made)
+    under = np.zeros_like(made)
+    n = int(h - foot - 14)
+    under[-n:] = made[int(foot) + 14 - n:int(foot) + 14][::-1]
+    under = nd.gaussian_filter1d(wobble(under, 7, 26, 3), 4, axis=0)
+    under[..., 3] *= 0.30 * (1 - smooth(0.2, 0.9, (y - foot) / (h - foot))) * smooth(foot, foot + 26, y)
+    made = over(made, under)
+    made[..., 3] *= smooth(0, 150, x) * (1 - smooth(w - 150, w, x))
+    keep("e_village", made, 80)
 
 
-def e_birds():
+def e_boat():
+    keep("e_boat", fit(trim(inkify(raw("e_boat"), 9, colour=0.4, dab=4))[0], 420))
+
+
+def e_smoke():
+    h, w = 420, 260
+    out = np.zeros((h, w))
+    for i, (bend, wide) in enumerate([(26, 26), (44, 18), (12, 14)]):
+        ink, _ = stroke((h, w), [(120, 410), (120 + bend * 0.5, 300), (100 + bend, 190), (130 + bend * 1.6, 90), (120 + bend * 2.2, 10)], wide, 70 + i, dry=0.5, press=[(0, 0.3), (0.5, 1.1), (1, 0.2)])
+        out = np.maximum(out, nd.gaussian_filter(ink, 5) * 0.5)
+    keep("e_smoke", paint(out, INDIGO * 0.7 + 0.25))
+
+
+def birds(name, seed, count, size):
+    """A loose string of birds: each at its own place, of its own size, and at its own moment of the beat; now and then one glides."""
+    rng = np.random.default_rng(seed)
+    h, w, n = 300, 560, 8
+    flock = []
+    for i in range(count):
+        arm = 1 if i % 3 else -1  # one arm of the string is longer
+        flock.append((w - 70 - i * (w - 130) / count + rng.normal(0, 13), 130 + arm * i * 11 + rng.normal(0, 13), size * rng.uniform(0.7, 1.15), rng.uniform(0, 1), rng.random() < 0.3, rng.uniform(-0.25, 0.12)))
     frames = []
-    for lift in (-0.5, 0.15, 0.7, 0.15):
-        out = np.zeros((360, 620))
-        for row in range(3):
-            for i in range(5):
-                x, y = 70 + i * 116 + row * 14, 70 + row * 96
-                for side in (-1, 1):
-                    ink, _ = stroke(out.shape, [(x, y), (x + side * 18, y - 17 * lift - 5), (x + side * 40, y - 20 * lift + 6)], 7, 5, dry=0.3)
-                    out = np.maximum(out, ink)
-        frames.append(paint(out * 0.85))
-    keep("e_birds", np.concatenate(frames, axis=1))
+    for k in range(n):
+        out = np.zeros((h, w))
+        for i, (x, y, big, phase, glides, tilt) in enumerate(flock):
+            beat = 0.25 if glides else np.cos(2 * np.pi * (k / n + phase))
+            for side in (-1, 1):
+                a, b = big * (0.5 if side > 0 else 0.62), big * (1.0 if side > 0 else 1.18)
+                points = [(x, y + 3 * beat), (x + side * a, y - big * (0.42 * beat + 0.10) + side * a * tilt), (x + side * b, y - big * (0.30 * beat - 0.16) + side * b * tilt)]
+                ink, _ = stroke((h, w), points, big * 0.17, 5 + i, dry=0.25, press=[(0, 1), (0.5, 0.8), (1, 0.1)])
+                out = np.maximum(out, ink)
+            ink, _ = stroke((h, w), [(x - big * 0.34, y + 3 * beat + 2), (x, y + 3 * beat), (x + big * 0.42, y + 3 * beat - 2)], big * 0.2, 9 + i, dry=0.1, press=[(0, 0.3), (0.5, 1), (1, 0.3)])
+            out = np.maximum(out, ink)
+        frames.append(paint(out * 0.8))
+    keep(name, np.concatenate(frames, axis=1))
 
 
 # --- Nineteen days
@@ -404,7 +379,23 @@ def g_dusk():
 # --- The dream
 
 def crowd(name):
-    keep(name, inkify(raw(name), 71, colour=0.16, fade=30, dab=4, wash=0.25, shake=1.6), 78)
+    picture = raw(name)
+    made = inkify(picture, 71, colour=0.16, fade=30, dab=4, wash=0.25, shake=1.6)
+    # The dabs swallow the eyes of the masks: dark spots with nothing but mask around them are put back.
+    white = (np.abs(picture[..., :3] - np.array([0.965, 0.945, 0.894])).max(axis=2) < 0.03).astype(float)
+    dark = (picture[..., :3].max(axis=2) < 0.2) & (picture[..., 3] > 0.9)
+    lit = nd.gaussian_filter(white, 4)
+    spots, count = nd.label(dark)
+    for k, where in enumerate(nd.find_objects(spots), 1):
+        spot = spots[where] == k
+        if 2 <= spot.sum() < 160 and lit[where][spot].mean() > 0.32:
+            hole = np.zeros(dark.shape)
+            hole[where] = spot
+            y0, x0 = where[0].start - 3, where[1].start - 3
+            box = (slice(max(y0, 0), where[0].stop + 3), slice(max(x0, 0), where[1].stop + 3))
+            soft = nd.gaussian_filter(hole[box], 0.7)[..., None]
+            made[box][..., :3] = made[box][..., :3] * (1 - soft) + np.array([0.05, 0.05, 0.07]) * soft
+    keep(name, made, 78)
 
 
 def h_sky():
@@ -415,44 +406,16 @@ def h_sky():
     keep("h_sky", paint(np.clip(0.55 + 0.5 * cloud - 0.75 * light + 0.12 * (y / h), 0, 0.96)), 60)
 
 
-# --- Morning
-
-def i_mill():
-    made = inkify(raw("i_mill"), 91, colour=0.8, dab=5, shake=2, wash=0.45)
-    h, w = made.shape[:2]
-    y = np.mgrid[0:h, 0:w][0] / h
-    ground = paint(smooth(0.4, 0.8, noise(h, w, 300, 92, 5, (0.3, 2.2))) * 0.3 * smooth(0.55, 0.66, y) * (1 - smooth(0.85, 1, y)), OCHRE)
-    keep("i_mill", over(ground, made), 80)
-
-
-def i_broom():
-    h, w = 900, 420
-    pole, _ = stroke((h, w), [(300, 40), (232, 420), (190, 640)], 20, 3, dry=0.2, press=[(0, 0.8), (1, 1)])
-    twigs = np.zeros((h, w))
-    rng = np.random.default_rng(4)
-    for i in range(70):
-        a = rng.normal(0, 1)
-        ink, _ = stroke((h, w), [(192 + a * 9, 620), (178 + a * 34, 730), (160 + a * 62 + rng.normal(0, 6), 850 + rng.normal(0, 14))], 7, 200 + i, dry=0.55, press=[(0, 1), (0.6, 0.8), (1, 0.1)])
-        twigs = np.maximum(twigs, ink * rng.uniform(0.6, 1))
-    made = over(paint(pole * 0.95, OCHRE * 0.55), paint(twigs * 0.95, OCHRE * 0.42))
-    for k in (640, 668):
-        ink, _ = stroke((h, w), [(160, k), (190, k + 7), (222, k + 2)], 13, k, dry=0.1)
-        made = over(made, paint(ink, RED))
-    keep("i_broom", trim(made)[0])
-
-
-def i_leaf():
-    ink, _ = stroke((90, 120), [(10, 60), (50, 38), (108, 30)], 34, 3, dry=0.35, press=[(0, 0.1), (0.35, 1), (0.7, 0.7), (1, 0.02)])
-    keep("i_leaf", paint(ink * 0.9, OCHRE))
-
-
 JOBS = {name: thing for name, thing in list(globals().items()) if len(name) > 2 and name[1] == "_" and callable(thing)}
 for name in ("b1_l", "b1_r", "b2_l", "b2_r", "b3_l", "b3_r"):
     JOBS[name] = (duel, name)
 for side in "lr":
     for down in range(3):
         JOBS["c_%s%d" % (side, down)] = (army, "c_%s%d" % (side, down))
-JOBS["h_back"], JOBS["h_turn"] = (crowd, "h_back"), (crowd, "h_turn")
+for i in range(5):
+    JOBS["h_turn%d" % i] = (crowd, "h_turn%d" % i)
+JOBS["e_birds"] = (birds, "e_birds", 8, 9, 34)
+JOBS["e_far"] = (birds, "e_far", 15, 5, 22)
 JOBS["b1_cut"] = (slash, "b1_cut", [(120, 700), (560, 520), (1050, 330), (1500, 250)], 120, 21, INK)
 JOBS["b2_cut"] = (slash, "b2_cut", [(1420, 130), (1100, 260), (700, 520), (260, 800)], 130, 22, RED)
 JOBS["b3_cut"] = (slash, "b3_cut", [(200, 240), (520, 640), (980, 740), (1440, 420)], 110, 23, INK)

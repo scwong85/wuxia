@@ -16,8 +16,8 @@ func before_each() -> void:
 
 func test_the_data_is_sound() -> void:
 	assert_eq(DataCheck.films("f", StyleData.films()), PackedStringArray())
-	assert_eq(float(StyleData.films()["opening"]["seconds"]), 60.0)
-	assert_almost_eq(film._voice.stream.get_length(), 60.5, 1.5, "the music is as long as the picture")
+	assert_eq(float(StyleData.films()["opening"]["seconds"]), 53.0)
+	assert_almost_eq(film._voice.stream.get_length(), 53.0, 0.5, "the music is as long as the picture")
 
 
 func test_every_shot_is_read_before_it_is_seen() -> void:
@@ -32,11 +32,11 @@ func test_every_shot_is_read_before_it_is_seen() -> void:
 			read += 1
 			if (shot["node"] as Node2D).visible:
 				var due: int = (shot["about"]["layers"] as Array).size()
-				if (shot["layers"] as Array).size() < due and film.clock < 59.9:
+				if (shot["layers"] as Array).size() < due and film.clock < 52.9:
 					fail_test("a picture is late at %.2f" % film.clock)
 		most = maxi(most, read)
 	assert_eq(over, 1, "it ends once, by itself")
-	assert_between(film.clock, 60.0, 60.2)
+	assert_between(film.clock, 53.0, 53.2)
 	assert_lt(most, 5, "what is over leaves the memory")
 
 
