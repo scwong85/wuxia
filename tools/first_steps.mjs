@@ -1,5 +1,5 @@
 // What a newcomer does: make a hero, skip the prologue, join a school, choose the first journey, and meet somebody to fight.
-// Usage: node tools/first_steps.mjs [--phone] [--pictures folder]   (after tools/web.sh)
+// Usage: node tools/first_steps.mjs [--phone] [--film] [--pictures folder]   (after tools/web.sh)
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -50,6 +50,14 @@ try {
 	await page.goto(`http://127.0.0.1:${server.address().port}/?tell=1`);
 	await press('New hero');
 	for (const step of ['body', 'face', 'clothes']) { await page.waitForTimeout(1200); await picture(step); await press('Next'); }
+	if (process.argv.includes('--film')) {  // the opening instead: pictures of it, then Skip
+		await press('Begin the story');
+		for (let i = 0; i < 2; i += 1) { await page.waitForTimeout(3000); await picture('film'); }
+		await press('Skip');
+		await page.waitForTimeout(4000); await picture('yard');
+		await press('Go on');
+		await browser.close(); console.log('PASS'); process.exit(0);
+	}
 	await press('Skip the prologue and choose a school');
 	await press('Join');
 	await page.waitForTimeout(1500); await picture('way');

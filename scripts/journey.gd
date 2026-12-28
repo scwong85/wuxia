@@ -20,6 +20,7 @@ var ledger: Ledger
 var title: TitlePanel
 var choice: ChoicePanel
 var talk: TalkPanel
+var film: FilmPanel
 var shop: ShopPanel
 var board: BoardPanel  ## the notices with the bounties
 var followers: Array[Follower] = []  ## who walks with this hero
@@ -82,12 +83,14 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "0.8"))
 	_again = int(options.get("runs", "1")) - 1
 	_tells = options.get("tell", "") == "1"
-	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new()]:
+	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new(), FilmPanel.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
 			_banner = panel
 		elif panel is ChoicePanel:
 			choice = panel
+		elif panel is FilmPanel:
+			film = panel
 		elif panel is TalkPanel:
 			talk = panel
 		elif panel is ShopPanel:
@@ -109,6 +112,10 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	hud.add_child(_set_out)
 	hud.move_child(_set_out, 2)  # over the signs, under every screen
 	PaperTheme.main(_set_out)
+	title.wants_film.connect(film.start)
+	film.ended.connect(func() -> void:
+		if record != null and not title.visible and not record.story.ahead.is_empty() and record.story.ahead[0].begins_with("film:"):
+			record.story.ahead.remove_at(0))
 	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
@@ -635,6 +642,9 @@ func _go_ahead() -> void:
 	if record.opening() and not World.in_opening(area()):
 		return  # in somebody else's world; the own prologue waits
 	var next: String = record.story.ahead[0]
+	if next.begins_with("film:"):
+		film.start(next.get_slice(":", 1))
+		return
 	if next.begins_with("scene:"):
 		_playing = next.get_slice(":", 1)
 		_scene = World.scene(_playing)["lines"].duplicate()
@@ -1392,7 +1402,7 @@ func nearby() -> Dictionary:
 
 ## Alone, the world waits while its hero reads or talks.
 func rests() -> bool:
-	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible)
+	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible or film.visible)
 
 
 ## A phone may never come back to a game it has put aside.
@@ -1563,6 +1573,8 @@ func map_points() -> Array[Dictionary]:
 
 
 func mood() -> PackedStringArray:
+	if film != null and film.visible:
+		return ["", ""]
 	var here: Dictionary = dungeon() if in_run() else World.area(area())
 	var track: String = here.get("music", "road")
 	if foes.any(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting and foe.rank() == "boss"):

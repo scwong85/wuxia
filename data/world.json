@@ -1544,7 +1544,7 @@
 			"silver": [60, 100, 160]
 		}
 	},
-	"opening": { "task": "spring", "style": "saoye", "area": "yard", "then": ["scene:wake"] },
+	"opening": { "task": "spring", "style": "saoye", "area": "yard", "then": ["film:opening", "scene:wake"] },
 	"scenes": {
 		"wake": {
 			"lines": [

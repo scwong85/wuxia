@@ -15,6 +15,13 @@ func before_each() -> void:
 	game.set_process(false)
 	game._on_chosen(0, HeroRecord.begin("Prologue", 0, ""))
 	game.title.visible = false
+	_run(1.6)
+	assert_true(game.film.open(), "a new hero sees the opening")
+	assert_true(game.film.films().has("opening"))
+	assert_true(game.rests() and game.hud.busy(), "the game waits for it")
+	assert_eq(game.record.story.ahead[0], "film:opening", "and it comes again if it is broken off")
+	game.film.cancel()
+	assert_eq(Array(game.record.story.ahead), ["scene:wake"])
 
 
 func _run(seconds: float) -> void:

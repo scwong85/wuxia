@@ -9,7 +9,7 @@
 			"kept": "art/source/ual1/LICENSE.txt"
 		},
 		{
-			"what": "Clothes, faces, hair, weapons, all other animation, scenery, textures, sounds, music and icon",
+			"what": "Clothes, faces, hair, weapons, all other animation, scenery, textures, sounds, music, film pictures and icon",
 			"by": "Made for this game by the scripts in its art folder",
 			"licence": "Part of the game",
 			"files": [
@@ -19,7 +19,8 @@
 				"assets/textures/*",
 				"assets/sounds/*",
 				"assets/music/*",
-				"assets/icon/*"
+				"assets/icon/*",
+				"assets/film/*"
 			]
 		},
 		{

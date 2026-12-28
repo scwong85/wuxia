@@ -161,6 +161,19 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 
 **Built in version 0.20.0,** about half an hour, in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
 
+**The opening film** (version 0.21.0) comes before it, one minute, painted. It says only what the world itself believes, and shows a little more than it says:
+
+| Second | Picture | What it holds back |
+| --- | --- | --- |
+| 0 to 7 | A drop of ink becomes the land | Six schools are named; the player will only ever meet five |
+| 7 to 15 | Three duels | Nobody remembers the reason |
+| 15 to 30 | Somebody in a white mask sits down between two armies. One sentence, and all of them kneel in the same moment | Who it was |
+| 30 to 37 | Nine years: the same house, the same three people, the same boat, five times | Peace that is too even |
+| 37 to 44 | Nineteen strokes in red, washed away with a wet brush | The nineteen days of war |
+| 44 to 50 | Five backs in front of the white cloth of a stage, a free place between them. A shadow stands up behind the cloth | The five masters, and you |
+| 50 to 56 | A crowd breathes in, and turns round in white masks | One Voice |
+| 56 to 60 | The mill, a broom, leaves | |
+
 | Place | What happens | What is learned |
 | --- | --- | --- |
 | 老磨坊, morning | The dream in which everybody breathes in at once. The aunt, the old jars, a bout with 阿树. They remember the well in different places | Moving, talking, the chain, the strong blow, the perfect dash, the answer, medicine, points |

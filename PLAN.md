@@ -904,6 +904,7 @@ Still open: day and night, more boards and recipes once the world is planned, an
 
 **The prologue is built** (version 0.20.0): the task `spring` in `data/world.json`, about half an hour, from the first broom to the choice of a school. A new hero starts in it; "Skip the prologue" on the last page of hero creation leads to the old choice of a school. What it added to the framework, for every later chapter:
 
+- **Painted films** (version 0.21.0): `data/films.json` holds shots of painted layers with their moves, and `FilmPanel` plays them: ink that spreads, writes itself, sways, and passes at different depths. The effect `film:x` shows one; it can be skipped, and one that was broken off comes again. The opening, one minute, is made by `tools/film`: `opening_cast.py` and `cast.gd` photograph the models of the game, `opening_paint.py` paints them over, `opening_cut.py` is the cut, `opening_music.py` the music.
 - **Lessons:** the goal `do:strong:2` waits until something was done, and `{strong}` in a text becomes the button of this device. The step stands on a slip of paper at the top.
 - **Scenes** (`scenes`): several speakers one after another, answers with a reply, a look of the camera. `scene:x` and `go:area` are effects; one that was not seen comes again after loading.
 - **`lean:ask` and `lean:decide`** count 问 and 断, unseen.

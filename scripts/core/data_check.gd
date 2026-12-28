@@ -46,6 +46,35 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	return found
 
 
+## data/films.json, see FilmPanel: every picture is there, and every moment lies inside the film.
+static func films(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	for id: String in data:
+		var film: Dictionary = _object(data[id])
+		var long: float = float(film.get("seconds", 0.0))
+		if long <= 0.0 or not ResourceLoader.exists("res://assets/music/%s.ogg" % film.get("track")):
+			say.call(id, "needs seconds and a track")
+		var last: float = 0.0
+		for shot: Dictionary in film.get("shots", []):
+			if float(shot["from"]) > last + 0.001 or float(shot["to"]) <= float(shot["from"]):
+				say.call(id, "shows nothing before second %s" % shot["from"])
+			last = float(shot["to"])
+			for layer: Dictionary in shot["layers"]:
+				if not ResourceLoader.exists("res://assets/film/%s.webp" % layer.get("art")):
+					say.call(id, "names a picture that does not exist: %s" % layer.get("art"))
+				if layer.has("reveal") and not FilmPanel.WAYS.has(layer["reveal"][2]):
+					say.call(id, "does not know how %s appears" % layer["art"])
+				for one: Array in layer.get("at", []):
+					if one.size() != 4:
+						say.call(id, "%s needs time, x, y and scale" % layer["art"])
+		if last < long:
+			say.call(id, "ends too early")
+		for line: Dictionary in film.get("lines", []):
+			_texts(id + ".lines", line, ["text"], say)
+	return found
+
+
 ## "sign" is the small rule of the style, "accord" the 内功 that it goes with best, see scripts/signatures.
 static func _sign(data: Dictionary, say: Callable) -> void:
 	var own: Dictionary = _object(data.get("sign"))
@@ -517,6 +546,8 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "names an art that does not exist: %s" % one)
 		elif kind == "scene" and not _object(all_of_it.get("scenes")).has(one.get_slice(":", 1)):
 			say.call(here, "names a scene that does not exist: %s" % one)
+		elif kind == "film" and not StyleData.films().has(one.get_slice(":", 1)):
+			say.call(here, "names a film that does not exist: %s" % one)
 		elif kind == "go" and not _object(all_of_it.get("areas")).has(one.get_slice(":", 1)):
 			say.call(here, "names an area that does not exist: %s" % one)
 		elif kind == "join" and not StyleData.schools().has(one.get_slice(":", 1)):

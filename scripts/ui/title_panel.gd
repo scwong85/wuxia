@@ -4,6 +4,7 @@ extends Screen
 
 signal chosen(slot: int, hero: HeroRecord)
 signal wants_settings(tab: String)
+signal wants_film(id: String)
 
 var _slot: int = 0
 var _maker: LookPage
@@ -54,6 +55,7 @@ func show_heroes() -> void:
 	more.alignment = BoxContainer.ALIGNMENT_CENTER
 	button(more, "Training ground", func() -> void: Main.open("arena"))
 	button(more, "Single fights", func() -> void: Main.open("trial"))
+	button(more, "Opening", func() -> void: wants_film.emit("opening"))
 	button(more, "Settings", func() -> void: wants_settings.emit("view"))
 	for which: String in Words.LANGUAGES:
 		if which != Words.language:

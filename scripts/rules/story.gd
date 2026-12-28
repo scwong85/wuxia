@@ -12,7 +12,7 @@ class_name Story
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then". A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "scene", "go", "lend", "join", "lean"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
@@ -22,7 +22,7 @@ var seen: PackedStringArray = []
 var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
 var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
-var ahead: PackedStringArray = []  ## what still has to be shown: "scene:x", "go:area"
+var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "scene:x", "go:area"
 static var names: Callable  ## says what to press for "{strong}" in the text of a step
 
 var tasks: Dictionary[String, Dictionary] = {}  ## under way: {step, count, with: whether the person to be led walks along}
@@ -108,7 +108,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				news.append_array(happened("talk", what, hero))
 			"do":
 				news.append_array(happened("do", what, hero))
-			"scene", "go":
+			"film", "scene", "go":
 				ahead.append(effect)
 			"lend":
 				hero.lent = what
