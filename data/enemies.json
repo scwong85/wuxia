@@ -760,15 +760,20 @@
 		"body": "Hammerer",
 		"style": "foe_meteor",
 		"rank": "elite",
-		"health": 820,
+		"health": 920,
 		"posture": 280,
 		"speed": 0.6,
 		"keep": [3.6, 5],
 		"attacks": [
-			{ "moves": ["foe_meteor.ring"], "reach": [1.4, 4.2], "weight": 3, "rest": [1.5, 2.1] },
-			{ "moves": ["foe_meteor.drop"], "reach": [2, 4.6], "weight": 3, "rest": [1.6, 2.2] },
-			{ "moves": ["foe_meteor.cast"], "reach": [2.6, 6], "weight": 3, "rest": [1.4, 2] },
-			{ "moves": ["foe_meteor.knee"], "reach": [0, 1.8], "weight": 3, "rest": [1.2, 1.8] },
+			{ "moves": ["foe_meteor.ring"], "reach": [1.4, 4.2], "weight": 3, "rest": [1.2, 1.68] },
+			{ "moves": ["foe_meteor.drop"], "reach": [1.2, 4.6], "weight": 3, "rest": [1.28, 1.76] },
+			{ "moves": ["foe_meteor.cast"], "reach": [2.6, 6], "weight": 3, "rest": [1.12, 1.6] },
+			{
+				"moves": ["foe_meteor.knee", "foe_meteor.ring"],
+				"reach": [0, 2.2],
+				"weight": 3,
+				"rest": [0.96, 1.44]
+			},
 			{
 				"moves": ["foe_stone.throw"],
 				"reach": [1.5, 14],
@@ -828,7 +833,7 @@
 		"body": "Giant",
 		"style": "foe_axe",
 		"rank": "elite",
-		"health": 1050,
+		"health": 1150,
 		"posture": 360,
 		"speed": 0.48,
 		"keep": [3.2, 4.6],
@@ -837,10 +842,10 @@
 				"moves": ["foe_axe.chop", "foe_axe.side"],
 				"reach": [0, 3.8],
 				"weight": 3,
-				"rest": [1.5, 2.2]
+				"rest": [1.2, 1.76]
 			},
-			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.7, 2.3] },
-			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [2.4, 3.2] },
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] },
 			{
 				"moves": ["foe_stone.throw"],
 				"reach": [1.5, 14],
@@ -950,23 +955,23 @@
 		"body": "Leopard",
 		"style": "foe_leopard",
 		"rank": "elite",
-		"health": 560,
+		"health": 600,
 		"posture": 210,
 		"speed": 1,
 		"keep": [4.2, 6],
 		"attacks": [
-			{ "moves": ["foe_leopard.pass"], "reach": [3, 7], "weight": 4, "rest": [1.2, 2] },
+			{ "moves": ["foe_leopard.pass"], "reach": [3, 7], "weight": 4, "rest": [0.96, 1.6] },
 			{
 				"moves": ["foe_leopard.claw", "foe_leopard.claw_left"],
 				"reach": [0, 2.8],
 				"weight": 3,
-				"rest": [1.2, 1.9]
+				"rest": [0.96, 1.52]
 			},
 			{
 				"moves": ["foe_leopard.claw", "foe_leopard.bite"],
 				"reach": [0, 2.8],
 				"weight": 2,
-				"rest": [1.2, 1.9]
+				"rest": [0.96, 1.52]
 			}
 		],
 		"size": 1.05,
@@ -984,7 +989,7 @@
 		"body": "Tiger",
 		"style": "foe_tiger",
 		"rank": "elite",
-		"health": 880,
+		"health": 960,
 		"posture": 290,
 		"speed": 0.86,
 		"keep": [4.4, 6.2],
@@ -993,16 +998,16 @@
 				"moves": ["foe_tiger.claw", "foe_tiger.claw_left", "foe_tiger.bite"],
 				"reach": [0, 3],
 				"weight": 3,
-				"rest": [1.3, 2]
+				"rest": [1.04, 1.6]
 			},
-			{ "moves": ["foe_tiger.pounce"], "reach": [3.4, 7.5], "weight": 5, "rest": [1.5, 2.2] },
+			{ "moves": ["foe_tiger.pounce"], "reach": [3.4, 7.5], "weight": 5, "rest": [1.2, 1.76] },
 			{
 				"moves": ["foe_tiger.claw", "foe_tiger.bite"],
 				"reach": [0, 3],
 				"weight": 2,
-				"rest": [1.2, 1.8]
+				"rest": [0.96, 1.44]
 			},
-			{ "moves": ["foe_tiger.roar"], "reach": [0, 4], "weight": 1, "rest": [1.6, 2.2] }
+			{ "moves": ["foe_tiger.roar"], "reach": [0, 4], "weight": 1, "rest": [1.28, 1.76] }
 		],
 		"size": 1.15,
 		"poise": "light",
@@ -1019,7 +1024,7 @@
 		"body": "Bear",
 		"style": "foe_bear",
 		"rank": "elite",
-		"health": 1080,
+		"health": 1200,
 		"posture": 350,
 		"speed": 0.58,
 		"keep": [2.8, 4.4],
@@ -1028,11 +1033,11 @@
 				"moves": ["foe_bear.swipe", "foe_bear.swipe_left"],
 				"reach": [0, 3.2],
 				"weight": 3,
-				"rest": [1.4, 2.1]
+				"rest": [1.12, 1.68]
 			},
-			{ "moves": ["foe_bear.slam"], "reach": [0, 4], "weight": 3, "rest": [1.7, 2.4] },
-			{ "moves": ["foe_bear.maul"], "reach": [0, 3.4], "weight": 3, "rest": [1.5, 2.2] },
-			{ "moves": ["foe_bear.roar"], "reach": [0, 3.6], "weight": 1, "rest": [1.4, 2] }
+			{ "moves": ["foe_bear.slam"], "reach": [0, 4], "weight": 3, "rest": [1.36, 1.92] },
+			{ "moves": ["foe_bear.maul"], "reach": [0, 3.4], "weight": 3, "rest": [1.2, 1.76] },
+			{ "moves": ["foe_bear.roar"], "reach": [0, 3.6], "weight": 1, "rest": [1.12, 1.6] }
 		],
 		"size": 1.18,
 		"poise": "heavy",
