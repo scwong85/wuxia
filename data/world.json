@@ -312,6 +312,7 @@
 			"place": "creekside_fair",
 			"map": [0.5, 0.8],
 			"opening": true,
+			"start": [8.4, 4.4],
 			"exits": [],
 			"light": "#d9b39c",
 			"bands": [
@@ -332,8 +333,9 @@
 					"gives": ["flag:silent"]
 				},
 				{
-					"at": [15, -2.5],
+					"at": [15, -1.2],
 					"foes": { "shu_leads": 1, "voice": 3 },
+					"stage": { "at": [15, -5.2], "from": [10.7, -7.9], "to": [19.3, -3.9] },
 					"roam": 2,
 					"sight": 40,
 					"wakes": 16,
@@ -716,7 +718,16 @@
 					"turn": 0,
 					"clip": "broken"
 				},
-				{ "if": ["flag:chorus"], "area": "dusk", "at": [14, -4.6], "turn": 0, "away": true },
+				{ "if": ["flag:third"], "area": "dusk", "at": [15, -5.2], "turn": 0, "away": true },
+				{
+					"if": ["flag:held"],
+					"area": "dusk",
+					"at": [15, -5.2],
+					"turn": 0,
+					"clip": "staff_idle",
+					"mute": true
+				},
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [15, -5.2], "turn": 0, "away": true },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [14.6, 1.2], "turn": 180 },
 				{ "if": ["flag:home"], "area": "fair", "at": [8.6, 0.8], "turn": 40 },
 				{ "if": ["flag:trial"], "area": "ring", "at": [-8.6, 4.6], "turn": 130 }
@@ -741,8 +752,8 @@
 				{
 					"if": ["flag:won_last"],
 					"text": [
-						"I had you. I saw the hole, and I went for it, and you were gone before I'd made up my mind. How'd you know where I was going to hit when I didn't know?",
-						"You looked like you'd seen it a thousand times. You looked kind of sad about it.",
+						"I had you. I saw the hole, and I went for it, and by the time the staff got there you were gone. How'd you know where I was going to hit?",
+						"My shoulder? What do you mean, my shoulder goes first? You've been watching me for three years, and you never said anything?",
 						"Forget it! We'll split the benches. And you're sitting with me tonight, I don't care what anybody says."
 					]
 				},
@@ -761,8 +772,8 @@
 				{
 					"if": ["flag:won_shu"],
 					"text": [
-						"~You waited for your hands to start shaking. They're supposed to, after your first real fight. They were steady. They were better than steady, they were bored. And it came to you that you hadn't felt clumsy, or slow, or in the way, since the second you picked that weapon up. It made you happy. It also scared you a little.",
-						"Ow. You told me you never touched one of those. No, I know you didn't. I'm with you every day. I'd know. Here, salve. From your aunt. She said you'd forget it.",
+						"~Your hands were shaking. Everybody says they do, after your first real fight, and everybody's right. You stuck them under your arms until they quit. But you'd won. Shu had been swinging that staff outside the mill every morning for three years, and every morning you'd eaten your breakfast and watched him, and his shoulder always went first.",
+						"Ow. I said I'd go easy on you. I didn't say you should go hard on me. Here, salve. From your aunt. She said you'd forget it.",
 						"Hey, remember when we fell down the well? Behind the mill? And she had to fish us out with the laundry pole?"
 					],
 					"answers": [
@@ -798,7 +809,7 @@
 		"headman": {
 			"name": "里正",
 			"english": "Village Elder",
-			"body": "Scholar",
+			"body": "Hero",
 			"area": "fair",
 			"at": [13.4, 3.4],
 			"turn": -10,
@@ -818,7 +829,7 @@
 				{
 					"if": ["task:spring=19"],
 					"text": [
-						"Five tallies. Five weapons, and this morning you'd never touched a one of them. I've been running this Trial for thirty years. We had one like you back in, oh, it must have been… there was that girl, the year of the…",
+						"Five tallies, and not one short! I've been running this Trial for thirty years, and I could count the ones who won all five on one hand. There was that girl, the year of the…",
 						"~You could see him in there, going from room to room and opening doors.",
 						"Now, isn't that funny. I can't come up with a single one."
 					]
@@ -841,14 +852,15 @@
 					]
 				},
 				{ "text": "Once a year no school counts, only the bout. That's the Spring Trial." }
-			]
+			],
+			"look": 11
 		},
 		"player": {
 			"name": "班主",
 			"english": "Leader of the Players",
 			"body": "Hero",
 			"area": "fair",
-			"at": [12.4, -1.6],
+			"at": [11.9, -1.4],
 			"turn": -20,
 			"here": ["task:spring"],
 			"look": 14,
@@ -1025,7 +1037,7 @@
 			"english": "Carpenter",
 			"body": "Hero",
 			"area": "fair",
-			"at": [18.4, -1.4],
+			"at": [18.9, 2.6],
 			"turn": -70,
 			"here": ["task:spring", "!flag:dusk"],
 			"look": 17,
@@ -1070,17 +1082,30 @@
 			"english": "Master Wenren",
 			"body": "Scholar",
 			"area": "fair",
-			"at": [17.2, 5.6],
-			"turn": -60,
+			"at": [16.9, -1],
+			"turn": 0,
 			"here": ["task:spring"],
 			"weapon": "Sword",
 			"clip": "sword_idle",
+			"carries": "book",
 			"moves": [
 				{ "if": ["flag:calm"], "area": "dusk", "at": [12.4, 3.4], "turn": 60 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [7.4, -6], "turn": 20 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [12.2, 4.4], "turn": 180 },
-				{ "if": ["flag:home"], "area": "fair", "at": [17.2, 5.6], "turn": -60 },
-				{ "if": ["flag:trial"], "area": "ring", "at": [-9.4, -1.6], "turn": 90 }
+				{
+					"if": ["flag:home"],
+					"area": "fair",
+					"at": [16.9, -1],
+					"turn": 0,
+					"carries": "book"
+				},
+				{
+					"if": ["flag:trial"],
+					"area": "ring",
+					"at": [-9.4, -1.6],
+					"turn": 90,
+					"carries": "book"
+				}
 			],
 			"talk": [
 				{
@@ -1106,7 +1131,7 @@
 				},
 				{
 					"if": ["flag:bouts", "flag:won_qingyan"],
-					"text": "I've been going over it in my head. I can't find anything to correct. That hasn't happened to me before.",
+					"text": "I've been going over that bout in my head. It's mostly your elbow. I've written down a few things you might want to work on. Both sides of the page.",
 					"answers": [
 						{ "text": "Lend it to me once more.", "then": ["lend:tingyu"] },
 						{ "text": "Thank you." }
@@ -1167,16 +1192,16 @@
 			"english": "Aunt Jiu",
 			"body": "Assassin",
 			"area": "fair",
-			"at": [-11.6, 1.6],
-			"turn": 30,
+			"at": [9.6, -3.1],
+			"turn": 10,
 			"here": ["task:spring"],
 			"weapon": "Dagger",
 			"clip": "dagger_idle",
 			"moves": [
 				{ "if": ["flag:calm"], "area": "dusk", "at": [18.8, 2.6], "turn": -70 },
-				{ "if": ["flag:chorus"], "area": "dusk", "at": [3.8, 12.4], "turn": 150 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [19.2, 10.2], "turn": -150 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [18.2, 5.4], "turn": 190 },
-				{ "if": ["flag:home"], "area": "fair", "at": [-11.6, 1.6], "turn": 30 },
+				{ "if": ["flag:home"], "area": "fair", "at": [9.6, -3.1], "turn": 10 },
 				{ "if": ["flag:trial"], "area": "ring", "at": [9.4, -2.4], "turn": -90 }
 			],
 			"talk": [
@@ -1203,7 +1228,7 @@
 				},
 				{
 					"if": ["flag:bouts", "flag:won_wudeng"],
-					"text": "I'm still thinking about that corner. Don't mind me. I think a lot.",
+					"text": "My boy's off practicing. Up and down in the sand, on his toes. Thank you for that.",
 					"answers": [
 						{ "text": "Lend it to me once more.", "then": ["lend:cangfeng"] },
 						{ "text": "Thank you." }
@@ -1259,15 +1284,16 @@
 				{
 					"text": "Don't look at me, look at who's behind me. Nobody? Good. You looked, though. Most people don't."
 				}
-			]
+			],
+			"size": 0.92
 		},
 		"m_huo": {
 			"name": "霍校尉",
 			"english": "Captain Huo",
 			"body": "Soldier",
 			"area": "fair",
-			"at": [21.6, 3.6],
-			"turn": -90,
+			"at": [19.4, -1.6],
+			"turn": -15,
 			"here": ["task:spring"],
 			"weapon": "Spear",
 			"clip": "spear_idle",
@@ -1275,7 +1301,7 @@
 				{ "if": ["flag:calm"], "area": "dusk", "at": [20, 0.4], "turn": -90 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [18.6, -1.2], "turn": -120 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [20, 3.4], "turn": 190 },
-				{ "if": ["flag:home"], "area": "fair", "at": [21.6, 3.6], "turn": -90 },
+				{ "if": ["flag:home"], "area": "fair", "at": [19.4, -1.6], "turn": -15 },
 				{ "if": ["flag:trial"], "area": "ring", "at": [7.6, 4.6], "turn": -140 }
 			],
 			"talk": [
@@ -1356,15 +1382,16 @@
 					]
 				},
 				{ "text": "Stand up straight! …Huh. You already are." }
-			]
+			],
+			"size": 1.08
 		},
 		"m_shen": {
 			"name": "沈宫主",
 			"english": "Mistress Shen",
 			"body": "Lady",
 			"area": "fair",
-			"at": [4.6, 11.4],
-			"turn": -60,
+			"at": [22.6, -2.6],
+			"turn": -30,
 			"here": ["task:spring"],
 			"weapon": "Dao",
 			"clip": "sabre_idle",
@@ -1372,7 +1399,7 @@
 				{ "if": ["flag:calm"], "area": "dusk", "at": [8.6, 1.8], "turn": 90 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [-3.9, 6.2], "turn": 90 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [9.4, 5.8], "turn": 170 },
-				{ "if": ["flag:home"], "area": "fair", "at": [4.6, 11.4], "turn": -60 },
+				{ "if": ["flag:home"], "area": "fair", "at": [22.6, -2.6], "turn": -30 },
 				{ "if": ["flag:trial"], "area": "ring", "at": [-6.4, 6.2], "turn": 150 }
 			],
 			"talk": [
@@ -1399,7 +1426,7 @@
 				},
 				{
 					"if": ["flag:bouts", "flag:won_hanting"],
-					"text": "You could stop now and still be better than most. I don't think you will.",
+					"text": "You could stop now, and nobody would think less of you. I don't think you will.",
 					"answers": [
 						{ "text": "Lend it to me once more.", "then": ["lend:duanjiang"] },
 						{ "text": "Thank you." }
@@ -1465,17 +1492,30 @@
 			"english": "Elder Shi",
 			"body": "Monk",
 			"area": "fair",
-			"at": [10.6, 9.4],
+			"at": [14.4, -1.6],
 			"turn": -10,
 			"here": ["task:spring"],
 			"weapon": "Guards",
 			"clip": "fist_idle",
+			"carries": "bowl",
 			"moves": [
 				{ "if": ["flag:calm"], "area": "dusk", "at": [14.4, 6.2], "turn": 170 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [8.6, -7.2], "turn": 0 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [15.8, 6.4], "turn": 180 },
-				{ "if": ["flag:home"], "area": "fair", "at": [10.6, 9.4], "turn": -10 },
-				{ "if": ["flag:trial"], "area": "ring", "at": [2.6, -6.6], "turn": 0 }
+				{
+					"if": ["flag:home"],
+					"area": "fair",
+					"at": [14.4, -1.6],
+					"turn": -10,
+					"carries": "bowl"
+				},
+				{
+					"if": ["flag:trial"],
+					"area": "ring",
+					"at": [2.6, -6.6],
+					"turn": 0,
+					"carries": "bowl"
+				}
 			],
 			"talk": [
 				{
@@ -1501,7 +1541,7 @@
 				},
 				{
 					"if": ["flag:bouts", "flag:won_zhenyue"],
-					"text": "He wants to know if you'd do it again. He says it was like leaning on our mountain back home. He misses it.",
+					"text": "He wants to know if you'd do it again. He says he slipped. He didn't slip. He says that every time.",
 					"answers": [
 						{ "text": "Lend it to me once more.", "then": ["lend:hanyue"] },
 						{ "text": "Thank you." }
@@ -1563,7 +1603,8 @@
 				{
 					"text": "Did you eat? You should eat. You can't decide anything on an empty stomach."
 				}
-			]
+			],
+			"size": 1.1
 		},
 		"shu_voice": {
 			"name": "阿树？",
@@ -1916,13 +1957,33 @@
 				},
 				{
 					"who": "",
-					"text": "In front of the stage stood the five masters who had come to pick their pupils. The thin man in green, who was reading a book, was Master Wenren of Green Eaves. The small woman was Aunt Jiu of Lampless Lane; she was so easy to overlook that the first time you'd glanced over there, you'd have sworn there was nobody.",
-					"at": [17.2, 5.6]
+					"text": "In front of the stage stood the five masters who had come to pick their pupils. Everybody was too polite to stare at them, so everybody was talking about the rain and looking at them sideways. You looked, too.",
+					"at": [16.4, -1.4]
 				},
 				{
 					"who": "",
-					"text": "The soldier built like a barn door could only be Captain Huo of the Northern Camp. The lady in blue was Mistress Shen of Cold Isle, and nobody had cared to stand next to her. That left the enormous monk with the bowl of noodles, who was having the time of his life: Elder Shi of Mountain Gate.",
-					"at": [10.6, 9.4]
+					"text": "The thin man in the white gown with the green collar, who had a sword in one hand and a book in the other, was Master Wenren of Green Eaves. He held the sword as if somebody had asked him to mind it for a minute.",
+					"at": [16.9, -1]
+				},
+				{
+					"who": "",
+					"text": "The small woman by the flagpole was Aunt Jiu of Lampless Lane. She was so easy to overlook that the first time you'd glanced at that flagpole, you'd have sworn there was nobody under it.",
+					"at": [9.6, -3.1]
+				},
+				{
+					"who": "",
+					"text": "The soldier with the spear, the one built like a barn door, could only be Captain Huo of the Northern Camp.",
+					"at": [19.4, -1.6]
+				},
+				{
+					"who": "",
+					"text": "The lady in purple, with the bare blade held up beside her face, was Mistress Shen of Cold Isle. Everywhere else people were packed in so tight that they were standing on each other's shoes, but nobody had cared to stand next to her.",
+					"at": [22.6, -2.6]
+				},
+				{
+					"who": "",
+					"text": "That left the enormous monk with the bowl of noodles, who was having the time of his life. That was Elder Shi of Mountain Gate.",
+					"at": [14.4, -1.6]
 				},
 				{
 					"who": "headman",
@@ -1931,8 +1992,13 @@
 				{ "who": "m_shi", "text": "Every year since." },
 				{
 					"who": "",
-					"text": "He said it like a kid who's been made to learn it by heart. Aunt Jiu snorted. When she caught you looking, she got very interested in the sky.",
-					"at": [-11.6, 1.6]
+					"text": "He said it like a kid who's been made to learn it by heart.",
+					"at": [14.4, -1.6]
+				},
+				{
+					"who": "",
+					"text": "Over by the flagpole Aunt Jiu snorted. When she caught you looking, she got very interested in the sky.",
+					"at": [9.6, -3.1]
 				},
 				{
 					"who": "shu",
@@ -1940,7 +2006,8 @@
 				},
 				{
 					"who": "",
-					"text": "That was Shu. He had been your best friend since before either of you could tie a knot, and he never went anywhere without that staff. He sounded like a person who'd been handed a medal."
+					"text": "That was Shu. He had been your best friend since before either of you could tie a knot, and he never went anywhere without that staff. He sounded like a person who'd been handed a medal.",
+					"at": [8.6, 0.8]
 				}
 			]
 		},
@@ -1960,24 +2027,23 @@
 				},
 				{
 					"who": "",
-					"text": "Yours was the first name on the list. Somebody over by the wall laughed when you stepped out onto the sand. It wasn't a mean laugh. Everybody knew you were the kid who swept the yard at the old mill, and that the only weapon you'd ever had in your hands was a broom. You knew it, too. You'd have sworn to it in front of a judge."
+					"text": "Yours was the first name on the list. Somebody over by the wall laughed when you stepped out onto the sand. It wasn't a mean laugh. Everybody knew you were the kid who swept the yard at the old mill, and that the only weapon you'd ever had in your hands was a broom. You knew it, too, and you could feel your ears getting hot."
 				}
 			]
 		},
 		"hold_tingyu": {
 			"lines": [
-				{ "who": "m_wenren", "text": "Now, the grip. Your thumb goes—" },
 				{
-					"who": "",
-					"text": "Your thumb was already there. And that wasn't all. The sword weighed exactly what you'd expected it to, and you had no business expecting anything. You know how it is when you come home in the pitch dark, and you put out your hand without thinking, and there's the door? It was just like that."
+					"who": "m_wenren",
+					"text": "Now, the grip. Your thumb goes along here. No. The other thumb."
 				},
 				{
 					"who": "",
-					"text": "The book slid out from under the master's arm and landed in the sand. He didn't pick it up."
+					"text": "You'd always figured that a sword would feel like something out of a story. What it felt like was a big fish that wasn't quite dead. You squeezed it the way you'd squeeze a broom handle, and the point drooped, and somebody by the wall said something, and somebody else laughed."
 				},
 				{
 					"who": "m_wenren",
-					"text": "Yes. Like that. Well. I suppose I can skip the rest."
+					"text": "Hold it the way you'd carry a full bowl of soup. The harder you squeeze, the more you spill. There, that's better. For a first morning, that will do."
 				}
 			]
 		},
@@ -1985,15 +2051,15 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "A thing that small should have felt like nothing at all in a hand that was used to a broom. It felt like a friend who'd been out of town. You flipped it. You didn't decide to. It went once around your fingers, quick and bright, and smacked home in your palm, and only then did your stomach drop. Who had taught you that?"
+					"text": "It weighed about as much as a soup spoon, and you couldn't think what to do with the rest of your hand. You tried a little twirl, because Shu was watching. The dagger went halfway around, got away from you, and stuck in the sand an inch from your big toe."
 				},
 				{
 					"who": "m_jiu",
-					"text": "Took me two winters to get that. And most of the skin off my fingers. How long did it take you?"
+					"text": "Everybody does that once. The smart ones do it just the once. Keep your fingers behind the guard, and keep the point away from yourself, and the rest will come."
 				},
 				{
 					"who": "",
-					"text": "You'd never done it before, you said, which was the truth. Aunt Jiu was still smiling, but she'd forgotten to do it with her eyes. She looked at you for quite a while, and she didn't ask you anything else."
+					"text": "You dug it out and wiped it on your pants. Aunt Jiu had the decency to be looking at something else."
 				}
 			]
 		},
@@ -2001,15 +2067,15 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "It was a good deal longer than you were tall, and you set your teeth and got ready for the weight. The weight never came. The shaft lay down along your forearm like it lived there. Your left shoulder came forward a couple of inches, and you had no idea why. And somewhere, so far off that you could have talked yourself out of it, you heard drums."
+					"text": "It was a good deal longer than you were tall, and heavier at the far end than it had any right to be. When you turned around with it, a man by the wall had to duck. You finally got it level, and you kept it there, and it wasn't long before your arms started to shake."
 				},
 				{
 					"who": "m_huo",
-					"text": "That shoulder. You do that to keep the arrows off the man beside you. It takes me three months to beat that into a recruit."
+					"text": "It's a spear, not a flagpole! Get that back foot turned out! Get it… huh. It is out. Who showed you that?"
 				},
 				{
 					"who": "",
-					"text": "The volume had gone out of him. You hadn't known that it could."
+					"text": "Nobody had, you said. That was just how you stood when you swept the yard. The captain thought that was the funniest thing he'd heard all week. He told it to his recruit, and then he told it to the man who'd ducked."
 				}
 			]
 		},
@@ -2017,15 +2083,11 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "You lifted it. You meant to count to three. Somewhere around two you lost the numbers, and then you lost the laughing by the wall, and the hammering, and the creek, one after the other, like shutters going down along a street. You could have stood there all day."
-				},
-				{
-					"who": "",
-					"text": "I did, once, you thought, as clear as a voice in the room, and it scared you so badly that you swung. A bamboo leaf had been drifting past. It landed in two places."
+					"text": "You lifted it. For a little while it was easy. Then your shoulders started to burn, and your nose started to itch, and you couldn't scratch it. A bamboo leaf came drifting by, and you swung at it with everything you had. The leaf went on drifting by."
 				},
 				{
 					"who": "m_shen",
-					"text": "It's the quiet that frightens them, the first time. Every one of them. It didn't frighten you."
+					"text": "Too soon. It always is, the first time. You wanted to be done with it. The day you stop wanting that, you'll hit the leaf."
 				}
 			]
 		},
@@ -2033,11 +2095,11 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "You strapped them on. All together it must have been fifteen pounds of iron, and it didn't feel heavy. It felt as if your arms and legs had been too light up to now, and somebody had finally put that right. A little kid who was chasing another little kid ran smack into your leg, bounced off, and stared up at you with his mouth open. You hadn't so much as swayed."
+					"text": "You strapped them on. All together it must have been fifteen pounds of iron. You took a step, and it sounded like a peddler falling down the stairs, and after three of them you were sweating. A little kid who was chasing another little kid ran smack into your leg, and you both sat down."
 				},
 				{
 					"who": "m_shi",
-					"text": "It took me forty years to stand like that. Do me a favor, kid. Don't tell anybody how long it took you."
+					"text": "Everybody falls down the first day! I fell down for a month! Bend your knees, get your weight over your heels, and think about something heavy. I think about steamed buns. A whole basket of 'em!"
 				}
 			]
 		},
@@ -2065,7 +2127,7 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "It should have got in the way of the first one. Ask anybody who's tried it: your hands have to half forget the one thing to make room for the other. Yours didn't. It was like hearing the same sentence twice, in two different accents, in a language you'd been speaking since before you could talk."
+					"text": "It got in the way of the first one, just as anybody could have told you it would. Your hands had one weapon in them, and your feet were still walking around with the other. It was like patting your head and rubbing your belly. Somewhere around the tenth try it got a little easier."
 				}
 			]
 		},
@@ -2073,11 +2135,11 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "Near the end you had shut your eyes. (You'd wonder about that afterward. Who does that?) You listened to it rain, and in the middle of the rain there was a hole, exactly one beat long, and you put the sword through it. When you looked again the point was three inches from his throat, and he'd gone the color of milk."
+					"text": "He was good, and for a while all you did was back up. Then you noticed that he never stopped, not once, and that he'd gone red in the face. So you kept your sword up and waited for him to take a breath. When he did, you stuck out your arm. The point wound up three inches from his throat, and it was hard to say which of you was more surprised."
 				},
 				{
 					"who": "m_wenren",
-					"text": "To stop looking, and find the gap by ear. That's the last thing we teach. My pupils need ten years to get there. You did it on your first day."
+					"text": "That's the trouble with being quick. Sooner or later you have to breathe, and you saw when. Your elbow is a disgrace. But you kept your eyes open, and I can't teach people that. I've tried."
 				}
 			]
 		},
@@ -2085,15 +2147,11 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "The last time he dropped his smoke, you didn't turn around. You walked three steps to the left and half a step back, and stopped, the way you'd stop at your own chair at your own table. A moment later somebody backed out of the smoke and right up against the point of your dagger, and said, “Oh.”"
+					"text": "He dropped his smoke for the third time. The first two times you'd run straight in after him, and each time you'd gotten a knock on the head for it. So this time you stayed where you were and listened. Sand crunches when somebody walks on it. It crunched on your left, and you jumped that way, and got him by the collar, and held the dagger where he could see it."
 				},
 				{
 					"who": "m_jiu",
-					"text": "He always backs into that corner after he drops the smoke. I taught him to. Nobody outside my school is supposed to know it. So how did you?"
-				},
-				{
-					"who": "",
-					"text": "You couldn't tell her. It had simply seemed like the place to stand."
+					"text": "Three years I've been telling that boy to pick up his feet. Here's your tally. He got you twice, and you didn't let him get you three times. That's how I learned it, too."
 				}
 			]
 		},
@@ -2101,15 +2159,15 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "About halfway through, your arms had quit asking you for directions. Step, turn, thrust. It was beautiful, and there was something the matter with it. You kept leaving a gap on your left, a yard wide, and you kept being careful not to hit whoever was in it. There was nobody in it."
+					"text": "It wasn't pretty. He knocked you flat twice, and once you did it for him, by tripping over your own spear. But every time he came at you he yelled first, and he came in a straight line. So the next time you just stuck the butt in the sand and pointed the other end at him. He couldn't get around it, and he couldn't stop, and he dropped his spear and sat down."
 				},
 				{
 					"who": "m_huo",
-					"text": "That's a form for two. Who are you saving the place for?"
+					"text": "There you go! It's long, and he can't get past it! On your feet, recruit, we're doing that one again tonight! No, not you! You can sit down!"
 				},
 				{
 					"who": "",
-					"text": "You didn't know. You opened your mouth to tell him so, but he'd already shoved the tally into your hand and turned around. He stood with his back to everybody for quite some time."
+					"text": "He slapped the tally into your hand so hard that you could still see the mark an hour later."
 				}
 			]
 		},
@@ -2117,15 +2175,15 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "At the end the pupil cut at you four times, and you let all four go by without lifting your blade. The crowd thought you'd frozen. You simply knew the fifth one would come in late, the way some old men have a knee that tells them when it's going to snow. It came in late, and that was when you cut."
+					"text": "The first time, you swung too soon, and missed, and got the flat of a sabre across your back. The second time you did exactly the same thing. After that you were so mad that you forgot to be nervous. You kept your eyes on that blade, and you waited until it was halfway down, and then you swung. The other sabre went spinning away across the sand."
 				},
 				{
 					"who": "m_shen",
-					"text": "You let four go by, and you waited for the fifth. I've known people who fought for thirty years before they dared to do that. How old are you?"
+					"text": "Twice too soon, and once in time. Once is enough. Remember what that one felt like. Most people go home and remember the other two."
 				},
 				{
 					"who": "",
-					"text": "She didn't wait for an answer. She put the tally in your palm and closed your fingers over it."
+					"text": "She put the tally in your palm and closed your fingers over it."
 				}
 			]
 		},
@@ -2133,15 +2191,15 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "He'd come at you one last time, head down, like a hay wagon that's lost its brake. You put out one hand, and the wagon stopped. He sat down in the sand with a puzzled look, like a man who's walked into his own kitchen and found a wall there. There wasn't a mark on your gauntlet."
+					"text": "He came at you head down, like a hay wagon that's lost its brake, and the first two times you went over on your back. The third time you bent your knees, and got your weight over your heels, and thought as hard as you could about something heavy. It was your aunt's pickle crock. You slid back about a yard, and then you stopped, and so did the wagon."
 				},
 				{
 					"who": "m_shi",
-					"text": "Will you look at that! Stands like an old man! You know, I only ever met one other—"
+					"text": "What was it? What did you think of? A pickle crock? Ha! That's good, that's heavy! Here's your tally, kid. You fell down for it fair and square!"
 				},
 				{
 					"who": "",
-					"text": "And he quit, just like that, with his mouth still open. Then he picked up his noodle bowl and took a good long drink from it. It had been empty for an hour."
+					"text": "He also wanted to know what was in the crock, and he wanted to know it in some detail."
 				}
 			]
 		},
@@ -2149,7 +2207,7 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "You looked up. Everybody knew the five schools couldn't stand each other, and that their masters hardly said good morning when they met. Now none of them was talking at all. They were looking at you. It gave you the creeps, frankly, and you were glad that the last bout was Shu."
+					"text": "You looked up. Everybody knew the five schools couldn't stand each other, and now you could hear why. The masters had come together at the edge of the sand, and they were arguing. Somebody's pupil had slipped, and somebody's had been up since four. In between they looked you over, the way farmers look over a mule. You were glad that the last bout was Shu."
 				}
 			]
 		},

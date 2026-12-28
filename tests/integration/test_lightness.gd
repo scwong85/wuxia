@@ -6,7 +6,7 @@ const STEP: float = 1.0 / 60.0
 const LAYOUT: Dictionary = {
 	"half": [30.0, 30.0],
 	"solids": [{"kind": "house", "at": [0.0, -5.0], "size": [6.0, 4.0], "top": 3.0, "ridge": 4.0}, {"kind": "deck", "at": [10.0, 0.0], "size": [4.0, 4.0], "top": 3.0}],
-	"water": [{"at": [-12.0, 0.0], "size": [8.0, 40.0]}],
+	"water": [{"at": [-11.5, 0.0], "size": [7.0, 40.0]}],
 }
 
 var trial: Trial
@@ -98,19 +98,61 @@ func test_walls_stop_and_carry() -> void:
 	assert_gt(hero.position.y, 2.9, "over the edge onto the roof")
 
 
-func test_water_carries_a_runner_and_returns_who_stops() -> void:
-	hero.endless_qi = false
+func test_nobody_walks_dashes_or_is_thrown_into_water() -> void:
+	for wish: Vector3 in [Vector3(-1, 0, 0), Vector3(-1, 0, 0.8), Vector3(-0.4, 0, -1)]:
+		hero.position = Vector3(-7, 0, 0)
+		for i: int in 3:
+			_run(0.5, wish)
+			hero.press("dodge", trial.now)
+			_run(0.5, wish)
+			assert_false(Fighter.land.over_water(Fighter.flat(hero.position), 0.0))
+			assert_gt(hero.position.x, -8.0, "still on this side")
+	assert_lt(hero.position.z, -3.0, "along the bank one can walk")
 	hero.position = Vector3(-7, 0, 0)
-	_run(0.5)
-	_run(0.6, Vector3(-1, 0, 0))
-	assert_true(Fighter.land.wet(Fighter.flat(hero.position), 0.0))
-	assert_lt(hero.qi, 100.0)
+	hero.push = Vector3(-30, 0, 0)
 	_run(0.8)
-	assert_false(Fighter.land.wet(Fighter.flat(hero.position), 0.0))
+	assert_between(hero.position.x, -8.0, -7.0)
+	var foe: Foe = _foe("spearman", Vector3(-7, 0, 3))
+	_run(0.5)
+	foe.push = Vector3(-30, 0, 0)
+	_run(0.8)
+	assert_between(foe.position.x, -8.0, -7.0)
+
+
+func test_a_leap_crosses_water_and_a_short_one_leads_back() -> void:
+	hero.position = Vector3(-7.4, 0, 0)
+	_run(0.5)
+	_leap(Fighter.land.landing(hero.position, hero.position + Vector3(-4, 0, 0), true))
+	_run(1.5)
+	assert_lt(hero.position.x, -15.0, "aimed at the water it goes on to the far bank")
+	hero.position = Vector3(-7.4, 0, 0)
+	_run(0.5)
+	hero.leap_goal = Vector3(-12, 0, 0)
+	hero.press("leap", trial.now)
+	_run(0.7)
+	assert_almost_eq(hero.position.x, -12.0, 0.01, "in the water")
+	_run(0.15, Vector3(-1, 0, 0))
+	assert_almost_eq(hero.position.x, -12.0, 0.01, "nobody walks there")
+	_leap(Vector3(-17, 0, 0))
+	_run(1.5)
+	assert_almost_eq(hero.position.x, -17.0, 0.01, "but another leap is possible")
+	hero.leap_goal = Vector3(-12, 0, 0)
+	hero.press("leap", trial.now)
+	_run(1.8)
+	assert_almost_eq(hero.position.x, -17.0, 0.01, "back where they stood")
 	assert_eq(hero.health, hero.most_health)
-	hero.qi = 100.0
-	_run(1.9, Vector3(-1, 0, 0))
-	assert_lt(hero.position.x, -16.0, "across")
+
+
+func test_who_wakes_up_in_the_water_gets_out() -> void:
+	var foe: Foe = _foe("spearman", Vector3(-7, 0, 3))
+	_run(0.5)
+	foe.position = Vector3(-12, 0, 3)
+	hero.position = Vector3(-7, 0, 0)
+	_run(0.6)
+	hero.position = Vector3(-12, 0, 0)
+	_run(0.6)
+	for who: Fighter in [hero, foe] as Array[Fighter]:
+		assert_false(Fighter.land.over_water(Fighter.flat(who.position), 0.0), who.name)
 
 
 func test_blows_from_the_air() -> void:

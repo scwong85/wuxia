@@ -296,11 +296,11 @@ Decided while building:
 
 - Heights are plain numbers in `scripts/rules/terrain.gd`; layouts in `data/places` build both the picture and the ground one walks on. No physics engine is involved.
 - Hold Shift or A for the marker, let go to leap. The marker snaps to the nearest spot that carries a person, up to 8.5 m away and 7 m up.
-- Holding the button while running against a wall runs up it. Running onto water simply works while 真气 lasts; standing still sinks.
+- Holding the button while running against a wall runs up it. Water is a hard border for everybody on foot, for dashes, lunges and knockback too: only a leap crosses it. Aimed at water, a leap goes on to the far bank. One that ends in water touches it for 0.45 s, in which the next leap can begin; otherwise the hero is back on the last dry place without harm.
 - In the air, light attack cuts all around on the way up and dives as a heavy blow on the way down.
 - Blows only touch people within 1.7 m of height. Arrows and knives climb towards their target and stop at walls.
 - Bladesmen, the Night Walker and the Keeper leap after you. Spearmen and the Iron Tower pick up stones instead.
-- Attacks and knockback never carry anybody over an edge or into water; walking and dodging can.
+- Attacks and knockback never carry anybody over an edge or into water; walking and dodging carry over an edge, never into water.
 
 ### Milestone 7: dungeon loop
 
@@ -436,12 +436,13 @@ What the new prologue script changed in the game:
 
 - No fighting with the broom at the mill. The hero is empty-handed until the first weapon is borrowed at the Spring Trial; the lessons and the bout with 阿树 follow there.
 - Two borrowed weapons can be carried at once, so changing between them is learned without the broom.
-- Each master's weapon has its own passage on how familiar it feels, and each bout won has one too.
+- Each master's weapon has its own passage on how it feels to a beginner, and each bout won has one too. (Until 0.24.0 every weapon felt familiar; playing showed that this gives the back story away. Now there is one small, deniable sign, and the hands remember only in the last fight.)
 - **镇岳门 gets a weapon that can be seen: 铁护手 and 铁护腿,** iron gauntlets and leg guards. Both fist styles (撼岳拳, 抱石手) wear them, on both hands and both shins, in the hero, the school's pupils and 石长老. They are the school's weapon like sword or spear: lent at the Trial, shown in the hero menu, found and improved as gear, set with stones. "Bare hand" goes from the texts of the school. Built as one skinned model, `Guards` in `people.glb`, which bends with the limbs while the sleeves are tied under it; a dull clank (`contact_iron`) lies over the blow. 踏浪腿 wears it too; 扶醉拳 and 问脉手, which need open hands, do not. The strength of the styles stays as it is.
 - **Five bouts, one with each master's weapon,** and nothing else in hand. No 内功 at the Trial.
 - Longer speeches come page by page (`text` as a list; a page that begins with `~` is told, not spoken).
 - `edition` in `opening`: whoever is in the middle of an older prologue starts the new one, with their experience kept.
 - The errand up the creek comes after the trial, with borrowed weapons in hand.
+- **After the user's first play test** (0.24.1): 阿树 was in the last fight, but began in front of the stage, pale like the chorus, and walked off into the crowd. Now 阿树 stands on the stage from the end of the first wave, never leaves it (`stage` of a band), keeps the usual clothes, and has a sign overhead that also points the way. The five masters stand before the stage, one line and one view for each; the book and the bowl can be seen (`carries`), and the stage has a creek behind it instead of a wall. On a controller A speaks, picks up and enters when something is near and no fight is on; Start only opens the book.
 - The first playthrough took less than 10 minutes, not the planned half hour. To be measured again by playing; five bouts and more to read make it longer.
 
 ## Design reference
@@ -638,7 +639,7 @@ Precise jumping is hard to judge from a fixed angle, so the game should help wit
 
 - Hold the button to show a landing marker on valid ground, rooftops, branches or water.
 - Release to leap; chain leaps while 真气 lasts.
-- Running on water or walls drains 真气. Running out returns you to the nearest safe point, without death.
+- Leaping and running up walls drains 真气. A leap that falls short of the bank returns you to the nearest safe point, without death.
 - Roofs and trees fade to an ink outline when they hide a character.
 
 ## Schools

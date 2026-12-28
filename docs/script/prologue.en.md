@@ -48,13 +48,13 @@ Over on the east side a company of players was hammering a stage together. There
 
 In front of the stage stood the five masters who had come to pick their pupils. Everybody was too polite to stare at them, so everybody was talking about the rain and looking at them sideways.
 
-You looked too. The thin man in green who was reading a book, and wore his sword as if someone had asked him to hold it for a minute, was Master Wenren of Green Eaves. The small woman leaning on the tree was Aunt Jiu of Lampless Lane; she was so easy to overlook that the first time you'd glanced at that tree, you'd have sworn there was nobody under it. The soldier built like a barn door could only be Captain Huo of the Northern Camp. The lady in blue was Mistress Shen of Cold Isle, and although people were packed in so tight that they were standing on each other's shoes, nobody had cared to stand next to her. That left the enormous monk with the bowl of noodles, who was having the time of his life. That was Elder Shi of Mountain Gate.
+You looked, too. The thin man in the white gown with the green collar, who had a sword in one hand and a book in the other, was Master Wenren of Green Eaves. He held the sword as if somebody had asked him to mind it for a minute. The small woman by the flagpole was Aunt Jiu of Lampless Lane. She was so easy to overlook that the first time you'd glanced at that flagpole, you'd have sworn there was nobody under it. The soldier with the spear, the one built like a barn door, could only be Captain Huo of the Northern Camp. The lady in purple, with the bare blade held up beside her face, was Mistress Shen of Cold Isle. Everywhere else people were packed in so tight that they were standing on each other's shoes, but nobody had cared to stand next to her. That left the enormous monk with the bowl of noodles, who was having the time of his life. That was Elder Shi of Mountain Gate.
 
 The elder climbed up on a millstone. "Folks! One day a year the five schools leave their grudges at home and come to Creekside looking for pupils! Doesn't matter who you are, doesn't matter who your daddy was! If you can lift it, you can fight with it! That's how it was in my grandfather's day, and that's how it's been every year since!"
 
 The monk swallowed. "Every year since," he agreed.
 
-He said it like a kid who's been made to learn it by heart. Aunt Jiu snorted. When she caught you looking, she tipped her head back and got very interested in the sky.
+He said it like a kid who's been made to learn it by heart. Over by the flagpole Aunt Jiu snorted. When she caught you looking, she tipped her head back and got very interested in the sky.
 
 You might have wondered about that, but just then somebody punched you in the shoulder. It was Shu, naturally. Shu had been your best friend since before either of you could tie a knot, and he never went anywhere without that staff. Your aunt said he probably slept with it, and she was right.
 
@@ -102,7 +102,7 @@ The elder walked out to the middle and gave them the rules. "Before you fight, y
 
 "And nobody dies!" added Captain Huo, who only had the one volume, and it was loud. "I walked three hundred miles for recruits, and dead ones don't march!"
 
-Yours was the first name on the list. Somebody over by the wall laughed when you stepped out onto the sand. It wasn't a mean laugh. Everybody in Creekside knew you. You were the kid who swept the yard at the old mill, and the only weapon you'd ever had in your hands was a broom. You knew it, too. You'd have sworn to it in front of a judge.
+Yours was the first name on the list. Somebody over by the wall laughed when you stepped out onto the sand. It wasn't a mean laugh. Everybody in Creekside knew you. You were the kid who swept the yard at the old mill, and the only weapon you'd ever had in your hands was a broom. You knew it, too, and you could feel your ears getting hot.
 
 [Borrow from any of the five. Each has a passage of their own]
 
@@ -110,39 +110,31 @@ Yours was the first name on the list. Somebody over by the wall laughed when you
 
 Master Wenren marked his page, looked around for somewhere to put the book, gave up, and tucked it under his arm. He held out his sword with the hilt toward you.
 
-"Most people with a sword stand around waiting for the other fellow to make a mistake," he said. "We don't wait. Our style is called Listening to Rain, and that's what it's like: one quick cut after another, and each a little quicker than the last. A good man can stop ten of them. Nobody can stop twenty. Now, the grip. Your thumb goes—"
+"Most people with a sword stand around waiting for the other fellow to make a mistake," he said. "We don't wait. Our style is called Listening to Rain, and that's what it's like: one quick cut after another, and each a little quicker than the last. A good man can stop ten of them. Nobody can stop twenty. Now, the grip. Your thumb goes along here. No. The *other* thumb."
 
-Your thumb was already there.
+You'd always figured that a sword would feel like something out of a story. What it felt like was a big fish that wasn't quite dead. You squeezed it the way you'd squeeze a broom handle, and the point drooped, and somebody by the wall said something, and somebody else laughed.
 
-And that wasn't all. The sword weighed exactly what you'd expected it to, and you had no business expecting anything. You knew where it balanced. You knew how far it reached, to the inch. You know how it is when you come home in the pitch dark, and you put out your hand without thinking, and there's the door? It was like that. It was *just* like that.
-
-The book slid out from under the master's arm and landed in the sand. He didn't pick it up.
-
-"Yes," he said after a while. "Like that. Well. I suppose I can skip the rest."
+"Hold it the way you'd carry a full bowl of soup. The harder you squeeze, the more you spill." He waited. "There, that's better. For a first morning, that will do."
 
 ### Aunt Jiu · the dagger
 
 "The trouble with a dagger is that it's short," said Aunt Jiu. "Stand back, and you can't reach anybody. So the first thing you learn with it isn't cutting, it's getting close. Don't walk up to them from the front, because they're looking at you from the front. Get around behind. By the time they've turned to see where you went, you've finished. Here, try it."
 
-A thing that small should have felt like nothing at all in a hand that was used to a broom. It felt like a friend who'd been out of town. You flipped it. You didn't decide to. It went once around your fingers, quick and bright, and smacked home in your palm, and only *then* did your stomach drop, the way it does when you miss a stair.
+It weighed about as much as a soup spoon, and you couldn't think what to do with the rest of your hand. You tried a little twirl, because Shu was watching. The dagger went halfway around, got away from you, and stuck in the sand an inch from your big toe.
 
-Who had taught you that?
+"Everybody does that once," said Aunt Jiu. "The smart ones do it just the once. Keep your fingers behind the guard, and keep the point away from yourself, and the rest will come."
 
-Aunt Jiu was still smiling, but she'd forgotten to do it with her eyes. "Took me two winters to get that," she said. "And most of the skin off my fingers. How long did it take you?"
-
-"I've never done it before," you said, which was the truth.
-
-"Huh," said Aunt Jiu. She looked at you for quite a while, but she didn't ask you anything else.
+You dug it out and wiped it on your pants. Aunt Jiu had the decency to be looking at something else.
 
 ### Captain Huo · the spear
 
 "It's long, and that's the whole beauty of it!" said Captain Huo. "You can reach him, and he can't reach you! So don't hang back. If you get scared and hang back, you've thrown away the only thing it's good for. Pick your man, go straight in, and put it through him and the fellow behind him too! Here!"
 
-It was a good deal longer than you were tall, and you set your teeth and got ready for the weight. The weight never came. The shaft lay down along your forearm like it lived there. Your back foot turned out all by itself. Your left shoulder came forward a couple of inches, and you had no idea why. And somewhere, so far off that you could have talked yourself out of it, you heard drums.
+It was a good deal longer than you were tall, and heavier at the far end than it had any right to be. When you turned around with it, a man by the wall had to duck. You finally got it level, and you kept it there, and it wasn't long before your arms started to shake.
 
-The captain walked all the way around you. When he spoke again, the volume had gone out of him.
+"It's a spear, not a flagpole!" roared the captain. "Get that back foot turned out! Get it… huh. It *is* out. Who showed you that?"
 
-"That shoulder," he said. "You do that to keep the arrows off the man beside you. It takes me three months to beat that into a recruit."
+Nobody had, you said. That was just how you stood when you swept the yard. The captain thought that was the funniest thing he'd heard all week. He told it to his recruit, and then he told it to the man who'd ducked.
 
 ### Mistress Shen · the sabre
 
@@ -150,13 +142,9 @@ Mistress Shen didn't raise her voice. People leaned in to hear her, and then loo
 
 "We don't try to be quick," she said, "and we don't cut often. When somebody swings at you, they leave themselves open, and halfway through the swing they can't take it back. That's when you cut, once, as hard as you can. The difficult part is waiting for it. Most people lose their nerve and swing too soon. Lift the blade, and let me see how long you can hold it."
 
-You lifted it. You meant to count to three. Somewhere around two you lost the numbers, and then you lost the laughing by the wall, and the hammering, and the creek, one after the other, like shutters going down along a street. What was left was an edge, and the place where the edge was going to go. You could have stood there all day.
+You lifted it. For a little while it was easy. Then your shoulders started to burn, and your nose started to itch, and you couldn't scratch it. A bamboo leaf came drifting by, and you swung at it with everything you had. The leaf went on drifting by.
 
-*I did, once*, you thought, as clear as a voice in the room, and it scared you so badly that you swung.
-
-A bamboo leaf had been drifting past. It landed in two places.
-
-Mistress Shen didn't look at the leaf. "It's the quiet that frightens them, the first time," she said. "Every one of them." She was looking at you. "It didn't frighten you."
+"Too soon," said Mistress Shen. "It always is, the first time. You wanted to be done with it. The day you stop wanting that, you'll hit the leaf."
 
 ### Elder Shi · the fist
 
@@ -164,9 +152,9 @@ Elder Shi set his noodles down with real regret. Then he reached for a canvas sa
 
 "At Mountain Gate we fight with our hands and feet, and this is what we wear to do it," he said. "Stonecutters came up with these, so they wouldn't smash their fingers. Turned out they're pretty good in a fight. Those there will stop a sword, and those there will open a door. Strap 'em on and stand up straight. Now, don't go swinging yet. A punch doesn't come out of your arm, it comes up out of the ground, so get your feet planted first."
 
-You strapped them on. All together it must have been fifteen pounds of iron, and the strange thing was that it didn't feel heavy. It felt as if your arms and legs had been too light up to now, and somebody had finally put that right. Then a warmth came up through the soles of your feet, slowly, like stepping into a bath, and you got the idea that the whole valley had put its shoulder under you. A little kid who was chasing another little kid ran smack into your leg, bounced off, sat down, and stared up at you with his mouth open. You hadn't so much as swayed.
+You strapped them on. All together it must have been fifteen pounds of iron. You took a step, and it sounded like a peddler falling down the stairs, and after three of them you were sweating. A little kid who was chasing another little kid ran smack into your leg, and you both sat down.
 
-Nobody by the wall was laughing now. Elder Shi rubbed his bald head. "It took me forty years to stand like that," he said. He looked left, and he looked right, and he bent down close. He smelled of garlic. "Do me a favor, kid. Don't tell anybody how long it took you."
+"Everybody falls down the first day!" said Elder Shi, and hauled you back up with one hand. "I fell down for a month! Bend your knees, get your weight over your heels, and think about something heavy. I think about steamed buns. A whole *basket* of 'em!"
 
 ### Shu warms you up
 
@@ -176,17 +164,15 @@ The elder told you to warm up with somebody before the real bouts started, and S
 
 "Three years," said Shu, and made the staff hum. "Every morning, before the rooster. You've been holding that thing about as long as it takes to boil an egg. So I'll go easy on you, okay?"
 
-He did not go easy on you. The staff came down at your head with a big whoop of air, and yesterday you'd have covered up and yelled. But his shoulder moved first. Then his foot. It was like getting a letter in the mail telling you exactly where you were going to be hit, and when. There was all the time in the world. You took one step, and you were standing next to him.
+He did not go easy on you. The staff came down at your head with a big whoop of air, and you covered up and yelled, and got a good one on the shoulder for your trouble. But you'd been eating your breakfast on the mill steps for three years, and for three years Shu had been out there swinging that staff, and there wasn't much else to look at. His shoulder always went first. Then his foot. So the next time you watched his shoulder.
 
 [Learn to dash at the right moment and to strike back, then win]
 
 Shu lay on his back in the sand and looked at the clouds.
 
-You waited for your hands to start shaking. They're supposed to, after your first real fight. Everybody says so. You held them out and had a look at them. They were steady. They were better than steady, they were *bored*. And it came to you, standing there in the sun with somebody else's weapon, that you hadn't felt clumsy, or slow, or in the way, since the second you picked it up. You'd swept that yard your whole life, and you had never once felt as much at home as this.
+Your hands were shaking. Everybody says they do, after your first real fight, and everybody's right. You stuck them under your arms until they quit. But you'd won.
 
-It made you happy. It also scared you a little, because you couldn't think where it had come from.
-
-"*Ow*," said Shu. "You told me you never touched one of those." And then, before you could answer: "No, I know you didn't. I'm with you every day. I'd know." He dug around in his shirt and came up with a little tin. "Salve. From your aunt. She said you'd forget it. Hey, remember when we fell down the well? Behind the mill? And she had to fish us out with the laundry pole?"
+"*Ow*," said Shu. "I said I'd go easy on you. I didn't say you should go hard on *me*." He dug around in his shirt and came up with a little tin. "Salve. From your aunt. She said you'd forget it. Hey, remember when we fell down the well? Behind the mill? And she had to fish us out with the laundry pole?"
 
 > ▸ **"Behind it? The well's in front."**
 > "In front?" Shu laughed, and then the laugh sort of ran down. "No, because there was that wall. And the nettles. I couldn't sit for three days." He wasn't looking at you any more. He wasn't looking at anything. "I mean, you live there. You've got to be right. So how come I can still *feel* the nettles?"
@@ -200,45 +186,36 @@ It made you happy. It also scared you a little, because you couldn't think where
 
 After that came the real thing: five bouts, each with the weapon of a different master and against that master's own pupil, no inner arts allowed, and a wooden tally for each one you won. Most people who came to the Trial won one, and were proud of it till the day they died. Before it started you went and borrowed a second weapon from a second master, to get used to changing from one to the other.
 
-It should have got in the way of the first one. Ask anybody who's tried it: your hands have to half forget the one thing to make room for the other. Yours didn't. One was long and one was short, one was quick and one was slow, and it was like hearing the same sentence twice, in two different accents, in a language you'd been speaking since before you could talk.
+It got in the way of the first one, just as anybody could have told you it would. Your hands had one weapon in them, and your feet were still walking around with the other. It was like patting your head and rubbing your belly. Somewhere around the tenth try it got a little easier.
 
 [Win five bouts, each with only one master's weapon, until you have used all five. Each win has a passage of its own]
 
-**Green Eaves.** The pupil bowed and told you that he'd started at six and was nineteen now. He was good. It was like standing under a gutter in a storm, steel everywhere, and all of it ringing. So you shut your eyes. (You'd wonder about that afterward. Who *does* that?) You listened to it rain, and in the middle of the rain there was a hole, exactly one beat long, and you put the sword through it. When you looked again the point was three inches from his throat, and he'd gone the color of milk.
+**Green Eaves.** The pupil bowed and told you that he'd started at six and was nineteen now. He was good, and for a while all you did was back up. Then you noticed that he never stopped, not once, and that he'd gone red in the face. So you kept your sword up and waited for him to take a breath. When he did, you stuck out your arm. The point wound up three inches from his throat, and it was hard to say which of you was more surprised.
 
-Master Wenren took a long time to say anything. "To stop looking, and find the gap by ear," he said finally. "That's the last thing we teach. My pupils need ten years to get there. You did it on your first day."
+"That's the trouble with being quick," said Master Wenren. "Sooner or later you have to breathe, and you saw when. Your elbow is a disgrace. But you kept your eyes open, and I can't teach people that. I've tried."
 
-**Lampless Lane.** The pupil dropped something that hissed, and then there was a lot of smoke and no pupil. "*Behind you!*" yelled Shu, who couldn't see any better than anybody else. You didn't turn around. You walked three steps to the left and half a step back, and stopped, the way you'd stop at your own chair at your own table. A moment later somebody backed out of the smoke and right up against the point of your dagger, and said, "Oh."
+**Lampless Lane.** "*Behind you!*" yelled Shu, who couldn't see any better than anybody else. The pupil had dropped his smoke for the third time. The first two times you'd run straight in after him, and each time you'd gotten a knock on the head for it. So this time you stayed where you were and listened. Sand crunches when somebody walks on it. It crunched on your left, and you jumped that way, and got him by the collar, and held the dagger where he could see it.
 
-"He always backs into that corner after he drops the smoke," said Aunt Jiu. "I taught him to. Nobody outside my school is supposed to know it." She tossed you the tally, and she wasn't smiling at all. "So how did you?" You couldn't tell her. It had simply seemed like the place to stand.
+"Three years I've been telling that boy to pick up his feet," said Aunt Jiu, and tossed you the tally. "He got you twice, and you didn't let him get you three times. That's how I learned it, too."
 
-**The Northern Camp.** About halfway through, your arms quit asking you for directions. Step, turn, thrust. Step, turn, thrust. It was beautiful, and there was something the matter with it. You kept leaving a gap on your left, a yard wide, and you kept being careful not to hit whoever was in it.
+**The Northern Camp.** It wasn't pretty. The recruit knocked you flat twice, and once you did it for him, by tripping over your own spear. But every time he came at you he yelled first, and he came in a straight line. So the next time you just stuck the butt in the sand and pointed the other end at him. He couldn't get around it, and he couldn't stop, and he dropped his spear and sat down.
 
-There was nobody in it.
+"There you go!" Captain Huo hollered. "It's long, and he can't get past it! On your feet, recruit, we're doing that one again tonight! No, not *you!* You can sit down!" He slapped the tally into your hand so hard that you could still see the mark an hour later.
 
-"*Stop!*" Captain Huo's face had gone gray. "That's a form for two," he said. "Who are you saving the place for?"
+**Cold Isle.** The first time, you swung too soon, and missed, and got the flat of a sabre across your back. The second time you did exactly the same thing. After that you were so mad that you forgot to be nervous. You kept your eyes on that blade, and you waited until it was halfway down, and then you swung. The other sabre went spinning away across the sand.
 
-You didn't know. You opened your mouth to tell him so, but he'd already shoved the tally into your hand and was walking away across the sand, fast. He stood at the far end with his back to everybody for quite some time.
+"Twice too soon, and once in time," said Mistress Shen. "Once is enough. Remember what that one felt like. Most people go home and remember the other two." She put the tally in your palm and closed your fingers over it.
 
-**Cold Isle.** The pupil cut at you four times, and you let all four go by without lifting your blade. The crowd thought you'd frozen. You hadn't. You simply knew the fifth one would come in late. Some old men have a knee that tells them when it's going to snow. This was like that, only it was all of you, and you were a long way from old.
+**Mountain Gate.** The pupil ate for three. He came at you head down, like a hay wagon that's lost its brake, and the first two times you went over on your back. The third time you bent your knees, and got your weight over your heels, and thought as hard as you could about something heavy. It was your aunt's pickle crock. You slid back about a yard, and then you stopped, and so did the wagon.
 
-The fifth one came in late, and that was when you cut. You only cut once. It knocked the sabre clean out of the pupil's hands.
+"What was it?" Elder Shi wanted to know. "What did you think of? A pickle crock? Ha! That's good, that's heavy! Here's your tally, kid. You fell down for it fair and square!" He also wanted to know what was in the crock, and he wanted to know it in some detail.
 
-Mistress Shen picked it up herself. "You let four go by, and you waited for the fifth," she said. "I've known people who fought for thirty years before they dared to do that. How old are you?" She didn't wait for an answer. She put the tally in your palm, closed your fingers over it, and walked away.
-
-**Mountain Gate.** The pupil ate for three, and he came at you head down, like a hay wagon that's lost its brake. You put out one hand.
-
-The wagon stopped. He sat down in the sand with a puzzled look, like a man who's walked into his own kitchen and found a wall there. You looked at the gauntlet. There wasn't a mark on it.
-
-"Will you look at that!" roared Elder Shi. "Stands like an old man! You know, I only ever met one other—" And he quit. Just like that, with his mouth still open. Then he picked up his noodle bowl and took a good long drink from it. It had been empty for an hour.
 
 ### The last bout
 
-"Five tallies," said the elder. "Five weapons, and this morning you'd never touched a one of them." He turned the tallies over and over in his fingers. "I've been running this Trial for thirty years. We had one like you back in, oh, it must have been… there was that girl, the year of the…" You could see him in there, going from room to room and opening doors. "Now, isn't that funny," he said finally. "I can't come up with a single one."
+"Five tallies, and not one short!" said the elder, and turned them over and over in his fingers. "I've been running this Trial for thirty years, and I could count the ones who won all five on one hand. There was that girl, the year of the…" You could see him in there, going from room to room and opening doors. "Now, isn't that funny," he said finally. "I can't come up with a single one."
 
-You looked up. Everybody knew the five schools couldn't stand each other, and that their masters hardly said good morning when they met. Now all five were standing side by side at the edge of the sand. They weren't talking. They were looking at you.
-
-It gave you the creeps, frankly, and you were glad when Shu came out for the last bout.
+You looked up. Everybody knew the five schools couldn't stand each other, and now you could hear why. The masters had come together at the edge of the sand, and they were arguing. Somebody's pupil had slipped, and somebody's had been up since four. In between they looked you over, the way farmers look over a mule. You were glad that the last bout was Shu.
 
 "I only got two," he said, dragging his staff behind him. "Thing is, I sort of told everybody that I taught you. So now I have to beat you, or I can't show my face around here. Use whatever you want. Loser hauls the benches tonight."
 
@@ -246,7 +223,11 @@ It gave you the creeps, frankly, and you were glad when Shu came out for the las
 
 He wasn't sore about it. He just couldn't work it out.
 
-"I *had* you. I saw the hole, and I went for it, and you were gone before I'd made up my mind. How'd you know where I was going to hit when *I* didn't know?" He squinted up at you. "You looked like you'd seen it a thousand times. You looked kind of sad about it."
+"I *had* you. I saw the hole, and I went for it, and by the time the staff got there you were gone. How'd you know where I was going to hit?"
+
+You told him about the shoulder.
+
+"My shoulder? What do you mean, my shoulder goes first?" He squinted up at you. "You've been watching me for three years, and you never *said* anything?"
 
 Then he bounced to his feet, because he was Shu, and nothing stayed on him for long. "Forget it. We'll split the benches. And you're sitting with me tonight, I don't care what anybody says."
 

@@ -234,9 +234,13 @@ func test_from_the_well_to_a_school() -> void:
 	assert_eq(_step(), 27)
 	await _beat_everybody()
 	assert_eq(_step(), 28)
+	assert_true(game._people.has("shu"), "Shu stands on the stage already")
 	await _beat_everybody()
 	assert_eq(_step(), 29)
 	_run(0.3)
+	_check_the_stage()
+	game.hero.position = Vector3(8.4, 0, 4.4)
+	_run(0.1)
 	game.hero.health = 10.0
 	_run(0.1)
 	assert_gt(game._awake, 0.0, "who would lose remembers")
@@ -308,6 +312,46 @@ func test_who_falls_in_the_prologue_gets_up_there() -> void:
 	assert_eq(game.area(), "yard")
 
 
+## Shu alone is on the stage, looks like Shu, and the bar at the top is Shu's.
+func _check_the_stage() -> void:
+	var great: Array = game.foes.filter(func(foe: Foe) -> bool: return foe.alive() and foe.rank() == "boss")
+	assert_eq(great.size(), 1)
+	var shu: Foe = great[0]
+	assert_true(shu.visible)
+	assert_eq(shu.about["id"], "shu_leads")
+	assert_eq(shu.appearance, Appearance.stranger(World.person("shu")["look"]))
+	assert_almost_eq(shu.position.y, 0.45, 0.02, "on the boards")
+	assert_false(game._people.has("shu"), "nobody stands there twice")
+	for foe: Foe in game.foes:
+		if foe.alive() and foe != shu:
+			assert_gt(foe.position.z, -3.5, "the others stand before the stage")
+	assert_true(game.signs().any(func(one: Dictionary) -> bool: return one["text"] == shu.title()) or game.band_of(shu).since < 1.3, "Shu's name is over Shu's head")
+
+
+func test_the_last_fight_from_a_save() -> void:
+	var hero: HeroRecord = game.record
+	hero.story.ahead.clear()
+	hero.story.flags.append_array(["trial", "dusk", "chorus", "held", "second", "silent", "third"])
+	hero.story.tasks["spring"] = {"step": 29, "count": 0}
+	hero.lent = PackedStringArray(["tingyu", "pozhen"])
+	hero.area = "dusk"
+	game._on_chosen(0, HeroRecord.from_data(JSON.parse_string(JSON.stringify(hero.to_data()))))
+	assert_eq(game.area(), "dusk")
+	_run(1.6)
+	_check_the_stage()
+	var shu: Foe = game.foes.filter(func(foe: Foe) -> bool: return foe.alive() and foe.rank() == "boss")[0]
+	assert_gt(game.hero.position.x, 3.5, "on the same side of the creek")
+	game._woke = true
+	for spot: Vector3 in [Vector3(8.4, 0, 4.4), Vector3(20, 0, 6), Vector3(15, 0, -1), Vector3(12, 0.45, -5)]:
+		game.hero.position = spot
+		for i: int in 240:
+			game.hero.health = game.hero.most_health
+			game._process(STEP)
+			if i % 40 == 0:
+				assert_true(shu.ground.grow(0.05).has_point(Fighter.flat(shu.position)), "Shu keeps the stage")
+		assert_almost_eq(shu.position.y, 0.45, 0.02)
+
+
 ## A chorus as in the square, with somebody who sings first.
 func _chorus() -> Band:
 	var hero: HeroRecord = game.record
@@ -362,3 +406,28 @@ func test_every_lesson_names_a_button_on_every_device() -> void:
 			assert_ne(Journey._what_to_press(what), "", "%s with %s" % [what, device])
 	Settings.on_touch = touch
 	Settings.on_pad = pad
+
+
+## One line for each of the five masters, and the camera on the one it speaks of.
+func test_the_masters_are_shown_as_they_are_told() -> void:
+	await _listen()
+	game.record.story.ahead.clear()
+	game.record.story.flags.append("ready")
+	game.record.story.tasks["spring"] = {"step": 2, "count": 0}
+	game.walk_to("fair")
+	_run(1.6)
+	var names: Dictionary[String, String] = {"m_wenren": "闻人先生", "m_jiu": "无灯巷的九姨", "m_huo": "霍校尉", "m_shen": "沈宫主", "m_shi": "石长老"}
+	var seen: Dictionary[String, bool] = {}
+	for line: Dictionary in World.scene("fair")["lines"]:
+		if line["who"] != "":
+			continue
+		var told: String = Words.say(line["text"])
+		var here: Array = names.keys().filter(func(one: String) -> bool: return told.contains(names[one]))
+		assert_lt(here.size(), 2, told)
+		for one: String in here:
+			seen[one] = true
+			assert_true(line.has("at"), told)
+			assert_lt(Terrain.pair(line["at"]).distance_to(Fighter.flat(game._people[one].position)), 0.6, told)
+	assert_eq(seen.size(), 5)
+	assert_not_null(game._people["m_wenren"]._carried, "the book")
+	assert_not_null(game._people["m_shi"]._carried, "the bowl")

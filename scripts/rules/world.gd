@@ -157,4 +157,4 @@ static func arrival(plan: Dictionary) -> Vector2:
 		if one["to"] == plan.get("from", ""):
 			var at: Vector2 = Terrain.pair(one["at"])
 			return at - at.normalized() * 3.2
-	return Terrain.pair(StyleData.place(about["place"])["start"])
+	return Terrain.pair(about.get("start", StyleData.place(about["place"])["start"]))

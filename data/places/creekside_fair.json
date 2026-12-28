@@ -12,7 +12,8 @@
 		{ "kind": "boat", "at": [0.4, -3], "size": [3.4, 1.1], "turn": 70, "top": 0.36 },
 		{ "kind": "rock", "at": [-3.9, -9], "size": [2.6, 2.2], "round": true, "top": 1.3 },
 		{ "kind": "deck", "at": [15, -6], "size": [9.5, 5], "top": 0.45 },
-		{ "kind": "wall", "at": [15, -9], "size": [9.5, 0.5], "top": 3.1 },
+		{ "kind": "wall", "at": [10.45, -6.9], "size": [0.4, 3.2], "top": 2.6 },
+		{ "kind": "wall", "at": [19.55, -6.9], "size": [0.4, 3.2], "top": 2.6 },
 		{
 			"kind": "house",
 			"at": [7.6, -10.2],
@@ -85,7 +86,7 @@
 		{ "kind": "deck", "at": [17, 2.9], "size": [2.6, 0.5], "top": 0.4 },
 		{ "kind": "deck", "at": [20.8, 1.2], "size": [2.6, 0.5], "top": 0.4 }
 	],
-	"water": [{ "at": [0, 0], "size": [6.2, 40] }],
+	"water": [{ "at": [0, 0], "size": [6.2, 40] }, { "at": [15.5, -14.6], "size": [25, 4.2] }],
 	"props": [
 		{ "kind": "Banner", "at": [9.4, -4.4] },
 		{ "kind": "Banner", "at": [20.6, -4.4] },
@@ -102,8 +103,6 @@
 	"plants": [
 		{ "kind": "Grass", "at": [0, 0], "size": [54, 32], "count": 110 },
 		{ "kind": "Bamboo", "at": [-16, -14.6], "size": [18, 2.4], "count": 10, "clump": true },
-		{ "kind": "Bamboo", "at": [14, -14.4], "size": [24, 2.6], "count": 13, "clump": true },
-		{ "kind": "Bamboo", "at": [-26.4, -4], "size": [1.4, 14], "count": 5, "clump": true },
-		{ "kind": "Rock", "at": [14, -12.6], "size": [22, 1.6], "count": 5 }
+		{ "kind": "Bamboo", "at": [-26.4, -4], "size": [1.4, 14], "count": 5, "clump": true }
 	]
 }

@@ -27,9 +27,8 @@ const BLEED_TIME: float = 3.0
 const SWAP_TIME: float = 1.6
 const SWAP_BONUS: float = 1.3
 const CLIMB_SPEED: float = 4.6
-const WATER_QI: float = 13.0  ## every second
 const WALL_QI: float = 18.0
-const SINKS_AFTER: float = 0.55  ## seconds without running on the water
+const SINKS_AFTER: float = 0.45  ## seconds on the water after a leap that fell short; only another leap helps
 const HEIGHT_REACH: float = 1.7  ## a blow touches nobody further above or below
 const FASTEST: float = 1.4  ## nothing makes a hero strike faster than this
 const TOUCH: float = 1.05  ## a dash stops this far from the target it aims at
@@ -41,7 +40,7 @@ var leap: Leap  ## the running leap or fall, or null
 var leap_goal: Vector3 = Vector3.INF  ## where the next leap goes
 var climbs: bool = false  ## runs up the wall in its way
 var climbing: bool = false
-var swims: bool = false  ## runs over water, and may fall off a roof
+var swims: bool = false  ## a hero: a leap may touch water, and an edge may be stepped over
 var slot: int = 0
 var bare: bool = false  ## nothing in the hands: walks, leaps and dashes, but cannot strike
 var state: Kind = Kind.FREE
@@ -751,7 +750,7 @@ func _rest() -> void:
 	play(stance(), 0.15)
 
 
-## Puts it on the ground it has come to: over steps and roofs, around walls, off an edge, across water.
+## Puts it on the ground it has come to: over steps and roofs, around walls, off an edge, along water.
 func _settle(delta: float) -> void:
 	if leap != null:
 		position = leap.advance(delta)
@@ -761,8 +760,8 @@ func _settle(delta: float) -> void:
 	if not mine or climbing:
 		return
 	var free: bool = swims and state in [Kind.FREE, Kind.DODGE]
-	var wet: bool = land.wet(flat(position), position.y)
-	var p: Vector2 = land.push_out(flat(position), position.y, RADIUS * 0.8, not free and not (swims and _sinking > 0.0))
+	var p: Vector2 = land.ashore(flat(_stood), land.push_out(flat(position), position.y, RADIUS * 0.8, false), position.y)
+	var wet: bool = land.over_water(p, position.y)
 	var floor_height: float = land.surface(p, position.y)
 	if floor_height < position.y - Terrain.STEP:
 		if floor_height > Terrain.NOTHING and free:
@@ -777,12 +776,19 @@ func _settle(delta: float) -> void:
 	position = Vector3(p.x, move_toward(position.y, floor_height, delta * 9.0), p.y)
 	if swims:
 		_tread(delta, wet)
+	elif not wet:
+		_firm = position
+	else:  # thrown or pulled there
+		position = land.footing(p, position.y) if _firm == Vector3.ZERO else _firm
 
 
 func _drop(speed: Vector3) -> Leap:
 	var down: Leap = Leap.fall(position, maxf(land.surface(flat(position), position.y), 0.0), speed.limit_length(SPEED))
 	var p: Vector2 = land.push_out(flat(down.to), 0.0 if down.to.y < 0.5 else down.to.y, RADIUS, false)
 	var height: float = land.surface(p, position.y)
+	if land.over_water(p, position.y):  # an edge above water lets nobody in either
+		p = flat(position)
+		height = land.surface(p, position.y)
 	down.to = Vector3(p.x, height, p.y) if height > Terrain.NOTHING else Vector3(position.x, maxf(land.surface(flat(position), position.y), 0.0), position.z)
 	return down
 
@@ -801,7 +807,8 @@ func _touch_down() -> void:
 		go_back()
 
 
-## Water carries whoever runs and has breath left. Then it is back to the last dry place, without harm.
+## Water is a border for whoever is on foot. A leap that ends in it touches it for a moment, in which the next leap can begin.
+## Otherwise it is back to the last dry place, without harm.
 func _tread(delta: float, wet: bool) -> void:
 	if not wet:
 		_sinking = 0.0
@@ -811,10 +818,7 @@ func _tread(delta: float, wet: bool) -> void:
 			_firm = position
 		return
 	_dry = 0.0
-	var runs: bool = state == Kind.FREE and wish.length() > 0.3 and (qi > 0.0 or endless_qi)
-	if not endless_qi:
-		qi = maxf(qi - WATER_QI * build.factor("leapCost") * delta, 0.0)
-	_sinking = 0.01 if runs else _sinking + delta
+	_sinking += delta
 	if _sinking > SINKS_AFTER:
 		go_back()
 

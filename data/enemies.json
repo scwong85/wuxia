@@ -1154,6 +1154,7 @@
 		"xp": 60,
 		"looks": [21],
 		"yields": true,
+		"pale": 0.16,
 		"leads": true,
 		"gentle": 0.1,
 		"resist": 0.4,

@@ -19,7 +19,8 @@ The browser version can be installed: press **Install** on the title screen (on 
 | Ultimate 绝 | Q or L | LT + RT |
 | Dash 闪; perfect just before a blow lands | Space | B |
 | Swap weapon 换 | Tab | RB |
-| 轻功: hold, aim, let go. Against a wall: run up it | Shift | A |
+| 轻功: hold, aim, let go. Against a wall: run up it | Shift | A, when nobody and nothing to pick up is near |
+| Next to somebody or something: speak, pick up, read, enter | C | A |
 | The hero's book: journeys, attributes, arts, equipment, schools, save (in the training ground Start opens the menu) | C | Start |
 | Tuning panel (training ground) | T | – |
 | Play together | P | – |
