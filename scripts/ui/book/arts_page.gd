@@ -2,7 +2,7 @@ class_name ArtsPage
 extends RefCounted
 ## The page of the book with the arts: three large cards for what is in use, the choice of another, and the 经脉图 of each.
 
-const ROLES: PackedStringArray = ["First hand", "Second hand", "内功"]
+const ROLES: PackedStringArray = ["Set 1", "Set 2", "内功"]
 
 var _book: Ledger
 var _chart: String = ""  ## the art whose 经脉图 is open
@@ -119,10 +119,10 @@ static func _why_empty(hero: HeroRecord, place: int) -> String:
 	if fitting.any(func(id: String) -> bool: return id != hero.hand(1 - place)):
 		return "You know a style that could go here."
 	if weapon.is_empty():
-		return "Equip a weapon here first. An empty hand can only use fists and feet, or a second style for the weapon in the other hand."
+		return "Equip a weapon here first. An empty set can only use fists and feet, or a second style for the weapon of the other set."
 	if fitting.is_empty():
 		return Words.say("No suitable style: you have equipped %s, but have not learned any style for this kind of weapon. Learn one, or equip another weapon.") % Loot.name_of(weapon)
-	return Words.say("The only style you know for %s is in your other hand. Learn another one, or equip another weapon.") % Loot.name_of(weapon)
+	return Words.say("The only style you know for %s is in your other set. Learn another one, or equip another weapon.") % Loot.name_of(weapon)
 
 
 func _change_button(foot: Node, hero: HeroRecord, place: int, others: Array, text: String) -> void:
@@ -219,7 +219,7 @@ func _change_page(hero: HeroRecord) -> void:
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))
 		if hero.calls(id):
 			PaperTheme.stand_out(chart)
-		Screen.main_button(line, "Use" if not hero.hands.has(id) else "Change hands", _take.bind(hero, id), _book.game.may_change())
+		Screen.main_button(line, "Use" if not hero.hands.has(id) else "Swap sets", _take.bind(hero, id), _book.game.may_change())
 		Screen.words(card, (StyleData.inner(id) if _place == 2 else StyleData.load_style(id))["about"], 18, 0.85)
 		if _place != 2:
 			_about_sign(card, hero, id)

@@ -827,7 +827,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 
 **Two weapons, and each decides its style** (version 0.23.0, asked for by the user):
 
-- The equipped page has two places for weapons, one for each hand. Every weapon is of one of the six kinds, and a hand can only use styles of the kind it holds. **One weapon is enough for two styles of its kind** (version 0.23.1): a hand without its own weapon shares that of the other hand, with all its numbers and stones. An empty hand can also use 拳脚.
+- The equipped page has two places for weapons, one for each set (第一套, 第二套: weapon and style together, 换 changes between them). Every weapon is of one of the six kinds, and a set can only use styles of the kind it holds. **One weapon is enough for two styles of its kind** (version 0.23.1): a set without its own weapon shares that of the other, with all its numbers and stones. An empty set can also use 拳脚.
 - A weapon without a learned style can be worn. The style page then says that no suitable style is known for it, and the hand is left out of the fight. If neither hand has a style, the hero cannot attack.
 - A change of weapon puts the best known style of that kind into the hand. Changing hands moves weapon and style together. When a shared weapon is replaced by another kind, the other hand takes it over.
 - Numbers, traits and stones of a weapon count only while its own hand is in use, so a second weapon does not double them.

@@ -167,7 +167,7 @@ func _hero(hero: HeroRecord) -> void:
 	var hands: PackedStringArray = PackedStringArray() if hero.unarmed() else hero.hands if hero.lent.is_empty() else hero.lent
 	for place: int in 3:
 		var id: String = hero.inner if place == 2 else hands[place] if place < hands.size() else ""
-		_fights_with(fights, hero, ["First hand", "Second hand", "内功"][place], id)
+		_fights_with(fights, hero, ["Set 1", "Set 2", "内功"][place], id)
 	var level: VBoxContainer = slip(side)
 	var line: HBoxContainer = row(level)
 	words(line, Words.say("Level %d") % hero.level(), 20)

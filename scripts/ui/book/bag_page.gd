@@ -33,7 +33,7 @@ static func kind_of(place: String) -> String:
 
 ## Weapons are named by the hand that holds them.
 static func place_name(place: String) -> String:
-	return ["Weapon 1", "Weapon 2"][Loot.HANDS.find(place)] if place in Loot.HANDS else kind_name(place)
+	return ["Weapon, set 1", "Weapon, set 2"][Loot.HANDS.find(place)] if place in Loot.HANDS else kind_name(place)
 
 
 ## Opens with the things for one place of the body.
@@ -136,7 +136,7 @@ func _tile(grid: Node, hero: HeroRecord, item: Dictionary) -> void:
 	Screen.words(top, StyleData.gear()["slots"][slot]["name"], 15, 0.75)
 	for place: String in Loot.PLACES:
 		if is_same(hero.worn.get(place, {}), item):
-			Screen.plain(top, {"weapon": "First hand", "weapon2": "Second hand"}.get(place, "Worn"), 15, 1.0, PaperTheme.GOOD)
+			Screen.plain(top, {"weapon": "Set 1", "weapon2": "Set 2"}.get(place, "Worn"), 15, 1.0, PaperTheme.GOOD)
 	Screen.plain(box, Loot.name_of(item), 21 if Words.language == "zh" or slot != "weapon" else 16)
 	Screen.plain(box, grade_name(item), 15, 1.0, Screen.grade_ink(item))
 	var one: Button = Screen.of(box)

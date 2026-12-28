@@ -1242,7 +1242,7 @@ Found on a journey, gone at its end. Each works with every style unless it says 
 | 鞋履 Shoes | 草履 Straw Sandals (`straw`): cost of 轻功 −8%; 云靴 Cloud Boots (`cloud`): attack speed +3%; 铁底靴 Iron Soles (`iron_sole`): own posture +8% |
 | 佩饰 Pendant | 清玉 Clear Jade (`clear_jade`): waits of 强 and 绝 −6%; 虎牙 Tiger Tooth (`tiger`): knockback +10%, damage +3%; 佛珠 Prayer Beads (`bead`): perfect dash window +12 ms; 暖玉 Warm Jade (`warm_jade`): 内息 +2 |
 
-Grades: 凡品 Plain (0 traits), 良品 Good (1 trait), 珍品 Fine (2 traits), 绝品 Peerless (3 traits). Each grade adds 35% and each difficulty above the first adds 15% to the first number of a piece. A hero wears two weapons, one for each hand. A weapon is of one of the six kinds and only suits styles of that kind; its numbers, traits and stones count while that hand is in use. One weapon is enough for two styles of its kind. Otherwise an empty hand can only use 拳脚.
+Grades: 凡品 Plain (0 traits), 良品 Good (1 trait), 珍品 Fine (2 traits), 绝品 Peerless (3 traits). Each grade adds 35% and each difficulty above the first adds 15% to the first number of a piece. A hero has two sets (第一套, 第二套), each a weapon with a style, and 换 changes between them. A weapon is of one of the six kinds and only suits styles of that kind; its numbers, traits and stones count while that set is in use. One weapon is enough for two styles of its kind. Otherwise an empty set can only use 拳脚.
 
 | Trait | Range | Trait | Range |
 | --- | --- | --- | --- |
