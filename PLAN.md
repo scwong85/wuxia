@@ -424,6 +424,22 @@ A frame longer than 0.1 s no longer slows the fight: it passes in several steps,
 
 Wishes for the interface are collected in [docs/interface-revamp.md](docs/interface-revamp.md). It is built: five clear tabs, the bag with categories and sorting, a full size hero in the clothes they wear, hero creation, and one language at a time (Mandarin, or English by choice). Every text a player sees has both languages in `data/words.json`; the two never appear together. Playing alone, the fight waits while the settings are open; with friends in the room it goes on. The afterimage of 流岚诀 is a figure of mist beside the hero that repeats the stroke (`scripts/view/afterimage.gd`).
 
+### Milestone 12: the script
+
+The user's verdict on the first prologue (December 2026): the lessons are clear and there is not too much talking, but the storytelling is weak. Sentences are short and do not hang together, and the Mandarin reads like a machine translation.
+
+- **Two scripts, not one and its translation.** The Chinese is written in Chinese, the way 金庸 tells a story; the English in English, the way Stephen King does. Events and choices are the same, sentences are not.
+- **Read first, build later.** Each chapter begins as a text to read in `docs/script`, and goes into the game once the user has approved it.
+- **First: the prologue,** [Chinese](docs/script/prologue.zh.md) and [English](docs/script/prologue.en.md), waiting for the user's answer. Afterwards the opening film, then all other talk in the world.
+
+What the new prologue script changes in the game, when it is built:
+
+- No fighting with the broom at the mill. The hero is empty-handed until the first weapon is borrowed at the Spring Trial; the lessons and the bout with 阿树 follow there.
+- Two borrowed weapons can be carried at once, so changing between them is learned without the broom.
+- Each master's weapon has its own passage on how familiar it feels, and each bout won has one too.
+- The errand up the creek comes after the trial, with borrowed weapons in hand.
+- The first playthrough took less than 10 minutes, not the planned half hour. Measure again once this is built.
+
 ## Design reference
 
 The sections below define the content and rules that the milestones build.

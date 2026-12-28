@@ -279,7 +279,7 @@ static func from_data(raw: Variant) -> Story:
 	made.seen = _list(raw.get("seen"), World.has_area)
 	made.done = _list(raw.get("done"), func(id: String) -> bool: return not World.task(id).is_empty())
 	made.ahead = _list(raw.get("ahead"), func(one: String) -> bool:
-		return one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
+		return one.begins_with("film:") and StyleData.films().has(one.get_slice(":", 1)) or one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
 	for one: String in LEANS:
 		if raw.get("leans") is Dictionary and raw["leans"].has(one):
 			made.leans[one] = clampi(int(Loot._number(raw["leans"][one])), 0, 999)

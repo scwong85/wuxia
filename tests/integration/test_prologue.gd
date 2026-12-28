@@ -219,6 +219,8 @@ func test_from_the_broom_to_a_school() -> void:
 
 
 func test_a_scene_that_was_not_seen_comes_again() -> void:
+	var fresh: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(HeroRecord.begin("Fresh", 0, "").to_data())))
+	assert_eq(Array(fresh.story.ahead), ["film:opening", "scene:wake"])
 	var again: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(game.record.to_data())))
 	assert_eq(Array(again.story.ahead), ["scene:wake"])
 	assert_eq(again.area, "yard")
