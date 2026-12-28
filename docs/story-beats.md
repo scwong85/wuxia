@@ -25,8 +25,8 @@
 **What this order does**
 
 - The first region gives one style for the sword, one for bare hands and two from afar. So whatever the school, a second weapon of another kind is there by level 5 or so.
-- **The measured strength changed the order.** 行草剑法 with 问脉手 and 养息诀 (静写) is the strongest of all builds in the simulation. It stood in the first region at first, so a beginner would have had the best build by level 8. Now its sword is found in the third region, and 孤灯剑法, which waits and is easy to understand, took its place.
-- The other two builds at the top, 渡血 and 同归, both need a sabre style from the North.
+- **The measured strength changed the order.** 行草剑法 with 问脉手 and 养息诀 (静写) was the strongest of all builds when the order was made, and is still the best against crowds and among the first four in all (see [builds.md](builds.md)). It stood in the first region at first, so a beginner would have had the best build by level 8. Now its sword is found in the third region, and 孤灯剑法, which waits and is easy to understand, took its place.
+- Two of the three fastest builds against the boss, 流火 and 同归, need a sabre style from the North. The third, 连环, can be complete in the second region. It is hard to play, and it asks for two short weapons, so it stays there as a reward for whoever looks for it.
 - Arts that forgive come first (养息诀, 问脉手), arts that ask for a plan in the middle (退潮刀法, 牵丝针, 落子手), arts that punish a mistake last (孤注刀法, 离手剑).
 - Nothing new comes at the very end. There the player should be good at something, not a beginner again.
 

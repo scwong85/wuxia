@@ -2,7 +2,7 @@
 
 For planning new styles. Part 1 to 4 list everything that takes part in a fight today. Part 5 says what a new style can do with data alone. Part 6 lists gaps and ideas.
 
-The tables are made from the files in `data/` by a script, as they stood in version 0.17.2. When a number here and a number in `data/` differ, `data/` is right. Stones in weapons, medicine and meals are in `data/craft.json` and in part 4. Chinese names come first, English names after them, and ids in `code`.
+The tables are made from the files in `data/` by a script, part 2 in version 0.19.0, the others in version 0.17.2. When a number here and a number in `data/` differ, `data/` is right. Stones in weapons, medicine and meals are in `data/craft.json` and in part 4. Chinese names come first, English names after them, and ids in `code`.
 
 **Contents:** [1 How combat works](#1-how-combat-works) · [2 Styles](#2-styles) · [3 内功](#3-内功-inner-arts) · [4 Everything else in a fight](#4-everything-else-in-a-fight) · [5 Design toolbox](#5-design-toolbox) · [6 Gaps and ideas](#6-gaps-and-ideas)
 
@@ -1296,6 +1296,8 @@ A blow reaches 1.7 m up or down, so somebody on a roof is out of reach. Missiles
 
 ### Enemies
 
+This table shows the enemies of version 0.18. The fifteen newer ones, animals included, are in [enemies-design.md](enemies-design.md).
+
 | # | Enemy | Id | Rank | Health | Posture | Ward | Resist | Speed | Leaps after you | Fights with (style file) | 外功 / 内劲 | Where |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 刀手 Bladesman | `cutter` | ordinary | 52 | 45 | none | – | 3.2 m/s | yes | 刀 Sabre (`foe_sabre`) | 90 / 10 | 幽篁谷, 幽篁谷口, 竹海 |
@@ -1529,7 +1531,7 @@ The whole file, without `ways`, passes the data check of the game, and all its m
 4. Add it to `pages` of a dungeon in `data/dungeons.json`, so its pages can be found.
 5. Add the texts to `data/words.json`: English for the names of moves, Chinese for the English sentences.
 6. New Chinese characters must go into the game font: `tools/make_font.py`.
-7. Run `tools/test.sh`. One test counts all 变招 (78 today) and must be told the new number.
+7. Run `tools/test.sh`. One test counts all 变招 (180 today) and must be told the new number.
 8. Measure with `tools/balance.gd` and `tools/heroes.py styles`, then set `might`.
 
 ### Limits
@@ -1547,7 +1549,7 @@ The whole file, without `ways`, passes the data check of the game, and all its m
 
 **The tests** also ask that: the first hit of 攻 lands within 0.1 s (0.13 s for a sabre); no move does more than 3 times or less than 0.3 times the usual rate for its button; a 变招 changes the measured damage by ×0.84 to ×1.75; and no two 变招 have the same name.
 
-**In play:** friends in a party are told about at most 20 styles of a hero. There are 13 today.
+**In play:** friends in a party are told about at most 40 styles of a hero. There are 30 today.
 
 ### What needs code
 
@@ -1561,8 +1563,7 @@ The whole file, without `ways`, passes the data check of the game, and all its m
 | A new rule for a 内功 | A small script in `scripts/neigong/` and one line in `InnerArt.RULES` | small |
 | New rewards for a perfect dash, or a seventh family | Rewards are written in `hit_resolver.gd` and `fighter.gd`; a family needs sounds too | middle |
 | Holding a button to charge | 强 and 绝 react to a press only | middle |
-| Two stances, or points that a chain saves up | A style has no memory of its own | middle |
-| A weapon in the left hand, such as twin sabres | Only the right hand holds something | middle, and animations |
+| A new signature | A small class in `scripts/signatures/` and one line in its `make`; texts, deed and numbers go under `sign` and `accord` of the style | small |
 | New creatures for `spirits` | A model of its own in `spirits.glb`; the code already takes the name | model only |
 | Poison from a move, blindness, fear, silence | Poison exists, but only 沉疴诀 lays it | small for poison, middle for the others |
 | Helpers that stay and fight, such as puppets | Creatures of ink fly once and vanish | large |
@@ -1599,64 +1600,9 @@ Weapon models: Sword, Sabre, Dao, Spear, Staff, Dagger, Fan, Knife, Needle, Bow,
 
 ## 6. Gaps and ideas
 
-### Who has what
+The gaps that stood here in version 0.17 (missiles for the sword, waiting with a long weapon, a weapon in the left hand, things that stay on the ground and so on) are closed by the seventeen newer styles; see [styles-design.md](styles-design.md). What is thin today:
 
-| Effect | In the moves of | Through a 变招 of |
-| --- | --- | --- |
-| Pull | 裁云剑法, 扫叶棍法, 牵丝针 | 层云 (裁云剑法), 云海 (裁云剑法), 风卷 (朔风刀法), 落叶 (扫叶棍法), 蛛网 (牵丝针) |
-| Wound | 朔风刀法, 藏锋匕法 | 灯会 (孤灯剑法), 见血 (藏锋匕法), 绞丝 (牵丝针) |
-| Hold or lift | 踏浪腿, 破阵枪法, 听松扇法, 牵丝针 | 云手 (裁云剑法), 点睛 (听松扇法), 封脉 (听松扇法) |
-| More against held enemies | 听松扇法, 牵丝针 | – |
-| More in the air | 踏浪腿 | – |
-| Frost | **nobody** | 风雪 (朔风刀法) |
-| Waits and answers | 孤灯剑法, 听松扇法 | – |
-| Gets behind | 藏锋匕法 | – |
-| Missiles | 流萤飞刀, 牵丝针 | – |
-| Creatures of ink | 扫叶棍法 | 群龙 (扫叶棍法) |
-| Ends wounded enemies | – | 一灯 (孤灯剑法), 熄灯 (孤灯剑法), 封喉 (藏锋匕法) |
-| Hurries 强 and 绝 | – | 不息 (朔风刀法), 穿花 (藏锋匕法) |
-
-By weapon family:
-
-| Family | Styles | 内劲 from – to | Has | Lacks |
-| --- | --- | --- | --- | --- |
-| 剑 sword | 3 | 50 – 60% | Quick, wide, and waiting | Missiles, holds in its moves, wounds in its moves |
-| 拳脚 fists | 2 | 20 – 40% | Close and heavy, juggling | Pull, waiting, wounds, 内劲 above 40% |
-| 刀 sabre | 2 | 10% | Slow and heavy, running | 内劲, holds, waiting, pull in its moves |
-| 长兵器 long | 2 | 20% | Rows, sweeps | 内劲, wounds, waiting, getting behind |
-| 短兵器 short | 2 | 20 – 50% | Behind and bleeding, shield and hold | Pull, missiles of its own |
-| 暗器 hidden | 2 | 40 – 70% | Returning knives, threads | Wounds in its moves, anything at close range |
-
-### What nobody covers yet
-
-- **内劲 with a heavy weapon.** Sabres and long weapons are 80 to 90% 外功. A hero who puts points into 内息 has no such weapon, and 力道 heroes are mostly weak against 甲.
-- **Frost as a style.** 寒汀宫 teaches ice, but none of its styles chills or freezes. Only the 内功 does.
-- **Fire as a style.** 北朔营 is the same with its 赤曜诀.
-- **Giving ground.** Several styles have one move that steps back. None is built on it.
-- **From the air.** Leaping into a crowd is part of the game, but no style is made for it.
-- **A bow for heroes.** The model, the arrow, a stance and one animation exist, only enemies use them.
-- **Waiting with a heavy weapon.** Both waiting styles have light weapons that grow with 身法.
-- **Help for friends.** No style heals, shields or strengthens anybody in a party.
-- **Schools of two.** 北朔营 and 镇岳门 have two styles, the others three.
-- **Unused parts.** `hold` by `frost`, the 变招 word `degrees`, and the eight free guard animations.
-
-### Ideas for new styles
-
-**These are ideas, not plans.** The names are newly made up for this list. Search each one before a release. "Data" means it can be played with what exists; own animations would still make it look better.
-
-| # | Style (idea) | How it would play | Building blocks | Needs |
-| --- | --- | --- | --- | --- |
-| 1 | **问脉手 Pulse Seeker** | Bare hands, 80% 内劲. Taps three points, then one palm that counts for all of them | fists, `outer` 0.2; `hold` by `point`; `heldBonus` on the last stage; fist and `fan_point` animations | Data |
-| 2 | **退潮刀 Ebb Sabre** | Steps back with every other cut, drags the enemy after it, then one flood forward | `dash` below 0, `safeMs`, `pull`, a strip as second stage | Data. The example in part 5 is its beginning |
-| 3 | **薄冰刀 Thin Ice Sabre** | Light cuts that freeze, then one blow that breaks the ice. For 寒汀宫 | `hold` by `frost` on a middle blow, `heldBonus` on the last; 变招 with `chill` and `splash` | Data for freezing. Frost that builds up in the moves needs very little code |
-| 4 | **铁闩枪 Barred Gate Spear** | Plants the spear and lets them come. A spear that waits | `answer` on the first stage with `spear_parry`, a strip as reply, `knock`, `around` | Data |
-| 5 | **坠星枪 Falling Star Spear** | Leaps out of 强 and lands on the crowd. For heroes who like 轻功 | `safeMs` in flight, far `dash`, `circle` set ahead, `shock`; `sabre_leap` and `staff_fall` animations | Data. An own attack out of 轻功 needs a little code |
-| 6 | **归雁弓 Homing Goose Bow** | Shoots through a row from far away, hops back, and calls the arrows home | `throw` with `Arrow`, `pierce`, `returns`, a wide fan; `knife_hop` to get away | Data to try it, with `bow_shoot` begun late so that it is quick. Two or three new animations to be good |
-| 7 | **听雪伞 Snow Umbrella** | An iron umbrella: open it as a shield, spin it to throw off snow, close it to thrust | `answer` (missiles too), circle with frost, `heldBonus`; fan animations | New weapon model. Otherwise data |
-| 8 | **垂柳鞭 Willow Whip** | A soft whip. Long strips that wrap round one enemy and pull it into the others | `line`, `pull`, `hold` by `thread`, `again` | New model that bends, and new animations. The rules are data |
-| 9 | **墨鹤笔 Ink Crane Brush** | A scholar's great brush. Paints strokes on the ground, and cranes rise out of them | `spirits` in small numbers, `glyph`, `linger` in 变招, mostly 内劲 | New brush and crane models. Fields left by 强 itself need little code |
-| 10 | **并蒂刀 Twin-Stem Sabres** | Two short sabres. Every cut comes twice, and the pace grows on one enemy | many windows, `same`, `ready`, `bleed` | Code for a weapon in the left hand, and new animations |
-| 11 | **无弦琴 Stringless Zither** | Rings of sound around the hero. Weak alone, strong in a party | wide `circle` and `arc`, `knock`, almost all 内劲 | New model and animations. Helping friends needs code |
-| 12 | **沉钟锤 Sunken Bell Hammer** | A bell on a long shaft. Every blow shakes the ground and rolls on through the crowd | `circle` set ahead, `shock`, `posture`, `splash`, a field after 绝; staff and sabre animations | New weapon model. Otherwise data. For 镇岳门 |
-
-**Where to start (suggestion):** 问脉手 and 铁闩枪. Both are data only, and each fills a real gap: 内劲 that grows with a heavy family, and waiting with a long weapon.
+- **Movements.** Several styles share the same clips. The first five that deserve their own are 扶醉拳, 并蒂刺, 归雁弓, 系舟钩 and 坠星枪法.
+- **Leap attacks.** All styles share 回燕 and 落鹰.
+- **Friends.** Only 立旗枪法 helps somebody else directly. Arts that two heroes finish together are proposed in [research-genre.md](research-genre.md).
+- **Frost, poison and pull** come almost only from 内功. That is on purpose: it keeps the choice of a 内功 important.

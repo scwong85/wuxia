@@ -412,6 +412,14 @@ More martial arts are planned here as well. Tried so far:
 - 双龙出海, twin ink dragons, as another last form for 扫叶棍法. They leave the staff, part, hunt through everybody within 16 m and climb back around the hero. It is the staff's ultimate at the top tier, and one dragon the tier below (`move=saoye.dragons` lets it loose once in the Training ground). The move is `saoye.dragons`; its shape `spirits` names the creature, how many there are and how fast they fly, so another art can let loose another creature built in `art/blender/build_spirits.py`. The 内功 gives the colour.
 - A simpler battle with six buttons: tried in the Training ground, approved, and since version 0.10 the only battle system. See "Six buttons" and "Perfect dash" below. It replaced the parry, the five form buttons and the 真气 cost of forms, which the notes of milestones 1 to 9 above still describe. Saves carry over: practice counts as before, and equipment that made forms cheaper or the parry easier now shortens waits and widens the perfect dash. Teachers sell lessons in place of forms. The strengths are first guesses, checked with a bot against the old system.
 
+### What comes next (proposal, December 2026)
+
+[docs/research-genre.md](docs/research-genre.md) compares the game with others. Fights and builds are its strength; what a fight is *about* is thin. Nine of its ten proposals need no world: goals of a room, traits of strong enemies, a first lesson that is played, rooms that take part, signs and joined arts in co-op, new kinds of 顿悟, vows, a gentler mode, learning from who beats you, own movements for the new styles. Nothing of it is decided.
+
+### Slow phones
+
+A frame longer than 0.1 s no longer slows the fight: it passes in several steps, up to 0.25 s (`Stage.STEP`, `Stage.HITCH`). What is held on the touch screen follows from the fingers alone, and the click that the engine makes of the first finger never counts as a held mouse button.
+
 ### Interface revamp (built, on `test`)
 
 Wishes for the interface are collected in [docs/interface-revamp.md](docs/interface-revamp.md). It is built: five clear tabs, the bag with categories and sorting, a full size hero in the clothes they wear, hero creation, and one language at a time (Mandarin, or English by choice). Every text a player sees has both languages in `data/words.json`; the two never appear together. Playing alone, the fight waits while the settings are open; with friends in the room it goes on. The afterimage of 流岚诀 is a figure of mist beside the hero that repeats the stroke (`scripts/view/afterimage.gd`).
@@ -496,6 +504,7 @@ There is no parry. A blow that lands within 180 ms of the dash does no harm and 
 - **Fodder:** one or two hits, exaggerated reactions, and only a few attack at once.
 - **Elites:** a posture bar and one attack worth learning.
 - **Bosses:** weapon users with readable attacks and a phase change. Breaking posture opens a finisher.
+- **Since 0.19.0, fifteen more:** seven animals with their own skeletons (`art/blender/build_beasts.py`: wolf, boar, python, leopard, tiger, moon bear, heron) and eight people of the road, among them a shield bearer, a drummer who strengthens friends and a healer. [docs/enemies-design.md](docs/enemies-design.md) lists them with fifteen further ideas.
 
 ## Five 内功
 
@@ -854,7 +863,7 @@ Built as a framework, with fourteen samples. A room can offer three 顿悟; one 
 
 ## World
 
-Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md).
+Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md). Three fresher worlds, found by mutation, stand beside it in [docs/research-world.md](docs/research-world.md).
 
 - `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
 - People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
