@@ -10,6 +10,7 @@
 	"stance": "fan_idle",
 	"weapon": { "model": "Fan", "tip": 0.42 },
 	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
+	"paint": { "falls": "needles", "trace": "pine" },
 	"sign": {
 		"rule": "fan",
 		"name": "开合",
@@ -370,7 +371,7 @@
 			],
 			"heavy": true,
 			"hold": { "by": "point", "ms": 700 },
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"tingsong.5b": {
 			"name": "松涛",
@@ -418,7 +419,7 @@
 			"answer": { "ms": [100, 430], "move": "tingsong.gale" },
 			"final": { "damage": 2.4, "posture": 40, "knockback": 4.4, "heavy": true },
 			"hint": "Three waves of wind through the pines, each as wide as the room.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"tingsong.great": {
 			"name": "万壑松风",
@@ -467,7 +468,7 @@
 			"final": { "damage": 2.4, "posture": 40, "knockback": 4.4, "heavy": true },
 			"hint": "Every pine on the mountain answers.",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"tingsong.great2": {
 			"name": "万壑松风",
@@ -517,7 +518,7 @@
 			"hint": "Every pine on the mountain answers.",
 			"glyph": "松",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

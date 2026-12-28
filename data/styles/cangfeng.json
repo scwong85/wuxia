@@ -8,7 +8,8 @@
 	"school": "wudeng",
 	"stance": "dagger_idle",
 	"weapon": { "model": "Dagger", "tip": 0.4 },
-	"brush": { "split": 0.55, "wash": 0, "bump": 0 },
+	"brush": { "split": 0.55, "wash": 0, "bump": 0, "late": 0.1, "edge": "#b3261c" },
+	"paint": { "hit": "cut", "touch": "#b3261c" },
 	"sign": {
 		"rule": "back",
 		"name": "背",
@@ -351,7 +352,7 @@
 			],
 			"heavy": true,
 			"bleed": 1.2,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"cangfeng.5b": {
 			"name": "藏锋",
@@ -416,7 +417,7 @@
 			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
 			"shock": 1.4,
 			"hint": "Vanish, cut from every side, and sheathe the blade before they fall.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"cangfeng.great": {
 			"name": "十面无影",
@@ -482,7 +483,7 @@
 			"shock": 1.4,
 			"hint": "Cut from ten sides by somebody who is not there.",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"cangfeng.great2": {
 			"name": "十面无影",
@@ -556,9 +557,9 @@
 			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
 			"shock": 1.4,
 			"hint": "Cut from ten sides by somebody who is not there.",
-			"glyph": "影",
+			"glyph": "锋",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

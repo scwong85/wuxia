@@ -182,7 +182,7 @@ def assassin(s):
 
 
 def lamp_keeper(s):
-    """守灯人, master of 孤灯剑法."""
+    """守灯人, master of 孤影剑法."""
     c.neckband(s, c.PAPER)
     c.robe(s, c.DARK, 0.20, 1.2, 20, hem=(c.GOLD, 0.0))
     c.robe(s, c.INK, 0.72, 0.95, 18)

@@ -265,7 +265,7 @@ Decided while building:
 - [x] Three fodder types, with attack turns so only a few strike at once
 - [x] Two elites with posture and one parryable special attack
 - [x] Ink warnings for enemy attacks, always drawn on top
-- [x] First boss, a master of 孤灯剑法, with two phases
+- [x] First boss, a master of 孤影剑法, with two phases
 - [x] Enemy numbers and boss posture that scale from one to four players
 - [x] A bot that fights each encounter and records its length
 
@@ -276,7 +276,7 @@ Decided while building:
 - Every place with fighting builds on `scripts/stage.gd`. Enemies are entries in `data/enemies.json`; `scripts/combat/mind.gd` decides what one does and `encounter.gd` lets waves in and hands out attack turns (two at once, one more for each friend).
 - Warnings are painted on the ground in the exact shape of the attack. Amber can be parried; crimson with the seal 危 cannot.
 - Small hits do not stop elites, and nothing but broken posture stops a boss. A finisher ends a phase of the boss, not the whole fight.
-- The master raises his lamp (挑灯): hitting him then is answered. The player will learn the same form in 孤灯剑法.
+- The master raises his lamp (挑灯): hitting him then is answered. The player will learn the same form in 孤影剑法.
 - With four players there are 2.5 times as many small enemies; elites and bosses have 3.1 times the health and 2.35 times the posture.
 - After a defeat the game names the attack that ended it and what helps against it.
 - `tools/trials.sh` lets the bot fight each encounter: 13 to 26 seconds for the small ones and 31 for the boss, attacking without a pause. Expect two or three times that by hand.
@@ -327,7 +327,7 @@ Decided while building:
 - [x] Five schools: 拜师, 贡献, teachers and trial dungeons
 - [x] Rival locks, leaving a school and 偷学 (since 0.19.0 a hero joins one school for good, and rivals only quarrel in the story)
 - [x] Breakthroughs for higher mastery tiers
-- [x] The six remaining styles, one at a time; 孤灯剑法 reuses the first boss’s forms
+- [x] The six remaining styles, one at a time; 孤影剑法 reuses the first boss’s forms
 - [x] Cliff monastery theme and a second boss
 - [x] Balance report for every style with every 内功
 
@@ -517,7 +517,7 @@ There is no parry. A blow that lands within 180 ms of the dash does no harm and 
 | 短兵器 | Slips behind the attacker |
 | 暗器 | Knocks projectiles back; melee attackers are pinned briefly |
 
-孤灯剑法 and 听松扇法 wait for the blow: their strong attack answers it by itself. Crimson attacks can be dashed past and answered, but the attacker does not stumble.
+孤影剑法 and 听松扇法 wait for the blow: their strong attack answers it by itself. Crimson attacks can be dashed past and answered, but the attacker does not stumble.
 
 ### Enemies
 
@@ -598,7 +598,7 @@ The five above belong to an element and add something to every blow. These five 
 
 | Weapon | From the school | Found |
 | --- | --- | --- |
-| 剑 | 听雨剑法, 裁云剑法 | 孤灯剑法, 行草剑法, 离手剑 |
+| 剑 | 听雨剑法, 裁云剑法 | 孤影剑法, 行草剑法, 离手剑 |
 | 刀 | 断江刀法, 薄冰刀法 | 朔风刀法, 退潮刀法, 孤注刀法 |
 | 拳脚 | 撼岳拳, 抱石手 | 踏浪腿, 问脉手, 扶醉拳 |
 | 长兵器 | 破阵枪法, 铁闩枪法 | 扫叶棍法, 坠星枪法, 立旗枪法 |
@@ -797,7 +797,7 @@ Every blow is partly 外功, the weapon, and partly 内劲, the inner force. The
 | 刀 | 90 / 10 | 力道 | |
 | 长兵器 | 80 / 20 | 力道 | |
 | 拳脚 | 60 / 40 | 力道 | 撼岳拳 80 / 20 |
-| 剑 | 50 / 50 | 身法 | 孤灯剑法 40 / 60 |
+| 剑 | 50 / 50 | 身法 | 孤影剑法 40 / 60 |
 | 短兵器 | 80 / 20 | 身法 | 听松扇法 50 / 50 |
 | 暗器 | 60 / 40 | 身法 | 牵丝针 30 / 70 |
 
@@ -824,6 +824,15 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Each piece can favour an attribute, such as +3 身法, up to +10 for one attribute from everything worn. These points count towards milestones and may pass the limit of 40.
 - The present traits stay. A robe is the place for resisting what enemies do.
 - Before wearing, the book shows what changes, in the words of the buttons: 强 +6%, health −20.
+
+**Each style paints with its own hand** (version 0.24.0, packages 1 and 2 of [the effects review](docs/effects-review.md)):
+
+- `paint` in a style's file says what falls (`falls`, one of `InkRain.KINDS`), what stays on the ground (`trace`, one of `InkMarks`), a fixed touch of colour (`touch`: only 孤注刀法, 藏锋匕法 red, 朔风刀法, 薄冰刀法 white) and, for some, `hit`, `quiet` and `cloud`.
+- `brush` may name a `form` (see `RibbonPath.FORMS`), an `edge` colour, `late` or `echo`. A stroke with a `path` is drawn along a way of its own (`BrushPath`: a gate bar, a wave, a petal, the eight strokes of 永) in place of the weapon's.
+- `InkLines` draws straight lines between two places or fighters: ropes, threads, beams, chalk. All pictures come from `art/make_marks.py`.
+- The first blow of a style still starts within 100 ms (sabres 130). A style's own rhythm stretches what comes after the blow, and damage follows, so its strength stays.
+- The web renderer keeps the numbers of small pictures as half floats. `InkPool` counts time from a start that moves along; do not hand it the bare clock of the game.
+- After any change of a style run `tools/guide.py`.
 
 **Two weapons, and each decides its style** (version 0.23.0, asked for by the user):
 

@@ -162,7 +162,7 @@ func test_the_hero_can_learn_to_answer_too() -> void:
 	hero.start("gudeng.1", Vector3(0, 0, -1), 0.0)
 	_run(0.3)
 	assert_eq(HitResolver.settle(foe, hero, StyleData.find_move("foe_brute.split"), Vector3.BACK, true)["result"], "parry")
-	assert_eq(hero.running_move()["name"], "灯焰")
+	assert_eq(hero.running_move()["name"], "惊影")
 	assert_gt(foe.posture.value, 20.0)
 
 

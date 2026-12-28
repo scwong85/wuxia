@@ -431,7 +431,7 @@ def thrown_clips(rig, ready):
 
 
 def lamp_clips(rig, ready):
-    """孤灯剑法: still as a flame without wind, then one answer."""
+    """孤影剑法: still as a flame without wind, then one answer."""
     k = lambda **a: key(rig, ready, **a)
     lamp = ((-0.20, 0.80, -0.45), (0.10, 0.80, 0.55))  # the free hand holds an unseen lamp
     base = dict(hips=(0, -0.03, 0.86), yaw=-30, lean=2, right=((0.30, -0.45, -0.85), (0.15, -0.35, -0.90)), blade=(0.18, -0.65, -0.72), left=lamp,

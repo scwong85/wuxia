@@ -11,7 +11,7 @@ var _wrong: float = 0.0
 
 
 func _init(number: int) -> void:
-	super("Hero", ["tingyu", "hanyue"], "Sword", 200.0, 16)
+	super("Hero", ["tingyu", "hanyue"], "Sword", 200.0)
 	mine = false
 	rises = false
 	faint = 0.45

@@ -10,6 +10,7 @@
 	"outer": 0.8,
 	"stance": "fist_idle",
 	"brush": { "split": 0, "wash": 0, "bump": 0.25 },
+	"paint": { "falls": "rubble", "trace": "crack" },
 	"sign": {
 		"rule": "quake",
 		"name": "震",
@@ -437,7 +438,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"hanyue.5b": {
 			"name": "山河倾",
@@ -468,7 +469,7 @@
 			"hitStopMs": 160,
 			"shock": 4.2,
 			"hint": "Leap and bring the mountain down.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"hanyue.great": {
 			"name": "五岳齐崩",
@@ -501,7 +502,7 @@
 			"hint": "One mountain falls, and four more follow.",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"hanyue.great2": {
 			"name": "五岳齐崩",
@@ -543,7 +544,7 @@
 			"glyph": "山",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

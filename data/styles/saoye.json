@@ -9,6 +9,7 @@
 	"stance": "staff_idle",
 	"weapon": { "model": "Staff", "tip": 1.16 },
 	"brush": { "split": 0.25, "wash": 0.2, "bump": 0.2 },
+	"paint": { "falls": "leaves", "trace": "broom" },
 	"sign": {
 		"rule": "leaves",
 		"name": "落叶",
@@ -341,7 +342,7 @@
 			"hint": "The ink of the staff becomes two dragons that hunt through the whole field.",
 			"heavy": true,
 			"glyph": "龙",
-			"rain": { "tier": 2, "radius": 9, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 2, "radius": 9, "count": 50 }
 		},
 		"saoye.light4": {
 			"name": "回风",
@@ -445,7 +446,7 @@
 			"hitStopMs": 110,
 			"final": { "damage": 2.8, "posture": 56, "knockback": 5, "heavy": true, "pull": 0 },
 			"hint": "All the leaves of the mountain turn around you, and then all of them fall.",
-			"rain": { "tier": 1, "radius": 6, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 6, "count": 50 }
 		},
 		"saoye.dragon": {
 			"name": "游龙出海",
@@ -484,7 +485,7 @@
 			"hitStopMs": 45,
 			"hint": "The ink of the staff becomes a dragon that hunts through the whole field.",
 			"heavy": true,
-			"rain": { "tier": 2, "radius": 9, "count": 40, "kind": "flakes" }
+			"rain": { "tier": 2, "radius": 9, "count": 40 }
 		}
 	},
 	"arts": {

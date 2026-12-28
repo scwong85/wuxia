@@ -8,7 +8,8 @@
 	"school": "",
 	"stance": "dagger_idle",
 	"weapon": { "model": "Thorn", "tip": 0.42, "left": true },
-	"brush": { "split": 0.5, "wash": 0.1, "bump": 0 },
+	"brush": { "split": 0.5, "wash": 0.1, "bump": 0, "form": "petal" },
+	"paint": { "falls": "petals", "trace": "flower", "quiet": true },
 	"sign": {
 		"rule": "beat",
 		"name": "拍",
@@ -31,9 +32,9 @@
 	"moves": {
 		"bingdi.light1": {
 			"name": "并蒂",
-			"clip": "dagger_cross",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "hooks_rake",
+			"clipFromMs": 439,
+			"clipSpeed": 1.48,
 			"lengthMs": 520,
 			"hitWindowsMs": [[55, 110], [170, 228]],
 			"dodgeFromMs": 240,
@@ -45,8 +46,26 @@
 			"knockback": 0.4,
 			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 200 },
 			"strokes": [
-				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
-				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
+				{
+					"ms": [0, 100],
+					"kind": "thrust",
+					"width": 0.5,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 1.6,
+					"turn": 20
+				},
+				{
+					"ms": [100, 215],
+					"kind": "thrust",
+					"width": 0.5,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 1.6,
+					"turn": -20
+				}
 			],
 			"final": { "damage": 1, "posture": 14, "knockback": 1.2, "heavy": true }
 		},
@@ -67,14 +86,25 @@
 			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 150 },
 			"strokes": [
 				{
-					"ms": [62, 97],
+					"ms": [0, 113],
 					"kind": "thrust",
-					"from": "weapon",
 					"width": 0.5,
 					"life": 0.5,
-					"reach": 0.3
+					"from": "weapon",
+					"path": "petal",
+					"size": 1.7,
+					"turn": -34
 				},
-				{ "ms": [162, 205], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.7 }
+				{
+					"ms": [103, 218],
+					"kind": "thrust",
+					"width": 0.5,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 1.7,
+					"turn": 34
+				}
 			]
 		},
 		"bingdi.light3": {
@@ -93,8 +123,26 @@
 			"knockback": 0.4,
 			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 200 },
 			"strokes": [
-				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
-				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
+				{
+					"ms": [0, 100],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 1.8,
+					"turn": 12
+				},
+				{
+					"ms": [100, 215],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 1.8,
+					"turn": -12
+				}
 			],
 			"final": { "damage": 0.8, "posture": 10 }
 		},
@@ -150,7 +198,48 @@
 			"qi": 14,
 			"knockback": 0.5,
 			"dash": { "metres": 0.6, "fromMs": 40, "toMs": 240 },
-			"strokes": [{ "ms": [55, 255], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }],
+			"strokes": [
+				{
+					"ms": [0, 115],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2,
+					"turn": 0
+				},
+				{
+					"ms": [0, 115],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2,
+					"turn": 90
+				},
+				{
+					"ms": [90, 205],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2,
+					"turn": 180
+				},
+				{
+					"ms": [90, 205],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2,
+					"turn": -90
+				}
+			],
 			"safeMs": [0, 220]
 		},
 		"bingdi.3": {
@@ -193,8 +282,26 @@
 			"knockback": 0.3,
 			"dash": { "metres": 1.4, "fromMs": 20, "toMs": 200 },
 			"strokes": [
-				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.65, "life": 0.4 },
-				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.75, "life": 0.5 }
+				{
+					"ms": [0, 100],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2.1,
+					"turn": 26
+				},
+				{
+					"ms": [100, 215],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2.1,
+					"turn": -26
+				}
 			],
 			"bleed": 1.6
 		},
@@ -214,8 +321,26 @@
 			"knockback": 0.3,
 			"dash": { "metres": 1.4, "fromMs": 20, "toMs": 200 },
 			"strokes": [
-				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.65, "life": 0.4 },
-				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.75, "life": 0.5 }
+				{
+					"ms": [0, 100],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2.1,
+					"turn": 26
+				},
+				{
+					"ms": [100, 215],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.6,
+					"from": "weapon",
+					"path": "petal",
+					"size": 2.1,
+					"turn": -26
+				}
 			]
 		},
 		"bingdi.counter": {
@@ -253,7 +378,7 @@
 			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
 			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"bingdi.finisher": {
 			"name": "并谢",
@@ -304,44 +429,84 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 405],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 2.1,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "petal",
+					"size": 3.06,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [333, 463],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.98,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "petal",
+					"size": 3.06,
+					"turn": 45
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [392, 522],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.86,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "petal",
+					"size": 3.06,
+					"turn": 90
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [451, 581],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.74,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "petal",
+					"size": 3.06,
+					"turn": 135
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [510, 640],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.62,
 					"from": "weapon",
-					"width": 1.6,
-					"life": 1.2,
-					"reach": 1.8
+					"path": "petal",
+					"size": 3.06,
+					"turn": 180
+				},
+				{
+					"ms": [568, 698],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 3.06,
+					"turn": 225
+				},
+				{
+					"ms": [627, 757],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.38,
+					"from": "weapon",
+					"path": "petal",
+					"size": 3.06,
+					"turn": 270
+				},
+				{
+					"ms": [686, 816],
+					"kind": "thrust",
+					"width": 1.1,
+					"life": 1.26,
+					"from": "weapon",
+					"path": "petal",
+					"size": 3.06,
+					"turn": 315
 				}
 			],
 			"safeMs": [80, 800],
@@ -366,51 +531,91 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 405],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 2.1,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "petal",
+					"size": 3.83,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [333, 463],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.98,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "petal",
+					"size": 3.83,
+					"turn": 45
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [392, 522],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.86,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "petal",
+					"size": 3.83,
+					"turn": 90
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [451, 581],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.74,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "petal",
+					"size": 3.83,
+					"turn": 135
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [510, 640],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.62,
 					"from": "weapon",
-					"width": 1.84,
-					"life": 1.2,
-					"reach": 2.4
+					"path": "petal",
+					"size": 3.83,
+					"turn": 180
+				},
+				{
+					"ms": [568, 698],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 3.83,
+					"turn": 225
+				},
+				{
+					"ms": [627, 757],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.38,
+					"from": "weapon",
+					"path": "petal",
+					"size": 3.83,
+					"turn": 270
+				},
+				{
+					"ms": [686, 816],
+					"kind": "thrust",
+					"width": 1.23,
+					"life": 1.26,
+					"from": "weapon",
+					"path": "petal",
+					"size": 3.83,
+					"turn": 315
 				}
 			],
 			"safeMs": [80, 800],
 			"hitStopMs": 130,
 			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
 			"shock": 1.4,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"bingdi.great": {
 			"name": "万花齐放",
@@ -429,44 +634,84 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 405],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 2.1,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "petal",
+					"size": 4.28,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [370, 500],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.98,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "petal",
+					"size": 4.28,
+					"turn": 45
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [465, 595],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.86,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "petal",
+					"size": 4.28,
+					"turn": 90
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [560, 690],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.74,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "petal",
+					"size": 4.28,
+					"turn": 135
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [655, 785],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.62,
 					"from": "weapon",
-					"width": 1.98,
-					"life": 1.2,
-					"reach": 2.76
+					"path": "petal",
+					"size": 4.28,
+					"turn": 180
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 4.28,
+					"turn": 225
+				},
+				{
+					"ms": [845, 975],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.38,
+					"from": "weapon",
+					"path": "petal",
+					"size": 4.28,
+					"turn": 270
+				},
+				{
+					"ms": [940, 1070],
+					"kind": "thrust",
+					"width": 1.34,
+					"life": 1.26,
+					"from": "weapon",
+					"path": "petal",
+					"size": 4.28,
+					"turn": 315
 				}
 			],
 			"safeMs": [80, 800],
@@ -474,7 +719,7 @@
 			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
 			"shock": 1.4,
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"bingdi.great2": {
 			"name": "万花齐放",
@@ -502,44 +747,84 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 405],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 2.1,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "petal",
+					"size": 4.9,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [383, 513],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.98,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "petal",
+					"size": 4.9,
+					"turn": 45
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [491, 621],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.86,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "petal",
+					"size": 4.9,
+					"turn": 90
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [599, 729],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.74,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "petal",
+					"size": 4.9,
+					"turn": 135
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [707, 837],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.62,
 					"from": "weapon",
-					"width": 2.18,
-					"life": 1.2,
-					"reach": 3.24
+					"path": "petal",
+					"size": 4.9,
+					"turn": 180
+				},
+				{
+					"ms": [815, 945],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.5,
+					"from": "weapon",
+					"path": "petal",
+					"size": 4.9,
+					"turn": 225
+				},
+				{
+					"ms": [923, 1053],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.38,
+					"from": "weapon",
+					"path": "petal",
+					"size": 4.9,
+					"turn": 270
+				},
+				{
+					"ms": [1031, 1161],
+					"kind": "thrust",
+					"width": 1.45,
+					"life": 1.26,
+					"from": "weapon",
+					"path": "petal",
+					"size": 4.9,
+					"turn": 315
 				}
 			],
 			"safeMs": [80, 800],
@@ -548,7 +833,7 @@
 			"shock": 1.4,
 			"glyph": "花",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

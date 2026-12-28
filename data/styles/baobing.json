@@ -9,7 +9,8 @@
 	"outer": 0.6,
 	"stance": "wind_idle",
 	"weapon": { "model": "Dao", "tip": 0.84 },
-	"brush": { "split": 0.7, "wash": 0.3, "bump": 0 },
+	"brush": { "split": 0.7, "wash": 0.85, "bump": 0, "form": "facets" },
+	"paint": { "falls": "ice", "trace": "ice", "touch": "#8fb4c8" },
 	"sign": {
 		"rule": "thin_ice",
 		"name": "薄冰",
@@ -34,61 +35,61 @@
 	"moves": {
 		"baobing.light1": {
 			"name": "凝霜",
-			"clip": "wind_cut",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 480,
-			"hitWindowsMs": [[82, 145]],
-			"dodgeFromMs": 155,
-			"cancelFromMs": 235,
+			"clip": "shield_cut",
+			"clipFromMs": 390,
+			"clipSpeed": 1.782,
+			"lengthMs": 377,
+			"hitWindowsMs": [[64, 114]],
+			"dodgeFromMs": 122,
+			"cancelFromMs": 185,
 			"shape": { "type": "arc", "radius": 2.3, "degrees": 150 },
-			"damage": 0.8,
-			"posture": 10,
+			"damage": 0.628,
+			"posture": 7.9,
 			"qi": 0,
 			"knockback": 0.8,
-			"dash": { "metres": 1, "fromMs": 20, "toMs": 140 },
-			"strokes": [{ "ms": [70, 155], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+			"dash": { "metres": 1, "fromMs": 16, "toMs": 110 },
+			"strokes": [{ "ms": [55, 122], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
 		},
 		"baobing.light2": {
 			"name": "薄刃",
-			"clip": "wind_back",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 480,
-			"hitWindowsMs": [[78, 140]],
-			"dodgeFromMs": 150,
-			"cancelFromMs": 230,
+			"clip": "dagger_slash",
+			"clipFromMs": 199,
+			"clipSpeed": 1.318,
+			"lengthMs": 401,
+			"hitWindowsMs": [[65, 117]],
+			"dodgeFromMs": 125,
+			"cancelFromMs": 192,
 			"shape": { "type": "arc", "radius": 2.3, "degrees": 150 },
-			"damage": 0.8,
-			"posture": 10,
+			"damage": 0.668,
+			"posture": 8.3,
 			"qi": 0,
 			"knockback": 0.8,
-			"dash": { "metres": 1, "fromMs": 20, "toMs": 140 },
-			"strokes": [{ "ms": [66, 150], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
+			"dash": { "metres": 1, "fromMs": 17, "toMs": 117 },
+			"strokes": [{ "ms": [55, 125], "kind": "cut", "from": "weapon", "width": 0.7, "life": 0.45 }]
 		},
 		"baobing.light3": {
 			"name": "履冰",
-			"clip": "wind_reap",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 620,
-			"hitWindowsMs": [[105, 215]],
-			"dodgeFromMs": 230,
-			"cancelFromMs": 320,
+			"clip": "sabre_back",
+			"clipFromMs": 403,
+			"clipSpeed": 0.997,
+			"lengthMs": 800,
+			"hitWindowsMs": [[128, 271]],
+			"dodgeFromMs": 291,
+			"cancelFromMs": 408,
 			"shape": { "type": "arc", "radius": 3, "degrees": 220 },
-			"damage": 1,
-			"posture": 14,
+			"damage": 1.276,
+			"posture": 17.9,
 			"qi": 0,
 			"knockback": 0.8,
-			"dash": { "metres": 0.8, "fromMs": 30, "toMs": 170 },
-			"strokes": [{ "ms": [92, 220], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
+			"dash": { "metres": 0.8, "fromMs": 37, "toMs": 213 },
+			"strokes": [{ "ms": [112, 278], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.6 }],
 			"heavy": true
 		},
 		"baobing.1": {
 			"name": "破冰",
-			"clip": "sabre_back",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "drum_beat",
+			"clipFromMs": 837,
+			"clipSpeed": 1.6,
 			"lengthMs": 620,
 			"hitWindowsMs": [[108, 195]],
 			"dodgeFromMs": 215,
@@ -99,7 +100,27 @@
 			"qi": 0,
 			"knockback": 2.4,
 			"dash": { "metres": 0.9, "fromMs": 50, "toMs": 170 },
-			"strokes": [{ "ms": [98, 210], "kind": "cut", "from": "weapon", "width": 1.1, "life": 0.55 }],
+			"strokes": [
+				{
+					"ms": [38, 153],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "fall",
+					"size": 2.6,
+					"out": 1.6
+				},
+				{
+					"ms": [88, 203],
+					"kind": "thrust",
+					"width": 0.4,
+					"life": 0.9,
+					"from": "weapon",
+					"path": "low",
+					"size": 2.6
+				}
+			],
 			"heavy": true,
 			"hint": "The ice on the blade bursts over everybody in front."
 		},
@@ -160,12 +181,38 @@
 			"dash": { "metres": 3.2, "fromMs": 110, "toMs": 370 },
 			"strokes": [
 				{
-					"ms": [336, 420],
-					"kind": "cut",
+					"ms": [285, 400],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 0.5,
 					"from": "weapon",
-					"width": 1.6,
-					"life": 0.9,
-					"reach": 0.3
+					"path": "fall",
+					"size": 3,
+					"out": 1.2
+				},
+				{
+					"ms": [335, 450],
+					"kind": "thrust",
+					"width": 0.35,
+					"life": 1,
+					"from": "weapon",
+					"path": "star",
+					"size": 1.8,
+					"turn": 30,
+					"high": -0.8,
+					"out": 1.2
+				},
+				{
+					"ms": [335, 450],
+					"kind": "thrust",
+					"width": 0.35,
+					"life": 1,
+					"from": "weapon",
+					"path": "star",
+					"size": 1.8,
+					"turn": -40,
+					"high": -0.8,
+					"out": 1.2
 				}
 			],
 			"heavy": true,
@@ -236,7 +283,7 @@
 			"strokes": [{ "ms": [30, 135], "kind": "cut", "from": "weapon", "width": 1, "life": 0.55 }],
 			"heavy": true,
 			"hold": { "by": "frost", "ms": 700 },
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"baobing.finisher": {
 			"name": "冰消",
@@ -285,12 +332,92 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 0.34,
+					"life": 2,
 					"from": "weapon",
-					"width": 2.6,
-					"life": 1.5,
-					"reach": 2.6
+					"path": "star",
+					"size": 4.6,
+					"turn": 8,
+					"high": -0.78
+				},
+				{
+					"ms": [720, 835],
+					"kind": "thrust",
+					"width": 0.34,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 4.6,
+					"turn": 68,
+					"high": -0.78
+				},
+				{
+					"ms": [740, 855],
+					"kind": "thrust",
+					"width": 0.34,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 4.6,
+					"turn": 128,
+					"high": -0.78
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 2.53,
+					"turn": 0
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 2.53,
+					"turn": 72
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 2.53,
+					"turn": 144
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 2.53,
+					"turn": 216
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 2.53,
+					"turn": 288
 				}
 			],
 			"heavy": true,
@@ -315,19 +442,99 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 0.38,
+					"life": 2,
 					"from": "weapon",
-					"width": 2.99,
-					"life": 1.5,
-					"reach": 3.2
+					"path": "star",
+					"size": 5.52,
+					"turn": 8,
+					"high": -0.78
+				},
+				{
+					"ms": [720, 835],
+					"kind": "thrust",
+					"width": 0.38,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 5.52,
+					"turn": 68,
+					"high": -0.78
+				},
+				{
+					"ms": [740, 855],
+					"kind": "thrust",
+					"width": 0.38,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 5.52,
+					"turn": 128,
+					"high": -0.78
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.04,
+					"turn": 0
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.04,
+					"turn": 72
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.04,
+					"turn": 144
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.04,
+					"turn": 216
+				},
+				{
+					"ms": [750, 880],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.04,
+					"turn": 288
 				}
 			],
 			"heavy": true,
 			"steady": true,
 			"hitStopMs": 190,
 			"shock": 3.4,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"baobing.great": {
 			"name": "冰河倒悬",
@@ -346,12 +553,92 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 0.41,
+					"life": 2,
 					"from": "weapon",
-					"width": 3.22,
-					"life": 1.5,
-					"reach": 3.56
+					"path": "star",
+					"size": 6.44,
+					"turn": 8,
+					"high": -0.78
+				},
+				{
+					"ms": [720, 835],
+					"kind": "thrust",
+					"width": 0.41,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.44,
+					"turn": 68,
+					"high": -0.78
+				},
+				{
+					"ms": [740, 855],
+					"kind": "thrust",
+					"width": 0.41,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.44,
+					"turn": 128,
+					"high": -0.78
+				},
+				{
+					"ms": [1350, 1480],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.54,
+					"turn": 0
+				},
+				{
+					"ms": [1350, 1480],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.54,
+					"turn": 72
+				},
+				{
+					"ms": [1350, 1480],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.54,
+					"turn": 144
+				},
+				{
+					"ms": [1350, 1480],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.54,
+					"turn": 216
+				},
+				{
+					"ms": [1350, 1480],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 3.54,
+					"turn": 288
 				}
 			],
 			"heavy": false,
@@ -359,7 +646,7 @@
 			"hitStopMs": 45,
 			"shock": 3.4,
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"baobing.great2": {
 			"name": "冰河倒悬",
@@ -386,12 +673,92 @@
 			"dash": { "metres": 1.2, "fromMs": 740, "toMs": 850 },
 			"strokes": [
 				{
-					"ms": [756, 860],
-					"kind": "cut",
+					"ms": [700, 815],
+					"kind": "thrust",
+					"width": 0.45,
+					"life": 2,
 					"from": "weapon",
-					"width": 3.54,
-					"life": 1.5,
-					"reach": 4.04
+					"path": "star",
+					"size": 7.36,
+					"turn": 8,
+					"high": -0.78
+				},
+				{
+					"ms": [720, 835],
+					"kind": "thrust",
+					"width": 0.45,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 7.36,
+					"turn": 68,
+					"high": -0.78
+				},
+				{
+					"ms": [740, 855],
+					"kind": "thrust",
+					"width": 0.45,
+					"life": 2,
+					"from": "weapon",
+					"path": "star",
+					"size": 7.36,
+					"turn": 128,
+					"high": -0.78
+				},
+				{
+					"ms": [1560, 1690],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 4.05,
+					"turn": 0
+				},
+				{
+					"ms": [1560, 1690],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 4.05,
+					"turn": 72
+				},
+				{
+					"ms": [1560, 1690],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 4.05,
+					"turn": 144
+				},
+				{
+					"ms": [1560, 1690],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 4.05,
+					"turn": 216
+				},
+				{
+					"ms": [1560, 1690],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "rise",
+					"size": 2.4,
+					"out": 4.05,
+					"turn": 288
 				}
 			],
 			"heavy": false,
@@ -400,7 +767,7 @@
 			"shock": 3.4,
 			"glyph": "冰",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

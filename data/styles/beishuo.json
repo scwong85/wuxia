@@ -9,6 +9,7 @@
 	"stance": "wind_idle",
 	"weapon": { "model": "Dao", "tip": 0.84 },
 	"brush": { "split": 0.6, "wash": 0, "bump": 0 },
+	"paint": { "falls": "snow", "trace": "wind", "touch": "#a3b8c9" },
 	"sign": {
 		"rule": "wind",
 		"name": "不停",
@@ -289,7 +290,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"beishuo.5b": {
 			"name": "万里雪",
@@ -321,7 +322,7 @@
 			"hitStopMs": 90,
 			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
 			"hint": "A snowstorm eight metres long, with you in the middle.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"beishuo.great": {
 			"name": "雪满天山",
@@ -363,7 +364,7 @@
 			"hitStopMs": 90,
 			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
 			"hint": "The snowstorm fills the whole field.",
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"beishuo.great2": {
 			"name": "雪满天山",
@@ -407,7 +408,7 @@
 			"final": { "damage": 2.6, "posture": 44, "knockback": 4, "heavy": true },
 			"hint": "The snowstorm fills the whole field.",
 			"glyph": "雪",
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

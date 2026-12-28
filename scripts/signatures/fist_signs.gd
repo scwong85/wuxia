@@ -77,6 +77,9 @@ class Lift extends Signature:
 			_left = 0.0
 			return
 		_left -= delta
+		if _with.mine and _with.state == Fighter.Kind.HELD:  # it goes where the hero goes
+			var hands: Vector3 = who.position + who.facing() * 0.45
+			_with.position = _with.position.lerp(Vector3(hands.x, _with.position.y, hands.z), 1.0 - exp(-14.0 * delta))
 		if held():
 			who.kit.ready(style)
 
@@ -149,6 +152,9 @@ class Points extends Signature:
 		if not _full:
 			return
 		_full = false
+		for foe: Fighter in _closed:  # the points of the others answer
+			if is_instance_valid(foe) and foe.alive():
+				line("thread", (hit["target"] as Fighter).position, foe.position)
 		who.show_art("still", (hit["target"] as Fighter).position, hit["direction"], 1.0)
 		if chimes():  # 回春
 			who.heal(who.most_health * num("mends"))

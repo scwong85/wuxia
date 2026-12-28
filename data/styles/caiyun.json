@@ -8,6 +8,7 @@
 	"stance": "cloud_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0, "wash": 0.75, "bump": 0.8 },
+	"paint": { "falls": "scraps", "trace": "cloud" },
 	"sign": {
 		"rule": "cloud",
 		"name": "云势",
@@ -352,7 +353,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"caiyun.5b": {
 			"name": "云散月明",
@@ -391,7 +392,7 @@
 			"shock": 2.4,
 			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
 			"hint": "A full moon around you, twice.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"caiyun.great": {
 			"name": "云海倾月",
@@ -431,7 +432,7 @@
 			"final": { "damage": 2.8, "posture": 36, "knockback": 3.4, "heavy": true },
 			"hint": "The moon turns, and the clouds come down with it.",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"caiyun.great2": {
 			"name": "云海倾月",
@@ -472,7 +473,7 @@
 			"hint": "The moon turns, and the clouds come down with it.",
 			"glyph": "云",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

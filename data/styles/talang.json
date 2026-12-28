@@ -9,6 +9,7 @@
 	"school": "",
 	"stance": "kick_idle",
 	"brush": { "split": 0, "wash": 0.5, "bump": 0 },
+	"paint": { "falls": "spray", "trace": "surf" },
 	"sign": {
 		"rule": "wave",
 		"name": "浪",
@@ -422,7 +423,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"talang.5b": {
 			"name": "踏浪登天",
@@ -488,7 +489,7 @@
 			"airBonus": 1.2,
 			"final": { "damage": 3, "posture": 60, "knockback": 3.6, "heavy": true },
 			"hint": "Walk up the wave with everybody in it, and come down with the sea.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"talang.great": {
 			"name": "沧海横流",
@@ -555,7 +556,7 @@
 			"final": { "damage": 3, "posture": 60, "knockback": 3.6, "heavy": true },
 			"hint": "The whole sea stands up and falls.",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"talang.great2": {
 			"name": "沧海横流",
@@ -632,7 +633,7 @@
 			"hint": "The whole sea stands up and falls.",
 			"glyph": "浪",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

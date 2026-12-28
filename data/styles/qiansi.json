@@ -10,6 +10,7 @@
 	"stance": "needle_idle",
 	"weapon": { "model": "Needle", "tip": 0.3 },
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
+	"paint": { "trace": "web" },
 	"sign": {
 		"rule": "ties",
 		"name": "丝",
@@ -153,20 +154,23 @@
 			"dash": { "metres": -1, "fromMs": 20, "toMs": 120 },
 			"strokes": [
 				{
-					"ms": [118, 205],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1,
-					"life": 0.8,
-					"reach": 2.6
+					"ms": [60, 175],
+					"kind": "thrust",
+					"width": 0.14,
+					"life": 0.9,
+					"from": "weapon",
+					"path": "ring",
+					"size": 2.8
 				},
 				{
-					"ms": [118, 205],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1,
-					"life": 0.8,
-					"reach": 2.6
+					"ms": [60, 175],
+					"kind": "thrust",
+					"width": 0.1,
+					"life": 0.9,
+					"from": "weapon",
+					"path": "ring",
+					"size": 1.9,
+					"high": 0.6
 				}
 			],
 			"hold": { "by": "thread", "ms": 2400 },
@@ -190,20 +194,37 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [240, 330],
+					"ms": [185, 300],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1,
-					"life": 0.7,
-					"reach": 5
+					"width": 0.14,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 7,
+					"turn": -12,
+					"form": ""
 				},
 				{
-					"ms": [240, 330],
+					"ms": [185, 300],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1,
-					"life": 0.7,
-					"reach": 5
+					"width": 0.14,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 7,
+					"turn": 0,
+					"form": ""
+				},
+				{
+					"ms": [185, 300],
+					"kind": "thrust",
+					"width": 0.14,
+					"life": 0.8,
+					"from": "weapon",
+					"path": "ebb",
+					"size": 7,
+					"turn": 12,
+					"form": ""
 				}
 			],
 			"heavy": true,
@@ -228,36 +249,64 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.4,
-					"life": 1.2,
-					"reach": 5
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.4,
-					"life": 1.2,
-					"reach": 5
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.4,
-					"life": 1,
-					"reach": 4
+					"width": 0.13,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.4,
+					"turn": 0
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [355, 470],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.4,
-					"life": 1,
-					"reach": 4
+					"width": 0.13,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.4,
+					"turn": 30
+				},
+				{
+					"ms": [600, 715],
+					"kind": "thrust",
+					"width": 0.13,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.4,
+					"turn": 60
+				},
+				{
+					"ms": [615, 730],
+					"kind": "thrust",
+					"width": 0.13,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.4,
+					"turn": 90
+				},
+				{
+					"ms": [975, 1090],
+					"kind": "thrust",
+					"width": 0.13,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.4,
+					"turn": 120
+				},
+				{
+					"ms": [990, 1105],
+					"kind": "thrust",
+					"width": 0.13,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 6.4,
+					"turn": 150
 				}
 			],
 			"steady": true,
@@ -358,7 +407,7 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [],
 			"hold": { "by": "thread", "ms": 700 },
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"qiansi.5b": {
 			"name": "千丝",
@@ -377,36 +426,64 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.61,
-					"life": 1.2,
-					"reach": 5.6
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.61,
-					"life": 1.2,
-					"reach": 5.6
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.61,
-					"life": 1,
-					"reach": 4.6
+					"width": 0.15,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8,
+					"turn": 0
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [355, 470],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.61,
-					"life": 1,
-					"reach": 4.6
+					"width": 0.15,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8,
+					"turn": 30
+				},
+				{
+					"ms": [600, 715],
+					"kind": "thrust",
+					"width": 0.15,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8,
+					"turn": 60
+				},
+				{
+					"ms": [615, 730],
+					"kind": "thrust",
+					"width": 0.15,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8,
+					"turn": 90
+				},
+				{
+					"ms": [975, 1090],
+					"kind": "thrust",
+					"width": 0.15,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8,
+					"turn": 120
+				},
+				{
+					"ms": [990, 1105],
+					"kind": "thrust",
+					"width": 0.15,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8,
+					"turn": 150
 				}
 			],
 			"steady": true,
@@ -416,7 +493,7 @@
 			"shock": 1.4,
 			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 },
 			"hint": "A thousand threads hold the whole room still. Then you pull.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"qiansi.great": {
 			"name": "天罗地网",
@@ -435,36 +512,64 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.74,
-					"life": 1.2,
-					"reach": 5.96
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.74,
-					"life": 1.2,
-					"reach": 5.96
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.74,
-					"life": 1,
-					"reach": 4.96
+					"width": 0.16,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8.96,
+					"turn": 0
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [355, 470],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.74,
-					"life": 1,
-					"reach": 4.96
+					"width": 0.16,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8.96,
+					"turn": 30
+				},
+				{
+					"ms": [600, 715],
+					"kind": "thrust",
+					"width": 0.16,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8.96,
+					"turn": 60
+				},
+				{
+					"ms": [615, 730],
+					"kind": "thrust",
+					"width": 0.16,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8.96,
+					"turn": 90
+				},
+				{
+					"ms": [975, 1090],
+					"kind": "thrust",
+					"width": 0.16,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8.96,
+					"turn": 120
+				},
+				{
+					"ms": [990, 1105],
+					"kind": "thrust",
+					"width": 0.16,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 8.96,
+					"turn": 150
 				}
 			],
 			"steady": true,
@@ -474,7 +579,7 @@
 			"shock": 1.4,
 			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
 			"hint": "The net closes over everybody, and then you pull.",
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"qiansi.great2": {
 			"name": "天罗地网",
@@ -493,36 +598,64 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.9,
-					"life": 1.2,
-					"reach": 6.44
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.9,
-					"life": 1.2,
-					"reach": 6.44
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.9,
-					"life": 1,
-					"reach": 5.44
+					"width": 0.17,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 10.24,
+					"turn": 0
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [355, 470],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.9,
-					"life": 1,
-					"reach": 5.44
+					"width": 0.17,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 10.24,
+					"turn": 30
+				},
+				{
+					"ms": [600, 715],
+					"kind": "thrust",
+					"width": 0.17,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 10.24,
+					"turn": 60
+				},
+				{
+					"ms": [615, 730],
+					"kind": "thrust",
+					"width": 0.17,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 10.24,
+					"turn": 90
+				},
+				{
+					"ms": [975, 1090],
+					"kind": "thrust",
+					"width": 0.17,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 10.24,
+					"turn": 120
+				},
+				{
+					"ms": [990, 1105],
+					"kind": "thrust",
+					"width": 0.17,
+					"life": 1.8,
+					"from": "weapon",
+					"path": "star",
+					"size": 10.24,
+					"turn": 150
 				}
 			],
 			"steady": true,
@@ -533,7 +666,7 @@
 			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
 			"hint": "The net closes over everybody, and then you pull.",
 			"glyph": "丝",
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

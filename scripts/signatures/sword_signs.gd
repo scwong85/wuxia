@@ -85,7 +85,7 @@ class Cloud extends Signature:
 		return clampf(_left / num("lasts", 1.0), 0.0, 1.0) if _layers > 0 else 0.0
 
 
-## 孤灯: whoever stands still gathers strength for the next blow. Its guards count as standing still.
+## 孤影: whoever stands still gathers strength for the next blow. Its guards count as standing still.
 class Stillness extends Signature:
 	var _still: float = 0.0
 	var _spent: FormClock
@@ -214,7 +214,8 @@ class Unhanded extends Signature:
 				touch(foe, who.position - foe.position, num("returns") * might(), {}, "air.shove")
 			if row.size() >= 2:
 				did()
-			who.show_art("pass", _at, (who.position - _at).normalized(), minf(_at.distance_to(who.position), 4.0))
+			line("line", _at, who.position)
+			who.show_art("mark:slit", _at, who.position - _at, 0.9)
 			_take_back()
 
 	func _take_back() -> void:

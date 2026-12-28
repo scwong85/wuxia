@@ -9,7 +9,8 @@
 	"outer": 0.5,
 	"stance": "dagger_idle",
 	"weapon": { "model": "Dagger", "tip": 0.4 },
-	"brush": { "split": 0.45, "wash": 0.45, "bump": 0 },
+	"brush": { "split": 0.45, "wash": 0.45, "bump": 0, "echo": 0.2 },
+	"paint": { "trace": "shade" },
 	"sign": {
 		"rule": "shadow",
 		"name": "影",
@@ -34,56 +35,56 @@
 	"moves": {
 		"liuyingbi.light1": {
 			"name": "试影",
-			"clip": "dagger_stab",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 320,
-			"hitWindowsMs": [[52, 92]],
-			"dodgeFromMs": 100,
-			"cancelFromMs": 140,
+			"clip": "fan_flick",
+			"clipFromMs": 347,
+			"clipSpeed": 1.672,
+			"lengthMs": 268,
+			"hitWindowsMs": [[44, 77]],
+			"dodgeFromMs": 84,
+			"cancelFromMs": 117,
 			"shape": { "type": "capsule", "length": 1.6, "radius": 0.45 },
-			"damage": 0.62,
-			"posture": 6,
+			"damage": 0.519,
+			"posture": 5,
 			"qi": 0,
 			"knockback": 0.25,
-			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 80 },
-			"strokes": [{ "ms": [44, 96], "kind": "thrust", "from": "weapon", "width": 0.24, "life": 0.3 }]
+			"dash": { "metres": 0.8, "fromMs": 17, "toMs": 67 },
+			"strokes": [{ "ms": [37, 80], "kind": "thrust", "from": "weapon", "width": 0.24, "life": 0.3 }]
 		},
 		"liuyingbi.light2": {
 			"name": "掠影",
-			"clip": "dagger_slash",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 360,
-			"hitWindowsMs": [[55, 105]],
-			"dodgeFromMs": 115,
-			"cancelFromMs": 160,
+			"clip": "fan_brush",
+			"clipFromMs": 393,
+			"clipSpeed": 1.421,
+			"lengthMs": 355,
+			"hitWindowsMs": [[54, 103]],
+			"dodgeFromMs": 113,
+			"cancelFromMs": 158,
 			"shape": { "type": "arc", "radius": 1.8, "degrees": 160 },
-			"damage": 0.62,
-			"posture": 6,
+			"damage": 0.611,
+			"posture": 5.9,
 			"qi": 0,
 			"knockback": 0.25,
-			"dash": { "metres": 0.6, "fromMs": 20, "toMs": 90 },
-			"strokes": [{ "ms": [48, 115], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.32 }]
+			"dash": { "metres": 0.6, "fromMs": 20, "toMs": 89 },
+			"strokes": [{ "ms": [47, 113], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.32 }]
 		},
 		"liuyingbi.light3": {
 			"name": "叠影",
 			"clip": "dagger_cross",
 			"clipFromMs": 0,
-			"clipSpeed": 1,
-			"lengthMs": 520,
-			"hitWindowsMs": [[55, 110], [170, 228]],
-			"dodgeFromMs": 240,
-			"cancelFromMs": 300,
+			"clipSpeed": 0.923,
+			"lengthMs": 564,
+			"hitWindowsMs": [[60, 119], [184, 247]],
+			"dodgeFromMs": 260,
+			"cancelFromMs": 325,
 			"shape": { "type": "arc", "radius": 1.8, "degrees": 170 },
-			"damage": 0.65,
-			"posture": 8,
+			"damage": 0.704,
+			"posture": 8.7,
 			"qi": 0,
 			"knockback": 0.4,
-			"dash": { "metres": 0.8, "fromMs": 20, "toMs": 200 },
+			"dash": { "metres": 0.8, "fromMs": 22, "toMs": 217 },
 			"strokes": [
-				{ "ms": [48, 120], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
-				{ "ms": [163, 240], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
+				{ "ms": [52, 130], "kind": "cut", "from": "weapon", "width": 0.5, "life": 0.34 },
+				{ "ms": [177, 260], "kind": "cut", "from": "weapon", "width": 0.6, "life": 0.42 }
 			],
 			"final": { "damage": 1, "posture": 14, "knockback": 1.2, "heavy": true }
 		},
@@ -236,7 +237,7 @@
 			"dash": { "metres": 0.5, "fromMs": 0, "toMs": 60 },
 			"strokes": [{ "ms": [20, 105], "kind": "thrust", "from": "weapon", "width": 0.4, "life": 0.45 }],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"liuyingbi.finisher": {
 			"name": "无影",
@@ -287,44 +288,54 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 390],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "star",
+					"size": 3.4,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [365, 480],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "star",
+					"size": 3.4,
+					"turn": 36
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [455, 570],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "star",
+					"size": 3.4,
+					"turn": 72
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [545, 660],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.2,
-					"life": 0.9,
-					"reach": 1.4
+					"path": "star",
+					"size": 3.4,
+					"turn": 108
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [635, 750],
+					"kind": "thrust",
+					"width": 0.6,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.6,
-					"life": 1.2,
-					"reach": 1.8
+					"path": "star",
+					"size": 3.4,
+					"turn": 144
 				}
 			],
 			"safeMs": [80, 800],
@@ -349,51 +360,61 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 390],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "star",
+					"size": 4.25,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [365, 480],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "star",
+					"size": 4.25,
+					"turn": 36
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [455, 570],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "star",
+					"size": 4.25,
+					"turn": 72
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [545, 660],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.38,
-					"life": 0.9,
-					"reach": 2
+					"path": "star",
+					"size": 4.25,
+					"turn": 108
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [635, 750],
+					"kind": "thrust",
+					"width": 0.67,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.84,
-					"life": 1.2,
-					"reach": 2.4
+					"path": "star",
+					"size": 4.25,
+					"turn": 144
 				}
 			],
 			"safeMs": [80, 800],
 			"hitStopMs": 130,
 			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
 			"shock": 1.4,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"liuyingbi.great": {
 			"name": "影满空山",
@@ -412,44 +433,54 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 390],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "star",
+					"size": 4.76,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [365, 480],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "star",
+					"size": 4.76,
+					"turn": 36
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [455, 570],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "star",
+					"size": 4.76,
+					"turn": 72
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [545, 660],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.49,
-					"life": 0.9,
-					"reach": 2.36
+					"path": "star",
+					"size": 4.76,
+					"turn": 108
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [635, 750],
+					"kind": "thrust",
+					"width": 0.73,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.98,
-					"life": 1.2,
-					"reach": 2.76
+					"path": "star",
+					"size": 4.76,
+					"turn": 144
 				}
 			],
 			"safeMs": [80, 800],
@@ -457,7 +488,7 @@
 			"final": { "damage": 2.4, "posture": 40, "knockback": 1, "heavy": true },
 			"shock": 1.4,
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"liuyingbi.great2": {
 			"name": "影满空山",
@@ -485,44 +516,54 @@
 			"dash": { "metres": 0.6, "fromMs": 330, "toMs": 700 },
 			"strokes": [
 				{
-					"ms": [338, 410],
-					"kind": "cut",
+					"ms": [275, 390],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "star",
+					"size": 5.44,
+					"turn": 0
 				},
 				{
-					"ms": [428, 500],
-					"kind": "cut",
+					"ms": [365, 480],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "star",
+					"size": 5.44,
+					"turn": 36
 				},
 				{
-					"ms": [518, 590],
-					"kind": "cut",
+					"ms": [455, 570],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "star",
+					"size": 5.44,
+					"turn": 72
 				},
 				{
-					"ms": [608, 680],
-					"kind": "cut",
+					"ms": [545, 660],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 1.63,
-					"life": 0.9,
-					"reach": 2.84
+					"path": "star",
+					"size": 5.44,
+					"turn": 108
 				},
 				{
-					"ms": [698, 785],
-					"kind": "cut",
+					"ms": [635, 750],
+					"kind": "thrust",
+					"width": 0.79,
+					"life": 1.4,
 					"from": "weapon",
-					"width": 2.18,
-					"life": 1.2,
-					"reach": 3.24
+					"path": "star",
+					"size": 5.44,
+					"turn": 144
 				}
 			],
 			"safeMs": [80, 800],
@@ -531,7 +572,7 @@
 			"shock": 1.4,
 			"glyph": "影",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

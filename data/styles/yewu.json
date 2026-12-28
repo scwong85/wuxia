@@ -11,6 +11,7 @@
 	"stands": [2.8, 3.9],
 	"weapon": { "model": "Purse", "tip": 0.15 },
 	"brush": { "split": 0.9, "wash": 0.8, "bump": 0 },
+	"paint": { "falls": "grains", "trace": "settle", "cloud": true },
 	"sign": {
 		"rule": "mist",
 		"name": "雾",
@@ -37,9 +38,9 @@
 	"moves": {
 		"yewu.light1": {
 			"name": "扬砂",
-			"clip": "knife_throw",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "fan_gale",
+			"clipFromMs": 87,
+			"clipSpeed": 0.9,
 			"lengthMs": 380,
 			"hitWindowsMs": [[70, 100]],
 			"dodgeFromMs": 110,
@@ -54,9 +55,9 @@
 		},
 		"yewu.light2": {
 			"name": "拂砂",
-			"clip": "knife_low",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "needle_bind",
+			"clipFromMs": 404,
+			"clipSpeed": 1.4,
 			"lengthMs": 380,
 			"hitWindowsMs": [[72, 102]],
 			"dodgeFromMs": 112,
@@ -71,9 +72,9 @@
 		},
 		"yewu.light3": {
 			"name": "漫砂",
-			"clip": "knife_fan",
-			"clipFromMs": 25,
-			"clipSpeed": 1,
+			"clip": "fan_dust",
+			"clipFromMs": 464,
+			"clipSpeed": 1.4,
 			"lengthMs": 500,
 			"hitWindowsMs": [[90, 125]],
 			"dodgeFromMs": 135,
@@ -106,9 +107,9 @@
 		},
 		"yewu.2": {
 			"name": "迷目",
-			"clip": "knife_fan",
-			"clipFromMs": 25,
-			"clipSpeed": 1,
+			"clip": "needle_bind",
+			"clipFromMs": 379,
+			"clipSpeed": 1.4,
 			"lengthMs": 500,
 			"hitWindowsMs": [[90, 125]],
 			"dodgeFromMs": 135,
@@ -209,7 +210,7 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [],
 			"hold": { "by": "point", "ms": 700 },
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"yewu.finisher": {
 			"name": "夜尽",
@@ -278,7 +279,7 @@
 			"strokes": [],
 			"hitStopMs": 50,
 			"shock": 1.6,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"yewu.great": {
 			"name": "长夜无月",
@@ -299,7 +300,7 @@
 			"hitStopMs": 50,
 			"shock": 1.6,
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"yewu.great2": {
 			"name": "长夜无月",
@@ -321,7 +322,7 @@
 			"shock": 1.6,
 			"glyph": "雾",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

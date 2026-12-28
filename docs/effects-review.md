@@ -1,6 +1,6 @@
 # Effects review: how the thirty styles look, and a plan to set them apart
 
-A review and a plan for you to decide on. **Nothing in the game was changed.**
+A review and a plan for you to decide on. **Packages 1 and 2 of section 8 are built (version 0.24.0, on `test`), with the suggested answers of section 9.** Packages 3 to 5 wait for your word. The text below describes the game as it was before.
 
 Words used here: **level 1, 4, 7, 10** are the four mastery steps 初窥门径, 登堂入室, 炉火纯青, 登峰造极. A **variation** is one of the two 变招 you choose at levels 4, 7 and 10. A **clip** is one body animation. A **stroke** is the ink that the weapon paints.
 
@@ -243,8 +243,8 @@ What the data makes the game paint, checked with pictures of all 180:
 
 | | Package | What you will notice | Contents | Size |
 | --- | --- | --- | --- | --- |
-| **1** | **Clean up and separate** | Snow is snow, powder is visible, rain is only 听雨's | Faults 1 to 5 and 10; one falling thing per style; a ground trace per style | small to medium |
-| **2** | **Lines and own strokes** | Ropes, threads, gates and boards appear; spears thrust straight | New straight ink lines and strokes along drawn paths (faults 6 to 9); reuse of enemy clips; own order of blows in 攻. First the five worst pairs | medium |
+| **1** ✓ built | **Clean up and separate** | Snow is snow, powder is visible, rain is only 听雨's | Faults 1 to 5 and 10; one falling thing per style; a ground trace per style | small to medium |
+| **2** ✓ built | **Lines and own strokes** | Ropes, threads, gates and boards appear; spears thrust straight | New straight ink lines and strokes along drawn paths (faults 6 to 9); reuse of enemy clips; own order of blows in 攻. First the five worst pairs | medium |
 | **3** | **Own movement** | No two styles share a 绝 | 17 new 绝 clips and about 5 new signature blows in Blender. In the order of the ranking in section 3 | large |
 | **4** | **Levels and variations** | Every breakthrough and every choice is visible | The level rule of section 4; the three building blocks and their motifs of section 7 | medium to large |
 | **5** | **Flourish** | Creatures in some 绝, a sound for each style | Creatures you choose below; own sounds | medium to large |

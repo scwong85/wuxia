@@ -9,6 +9,7 @@
 	"stance": "sword_idle",
 	"weapon": { "model": "Sword", "tip": 0.98 },
 	"brush": { "split": 0.8, "wash": 0, "bump": 0 },
+	"paint": { "falls": "rain", "trace": "ripple" },
 	"sign": {
 		"rule": "rain",
 		"name": "雨势",

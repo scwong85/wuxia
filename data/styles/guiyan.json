@@ -10,7 +10,8 @@
 	"stance": "bow_idle",
 	"stands": [5.5, 8.5],
 	"weapon": { "model": "Bow", "tip": 0.2 },
-	"brush": { "split": 0.2, "wash": 0.1, "bump": 0 },
+	"brush": { "split": 0.2, "wash": 0.1, "bump": 0, "form": "grow" },
+	"paint": { "falls": "feathers" },
 	"sign": {
 		"rule": "far",
 		"name": "远",
@@ -137,9 +138,9 @@
 		},
 		"guiyan.2": {
 			"name": "落羽",
-			"clip": "knife_fan",
-			"clipFromMs": 25,
-			"clipSpeed": 1,
+			"clip": "bow_shoot",
+			"clipFromMs": 692,
+			"clipSpeed": 2.2,
 			"lengthMs": 500,
 			"hitWindowsMs": [[90, 125]],
 			"dodgeFromMs": 135,
@@ -291,7 +292,7 @@
 			"knockback": 1.2,
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [],
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"guiyan.finisher": {
 			"name": "落雁",
@@ -341,7 +342,6 @@
 				"radius": 0.55,
 				"returns": true,
 				"pierce": true,
-				"curve": true,
 				"model": "Arrow"
 			},
 			"damage": 0.63,
@@ -371,7 +371,6 @@
 				"radius": 0.55,
 				"returns": true,
 				"pierce": true,
-				"curve": true,
 				"model": "Arrow"
 			},
 			"damage": 0.63,
@@ -382,7 +381,7 @@
 			"strokes": [],
 			"hitStopMs": 50,
 			"shock": 1.6,
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"guiyan.great": {
 			"name": "万雁回翔",
@@ -402,7 +401,6 @@
 				"radius": 0.55,
 				"returns": true,
 				"pierce": true,
-				"curve": true,
 				"model": "Arrow"
 			},
 			"damage": 0.63,
@@ -414,7 +412,7 @@
 			"hitStopMs": 50,
 			"shock": 1.6,
 			"steady": true,
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"guiyan.great2": {
 			"name": "万雁回翔",
@@ -434,7 +432,6 @@
 				"radius": 0.55,
 				"returns": true,
 				"pierce": true,
-				"curve": true,
 				"model": "Arrow"
 			},
 			"damage": 0.63,
@@ -447,7 +444,7 @@
 			"shock": 1.6,
 			"glyph": "雁",
 			"steady": true,
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

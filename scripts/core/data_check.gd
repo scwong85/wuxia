@@ -38,6 +38,7 @@ static func style(file: String, data: Dictionary, clips: PackedStringArray = [])
 	_ways(data.get("ways", []), str(data.get("id")), moves, say)
 	if data.has("arts"):
 		_sign(data, say)
+		_paint(_object(data.get("paint")), _object(data.get("brush")), say)
 	for id: String in moves:
 		if moves[id] is Dictionary:
 			_move("moves.%s." % id, moves[id], clips, say)
@@ -90,6 +91,20 @@ static func _sign(data: Dictionary, say: Callable) -> void:
 		for field: String in ["name", "english", "about"]:
 			if not part.get(field) is String:
 				say.call("sign and accord." + field, "must be a text")
+
+
+## "paint": what falls when the style strikes, the trace it leaves on the ground, and perhaps one colour of its own.
+static func _paint(paint: Dictionary, brush: Dictionary, say: Callable) -> void:
+	_known("paint.", paint, ["falls", "trace", "touch", "hit", "quiet", "cloud"], say)
+	_known("brush.", brush, ["split", "wash", "bump", "form", "edge", "late", "echo"], say)
+	if str(paint.get("falls", "")) != "" and not InkRain.KINDS.has(str(paint["falls"])):
+		say.call("paint.falls", "must be one of %s" % ", ".join(InkRain.KINDS.keys()))
+	if str(paint.get("trace", "")) != "" and not InkMarks.Mark.has(str(paint["trace"]).to_upper()):
+		say.call("paint.trace", "must be one of %s" % ", ".join(InkMarks.Mark.keys()))
+	if not str(paint.get("hit", "")) in ["", "cut", "thread", "mark"]:
+		say.call("paint.hit", "must be cut, thread or mark")
+	if not RibbonPath.FORMS.has(str(brush.get("form", ""))):
+		say.call("brush.form", "must be one of %s" % ", ".join(RibbonPath.FORMS))
 
 
 ## "ways": three pairs of 变招, see scripts/rules/ways.gd.
@@ -310,7 +325,7 @@ const MOVE: PackedStringArray = ["name", "clip", "shape", "hitWindowsMs", "strok
 const HOLDS: PackedStringArray = ["frost", "thread", "point", "air"]  ## as in Power.Hold
 const INSIDE: Dictionary[String, PackedStringArray] = {
 	"final": ["damage", "posture", "knockback", "heavy", "pull", "heldBonus"],
-	"rain": ["tier", "radius", "count", "kind", "each"],
+	"rain": ["tier", "radius", "count", "each"],
 	"answer": ["ms", "move"],
 	"hold": ["by", "ms"],
 	"dash": ["metres", "fromMs", "toMs"],
@@ -370,6 +385,13 @@ static func _move(at: String, move: Dictionary, clips: PackedStringArray, say: C
 				say.call(here + "kind", "must be cut or thrust")
 			if not POINTS.has(str(stroke.get("from"))):
 				say.call(here + "from", "must be one of %s" % ", ".join(POINTS))
+			_known(here, stroke, ["ms", "kind", "from", "width", "life", "reach", "path", "size", "out", "high", "turn", "form"], say)
+			if stroke.has("path"):
+				_numbers(here, stroke, ["size"], say)
+				if not BrushPath.known(str(stroke["path"])):
+					say.call(here + "path", "must be one of %s" % ", ".join(BrushPath.NAMES))
+			if not RibbonPath.FORMS.has(str(stroke.get("form", ""))):
+				say.call(here + "form", "must be one of %s" % ", ".join(RibbonPath.FORMS))
 	if before == 0:
 		if move["dodgeFromMs"] > move["cancelFromMs"] or move["cancelFromMs"] > move["lengthMs"]:
 			say.call(at + "cancelFromMs", "must lie between dodgeFromMs and lengthMs")

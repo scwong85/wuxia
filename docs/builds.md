@@ -27,9 +27,9 @@ Twenty-four ways to put two styles, a 内功, attributes and 变招 together, me
 | **B** | **火阵** Line of Fire | 破阵枪法◎ + 薄冰刀法◎ | 赤曜诀 | 31 s | 14 s | 67% | 102 | ●● |
 | **B** | **血旗** Red Banner | 立旗枪法◎ + 朔风刀法◎ | 饮锋诀 | 33 s | 15 s | 90% | 101 | ● |
 | **B** | **风回叶** The Wind Turns | 扫叶棍法◎ + 扶醉拳◎ | 回镜功 | 35 s | 13 s | 95% | 100 | ● |
-| **B** | **同心** One Heart | 并蒂刺◎ + 孤灯剑法◎ | 见隙诀 | 33 s | 13 s | 70% | 99 | ●●● |
+| **B** | **同心** One Heart | 并蒂刺◎ + 孤影剑法◎ | 见隙诀 | 33 s | 13 s | 70% | 99 | ●●● |
 | **B** | **渡血** Ferry of Blood | 系舟钩◎ + 朔风刀法◎ | 饮锋诀 | 36 s (1 lost) | 11 s | 84% | 98 | ●● |
-| **B** | **一隙** A Single Gap | 归雁弓◎ + 孤灯剑法◎ | 见隙诀 | 36 s | 13 s | 82% | 97 | ●● |
+| **B** | **一隙** A Single Gap | 归雁弓◎ + 孤影剑法◎ | 见隙诀 | 36 s | 13 s | 82% | 97 | ●● |
 | **B** | **山门** Mountain Gate | 铁闩枪法◎ + 撼岳拳◎ | 磐岳功 | 28 s | 22 s | 90% | 97 | ● |
 | **B** | **剑冢** Sword Grave | 离手剑◎ + 藏锋匕法◎ | 归墟诀 | 37 s | 13 s | 87% | 96 | ●●● |
 | **B** | **夜雨** Night Rain | 听雨剑法◎ + 留影匕法◎ | 流岚诀 | 39 s (1 lost) | 9 s | 63% | 95 | ●● |
@@ -60,9 +60,9 @@ Against the boss the slowest build needs 2.0 times as long as the fastest, again
 | **火阵** Line of Fire | 力道 40%, 内息 40%, 根骨 20% | 破阵枪法: 穿云 · 点将<br>薄冰刀法: 厚冰 · 春汛<br>赤曜诀: 燎原 | The sabre gathers ice and scalds, the spear burns whole rows |
 | **血旗** Red Banner | 力道 50%, 根骨 30%, 悟性 20% | 立旗枪法: 列阵 · 夺气<br>朔风刀法: 逐风 · 旋雪<br>饮锋诀: 长锋 | One banner, one place, everybody who falls there keeps it standing |
 | **风回叶** The Wind Turns | 根骨 60%, 力道 40% | 扫叶棍法: 落叶 · 满地<br>扶醉拳: 千杯 · 乱步<br>回镜功: 明鉴 | Sway in the middle of them and let every blow sweep the others away |
-| **同心** One Heart | 身法 50%, 悟性 30%, 根骨 20% | 并蒂刺: 相思 · 连理<br>孤灯剑法: 一灯 · 熄灯<br>见隙诀: 连隙 | Keep the beat; when it breaks, stand still for a second and strike once |
+| **同心** One Heart | 身法 50%, 悟性 30%, 根骨 20% | 并蒂刺: 相思 · 连理<br>孤影剑法: 一线 · 无光<br>见隙诀: 连隙 | Keep the beat; when it breaks, stand still for a second and strike once |
 | **渡血** Ferry of Blood | 力道 40%, 身法 30%, 根骨 30% | 系舟钩: 收帆 · 短缆<br>朔风刀法: 逐风 · 不息<br>饮锋诀: 嗜血 | Hook the next one before the last one has fallen |
-| **一隙** A Single Gap | 悟性 50%, 身法 30%, 根骨 20% | 归雁弓: 一箭 · 贯羽<br>孤灯剑法: 一灯 · 熄灯<br>见隙诀: 一线 | Far away until they come, then one still blow |
+| **一隙** A Single Gap | 悟性 50%, 身法 30%, 根骨 20% | 归雁弓: 一箭 · 贯羽<br>孤影剑法: 一线 · 无光<br>见隙诀: 一线 | Far away until they come, then one still blow |
 | **山门** Mountain Gate | 根骨 50%, 力道 50% | 铁闩枪法: 拒门 · 一夫<br>撼岳拳: 寸劲 · 叠劲<br>磐岳功: 不动 | Bar the way, stand behind it, and answer every blow with four of your own. Among the safest |
 | **剑冢** Sword Grave | 身法 40%, 内息 30%, 根骨 30% | 离手剑: 钉影 · 双手<br>藏锋匕法: 见血 · 封喉<br>归墟诀: 反噬 | The sword stands in the ground and drags them together, the dagger is already behind them |
 | **夜雨** Night Rain | 身法 50%, 内息 30%, 悟性 20% | 听雨剑法: 密雨 · 滴水穿石<br>留影匕法: 影刺 · 疾影<br>流岚诀: 追影 | Never stop with the sword until the rain is full, dash through, go back to the shadow with the other hand |

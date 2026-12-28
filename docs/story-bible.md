@@ -271,7 +271,7 @@ The fate of the sixth school colours each of them. 落幕 after a willing sacrif
 
 | Region | Style | What its teacher saw |
 | --- | --- | --- |
-| 溪山 | 孤灯剑法 → **独白剑法** Monologue | Was to fight a duel that would have prevented it all. The other never came |
+| 溪山 | **孤影剑法** Lone Shadow (once 孤灯剑法) | Was to fight a duel that would have prevented it all. The other never came |
 | | 问脉手 | A physician who treated both sides and was asked by both whom they should let die |
 | | 归雁弓 ◆ | Carried the real letter, tied to an arrow. It was found too late |
 | | 流萤飞刀 ◆ | Grew up in the troupe, and plays catch alone since autumn |
@@ -314,7 +314,7 @@ The fate of the sixth school colours each of them. 落幕 after a willing sacrif
 | Today | Proposal |
 | --- | --- |
 | 无灯巷 Lampless Lane | 无声巷 Lane without a Sound |
-| 孤灯剑法 Lone Lamp | 独白剑法 Monologue: the one who speaks alone, against the chorus. Its moves need new names too |
+| 孤灯剑法 Lone Lamp | **孤影剑法** Lone Shadow, done in 0.24.0 with all its moves. 独白剑法 Monologue is free for later use |
 | 守灯人 Keeper of the Lamp | 守台人 Keeper of the Stage |
 
 ## 13. What stands close, and how we differ

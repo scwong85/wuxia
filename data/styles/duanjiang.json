@@ -9,6 +9,7 @@
 	"stance": "sabre_idle",
 	"weapon": { "model": "Sabre", "tip": 1.04 },
 	"brush": { "split": 0.1, "wash": 0, "bump": 0 },
+	"paint": { "falls": "spray", "trace": "gap" },
 	"sign": {
 		"rule": "cut_off",
 		"name": "截流",
@@ -338,7 +339,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "rain" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"duanjiang.5b": {
 			"name": "一刀断江",
@@ -370,7 +371,7 @@
 			"hitStopMs": 190,
 			"shock": 3.4,
 			"hint": "Everything in one cut: a line nearly ten metres long.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"duanjiang.great": {
 			"name": "大江倒流",
@@ -403,7 +404,7 @@
 			"shock": 3.4,
 			"hint": "The cut lands, and the river comes back over it.",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"duanjiang.great2": {
 			"name": "大江倒流",
@@ -445,7 +446,7 @@
 			"hint": "The cut lands, and the river comes back over it.",
 			"glyph": "江",
 			"final": { "damage": 2.2, "posture": 36, "heavy": true, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

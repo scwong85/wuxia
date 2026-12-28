@@ -45,6 +45,8 @@ class Gate extends Signature:
 			_left = num("stands")
 			who.show_art("firm", _at, who.facing(), 1.0)
 			plant("Spear", _at, _left)
+			var side: Vector3 = who.heading().cross(Vector3.UP).normalized() * float(num("reach")) * 0.6
+			line("beam", _at - side, _at + side)
 
 	func tick(delta: float) -> void:
 		if _left <= 0.0:

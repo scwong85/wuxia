@@ -10,7 +10,8 @@
 	"stance": "knife_idle",
 	"stands": [3.5, 6.5],
 	"weapon": { "model": "Stone", "tip": 0.1 },
-	"brush": { "split": 0, "wash": 0.5, "bump": 0.3 },
+	"brush": { "split": 0, "wash": 0.5, "bump": 0.3, "form": "beads" },
+	"paint": { "falls": "go", "trace": "board" },
 	"sign": {
 		"rule": "board",
 		"name": "围",
@@ -38,9 +39,9 @@
 	"moves": {
 		"luozi.light1": {
 			"name": "小飞",
-			"clip": "knife_throw",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "fan_point",
+			"clipFromMs": 183,
+			"clipSpeed": 1.1,
 			"lengthMs": 380,
 			"hitWindowsMs": [[70, 100]],
 			"dodgeFromMs": 110,
@@ -63,9 +64,9 @@
 		},
 		"luozi.light2": {
 			"name": "大飞",
-			"clip": "knife_low",
-			"clipFromMs": 0,
-			"clipSpeed": 1,
+			"clip": "fan_flick",
+			"clipFromMs": 326,
+			"clipSpeed": 1.3,
 			"lengthMs": 380,
 			"hitWindowsMs": [[72, 102]],
 			"dodgeFromMs": 112,
@@ -128,20 +129,14 @@
 			"dash": { "metres": 0, "fromMs": 20, "toMs": 120 },
 			"strokes": [
 				{
-					"ms": [118, 205],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1,
-					"life": 0.8,
-					"reach": 2.6
-				},
-				{
-					"ms": [118, 205],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1,
-					"life": 0.8,
-					"reach": 2.6
+					"ms": [60, 175],
+					"kind": "thrust",
+					"width": 0.16,
+					"life": 0.9,
+					"from": "weapon",
+					"path": "ring",
+					"size": 2.9,
+					"high": -0.35
 				}
 			],
 			"hint": "Takes everybody inside the line of your stones."
@@ -214,20 +209,14 @@
 			"dash": { "metres": 0, "fromMs": 20, "toMs": 120 },
 			"strokes": [
 				{
-					"ms": [118, 205],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1,
-					"life": 0.8,
-					"reach": 2.6
-				},
-				{
-					"ms": [118, 205],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1,
-					"life": 0.8,
-					"reach": 2.6
+					"ms": [60, 175],
+					"kind": "thrust",
+					"width": 0.16,
+					"life": 0.9,
+					"from": "weapon",
+					"path": "ring",
+					"size": 2.9,
+					"high": -0.35
 				}
 			]
 		},
@@ -305,7 +294,7 @@
 			"knockback": 1.2,
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [],
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"luozi.finisher": {
 			"name": "收官",
@@ -354,36 +343,82 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.4,
-					"life": 1.2,
-					"reach": 5
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.4,
-					"life": 1.2,
-					"reach": 5
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.4,
-					"life": 1,
-					"reach": 4
+					"width": 0.22,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 10.88,
+					"turn": 0,
+					"out": -2.56,
+					"high": -1,
+					"form": "beam"
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.4,
-					"life": 1,
-					"reach": 4
+					"width": 0.22,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 10.88,
+					"turn": 90,
+					"out": -2.56,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [610, 725],
+					"kind": "thrust",
+					"width": 0.22,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 10.88,
+					"turn": 0,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [630, 745],
+					"kind": "thrust",
+					"width": 0.22,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 10.88,
+					"turn": 90,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [995, 1110],
+					"kind": "thrust",
+					"width": 0.22,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 10.88,
+					"turn": 0,
+					"out": 2.56,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [1015, 1130],
+					"kind": "thrust",
+					"width": 0.22,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 10.88,
+					"turn": 90,
+					"out": 2.56,
+					"high": -1,
+					"form": "beam"
 				}
 			],
 			"steady": true,
@@ -408,43 +443,89 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.61,
-					"life": 1.2,
-					"reach": 5.6
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.61,
-					"life": 1.2,
-					"reach": 5.6
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.61,
-					"life": 1,
-					"reach": 4.6
+					"width": 0.25,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 13.6,
+					"turn": 0,
+					"out": -3.2,
+					"high": -1,
+					"form": "beam"
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.61,
-					"life": 1,
-					"reach": 4.6
+					"width": 0.25,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 13.6,
+					"turn": 90,
+					"out": -3.2,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [610, 725],
+					"kind": "thrust",
+					"width": 0.25,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 13.6,
+					"turn": 0,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [630, 745],
+					"kind": "thrust",
+					"width": 0.25,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 13.6,
+					"turn": 90,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [995, 1110],
+					"kind": "thrust",
+					"width": 0.25,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 13.6,
+					"turn": 0,
+					"out": 3.2,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [1015, 1130],
+					"kind": "thrust",
+					"width": 0.25,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 13.6,
+					"turn": 90,
+					"out": 3.2,
+					"high": -1,
+					"form": "beam"
 				}
 			],
 			"steady": true,
 			"hitStopMs": 120,
 			"shock": 1.4,
 			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3 },
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "rain" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"luozi.great": {
 			"name": "满盘皆落",
@@ -463,43 +544,89 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.74,
-					"life": 1.2,
-					"reach": 5.96
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.74,
-					"life": 1.2,
-					"reach": 5.96
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.74,
-					"life": 1,
-					"reach": 4.96
+					"width": 0.27,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 15.23,
+					"turn": 0,
+					"out": -3.58,
+					"high": -1,
+					"form": "beam"
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.74,
-					"life": 1,
-					"reach": 4.96
+					"width": 0.27,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 15.23,
+					"turn": 90,
+					"out": -3.58,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [610, 725],
+					"kind": "thrust",
+					"width": 0.27,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 15.23,
+					"turn": 0,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [630, 745],
+					"kind": "thrust",
+					"width": 0.27,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 15.23,
+					"turn": 90,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [995, 1110],
+					"kind": "thrust",
+					"width": 0.27,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 15.23,
+					"turn": 0,
+					"out": 3.58,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [1015, 1130],
+					"kind": "thrust",
+					"width": 0.27,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 15.23,
+					"turn": 90,
+					"out": 3.58,
+					"high": -1,
+					"form": "beam"
 				}
 			],
 			"steady": true,
 			"hitStopMs": 120,
 			"shock": 1.4,
 			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"luozi.great2": {
 			"name": "满盘皆落",
@@ -518,36 +645,82 @@
 			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
 			"strokes": [
 				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.R",
-					"width": 1.9,
-					"life": 1.2,
-					"reach": 6.44
-				},
-				{
-					"ms": [400, 540],
-					"kind": "cut",
-					"from": "hand.L",
-					"width": 1.9,
-					"life": 1.2,
-					"reach": 6.44
-				},
-				{
-					"ms": [970, 1060],
+					"ms": [340, 455],
 					"kind": "thrust",
-					"from": "hand.R",
-					"width": 1.9,
-					"life": 1,
-					"reach": 5.44
+					"width": 0.29,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 17.41,
+					"turn": 0,
+					"out": -4.1,
+					"high": -1,
+					"form": "beam"
 				},
 				{
-					"ms": [970, 1060],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "hand.L",
-					"width": 1.9,
-					"life": 1,
-					"reach": 5.44
+					"width": 0.29,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 17.41,
+					"turn": 90,
+					"out": -4.1,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [610, 725],
+					"kind": "thrust",
+					"width": 0.29,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 17.41,
+					"turn": 0,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [630, 745],
+					"kind": "thrust",
+					"width": 0.29,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 17.41,
+					"turn": 90,
+					"out": 0,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [995, 1110],
+					"kind": "thrust",
+					"width": 0.29,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 17.41,
+					"turn": 0,
+					"out": 4.1,
+					"high": -1,
+					"form": "beam"
+				},
+				{
+					"ms": [1015, 1130],
+					"kind": "thrust",
+					"width": 0.29,
+					"life": 2,
+					"from": "weapon",
+					"path": "across",
+					"size": 17.41,
+					"turn": 90,
+					"out": 4.1,
+					"high": -1,
+					"form": "beam"
 				}
 			],
 			"steady": true,
@@ -555,7 +728,7 @@
 			"shock": 1.4,
 			"final": { "damage": 3.2, "posture": 50, "heavy": true, "heldBonus": 1.3, "knockback": 2.4 },
 			"glyph": "弈",
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "rain", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

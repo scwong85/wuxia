@@ -9,6 +9,7 @@
 	"stance": "spear_idle",
 	"weapon": { "model": "Spear", "tip": 1.66 },
 	"brush": { "split": 0.35, "wash": 0, "bump": 0 },
+	"paint": { "falls": "dust", "trace": "dust" },
 	"sign": {
 		"rule": "row",
 		"name": "阵",
@@ -47,7 +48,17 @@
 			"qi": 0,
 			"knockback": 1,
 			"dash": { "metres": 0.7, "fromMs": 30, "toMs": 110 },
-			"strokes": [{ "ms": [60, 130], "kind": "thrust", "from": "weapon", "width": 0.32, "life": 0.4 }]
+			"strokes": [
+				{
+					"ms": [2, 117],
+					"kind": "thrust",
+					"width": 0.3,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "line",
+					"size": 3.2
+				}
+			]
 		},
 		"pozhen.light2": {
 			"name": "连刺",
@@ -65,13 +76,25 @@
 			"knockback": 0.6,
 			"dash": { "metres": 0.9, "fromMs": 30, "toMs": 200 },
 			"strokes": [
-				{ "ms": [56, 108], "kind": "thrust", "from": "weapon", "width": 0.28, "life": 0.35 },
 				{
-					"ms": [162, 218],
+					"ms": [0, 113],
 					"kind": "thrust",
+					"width": 0.26,
+					"life": 0.5,
 					"from": "weapon",
-					"width": 0.34,
-					"life": 0.45
+					"path": "line",
+					"size": 3.2,
+					"turn": -5
+				},
+				{
+					"ms": [108, 223],
+					"kind": "thrust",
+					"width": 0.32,
+					"life": 0.5,
+					"from": "weapon",
+					"path": "line",
+					"size": 3.4,
+					"turn": 5
 				}
 			]
 		},
@@ -110,12 +133,13 @@
 			"dash": { "metres": 3.4, "fromMs": 40, "toMs": 170 },
 			"strokes": [
 				{
-					"ms": [62, 175],
+					"ms": [10, 125],
 					"kind": "thrust",
-					"from": "weapon",
 					"width": 0.6,
-					"life": 0.7,
-					"reach": 0.9
+					"life": 0.9,
+					"from": "weapon",
+					"path": "line",
+					"size": 4.6
 				}
 			],
 			"heavy": true,
@@ -177,49 +201,80 @@
 			"knockback": 0.3,
 			"dash": { "metres": 1.8, "fromMs": 60, "toMs": 660 },
 			"strokes": [
-				{ "ms": [60, 102], "kind": "thrust", "from": "weapon", "width": 0.28, "life": 0.35 },
 				{
-					"ms": [142, 184],
+					"ms": [0, 115],
 					"kind": "thrust",
+					"width": 0.24,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": -10,
+					"high": 0.2
 				},
 				{
-					"ms": [224, 266],
+					"ms": [82, 197],
 					"kind": "thrust",
+					"width": 0.24,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": 7,
+					"high": -0.2
 				},
 				{
-					"ms": [306, 348],
+					"ms": [164, 279],
 					"kind": "thrust",
+					"width": 0.24,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": -4,
+					"high": 0.1
 				},
 				{
-					"ms": [388, 430],
+					"ms": [246, 361],
 					"kind": "thrust",
+					"width": 0.24,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": 11,
+					"high": 0
 				},
 				{
-					"ms": [470, 512],
+					"ms": [328, 443],
 					"kind": "thrust",
+					"width": 0.24,
+					"life": 0.35,
 					"from": "weapon",
-					"width": 0.28,
-					"life": 0.35
+					"path": "line",
+					"size": 3.6,
+					"turn": -8,
+					"high": -0.1
 				},
 				{
-					"ms": [608, 690],
+					"ms": [410, 525],
 					"kind": "thrust",
+					"width": 0.24,
+					"life": 0.35,
 					"from": "weapon",
+					"path": "line",
+					"size": 3.6,
+					"turn": 3,
+					"high": 0.25
+				},
+				{
+					"ms": [558, 673],
+					"kind": "thrust",
 					"width": 0.7,
 					"life": 0.7,
-					"reach": 0.6
+					"from": "weapon",
+					"path": "line",
+					"size": 4.2
 				}
 			],
 			"final": { "damage": 1.5, "posture": 24, "knockback": 3.6, "heavy": true },
@@ -242,12 +297,34 @@
 			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
 			"strokes": [
 				{
-					"ms": [424, 790],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "weapon",
-					"width": 1.5,
+					"width": 0.7,
 					"life": 1.2,
-					"reach": 0.9
+					"from": "weapon",
+					"path": "line",
+					"size": 4.8,
+					"turn": 0
+				},
+				{
+					"ms": [450, 565],
+					"kind": "thrust",
+					"width": 0.7,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 4.8,
+					"turn": 8
+				},
+				{
+					"ms": [540, 655],
+					"kind": "thrust",
+					"width": 1.4,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 4.8,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -359,7 +436,7 @@
 				}
 			],
 			"heavy": true,
-			"rain": { "tier": 3, "radius": 2.2, "count": 24, "kind": "flakes" }
+			"rain": { "tier": 3, "radius": 2.2, "count": 24 }
 		},
 		"pozhen.5b": {
 			"name": "破阵",
@@ -378,12 +455,34 @@
 			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
 			"strokes": [
 				{
-					"ms": [424, 790],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "weapon",
-					"width": 1.72,
+					"width": 0.78,
 					"life": 1.2,
-					"reach": 1.5
+					"from": "weapon",
+					"path": "line",
+					"size": 5.65,
+					"turn": 0
+				},
+				{
+					"ms": [450, 565],
+					"kind": "thrust",
+					"width": 0.78,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 5.65,
+					"turn": 8
+				},
+				{
+					"ms": [540, 655],
+					"kind": "thrust",
+					"width": 1.57,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 5.65,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -393,7 +492,7 @@
 			"shock": 1.8,
 			"final": { "damage": 2.6, "posture": 40, "knockback": 4.4 },
 			"hint": "Charge straight through their line.",
-			"rain": { "tier": 1, "radius": 5, "count": 50, "kind": "flakes" }
+			"rain": { "tier": 1, "radius": 5, "count": 50 }
 		},
 		"pozhen.great": {
 			"name": "千军辟易",
@@ -412,12 +511,54 @@
 			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
 			"strokes": [
 				{
-					"ms": [424, 790],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "weapon",
-					"width": 1.86,
+					"width": 0.85,
 					"life": 1.2,
-					"reach": 1.86
+					"from": "weapon",
+					"path": "line",
+					"size": 6.16,
+					"turn": 0
+				},
+				{
+					"ms": [450, 565],
+					"kind": "thrust",
+					"width": 0.85,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.16,
+					"turn": 8
+				},
+				{
+					"ms": [540, 655],
+					"kind": "thrust",
+					"width": 0.85,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.16,
+					"turn": -8
+				},
+				{
+					"ms": [795, 910],
+					"kind": "thrust",
+					"width": 0.85,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.16,
+					"turn": 14
+				},
+				{
+					"ms": [930, 1045],
+					"kind": "thrust",
+					"width": 1.71,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.16,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -427,7 +568,7 @@
 			"shock": 1.8,
 			"final": { "damage": 2.6, "posture": 40, "knockback": 4.4, "heavy": true },
 			"hint": "One spear, and an army gives way.",
-			"rain": { "tier": 2, "radius": 9, "count": 60, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 9, "count": 60, "each": true }
 		},
 		"pozhen.great2": {
 			"name": "千军辟易",
@@ -446,12 +587,64 @@
 			"dash": { "metres": 8, "fromMs": 430, "toMs": 790 },
 			"strokes": [
 				{
-					"ms": [424, 790],
+					"ms": [360, 475],
 					"kind": "thrust",
-					"from": "weapon",
-					"width": 2.04,
+					"width": 0.92,
 					"life": 1.2,
-					"reach": 2.34
+					"from": "weapon",
+					"path": "line",
+					"size": 6.84,
+					"turn": 0
+				},
+				{
+					"ms": [450, 565],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.84,
+					"turn": 8
+				},
+				{
+					"ms": [540, 655],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.84,
+					"turn": -8
+				},
+				{
+					"ms": [785, 900],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.84,
+					"turn": 14
+				},
+				{
+					"ms": [910, 1025],
+					"kind": "thrust",
+					"width": 0.92,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.84,
+					"turn": -14
+				},
+				{
+					"ms": [1035, 1150],
+					"kind": "thrust",
+					"width": 1.85,
+					"life": 1.2,
+					"from": "weapon",
+					"path": "line",
+					"size": 6.84,
+					"turn": 0
 				}
 			],
 			"heavy": true,
@@ -462,7 +655,7 @@
 			"final": { "damage": 2.6, "posture": 40, "knockback": 4.4, "heavy": true },
 			"hint": "One spear, and an army gives way.",
 			"glyph": "阵",
-			"rain": { "tier": 2, "radius": 10, "count": 75, "kind": "flakes", "each": true }
+			"rain": { "tier": 2, "radius": 10, "count": 75, "each": true }
 		}
 	},
 	"arts": {

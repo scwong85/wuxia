@@ -8,6 +8,7 @@ signal showed(what: String, at: Vector3, direction: Vector3, size: float)  ## th
 signal acted(what: String, id: String, dash: float)  ## something the other games have to be told
 
 const Kind := FightState.Kind
+const PATH_STEP: float = 0.04  ## a stroke with a way of its own has 25 points
 const RADIUS: float = 0.4
 const SPEED: float = 5.2
 const BLEND: float = 0.06
@@ -116,7 +117,7 @@ var _venom_bite: float = 0.0
 var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after a parry
 
 
-func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 8) -> void:
+func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 20) -> void:
 	super(kind)
 	if beast:
 		for size: String in Beast.KINDS[kind]:
@@ -599,7 +600,10 @@ func turn_to(way: Vector3) -> void:
 ## Starts a move exactly like this, without aiming.
 func start(id: String, heading: Vector3, dash: float) -> void:
 	_leave()
-	var move: Dictionary = build.tune(_shaped(id), style()["id"], part_of(id), build.way_for(style(), id))
+	var plain: Dictionary = move_of(id)
+	var shaped: Dictionary = _shaped(id)
+	var grown: float = float(shaped["shape"].get("radius", 1.0)) / maxf(float(plain["shape"].get("radius", 1.0)), 0.01)
+	var move: Dictionary = build.tune(shaped, style()["id"], part_of(id), build.way_for(style(), id), grown)
 	_heading = heading
 	form = FormClock.new(move)
 	form.id = id
@@ -942,12 +946,33 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 				strokes.append(fresh)
 				fresh.start(look, tint, faint, style().get("brush", {}), str(build.about().get("spread", "")))
 				_drawing[i] = fresh
+			if look.has("path"):
+				_draw_path(_drawing[i], look, running.ms, time)
+				continue
 			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" and not beast else str(look["from"]))
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
 			var beyond: Vector3 = (line[0] - line[1]).normalized() * float(look.get("reach", 0.0))
 			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time + float(look.get("late", 0.0)))
 		elif _drawing.has(i) and running.ms > float(look["ms"][1]):
+			if look.has("path"):
+				_draw_path(_drawing[i], look, INF, time)
 			_drawing[i].finish_now()
+
+
+## A stroke with a way of its own, see BrushPath. It hangs on where the hero stood when it began.
+func _draw_path(stroke: RibbonStroke, look: Dictionary, ms: float, time: float) -> void:
+	if stroke.ends_at != INF:
+		return
+	var what: String = look["path"]
+	if stroke.drawn == 0.0:
+		var turn: float = 0.0 if BrushPath.still(what) else atan2(_heading.x, _heading.z) + deg_to_rad(float(look.get("turn", 0.0)))
+		stroke.stands = Transform3D(Basis(Vector3.UP, turn), position)
+	var share: float = clampf((ms - float(look["ms"][0])) / (float(look["ms"][1]) - float(look["ms"][0])), 0.0, 1.0)
+	var beyond: Vector3 = Vector3(0, float(look.get("high", 0.0)), float(look.get("out", 0.0)))
+	while stroke.drawn < share or share == 1.0 and stroke.drawn <= 1.0:
+		var spot: Vector3 = stroke.stands * (BrushPath.at(what, stroke.drawn, float(look["size"])) + beyond)
+		stroke.add(spot, spot + Vector3.DOWN, time + float(look.get("late", 0.0)))
+		stroke.drawn += PATH_STEP if stroke.path.form != "beads" else PATH_STEP * 0.4
 
 
 func tick_strokes(now: float) -> void:

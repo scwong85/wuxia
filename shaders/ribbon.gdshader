@@ -12,6 +12,8 @@ uniform float split = 0.0;  // the brush falls apart into single hairs, like rai
 uniform float wash = 0.0;  // thin, watery ink
 uniform float bump = 0.0;  // round, cloudy edges
 uniform float colouring = 0.0;  // how much of the stroke takes the colour
+uniform vec3 edge_colour : source_color = vec3(0.7, 0.1, 0.1);
+uniform float edged = 0.0;  // how much of the rim keeps this colour
 uniform int spread = 0;  // 1 flame, 2 frost, 3 earth, 4 wind, 5 void, 6 plain
 
 void fragment() {
@@ -57,5 +59,6 @@ void fragment() {
 	float rim = smoothstep(0.62, 0.95, across);
 	vec3 ink = mix(ink_colour, vec3(0.40, 0.41, 0.45), wash * (0.35 + 0.65 * smoothstep(0.15, 0.8, edge)));
 	ALBEDO = mix(ink, accent, clamp(max(rim * 0.75 + (1.0 - wet) * 0.2, coloured), 0.0, 1.0));
+	ALBEDO = mix(ALBEDO, edge_colour, edged * smoothstep(0.55, 0.85, across + (blot - 0.5) * 0.3));
 	ALPHA = body * (1.0 - age * age) * strength * (1.0 - wash * 0.25) * step(UV2.x, clock);
 }

@@ -7,17 +7,25 @@ const EARTH: Color = Color(0.62, 0.36, 0.14, 1.0)
 const MOON: Color = Color(0.56, 0.70, 0.84, 1.0)
 const LEAF: Color = Color(0.30, 0.56, 0.30, 1.0)
 const GOLD: Color = Color(0.93, 0.70, 0.22, 1.0)
+const LINES: Dictionary[String, float] = {"rope": 2.6, "thread": 0.7, "line": 0.8, "chalk": 4.0, "cut": 0.5, "beam": 1.4}  ## how long each stays
+const PICTURES: float = 0.45  ## pictures are larger than needles of rain, so fewer of them fall
+const AT_THE_FEET: Array[InkMarks.Mark] = [InkMarks.Mark.SHADE, InkMarks.Mark.DARK, InkMarks.Mark.WINE, InkMarks.Mark.FLAGS]
+const DUSTY: Array[InkMarks.Mark] = [InkMarks.Mark.DUST, InkMarks.Mark.HOLLOW, InkMarks.Mark.SETTLE]
+const MOST_TRACE: float = 4.2  ## metres
+const LONG: Array[InkMarks.Mark] = [InkMarks.Mark.SLIT, InkMarks.Mark.DEEP, InkMarks.Mark.GAP, InkMarks.Mark.DUST, InkMarks.Mark.WIND]
 
 var marks: InkMarks
 var camera: FightCamera
 var sound: FightSound
 var watched: Fighter  ## the camera only answers to this fighter's fights
 var rain: InkRain = InkRain.new()
+var lines: InkLines = InkLines.new()
 var glyph: GroundGlyph = GroundGlyph.new()
 var planted: Planted = Planted.new()
 var now: float = 0.0
 var _rained: Dictionary[Fighter, FormClock] = {}  ## whose running form has brought its rain
 var _later: Array[Dictionary] = []
+var _traced: Dictionary[Fighter, float] = {}  ## when each left its last trace
 var _shadows: Array[Afterimage] = []
 var _strokes: Dictionary[Fighter, Dictionary] = {}  ## the last stroke of whoever leaves afterimages: {clip, at, speed}
 
@@ -31,6 +39,7 @@ func _init(ink: InkMarks, eye: FightCamera, ear: FightSound, hero: Fighter) -> v
 
 func _ready() -> void:
 	add_child(rain)
+	add_child(lines)
 	add_child(glyph)
 	add_child(planted)
 	Events.hit_landed.connect(_on_hit)
@@ -66,6 +75,7 @@ func tick(time: float) -> void:
 		one.tick(time - now)
 	now = time
 	rain.tick(time)
+	lines.tick(time)
 	glyph.tick(time)
 	planted.tick(time)
 	for i: int in range(_later.size() - 1, -1, -1):
@@ -85,6 +95,7 @@ func _on_hit(hit: Dictionary) -> void:
 		_later.append({"at": now + float(family["splashDelayMs"]) / 1000.0, "do": spill})
 	else:
 		spill.call()
+	_mark_hit(hit, attacker)
 	var quiet: float = _quiet(attacker)
 	sound.play("contact_" + family["sound"], (0.0 if heavy else -3.0) + quiet, 0.9 if heavy else 1.0)
 	if attacker.style().get("weapon", {}).get("model", "") == Person.GUARDS:
@@ -108,11 +119,23 @@ func _on_thing(kind: String, at: Vector3, way: Vector3, from: Fighter, broke: bo
 func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: float) -> void:
 	var ink: Color = Color(who.tint, 1.0)
 	var wide: float = size * lerpf(0.7, 1.0, who.faint)
+	if what.begins_with("line:"):
+		var thing: String = what.get_slice(":", 1)
+		var from: Variant = _whose(who, at)
+		var goal: Variant = _whose(who, at + direction * size)
+		var high: Vector3 = Vector3(0, float(InkLines.KINDS[thing][3]), 0) if InkLines.KINDS.has(thing) else Vector3.ZERO
+		if InkLines.KINDS.has(thing):
+			lines.draw(thing, from if from != null else at + high, goal if goal != null else at + direction * size + high, now, LINES[thing], colour_of(who), who.faint)
+		return
+	if what.begins_with("mark:"):
+		marks.trace(InkMarks.named(what.get_slice(":", 1)), at, direction, size, now, colour_of(who), InkMarks.TRACE_LIFE, 0.85 * who.faint)
+		return
 	if what.begins_with("plant:"):
 		planted.plant(what.get_slice(":", 1), at, direction, now + size * 4.0)
+		if what in ["plant:Arrow", "plant:Stone"]:
+			return
 		marks.stain(at, 0.6, now, Color(ink, 0.6), InkMarks.Mark.RING)
-		if what != "plant:Stone":
-			sound.play("land", _quiet(who) - 2.0, 0.8)
+		sound.play("land", _quiet(who) - 2.0, 0.8)
 		return
 	if what.begins_with("lift:"):
 		planted.lift(what.get_slice(":", 1), at)
@@ -127,7 +150,8 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 				var spot: Vector3 = at + Vector3(cos(side), 0, sin(side)) * size * (0.25 + 0.55 * fmod(i * 0.37 + now * 0.3, 1.0))
 				marks.stain(spot, 1.5, now, Color(grey, 0.42))
 				marks.splash(spot + Vector3(0, 0.6, 0), Vector3(cos(side + 1.6), 0.5, sin(side + 1.6)) * 0.4, now, Color(grey, 0.5), 0.9 * who.faint)
-			rain.fall(at, size, 10 if Settings.low_detail() else 22, now, grey, who.faint, "flakes")
+			rain.fall(at, size, 10 if Settings.low_detail() else 22, now, grey, who.faint, "grains")
+			marks.trace(InkMarks.Mark.SETTLE, at, Vector3.FORWARD, size, now, grey, 1.6, 0.7 * who.faint)
 			marks.stain(at, size, now, Color(ink, 0.35), InkMarks.Mark.RING)
 		"burst":
 			marks.sparks(at + Vector3(0, 0.9, 0), wide, now, ink)
@@ -150,16 +174,14 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 			marks.stain(at, wide, now, Color(ink, 0.6), InkMarks.Mark.RING)
 			marks.splash(at + Vector3(0, 0.9, 0), direction, now, ink, 0.8 * who.faint)
 		"again":  # one more blow at the same enemy: thin needles, all on one spot
-			if _rains(who):
-				rain.fall(at, 0.3, roundi(8 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint)
+			_shed(who, at, 0.3, 8)
 			marks.splash(at + Vector3(0, 1.15, 0), direction, now, ink, 0.7 * who.faint)
 			marks.stain(at, 0.8 * who.faint, now, Color(ink, 0.8), InkMarks.Mark.RING)
 		"pass":  # the ink runs on from the target to a neighbour
 			for i: int in 4:
 				var step: Vector3 = at + direction * size * (i + 1) / 4.0
 				_later.append({"at": now + 0.035 * i, "do": func() -> void:
-					if _rains(who):
-						rain.fall(step, 0.4, roundi(6 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint)
+					_shed(who, step, 0.4, 6)
 					marks.splash(step + Vector3(0, 0.9 if i == 3 else 0.4, 0), direction, now, ink, (0.9 if i == 3 else 0.35) * who.faint)})
 		"curtain":  # a thrust that has become a wide front
 			var side: Vector3 = direction.cross(Vector3.UP).normalized()
@@ -167,12 +189,13 @@ func _on_art(who: Fighter, what: String, at: Vector3, direction: Vector3, size: 
 				var row: Vector3 = at + direction * size * (0.35 + 0.16 * i)
 				_later.append({"at": now + 0.05 + 0.04 * i, "do": func() -> void:
 					for across: float in [-1.1, -0.4, 0.4, 1.1]:
-						for spot: Vector3 in rain.fall(row + side * across, 0.35, roundi(4 * lerpf(0.4, 1.0, who.faint)), now, who.tint, who.faint):
+						for spot: Vector3 in _shed(who, row + side * across, 0.35, 4):
 							marks.splash(spot + Vector3(0, 0.15, 0), direction, now, ink, 0.25 * who.faint)})
 		"fall":  # what goes on after an ultimate
-			var kind: String = "rain" if _rains(who) or who.style()["id"] in ["duanjiang", "talang", "tuichao"] else "flakes"
-			var drops: int = roundi((26.0 if Settings.low_detail() else 44.0) * lerpf(0.4, 1.0, who.faint))
-			for spot: Vector3 in rain.fall(at, size, drops, now, who.tint, who.faint, kind):
+			var trace: String = paint_of(who).get("trace", "")
+			if trace != "":
+				marks.trace(InkMarks.named(trace), at, who.facing(), minf(size * 0.85, 4.0), now, colour_of(who), 1.3, 0.4 * who.faint)
+			for spot: Vector3 in _shed(who, at, size, 44):
 				marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(ink, 0.8), 0.25 * who.faint)
 			marks.stain(at, minf(size * 0.8, 3.6) * who.faint, now, Color(ink, 0.3), InkMarks.Mark.RING)
 		"echo":
@@ -312,7 +335,8 @@ func _on_swung(who: Fighter, move: Dictionary) -> void:
 	if move.has("shock"):
 		# The ground answers when the blow lands, 45 ms after the swing starts.
 		_later.append({"at": now + 0.045, "do": func() -> void:
-			marks.shock(who.position + who.facing() * 0.9, float(move["shock"]) * who.faint, now, Color(who.tint, 0.8))
+			# Whoever leaves a trace of their own needs no black stain on top of it.
+			marks.shock(who.position + who.facing() * 0.9, float(move["shock"]) * who.faint, now, Color(who.tint, 0.8), 0.25 if paint_of(who).get("trace", "") != "" else 0.62)
 			sound.play("body_heavy", 1.0 + _quiet(who), 0.8)
 			if who == watched:
 				camera.kick(Vector3.DOWN, 0.9)})
@@ -328,13 +352,115 @@ func _step_out(who: Fighter, at: Vector3) -> void:
 	free[0].step_out(who, at, _strokes[who])
 
 
-## Needles suit the sword of rain and what flies.
-static func _rains(who: Fighter) -> bool:
-	return who.style()["id"] in ["tingyu", "liuying", "qiansi", "guiyan"]
+## "paint" in the data of a style: what falls when it strikes, what it leaves on the ground, and its one colour, if it has one.
+static func paint_of(who: Fighter) -> Dictionary:
+	return who.style().get("paint", {})
+
+
+static func colour_of(who: Fighter) -> Color:
+	return Color(str(paint_of(who)["touch"])) if paint_of(who).has("touch") else who.tint
+
+
+## What this style sheds, and nothing for a style that sheds nothing. `count` is for needles of rain.
+func _shed(who: Fighter, at: Vector3, radius: float, count: float) -> PackedVector3Array:
+	var kind: String = paint_of(who).get("falls", "")
+	if kind == "":
+		return []
+	var few: float = count * (1.0 if kind == "rain" else PICTURES) * (0.55 if Settings.low_detail() else 1.0) * lerpf(0.4, 1.0, who.faint)
+	return rain.fall(at, radius, maxi(roundi(few), 1), now, colour_of(who), who.faint, kind)
+
+
+## Who stands at the end of a line, so that a rope goes along with them.
+static func _whose(who: Fighter, at: Vector3) -> Fighter:
+	for one: Fighter in [who] + who.foes:
+		if is_instance_valid(one) and one.alive() and Fighter.flat(one.position).distance_to(Fighter.flat(at)) < 0.6:
+			return one
+	return null
+
+
+## What a hit of this style leaves on the enemy: a red line that opens late, a hair line, a small picture under a thrown thing.
+func _mark_hit(hit: Dictionary, who: Fighter) -> void:
+	var paint: Dictionary = paint_of(who)
+	var at: Vector3 = hit["at"]
+	var side: Vector3 = (hit["direction"] as Vector3).cross(Vector3.UP).normalized()
+	match str(paint.get("hit", "")):
+		"cut":
+			var slant: Vector3 = side * randf_range(0.5, 0.75) * (1.0 if randf() < 0.5 else -1.0) + Vector3(0, randf_range(-0.45, 0.45), 0)
+			lines.draw("cut", at - slant, at + slant, now, 0.6, colour_of(who), who.faint, 1.6 if hit["heavy"] else 1.0, 0.13)
+		"thread":
+			var reach: Vector3 = Vector3(randf_range(-0.35, 0.35), randf_range(-0.5, 0.5), randf_range(-0.35, 0.35))
+			lines.draw("thread", at, at + reach, now, 0.9, who.tint, who.faint)
+		"mark":
+			if who.tier() >= 1 or hit["heavy"]:
+				_trace(who, InkMarks.named(paint["trace"]), (hit["target"] as Fighter).position, 0.75, 1.8, 0.6)
+
+
+func _trace(who: Fighter, mark: InkMarks.Mark, at: Vector3, size: float, life: float, dark: float) -> void:
+	marks.trace(mark, Vector3(at.x, maxf(at.y, 0.0), at.z), who.heading(), size * lerpf(0.75, 1.0, who.faint), now,
+			colour_of(who).lerp(InkRain.GREY, 0.6) if mark in DUSTY else colour_of(who), life, dark * lerpf(0.55, 1.0, who.faint))
+
+
+## The trace on the ground: under every 强 and 绝, and from the second mastery on under 攻 too.
+func _leave_trace(who: Fighter, move: Dictionary) -> void:
+	var paint: Dictionary = paint_of(who)
+	var part: String = who.part_of(who.form.id) if who.form != null else ""
+	if paint.get("trace", "") == "" or part == "" or part == "basic" and who.tier() < 1 or part != "strong" and paint.get("quiet", false):
+		return
+	if now - _traced.get(who, -9.0) < (0.3 if part == "ultimate" else 0.22):
+		return
+	_traced[who] = now
+	var mark: InkMarks.Mark = InkMarks.named(paint["trace"])
+	var shape: Dictionary = move["shape"]
+	var ahead: float = 0.0
+	var size: float = 0.8
+	match str(shape["type"]):
+		"arc":
+			ahead = float(shape["radius"]) * 0.5
+			size = float(shape["radius"]) * 0.6
+		"capsule":
+			ahead = float(shape["length"]) * 0.7
+			size = 0.6 + float(shape["radius"]) * 0.5
+		"line":
+			ahead = float(shape["length"]) * 0.52
+			size = float(shape["length"]) * 0.5 if mark in LONG else clampf(float(shape["width"]) * 0.8, 0.9, float(shape["length"]) * 0.5)
+		"circle":
+			ahead = float(shape.get("forward", 0.0))
+			size = float(shape["radius"]) * 0.92
+		_:
+			if part == "basic":
+				return
+			size = 1.5
+	if mark in AT_THE_FEET:
+		ahead = -0.4 if part != "ultimate" else 0.0
+		size = clampf(size, 1.1, 1.5) if mark == InkMarks.Mark.SHADE else size
+	# The larger the picture, the paler: the ground and the character on it stay to be seen.
+	size = minf(size, MOST_TRACE)
+	_trace(who, mark, who.position + who.heading() * ahead, size, {"basic": 1.5, "strong": 2.6, "ultimate": 3.4}.get(part, 2.0), {"basic": 0.5}.get(part, clampf(1.0 - size * 0.13, 0.42, 0.8)))
+	if part != "ultimate":
+		_shed(who, who.position + who.heading() * ahead, size * 0.7, 12 + 4 * who.tier() if part != "basic" else 3 + 3 * who.tier())
+
+
+## Powder has no blade that a stroke could follow: a wide, grainy cloud without an edge.
+func _puff(who: Fighter, move: Dictionary) -> void:
+	var shape: Dictionary = move["shape"]
+	var far: float = float(shape.get("radius", 2.5))
+	var grey: Color = who.tint.lerp(Color(0.40, 0.38, 0.46), 0.6)
+	var open: float = deg_to_rad(float(shape.get("degrees", 360.0))) * 0.42
+	var middle: Vector3 = who.position + who.heading() * float(shape.get("forward", 0.0))
+	for i: int in 4 if Settings.low_detail() else 7:
+		var way: Vector3 = who.heading().rotated(Vector3.UP, lerpf(-open, open, i / 6.0))
+		var spot: Vector3 = middle + way * far * (0.45 + 0.4 * fmod(i * 0.62, 1.0))
+		_later.append({"at": now + 0.03 * i, "do": func() -> void:
+			rain.fall(spot, 0.45, 3, now, grey, who.faint, "dust")
+			rain.fall(spot, 0.6, 3, now, grey, who.faint, "grains")
+			marks.trace(InkMarks.Mark.SETTLE, spot, way, 0.9, now, grey, 1.8, 0.6 * who.faint)})
 
 
 ## What only a high tier brings: rain over the field, and a character under it all.
 func _paint_more(who: Fighter, move: Dictionary) -> void:
+	if paint_of(who).get("cloud", false):
+		_puff(who, move)
+	_leave_trace(who, move)
 	var first: bool = _rained.get(who) != who.form
 	_rained[who] = who.form
 	if first and move.has("glyph"):
@@ -342,9 +468,8 @@ func _paint_more(who: Fighter, move: Dictionary) -> void:
 	var about: Dictionary = move.get("rain", {})
 	if about.is_empty() or who.tier() < int(about["tier"]) or not first and not about.get("each", false):
 		return
-	var count: int = roundi(float(about["count"]) * (0.55 if Settings.low_detail() else 1.0) * lerpf(0.4, 1.0, who.faint))
 	var middle: Vector3 = who.position + who.heading() * minf(who.form.dash, 2.0) if who.form != null else who.position
-	for spot: Vector3 in rain.fall(middle, float(about["radius"]), count, now, who.tint, who.faint, str(about.get("kind", "rain"))):
+	for spot: Vector3 in _shed(who, middle, float(about["radius"]), float(about["count"])):
 		_later.append({"at": now + 0.15, "do": func() -> void: marks.splash(spot + Vector3(0, 0.15, 0), Vector3.UP * 0.35, now, Color(who.tint, 0.8), 0.22 * who.faint)})
 
 
@@ -355,8 +480,11 @@ func rehearse() -> void:
 		add_child(_shadows[i])
 	_shadows[0].rehearse(watched)
 	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0)
-	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0, "flakes")
+	rain.fall(Vector3.ZERO, 2.0, 6, 0.0, Color.WHITE, 1.0, "snow")
 	rain.tick(0.1)
+	lines.draw("rope", Vector3.ZERO, Vector3(2, 1, 0), 0.0, 1.0, Color.WHITE)
+	lines.tick(0.1)
+	marks.trace(InkMarks.Mark.CRACK, Vector3(-1, 0, 1), Vector3.FORWARD, 0.7, 0.0, Color.WHITE)
 	glyph.write("雨", Vector3.ZERO, 0.0, Color.WHITE)
 	glyph.tick(0.1)
 	marks.stain(Vector3(2, 0, 1), 0.7, 0.0, Color.WHITE, InkMarks.Mark.RING)
@@ -365,6 +493,7 @@ func rehearse() -> void:
 func end_rehearsal() -> void:
 	_shadows[0].visible = false
 	rain.clear()
+	lines.clear()
 	glyph.visible = false
 
 
