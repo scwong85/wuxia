@@ -1,0 +1,178 @@
+{
+	"id": "foe_heron",
+	"name": "影鹭",
+	"english": "Heron of the Reflection",
+	"about": "",
+	"family": "long",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.1, "wash": 0.6, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_heron.peck": {
+			"name": "一啄",
+			"clip": "peck",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 900,
+			"hitWindowsMs": [[478, 540]],
+			"dodgeFromMs": 648,
+			"cancelFromMs": 774,
+			"shape": { "type": "capsule", "length": 2.5, "radius": 0.3 },
+			"damage": 0.95,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 1, "fromMs": 425, "toMs": 500 },
+			"strokes": [
+				{
+					"ms": [465, 545],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.3,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 420
+		},
+		"foe_heron.pecks": {
+			"name": "连啄",
+			"clip": "pecks",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1300,
+			"hitWindowsMs": [[530, 575], [692, 735], [852, 900]],
+			"dodgeFromMs": 936,
+			"cancelFromMs": 1118,
+			"shape": { "type": "capsule", "length": 2.5, "radius": 0.35 },
+			"damage": 0.6,
+			"posture": 13,
+			"qi": 0,
+			"knockback": 0.6,
+			"dash": { "metres": 2, "fromMs": 480, "toMs": 860 },
+			"strokes": [
+				{
+					"ms": [520, 580],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.3,
+					"life": 0.35,
+					"reach": 0.2
+				},
+				{
+					"ms": [685, 740],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.3,
+					"life": 0.35,
+					"reach": 0.2
+				},
+				{
+					"ms": [845, 905],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.3,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 460
+		},
+		"foe_heron.buffet": {
+			"name": "振翼",
+			"clip": "buffet",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1300,
+			"hitWindowsMs": [[735, 815]],
+			"dodgeFromMs": 936,
+			"cancelFromMs": 1118,
+			"shape": { "type": "arc", "radius": 3.2, "degrees": 150 },
+			"damage": 0.8,
+			"posture": 30,
+			"qi": 0,
+			"knockback": 4.2,
+			"dash": { "metres": 0.4, "fromMs": 640, "toMs": 780 },
+			"strokes": [
+				{
+					"ms": [715, 820],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.9,
+					"life": 0.6,
+					"reach": 0.5
+				},
+				{
+					"ms": [715, 820],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.9,
+					"life": 0.6,
+					"reach": 0.5
+				}
+			],
+			"heavy": true,
+			"trackMs": 573
+		},
+		"foe_heron.wheel": {
+			"name": "回翎",
+			"clip": "wheel",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1400,
+			"hitWindowsMs": [[615, 940]],
+			"dodgeFromMs": 1008,
+			"cancelFromMs": 1204,
+			"shape": { "type": "circle", "radius": 2.6, "ahead": 0 },
+			"damage": 0.9,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 1.8,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [
+				{
+					"ms": [600, 950],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.9,
+					"life": 0.7,
+					"reach": 0.6
+				}
+			],
+			"trackMs": 480
+		},
+		"foe_heron.dive": {
+			"name": "坠影",
+			"clip": "dive",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1650,
+			"hitWindowsMs": [[1045, 1120]],
+			"dodgeFromMs": 1188,
+			"cancelFromMs": 1419,
+			"shape": { "type": "circle", "radius": 1.3, "ahead": 1 },
+			"damage": 1.8,
+			"posture": 40,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 5.5, "fromMs": 560, "toMs": 1080 },
+			"strokes": [
+				{
+					"ms": [980, 1120],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.5,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"safeMs": [330, 1000],
+			"heavy": true,
+			"unparryable": true,
+			"shock": 1.8,
+			"trackMs": 940
+		}
+	}
+}

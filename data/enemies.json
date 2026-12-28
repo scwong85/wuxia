@@ -608,5 +608,473 @@
 		"size": 1.06,
 		"xp": 260,
 		"leaps": true
+	},
+	"shieldman": {
+		"name": "藤牌手",
+		"english": "Shield Bearer",
+		"body": "Shieldman",
+		"style": "foe_shield",
+		"rank": "fodder",
+		"health": 72,
+		"posture": 66,
+		"speed": 0.52,
+		"keep": [2.4, 3.8],
+		"attacks": [
+			{ "moves": ["foe_shield.cut"], "reach": [0, 2.8], "weight": 3, "rest": [1.8, 2.8] },
+			{ "moves": ["foe_shield.ram"], "reach": [1.2, 3.6], "weight": 2, "rest": [1.9, 3] },
+			{
+				"moves": ["foe_shield.roll", "foe_shield.cut"],
+				"reach": [3, 5.2],
+				"weight": 2,
+				"rest": [2.2, 3.4]
+			},
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"shield": { "degrees": 150, "leaves": 0.2, "bare": 2.6 },
+		"xp": 9
+	},
+	"crossbowman": {
+		"name": "弩手",
+		"english": "Crossbowman",
+		"body": "Crossbowman",
+		"style": "foe_crossbow",
+		"rank": "fodder",
+		"health": 46,
+		"posture": 44,
+		"speed": 0.5,
+		"keep": [7, 10.5],
+		"attacks": [
+			{
+				"moves": ["foe_crossbow.bolt"],
+				"reach": [3.5, 15],
+				"weight": 3,
+				"rest": [2.6, 4],
+				"far": "also"
+			},
+			{
+				"moves": ["foe_crossbow.three"],
+				"reach": [3.5, 12],
+				"weight": 1,
+				"rest": [3.4, 4.6],
+				"far": "also"
+			},
+			{ "moves": ["foe_crossbow.kick"], "reach": [0, 2.2], "weight": 4, "rest": [1.6, 2.6] }
+		],
+		"perches": true,
+		"xp": 9
+	},
+	"drummer": {
+		"name": "战鼓手",
+		"english": "War Drummer",
+		"body": "Drummer",
+		"style": "foe_drum",
+		"rank": "fodder",
+		"health": 84,
+		"posture": 70,
+		"speed": 0.5,
+		"keep": [4.6, 6.4],
+		"attacks": [
+			{
+				"moves": ["foe_drum.beat"],
+				"reach": [0, 12],
+				"weight": 6,
+				"rest": [4.2, 5.6],
+				"when": "friends"
+			},
+			{ "moves": ["foe_drum.ram"], "reach": [0, 3.4], "weight": 2, "rest": [2, 3.2] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"rally": { "move": "foe_drum.beat", "atMs": 1010, "reach": 12, "seconds": 8, "damage": 1.25 },
+		"xp": 12
+	},
+	"raider": {
+		"name": "水寇",
+		"english": "River Raider",
+		"body": "Raider",
+		"style": "foe_hooks",
+		"rank": "fodder",
+		"health": 50,
+		"posture": 46,
+		"speed": 0.78,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_hooks.drag", "foe_hooks.rake"],
+				"reach": [0, 3.4],
+				"weight": 3,
+				"rest": [1.8, 2.8]
+			},
+			{ "moves": ["foe_hooks.rake"], "reach": [0, 3], "weight": 2, "rest": [1.6, 2.6] },
+			{ "moves": ["foe_hooks.low"], "reach": [0, 2.4], "weight": 1, "rest": [1.8, 2.8] }
+		],
+		"leaps": true,
+		"xp": 8
+	},
+	"healer": {
+		"name": "药婆婆",
+		"english": "Gourd Granny",
+		"body": "Healer",
+		"style": "foe_gourd",
+		"rank": "fodder",
+		"health": 58,
+		"posture": 46,
+		"speed": 0.52,
+		"keep": [5.6, 8],
+		"attacks": [
+			{
+				"moves": ["foe_gourd.pour"],
+				"reach": [0, 14],
+				"weight": 9,
+				"rest": [3.4, 4.6],
+				"when": "hurt",
+				"far": "also"
+			},
+			{
+				"moves": ["foe_gourd.toss"],
+				"reach": [2.6, 10],
+				"weight": 3,
+				"rest": [2.4, 3.6],
+				"far": "also"
+			},
+			{ "moves": ["foe_gourd.dust"], "reach": [0, 2.8], "weight": 4, "rest": [2, 3] }
+		],
+		"mends": { "move": "foe_gourd.pour", "atMs": 1000, "reach": 13, "share": 0.35 },
+		"venom": { "moves": ["foe_gourd.toss", "foe_gourd.dust"], "layers": 1, "bite": 2.5, "seconds": 5 },
+		"xp": 12
+	},
+	"hammerer": {
+		"name": "链锤客",
+		"english": "Chain Hammer",
+		"body": "Hammerer",
+		"style": "foe_meteor",
+		"rank": "elite",
+		"health": 920,
+		"posture": 280,
+		"speed": 0.6,
+		"keep": [3.6, 5],
+		"attacks": [
+			{ "moves": ["foe_meteor.ring"], "reach": [1.4, 4.2], "weight": 3, "rest": [1.2, 1.68] },
+			{ "moves": ["foe_meteor.drop"], "reach": [1.2, 4.6], "weight": 3, "rest": [1.28, 1.76] },
+			{ "moves": ["foe_meteor.cast"], "reach": [2.6, 6], "weight": 3, "rest": [1.12, 1.6] },
+			{
+				"moves": ["foe_meteor.knee", "foe_meteor.ring"],
+				"reach": [0, 2.2],
+				"weight": 3,
+				"rest": [0.96, 1.44]
+			},
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"size": 1.08,
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.5,
+		"xp": 48
+	},
+	"fanlady": {
+		"name": "铁扇娘",
+		"english": "Lady of the Iron Fan",
+		"body": "FanLady",
+		"style": "foe_ironfan",
+		"rank": "elite",
+		"health": 740,
+		"posture": 260,
+		"speed": 0.74,
+		"keep": [2.8, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_ironfan.brush", "foe_ironfan.flick"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.2, 1.8]
+			},
+			{ "moves": ["foe_ironfan.veil"], "reach": [0, 3.6], "weight": 3, "rest": [1.2, 1.8] },
+			{
+				"moves": ["foe_ironfan.moon"],
+				"reach": [3, 8],
+				"weight": 3,
+				"rest": [1.5, 2.1],
+				"far": "also"
+			},
+			{
+				"moves": ["foe_ironfan.flick", "foe_ironfan.whirl"],
+				"reach": [0, 3.4],
+				"weight": 2,
+				"rest": [1.5, 2.1]
+			}
+		],
+		"ward": "breath",
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.3,
+		"leaps": true,
+		"xp": 48
+	},
+	"giant": {
+		"name": "开山汉",
+		"english": "Mountain Splitter",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "elite",
+		"health": 1150,
+		"posture": 360,
+		"speed": 0.48,
+		"keep": [3.2, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.2, 1.76]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"ward": "armour",
+		"size": 1.3,
+		"poise": "heavy",
+		"resist": 0.55,
+		"weight": 0.7,
+		"xp": 55
+	},
+	"wolf": {
+		"name": "灰狼",
+		"english": "Grey Wolf",
+		"body": "Wolf",
+		"style": "foe_wolf",
+		"rank": "fodder",
+		"health": 40,
+		"posture": 36,
+		"speed": 0.92,
+		"keep": [3.6, 5.2],
+		"attacks": [
+			{ "moves": ["foe_wolf.bite"], "reach": [0, 2.6], "weight": 3, "rest": [1.5, 2.6] },
+			{ "moves": ["foe_wolf.leap"], "reach": [2.6, 5.4], "weight": 3, "rest": [1.8, 3] },
+			{
+				"moves": ["foe_wolf.howl"],
+				"reach": [3, 12],
+				"weight": 1,
+				"rest": [2.6, 3.8],
+				"when": "friends"
+			}
+		],
+		"pack": true,
+		"prowls": true,
+		"flanks": true,
+		"leaps": true,
+		"rally": { "move": "foe_wolf.howl", "atMs": 700, "reach": 11, "seconds": 6, "damage": 1.15 },
+		"xp": 6,
+		"drops": { "hide": 0.35 }
+	},
+	"boar": {
+		"name": "野猪",
+		"english": "Wild Boar",
+		"body": "Boar",
+		"style": "foe_boar",
+		"rank": "fodder",
+		"health": 86,
+		"posture": 64,
+		"speed": 0.66,
+		"keep": [4, 6.4],
+		"attacks": [
+			{ "moves": ["foe_boar.gore"], "reach": [0, 2.4], "weight": 2, "rest": [1.8, 2.8] },
+			{ "moves": ["foe_boar.charge"], "reach": [3, 9], "weight": 4, "rest": [2.2, 3.2] },
+			{ "moves": ["foe_boar.whirl"], "reach": [0, 2.2], "weight": 1, "rest": [2, 3] }
+		],
+		"size": 1.05,
+		"prowls": true,
+		"crashes": "foe_boar.charge",
+		"weight": 0.3,
+		"xp": 9,
+		"drops": { "hide": 0.5 }
+	},
+	"snake": {
+		"name": "竹林青蟒",
+		"english": "Bamboo Python",
+		"body": "Snake",
+		"style": "foe_snake",
+		"rank": "fodder",
+		"health": 78,
+		"posture": 54,
+		"speed": 0.42,
+		"keep": [2.6, 4],
+		"attacks": [
+			{ "moves": ["foe_snake.strike"], "reach": [0, 3.4], "weight": 3, "rest": [1.8, 2.8] },
+			{
+				"moves": ["foe_snake.low", "foe_snake.strike"],
+				"reach": [0, 3.2],
+				"weight": 2,
+				"rest": [2.2, 3.2]
+			},
+			{ "moves": ["foe_snake.sweep"], "reach": [0, 2.6], "weight": 2, "rest": [2.2, 3.2] },
+			{
+				"moves": ["foe_snake.spit"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [2.4, 3.6],
+				"far": "also"
+			}
+		],
+		"size": 1.1,
+		"venom": {
+			"moves": ["foe_snake.strike", "foe_snake.low", "foe_snake.spit"],
+			"layers": 1,
+			"bite": 2.5,
+			"seconds": 5
+		},
+		"xp": 10,
+		"drops": { "hide": 0.3 }
+	},
+	"leopard": {
+		"name": "云豹",
+		"english": "Leopard",
+		"body": "Leopard",
+		"style": "foe_leopard",
+		"rank": "elite",
+		"health": 600,
+		"posture": 210,
+		"speed": 1,
+		"keep": [4.2, 6],
+		"attacks": [
+			{ "moves": ["foe_leopard.pass"], "reach": [3, 7], "weight": 4, "rest": [0.96, 1.6] },
+			{
+				"moves": ["foe_leopard.claw", "foe_leopard.claw_left"],
+				"reach": [0, 2.8],
+				"weight": 3,
+				"rest": [0.96, 1.52]
+			},
+			{
+				"moves": ["foe_leopard.claw", "foe_leopard.bite"],
+				"reach": [0, 2.8],
+				"weight": 2,
+				"rest": [0.96, 1.52]
+			}
+		],
+		"size": 1.05,
+		"poise": "light",
+		"resist": 0.3,
+		"weight": 0.2,
+		"prowls": true,
+		"leaps": true,
+		"xp": 38,
+		"drops": { "hide": 2 }
+	},
+	"tiger": {
+		"name": "山君",
+		"english": "Mountain Tiger",
+		"body": "Tiger",
+		"style": "foe_tiger",
+		"rank": "elite",
+		"health": 960,
+		"posture": 290,
+		"speed": 0.86,
+		"keep": [4.4, 6.2],
+		"attacks": [
+			{
+				"moves": ["foe_tiger.claw", "foe_tiger.claw_left", "foe_tiger.bite"],
+				"reach": [0, 3],
+				"weight": 3,
+				"rest": [1.04, 1.6]
+			},
+			{ "moves": ["foe_tiger.pounce"], "reach": [3.4, 7.5], "weight": 5, "rest": [1.2, 1.76] },
+			{
+				"moves": ["foe_tiger.claw", "foe_tiger.bite"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [0.96, 1.44]
+			},
+			{ "moves": ["foe_tiger.roar"], "reach": [0, 4], "weight": 1, "rest": [1.28, 1.76] }
+		],
+		"size": 1.15,
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.5,
+		"prowls": true,
+		"leaps": true,
+		"xp": 50,
+		"drops": { "hide": 3 }
+	},
+	"bear": {
+		"name": "月熊",
+		"english": "Moon Bear",
+		"body": "Bear",
+		"style": "foe_bear",
+		"rank": "elite",
+		"health": 1200,
+		"posture": 350,
+		"speed": 0.58,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_bear.swipe", "foe_bear.swipe_left"],
+				"reach": [0, 3.2],
+				"weight": 3,
+				"rest": [1.12, 1.68]
+			},
+			{ "moves": ["foe_bear.slam"], "reach": [0, 4], "weight": 3, "rest": [1.36, 1.92] },
+			{ "moves": ["foe_bear.maul"], "reach": [0, 3.4], "weight": 3, "rest": [1.2, 1.76] },
+			{ "moves": ["foe_bear.roar"], "reach": [0, 3.6], "weight": 1, "rest": [1.12, 1.6] }
+		],
+		"size": 1.18,
+		"poise": "heavy",
+		"resist": 0.5,
+		"weight": 0.7,
+		"xp": 55,
+		"drops": { "hide": 3 }
+	},
+	"heron": {
+		"name": "影中鹭",
+		"english": "Heron of the Reflection",
+		"body": "Heron",
+		"style": "foe_heron",
+		"rank": "elite",
+		"health": 720,
+		"posture": 250,
+		"speed": 0.72,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_heron.peck", "foe_heron.peck"],
+				"reach": [0, 3.2],
+				"weight": 3,
+				"rest": [1.2, 1.8]
+			},
+			{ "moves": ["foe_heron.pecks"], "reach": [0, 3.4], "weight": 2, "rest": [1.4, 2] },
+			{ "moves": ["foe_heron.buffet"], "reach": [0, 3], "weight": 2, "rest": [1.4, 2] },
+			{ "moves": ["foe_heron.wheel"], "reach": [0, 2.6], "weight": 2, "rest": [1.4, 2] },
+			{ "moves": ["foe_heron.dive"], "reach": [3, 9], "weight": 4, "rest": [1.6, 2.2] }
+		],
+		"ward": "breath",
+		"size": 1.15,
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.25,
+		"leaps": true,
+		"xp": 50,
+		"drops": { "jade": 1.4 }
 	}
 }

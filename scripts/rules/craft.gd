@@ -45,9 +45,9 @@ static func give(hero: HeroRecord, id: String, count: int = 1) -> void:
 		hero.remedy = id
 
 
-## What a fallen enemy of this rank leaves: [id, ...], one entry for each piece.
-static func drops(rng: RandomNumberGenerator, rank: String) -> PackedStringArray:
-	return _roll(rng, StyleData.craft()["drops"].get(rank, {}))
+## What a fallen enemy of this rank leaves: [id, ...], one entry for each piece. `own` is for those who carry something else.
+static func drops(rng: RandomNumberGenerator, rank: String, own: Dictionary = {}) -> PackedStringArray:
+	return _roll(rng, own if not own.is_empty() else StyleData.craft()["drops"].get(rank, {}))
 
 
 ## Chances above 1 are sure, and the rest is rolled.

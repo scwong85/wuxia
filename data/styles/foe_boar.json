@@ -1,0 +1,89 @@
+{
+	"id": "foe_boar",
+	"name": "野猪",
+	"english": "Boar",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_boar.gore": {
+			"name": "挑牙",
+			"clip": "gore",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1040,
+			"hitWindowsMs": [[535, 605]],
+			"dodgeFromMs": 749,
+			"cancelFromMs": 894,
+			"shape": { "type": "arc", "radius": 2, "degrees": 100 },
+			"damage": 0.7,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 1, "fromMs": 470, "toMs": 590 },
+			"strokes": [
+				{
+					"ms": [525, 620],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.4,
+					"life": 0.4,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 417
+		},
+		"foe_boar.charge": {
+			"name": "直冲",
+			"clip": "charge",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 2300,
+			"hitWindowsMs": [[905, 1700]],
+			"dodgeFromMs": 2100,
+			"cancelFromMs": 2200,
+			"shape": { "type": "capsule", "length": 1.1, "radius": 0.55 },
+			"damage": 1.1,
+			"posture": 34,
+			"qi": 0,
+			"knockback": 3.4,
+			"dash": { "metres": 10.5, "fromMs": 900, "toMs": 1710 },
+			"strokes": [],
+			"through": true,
+			"heavy": true,
+			"steady": true,
+			"trackMs": 830
+		},
+		"foe_boar.whirl": {
+			"name": "旋牙",
+			"clip": "whirl",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1300,
+			"hitWindowsMs": [[610, 930]],
+			"dodgeFromMs": 940,
+			"cancelFromMs": 1118,
+			"shape": { "type": "circle", "radius": 1.9, "ahead": 0 },
+			"damage": 0.7,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 2,
+			"dash": { "metres": 0.4, "fromMs": 600, "toMs": 900 },
+			"strokes": [
+				{
+					"ms": [600, 940],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.5,
+					"life": 0.5,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 470
+		}
+	}
+}

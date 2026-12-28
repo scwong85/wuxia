@@ -1,5 +1,5 @@
 // Where an enemy is about to strike, painted on the ground and never hidden.
-// INSTANCE_CUSTOM: shape (0 arc, 1 strip, 2 circle), half angle or half width, progress, size in dm + strength.
+// INSTANCE_CUSTOM: shape (0 arc, 1 strip, 2 circle), half angle, half width or the safe middle, progress, size in dm + strength.
 shader_type spatial;
 render_mode unshaded, depth_draw_never, depth_test_disabled, cull_disabled;
 #include "ink.gdshaderinc"
@@ -28,6 +28,9 @@ void fragment() {
 		along = at.y;
 	} else {
 		inside = 1.0 - far;
+		if (kind.y > 0.01) {
+			inside = min(inside, far - kind.y);  // a ring: its middle is safe
+		}
 	}
 	float body = smoothstep(0.0, 0.02, inside + rough * 0.15);
 	float edge = body * (1.0 - smoothstep(0.03, 0.10, (inside + rough * 0.25) * wide));

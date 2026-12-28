@@ -1,0 +1,126 @@
+{
+	"id": "foe_meteor",
+	"name": "流星锤",
+	"english": "Meteor Hammer",
+	"about": "",
+	"family": "long",
+	"school": "",
+	"stance": "hammer_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Meteor", "tip": 1.25 },
+	"moves": {
+		"foe_meteor.ring": {
+			"name": "流星环",
+			"clip": "hammer_ring",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1600,
+			"hitWindowsMs": [[640, 830], [840, 1030]],
+			"dodgeFromMs": 1152,
+			"cancelFromMs": 1376,
+			"shape": { "type": "circle", "radius": 3.5, "ahead": 0, "inner": 1.5 },
+			"damage": 1,
+			"posture": 24,
+			"qi": 0,
+			"knockback": 2.2,
+			"dash": { "metres": 0.8, "fromMs": 600, "toMs": 1000 },
+			"strokes": [
+				{
+					"ms": [625, 1035],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.9,
+					"life": 0.5,
+					"reach": 0.4
+				}
+			],
+			"steady": true,
+			"trackMs": 560
+		},
+		"foe_meteor.drop": {
+			"name": "坠星",
+			"clip": "hammer_drop",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1700,
+			"hitWindowsMs": [[970, 1040]],
+			"dodgeFromMs": 1224,
+			"cancelFromMs": 1462,
+			"shape": { "type": "circle", "radius": 1.5, "ahead": 2.4 },
+			"damage": 1.9,
+			"posture": 46,
+			"qi": 0,
+			"knockback": 2.2,
+			"dash": { "metres": 1.2, "fromMs": 860, "toMs": 980 },
+			"strokes": [
+				{
+					"ms": [915, 1000],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 1,
+					"life": 0.7,
+					"reach": 0.2
+				}
+			],
+			"heavy": true,
+			"shock": 1.8,
+			"trackMs": 850
+		},
+		"foe_meteor.cast": {
+			"name": "飞锤",
+			"clip": "hammer_cast",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1550,
+			"hitWindowsMs": [[800, 870]],
+			"dodgeFromMs": 1116,
+			"cancelFromMs": 1333,
+			"shape": { "type": "line", "length": 4, "width": 0.8 },
+			"damage": 1.2,
+			"posture": 30,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 1.6, "fromMs": 740, "toMs": 840 },
+			"strokes": [
+				{
+					"ms": [785, 880],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.7,
+					"life": 0.6,
+					"reach": 1
+				}
+			],
+			"trackMs": 700
+		},
+		"foe_meteor.knee": {
+			"name": "贴膝",
+			"clip": "kick_front",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 980,
+			"hitWindowsMs": [[500, 570]],
+			"dodgeFromMs": 706,
+			"cancelFromMs": 843,
+			"shape": { "type": "capsule", "length": 1.4, "radius": 0.45 },
+			"damage": 0.5,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 2.6,
+			"dash": { "metres": 0.3, "fromMs": 440, "toMs": 540 },
+			"strokes": [
+				{
+					"ms": [485, 575],
+					"kind": "thrust",
+					"from": "foot.R",
+					"width": 0.4,
+					"life": 0.4,
+					"reach": 0.2
+				}
+			],
+			"wait": [45, 455],
+			"trackMs": 390
+		}
+	}
+}

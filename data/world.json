@@ -44,6 +44,14 @@
 					"roam": 2.5,
 					"tier": 1,
 					"gives": ["silver:12", "stuff:cloth:1"]
+				},
+				{
+					"foes": { "wolf": 3 },
+					"at": [-12, -1],
+					"roam": 2.5,
+					"sight": 6.5,
+					"tier": 1,
+					"gives": ["silver:8", "stuff:hide:1"]
 				}
 			],
 			"finds": [
@@ -68,6 +76,14 @@
 					"roam": 2,
 					"tier": 3,
 					"gives": ["silver:24", "stuff:cloth:2"]
+				},
+				{
+					"foes": { "bear": 1 },
+					"at": [-11, 0.8],
+					"roam": 2,
+					"sight": 5.5,
+					"tier": 3,
+					"gives": ["silver:20", "stuff:hide:2"]
 				}
 			],
 			"finds": [
@@ -99,6 +115,30 @@
 					"sight": 6,
 					"tier": 2,
 					"gives": ["silver:30", "stuff:jade:1"]
+				},
+				{
+					"foes": { "tiger": 1 },
+					"at": [-15.5, -10.5],
+					"roam": 2.5,
+					"sight": 6.5,
+					"tier": 2,
+					"gives": ["silver:25", "stuff:hide:2"]
+				},
+				{
+					"foes": { "boar": 2 },
+					"at": [14.5, 8.5],
+					"roam": 3,
+					"sight": 7,
+					"tier": 2,
+					"gives": ["silver:10", "stuff:hide:1"]
+				},
+				{
+					"foes": { "snake": 1 },
+					"at": [5, -1],
+					"roam": 2,
+					"sight": 5,
+					"tier": 2,
+					"gives": ["silver:8", "stuff:leaf:3"]
 				}
 			],
 			"finds": [
@@ -309,6 +349,7 @@
 					"weapon",
 					"robe",
 					"shoes",
+					"boots",
 					"pendant",
 					"frost",
 					"lode",

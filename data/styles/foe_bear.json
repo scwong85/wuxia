@@ -1,0 +1,143 @@
+{
+	"id": "foe_bear",
+	"name": "熊罴",
+	"english": "Bear",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.3, "wash": 0.2, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_bear.swipe": {
+			"name": "横掌",
+			"clip": "swipe",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1200,
+			"hitWindowsMs": [[655, 735]],
+			"dodgeFromMs": 864,
+			"cancelFromMs": 1032,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 150 },
+			"damage": 1.25,
+			"posture": 28,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 0.9, "fromMs": 480, "toMs": 700 },
+			"strokes": [
+				{
+					"ms": [640, 745],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.8,
+					"life": 0.55,
+					"reach": 0.4
+				}
+			],
+			"trackMs": 511
+		},
+		"foe_bear.swipe_left": {
+			"name": "反拍",
+			"clip": "swipe_left",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1200,
+			"hitWindowsMs": [[655, 735]],
+			"dodgeFromMs": 864,
+			"cancelFromMs": 1032,
+			"shape": { "type": "arc", "radius": 2.7, "degrees": 150 },
+			"damage": 1.25,
+			"posture": 28,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 0.9, "fromMs": 480, "toMs": 700 },
+			"strokes": [
+				{
+					"ms": [640, 745],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.8,
+					"life": 0.55,
+					"reach": 0.4
+				}
+			],
+			"trackMs": 511
+		},
+		"foe_bear.slam": {
+			"name": "人立压顶",
+			"clip": "slam",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1850,
+			"hitWindowsMs": [[1165, 1250]],
+			"dodgeFromMs": 1332,
+			"cancelFromMs": 1591,
+			"shape": { "type": "circle", "radius": 3, "ahead": 0.8 },
+			"damage": 1.9,
+			"posture": 46,
+			"qi": 0,
+			"knockback": 3.2,
+			"dash": { "metres": 1.2, "fromMs": 1050, "toMs": 1200 },
+			"strokes": [],
+			"heavy": true,
+			"unparryable": true,
+			"shock": 3,
+			"trackMs": 1000
+		},
+		"foe_bear.maul": {
+			"name": "连掌",
+			"clip": "maul",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1800,
+			"hitWindowsMs": [[745, 800], [1045, 1100]],
+			"dodgeFromMs": 1296,
+			"cancelFromMs": 1548,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 120 },
+			"damage": 1.15,
+			"posture": 26,
+			"qi": 0,
+			"knockback": 1.6,
+			"dash": { "metres": 1.6, "fromMs": 650, "toMs": 1080 },
+			"strokes": [
+				{
+					"ms": [730, 810],
+					"kind": "cut",
+					"from": "hand.R",
+					"width": 0.8,
+					"life": 0.5,
+					"reach": 0.4
+				},
+				{
+					"ms": [1030, 1110],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.8,
+					"life": 0.5,
+					"reach": 0.4
+				}
+			],
+			"trackMs": 650
+		},
+		"foe_bear.roar": {
+			"name": "震林",
+			"clip": "roar",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1800,
+			"hitWindowsMs": [[920, 1020]],
+			"dodgeFromMs": 1296,
+			"cancelFromMs": 1548,
+			"shape": { "type": "circle", "radius": 3.6, "ahead": 0 },
+			"damage": 0.4,
+			"posture": 34,
+			"qi": 0,
+			"knockback": 3.6,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"shock": 3.4,
+			"trackMs": 500
+		}
+	}
+}

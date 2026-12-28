@@ -1,0 +1,60 @@
+{
+	"id": "foe_drum",
+	"name": "战鼓",
+	"english": "War Drum",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "drum_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Drumstick", "tip": 0.4 },
+	"moves": {
+		"foe_drum.beat": {
+			"name": "催战鼓",
+			"clip": "drum_beat",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1600,
+			"hitWindowsMs": [[1010, 1090]],
+			"dodgeFromMs": 1152,
+			"cancelFromMs": 1376,
+			"shape": { "type": "circle", "radius": 2.4, "ahead": 0 },
+			"damage": 0.35,
+			"posture": 16,
+			"qi": 0,
+			"knockback": 2.8,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"shock": 2.2,
+			"trackMs": 400
+		},
+		"foe_drum.ram": {
+			"name": "撞鼓",
+			"clip": "drum_ram",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1200,
+			"hitWindowsMs": [[590, 680]],
+			"dodgeFromMs": 864,
+			"cancelFromMs": 1032,
+			"shape": { "type": "capsule", "length": 1.6, "radius": 0.5 },
+			"damage": 0.6,
+			"posture": 22,
+			"qi": 0,
+			"knockback": 2.4,
+			"dash": { "metres": 1.6, "fromMs": 540, "toMs": 650 },
+			"strokes": [
+				{
+					"ms": [580, 690],
+					"kind": "thrust",
+					"from": "hand.R",
+					"width": 0.6,
+					"life": 0.4,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 460
+		}
+	}
+}

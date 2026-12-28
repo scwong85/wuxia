@@ -59,6 +59,7 @@ func show_all(foes: Array[Foe]) -> void:
 				kind.g = 0.2 / size if kind.r > 0.5 else deg_to_rad(float(shape["spread"])) * 0.5
 			"circle":
 				size = shape["radius"]
+				kind.g = float(shape.get("inner", 0.0)) / size
 				ahead += float(shape.get("ahead", 0.0))
 		if move.get("through", false):
 			# It strikes all along the way.

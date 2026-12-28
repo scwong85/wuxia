@@ -1,0 +1,114 @@
+{
+	"id": "foe_hooks",
+	"name": "双钩",
+	"english": "Twin Hooks",
+	"about": "",
+	"family": "short",
+	"school": "",
+	"stance": "hooks_idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "Hook", "tip": 0.5, "left": true },
+	"moves": {
+		"foe_hooks.drag": {
+			"name": "锁舟",
+			"clip": "hooks_drag",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1250,
+			"hitWindowsMs": [[590, 700]],
+			"dodgeFromMs": 900,
+			"cancelFromMs": 1075,
+			"shape": { "type": "arc", "radius": 2.6, "degrees": 70 },
+			"damage": 0.5,
+			"posture": 14,
+			"qi": 0,
+			"knockback": 0,
+			"dash": { "metres": 1, "fromMs": 540, "toMs": 640 },
+			"strokes": [
+				{
+					"ms": [575, 700],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.7,
+					"life": 0.45,
+					"reach": 0.3
+				},
+				{
+					"ms": [575, 700],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.7,
+					"life": 0.45,
+					"reach": 0.6
+				}
+			],
+			"pull": 2.2,
+			"trackMs": 460
+		},
+		"foe_hooks.rake": {
+			"name": "分浪",
+			"clip": "hooks_rake",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1200,
+			"hitWindowsMs": [[520, 575], [690, 745]],
+			"dodgeFromMs": 864,
+			"cancelFromMs": 1032,
+			"shape": { "type": "arc", "radius": 2.2, "degrees": 120 },
+			"damage": 0.5,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0.8,
+			"dash": { "metres": 1.6, "fromMs": 440, "toMs": 730 },
+			"strokes": [
+				{
+					"ms": [505, 590],
+					"kind": "cut",
+					"from": "weapon",
+					"width": 0.7,
+					"life": 0.45,
+					"reach": 0.1
+				},
+				{
+					"ms": [675, 760],
+					"kind": "cut",
+					"from": "hand.L",
+					"width": 0.7,
+					"life": 0.45,
+					"reach": 0.5
+				}
+			],
+			"bleed": 0.12,
+			"trackMs": 406
+		},
+		"foe_hooks.low": {
+			"name": "扫舷",
+			"clip": "kick_sweep",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1000,
+			"hitWindowsMs": [[540, 760]],
+			"dodgeFromMs": 770,
+			"cancelFromMs": 860,
+			"shape": { "type": "circle", "radius": 1.9, "ahead": 0 },
+			"damage": 0.45,
+			"posture": 20,
+			"qi": 0,
+			"knockback": 1.2,
+			"dash": { "metres": 0.4, "fromMs": 450, "toMs": 600 },
+			"strokes": [
+				{
+					"ms": [530, 770],
+					"kind": "cut",
+					"from": "foot.R",
+					"width": 0.5,
+					"life": 0.45,
+					"reach": 0.2
+				}
+			],
+			"wait": [82, 440],
+			"trackMs": 421
+		}
+	}
+}

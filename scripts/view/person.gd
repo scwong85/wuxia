@@ -19,20 +19,24 @@ var step: float = 0.0  ## seconds between animation updates; 0 updates every fra
 var flash: float = 0.0
 var _glazed: float = 0.0
 var _waiting: float = 0.0
+var beast: bool = false  ## an animal from beasts.glb, see Beast
+var _late: float = 0.0  ## how far an animal's body is still behind its turn
 var _grip: int
 var _weapon: String = ""
 var _shown: Dictionary = {}  ## the equipment that can be seen
 
 
-## `kind` is a mesh in people.glb.
+## `kind` is a mesh in people.glb or beasts.glb.
 func _init(kind: String, weapon: String = "") -> void:
-	var model: Node = MODEL.instantiate()
+	beast = Beast.is_one(kind)
+	var model: Node = Beast.model(kind) if beast else MODEL.instantiate()
 	add_child(model)
 	skeleton = model.find_children("*", "Skeleton3D")[0]
 	player = model.find_children("*", "AnimationPlayer")[0]
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	for clip: String in LOOPS:
-		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		if player.has_animation(clip):
+			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_grip = skeleton.find_bone("weapon.R")
 	for found: Node in model.find_children("*", "MeshInstance3D"):
 		var piece: MeshInstance3D = found
@@ -101,6 +105,9 @@ func play(clip: String, blend: float = 0.12, speed: float = 1.0, from: float = 0
 
 func tick(delta: float) -> void:
 	fade_flash(delta)
+	if _late != 0.0:
+		_late = move_toward(_late * exp(-delta * 8.0), 0.0, delta * 0.2)
+		skeleton.rotation.y = _late
 	_waiting += delta
 	if _waiting >= step:
 		player.advance(_waiting)
@@ -165,7 +172,11 @@ static func clips() -> PackedStringArray:
 
 func face(direction: Vector3) -> void:
 	if direction.length_squared() > 0.0001:
-		rotation.y = atan2(direction.x, direction.z)
+		var way: float = atan2(direction.x, direction.z)
+		if beast:  # four legs do not turn on the spot
+			_late = clampf(wrapf(_late + rotation.y - way, -PI, PI), -2.4, 2.4)
+			skeleton.rotation.y = _late
+		rotation.y = way
 
 
 func facing() -> Vector3:

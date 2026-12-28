@@ -1047,7 +1047,7 @@ func _on_felled(who: Fighter) -> void:
 	_tell_news(Bounties.happened("fell", (who as Foe).about.get("id", ""), record))
 	if (who as Foe).rank() != "fodder":
 		_tell_news(Bounties.happened("elite", (who as Foe).about.get("id", ""), record))
-	_pocket(Craft.drops(_rng, (who as Foe).rank()))
+	_pocket(Craft.drops(_rng, (who as Foe).rank(), (who as Foe).about.get("drops", {})))
 	if record.level() > before:
 		hud.toast(Words.say("Level %d. 属性: %d points to spend, in your book.") % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
