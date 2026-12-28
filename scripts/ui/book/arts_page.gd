@@ -80,7 +80,7 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 	if id == "":
 		Screen.words(box, "Empty", 28, 0.5)
 		if place != 2:
-			Screen.words(box, _why_empty(hero, place), 18, 1.0 if hero.styles_for(hero.family_at(place)).is_empty() else 0.8, PaperTheme.SEAL if not hero.weapon_at(place).is_empty() and hero.styles_for(hero.family_at(place)).is_empty() else PaperTheme.INK)
+			Screen.words(box, _why_empty(hero, place), 18, 1.0 if hero.fitting(place).is_empty() else 0.8, PaperTheme.SEAL if not hero.weapon_at(place).is_empty() and hero.fitting(place).is_empty() else PaperTheme.INK)
 		Screen.space(box)
 		_change_button(Screen.row(box, 8), hero, place, others, "Choose")
 		return
@@ -105,7 +105,7 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 
 ## The weapon of this hand. It decides which styles fit, and a touch leads to the bag.
 func _weapon_line(box: Node, hero: HeroRecord, place: int) -> void:
-	var weapon: Dictionary = hero.weapon_at(place)
+	var weapon: Dictionary = hero.weapon_for(place)
 	var one: Button = Screen.button(box, Words.say("Weapon: %s") % (Loot.name_of(weapon) if not weapon.is_empty() else Words.say("none")), func() -> void:
 		_book.bag.look_at_place(Loot.HANDS[place])
 		_book.open("gear"))
@@ -115,11 +115,11 @@ func _weapon_line(box: Node, hero: HeroRecord, place: int) -> void:
 ## Why nothing is in this hand, and what can be done about it.
 static func _why_empty(hero: HeroRecord, place: int) -> String:
 	var weapon: Dictionary = hero.weapon_at(place)
-	var fitting: Array[String] = hero.styles_for(hero.family_at(place))
+	var fitting: Array[String] = hero.fitting(place)
 	if fitting.any(func(id: String) -> bool: return id != hero.hand(1 - place)):
 		return "You know a style that could go here."
 	if weapon.is_empty():
-		return "Equip a weapon here first. An empty hand can only use a style of fists and feet."
+		return "Equip a weapon here first. An empty hand can only use fists and feet, or a second style for the weapon in the other hand."
 	if fitting.is_empty():
 		return Words.say("No suitable style: you have equipped %s, but have not learned any style for this kind of weapon. Learn one, or equip another weapon.") % Loot.name_of(weapon)
 	return Words.say("The only style you know for %s is in your other hand. Learn another one, or equip another weapon.") % Loot.name_of(weapon)
@@ -185,7 +185,7 @@ func _way_line(parent: Node, hero: HeroRecord, id: String, gate: int) -> void:
 ## Arts that could go to this place: styles that suit its weapon, and the one in the other hand, which then changes with its weapon.
 func _others(hero: HeroRecord, place: int) -> Array:
 	var now: String = hero.inner if place == 2 else hero.hand(place)
-	return (hero.inners if place == 2 else hero.styles).keys().filter(func(id: String) -> bool: return id != now and (place == 2 or hero.hand(1 - place) == id and now != "" or hero.hand(1 - place) != id and HeroRecord.family_of(id) == hero.family_at(place))) \
+	return (hero.inners if place == 2 else hero.styles).keys().filter(func(id: String) -> bool: return id != now and (place == 2 or hero.hand(1 - place) == id and now != "" or hero.hand(1 - place) != id and hero.fits(place, id))) \
 		+ (_pieces(hero) if place != 2 else hero.pages.keys().filter(func(id: String) -> bool: return StyleData.inners().has(id) and hero.pages[id] > 0 and hero.art(id).is_empty()))
 
 
@@ -230,8 +230,8 @@ func _change_page(hero: HeroRecord) -> void:
 ## The styles that this hand cannot use now, by the weapon that they need.
 func _elsewhere(hero: HeroRecord) -> void:
 	for family: String in hero.families():
-		var there: Array = hero.styles_for(family).filter(func(id: String) -> bool: return not hero.hands.has(id))
-		if family != hero.family_at(_place) and not there.is_empty():
+		var there: Array = hero.styles_for(family).filter(func(id: String) -> bool: return not hero.hands.has(id) and not hero.fits(_place, id))
+		if not there.is_empty():
 			Screen.words(_book.rows, Words.say("Needs another weapon (%s): %s") % [Loot.kind_name(family), Words.say(", ").join(PackedStringArray(there.map(Screen.art_name)))], 17, 0.7)
 
 

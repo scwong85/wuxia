@@ -108,6 +108,7 @@ static func break_up(index: int, hero: HeroRecord) -> Dictionary[String, int]:
 	var made: Dictionary[String, int] = remains(item)
 	hero.gear.remove_at(index)
 	free_stones(item, hero)
+	hero.stay_armed()
 	for id: String in made:
 		give(hero, id, made[id])
 	return made

@@ -148,7 +148,7 @@ func build(place: int = 0) -> Build:
 	var all: Dictionary[String, int] = attributes(place)
 	made.extra = Attributes.gives(level(), all)
 	made.feats = Attributes.feats(all)
-	made.epiphanies = PackedStringArray(Craft.stones_in(weapon_at(place) if lent.is_empty() else {}))
+	made.epiphanies = PackedStringArray(Craft.stones_in(weapon_for(place) if lent.is_empty() else {}))
 	var more: Dictionary[String, float] = _from_worn(place)
 	for key: String in more:
 		made.extra[key] = made.extra.get(key, 0.0) + more[key]
@@ -157,10 +157,11 @@ func build(place: int = 0) -> Build:
 
 func _from_worn(place: int) -> Dictionary[String, float]:
 	var sum: Dictionary[String, float] = {}
-	for slot: String in worn:
-		if slot in Loot.HANDS and (slot != Loot.HANDS[place] or not lent.is_empty()):
-			continue
-		var more: Dictionary[String, float] = Loot.extra(worn[slot])
+	var all: Array = worn.keys().filter(func(slot: String) -> bool: return not slot in Loot.HANDS).map(func(slot: String) -> Dictionary: return worn[slot])
+	if lent.is_empty() and not weapon_for(place).is_empty():
+		all.append(weapon_for(place))
+	for item: Dictionary in all:
+		var more: Dictionary[String, float] = Loot.extra(item)
 		for key: String in more:
 			sum[key] = sum.get(key, 0.0) + more[key]
 	var eaten: Dictionary = Craft.about(meal).get("extra", {})
@@ -269,9 +270,30 @@ func weapon_at(place: int) -> Dictionary:
 	return worn.get(Loot.HANDS[place], {})
 
 
-## The kind of styles that this hand can use. Without a weapon it is a fist.
-func family_at(place: int) -> String:
-	return Loot.family_of(weapon_at(place)) if not weapon_at(place).is_empty() else "fist"
+## The weapon that the style of this hand is used with. One weapon is enough for two styles of its kind: a hand without a
+## weapon of its own uses that of the other hand.
+func weapon_for(place: int) -> Dictionary:
+	if weapon_at(place).is_empty() and shares(place, hand(place)):
+		return weapon_at(1 - place)
+	return weapon_at(place)
+
+
+## Whether this style could be used here with the weapon of the other hand.
+func shares(place: int, style: String) -> bool:
+	return style != "" and weapon_at(place).is_empty() and not weapon_at(1 - place).is_empty() and family_of(style) == Loot.family_of(weapon_at(1 - place))
+
+
+## Whether this hand can use a style. With no weapon at all it can still use fists and feet.
+func fits(place: int, style: String) -> bool:
+	return shares(place, style) or family_of(style) == (Loot.family_of(weapon_at(place)) if not weapon_at(place).is_empty() else "fist")
+
+
+## Known styles that this hand can use now, the best first.
+func fitting(place: int) -> Array[String]:
+	var made: Array[String] = []
+	made.assign(styles.keys().filter(func(id: String) -> bool: return fits(place, id)))
+	made.sort_custom(func(a: String, b: String) -> bool: return level_in(a) > level_in(b))
+	return made
 
 
 static func family_of(style: String) -> String:
@@ -308,12 +330,19 @@ func _put_in_hand(place: int, id: String) -> void:
 		hands.remove_at(hands.size() - 1)
 
 
-## Whoever learns a style gets a simple weapon for it, unless there is one left for it. Two hands need two at most.
+## Whoever knows a style has at least a simple weapon for it.
 func _get_weapon_for(id: String) -> void:
 	var family: String = family_of(id)
-	var have: int = (gear + worn.values()).filter(func(item: Dictionary) -> bool: return Loot.slot_of(item) == "weapon" and Loot.family_of(item) == family).size()
-	if have < mini(styles_for(family).size(), 2):
+	if not (gear + worn.values()).any(func(item: Dictionary) -> bool: return Loot.slot_of(item) == "weapon" and Loot.family_of(item) == family):
 		gear.append(Loot.simple(family))
+
+
+## After parting with a weapon it may have been the last of its kind.
+func stay_armed() -> void:
+	if styles.has(World.opening()["style"]) and school() == "":
+		return  # in the prologue every weapon is borrowed
+	for id: String in styles:
+		_get_weapon_for(id)
 
 
 ## A new style goes into a hand that has nothing to do, with a weapon for it if there is none.
@@ -321,9 +350,9 @@ func _find_a_hand(id: String) -> void:
 	for place: int in 2:
 		if hand(place) != "":
 			continue
-		if weapon_at(place).is_empty():
+		if weapon_at(place).is_empty() and not shares(place, id):
 			_arm(place, family_of(id))
-		if family_at(place) == family_of(id):
+		if fits(place, id):
 			_put_in_hand(place, id)
 			return
 
@@ -346,17 +375,17 @@ func _lay_into_bag(place: int) -> void:
 
 ## After a change of weapon: a style that does not suit it any more makes room for the best that does, or for none.
 func _suit(place: int) -> void:
-	if hand(place) != "" and family_of(hand(place)) == family_at(place):
+	if hand(place) != "" and fits(place, hand(place)):
 		return
-	var fitting: Array[String] = styles_for(family_at(place)).filter(func(id: String) -> bool: return id != hand(1 - place))
-	_put_in_hand(place, fitting[0] if not fitting.is_empty() else "")
+	var free: Array[String] = fitting(place).filter(func(id: String) -> bool: return id != hand(1 - place))
+	_put_in_hand(place, free[0] if not free.is_empty() else "")
 
 
 ## The hand for which this weapon is meant: one that already uses its kind, else a free one, else the first.
 func place_for(item: Dictionary) -> int:
 	var family: String = Loot.family_of(item)
 	for place: int in 2:
-		if hand(place) != "" and family_at(place) == family:
+		if hand(place) != "" and not weapon_for(place).is_empty() and Loot.family_of(weapon_for(place)) == family or not weapon_at(place).is_empty() and Loot.family_of(weapon_at(place)) == family:
 			return place
 	for place: int in 2:
 		if weapon_at(place).is_empty() and hand(place) == "":
@@ -367,11 +396,11 @@ func place_for(item: Dictionary) -> int:
 ## A found weapon is taken at once only where nothing or something simple is held and a style is there for it.
 func _wear_found(item: Dictionary) -> void:
 	for place: int in 2:
-		var now: Dictionary = weapon_at(place)
+		var now: Dictionary = weapon_for(place)
 		if not now.is_empty() and (not Loot.is_simple(now) or not Craft.stones_in(now).is_empty()):
 			continue
 		if hand(place) != "" and family_of(hand(place)) == Loot.family_of(item):
-			wear(gear.size() - 1, place)
+			wear(gear.size() - 1, place if not weapon_at(place).is_empty() or now.is_empty() else 1 - place)
 			return
 
 
@@ -500,7 +529,7 @@ func hold(place: int, id: String) -> void:
 				worn[Loot.HANDS[i]] = before[1 - i]
 		for i: int in 2:
 			_put_in_hand(i, before[3 - i])
-	elif family_of(id) == family_at(place):
+	elif fits(place, id):
 		_put_in_hand(place, id)
 
 
@@ -605,7 +634,11 @@ func wear(index: int, place: int = -1) -> void:
 		gear.append(worn[slot])
 	worn[slot] = item
 	if slot in Loot.HANDS:
+		var other: String = hand(1 - place)
+		if other != "" and not fits(1 - place, other):  # it used the weapon that was here, and takes it over
+			_arm(1 - place, family_of(other))
 		_suit(place)
+		_suit(1 - place)
 
 
 func take_off(slot: String) -> void:
@@ -614,6 +647,7 @@ func take_off(slot: String) -> void:
 		worn.erase(slot)
 		if slot in Loot.HANDS:
 			_suit(Loot.HANDS.find(slot))
+			_suit(1 - Loot.HANDS.find(slot))
 
 
 func sell(index: int) -> void:
@@ -622,6 +656,7 @@ func sell(index: int) -> void:
 	var item: Dictionary = gear.pop_at(index)
 	Craft.free_stones(item, self)
 	silver += Loot.price(item)
+	stay_armed()
 
 
 ## A new journey begins: goods, medicine and what grows by the road are there again.
@@ -658,11 +693,15 @@ func _sort_weapons() -> void:
 			at += 1
 	if styles.has(World.opening()["style"]) and school() == "":
 		return  # in the prologue every weapon is borrowed
-	for id: String in styles:
-		_get_weapon_for(id)
+	stay_armed()
+	# In 0.23.0 a second style of a kind came with a second simple weapon. It would only keep the better one away.
+	for place: int in [1, 0]:
+		if Loot.is_simple(weapon_at(place)) and Craft.stones_in(weapon_at(place)).is_empty() and not weapon_at(1 - place).is_empty() and Loot.family_of(weapon_at(0)) == Loot.family_of(weapon_at(1)):
+			worn.erase(Loot.HANDS[place])
 	for place: int in 2:
-		if hand(place) != "" and family_at(place) != family_of(hand(place)):
+		if hand(place) != "" and not fits(place, hand(place)):
 			_arm(place, family_of(hand(place)))
+
 
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),

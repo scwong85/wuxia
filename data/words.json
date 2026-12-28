@@ -1547,7 +1547,6 @@
 		"Styles for it: %s": "可用武学：%s",
 		"%s needs another weapon and would be put away.": "%s与这件兵器不合，换上后便会收起。",
 		"Weapon: %s": "兵器：%s",
-		"Equip a weapon here first. An empty hand can only use a style of fists and feet.": "请先在此处佩上兵器。空手只能使拳脚武学。",
 		"No suitable style: you have equipped %s, but have not learned any style for this kind of weapon. Learn one, or equip another weapon.": "没有合适的武学：你佩的是%s，却还没有学过这类兵器的武学。去学一门，或者换一件兵器。",
 		"The only style you know for %s is in your other hand. Learn another one, or equip another weapon.": "你会的武学里，只有另一只手上的那门合用%s。再学一门，或者换一件兵器。",
 		"Needs another weapon (%s): %s": "须换兵器（%s）：%s",
@@ -1556,7 +1555,9 @@
 		"nothing": "无",
 		"Weapon 1": "主手兵器",
 		"Weapon 2": "副手兵器",
-		"Nothing in your bag can be sold.": "行囊中没有可以出售的东西。"
+		"Nothing in your bag can be sold.": "行囊中没有可以出售的东西。",
+		"Equip a weapon here first. An empty hand can only use fists and feet, or a second style for the weapon in the other hand.": "请先在此处佩上兵器。空手只能使拳脚武学，或与另一只手共用兵器，使同类的第二门武学。",
+		"shared": "共用"
 	},
 	"en": {
 		"刀手": "Bladesman",

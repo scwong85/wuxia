@@ -180,7 +180,7 @@ func _change_look(hero: HeroRecord) -> void:
 	_looks = LookPage.new(self)
 	_looks.fresh = false
 	_looks.look = hero.appearance.duplicate()
-	_looks.shown = Appearance.shown(hero.worn)
+	_looks.shown = Appearance.shown(hero.worn, hero.weapon_for(hero.place_of(0)))
 	_looks.wants_away.connect(open.bind("self"))
 	_looks.is_done.connect(func() -> void:
 		hero.appearance = _looks.look
@@ -200,7 +200,10 @@ func _place(around: Control, hero: HeroRecord, slot: String) -> void:
 	KindIcon.put(top, BagPage.kind_of(slot), 17.0)
 	words(top, BagPage.place_name(slot), 15, 0.75)
 	if item.is_empty():
-		plain(box, "nothing", 18, 0.5)
+		var shared: Dictionary = hero.weapon_for(Loot.HANDS.find(slot)) if slot in Loot.HANDS else {}
+		plain(box, "nothing" if shared.is_empty() else Loot.name_of(shared), 18 if Words.language == "zh" or shared.is_empty() else 17, 0.5)
+		if not shared.is_empty():
+			plain(box, "shared", 15, 0.6)
 	else:
 		plain(box, Loot.name_of(item), 20 if Words.language == "zh" else 17)
 		plain(box, BagPage.grade_name(item), 15, 1.0, grade_ink(item))

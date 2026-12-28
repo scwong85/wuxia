@@ -827,11 +827,11 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 
 **Two weapons, and each decides its style** (version 0.23.0, asked for by the user):
 
-- The equipped page has two places for weapons, one for each hand. Every weapon is of one of the six kinds, and a hand can only use styles of the kind it holds. Two styles of one kind need two weapons of it. An empty hand counts as 拳脚.
+- The equipped page has two places for weapons, one for each hand. Every weapon is of one of the six kinds, and a hand can only use styles of the kind it holds. **One weapon is enough for two styles of its kind** (version 0.23.1): a hand without its own weapon shares that of the other hand, with all its numbers and stones. An empty hand can also use 拳脚.
 - A weapon without a learned style can be worn. The style page then says that no suitable style is known for it, and the hand is left out of the fight. If neither hand has a style, the hero cannot attack.
-- A change of weapon puts the best known style of that kind into the hand. Changing hands moves weapon and style together.
+- A change of weapon puts the best known style of that kind into the hand. Changing hands moves weapon and style together. When a shared weapon is replaced by another kind, the other hand takes it over.
 - Numbers, traits and stones of a weapon count only while its own hand is in use, so a second weapon does not double them.
-- Learning a style also gives a 寻常 (simple) weapon of its kind if there is none left for it. It cannot be sold or taken apart, so nobody is stuck.
+- Learning a style also gives a 寻常 (simple) weapon of its kind if the hero has none, and so does selling the last one. It cannot be sold or taken apart, so nobody is stuck.
 - 70% of found and sold weapons are of a kind the hero has learned; made weapons always are.
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.

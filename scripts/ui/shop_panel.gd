@@ -81,7 +81,7 @@ func _offer(left: Node, hero: HeroRecord, one: Dictionary, index: int) -> void:
 	match one["what"]:
 		"gear":
 			words(about, Loot.title(one["item"]), 21, 1.0, grade_ink(one["item"]))
-			var worn: Dictionary = hero.weapon_at(hero.place_for(one["item"])) if Loot.slot_of(one["item"]) == "weapon" else hero.worn.get(Loot.slot_of(one["item"]), {})
+			var worn: Dictionary = hero.weapon_for(hero.place_for(one["item"])) if Loot.slot_of(one["item"]) == "weapon" else hero.worn.get(Loot.slot_of(one["item"]), {})
 			words(about, "%s · %s" % [BagPage.kind_name(Loot.slot_of(one["item"])), BagPage.grade_name(one["item"])], 15, 0.75)
 			for part: Dictionary in Loot.compare(one["item"], worn):
 				var beside: HBoxContainer = row(about, 6)

@@ -184,18 +184,18 @@ func wear_record() -> void:
 		hero.slot = 0 if not record.lent.is_empty() else hero.slot
 		hero.take_up(record.in_hands())
 	hero.appearance = record.appearance
-	hero.shown = Appearance.shown(record.worn, record.place_of(hero.slot))
+	hero.shown = Appearance.shown(record.worn, record.weapon_for(record.place_of(hero.slot)))
 	hero.learn(_build(), record.life(record.place_of(hero.slot)))
 	present()
 
 
 ## The weapon of the other hand comes into use, with its own numbers, stones and colour. Friends hear of it with the next change.
 func _on_swapped(who: Fighter) -> void:
-	if who != hero or record == null or not record.lent.is_empty() or record.weapon_at(0) == record.weapon_at(1):
+	if who != hero or record == null or not record.lent.is_empty() or record.weapon_for(0) == record.weapon_for(1):
 		return
 	var place_now: int = record.place_of(hero.slot)
 	hero.change_numbers(_build(), record.life(place_now))
-	hero.dress_up(record.appearance, Appearance.shown(record.worn, place_now))
+	hero.dress_up(record.appearance, Appearance.shown(record.worn, record.weapon_for(place_now)))
 
 
 func _build() -> Build:
@@ -1173,7 +1173,7 @@ func _finish_offers() -> void:
 func _offer_gear(items: Array[Dictionary]) -> void:
 	var cards: Array[Dictionary] = []
 	for item: Dictionary in items:
-		var worn: Dictionary = record.weapon_at(record.place_for(item)) if Loot.slot_of(item) == "weapon" else record.worn.get(Loot.slot_of(item), {})
+		var worn: Dictionary = record.weapon_for(record.place_for(item)) if Loot.slot_of(item) == "weapon" else record.worn.get(Loot.slot_of(item), {})
 		var lines: PackedStringArray = Loot.lines(item)
 		lines.append(Words.say("now: %s") % (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else Words.say("nothing worn")))
 		cards.append({"title": Loot.title(item), "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:

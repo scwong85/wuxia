@@ -39,7 +39,7 @@ static func simple(family: String) -> Dictionary:
 
 
 static func is_simple(item: Dictionary) -> bool:
-	return about(item).get("given", false)
+	return not item.is_empty() and about(item).get("given", false)
 
 
 static func family_of(item: Dictionary) -> String:
