@@ -6,7 +6,7 @@
 		"inner": "liulan",
 		"styles": ["tingyu", "caiyun"],
 		"rival": "wudeng",
-		"about": "The school of the sword. Quick blows that never pause, and your afterimage strikes again.",
+		"about": "The sect of the sword. Quick blows that never pause, and your afterimage strikes again.",
 		"ink": "#5f9d7e",
 		"master": { "name": "闻人先生", "english": "Master Wenren", "body": "Scholar" },
 		"weapon": "sword"
@@ -18,7 +18,7 @@
 		"inner": "guixu",
 		"styles": ["cangfeng", "liuyingbi"],
 		"rival": "qingyan",
-		"about": "The school of the short blade. Draw enemies together, and be behind them.",
+		"about": "The sect of the short blade. Draw enemies together, and be behind them.",
 		"ink": "#6a5a8c",
 		"master": { "name": "九姨", "english": "Aunt Jiu", "body": "Assassin" },
 		"weapon": "short"
@@ -30,7 +30,7 @@
 		"inner": "chiyao",
 		"styles": ["pozhen", "tieshuan"],
 		"rival": "hanting",
-		"about": "The school of the long weapon. Pierce the line, hold the gate, and burn what stands close.",
+		"about": "The sect of the long weapon. Pierce the line, hold the gate, and burn what stands close.",
 		"ink": "#b5533a",
 		"master": { "name": "霍校尉", "english": "Captain Huo", "body": "Soldier" },
 		"weapon": "long"
@@ -42,7 +42,7 @@
 		"inner": "hantan",
 		"styles": ["duanjiang", "baobing"],
 		"rival": "beishuo",
-		"about": "The school of the sabre. Freeze an enemy, then break the ice with one heavy cut.",
+		"about": "The sect of the sabre. Freeze an enemy, then break the ice with one heavy cut.",
 		"ink": "#3f6e96",
 		"master": { "name": "沈宫主", "english": "Mistress Shen", "body": "Lady" },
 		"weapon": "sabre"
@@ -54,7 +54,7 @@
 		"inner": "panyue",
 		"styles": ["hanyue", "baoshi"],
 		"rival": "",
-		"about": "The school of fist and foot, in iron gauntlets and leg guards. Steady as rock: walk through small blows and shake the ground.",
+		"about": "The sect of fist and foot, in iron gauntlets and leg guards. Steady as rock: walk through small blows and shake the ground.",
 		"ink": "#8a7440",
 		"master": { "name": "石长老", "english": "Elder Shi", "body": "Monk" },
 		"weapon": "fist"

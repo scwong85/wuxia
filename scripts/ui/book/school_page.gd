@@ -30,7 +30,7 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 		if hero.opening():
 			Screen.words(card, "You meet the masters at the Spring Trial.", 18, 0.85)
 		elif hero.school() != "":
-			Screen.words(card, "One master in a life. What this school knows can still find you on the road.", 18, 0.85)
+			Screen.words(card, "One master in a life. What this sect knows can still find you on the road.", 18, 0.85)
 		else:
 			Screen.button(card, Words.say("拜师: join %s") % school["name"], _ask_to_join.bind(id), home)
 		return
@@ -55,7 +55,7 @@ func _school_body(hero: HeroRecord, id: String, school: Dictionary, card: VBoxCo
 		Screen.button(pages, (StyleData.inner(art) if StyleData.inners().has(art) else StyleData.load_style(art))["name"], func() -> void:
 			hero.buy_page(art)
 			_book.changed(), home and hero.silver >= HeroRecord.PAGE_PRICE)
-	Screen.words(card, Words.say("试炼: fight through two rooms, then duel %s. Winning gives one 突破, and the last 突破 of an art of this school that you use in the duel%s.") % [school["master"]["name"], Words.say(" (won and unused: %d)") % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
+	Screen.words(card, Words.say("试炼: fight through two rooms, then duel %s. Winning gives one 突破, and the last 突破 of an art of this sect that you use in the duel%s.") % [school["master"]["name"], Words.say(" (won and unused: %d)") % int(hero.schools[id]["trials"]) if int(hero.schools[id]["trials"]) > 0 else ""], 18)
 	var duel: HBoxContainer = Screen.row(card, 8)
 	Screen.plain(duel, "Challenge at difficulty")
 	var won: int = hero.runs.get("trial_" + id, 0)
@@ -71,7 +71,7 @@ func _ask_to_join(id: String) -> void:
 	_book.clear()
 	Screen.words(_book.rows, Words.say("拜师: %s") % school["name"], 34, 1.0, Color(str(school["ink"])))
 	Screen.words(_book.rows, Words.say("%s will teach you %s and %s.") % [school["master"]["name"], Screen.art_name(school["inner"]), Screen.art_name(school["styles"][0])], 21)
-	Screen.words(_book.rows, "One master in a life: no other school will take you after this. Their arts can still find you on the road.", 21, 1.0, PaperTheme.SEAL)
+	Screen.words(_book.rows, "One master in a life: no other sect will take you after this. Their arts can still find you on the road.", 21, 1.0, PaperTheme.SEAL)
 	var both: HBoxContainer = Screen.row(_book.rows)
 	Screen.button(both, "Not now", _book.refresh)
 	Screen.button(both, "Become a pupil", func() -> void:

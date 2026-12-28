@@ -607,7 +607,7 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 		elif kind == "go" and not _object(all_of_it.get("areas")).has(one.get_slice(":", 1)):
 			say.call(here, "names an area that does not exist: %s" % one)
 		elif kind == "join" and not StyleData.schools().has(one.get_slice(":", 1)):
-			say.call(here, "names a school that does not exist: %s" % one)
+			say.call(here, "names a sect that does not exist: %s" % one)
 		elif kind == "lend" and one != "lend:" and not StyleData.player_styles().has(one.get_slice(":", 1)):
 			say.call(here, "names a style that does not exist: %s" % one)
 		elif kind == "lean" and not Story.LEANS.has(one.get_slice(":", 1)):

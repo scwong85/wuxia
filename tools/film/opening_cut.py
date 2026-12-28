@@ -106,7 +106,7 @@ shot(BLACK, END, [[BLACK, 0, 0, 1.0]], [], colour="#0c0b0e")
 # What is said: each language tells it in its own words and its own time. Light letters over the dark pictures
 SAID = {
     "en": [
-        (1.9, 7.0, "Along the Veiled River, six sects ruled the jianghu. Each one swore the other five were its enemies."),
+        (1.9, 7.0, "Along the river, six sects ruled the jianghu. Each one swore the other five were its enemies."),
         (7.4, 11.0, "The feud lasted sixty years, and every generation was born into it."),
         (11.3, 15.3, "The river ran red so often that the villagers stopped drawing water from it."),
         (15.9, 20.4, "Then one dawn, between two armies, a stranger in a white mask sat down in the mud."),

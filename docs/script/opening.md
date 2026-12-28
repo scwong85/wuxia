@@ -24,7 +24,7 @@ In the film since version 0.28.0. The user's own text of 28 December 2026, short
 
 | Seconds | Line |
 | --- | --- |
-| 1.9 to 7.0 | Along the Veiled River, six sects ruled the jianghu. Each one swore the other five were its enemies. |
+| 1.9 to 7.0 | Along the river, six sects ruled the jianghu. Each one swore the other five were its enemies. |
 | 7.4 to 11.0 | The feud lasted sixty years, and every generation was born into it. |
 | 11.3 to 15.3 | The river ran red so often that the villagers stopped drawing water from it. |
 | 15.9 to 20.4 | Then one dawn, between two armies, a stranger in a white mask sat down in the mud. |

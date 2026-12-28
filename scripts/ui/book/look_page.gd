@@ -109,15 +109,15 @@ func _name_and_school(list: Node) -> void:
 	field.text_changed.connect(func(text: String) -> void: name = text)
 	list.add_child(field)
 	if not _skips:
-		Screen.words(list, "You grew up in Creekside, a village by the water. Today is the Spring Trial, and the masters of five schools have come to look for pupils.", 21)
-		Screen.words(list, "The prologue teaches everything that a hero needs. It takes about half an hour, and at its end you choose your school.", 17, 0.8)
+		Screen.words(list, "You grew up in Creekside, a village by the water. Today is the Spring Trial, and the masters of five sects have come to look for pupils.", 21)
+		Screen.words(list, "The prologue teaches everything that a hero needs. It takes about half an hour, and at its end you choose your sect.", 17, 0.8)
 		Screen.main_button(list, "Begin the story", is_done.emit).custom_minimum_size = Vector2(280, 60)
 		Screen.words(list, "For whoever has played it before:", 17, 0.7)
-		Screen.button(list, "Skip the prologue and choose a school", func() -> void:
+		Screen.button(list, "Skip the prologue and choose a sect", func() -> void:
 			_skips = true
 			open())
 		return
-	Screen.words(list, "拜师: choose your school. It teaches you its 内功 and its weapon. There is only one in a life; other styles find you on the road.", 17, 0.85)
+	Screen.words(list, "拜师: choose your sect. It teaches you its 内功 and its weapon. There is only one in a life; other styles find you on the road.", 17, 0.85)
 	for id: String in StyleData.schools():
 		var about: Dictionary = StyleData.schools()[id]
 		var line: HBoxContainer = Screen.row(Screen.slip(list))
