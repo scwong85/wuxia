@@ -835,6 +835,14 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - The web renderer keeps the numbers of small pictures as half floats. `InkPool` counts time from a start that moves along; do not hand it the bare clock of the game.
 - After any change of a style run `tools/guide.py`.
 
+**Own movements, visible mastery and choices, creatures and voices** (version 0.25.0, packages 3 to 5 of the review):
+
+- No two styles share the movement of a 绝. The seventeen new ones, and nine first blows, are in `art/blender/ultimates.py`; each of their blows lands on a `hitWindowsMs` of the greatest form, so moving a hit means moving a key there too. Hits, damage and times did not change.
+- `StylePicture` paints what mastery and choices add; it only shows, in every game of a party alike. Mastery 1 is the bare stroke, 4 brings the trace on the ground, 7 the second motif (`paint.second`), 10 the whole picture in 绝 with a small echo in the last blow of 攻 (`paint.full`). A 变招 has its picture in `show`. All three are recipes: *where* (`one`, `all`, `near`, `front`, `lane`, `feet`, `round`) and *what* (an upright picture, a trace, falling things, a line). See the head of `scripts/view/style_picture.gd`.
+- `InkStands` holds the upright pictures (`assets/textures/stands.png`, from `art/make_marks.py`), all in one draw call. The larger, the paler, so that enemies can be seen through them.
+- `Creatures` are for show: geese for 归雁弓, the great fish 鲲 for 踏浪腿 (`paint.creature`). The dragons of 扫叶棍法 strike and stay in `Spirits`. Not more than about eight kinds in all.
+- Each style has a voice, `assets/sounds/style_<id>.wav`: soft under 攻, clear with 强 and 绝.
+
 **Two weapons, and each decides its style** (version 0.23.0, asked for by the user):
 
 - The equipped page has two places for weapons, one for each set (第一套, 第二套: weapon and style together, 换 changes between them). Every weapon is of one of the six kinds, and a set can only use styles of the kind it holds. **One weapon is enough for two styles of its kind** (version 0.23.1): a set without its own weapon shares that of the other, with all its numbers and stones. An empty set can also use 拳脚.
