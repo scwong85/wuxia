@@ -179,7 +179,7 @@ func _touch(one: Dictionary, way: Vector3) -> void:
 		if not is_instance_valid(target) or not target.alive() or one["touched"].has(target):
 			continue
 		var gap: Vector3 = target.stands_at() + Vector3(0, HEIGHT, 0) - one["at"]
-		if absf(gap.y) > 1.3 or Vector2(gap.x, gap.z).length() > float(one["shape"]["radius"]) + Fighter.RADIUS:
+		if absf(gap.y) > 1.3 or target.near(Fighter.flat(one["at"])).distance_to(Fighter.flat(one["at"])) > float(one["shape"]["radius"]) + target.girth:
 			continue
 		one["touched"][target] = true
 		# A swarm spreads over a crowd. One target takes only two of its knives on the way out and two on the way back.

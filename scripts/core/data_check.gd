@@ -177,6 +177,15 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 			for move: Variant in attack.get("moves", []):
 				if StyleData.find_move(str(move)).is_empty():
 					say.call(here + "moves", "names %s, which does not exist" % move)
+		for part: String in ["rally", "mends", "venom"]:
+			for move: Variant in _object(one.get(part)).get("moves", [_object(one[part]).get("move")] if one.has(part) else []):
+				if StyleData.find_move(str(move)).is_empty():
+					say.call("%s.%s" % [id, part], "names %s, which does not exist" % move)
+		if one.has("crashes") and StyleData.find_move(str(one["crashes"])).is_empty():
+			say.call(id + ".crashes", "names %s, which does not exist" % one["crashes"])
+		for supply: Variant in _object(one.get("drops")):
+			if not _is_supply(supply):
+				say.call(id + ".drops", "names %s, which does not exist" % supply)
 	return found
 
 

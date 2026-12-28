@@ -345,7 +345,7 @@ func _draw_bars() -> void:
 		var great: bool = dummy.rank() == "boss"
 		if great:
 			_draw_boss(dummy)
-		var head: Vector3 = dummy.position + Vector3(0, 2.25 * dummy.scale.y, 0)
+		var head: Vector3 = dummy.position + Vector3(0, dummy.crown * dummy.scale.y, 0)
 		if _arena.camera.is_position_behind(head):
 			continue
 		var at: Vector2 = _arena.camera.unproject_position(head)

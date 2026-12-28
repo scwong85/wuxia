@@ -50,6 +50,8 @@ static func make(data: Dictionary, players: int) -> Band:
 		foe.wait()
 		made.foes.append(foe)
 	made._fight.foes = made.foes
+	for foe: Foe in made.foes:
+		foe.friends = made.foes
 	return made
 
 

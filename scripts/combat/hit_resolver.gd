@@ -12,7 +12,7 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 		var there: Vector3 = target.stands_at()
 		if absf(there.y - attacker.position.y) > float(move.get("tall", Fighter.HEIGHT_REACH)):
 			continue
-		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), Fighter.flat(there), Fighter.RADIUS):
+		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), target.near(Fighter.flat(attacker.position)), target.girth):
 			continue
 		var away: Vector3 = target.position - attacker.position
 		away.y = 0.0
@@ -111,9 +111,10 @@ static func mourn(attacker: Fighter, target: Fighter) -> void:
 static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: Vector3, last: bool, power: Power = Power.new()) -> Dictionary:
 	var was_broken: bool = target.state == Fighter.Kind.BROKEN
 	var iced: bool = target.state == Fighter.Kind.HELD and target.hold == Power.Hold.FROST
+	target.meets(attacker, move, power)
 	var hit: Dictionary = {
 		"attacker": attacker, "target": target, "move": move, "direction": away, "family": attacker.family(), "power": power,
-		"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, 1.15, 0), "last": last,
+		"heavy": bool(move.get("heavy", false)), "at": target.position + Vector3(0, target.breast, 0), "last": last,
 		"damage": Damage.health(move, was_broken, power, target.ward), "bite": 1.0 if was_broken else Damage.bite(power, target.ward),
 		"result": target.receive(attacker, move, away, power),
 	}

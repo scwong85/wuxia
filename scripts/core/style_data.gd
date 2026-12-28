@@ -25,7 +25,7 @@ static var _inners: Dictionary = {}
 static func load_style(id: String) -> Dictionary:
 	if not _styles.has(id):
 		var data: Dictionary = read(PATH % id)
-		problems.append_array(DataCheck.style("data/styles/%s.json" % id, data, Person.clips()))
+		problems.append_array(DataCheck.style("data/styles/%s.json" % id, data, Person.clips() + Beast.clips()))
 		Words.teach(data)
 		_styles[id] = data
 	return _styles[id]

@@ -11,7 +11,8 @@ static func touches(shape: Dictionary, from: Vector2, facing: Vector2, target: V
 			return in_capsule(from, facing, float(shape["length"]), float(shape["radius"]), target, target_radius)
 		"circle":
 			var centre: Vector2 = from + facing * float(shape.get("ahead", 0.0))
-			return centre.distance_to(target) <= float(shape["radius"]) + target_radius
+			var far: float = centre.distance_to(target)  # "inner" leaves a safe place in the middle, close to whoever swings
+			return far <= float(shape["radius"]) + target_radius and far >= float(shape.get("inner", 0.0))
 		"line":
 			return in_line(from, facing, float(shape["length"]), float(shape["width"]), target, target_radius)
 	push_error("Unknown hit shape: %s" % shape)

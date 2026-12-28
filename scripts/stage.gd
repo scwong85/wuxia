@@ -597,6 +597,9 @@ func _keep_apart() -> void:
 				continue
 			gap.y = 0.0
 			var close: float = Fighter.RADIUS * 1.9 - gap.length()
+			if a.beast or b.beast:
+				var here: Vector2 = a.near(Fighter.flat(b.position))
+				close = (a.girth + b.girth) * 0.95 - here.distance_to(b.near(here))
 			if close > 0.0:
 				var way: Vector3 = gap.normalized() if gap.length() > 0.01 else Vector3.RIGHT
 				# Somebody whom another game moves stays where that game puts them.

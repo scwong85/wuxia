@@ -84,6 +84,11 @@ var rises: bool = true  ## gets up again without help
 var own_tint: Color = Color(0.36, 0.62, 0.50)  ## ink without a 内功
 var appearance: Dictionary = {}  ## see Appearance; empty for everybody who is not a hero
 var shown: Dictionary = {}
+var girth: float = RADIUS  ## half its width; an animal is longer than that, see near()
+var fore: float = 0.0
+var aft: float = 0.0
+var breast: float = 1.15  ## metres above the ground, where blows land
+var crown: float = 2.25  ## and where its bars float
 var faint: float = 1.0  ## how strong its ink and sound are; friends are fainter
 
 var _heading: Vector3 = Vector3(0, 0, 1)
@@ -111,6 +116,9 @@ var _safe: float = 0.0  ## seconds in which nothing touches this fighter, after 
 
 func _init(kind: String, style_ids: PackedStringArray, weapon: String = "Sword", life: float = 200.0, brushes: int = 8) -> void:
 	super(kind)
+	if beast:
+		for size: String in Beast.KINDS[kind]:
+			set(size, Beast.KINDS[kind][size])
 	_own_weapon = weapon
 	most_health = life
 	health = life
@@ -383,6 +391,15 @@ func stands_at() -> Vector3:
 	return _dashed_from if _dashes_perfectly() else position
 
 
+## The part of its body that is closest to this place, on the ground. An animal is a line and not a point.
+func near(there: Vector2) -> Vector2:
+	var at: Vector2 = flat(stands_at())
+	if fore + aft == 0.0:
+		return at
+	var way: Vector2 = flat(facing()) * scale.x
+	return Geometry2D.get_closest_point_to_segment(there, at - way * aft, at + way * fore)
+
+
 func _dashes_perfectly() -> bool:
 	return kit != null and state == Kind.DODGE and state_ms <= Kit.PERFECT_MS + build.plus("perfectMs")
 
@@ -523,7 +540,7 @@ func _begin(id: String, direction: Vector3) -> void:
 	var spots: PackedVector2Array = []
 	for foe: Fighter in foes:
 		if foe.alive() and absf(foe.position.y - position.y) < HEIGHT_REACH:
-			spots.append(flat(foe.position))
+			spots.append(foe.near(flat(position)) if foe.beast else flat(foe.position))
 	if direction.length_squared() < 0.0001:
 		direction = facing()
 	var choice: Dictionary = SoftAim.pick(flat(position), flat(direction), spots, maxf(float(move["shape"].get("range", 0.0)), SoftAim.REACH))
@@ -897,7 +914,7 @@ func _draw_strokes(running: FormClock, time: float) -> void:
 				strokes.append(fresh)
 				fresh.start(look, tint, faint, style().get("brush", {}), str(build.about().get("spread", "")))
 				_drawing[i] = fresh
-			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" else str(look["from"]))
+			var line: PackedVector3Array = line_of("hand.R" if look["from"] == "weapon" and family() == "fist" and not beast else str(look["from"]))
 			# "reach" carries the stroke beyond the weapon, for moves that hit further than the arm.
 			var beyond: Vector3 = (line[0] - line[1]).normalized() * float(look.get("reach", 0.0))
 			_drawing[i].add(line[0] + beyond, line[1] + beyond * 0.6, time + float(look.get("late", 0.0)))
@@ -976,6 +993,11 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 func _sheltered() -> float:
 	var left: float = signature().harm() if signature() != null else 1.0
 	return left * (Signature.BANNER_HARM if kit != null and Signature.under_banner(position) else 1.0)
+
+
+## A blow is about to land. Whoever holds something against it takes strength from `power`.
+func meets(_attacker: Fighter, _move: Dictionary, _power: Power) -> void:
+	pass
 
 
 func _gives_way(heavy: bool) -> bool:
