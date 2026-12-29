@@ -2,6 +2,8 @@
 
 **Plan to review. Nothing here is built.** The [script](script/arc1-chapter1.en.md) is the spine: the big scenes. This page is the body around it. If it is approved, every other chapter gets one of these before it is built.
 
+**The sizes and all minutes on this page are out of date.** They were guesses, about five times too long for the small maps they assumed. [How big the map has to be](arc-1-map-size.md) replaces them. The quests, the fights and their order still hold.
+
 ## 1. What was missing
 
 The script names five places that fell to One Voice, and lets you play one. The other four are only told on a bridge. **An action game plays them.**
