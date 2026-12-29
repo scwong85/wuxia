@@ -104,8 +104,18 @@ static func task(id: String) -> Dictionary:
 static func people_in(id: String, hero: HeroRecord) -> Array[String]:
 	var made: Array[String] = []
 	for one: String in StyleData.world()["people"]:
-		if place_of(one, hero)["area"] == id and not place_of(one, hero).get("away", false) and not hero.story.led().has(one) and Story.all_hold(person(one).get("here", []), hero):
+		var there: Dictionary = place_of(one, hero)
+		if there["area"] == id and not there.get("away", false) and not hero.story.led().has(one) and (there.get("stays", false) or Story.all_hold(person(one).get("here", []), hero)):
 			made.append(one)
+	return made
+
+
+## Who walks through this area with the hero as a companion, from its "company".
+static func company(id: String, hero: HeroRecord) -> PackedStringArray:
+	var made: PackedStringArray = []
+	for one: Dictionary in area(id).get("company", []):
+		if not made.has(one["who"]) and Story.all_hold(one["if"], hero):
+			made.append(one["who"])
 	return made
 
 
@@ -158,9 +168,9 @@ static func take_up_lessons(id: String, hero: HeroRecord) -> void:
 
 
 ## How many bands are left to beat, in one area or in "any".
-## Who lies in wait or runs away is met by chance, and nobody counts on them.
+## Who lies in wait or runs away is met by chance, and whom the story calls only then. Nobody counts on them.
 static func is_extra(band: Dictionary) -> bool:
-	return band.has("hidden") or band.has("flees")
+	return band.has("hidden") or band.has("flees") or band.has("called")
 
 
 static func bands_left(where: String, hero: HeroRecord) -> int:

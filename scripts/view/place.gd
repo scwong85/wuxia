@@ -4,11 +4,13 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Driftwood"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Driftwood"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Driftwood", "Willow"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Driftwood", "Willow"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
+const BANK: Color = Color("8c9474")
+const BANK_TOP: Color = Color("aeb588")
 const LARGE: float = 60.0  ## half the length of a place that is built in tiles
 const TILE: float = 20.0
 const PLAIN: Vector2i = Vector2i.ZERO
@@ -29,7 +31,7 @@ func _init(layout: Dictionary) -> void:
 	_in_tiles = terrain.half.is_finite() and maxf(terrain.half.x, terrain.half.y) > LARGE
 	var paint: Brushwork = _paint_at(Vector2.ZERO)
 	var painted: ZonePaint = ZonePaint.new(layout, terrain) if layout.has("paint") else null
-	Ink.lay_ground(painted.ground if painted != null else null, terrain.half)
+	Ink.lay_ground(painted.ground if painted != null else null, terrain.half, layout.get("green", false))
 	if terrain.abyss:
 		_plane(Vector2.ZERO, Vector2(200, 200), 0.0, "mist", -9.0)
 		for one: Dictionary in terrain.floors:
@@ -57,6 +59,19 @@ func _init(layout: Dictionary) -> void:
 		add_child(built)
 	_paints.clear()
 	_plant()
+
+
+## Builds one thing more, see Terrain.add().
+func add_solid(plain: Dictionary) -> void:
+	var paint: Brushwork = Brushwork.new()
+	var solid: Dictionary = terrain.add(plain)
+	_solid(paint, str(plain["kind"]), plain, solid)
+	var built: MeshInstance3D = MeshInstance3D.new()
+	built.mesh = paint.mesh()
+	built.material_override = Ink.material("scenery")
+	add_child(built)
+	if terrain.picture != null:
+		ZonePaint.stamp(terrain.picture, solid, terrain.half, ZonePaint.PATH)
 
 
 func _tile(at: Vector2) -> Vector2i:
@@ -87,6 +102,8 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 		"rock":
 			if plain.has("sand"):
 				paint.boulder(half.x, solid["top"], SAND, SAND_TOP)
+			elif plain.has("bank"):
+				paint.boulder(half.x, solid["top"], BANK, BANK_TOP)
 			elif _in_tiles:
 				paint.boulder(half.x, solid["top"])
 			else:
@@ -94,12 +111,16 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 		"pine":  # stands for its lower and upper pad; the trunk is no obstacle
 			if plain.get("tree", true):
 				_put("Pine", Vector3(solid["at"].x, 0, solid["at"].y), float(plain.get("turn", 0.0)), float(plain.get("scale", 1.0)))
+		"willow":
+			_put("Willow", Vector3(solid["at"].x, 0, solid["at"].y), float(plain.get("turn", 0.0)), float(plain.get("scale", 1.0)))
 		"boat":
 			_put("Boat", Vector3(solid["at"].x, 0, solid["at"].y), solid["turn"], float(plain.get("scale", 1.0)))
 		"well":
 			paint.well(half, solid["top"])
 		"stump":
 			paint.box(Vector3(-half.x, -0.4, -half.x), Vector3(half.x, solid["top"], half.x), Brushwork.WOOD, 1.0, Brushwork.PLANK)
+			if plain.get("laid", false):
+				paint.supper(half.x, solid["top"])
 
 
 func _plane(at: Vector2, size: Vector2, turn: float, kind: String, height: float = 0.0, round_one: bool = false) -> void:
@@ -175,6 +196,9 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Reed":
 		paint.reeds()
+		return paint.mesh()
+	if kind == "Willow":
+		paint.willow()
 		return paint.mesh()
 	if kind == "Driftwood":
 		paint.driftwood()

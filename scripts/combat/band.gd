@@ -29,6 +29,7 @@ var since: float = INF  ## seconds in this mood
 var gone: bool = false  ## beaten since the game was started, or kept away by the story
 var sprung: bool = false  ## one that lies in wait ("hidden") has shown itself
 var escaped: bool = false  ## a thief ("flees") got away
+var holds: bool = false  ## it has something to say first: nobody attacks who is not attacked
 var paid: bool = false  ## its defeat has been counted in this game
 var _fight: Encounter = Encounter.new()
 var _next: int = 0  ## member to be made
@@ -71,6 +72,9 @@ func gather() -> Foe:
 	var foe: Foe = Foe.make(kinds[i], _players, Encounter.LEVELS[tier - 1])
 	if i == 0 and about.has("trait"):
 		foe.stand_out(about["trait"])
+	if about.get("yields", false):
+		foe.about = foe.about.duplicate()
+		foe.about["yields"] = true
 	if about.has("tough"):
 		foe.most_health *= float(about["tough"])
 		foe.health = foe.most_health
@@ -197,13 +201,15 @@ func _reach() -> float:
 
 func _notices(heroes: Array[Fighter]) -> bool:
 	var sight: float = float(about.get("sight", SIGHT))
-	if sight > DUEL:
+	if sight > DUEL and not holds:
 		return _near(heroes, spot, INF)
 	for foe: Foe in foes:
 		if not foe.alive():
 			continue
 		if foe.health < foe.most_health or foe.state in [Fighter.Kind.HURT, Fighter.Kind.BROKEN, Fighter.Kind.HELD]:
 			return true
+		if holds:
+			continue
 		for hero: Fighter in heroes:
 			var way: Vector3 = hero.position - foe.position
 			var far: float = sight * (1.0 if way.dot(foe.facing()) > 0.0 else BEHIND)

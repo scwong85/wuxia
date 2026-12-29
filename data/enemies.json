@@ -1358,5 +1358,64 @@
 		"looks": [23],
 		"yields": true,
 		"gentle": 0.35
+	},
+	"pang_four": {
+		"name": "庞四",
+		"english": "Pang",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "elite",
+		"health": 1150,
+		"posture": 360,
+		"speed": 0.48,
+		"keep": [3.2, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.2, 1.76]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"ward": "armour",
+		"size": 1.3,
+		"poise": "heavy",
+		"resist": 0.55,
+		"weight": 0.7,
+		"xp": 55
+	},
+	"beancurd": {
+		"name": "卖豆腐的",
+		"english": "Bean-Curd Man",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "elite",
+		"health": 260,
+		"posture": 110,
+		"speed": 0.7,
+		"keep": [3.4, 5.2],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.2], "weight": 2, "rest": [1.6, 2.4] }
+		],
+		"xp": 20,
+		"looks": [15],
+		"leads": true,
+		"gentle": 0.3,
+		"yields": true
 	}
 }

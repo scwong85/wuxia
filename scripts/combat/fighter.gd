@@ -477,6 +477,8 @@ func _strike_from_above() -> void:
 func _spring() -> void:
 	if leap_goal == Vector3.INF:
 		return
+	if land.swift(flat(position), position.y):
+		return
 	if not _pay((Leap.COST + Leap.MORE * _leaps) * build.factor("leapCost")):
 		return
 	_leaps += 1
@@ -819,7 +821,7 @@ func _tread(delta: float, wet: bool) -> void:
 		return
 	_dry = 0.0
 	_sinking += delta
-	if _sinking > SINKS_AFTER:
+	if _sinking > (0.08 if land.swift(flat(position), position.y) else SINKS_AFTER):
 		go_back()
 
 

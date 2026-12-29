@@ -151,6 +151,33 @@ func well(half: Vector2, top: float) -> void:
 	box(Vector3(-half.x - 0.25, 2.05, -half.x * 0.7), Vector3(half.x + 0.25, 2.18, half.x * 0.7), TILE)
 
 
+## Bowls, greens and a dish of fish on a table.
+func supper(half: float, top: float) -> void:
+	for i: int in 4:
+		var out: Vector2 = Vector2(half - 0.24, 0.12).rotated(PI * 0.5 * i)
+		_dish(Vector3(out.x, top, out.y), 0.16, 0.12, REED_EAR if i != 2 else REED)
+	_dish(Vector3(0.12, top, -0.16), 0.24, 0.07, REED_GREEN)
+	_dish(Vector3(-0.2, top, 0.14), 0.23, 0.06, DRIFT)
+	box(Vector3(-0.32, top + 0.06, 0.11), Vector3(-0.08, top + 0.1, 0.17), INK, 0.0)
+
+
+func _dish(at: Vector3, wide: float, high: float, food: Color) -> void:
+	var low: PackedVector3Array = []
+	var rim: PackedVector3Array = []
+	for i: int in 7:
+		var way: Vector3 = Vector3(cos(TAU * i / 7.0), 0, sin(TAU * i / 7.0))
+		low.append(at + way * wide * 0.55)
+		rim.append(at + way * wide + Vector3(0, high, 0))
+	for i: int in 7:
+		var next: int = (i + 1) % 7
+		_face(PackedVector3Array([low[i], low[next], rim[next], rim[i]]), WALL, 0.5)
+	_face(rim, WALL, 0.5)
+	var filled: PackedVector3Array = []
+	for one: Vector3 in rim:
+		filled.append(one.lerp(at + Vector3(0, high, 0), 0.28) + Vector3(0, 0.006, 0))
+	_face(filled, food, 0.2)
+
+
 func gate() -> void:
 	for x: float in [-1.25, 1.25]:
 		box(Vector3(x - 0.13, 0, -0.13), Vector3(x + 0.13, 2.7, 0.13), RED, 1.1)
@@ -240,6 +267,52 @@ func boulder(half: float, top: float, paint: Color = STONE, cap: Color = STONE_T
 			var j: int = (i + 1) % steps
 			_face([rings[level][i], rings[level][j], rings[level + 1][j], rings[level + 1][i]], paint.lerp(cap, level * 0.28).darkened(_rng.randf() * 0.10 + 0.14 * (2 - level) * 0.5), 1.0)
 	_face(rings[-1], cap, 1.0)
+
+
+## A trunk that leans, and long branches that hang down to where a hand can reach them.
+func willow() -> void:
+	var trunk: PackedVector3Array = [Vector3(0, -0.3, 0), Vector3(0.15, 1.3, 0.05), Vector3(-0.05, 2.7, 0.1), Vector3(0.2, 3.7, 0)]
+	for i: int in 3:
+		var wide: float = 0.34 - 0.07 * i
+		var rings: Array[PackedVector3Array] = []
+		for at: int in 2:
+			var ring: PackedVector3Array = []
+			for j: int in 7:
+				ring.append(trunk[i + at] + Vector3(cos(TAU * j / 7.0), 0, sin(TAU * j / 7.0)) * (wide - 0.07 * at))
+			rings.append(ring)
+		for j: int in 7:
+			var k: int = (j + 1) % 7
+			_face([rings[0][j], rings[0][k], rings[1][k], rings[1][j]], WOOD.darkened(_rng.randf() * 0.12), 0.8)
+	# A soft crown of overlapping tufts; from its rim and its sides the branches hang down.
+	for tuft: int in 9:
+		var turn: float = TAU * tuft / 8.0
+		var middle: Vector3 = Vector3(0.2, 4.15, 0.0) if tuft == 8 else Vector3(cos(turn) * 1.05 + 0.1, 3.75 + 0.22 * (tuft % 3), sin(turn) * 1.05)
+		_tuft(middle, _rng.randf_range(0.85, 1.1), Color("7f9150").lerp(Color("a3ad6c"), _rng.randf()))
+	for i: int in 96:
+		var turn: float = TAU * i * 0.382
+		var out: Vector3 = Vector3(cos(turn), 0, sin(turn))
+		var side: Vector3 = Vector3(-out.z, 0, out.x) * _rng.randf_range(0.07, 0.12)
+		var top: Vector3 = out * _rng.randf_range(1.35, 1.95) + Vector3(0.1, _rng.randf_range(3.3, 4.0), 0)
+		var foot: Vector3 = Vector3(top.x, _rng.randf_range(0.7, 2.1), top.z) + out * _rng.randf_range(0.0, 0.25)
+		var half: Vector3 = (top + foot) * 0.5 + out * 0.1
+		var ink: Color = Color("74874a").lerp(Color("b9bd80"), _rng.randf())
+		for strip: Array in [[top, half, side * 0.7, side], [half, foot, side, side * 0.2]]:
+			_face([strip[0] - strip[2], strip[0] + strip[2], strip[1] + strip[3], strip[1] - strip[3]], ink, 0.2)
+			_face([strip[1] - strip[3], strip[1] + strip[3], strip[0] + strip[2], strip[0] - strip[2]], ink, 0.2)
+
+
+func _tuft(middle: Vector3, wide: float, ink: Color) -> void:
+	var rings: Array[PackedVector3Array] = []
+	for row: Array in [[0.75, -0.35], [1.0, 0.05], [0.55, 0.45]]:
+		var ring: PackedVector3Array = []
+		for j: int in 7:
+			ring.append(middle + Vector3(cos(TAU * j / 7.0) * wide * row[0], row[1] * wide + _rng.randf_range(-0.08, 0.08), sin(TAU * j / 7.0) * wide * row[0]))
+		rings.append(ring)
+	for i: int in 2:
+		for j: int in 7:
+			var k: int = (j + 1) % 7
+			_face([rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j]], ink.darkened(0.1 * (1 - i)), 0.2)
+	_face(rings[2], ink.lightened(0.06), 0.2)
 
 
 ## Reeds in a bunch, dry by now.

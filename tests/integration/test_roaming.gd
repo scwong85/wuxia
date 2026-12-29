@@ -294,3 +294,26 @@ func test_the_small_map_leaves_the_thumbs_alone() -> void:
 			assert_gt(gap, 4.0, "%s on a screen of %s" % [id, size])
 		pads.free()
 	Settings.on_touch = before
+
+
+func test_the_bridge_is_gone_until_the_robbers_are_beaten() -> void:
+	World.grounds["oldroad"] = 7
+	game.walk_to("oldroad", "village")
+	var over: Vector2 = Vector2(-44, 4)
+	assert_true(Fighter.land.wet(over, 0.0), "no planks")
+	game.hero.position = Vector3(-52, 0, 4)
+	game.hero.leap_goal = Vector3(-43, 0, 4)
+	assert_lt(Fighter.land.landing(game.hero.position, Vector3(-35, 0, 4), true).x, -50.0, "nobody leaps across")
+	var robbers: Band = game.bands[game.zone.layout["spots"][_spot_of("tollbridge")]["bands"][0]]
+	_go_to(robbers)
+	_beat(robbers)
+	_run(0.5)
+	assert_true(Fighter.land.wet(over, 0.0), "they have not laid the planks yet")
+	game.record.story.flags.append("bridge_paved")
+	_run(0.5)
+	assert_false(Fighter.land.wet(over, 0.32))
+	assert_true(Fighter.land.clear(Vector2(-55, 4), Vector2(-33, 4), 0.0), "one walks across")
+	assert_true(Story.all_hold(["flag:open_tollbridge"], game.record))
+	game.walk_to("village", "oldroad")
+	game.walk_to("oldroad", "village")
+	assert_false(Fighter.land.wet(over, 0.32), "and it stays")

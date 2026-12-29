@@ -51,6 +51,9 @@ func test_the_data_is_sound() -> void:
 func test_everybody_can_be_reached() -> void:
 	for id: String in StyleData.world()["areas"]:
 		var land: Terrain = Terrain.from_layout(StyleData.place(World.area(id)["place"]))
+		for spot: Dictionary in StyleData.place(World.area(id)["place"]).get("spots", []) if World.is_zone(id) else []:
+			if spot.has("opens"):
+				land.add(spot["opens"])  # as if whoever keeps that way shut was beaten
 		var spots: Array = World.area(id)["exits"].map(func(one: Dictionary) -> Array: return one["at"])
 		spots.append_array(World.area(id).get("gates", []).map(func(one: Dictionary) -> Array: return one["at"]))
 		for who: String in StyleData.world()["people"]:

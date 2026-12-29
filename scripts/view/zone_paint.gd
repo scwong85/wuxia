@@ -1,17 +1,22 @@
 class_name ZonePaint
-## Paints the ground of a zone from its layout, a dot for every metre: worn path in red, mud in green, sand in blue. The shader
+## Paints the ground of a zone from its layout, a dot for every metre: worn path in red, mud in green, sand in blue. A
+## layout with "green" is farming country: ploughed fields take the place of the mud, and meadows that of the sand. The shader
 ## of the ground gives it ragged edges. The picture for the map comes from the same paint, with rocks and houses on it.
 
+const WHAT: Dictionary[String, int] = {"path": 0, "mud": 1, "field": 1, "sand": 2, "meadow": 2}
 const MAP: int = 2  ## dots of the map for a metre
 const PAPER: Color = Color(0.90, 0.87, 0.78)
 const PATH: Color = Color(0.72, 0.60, 0.44)
 const MUD: Color = Color(0.72, 0.68, 0.61)
 const SAND: Color = Color(0.93, 0.87, 0.70)
+const FIELD: Color = Color(0.78, 0.70, 0.55)
+const MEADOW: Color = Color(0.80, 0.85, 0.66)
 const WATER: Color = Color(0.50, 0.65, 0.70)
 const ROCK: Color = Color(0.42, 0.42, 0.40)
 const HOUSE: Color = Color(0.50, 0.30, 0.24)
 
 var ground: Texture2D
+var _green: bool
 var _size: Vector2i
 var _half: Vector2
 var _dots: PackedByteArray = []
@@ -19,10 +24,11 @@ var _dots: PackedByteArray = []
 
 func _init(layout: Dictionary, terrain: Terrain) -> void:
 	_half = terrain.half
+	_green = layout.get("green", false)
 	_size = Vector2i(_half * 2.0)
 	_dots.resize(_size.x * _size.y * 3)
 	for one: Dictionary in layout["paint"]:
-		var part: int = ["path", "mud", "sand"].find(one["what"])
+		var part: int = WHAT[one["what"]]
 		if one.has("points"):
 			for i: int in one["points"].size() - 1:
 				_stroke(Terrain.pair(one["points"][i]), Terrain.pair(one["points"][i + 1]), float(one["wide"]) * 0.5, part)
@@ -62,9 +68,9 @@ func _map(terrain: Terrain) -> Image:
 	for i: int in _size.x * _size.y:
 		var ink: Color = PAPER
 		if _dots[i * 3 + 2] > 100:
-			ink = SAND
+			ink = MEADOW if _green else SAND
 		if _dots[i * 3 + 1] > 100:
-			ink = MUD
+			ink = FIELD if _green else MUD
 		if _dots[i * 3] > 100:
 			ink = PATH
 		made[i * 3] = ink.r8
@@ -73,23 +79,23 @@ func _map(terrain: Terrain) -> Image:
 	var map: Image = Image.create_from_data(_size.x, _size.y, false, Image.FORMAT_RGB8, made)
 	map.resize(_size.x * MAP, _size.y * MAP, Image.INTERPOLATE_BILINEAR)
 	for one: Dictionary in terrain.waters:
-		_stamp(map, one, WATER)
+		stamp(map, one, _half, WATER)
 	for one: Dictionary in terrain.solids:
 		if float(one["top"]) > Terrain.STEP:
-			_stamp(map, one, HOUSE if one.has("ridge") else ROCK)
+			stamp(map, one, _half, HOUSE if one.has("ridge") else ROCK)
 	return map
 
 
-func _stamp(map: Image, one: Dictionary, ink: Color) -> void:
+static func stamp(map: Image, one: Dictionary, half_land: Vector2, ink: Color) -> void:
 	var half: Vector2 = one["half"]
 	var reach: float = half.x if one["round"] else half.length()
 	var at: Vector2 = one["at"]
-	var from: Vector2i = Vector2i(((at + _half - Vector2(reach, reach)) * MAP).max(Vector2.ZERO))
-	var to: Vector2i = Vector2i(((at + _half + Vector2(reach, reach)) * MAP).min(Vector2(map.get_size() - Vector2i.ONE)))
+	var from: Vector2i = Vector2i(((at + half_land - Vector2(reach, reach)) * MAP).max(Vector2.ZERO))
+	var to: Vector2i = Vector2i(((at + half_land + Vector2(reach, reach)) * MAP).min(Vector2(map.get_size() - Vector2i.ONE)))
 	if not one["round"] and is_zero_approx(one["turn"]):
-		map.fill_rect(Rect2i(from, to - from).intersection(Rect2i(Vector2i(((at + _half - half) * MAP).max(Vector2.ZERO)), Vector2i(half * 2.0 * MAP))), ink)
+		map.fill_rect(Rect2i(from, to - from).intersection(Rect2i(Vector2i(((at + half_land - half) * MAP).max(Vector2.ZERO)), Vector2i(half * 2.0 * MAP))), ink)
 		return
 	for y: int in range(from.y, to.y + 1):
 		for x: int in range(from.x, to.x + 1):
-			if Terrain.covers(one, (Vector2(x, y) + Vector2(0.5, 0.5)) / MAP - _half):
+			if Terrain.covers(one, (Vector2(x, y) + Vector2(0.5, 0.5)) / MAP - half_land):
 				map.set_pixel(x, y, ink)

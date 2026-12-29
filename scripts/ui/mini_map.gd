@@ -7,8 +7,8 @@ const SIDE: float = 150.0
 const PER_METRE: float = 4.2
 const EDGE: float = 9.0
 const INKS: Dictionary[String, Color] = {"foe": PaperTheme.SEAL, "calm": Color(0.45, 0.42, 0.40), "friend": Color(0.25, 0.47, 0.55), "person": PaperTheme.INK, "news": PaperTheme.SEAL,
-	"exit": PaperTheme.INK, "gate": PaperTheme.SEAL, "find": PaperTheme.GOOD, "board": Color(0.62, 0.45, 0.14), "goal": Color(0.10, 0.36, 0.38), "last": PaperTheme.SEAL}
-const FAR: PackedStringArray = ["news", "exit", "gate", "goal", "last"]  ## these are shown at the edge
+	"exit": PaperTheme.INK, "gate": PaperTheme.SEAL, "find": PaperTheme.GOOD, "board": Color(0.62, 0.45, 0.14), "goal": Color(0.10, 0.36, 0.38), "last": PaperTheme.SEAL, "bundle": PaperTheme.GOOD}
+const FAR: PackedStringArray = ["news", "exit", "gate", "goal", "last", "bundle"]  ## these are shown at the edge
 
 var _stage: Stage
 var _ground: Ground
@@ -56,6 +56,11 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
+## The picture of the land has changed.
+func look_again() -> void:
+	_of = null
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(PaperTheme.PAPER, 0.88))
 	_was_window = _picture != null
@@ -98,6 +103,9 @@ func _draw_marks() -> void:
 			"news":
 				_marks.draw_circle(at, 7.0, ink, true, -1.0, true)
 				_marks.draw_string(PaperTheme.font(), at + Vector2(-7, 5), "!", HORIZONTAL_ALIGNMENT_CENTER, 14, 14, PaperTheme.PAPER)
+			"bundle":
+				_marks.draw_circle(at, 7.0, ink, true, -1.0, true)
+				_marks.draw_string(PaperTheme.font(), at + Vector2(-7, 5), "包", HORIZONTAL_ALIGNMENT_CENTER, 14, 12, PaperTheme.PAPER)
 			"board":
 				_marks.draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), ink)
 			_:

@@ -49,7 +49,7 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 			for other: Dictionary in World.area(id)["exits"]:
 				calm.append(World.arrival({"area": id, "from": other["to"]}))
 			for who: String in StyleData.world()["people"]:
-				if World.person(who)["area"] == id:
+				if World.person(who)["area"] == id and not World.person(who).has("here"):
 					calm.append(Terrain.pair(World.person(who)["at"]))
 			for spot: Vector2 in calm:
 				assert_gt(spot.distance_to(Fighter.flat(band.spot)), ground, "%s: a band is too near to %s" % [id, spot])
@@ -145,7 +145,7 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 	var hero: HeroRecord = game.record
 	var seen: int = 0
 	var all_bands: int = 0
-	for where: String in ["valley", "mountain", "grove", "shallows"]:
+	for where: String in ["valley", "mountain", "grove", "shallows", "oldroad"]:
 		all_bands += World.area(where)["bands"].filter(func(one: Dictionary) -> bool: return not World.is_extra(one)).size()
 	for left: int in [all_bands, 1, 0]:
 		assert_eq(World.bands_left("any", hero), left)
@@ -158,7 +158,7 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 					seen += 1
 					assert_lte(Bounties.needed(one), left)
 		if left == all_bands:
-			for where: String in ["valley", "mountain", "grove", "shallows"]:
+			for where: String in ["valley", "mountain", "grove", "shallows", "oldroad"]:
 				for i: int in (World.area(where)["bands"] as Array).size():
 					if where != "grove" or i != 1:
 						World.beat(where, i, hero)
