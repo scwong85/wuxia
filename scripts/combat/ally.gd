@@ -53,7 +53,7 @@ func hear_act(what: String, id: String, place: Vector3, heading: Vector3, weapon
 	match what:
 		"leap":
 			_leave()
-			fly(Leap.between(place, heading))
+			fly(land.bound(place, heading))
 		"fall":
 			_leave()
 			fly(Leap.dive(place, heading, Leap.fall(place, heading.y).seconds))

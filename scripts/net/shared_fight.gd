@@ -483,7 +483,7 @@ func _hear_foe(from: int, message: Array) -> void:
 		return
 	if message[4] == "leap":
 		who.guide.hear(message[6], Vector3.ZERO, Vector3.ZERO)
-		who.fly(Leap.between(message[5], message[6]))
+		who.fly(Fighter.land.bound(message[5], message[6]))
 		return
 	who.guide.hear(message[5], message[6], Vector3.ZERO)
 	who.start(message[4], message[6], clampf(message[7], 0.0, 6.0))

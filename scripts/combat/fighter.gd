@@ -484,7 +484,7 @@ func _spring() -> void:
 	_leaps += 1
 	_leave()
 	chain = 0
-	fly(Leap.between(position, leap_goal))
+	fly(land.bound(position, leap_goal))
 	acted.emit("leap", "", 0.0)
 
 
@@ -504,7 +504,8 @@ func fly(way: Leap) -> void:
 
 func _broken_foe() -> Fighter:
 	for foe: Fighter in foes:
-		if foe.state == Kind.BROKEN and absf(foe.position.y - position.y) < HEIGHT_REACH and foe.position.distance_to(position) < FINISHER_REACH:
+		if foe.state == Kind.BROKEN and absf(foe.position.y - position.y) < HEIGHT_REACH and foe.position.distance_to(position) < FINISHER_REACH \
+				and not land.parts(position, foe.position):
 			return foe
 	return null
 
@@ -569,7 +570,7 @@ func _begin(id: String, direction: Vector3) -> void:
 	var move: Dictionary = _shaped(id)
 	var spots: PackedVector2Array = []
 	for foe: Fighter in foes:
-		if foe.alive() and absf(foe.position.y - position.y) < HEIGHT_REACH:
+		if foe.alive() and absf(foe.position.y - position.y) < HEIGHT_REACH and foe.position.distance_to(position) < 16.0 and not land.parts(position, foe.position):
 			spots.append(foe.near(flat(position)) if foe.beast else flat(foe.position))
 	if direction.length_squared() < 0.0001:
 		direction = facing()
@@ -762,7 +763,7 @@ func _settle(delta: float) -> void:
 	if not mine or climbing:
 		return
 	var free: bool = swims and state in [Kind.FREE, Kind.DODGE]
-	var p: Vector2 = land.ashore(flat(_stood), land.push_out(flat(position), position.y, RADIUS * 0.8, false), position.y)
+	var p: Vector2 = land.ashore(flat(_stood), _around_walls(), position.y)
 	var wet: bool = land.over_water(p, position.y)
 	var floor_height: float = land.surface(p, position.y)
 	if floor_height < position.y - Terrain.STEP:
@@ -782,6 +783,19 @@ func _settle(delta: float) -> void:
 		_firm = position
 	else:  # thrown or pulled there
 		position = land.footing(p, position.y) if _firm == Vector3.ZERO else _firm
+
+
+## In short steps, so that a dash in a slow frame does not come out on the other side of a wall.
+func _around_walls() -> Vector2:
+	var from: Vector2 = flat(_stood)
+	var way: Vector2 = flat(position) - from
+	var far: float = way.length()
+	var steps: int = ceili(far / 0.3) if far < 3.0 else 1  # further than that somebody was put there
+	if steps <= 1:
+		return land.push_out(flat(position), position.y, RADIUS * 0.8, false)
+	for i: int in steps:
+		from = land.push_out(from + way / steps, position.y, RADIUS * 0.8, false)
+	return from
 
 
 func _drop(speed: Vector3) -> Leap:

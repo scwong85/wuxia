@@ -201,7 +201,7 @@ func _the_ice() -> void:
 		_run(1.0)
 		assert_true(Fighter.land.clear(Vector2(88, -11), Vector2(88, -23), 0.0), "one can walk out there")
 		game.hero.position = Vector3(88, 0.6, -23.4)
-		_strike(foe, func() -> bool: return ferry.part != FerryFight.Part.ICE or not foe.alive())
+		_strike(foe, func() -> bool: return ferry.struck or not foe.alive())
 		if turn == 2:
 			assert_false(foe.alive())
 			for one: Foe in ferry.band().foes.duplicate():
@@ -209,6 +209,16 @@ func _the_ice() -> void:
 			break
 		assert_true(foe.alive())
 		assert_almost_eq(foe.health / foe.most_health, (2.0 - turn) / 3.0, 0.02)
+		assert_true(ferry.iced(), "there is time to get back")
+		assert_eq(foe.receive(game.hero, {"damage": 40.0}, Vector3.FORWARD), "miss", "no more this time")
+		var health: float = game.hero.health
+		if turn == 0:  # back in time, or not: it costs nothing now
+			game.hero.position = Vector3(88, 0, -9)
+			_run(0.3)
+		else:
+			_run(FerryFight.LEAVES + 0.2)
+		assert_almost_eq(game.hero.health, health, 1.0)
+		assert_ne(game.zone.status(), "")
 		assert_true(Fighter.land.wet(Vector2(88, -16), 0.0), "it is broken")
 		assert_gt(Fighter.flat(game.hero.position).distance_to(Vector2(88, -25)), 13.0, "back on land")
 		if turn == 1:

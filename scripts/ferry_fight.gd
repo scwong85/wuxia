@@ -12,8 +12,9 @@ enum Part { WAIT, ICE, HELP }
 const FIRST: float = 6.0  ## seconds until there is ice
 const LATER: float = 9.0
 const AFTER_HELP: float = 2.5
-const HOLDS: float = 9.0
-const WARNS: float = 2.4  ## seconds before it breaks
+const HOLDS: float = 13.0
+const LEAVES: float = 4.0  ## seconds to get back after he has been struck enough
+const WARNS: float = 4.0  ## seconds before it breaks
 const HELD_FOR: float = 4.0  ## seconds beside her
 const BESIDE: float = 2.8
 const LATE: float = 0.9  ## seconds that each blow on her costs
@@ -34,6 +35,7 @@ var _landing: Vector3
 var _who: String
 var _boat: Node3D
 var _sitting: Person  ## he, as long as nobody has come for him
+var struck: bool = false  ## he has had enough for this time, and the ice is about to go
 var _left: float = FIRST
 var _late: float = 0.0
 var _angle: float = 0.0
@@ -82,6 +84,23 @@ func busy() -> bool:
 	return _on and _game.hero.position.distance_to(_shore) < 26.0
 
 
+## What stands at the top of the picture, or "".
+func status() -> String:
+	if not busy():
+		return ""
+	var beaten: String = Words.say("Ferryman struck back %d of %d") % [turn + int(struck), ROUNDS]
+	match part:
+		Part.ICE:
+			return "%s   ·   %s" % [beaten, Words.say("The ice breaks in %d") % maxi(ceili(_left), 0)]
+		Part.HELP:
+			return "%s   ·   %s" % [beaten, Words.say("Go to her, and stand by her.")]
+	return "%s   ·   %s" % [beaten, Words.say("New ice in %d") % maxi(ceili(_left), 0)]
+
+
+func _anybody_out() -> bool:
+	return _game.everyone.any(func(one: Fighter) -> bool: return not one is Foe and not one is Follower and one.alive() and _over(one.position))
+
+
 func iced() -> bool:
 	return not _ice.is_empty()
 
@@ -102,7 +121,7 @@ func tick(delta: float) -> void:
 		if foe == null and (part != Part.WAIT or turn > 0):
 			_begin_anew()
 		return
-	foe.far_off = part != Part.ICE or not iced()
+	foe.far_off = part != Part.ICE or not iced() or struck
 	foe.keeps = float(ROUNDS - 1 - turn) / ROUNDS
 	if _game.tide != _tide:
 		_follow(_game.tide)
@@ -117,6 +136,11 @@ func tick(delta: float) -> void:
 				_tremble()
 				_say("back%d" % turn, _who, "It's going. Get off it!")
 			_keep_dry()
+			if foe.worn and not struck:
+				struck = true
+				foe.worn = false
+				_left = minf(_left, LEAVES)
+				_game.hud.announce("He reels", "Off the ice, back to the shore!")
 		Part.HELP:
 			if _near_her():
 				beside += delta
@@ -131,11 +155,10 @@ func _lead(foe: Foe) -> void:
 			if _left <= 0.0:
 				_go_to(Part.ICE)
 		Part.ICE:
-			if foe.worn:
-				foe.worn = false
+			if struck and (_left <= 0.0 or not _anybody_out()):
 				turn = mini(turn + 1, ROUNDS - 1)
 				_go_to(Part.HELP if turn == ROUNDS - 1 else Part.WAIT)
-			elif _left <= 0.0:
+			elif not struck and _left <= 0.0:
 				_go_to(Part.WAIT)
 		Part.HELP:
 			if beside >= HELD_FOR:
@@ -166,19 +189,23 @@ func _follow(tide: int) -> void:
 			_coming = 0.0
 			_game.hud.caption(World.person(_who)["name"], "Now.")
 			if turn == 0:
-				_game.hud.announce("The ice holds", "Run out and strike him. Be back before it breaks.")
+				_game.hud.announce("The ice holds", "Three times, before the ice breaks. Each time, get back to the shore.")
 		Part.HELP:
 			beside = 0.0
 			_game.hud.caption(World.person(_who)["name"], "It was…")
 			_game.hud.toast("Go to her, and stand by her.", PaperTheme.SEAL, 6.0)
 	if before == Part.ICE and part != Part.ICE:
 		_break()
+		if part == Part.WAIT:
+			_game.hud.announce("The ice has broken", "Keep them away from Mistress Shen until she has made a new one.")
+		struck = false
 
 
 func _begin_anew() -> void:
 	if iced():
 		_break()
 	part = Part.WAIT
+	struck = false
 	turn = 0
 	beside = 0.0
 	_left = FIRST
@@ -284,7 +311,8 @@ func _break() -> void:
 	if hero.alive() and _over(hero.position) and hero.leap == null:
 		hero.safe_at(_landing)
 		hero.go_back()
-		hero.health = maxf(hero.health - hero.most_health * 0.06, 1.0)
+		if not struck:
+			hero.health = maxf(hero.health - hero.most_health * 0.06, 1.0)
 		_say("wet%d" % turn, "", "You swallowed a good part of what was left of the river.")
 
 

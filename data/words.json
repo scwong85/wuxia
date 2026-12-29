@@ -2066,13 +2066,20 @@
 		"It was…": "那年……",
 		"Thank you. Again.": "多谢。再来。",
 		"The ice holds": "冰路成了",
-		"Run out and strike him. Be back before it breaks.": "冲过去打他，冰裂之前赶回来",
 		"Go to her, and stand by her.": "回到她身边，守住她。",
 		"You swallowed a good part of what was left of the river.": "这条河剩下的那点水，倒给你喝去了不少。",
 		"Teach me something.": "请师父指点几招。",
 		"That's all for now.": "别的没什么了。",
 		"Eaten: %s": "吃过了：%s",
-		"More health and more damage until your next journey ends.": "气血更足，出手也更重，直到下一趟出门回来。"
+		"More health and more damage until your next journey ends.": "气血更足，出手也更重，直到下一趟出门回来。",
+		"He reels": "船家退了一步",
+		"Off the ice, back to the shore!": "冰要裂了，快回岸上！",
+		"The ice has broken": "冰裂了",
+		"Keep them away from Mistress Shen until she has made a new one.": "护住沈宫主，等她再铺一条冰路。",
+		"Ferryman struck back %d of %d": "船家已退 %d／%d 次",
+		"The ice breaks in %d": "冰裂还有 %d 秒",
+		"New ice in %d": "冰路再成还有 %d 秒",
+		"Three times, before the ice breaks. Each time, get back to the shore.": "要打退他三次。每打退一次，都要赶在冰裂前回到岸上。"
 	},
 	"en": {
 		"刀手": "Bladesman",
