@@ -113,6 +113,8 @@ Players, elites and bosses share one `Fighter`, so any style can also be given t
 
 Each fighter has its own clock. Hit-stop sets that clock near zero for the listed time, then restores it. Never use Godot’s global `Engine.time_scale`, because it would slow the co-op game for everyone.
 
+In a crowd one pause after the other looks like slow motion. So a blow on an ordinary enemy pauses for at most 110 ms unless it is a finisher, a hero who is struck for at most 70 ms, and a hero’s own pauses get shorter when many come in a row (`tires` in `FightClock.stop`). Bosses, elites and finishers keep their weight.
+
 ### Data files
 
 A style names its weapon and rhythm:
@@ -934,6 +936,13 @@ Built as a framework. The areas, people and tasks in it are placeholders. A firs
 ### Zones: large land from a seed
 
 `data/zones.json` names the size, ridges, roads, fixed places and the pool of pieces of a zone; `Zone` (rules) fills in the rest from a seed, and the same seed always gives the same land, so friends only send the number. An area of the world has `zone` instead of `place`. `Roaming` runs it: enemies exist within 32 m of a hero and are taken away beyond 46 m, who has fallen stays away until the game is started anew, the map is uncovered on the way, and whoever falls gets up at the last mark. Enemies carry a number that all games of a party share. The first zone is the Dry Shallows (旱滩), a trial of size without a story; what was measured is in `docs/arc-1-map-size.md`.
+
+- **Pieces** (`pieces` in `data/zones.json`) are what one finds: things that stand there, enemies, something to do (`act`: chest, rescue, blessing, wager, shop, plead) and `lines`. `open` spots take one from the `pool`; `scatter` spreads small ones as far from everything else as it can. `high` puts a chest on top of a rock, where only a leap gets to.
+- **Bands by chance:** `hidden` lies in wait until a hero is that near, `flees` runs for that many seconds and is gone if nobody catches it. Neither counts among the enemies of the zone. The last 12 that do are marked on both maps.
+- **Blessings** (`blessings`) add to `Build.extra` for a while, several at once.
+- **Captions:** `FightHud.caption(who, text)` writes a line at the foot of the picture, one after the other, while the game goes on. In a zone each line comes once: `when` is near, fight, beaten or escaped, and a mark can have a `line`. The story uses this for whoever travels with the hero: talk on the way never stops the game, only a choice does.
+- **Gains:** `FightHud.gain()` writes what was got at the top centre. The same thing adds up in one line.
+- **Planned:** entrances on the map into small dungeons for side tasks.
 
 ### Supplies, bounties, small map and music
 

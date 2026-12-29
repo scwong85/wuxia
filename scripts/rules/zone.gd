@@ -25,6 +25,10 @@ static func piece(id: String) -> Dictionary:
 	return StyleData.zones()["pieces"][id]
 
 
+static func blessing(id: String) -> Dictionary:
+	return StyleData.zones()["blessings"].get(id, {})
+
+
 static func trait_of(id: String) -> Dictionary:
 	return StyleData.zones()["traits"].get(id, {})
 
@@ -59,6 +63,7 @@ func make(id: String, zone_seed: int) -> Dictionary:
 		_put_piece(pool[i], Terrain.pair(open[i]), _rng.randf() < 0.5)
 	for mark: Dictionary in _made["marks"]:
 		_take(mark["at"], 5.0)
+	_scatter()
 	_groups()
 	_fill()
 	return _made
@@ -118,6 +123,36 @@ func _rock(at: Vector2, size: float, top: float) -> void:
 	_take([at.x, at.y], size * 0.5)
 
 
+## Small finds all over the land: each goes to that one of several places which is furthest from every other thing to find.
+func _scatter() -> void:
+	var spots: PackedVector2Array = []
+	for one: Dictionary in _made["spots"]:
+		spots.append(Terrain.pair(one["at"]))
+	var blessing: int = _rng.randi() % 97
+	for rule: Dictionary in _about.get("scatter", []):
+		var reach: float = float(piece(rule["piece"])["reach"])
+		for i: int in int(rule["count"]):
+			var best: Vector2 = Vector2.INF
+			var far: float = 12.0
+			for j: int in TRIES * 2:
+				var at: Vector2 = _anywhere(12.0)
+				var gap: float = INF
+				for other: Vector2 in spots:
+					gap = minf(gap, other.distance_to(at))
+				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0:
+					best = at
+					far = gap
+			if best == Vector2.INF:
+				continue
+			spots.append(best)
+			_put_piece(rule["piece"], best.snapped(Vector2(0.01, 0.01)), _rng.randf() < 0.5)
+			var spot: Dictionary = _made["spots"][-1]
+			spot["small"] = true
+			if spot["act"].has("any"):
+				spot["act"]["blessing"] = spot["act"]["any"][blessing % spot["act"]["any"].size()]
+				blessing += 1
+
+
 ## Sets a piece down, or its mirror image.
 func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
 	var it: Dictionary = piece(id)
@@ -150,7 +185,7 @@ func _band(one: Dictionary) -> void:
 	if not one.has("tier"):
 		one["tier"] = _tier(Terrain.pair(one["at"]))
 	for kind: String in one["foes"]:
-		_foes += int(one["foes"][kind])
+		_foes += int(one["foes"][kind]) * int(not World.is_extra(one))
 	_made["bands"].append(one)
 
 

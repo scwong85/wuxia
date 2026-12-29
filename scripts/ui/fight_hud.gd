@@ -3,6 +3,8 @@ extends CanvasLayer
 ## Health, posture, the arts of both weapons and the switches of the stage.
 
 const NEWS: float = 2.6
+const GOT: PackedStringArray = ["+%d silver", "+%d experience", "You have: %s", "A page of %s", "Found: %s"]
+const GAIN: float = 3.2  ## seconds that something got stays on the screen
 const WARDS: Dictionary[Damage.Ward, String] = {Damage.Ward.ARMOUR: "甲", Damage.Ward.BREATH: "罡"}
 const WARD_INKS: Dictionary[Damage.Ward, Color] = {Damage.Ward.ARMOUR: Color(0.27, 0.28, 0.32), Damage.Ward.BREATH: Color(0.16, 0.42, 0.50)}
 const WARD_WORDS: Dictionary[Damage.Ward, String] = {
@@ -36,6 +38,8 @@ var _dark: float = 0.0  ## how deep the night of a boss is
 var _night: ColorRect
 var _dusk: ColorRect
 var _toasts: Array[Dictionary] = []
+var _gains: Array[Dictionary] = []  ## {what, count, ink, left, age}: what the hero has just got
+var _captions: Array[Dictionary] = []  ## {who, text, left, age}: the first one is on the screen
 var _pulses: Dictionary[Fighter, Vector2] = {}  ## seconds left and what the last blow was worth, for the sign of a ward
 var _lack: float = 0.0  ## the 真气 bar blinks for a moment when a form costs too much
 
@@ -191,6 +195,89 @@ func toast(text: String, ink: Color = PaperTheme.INK, seconds: float = 4.0) -> v
 		_toasts.pop_front()
 
 
+## Whether a line tells of something that was got, as Story.act() writes them.
+func is_gain(line: String) -> bool:
+	if line.begins_with("+"):
+		return true
+	for one: String in GOT:
+		var around: PackedStringArray = Words.say(one).replace("%d", "%s").split("%s")
+		if line.begins_with(around[0]) and line.ends_with(around[1]):
+			return true
+	return false
+
+
+## Something got, large at the top. The same thing again adds to the line that is there: "+2 iron" and "+1 iron" are "+3 iron".
+func gain(line: String, ink: Color = PaperTheme.INK) -> void:
+	var what: String = Words.say(line)
+	var count: int = 0
+	var number: RegExMatch = RegEx.create_from_string("\\+?(\\d+)").search(what)
+	if number != null and (what.begins_with("+") or is_gain(what) and not what.begins_with(Words.say("Found: %s").get_slice("%s", 0))):
+		count = int(number.get_string(1))
+		what = (what.substr(0, number.get_start()) + what.substr(number.get_end())).strip_edges()
+	for one: Dictionary in _gains:
+		if one["what"] == what and count > 0:
+			one["count"] += count
+			one["left"] = GAIN
+			one["age"] = 0.0
+			return
+	_gains.append({"what": what, "count": count, "ink": ink, "left": GAIN if count > 0 else GAIN * 1.6, "age": 0.0})
+	if _gains.size() > 4:
+		_gains.pop_front()
+
+
+## Somebody says something while the game goes on, as under a film. One after the other; nothing waits for it.
+func caption(who: String, text: String) -> void:
+	var told: String = Words.say(text)
+	var chinese: bool = told.length() > 0 and told.unicode_at(mini(1, told.length() - 1)) > 0x2E00
+	_captions.append({"who": Words.say(who) if who != "" else "", "text": told, "left": 1.8 + told.length() * (0.17 if chinese else 0.06), "age": 0.0})
+	if _captions.size() > 3:
+		_captions.remove_at(1)
+
+
+func _pass_time(delta: float) -> void:
+	for one: Dictionary in _gains.duplicate():
+		one["left"] -= delta
+		one["age"] += delta
+		if one["left"] <= 0.0:
+			_gains.erase(one)
+	if not _captions.is_empty() and not covered:
+		_captions[0]["left"] -= delta
+		_captions[0]["age"] += delta
+		if _captions[0]["left"] <= 0.0:
+			_captions.pop_front()
+
+
+func _draw_gains(top: float) -> void:
+	for one: Dictionary in _gains:
+		var there: float = minf(one["left"] * 2.5, 1.0)
+		var pop: float = 1.0 + 0.28 * maxf(1.0 - one["age"] * 5.0, 0.0)
+		var size: int = roundi(25 * pop)
+		var text: String = "+%d  %s" % [one["count"], one["what"]] if one["count"] > 0 else one["what"]
+		var wide: float = PaperTheme.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 44.0
+		var paper: Rect2 = Rect2((_bars.size.x - wide) * 0.5, top, wide, 36.0)
+		_bars.draw_rect(paper, Color(PaperTheme.PAPER, 0.93 * there))
+		_bars.draw_rect(Rect2(paper.position, Vector2(5, paper.size.y)), Color(one["ink"] if one["ink"] != PaperTheme.INK else PaperTheme.GOOD, there))
+		_bars.draw_string(PaperTheme.font(), Vector2(paper.position.x, top + 18.0 + size * 0.35), text, HORIZONTAL_ALIGNMENT_CENTER, wide, size, Color(one["ink"], there))
+		top += 40.0
+
+
+## Low in the middle: between the thumbs on a phone, above the round signs elsewhere.
+func _draw_caption() -> void:
+	if _captions.is_empty() or covered:
+		return
+	var one: Dictionary = _captions[0]
+	var there: float = minf(minf(one["age"] * 5.0, one["left"] * 3.0), 1.0)
+	var size: int = 22
+	var wide: float = clampf(_bars.size.x - 700.0, 340.0, 640.0) if Settings.on_touch else 700.0
+	var text: String = ("%s  " % one["who"] if one["who"] != "" else "") + one["text"]
+	var need: Vector2 = PaperTheme.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, wide, size)
+	var foot: float = _bars.size.y - (14.0 if Settings.on_touch else 108.0)
+	var strip: Rect2 = Rect2((_bars.size.x - need.x) * 0.5 - 14.0, foot - need.y - 12.0, need.x + 28.0, need.y + 12.0)
+	_bars.draw_rect(strip, Color(PaperTheme.INK, 0.62 * there))
+	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, strip.position.y + 6.0 + PaperTheme.font().get_ascent(size))
+	_bars.draw_multiline_string(PaperTheme.font(), at, text, HORIZONTAL_ALIGNMENT_CENTER, wide, size, -1, Color(PaperTheme.PAPER, there))
+
+
 ## Writes the name of a place or a fight across the screen for a moment.
 func announce(name_of_it: String, line: String = "") -> void:
 	_news = [name_of_it, line]
@@ -226,13 +313,15 @@ func _process(delta: float) -> void:
 		if one["left"] <= 0.0:
 			_toasts.erase(one)
 	_news_left = maxf(_news_left - delta, 0.0)
+	_pass_time(delta)
 	_side.visible = not _arena.tuning.visible and not _arena.practice.visible and not covered and not Settings.on_touch and not _arena.hero.bare
 	_corner.visible = not covered and not settings.visible
 	small_map.visible = _arena.ready_to_play and _arena.shows_map() and Settings.kept("small_map", true) and not covered and not settings.visible and not (Settings.on_touch and _menu_open)
 	small_map.position = Vector2(_bars.size.x - MiniMap.SIDE - 16.0, _corner.position.y + _corner.size.y + 8.0)
 	small_map.scale = Vector2.ONE * (0.8 if Settings.on_touch else 1.0)
 	if Settings.on_touch:
-		small_map.position.x += MiniMap.SIDE * 0.2
+		# Beside the menu button: below it the round buttons for the thumb begin.
+		small_map.position = Vector2(_corner.position.x - MiniMap.SIDE * 0.8 - 10.0, _corner.position.y)
 	_menu.text = "Close" if _arena.practice.visible or _arena.tuning.visible else "Menu"
 	_tally.visible = _arena.shows_tally() and not Settings.on_touch
 	_tally.text = Words.say("Hits %d   Perfect dashes %d\nBreaks %d   Finishers %d") % [_arena.counts["hits"], _arena.counts["parries"], _arena.counts["breaks"],
@@ -447,6 +536,8 @@ func _draw_news() -> void:
 		return
 	var there: float = clampf((NEWS - _news_left) * 5.0, 0.0, 1.0) * clampf(_news_left * 1.6, 0.0, 1.0)
 	var top: float = _bars.size.y * 0.24 if _arena.lesson() == "" else maxf(_bars.size.y * 0.24, 222.0)
+	if not _gains.is_empty():
+		top = maxf(top, 150.0) + 40.0 * _gains.size()
 	_words(Vector2(_bars.size.x * 0.5, top), _news[0], 58, there)
 	_words(Vector2(_bars.size.x * 0.5, top + 34), _news[1], 22, there)
 
@@ -454,6 +545,8 @@ func _draw_news() -> void:
 func _draw_signs() -> void:
 	_words(Vector2(_bars.size.x * 0.5, 34), _arena.status(), 20)
 	var taken: Rect2 = _draw_lesson()
+	_draw_gains(maxf(100.0, taken.end.y + 4.0))
+	_draw_caption()
 	for i: int in _toasts.size():
 		var there: float = clampf(_toasts[i]["left"] * 1.5, 0.0, 1.0)
 		var at: Vector2 = Vector2(24, 104 + i * 26)

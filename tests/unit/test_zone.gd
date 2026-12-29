@@ -26,9 +26,13 @@ func test_there_are_enough_enemies_and_all_can_be_reached() -> void:
 		var foes: int = 0
 		for band: Dictionary in layout["bands"]:
 			for kind: String in band["foes"]:
-				foes += int(band["foes"][kind])
+				foes += int(band["foes"][kind]) * int(not World.is_extra(band))
 		assert_between(foes, 118, 145, "seed %d" % zone_seed)
 		assert_eq(layout["bands"].filter(func(band: Dictionary) -> bool: return band.has("trait")).size(), 4, "strong groups, seed %d" % zone_seed)
+		var kinds: Array = layout["spots"].map(func(spot: Dictionary) -> String: return spot["piece"])
+		assert_gt(kinds.count("high"), 3, "chests on rocks, seed %d" % zone_seed)
+		assert_gt(kinds.count("stele"), 3, "steles, seed %d" % zone_seed)
+		assert_gt(kinds.count("trap") + kinds.count("thief"), 2, "surprises, seed %d" % zone_seed)
 		var land: Terrain = Terrain.from_layout(layout)
 		var reached: Dictionary[Vector2i, bool] = _walk(land, Vector2i(Terrain.pair(layout["start"])))
 		var goals: Array = layout["bands"].map(func(band: Dictionary) -> Array: return [band["at"], str(band["foes"])])

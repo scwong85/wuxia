@@ -425,6 +425,11 @@ func take_away(some: Array[Foe]) -> void:
 		foe.queue_free()
 
 
+## The keeper speaks of an enemy that is not here.
+func missing(_number: int) -> void:
+	pass
+
+
 ## The enemy with this number is dead, whether it is here or not.
 func on_death(_number: int) -> void:
 	pass

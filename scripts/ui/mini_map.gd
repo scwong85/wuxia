@@ -7,8 +7,8 @@ const SIDE: float = 150.0
 const PER_METRE: float = 4.2
 const EDGE: float = 9.0
 const INKS: Dictionary[String, Color] = {"foe": PaperTheme.SEAL, "calm": Color(0.45, 0.42, 0.40), "friend": Color(0.25, 0.47, 0.55), "person": PaperTheme.INK, "news": PaperTheme.SEAL,
-	"exit": PaperTheme.INK, "gate": PaperTheme.SEAL, "find": PaperTheme.GOOD, "board": Color(0.62, 0.45, 0.14), "goal": Color(0.10, 0.36, 0.38)}
-const FAR: PackedStringArray = ["news", "exit", "gate", "goal"]  ## these are shown at the edge
+	"exit": PaperTheme.INK, "gate": PaperTheme.SEAL, "find": PaperTheme.GOOD, "board": Color(0.62, 0.45, 0.14), "goal": Color(0.10, 0.36, 0.38), "last": PaperTheme.SEAL}
+const FAR: PackedStringArray = ["news", "exit", "gate", "goal", "last"]  ## these are shown at the edge
 
 var _stage: Stage
 var _ground: Ground

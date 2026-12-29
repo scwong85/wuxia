@@ -211,8 +211,10 @@ func _on_swapped(who: Fighter) -> void:
 func _build() -> Build:
 	var made: Build = record.build(record.place_of(hero.slot))
 	made.epiphanies = epiphanies + made.epiphanies
-	if zone != null and zone.damage() > 0.0:
-		made.extra["damage"] = made.extra.get("damage", 0.0) + zone.damage()
+	if zone != null:
+		var blessings: Dictionary[String, float] = zone.extra()
+		for key: String in blessings:
+			made.extra[key] = made.extra.get(key, 0.0) + blessings[key]
 	if _awake > 0.0:
 		for id: String in record.in_hands():
 			made.style_tiers[id] = Build.TOP
@@ -498,6 +500,12 @@ func add_foe(foe: Foe) -> void:
 	shared.meet(foe)
 
 
+func missing(number: int) -> void:
+	for band: Band in bands:
+		if zone != null and band.about.has("hidden") and number >= band.first and number < band.first + band.kinds.size():
+			band.sprung = true
+
+
 func on_death(number: int) -> void:
 	if zone == null:
 		return
@@ -505,6 +513,8 @@ func on_death(number: int) -> void:
 		if band.lose(number) and band.foes.is_empty():  # friends did it, out of sight
 			band.gone = true
 			World.beat(area(), bands.find(band), record)
+		elif band.gone and band.about.has("flees") and not shared.keeps() and band.up():  # it got away
+			take_away(band.scatter())
 
 
 func all_fallen() -> PackedInt32Array:
@@ -526,10 +536,20 @@ func _move_bands(delta: float) -> void:
 			continue
 		band.tick(delta, heroes, shared.keeps(), nearest)
 	if auto_play and not bands.is_empty():
-		bot.errand = bands[int(now / 12.0) % bands.size()].spot
+		bot.errand = _errands()[int(now / 12.0) % _errands().size()]
 	_watch_the_hero()
 	if not Party.together() and not hero.alive() and hero.state_ms > 1500.0:
 		all_down()
+
+
+## Where a hero who plays by itself goes: in a zone to the groups near the way in, so that all games of a party go to the same.
+func _errands() -> Array:
+	if zone == null:
+		return bands.map(func(band: Band) -> Vector3: return band.spot)
+	var made: Array = bands.filter(func(band: Band) -> bool: return not World.is_extra(band.about)).map(func(band: Band) -> Vector3: return band.spot)
+	var start: Vector3 = Roaming._spot(zone.layout["start"])
+	made.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(start) < b.distance_squared_to(start))
+	return made
 
 
 ## The last of a band has fallen: each player gets something of their own.
@@ -656,7 +676,9 @@ func _lead_followers(delta: float) -> void:
 func _tell_news(news: PackedStringArray) -> void:
 	var now_to_do: String = lesson()
 	for line: String in news:
-		if line != now_to_do:
+		if hud.is_gain(line):
+			hud.gain(line)
+		elif line != now_to_do:
 			hud.toast(line, PaperTheme.SEAL, 6.0)
 
 
@@ -1179,7 +1201,7 @@ func _reward(what: String, luck: float) -> void:
 		"silver":
 			var found: int = _rng.randi_range(25, 45) * tier
 			record.silver += found
-			hud.toast(Words.say("+%d silver") % found)
+			hud.gain(Words.say("+%d silver") % found)
 		"insight":
 			for id: String in record.in_use():
 				_practise(id, 24.0 + 6.0 * tier)
@@ -1363,7 +1385,7 @@ func _on_thing(kind: String, _at: Vector3, _way: Vector3, from: Fighter, broke: 
 func _pocket(what: PackedStringArray) -> void:
 	for id: String in Craft.carried_order(what):
 		Craft.give(record, id, what.count(id))
-		hud.toast("+%d %s" % [what.count(id), Craft.about(id)["name"]], PaperTheme.INK, 2.4)
+		hud.gain("+%d %s" % [what.count(id), Craft.about(id)["name"]], PaperTheme.INK)
 
 
 func remedy() -> Dictionary:

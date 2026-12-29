@@ -78,10 +78,11 @@ func test_the_bag() -> void:
 	assert_eq(bag.kind, "weapon")
 	for item: Dictionary in bag._tiles.values():
 		assert_eq(Loot.slot_of(item), "weapon")
-	bag.kind = Loot.slot_of(game.record.gear[0])
+	# The plain weapon of the beginning may lie in front, and nobody buys that one.
+	var wanted: Dictionary = game.record.gear.filter(func(item: Dictionary) -> bool: return not Loot.is_simple(item))[0]
+	bag.kind = Loot.slot_of(wanted)
 	game.ledger.refresh()
-	bag._choose(game.record.gear[0])
-	var wanted: Dictionary = game.record.gear[0]
+	bag._choose(wanted)
 	bag.wear()
 	assert_true(game.record.worn.values().any(func(item: Dictionary) -> bool: return is_same(item, wanted)))
 	bag.wear()

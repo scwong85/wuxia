@@ -12,6 +12,7 @@ const BEHIND: float = 0.45  ## how much of its sight it has at its back
 const FOLLOWS: float = 9.0  ## metres that it goes beyond its own ground
 const DUEL: float = 30.0  ## a band with more sight than this was called by the story: it knows where you are and never gives up
 const STROLL: float = 0.4
+const FLIGHT: float = 0.84  ## how fast a thief runs, as a share of a hero's pace
 
 var about: Dictionary
 var spot: Vector3
@@ -26,6 +27,8 @@ var _players: int = 1
 var mood: Mood = Mood.AWAY
 var since: float = INF  ## seconds in this mood
 var gone: bool = false  ## beaten since the game was started, or kept away by the story
+var sprung: bool = false  ## one that lies in wait ("hidden") has shown itself
+var escaped: bool = false  ## a thief ("flees") got away
 var paid: bool = false  ## its defeat has been counted in this game
 var _fight: Encounter = Encounter.new()
 var _next: int = 0  ## member to be made
@@ -68,8 +71,11 @@ func gather() -> Foe:
 	var foe: Foe = Foe.make(kinds[i], _players, Encounter.LEVELS[tier - 1])
 	if i == 0 and about.has("trait"):
 		foe.stand_out(about["trait"])
+	if about.has("tough"):
+		foe.most_health *= float(about["tough"])
+		foe.health = foe.most_health
 	foe.number = first + i
-	var out: Vector3 = Vector3(minf(roam, 1.6), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
+	var out: Vector3 = Vector3(float(about.get("ring", minf(roam, 1.6))), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
 	foe.home = Fighter.land.footing(Fighter.flat(spot + out), spot.y + 0.6)
 	if about.has("stage") and foe.about.get("leads", false):  # who leads stands there for all to see, and stays there
 		foe.home = Fighter.land.footing(Terrain.pair(about["stage"]["at"]), 0.6)
@@ -129,7 +135,11 @@ func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) 
 				_stroll(delta)
 		Mood.FIGHT:
 			_lost = 0.0 if _near(heroes, spot, _reach()) else _lost + delta
-			if _lost > 1.5:
+			if about.has("flees"):
+				if leads:
+					_flee(delta, heroes)
+					escaped = since > float(about["flees"])
+			elif _lost > 1.5:
 				_be(Mood.BACK)
 			elif leads:
 				_fight.think(delta, nearest)
@@ -155,6 +165,30 @@ func _be(next: Mood) -> void:
 func _come() -> void:
 	for foe: Foe in foes:
 		foe.enter()
+
+
+## Runs from the heroes for as long as "flees" says: to where most room is, a little slower than they run.
+func _flee(delta: float, heroes: Array[Fighter]) -> void:
+	for foe: Foe in foes:
+		foe.look = Vector3.ZERO
+		_pause[foe] = _pause.get(foe, 0.0) - delta
+		if _pause[foe] <= 0.0 or not _goals.has(foe):
+			_pause[foe] = 0.45
+			var from: Vector2 = Fighter.flat(foe.position)
+			var most: float = -INF
+			_goals.erase(foe)
+			for i: int in 14:
+				var there: Vector2 = from + Vector2.RIGHT.rotated(TAU * i / 14.0) * 6.0
+				if absf(there.x) > Fighter.land.half.x - 7.0 or absf(there.y) > Fighter.land.half.y - 7.0 or not Fighter.land.clear(from, there, foe.position.y) or Fighter.land.wet(there, foe.position.y):
+					continue
+				var worth: float = Fighter.flat(foe.facing()).dot((there - from).normalized()) * 1.5
+				for hero: Fighter in heroes:
+					if hero.alive() and hero.position.distance_to(foe.position) < 16.0:
+						worth += there.distance_to(Fighter.flat(hero.position)) - from.distance_to(Fighter.flat(hero.position))
+				if worth > most:
+					most = worth
+					_goals[foe] = Vector3(there.x, foe.position.y, there.y)
+		foe.wish = foe.mind.around(((_goals.get(foe, foe.home) as Vector3) - foe.position).normalized()) * FLIGHT
 
 
 func _reach() -> float:
