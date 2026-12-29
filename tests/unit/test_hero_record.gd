@@ -121,7 +121,7 @@ func _weapon(family: String, base: String = "cold_iron") -> Dictionary:
 
 func test_the_weapon_decides_the_style() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
-	assert_eq(hero.weapon_at(0), Loot.simple("sword"), "a school gives a weapon")
+	assert_eq(hero.weapon_at(0), Loot.simple("sword"), "a sect gives a weapon")
 	hero.take(_weapon("sabre"))
 	assert_eq(hero.weapon_at(0)["family"], "sword", "nothing to do with it yet")
 	hero.wear(hero.gear.size() - 1, 0)
@@ -279,7 +279,7 @@ func test_nonsense_and_newer_saves_are_refused() -> void:
 	var odd: HeroRecord = Saves.read('{"game":"wuxia","hero":{"version":1,"styles":{"tingyu":7,"nothing":{}},"gear":[5,{"base":"x"}],"worn":{"weapon":3},"schools":{"qingyan":{"member":true},"wudeng":{"member":true}},"xp":"many","inner":"liulan"}}')
 	assert_eq(odd.styles.keys(), ["tingyu"] as Array[String])
 	assert_eq(odd.gear.size(), 0)
-	assert_true(odd.is_member("wudeng"), "a hero of an older version keeps both schools")
+	assert_true(odd.is_member("wudeng"), "a hero of an older version keeps both sects")
 	assert_eq(odd.inner, "")
 
 
@@ -325,7 +325,7 @@ func test_the_last_breakthrough_wants_a_duel() -> void:
 	loner.learn("cangfeng")
 	loner.styles["cangfeng"].merge({"points": 1100.0, "opened": 2}, true)
 	loner.pages["cangfeng"] = 4
-	assert_eq(loner.ways_to_break("cangfeng"), PackedStringArray(["page"]), "four pages without a school")
+	assert_eq(loner.ways_to_break("cangfeng"), PackedStringArray(["page"]), "four pages without a sect")
 	assert_true(loner.break_through("cangfeng", "page"))
 	assert_eq(loner.pages["cangfeng"], 0)
 	loner.practise("tingyu", 10.0)
@@ -343,7 +343,7 @@ func test_a_wandering_art_grows_by_deeds() -> void:
 	assert_true(hero.story.holds("knows:jianxi", hero))
 	assert_eq(hero.inner, "liulan", "it does not push itself forward")
 	hero.practise("jianxi", 20.0)
-	assert_eq(hero.art("jianxi")["points"], 20.0, "at full speed without a school")
+	assert_eq(hero.art("jianxi")["points"], 20.0, "at full speed without a sect")
 	var most: Array = StyleData.inner("jianxi")["deed"]["needs"]
 	for gate: int in 3:
 		hero.art("jianxi")["points"] = Mastery.NEEDS[Mastery.GATES[gate]]

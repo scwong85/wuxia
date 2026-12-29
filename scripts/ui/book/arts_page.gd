@@ -213,7 +213,7 @@ func _change_page(hero: HeroRecord) -> void:
 			Screen.button(line, "Piece together", func() -> void:
 				hero.piece_together(id)
 				_book.changed(), hero.can_piece_together(id))
-			Screen.words(card, "With all pages you can piece it together. No school teaches it, so it grows at full speed." if hero.wanders(id) else "With all pages you can piece it together (偷学). What belongs to another school then grows at half speed.", 17, 0.8)
+			Screen.words(card, "With all pages you can piece it together. No sect teaches it, so it grows at full speed." if hero.wanders(id) else "With all pages you can piece it together (偷学). What belongs to another sect then grows at half speed.", 17, 0.8)
 			continue
 		Screen.plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.8)
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))

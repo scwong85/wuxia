@@ -50,7 +50,7 @@ In front of the stage stood the five masters who had come to pick their pupils. 
 
 You looked, too. The thin man in the white gown with the green collar, who had a sword in one hand and a book in the other, was Master Wenren of Green Eaves. He held the sword as if somebody had asked him to mind it for a minute. The small woman by the flagpole was Aunt Jiu of Lampless Lane. She was so easy to overlook that the first time you'd glanced at that flagpole, you'd have sworn there was nobody under it. The soldier with the spear, the one built like a barn door, could only be Captain Huo of the Northern Camp. The lady in purple, with the bare blade held up beside her face, was Mistress Shen of Cold Isle. Everywhere else people were packed in so tight that they were standing on each other's shoes, but nobody had cared to stand next to her. That left the enormous monk with the bowl of noodles, who was having the time of his life. That was Elder Shi of Mountain Gate.
 
-The elder climbed up on a millstone. "Folks! One day a year the five schools leave their grudges at home and come to Creekside looking for pupils! Doesn't matter who you are, doesn't matter who your daddy was! If you can lift it, you can fight with it! That's how it was in my grandfather's day, and that's how it's been every year since!"
+The elder climbed up on a millstone. "Folks! One day a year the five sects leave their grudges at home and come to Creekside looking for pupils! Doesn't matter who you are, doesn't matter who your daddy was! If you can lift it, you can fight with it! That's how it was in my grandfather's day, and that's how it's been every year since!"
 
 The monk swallowed. "Every year since," he agreed.
 
@@ -215,7 +215,7 @@ It got in the way of the first one, just as anybody could have told you it would
 
 "Five tallies, and not one short!" said the elder, and turned them over and over in his fingers. "I've been running this Trial for thirty years, and I could count the ones who won all five on one hand. There was that girl, the year of the…" You could see him in there, going from room to room and opening doors. "Now, isn't that funny," he said finally. "I can't come up with a single one."
 
-You looked up. Everybody knew the five schools couldn't stand each other, and now you could hear why. The masters had come together at the edge of the sand, and they were arguing. Somebody's pupil had slipped, and somebody's had been up since four. In between they looked you over, the way farmers look over a mule. You were glad that the last bout was Shu.
+You looked up. Everybody knew the five sects couldn't stand each other, and now you could hear why. The masters had come together at the edge of the sand, and they were arguing. Somebody's pupil had slipped, and somebody's had been up since four. In between they looked you over, the way farmers look over a mule. You were glad that the last bout was Shu.
 
 "I only got two," he said, dragging his staff behind him. "Thing is, I sort of told everybody that I taught you. So now I have to beat you, or I can't show my face around here. Use whatever you want. Loser hauls the benches tonight."
 
@@ -372,7 +372,7 @@ Captain Huo got to you first. "The whole town was talking, and you weren't. You 
 
 "It doesn't work on you," Master Wenren went on. "We can't tell you why. But it's seen you now, and I'm afraid it will come looking for you. If you stay here, you'll be in danger, and so will everybody around you."
 
-Elder Shi slapped the dust off his robe. "So we talked it over," he said, a good deal more gently, "and any of us would be glad to have you. You learn to fight, and you can look after yourself, and after them too. We're five different schools. We don't fight the same way and we don't live the same way. So go around and ask us, and pick the one you like."
+Elder Shi slapped the dust off his robe. "So we talked it over," he said, a good deal more gently, "and any of us would be glad to have you. You learn to fight, and you can look after yourself, and after them too. We're five different sects. We don't fight the same way and we don't live the same way. So go around and ask us, and pick the one you like."
 
 ◇ **Your aunt.** "I heard what they said. I don't want you to go, honey, but I want you to get hurt even less. You go and ask all five. And don't pick the one that sounds the grandest. Pick the one where you'd feel at home."
 
@@ -394,7 +394,7 @@ You didn't see him come up. Everybody else in that square looked as if they'd be
 
 "First of all, I owe you an apology. I went for the books, and I left you to it.
 
-"Green Eaves is a school for people who read. We study in the daytime, and we practice with the sword in the evening. We've got the histories of this whole country up there, and when there are two versions of a thing, we keep both, and nobody's allowed to throw either one away. That's really all we believe in: you find out what's right by arguing about it, not by seeing who's got the bigger fist. So we argue all day long, and then we sit down to supper at the same table.
+"Green Eaves is a sect for people who read. We study in the daytime, and we practice with the sword in the evening. We've got the histories of this whole country up there, and when there are two versions of a thing, we keep both, and nobody's allowed to throw either one away. That's really all we believe in: you find out what's right by arguing about it, not by seeing who's got the bigger fist. So we argue all day long, and then we sit down to supper at the same table.
 
 "We fight with the sword. You start with Listening to Rain, which is all speed, one cut after another without a break, and quicker the longer you keep it up. Our inner art is called Drifting Mist. It makes you light on your feet, you recover from a blow sooner than other people do, and you leave an afterimage behind you that hits them a second time. So if you like being fast, and you can't help asking why, you'll be happy with us."
 

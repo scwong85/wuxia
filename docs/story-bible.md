@@ -163,7 +163,7 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 
 **Built in version 0.20.0, told anew in version 0.22.0** ([Chinese](script/prologue.zh.md), [English](script/prologue.en.md)), in `data/world.json` as the task `spring`. It teaches every button inside the story and ends with the choice of a school.
 
-**The opening film** (version 0.21.0) comes before it, 53 seconds, painted. It was cut anew in version 0.26.0 after the user's notes. It says only what the world itself believes, and shows a little more than it says:
+**The opening film** (version 0.21.0) comes before it, 53 seconds, painted. It was cut anew in version 0.26.0 after the user's notes. Its text is the user's own since version 0.28.0 ([script](script/opening.md)). It says only what the world itself believes, and shows a little more than it says:
 
 | Second | Picture | What it holds back |
 | --- | --- | --- |

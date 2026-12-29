@@ -71,8 +71,13 @@ static func films(file: String, data: Dictionary) -> PackedStringArray:
 						say.call(id, "%s needs time, x, y and scale" % layer["art"])
 		if last < long:
 			say.call(id, "ends too early")
-		for line: Dictionary in film.get("lines", []):
-			_texts(id + ".lines", line, ["text"], say)
+		for language: String in Words.LANGUAGES:
+			var said: float = 0.0
+			for line: Dictionary in _object(film.get("lines")).get(language, [{}]):
+				_texts("%s.lines.%s" % [id, language], line, ["text"], say)
+				if float(line.get("from", -1.0)) < said or float(line.get("to", 0.0)) <= float(line.get("from", 0.0)) or float(line["to"]) > long:
+					say.call("%s.lines.%s" % [id, language], "is said at the wrong time")
+				said = float(line.get("to", 0.0))
 	return found
 
 
@@ -602,7 +607,7 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 		elif kind == "go" and not _object(all_of_it.get("areas")).has(one.get_slice(":", 1)):
 			say.call(here, "names an area that does not exist: %s" % one)
 		elif kind == "join" and not StyleData.schools().has(one.get_slice(":", 1)):
-			say.call(here, "names a school that does not exist: %s" % one)
+			say.call(here, "names a sect that does not exist: %s" % one)
 		elif kind == "lend" and one != "lend:" and not StyleData.player_styles().has(one.get_slice(":", 1)):
 			say.call(here, "names a style that does not exist: %s" % one)
 		elif kind == "lean" and not Story.LEANS.has(one.get_slice(":", 1)):

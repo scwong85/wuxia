@@ -3,7 +3,7 @@ import json
 import os
 
 DATA = os.path.join(os.path.dirname(__file__), "../../data/films.json")
-shots, lines = [], []
+shots = []
 
 
 def shot(start, end, camera, layers, **more):
@@ -13,10 +13,6 @@ def shot(start, end, camera, layers, **more):
 def layer(art, at, **more):
     at = at if isinstance(at[0], list) else [[0] + at]
     return dict(art=art, at=[(one + [1.0])[:4] for one in at], **more)
-
-
-def say(start, end, text, **more):
-    lines.append(dict({"from": start, "to": end, "text": text}, **more))
 
 
 # 1. A drop of ink becomes a land
@@ -31,7 +27,6 @@ shot(0, 7.6, [[0, 0, 10, 1.0], [7.6, 60, -20, 1.14]], [
     layer("a_drop", [[0.15, 800, -60, 0.05], [0.7, 800, 360, 0.09]], show=[0.15, 0.7]),
     layer("a_drop", [[0.7, 800, 360, 0.25], [1.1, 800, 360, 0.8], [3.4, 800, 360, 0.95]], show=[0.7, 3.5], alpha=[[1.5, 1], [3.3, 0]], reveal=[0.62, 1.1, "spread"]),
 ])
-say(2.4, 6.8, "There were six schools in the river country, and all six were right.")
 
 # 2. Sixty years
 shot(7.1, 9.75, [[7.1, 0, 0, 1.0], [7.9, 0, 0, 1.04], [8.02, 14, -10, 1.10], [8.2, 0, 0, 1.07], [9.75, 20, 0, 1.12]], [
@@ -52,8 +47,6 @@ shot(11.85, 15.6, [[11.85, 0, 0, 1.0], [12.7, 0, 0, 1.04], [12.82, 14, 12, 1.10]
     layer("b3_l", [[11.85, 260, 560, 0.95], [12.75, 500, 410, 0.95], [15.6, 530, 425, 0.95]], alpha=[[12.0, 0], [12.25, 1]]),
     layer("b3_cut", [800, 450], reveal=[12.66, 12.95, "right"], alpha=[[14.2, 1], [15.4, 0.4]]),
 ], paper=0.4)
-say(7.7, 11.1, "They fought about it for sixty years.")
-say(11.7, 15.0, "By the end, nobody could have told you why.")
 
 
 # 3. Somebody sits down
@@ -66,9 +59,6 @@ shot(15.2, 25.4, [[15.2, 0, -10, 1.0], [20.9, 0, 60, 1.26], [21.43, 0, 60, 1.27]
     layer("c_sit", [800, 598, 0.36], alpha=[[16.29, 0], [18.3, 1]]),
     layer("d_ring", [[21.0, 800, 610, 0.1], [22.4, 800, 600, 2.6]], show=[21.0, 22.4], alpha=[[21.0, 0.8], [22.4, 0]]),
 ] + armies(0, [0, 21.43]) + armies(1, [21.43, 21.57]) + armies(2, [21.57, 99]) + [layer("c_mist", [[15, 640, 850, 2.2], [26, 960, 850, 2.2]], even=True, depth=1.3)], paper=0.9)
-say(16.0, 19.7, "Then one day somebody in a white mask walked out between two armies and sat down.")
-say(20.0, 22.1, "It only took one sentence.")
-say(22.7, 24.9, "And everybody agreed.")
 
 # 4. Nine years
 shot(25.0, 31.7, [[25.0, -50, 0, 1.02], [31.7, 50, 4, 1.10]], [
@@ -82,8 +72,6 @@ shot(25.0, 31.7, [[25.0, -50, 0, 1.02], [31.7, 50, 4, 1.10]], [
     layer("e_boat", [[25.0, 1390, 694, 0.4], [31.7, 1345, 694, 0.4]], even=True, depth=1.05, alpha=[[25.9, 0], [26.7, 0.9]]),
     layer("a_boat", [[25.0, 215, 700, 0.6], [31.7, 400, 704, 0.61]], even=True, depth=1.25, alpha=[[25.6, 0], [26.4, 1]]),
 ], paper=0.7)
-say(25.6, 28.0, "They had nine years of peace after that.")
-say(28.3, 31.1, "Not one fight. Not one new song, either.")
 
 # 5. Nineteen days
 shot(31.2, 38.4, [[31.2, 0, 0, 1.0], [36.1, 0, 0, 1.08], [38.4, 0, 0, 1.08]], [
@@ -91,8 +79,6 @@ shot(31.2, 38.4, [[31.2, 0, 0, 1.0], [36.1, 0, 0, 1.08], [38.4, 0, 0, 1.08]], [
     layer("f_tally", [800, 420, 0.98], reveal=[31.8, 35.6, "written"]),
     layer("f_wipe", [800, 450, 2.0], reveal=[36.0, 36.9, "right"], still=1),
 ], paper=0.5)
-say(31.8, 35.6, "As for the nineteen days that came next,")
-say(36.6, 38.2, "people don't talk about them.")
 
 # 6. An empty place
 shot(38.2, 44.7, [[38.2, 0, 40, 1.0], [44.7, 0, -30, 1.16]], [
@@ -102,8 +88,6 @@ shot(38.2, 44.7, [[38.2, 0, 40, 1.0], [44.7, 0, -30, 1.16]], [
     layer("g_seats", [800, 690, 0.82], depth=0.95),
     layer("g_five", [800, 700, 1.0], depth=1.25),
 ], paper=0.7, colour="#4c4d55")
-say(38.8, 41.6, "Last autumn five people sat down and left a sixth place empty.", light=True)
-say(42.2, 44.3, "Somebody took it.", light=True)
 
 # 7. The dream. The turn, each step nearer and the black fall on beats of the music, see art/make_battle_music.py: 28 bars and 30 bars at 140 beats a minute
 TURN, BLACK, END = 48.0, 51.43, 53.0
@@ -117,7 +101,41 @@ shot(44.3, BLACK + 0.02, [[44.3, 0, 0, 1.0], [TURN, 0, -8, 1.09]] + [[t, 0, roun
 ] + [layer("h_turn%d" % i, [800, 490, 1.04], show=[round(turns[i], 2), round(turns[i + 1], 2)], **({"alpha": [[44.4, 0], [45.1, 1]]} if i == 0 else {})) for i in range(5)] + [
     layer("c_mist", [[44, 700, 330, 2.1], [52, 900, 330, 2.1]], even=True, depth=0.5, alpha=[[0, 0.35], [TURN, 0.35], [TURN + 0.5, 0.12]]),
 ], paper=0.6, colour="#2a2930")
-say(44.8, 47.7, "And you've had the same dream every night since.", light=True)
 shot(BLACK, END, [[BLACK, 0, 0, 1.0]], [], colour="#0c0b0e")
+
+# What is said: each language tells it in its own words and its own time. Light letters over the dark pictures
+SAID = {
+    "en": [
+        (1.9, 7.0, "Along the river, six sects ruled the jianghu. Each one swore the other five were its enemies."),
+        (7.4, 11.0, "The feud lasted sixty years, and every generation was born into it."),
+        (11.3, 15.3, "The river ran red so often that the villagers stopped drawing water from it."),
+        (15.9, 20.4, "Then one dawn, between two armies, a stranger in a white mask sat down in the mud."),
+        (20.6, 24.9, "With a spoken sentence, all the warriors knelt. No one could ever agree on what was said."),
+        (25.4, 27.4, "Nine years of hollow peace followed."),
+        (27.6, 31.2, "Not one new song was written, and not one new blade was forged."),
+        (31.5, 35.6, "In the tenth year, the war returned. It lasted nineteen days, and took the stranger with it."),
+        (35.9, 38.2, "The survivors swore never to speak of it."),
+        (38.4, 41.4, "Twenty years later, the five surviving sect leaders set out six seats."),
+        (41.6, 43.9, "At midnight, someone came for the sixth."),
+        (44.1, 47.2, "All winter, you have dreamed of a vast crowd, with its back to you."),
+        (47.4, 49.6, "Tonight, all of them turn around."),
+    ],
+    "zh": [
+        (1.9, 7.0, "大江两岸，山川万里，六大门派各据一方，谁也不服谁。"),
+        (7.4, 11.0, "六派结下血海深仇，父死子继，一杀便是六十年。"),
+        (11.3, 15.3, "江水红了又清，清了又红，再没人记得当初为何动手。"),
+        (15.9, 20.4, "这一日两军决战，忽有一人戴着白面具，孤身走到阵中，席地坐下。"),
+        (20.6, 24.9, "那人只说了一句话。十万甲兵听罢，竟一齐跪了下去。"),
+        (25.4, 28.0, "从此刀剑入库，江湖上太平了整整九年。"),
+        (28.2, 31.2, "只是这九年静得出奇，连一支新曲也无人写过。"),
+        (31.5, 35.4, "第十年战祸重起，血战一十九日，白面人竟从此不见踪影。"),
+        (35.6, 38.1, "活下来的人则立下重誓，绝口不提旧事。"),
+        (38.3, 41.9, "二十年后的秋夜，其中五人重又聚首，却摆下六个座位。"),
+        (42.1, 44.1, "三更时分，那空位竟等来了人。"),
+        (44.3, 47.2, "入冬以来，你夜夜梦见人山人海，个个背对着你。"),
+        (47.4, 49.6, "今夜，所有人却转过身来。"),
+    ],
+}
+lines = {tongue: [dict({"from": a, "to": b, "text": text}, **({"light": True} if a > 38.25 else {})) for a, b, text in said] for tongue, said in SAID.items()}
 
 json.dump({"opening": {"seconds": END, "track": "opening", "shots": shots, "lines": lines}}, open(DATA, "w"), ensure_ascii=False, indent="\t")

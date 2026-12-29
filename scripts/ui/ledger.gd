@@ -3,7 +3,7 @@ extends Screen
 ## The hero's own book: the hero, their arts, the bag, the schools and the journeys. It fills the window.
 ## A red number on a tab says that something waits there.
 
-const TABS: Dictionary[String, String] = {"self": "人物 Hero", "arts": "武学 Arts", "gear": "行囊 Bag", "schools": "门派 School", "way": "出行 Travel"}
+const TABS: Dictionary[String, String] = {"self": "人物 Hero", "arts": "武学 Arts", "gear": "行囊 Bag", "schools": "门派 Sect", "way": "出行 Travel"}
 
 var tab: String = "self"
 var arts: ArtsPage

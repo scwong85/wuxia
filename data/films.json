@@ -376,38 +376,85 @@
 				"colour": "#0c0b0e"
 			}
 		],
-		"lines": [
-			{
-				"from": 2.4,
-				"to": 6.8,
-				"text": "There were six schools in the river country, and all six were right."
-			},
-			{ "from": 7.7, "to": 11.1, "text": "They fought about it for sixty years." },
-			{ "from": 11.7, "to": 15, "text": "By the end, nobody could have told you why." },
-			{
-				"from": 16,
-				"to": 19.7,
-				"text": "Then one day somebody in a white mask walked out between two armies and sat down."
-			},
-			{ "from": 20, "to": 22.1, "text": "It only took one sentence." },
-			{ "from": 22.7, "to": 24.9, "text": "And everybody agreed." },
-			{ "from": 25.6, "to": 28, "text": "They had nine years of peace after that." },
-			{ "from": 28.3, "to": 31.1, "text": "Not one fight. Not one new song, either." },
-			{ "from": 31.8, "to": 35.6, "text": "As for the nineteen days that came next," },
-			{ "from": 36.6, "to": 38.2, "text": "people don't talk about them." },
-			{
-				"from": 38.8,
-				"to": 41.6,
-				"text": "Last autumn five people sat down and left a sixth place empty.",
-				"light": true
-			},
-			{ "from": 42.2, "to": 44.3, "text": "Somebody took it.", "light": true },
-			{
-				"from": 44.8,
-				"to": 47.7,
-				"text": "And you've had the same dream every night since.",
-				"light": true
-			}
-		]
+		"lines": {
+			"en": [
+				{
+					"from": 1.9,
+					"to": 7,
+					"text": "Along the river, six sects ruled the jianghu. Each one swore the other five were its enemies."
+				},
+				{
+					"from": 7.4,
+					"to": 11,
+					"text": "The feud lasted sixty years, and every generation was born into it."
+				},
+				{
+					"from": 11.3,
+					"to": 15.3,
+					"text": "The river ran red so often that the villagers stopped drawing water from it."
+				},
+				{
+					"from": 15.9,
+					"to": 20.4,
+					"text": "Then one dawn, between two armies, a stranger in a white mask sat down in the mud."
+				},
+				{
+					"from": 20.6,
+					"to": 24.9,
+					"text": "With a spoken sentence, all the warriors knelt. No one could ever agree on what was said."
+				},
+				{ "from": 25.4, "to": 27.4, "text": "Nine years of hollow peace followed." },
+				{
+					"from": 27.6,
+					"to": 31.2,
+					"text": "Not one new song was written, and not one new blade was forged."
+				},
+				{
+					"from": 31.5,
+					"to": 35.6,
+					"text": "In the tenth year, the war returned. It lasted nineteen days, and took the stranger with it."
+				},
+				{ "from": 35.9, "to": 38.2, "text": "The survivors swore never to speak of it." },
+				{
+					"from": 38.4,
+					"to": 41.4,
+					"text": "Twenty years later, the five surviving sect leaders set out six seats.",
+					"light": true
+				},
+				{
+					"from": 41.6,
+					"to": 43.9,
+					"text": "At midnight, someone came for the sixth.",
+					"light": true
+				},
+				{
+					"from": 44.1,
+					"to": 47.2,
+					"text": "All winter, you have dreamed of a vast crowd, with its back to you.",
+					"light": true
+				},
+				{
+					"from": 47.4,
+					"to": 49.6,
+					"text": "Tonight, all of them turn around.",
+					"light": true
+				}
+			],
+			"zh": [
+				{ "from": 1.9, "to": 7, "text": "大江两岸，山川万里，六大门派各据一方，谁也不服谁。" },
+				{ "from": 7.4, "to": 11, "text": "六派结下血海深仇，父死子继，一杀便是六十年。" },
+				{ "from": 11.3, "to": 15.3, "text": "江水红了又清，清了又红，再没人记得当初为何动手。" },
+				{ "from": 15.9, "to": 20.4, "text": "这一日两军决战，忽有一人戴着白面具，孤身走到阵中，席地坐下。" },
+				{ "from": 20.6, "to": 24.9, "text": "那人只说了一句话。十万甲兵听罢，竟一齐跪了下去。" },
+				{ "from": 25.4, "to": 28, "text": "从此刀剑入库，江湖上太平了整整九年。" },
+				{ "from": 28.2, "to": 31.2, "text": "只是这九年静得出奇，连一支新曲也无人写过。" },
+				{ "from": 31.5, "to": 35.4, "text": "第十年战祸重起，血战一十九日，白面人竟从此不见踪影。" },
+				{ "from": 35.6, "to": 38.1, "text": "活下来的人则立下重誓，绝口不提旧事。" },
+				{ "from": 38.3, "to": 41.9, "text": "二十年后的秋夜，其中五人重又聚首，却摆下六个座位。", "light": true },
+				{ "from": 42.1, "to": 44.1, "text": "三更时分，那空位竟等来了人。", "light": true },
+				{ "from": 44.3, "to": 47.2, "text": "入冬以来，你夜夜梦见人山人海，个个背对着你。", "light": true },
+				{ "from": 47.4, "to": 49.6, "text": "今夜，所有人却转过身来。", "light": true }
+			]
+		}
 	}
 }

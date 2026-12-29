@@ -49,7 +49,7 @@
 	"trial_qingyan": {
 		"name": "青檐阁试炼",
 		"english": "Trial of the Green Eaves Pavilion",
-		"about": "Two rooms, then a duel with Master Wenren. Whoever wins may break through once in an art of this school.",
+		"about": "Two rooms, then a duel with Master Wenren. Whoever wins may break through once in an art of this sect.",
 		"school": "qingyan",
 		"rooms": 2,
 		"rooms_of": {
@@ -71,7 +71,7 @@
 	"trial_wudeng": {
 		"name": "无灯巷试炼",
 		"english": "Trial of the Lampless Lane",
-		"about": "Two rooms, then a duel with Aunt Jiu. Whoever wins may break through once in an art of this school.",
+		"about": "Two rooms, then a duel with Aunt Jiu. Whoever wins may break through once in an art of this sect.",
 		"school": "wudeng",
 		"rooms": 2,
 		"rooms_of": {
@@ -93,7 +93,7 @@
 	"trial_beishuo": {
 		"name": "北朔营试炼",
 		"english": "Trial of the Northern Camp",
-		"about": "Two rooms, then a duel with Captain Huo. Whoever wins may break through once in an art of this school.",
+		"about": "Two rooms, then a duel with Captain Huo. Whoever wins may break through once in an art of this sect.",
 		"school": "beishuo",
 		"rooms": 2,
 		"rooms_of": {
@@ -115,7 +115,7 @@
 	"trial_hanting": {
 		"name": "寒汀宫试炼",
 		"english": "Trial of the Cold Isle Palace",
-		"about": "Two rooms, then a duel with Mistress Shen. Whoever wins may break through once in an art of this school.",
+		"about": "Two rooms, then a duel with Mistress Shen. Whoever wins may break through once in an art of this sect.",
 		"school": "hanting",
 		"rooms": 2,
 		"rooms_of": {
@@ -137,7 +137,7 @@
 	"trial_zhenyue": {
 		"name": "镇岳门试炼",
 		"english": "Trial of the Mountain Gate",
-		"about": "Two rooms, then a duel with Elder Shi. Whoever wins may break through once in an art of this school.",
+		"about": "Two rooms, then a duel with Elder Shi. Whoever wins may break through once in an art of this sect.",
 		"school": "zhenyue",
 		"rooms": 2,
 		"rooms_of": {

@@ -852,7 +852,7 @@
 						"Trial ground's out past the last house, to the east. You run along."
 					]
 				},
-				{ "text": "Once a year no school counts, only the bout. That's the Spring Trial." }
+				{ "text": "Once a year no sect counts, only the bout. That's the Spring Trial." }
 			],
 			"look": 11
 		},
@@ -1113,7 +1113,7 @@
 					"if": ["flag:calm"],
 					"text": [
 						"First of all, I owe you an apology. I went for the books, and I left you to it.",
-						"Green Eaves is a school for people who read. We study in the daytime, and we practice with the sword in the evening. We've got the histories of this whole country up there, and when there are two versions of a thing, we keep both. That's really all we believe in: you find out what's right by arguing about it, not by seeing who's got the bigger fist. So we argue all day long, and then we sit down to supper at the same table.",
+						"Green Eaves is a sect for people who read. We study in the daytime, and we practice with the sword in the evening. We've got the histories of this whole country up there, and when there are two versions of a thing, we keep both. That's really all we believe in: you find out what's right by arguing about it, not by seeing who's got the bigger fist. So we argue all day long, and then we sit down to supper at the same table.",
 						"We fight with the sword. You start with Listening to Rain, which is all speed, and quicker the longer you keep it up. Our inner art is called Drifting Mist. It makes you light on your feet, you recover from a blow sooner than other people do, and you leave an afterimage behind you that hits them a second time. So if you like being fast, and you can't help asking why, you'll be happy with us."
 					],
 					"answers": [
@@ -1692,7 +1692,7 @@
 		"spring": {
 			"name": "春试",
 			"english": "The Spring Trial",
-			"about": "Once a year the masters of five schools come to Creekside and look for pupils.",
+			"about": "Once a year the masters of five sects come to Creekside and look for pupils.",
 			"story": true,
 			"steps": [
 				{
@@ -1988,7 +1988,7 @@
 				},
 				{
 					"who": "headman",
-					"text": "Folks! One day a year the five schools leave their grudges at home and come to Creekside looking for pupils! Doesn't matter who you are, doesn't matter who your daddy was! If you can lift it, you can fight with it! That's how it was in my grandfather's day, and that's how it's been every year since!"
+					"text": "Folks! One day a year the five sects leave their grudges at home and come to Creekside looking for pupils! Doesn't matter who you are, doesn't matter who your daddy was! If you can lift it, you can fight with it! That's how it was in my grandfather's day, and that's how it's been every year since!"
 				},
 				{ "who": "m_shi", "text": "Every year since." },
 				{
@@ -2208,7 +2208,7 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "You looked up. Everybody knew the five schools couldn't stand each other, and now you could hear why. The masters had come together at the edge of the sand, and they were arguing. Somebody's pupil had slipped, and somebody's had been up since four. In between they looked you over, the way farmers look over a mule. You were glad that the last bout was Shu."
+					"text": "You looked up. Everybody knew the five sects couldn't stand each other, and now you could hear why. The masters had come together at the edge of the sand, and they were arguing. Somebody's pupil had slipped, and somebody's had been up since four. In between they looked you over, the way farmers look over a mule. You were glad that the last bout was Shu."
 				}
 			]
 		},
@@ -2407,7 +2407,7 @@
 				},
 				{
 					"who": "m_shi",
-					"text": "So we talked it over, and any of us would be glad to have you. You learn to fight, and you can look after yourself, and after them too. We're five different schools. We don't fight the same way and we don't live the same way. So go around and ask us, and pick the one you like."
+					"text": "So we talked it over, and any of us would be glad to have you. You learn to fight, and you can look after yourself, and after them too. We're five different sects. We don't fight the same way and we don't live the same way. So go around and ask us, and pick the one you like."
 				}
 			]
 		},
@@ -2436,7 +2436,7 @@
 				},
 				{
 					"who": "",
-					"text": "End of the prologue. The first chapter in your school is still being written. Until then the road, the dungeons and your master's trial are open to you."
+					"text": "End of the prologue. The first chapter in your sect is still being written. Until then the road, the dungeons and your master's trial are open to you."
 				}
 			]
 		}

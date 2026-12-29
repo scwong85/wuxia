@@ -3,7 +3,7 @@ extends Control
 ## Plays a painted film from data/films.json over the game: ink pictures that spread, sway and pass at different depths,
 ## with a line of text and a piece of music. Any film can be skipped at any time.
 ##
-## A film: {seconds, track, shots, lines}. A shot: {from, to, paper: how long its paper spreads, camera: [[t, x, y, zoom]], layers}.
+## A film: {seconds, track, shots, lines: {en, zh}}; each language has its own text at its own times. A shot: {from, to, paper: how long its paper spreads, camera: [[t, x, y, zoom]], layers}.
 ## A layer: {art, at: [[t, x, y, scale]], alpha: [[t, 0..1]], turn: [[t, degrees]], show: [from, to], depth, even,
 ## reveal: [from, to, way], sway: [part, "top" or "bottom"], frames, fps or frame: [[t, which]], drift: how many}. All times are
 ## seconds of the film; places are on a sheet of 1600 x 900, which always fills the window.
@@ -264,7 +264,7 @@ static func at_time(keys: Array, now: float, even: bool = false) -> PackedFloat6
 
 
 func _draw_line() -> void:
-	for one: Dictionary in _film.get("lines", []):
+	for one: Dictionary in _film.get("lines", {}).get(Words.language, []):
 		var there: float = minf(clampf((clock - float(one["from"])) / 0.5, 0.0, 1.0), clampf((float(one["to"]) - clock) / 0.4, 0.0, 1.0))
 		if there <= 0.0:
 			continue
@@ -273,7 +273,7 @@ func _draw_line() -> void:
 		var rim: Color = PaperTheme.INK if light else PaperTheme.PAPER
 		var size_of_it: int = 60 if one.get("title", false) else LINE
 		var wide: float = minf(_words.size.x - 80.0, 1100.0)
-		var text: String = Words.say(one["text"])
+		var text: String = one["text"]
 		var font: Font = PaperTheme.font()
 		var tall: float = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, wide, size_of_it).y
 		var from: Vector2 = Vector2((_words.size.x - wide) * 0.5, _words.size.y * (0.90 if not one.get("title", false) else 0.30) - tall + size_of_it)
