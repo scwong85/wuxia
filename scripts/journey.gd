@@ -65,6 +65,9 @@ var _scene: Array = []  ## the lines still to come, see "scenes" in data/world.j
 var _playing: String = ""  ## the scene whose lines these are
 var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
 var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak
+const AFTER_A_MOVE: float = 0.5  ## seconds between the end of a move and the scene that it leads to
+const WAITS_FOR_MOVES: float = 6.0  ## whoever never stops striking gets the scene then
+var _in_moves: float = 0.0  ## for how long the hero has been in the middle of moves
 var _breath: float = 0.0  ## before the next scene, so that the last blow can be seen
 var _stirred: bool = false  ## the story has moved, and the place has to follow
 var _later: Array[Dictionary] = []  ## {left, call}
@@ -800,6 +803,16 @@ func _show_how(delta: float) -> void:
 	_show_in -= delta
 	if _show_in <= 0.0 and followers[0].show_strong(hero):
 		_show_in = 9.0
+
+
+## A move counts for the story as soon as it begins, but nothing may cover it before it is over and what it threw has landed.
+func _let_the_move_end(delta: float) -> void:
+	if not hero.state in [FightState.Kind.ATTACK, FightState.Kind.DODGE, FightState.Kind.LEAP] and not missiles.busy():
+		_in_moves = 0.0
+		return
+	_in_moves += delta
+	if _in_moves < WAITS_FOR_MOVES and not auto_play:
+		_breath = maxf(_breath, AFTER_A_MOVE)
 
 
 ## What the story still wants to show comes when nothing else is open.
@@ -1811,6 +1824,7 @@ func _process(delta: float) -> void:
 
 func _go_on_with_the_story(delta: float) -> void:
 	_breath = maxf(_breath - delta, 0.0)
+	_let_the_move_end(delta)
 	if _awake > 0.0:
 		_awake -= delta
 		if _awake <= 0.0:

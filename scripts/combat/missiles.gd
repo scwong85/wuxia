@@ -105,6 +105,10 @@ func _land(one: Dictionary) -> void:
 	_spare.append(one)
 
 
+func busy() -> bool:
+	return not _flying.is_empty() or spirits.busy()
+
+
 func clear() -> void:
 	spirits.clear()
 	for one: Dictionary in _flying.duplicate():

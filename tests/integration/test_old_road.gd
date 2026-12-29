@@ -245,7 +245,15 @@ func test_the_first_lesson() -> void:
 			_run(STEP)
 			shown = shown or master.form != null and master.form.id == master._strong()
 		assert_true(shown, "%s does it once" % master.id)
-		game.did("strong")
+		game.hero.press("strong", game.now)
+		_run(0.1)
+		assert_eq(game.hero.state, FightState.Kind.ATTACK)
+		for i: int in 600:
+			if not game.talk.open():
+				_run(STEP)
+				if game.talk.open():
+					assert_ne(game.hero.state, FightState.Kind.ATTACK, "%s: the blow is over" % school)
+					assert_false(game.missiles.busy(), "and nothing is in the air")
 		await _listen()
 		assert_eq(hero.inner, StyleData.schools()[school]["inner"])
 		assert_eq(game.hero.build.inner, hero.inner, "and it works at once")
