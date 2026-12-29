@@ -230,7 +230,7 @@ func caption(who: String, text: String) -> void:
 	var told: String = Words.say(text)
 	var chinese: bool = told.length() > 0 and told.unicode_at(mini(1, told.length() - 1)) > 0x2E00
 	_captions.append({"who": Words.say(who) if who != "" else "", "text": told, "left": 1.8 + told.length() * (0.17 if chinese else 0.06), "age": 0.0})
-	if _captions.size() > 3:
+	if _captions.size() > 6:
 		_captions.remove_at(1)
 
 
@@ -553,7 +553,7 @@ func _draw_signs() -> void:
 		_bars.draw_string_outline(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 640, 19, 6, Color(PaperTheme.PAPER, 0.9 * there))
 		_bars.draw_string(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 640, 19, Color(_toasts[i]["ink"], there))
 	for one: Dictionary in _arena.signs():
-		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else Vector2(_bars.size.x * 0.5, 0)
+		var spot: Vector2 = _arena.camera.unproject_position(one["at"]) if not _arena.camera.is_position_behind(one["at"]) else _far_out(one["at"])
 		var held: Vector2 = spot.clamp(Vector2(60, 70), _bars.size - Vector2(60, 90))
 		if taken.has_point(held):  # whoever stands there can still be seen
 			if not one.has("always"):
@@ -567,6 +567,13 @@ func _draw_signs() -> void:
 			continue
 		_seal(held, one["seal"], one["ink"])
 		_words(held + Vector2(0, 38), one["text"], 17)
+
+
+## Behind the camera nothing can be projected: a point far outside, in the direction that leads there.
+func _far_out(at: Vector3) -> Vector2:
+	var way: Vector3 = (at - _arena.hero.position) * Vector3(1, 0, 1)
+	var ahead: Vector3 = (-_arena.camera.basis.z * Vector3(1, 0, 1)).normalized()
+	return _bars.size * 0.5 + Vector2(way.dot(_arena.camera.basis.x), -way.dot(ahead)).normalized() * 4000.0
 
 
 ## What to do now, on a slip of paper under the button. It makes room for the bar of a boss. Tells what must stay free for it.

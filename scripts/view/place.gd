@@ -119,6 +119,8 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 			paint.well(half, solid["top"])
 		"stump":
 			paint.box(Vector3(-half.x, -0.4, -half.x), Vector3(half.x, solid["top"], half.x), Brushwork.WOOD, 1.0, Brushwork.PLANK)
+			if plain.get("laid", false):
+				paint.supper(half.x, solid["top"])
 
 
 func _plane(at: Vector2, size: Vector2, turn: float, kind: String, height: float = 0.0, round_one: bool = false) -> void:

@@ -1,6 +1,6 @@
 # Chapter 1: The Old Road
 
-*This comes after the prologue and runs up to the supper at Willow Bend in [Chapter 1](arc1-chapter1.en.md). It also adds a few things you can do once the village has woken up. None of it is in the game yet. It's here for you to read first.*
+*This comes after the prologue and runs up to the supper at Willow Bend in [Chapter 1](arc1-chapter1.en.md). It also adds a few things you can do once the village has woken up. All of it is in the game since version 0.32.0.*
 
 *"■" is a caption at the bottom of the screen while you walk and fight, and the game never stops for it. "▸" is something you can choose to say, and only then does the game stop. "◇" marks people you may talk to or walk past. Square brackets say what you are doing.*
 

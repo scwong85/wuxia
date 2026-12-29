@@ -151,6 +151,33 @@ func well(half: Vector2, top: float) -> void:
 	box(Vector3(-half.x - 0.25, 2.05, -half.x * 0.7), Vector3(half.x + 0.25, 2.18, half.x * 0.7), TILE)
 
 
+## Bowls, greens and a dish of fish on a table.
+func supper(half: float, top: float) -> void:
+	for i: int in 4:
+		var out: Vector2 = Vector2(half - 0.24, 0.12).rotated(PI * 0.5 * i)
+		_dish(Vector3(out.x, top, out.y), 0.16, 0.12, REED_EAR if i != 2 else REED)
+	_dish(Vector3(0.12, top, -0.16), 0.24, 0.07, REED_GREEN)
+	_dish(Vector3(-0.2, top, 0.14), 0.23, 0.06, DRIFT)
+	box(Vector3(-0.32, top + 0.06, 0.11), Vector3(-0.08, top + 0.1, 0.17), INK, 0.0)
+
+
+func _dish(at: Vector3, wide: float, high: float, food: Color) -> void:
+	var low: PackedVector3Array = []
+	var rim: PackedVector3Array = []
+	for i: int in 7:
+		var way: Vector3 = Vector3(cos(TAU * i / 7.0), 0, sin(TAU * i / 7.0))
+		low.append(at + way * wide * 0.55)
+		rim.append(at + way * wide + Vector3(0, high, 0))
+	for i: int in 7:
+		var next: int = (i + 1) % 7
+		_face(PackedVector3Array([low[i], low[next], rim[next], rim[i]]), WALL, 0.5)
+	_face(rim, WALL, 0.5)
+	var filled: PackedVector3Array = []
+	for one: Vector3 in rim:
+		filled.append(one.lerp(at + Vector3(0, high, 0), 0.28) + Vector3(0, 0.006, 0))
+	_face(filled, food, 0.2)
+
+
 func gate() -> void:
 	for x: float in [-1.25, 1.25]:
 		box(Vector3(x - 0.13, 0, -0.13), Vector3(x + 0.13, 2.7, 0.13), RED, 1.1)

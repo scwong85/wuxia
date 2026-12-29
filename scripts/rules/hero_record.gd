@@ -40,6 +40,7 @@ var used: int = 0  ## medicine taken on this journey
 var meal: String = ""  ## eaten, and still felt
 var bounties: Array[Dictionary] = []  ## under way, see Bounties
 var paid: int = 0  ## bounties so far
+var bundle: Dictionary = {}  ## what whoever beat the hero has taken, see Journey
 
 
 static func school_of(art: String) -> String:
@@ -707,7 +708,7 @@ func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
 		"hands": Array(hands), "inner": inner, "lent": Array(lent), "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
 		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data(), "bought": bought.duplicate(true),
-		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "bounties": bounties.duplicate(true), "paid": paid}
+		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "bounties": bounties.duplicate(true), "paid": paid, "bundle": bundle.duplicate(true)}
 
 
 ## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
@@ -769,10 +770,19 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	made.meal = raw["meal"] if raw.get("meal") is String and Craft.kind_of(raw["meal"]) == "meal" else ""
 	made.bounties = Bounties.tidy(raw.get("bounties"))
 	made.paid = maxi(int(Loot._number(raw.get("paid"))), 0)
+	made.bundle = _bundle(raw.get("bundle"))
 	made.area = raw["area"] if World.has_area(raw.get("area")) else World.home()
 	if made.opening() and int(Loot._number(_table(raw.get("story")).get("edition"))) != int(World.opening()["edition"]):
 		made._begin_story()  # the prologue has been written anew, and its steps are others
 	return made
+
+
+## What somebody took from the hero, see Journey: {area, ground, number, who, silver, stuff}, or {}.
+static func _bundle(raw: Variant) -> Dictionary:
+	if not raw is Dictionary or raw.is_empty() or not World.has_area(raw.get("area")):
+		return {}
+	return {"area": raw["area"], "ground": int(Loot._number(raw.get("ground"))), "number": int(Loot._number(raw.get("number"))), "who": str(raw.get("who", "")).left(40),
+		"silver": clampi(int(Loot._number(raw.get("silver"))), 0, 999999), "stuff": Craft.tidy(raw.get("stuff"))}
 
 
 static func _art(raw: Variant) -> Dictionary:

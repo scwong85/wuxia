@@ -258,7 +258,8 @@
 				{ "piece": "stone2", "at": [-84, 3.4] },
 				{ "piece": "stone3", "at": [0, 4] },
 				{ "piece": "stone4", "at": [46, -10] },
-				{ "piece": "stone5", "at": [96, -3.8] }
+				{ "piece": "stone5", "at": [96, -3.8] },
+				{ "piece": "roadwolves", "at": [-112, 6] }
 			],
 			"paint": [
 				{ "what": "field", "at": [-136, 28], "size": [26, 18] },
@@ -931,8 +932,8 @@
 					"ridge": 5.2,
 					"turn": -6
 				},
-				{ "kind": "stump", "at": [3, -4.2], "size": [2, 1], "top": 0.75 },
-				{ "kind": "stump", "at": [-13, -4], "size": [2, 1], "top": 0.75 },
+				{ "kind": "stump", "at": [3, -4.2], "size": [2, 1], "top": 0.75, "laid": true },
+				{ "kind": "stump", "at": [-13, -4], "size": [2, 1], "top": 0.75, "laid": true },
 				{ "kind": "wall", "at": [-9.4, 17], "size": [7, 0.5], "top": 0.9 },
 				{ "kind": "wall", "at": [14, 18], "size": [8, 0.5], "top": 0.9 },
 				{
@@ -1013,6 +1014,19 @@
 				{ "what": "field", "at": [13, 24], "size": [17, 9] },
 				{ "what": "path", "at": [0, 0], "size": [60, 9] },
 				{ "what": "path", "at": [2, 24], "size": [4, 34] }
+			],
+			"bands": [
+				{
+					"foes": { "voice": 7, "beancurd": 1 },
+					"at": [-7, 1],
+					"roam": 4,
+					"ring": 4,
+					"sight": 40,
+					"tier": 1,
+					"called": true,
+					"if": ["flag:supper", "!flag:willow_quiet"],
+					"gives": ["flag:willow_quiet", "xp:60", "scene:supper_after"]
+				}
 			]
 		},
 		"tollbridge": {
@@ -1040,50 +1054,95 @@
 			"paint": [{ "what": "path", "at": [-3, 0], "size": [16, 9] }],
 			"bands": [
 				{
-					"foes": { "giant": 1, "cutter": 4, "spearman": 3, "archer": 2 },
+					"foes": { "pang_four": 1, "cutter": 5, "spearman": 3, "archer": 2 },
 					"at": [-3, 0],
 					"roam": 2,
 					"sight": 9,
-					"gives": ["silver:45"],
-					"gear": 1
+					"gives": ["silver:45", "scene:bridge_after"],
+					"gear": 1,
+					"if": ["!flag:bridge_paved"],
+					"waits": ["task:roadhome", "!flag:pang_spoke"],
+					"yields": true
 				}
 			],
-			"opens": { "kind": "bridge", "at": [12, 0], "size": [3.4, 17.6], "turn": 90, "top": 0.32 }
+			"opens": {
+				"kind": "bridge",
+				"at": [12, 0],
+				"size": [3.4, 17.6],
+				"turn": 90,
+				"top": 0.32,
+				"if": ["flag:bridge_paved"]
+			}
 		},
 		"stone1": {
 			"name": "第一块里碑",
 			"english": "First Stone",
 			"reach": 2,
 			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
-			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }],
+			"act": {
+				"kind": "read",
+				"at": [0, 1.1],
+				"once": "read_1",
+				"text": "It says WILLOW BEND, and how far. Under that there was once another line. Somebody has chiseled it off, and has taken care to leave the stone smooth.",
+				"gives": ["flag:read_1", "item:stone_note"]
+			}
 		},
 		"stone2": {
 			"name": "第二块里碑",
 			"english": "Second Stone",
 			"reach": 2,
 			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
-			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }],
+			"act": {
+				"kind": "read",
+				"at": [0, 1.1],
+				"once": "read_2",
+				"text": "WILLOW BEND, a little nearer. The line underneath is gone.",
+				"gives": ["flag:read_2", "item:stone_note"]
+			}
 		},
 		"stone3": {
 			"name": "第三块里碑",
 			"english": "Third Stone",
 			"reach": 2,
 			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
-			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }],
+			"act": {
+				"kind": "read",
+				"at": [0, 1.1],
+				"once": "read_3",
+				"text": "Gone here, too. The marks are exactly as wide as the others, and exactly as deep. It was one man with one chisel, and he'd walked the whole road.",
+				"gives": ["flag:read_3", "item:stone_note"]
+			}
 		},
 		"stone4": {
 			"name": "第四块里碑",
 			"english": "Fourth Stone",
 			"reach": 2,
 			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
-			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }],
+			"act": {
+				"kind": "read",
+				"at": [0, 1.1],
+				"once": "read_4",
+				"text": "You put your fingers in the marks. There's moss in them. It takes a long time for moss to get that thick. It might take twenty years.",
+				"gives": ["flag:read_4", "item:stone_note"]
+			}
 		},
 		"stone5": {
 			"name": "第五块里碑",
 			"english": "Fifth Stone",
 			"reach": 2,
 			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
-			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }],
+			"act": {
+				"kind": "read",
+				"at": [0, 1.1],
+				"once": "read_5",
+				"text": "This one stands at the edge of Willow Bend, and here he must have been tired, or else it was getting dark. He'd only done half. You pick off the moss, and it says: …ARMY RESTED HERE.",
+				"gives": ["flag:read_5", "item:stone_note"]
+			}
 		},
 		"coldcamp": {
 			"name": "冷灶",
@@ -1100,7 +1159,21 @@
 				{ "kind": "Bamboo", "at": [5.3, -0.6] },
 				{ "kind": "Bamboo", "at": [-5.6, 0.2] }
 			],
-			"paint": [{ "what": "path", "at": [0, 0], "size": [7, 5] }]
+			"paint": [{ "what": "path", "at": [0, 0], "size": [7, 5] }],
+			"bands": [
+				{
+					"foes": { "nightwalker": 2 },
+					"at": [0, 3.4],
+					"roam": 1.5,
+					"ring": 1.8,
+					"sight": 40,
+					"tier": 1,
+					"tough": 0.55,
+					"called": true,
+					"if": ["flag:camp", "!flag:camp_won"],
+					"gives": ["flag:camp_won", "scene:camp_after"]
+				}
+			]
 		},
 		"robbers": {
 			"name": "剪径人的窝棚",
@@ -1127,7 +1200,14 @@
 					"gives": ["silver:15"]
 				}
 			],
-			"act": { "kind": "chest", "at": [2, -1.4], "gives": ["silver:18", "stuff:cloth:2"], "gear": 1 }
+			"act": { "kind": "chest", "at": [2, -1.4], "gives": ["silver:18", "stuff:cloth:2"], "gear": 1 },
+			"lines": [
+				{
+					"when": "fight",
+					"who": "剪径的",
+					"text": "“Boss! There's somebody coming!” “Well, tell him to wait! The soup's not done!”"
+				}
+			]
 		},
 		"kiln": {
 			"name": "炭窑",
@@ -1166,7 +1246,14 @@
 				"high": true,
 				"gives": ["silver:20", "stuff:iron:3"],
 				"gear": 1
-			}
+			},
+			"lines": [
+				{
+					"when": "fight",
+					"who": "烧炭人",
+					"text": "It's my kiln and it's my charcoal, and you're standing on my dirt!"
+				}
+			]
 		},
 		"snakes": {
 			"name": "蛇窝子",
@@ -1183,7 +1270,14 @@
 					"gives": ["silver:10", "stuff:leaf:2"]
 				}
 			],
-			"act": { "kind": "chest", "at": [0, 0], "gives": ["silver:14", "stuff:clear:1"] }
+			"act": { "kind": "chest", "at": [0, 0], "gives": ["silver:14", "stuff:clear:1"] },
+			"lines": [
+				{
+					"when": "near",
+					"reach": 13,
+					"text": "The leaves are moving. There isn't any wind."
+				}
+			]
 		},
 		"watchtower": {
 			"name": "旧望楼",
@@ -1209,7 +1303,18 @@
 				"high": true,
 				"gives": ["silver:25", "stuff:jade:1"],
 				"gear": 1
-			}
+			},
+			"lines": [
+				{
+					"when": "fight",
+					"who": "弓手",
+					"text": "Halt! Who goes there! …Oh, heck with it. Shoot!"
+				},
+				{
+					"when": "used",
+					"text": "Cut into the chest: SIX HAD THE WATCH. SIX FELL ASLEEP AGAIN. And under it, in another hand: LET HIM SLEEP."
+				}
+			]
 		},
 		"leopard": {
 			"name": "豹子林",
@@ -1229,6 +1334,27 @@
 					"sight": 8,
 					"gives": ["silver:15", "stuff:hide:2"],
 					"gear": 1
+				}
+			],
+			"lines": [
+				{
+					"when": "near",
+					"reach": 13,
+					"text": "There's half a goat up in the tree. Under it something has flattened the grass, and the grass is still warm."
+				}
+			]
+		},
+		"roadwolves": {
+			"name": "路边狼群",
+			"english": "Wolves by the Road",
+			"reach": 4,
+			"bands": [
+				{
+					"foes": { "wolf": 4 },
+					"at": [0, 0],
+					"roam": 4,
+					"sight": 11,
+					"gives": ["stuff:hide:2"]
 				}
 			]
 		}

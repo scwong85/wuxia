@@ -29,6 +29,9 @@ var doors: Array[Dictionary] = []  ## what lies behind them, once the room is do
 var epiphanies: PackedStringArray = []  ## what has come to this hero on the present journey
 var bands: Array[Band] = []  ## the enemies that roam this area
 var zone: Roaming  ## only in a zone, see Zone
+var bundle_at: Dictionary = {}  ## what was carried at the last safe place: {silver, pouch}, see _lose_the_bundle()
+var _fell_to: int = -1  ## the number of the enemy who struck the hero last
+var _level: int = 0  ## the last level that was seen, so that a new one is noticed wherever it comes from
 var chances: int = 1  ## times that a lone hero gets up again
 var spent: float = 0.0
 var _banner: BannerPanel
@@ -160,6 +163,9 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	slot = place_of_save
 	record = chosen
+	_level = record.level()
+	_bring_the_bundle_back()
+	_feel_safe()
 	World.take_up_lessons(record.area, record)
 	Party.look = record.look
 	if slot > 0:
@@ -278,7 +284,7 @@ func _place_people() -> void:
 func _cast() -> String:
 	if record == null or in_run():
 		return ""
-	return str(World.people_in(area(), record).map(func(id: String) -> Array: return [id, World.place_of(id, record)["at"]]), World.finds_in(area(), record).keys(), record.story.led())
+	return str(World.people_in(area(), record).map(func(id: String) -> Array: return [id, World.place_of(id, record)["at"]]), World.finds_in(area(), record).keys(), record.story.led(), World.company(area(), record))
 
 
 ## The master that the hero stands before, or "".
@@ -433,6 +439,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 			wear_record()
 		if record != null and World.peaceful(area()):
 			record.used = 0
+			_feel_safe()
 		if plan.has("ground"):
 			World.grounds[area()] = plan["ground"]
 		set_place(StyleData.place(World.area(area())["place"]))
@@ -496,7 +503,8 @@ func _place_bands() -> void:
 func add_foe(foe: Foe) -> void:
 	_put_foe(foe)
 	for one: Follower in followers:
-		foe.foes.append(one)
+		if not one.fights:
+			foe.foes.append(one)
 	shared.meet(foe)
 
 
@@ -509,6 +517,8 @@ func missing(number: int) -> void:
 func on_death(number: int) -> void:
 	if zone == null:
 		return
+	if number == int(record.bundle.get("number", -1)) and _has_the_bundle(number):
+		_win_the_bundle()
 	for band: Band in bands:
 		if band.lose(number) and band.foes.is_empty():  # friends did it, out of sight
 			band.gone = true
@@ -534,6 +544,7 @@ func _move_bands(delta: float) -> void:
 	for band: Band in bands:
 		if not band.here:
 			continue
+		band.holds = band.about.has("waits") and Story.all_hold(band.about["waits"], record)
 		band.tick(delta, heroes, shared.keeps(), nearest)
 	if auto_play and not bands.is_empty():
 		bot.errand = _errands()[int(now / 12.0) % _errands().size()]
@@ -611,7 +622,7 @@ func _place_people_anew() -> void:
 
 ## Those who walk along stand beside the hero, or set out from where they stood just now.
 func _call_followers(before: Dictionary[String, Vector3]) -> void:
-	var led: PackedStringArray = record.story.led()
+	var led: PackedStringArray = record.story.led() + World.company(area(), record)
 	for one: Follower in followers.duplicate():
 		if not led.has(one.id):
 			_send_away(one)
@@ -623,6 +634,10 @@ func _call_followers(before: Dictionary[String, Vector3]) -> void:
 		one.position = before.get(id, Fighter.land.footing(Fighter.flat(hero.position) + Vector2(1.2, 0.8), hero.position.y))
 		followers.append(one)
 		everyone.append(one)
+		if one.fights:
+			one.foes = hero.foes
+			one.struck.connect(_on_struck)
+			continue
 		for foe: Foe in foes:
 			foe.foes.append(one)
 
@@ -642,7 +657,7 @@ func _send_away(one: Follower) -> void:
 
 func _in_the_way() -> Array[Fighter]:
 	var made: Array[Fighter] = [hero]
-	made.append_array(followers)
+	made.append_array(followers.filter(func(one: Follower) -> bool: return not one.fights))
 	return made
 
 
@@ -659,6 +674,10 @@ func nearest(foe: Foe) -> Fighter:
 
 func _lead_followers(delta: float) -> void:
 	for one: Follower in followers.duplicate():
+		if one.fights:
+			one.stand_by(hero, _enemy_near(one) if not Party.together() else null, 1.0 if followers.find(one) % 2 == 0 else -1.0, delta)
+			one.advance(delta, now, camera.basis.z)
+			continue
 		var danger: Vector3 = Vector3.INF
 		for band: Band in bands:
 			for foe: Foe in band.foes:
@@ -671,6 +690,17 @@ func _lead_followers(delta: float) -> void:
 			hud.toast(Words.say("%s was hurt and went back. Fetch them where you met.") % World.person(one.id)["name"], PaperTheme.SEAL, 7.0)
 			_place_people_anew()
 			save()
+
+
+## Whom a companion goes for: the nearest of a group that is fighting.
+func _enemy_near(who: Fighter) -> Fighter:
+	var found: Foe = null
+	for band: Band in bands:
+		if band.mood == Band.Mood.FIGHT:
+			for foe: Foe in band.foes:
+				if foe.alive() and (found == null or foe.position.distance_to(who.position) < found.position.distance_to(who.position)):
+					found = foe
+	return found
 
 
 func _tell_news(news: PackedStringArray) -> void:
@@ -736,6 +766,13 @@ func _go_ahead() -> void:
 	if next.begins_with("film:"):
 		film.start(next.get_slice(":", 1))
 		return
+	if next == "choose:gear":
+		_offer_gear(_good_pieces(), next)
+		return
+	if auto_play:  # nobody is there to read
+		_playing = next.get_slice(":", 1)
+		_end_scene()
+		return
 	if next.begins_with("scene:"):
 		_playing = next.get_slice(":", 1)
 		_scene = World.scene(_playing)["lines"].duplicate()
@@ -751,6 +788,9 @@ func _next_line() -> void:
 		_end_scene()
 		return
 	var line: Dictionary = _scene.pop_front()
+	if not Story.all_hold(line.get("if", []), record):
+		_next_line()
+		return
 	if line.has("at"):
 		_glance = Fighter.land.footing(Terrain.pair(line["at"]), 0.6)
 	elif _people.has(line["who"]):
@@ -821,6 +861,7 @@ func _watch_the_hero() -> void:
 func start_again() -> void:
 	if zone != null:
 		if not hero.alive():
+			_lose_the_bundle()
 			zone.wake_up()
 	elif not in_run() and World.in_opening(area()) and not hero.alive():
 		hero.rise(0.8)
@@ -1109,6 +1150,7 @@ func all_down() -> void:
 		else:
 			start_again()
 	else:
+		_lose_the_bundle()
 		walk_to(_shelter)
 
 
@@ -1253,13 +1295,27 @@ func _finish_offers() -> void:
 				next.call()
 
 
-func _offer_gear(items: Array[Dictionary]) -> void:
+## Three pieces of the second grade, each for another place on the body.
+func _good_pieces() -> Array[Dictionary]:
+	var made: Array[Dictionary] = []
+	for slot_of_it: String in ["weapon", "robe", "jade"]:
+		var item: Dictionary = {}
+		while item.is_empty() or int(item["grade"]) != 1:
+			item = Loot.roll(_rng, 2, 0.1, slot_of_it, record.families())
+		made.append(item)
+	return made
+
+
+## `owed` is what the story still has to show and what this choice settles.
+func _offer_gear(items: Array[Dictionary], owed: String = "") -> void:
 	var cards: Array[Dictionary] = []
 	for item: Dictionary in items:
 		var worn: Dictionary = record.weapon_for(record.place_for(item)) if Loot.slot_of(item) == "weapon" else record.worn.get(Loot.slot_of(item), {})
 		var lines: PackedStringArray = Loot.lines(item)
 		lines.append(Words.say("now: %s") % (Loot.title(worn) + ", " + ", ".join(Loot.lines(worn)) if not worn.is_empty() else Words.say("nothing worn")))
 		cards.append({"title": Loot.title(item), "lines": lines, "ink": Screen.grade_ink(item), "take": func() -> void:
+			if owed != "":
+				record.story.ahead.erase(owed)
 			record.take(item)
 			_log.append(Loot.title(item))
 			_taken(Words.say("%s goes into the bag.") % Loot.title(item))})
@@ -1317,6 +1373,7 @@ func _taken(text: String) -> void:
 func _on_hit(hit: Dictionary) -> void:
 	if hit["target"] == hero and not hit["result"] in ["miss", "dodge", "parry"]:
 		_untouched = false
+		_fell_to = (hit["attacker"] as Foe).number if hit["attacker"] is Foe else _fell_to
 	if record == null or hit["attacker"] != hero or not hit["target"] is Foe or hit["result"] in ["miss", "dodge", "parry"]:
 		return
 	var worth: float = {"fodder": 0.4, "elite": 0.6, "boss": 0.8}[(hit["target"] as Foe).rank()] * Mastery.HIT
@@ -1364,10 +1421,122 @@ func _on_felled(who: Fighter) -> void:
 	if record.level() > before:
 		hud.toast(Words.say("Level %d. 属性: %d points to spend, in your book.") % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
+	if _has_the_bundle((who as Foe).number):
+		_win_the_bundle()
 	if zone != null:
 		zone.felled(who as Foe)
 	if band_of(who) != null:
 		_on_band_beaten(band_of(who))
+
+
+## A new level brings back all health and 真气, in the middle of a fight too.
+func _watch_the_level() -> void:
+	if record == null or record.level() <= _level:
+		_level = record.level() if record != null else 0
+		return
+	_level = record.level()
+	if hero.alive():
+		wear_record()
+		hero.health = hero.most_health
+		hero.qi = hero.most_qi
+		hero.show_art("mend", hero.position, hero.facing(), 1.8)
+		impact.sound.play("burst")
+
+
+# --- The bundle: whoever beats the hero takes what was found since the last safe place
+
+func _feel_safe() -> void:
+	if record != null:
+		bundle_at = {"silver": record.silver, "pouch": record.pouch.duplicate()}
+
+
+## Silver and what lies in the pouch, never equipment or things of the story. A second defeat loses the first bundle.
+func _lose_the_bundle() -> void:
+	if record == null or in_run() or bundle_at.is_empty():
+		return
+	var thief: Foe = _who_beat_us()
+	record.bundle = {}
+	if thief == null:
+		return
+	var silver: int = maxi(record.silver - int(bundle_at["silver"]), 0)
+	var stuff: Dictionary[String, int] = {}
+	for id: String in record.pouch:
+		var more: int = record.pouch[id] - int(bundle_at["pouch"].get(id, 0))
+		if more > 0:
+			stuff[id] = more
+	if silver == 0 and stuff.is_empty():
+		return
+	record.silver -= silver
+	for id: String in stuff:
+		Craft.give(record, id, -stuff[id])
+	record.bundle = {"area": area(), "ground": int(plan.get("ground", 0)), "number": thief.number, "who": str(thief.about["name"]), "silver": silver, "stuff": stuff}
+	_feel_safe()
+	hud.announce(Words.say("%s has your bundle") % Words.say(record.bundle["who"]), Words.say("%s. Beat them and you get it back, and a little more.") % _in_the_bundle())
+	save()
+
+
+func _in_the_bundle() -> String:
+	var parts: PackedStringArray = []
+	if int(record.bundle["silver"]) > 0:
+		parts.append(Words.say("%d silver") % int(record.bundle["silver"]))
+	for id: String in record.bundle["stuff"]:
+		parts.append("%s ×%d" % [Words.say(Craft.about(id)["name"]), int(record.bundle["stuff"][id])])
+	return Words.say(", ").join(parts)
+
+
+## The one whose blow it was; if they have fallen meanwhile, a friend of theirs. Nobody whom the story called, and no thief on the run.
+func _who_beat_us() -> Foe:
+	for band: Band in bands:
+		if World.is_extra(band.about) or band.about.has("until") or not band.foes.any(func(foe: Foe) -> bool: return foe.number == _fell_to):
+			continue
+		for foe: Foe in band.foes:
+			if foe.number == _fell_to and foe.alive():
+				return foe
+		for foe: Foe in band.foes:
+			if foe.alive():
+				return foe
+	return null
+
+
+func _has_the_bundle(number: int) -> bool:
+	return record != null and not record.bundle.is_empty() and int(record.bundle["number"]) == number and record.bundle["area"] == area() and int(record.bundle["ground"]) == int(plan.get("ground", 0))
+
+
+func _win_the_bundle() -> void:
+	record.bundle["silver"] = int(record.bundle["silver"]) + 10 + int(record.bundle["silver"]) / 5
+	hud.announce("Your bundle is yours again", _in_the_bundle())
+	_unpack()
+	save()
+
+
+func _unpack() -> void:
+	record.silver += int(record.bundle["silver"])
+	for id: String in record.bundle["stuff"]:
+		Craft.give(record, id, int(record.bundle["stuff"][id]))
+	record.bundle = {}
+
+
+## With a new start of the game the enemies are others, and nobody could say who has it.
+func _bring_the_bundle_back() -> void:
+	if record.bundle.is_empty() or _has_the_bundle(int(record.bundle["number"])):
+		return
+	var what: String = _in_the_bundle()
+	_unpack()
+	hud.toast(Words.say("Somebody left your bundle at the door: %s") % what, PaperTheme.GOOD, 7.0)
+
+
+## Where it is now, or Vector3.INF.
+func bundle_spot() -> Vector3:
+	if record == null or in_run() or record.bundle.is_empty() or not _has_the_bundle(int(record.bundle["number"])):
+		return Vector3.INF
+	var number: int = int(record.bundle["number"])
+	for band: Band in bands:
+		if number >= band.first and number < band.first + band.kinds.size():
+			for foe: Foe in band.foes:
+				if foe.number == number:
+					return foe.position
+			return band.spot if not band.gone else Vector3.INF
+	return Vector3.INF
 
 
 ## Tasks may ask for it, and on the road there may be something inside.
@@ -1552,6 +1721,8 @@ func _process(delta: float) -> void:
 	super(delta)
 	if ready_to_play and rests() and _glance != Vector3.INF:
 		camera.follow(_glance, delta)
+	if ready_to_play and record != null:
+		_watch_the_level()
 	if ready_to_play and not rests():
 		_go_on_with_the_story(delta)
 		_remedy_in = maxf(_remedy_in - delta, 0.0)
@@ -1644,6 +1815,8 @@ func _signs_of_the_world() -> Array[Dictionary]:
 	for one: Follower in followers:
 		if one.health < one.most_health:
 			made.append({"at": one.position + Vector3(0, 2.4, 0), "seal": str(World.person(one.id)["name"]).left(1), "ink": PaperTheme.INK, "text": "%s %d%%" % [World.person(one.id)["name"], roundi(one.health / one.most_health * 100.0)]})
+	if bundle_spot().distance_to(hero.position) < 24.0:
+		made.append({"at": bundle_spot() + Vector3(0, 3.0, 0), "seal": "包", "ink": PaperTheme.GOOD, "text": "Your bundle"})
 	if zone != null:
 		made.append_array(zone.signs())
 	for one: Dictionary in about["exits"]:
@@ -1657,6 +1830,8 @@ func _signs_of_the_world() -> Array[Dictionary]:
 
 ## Somebody whom a task waits for, or who has one to give.
 func _has_news(id: String) -> bool:
+	if World.place_of(id, record).get("mute", false):
+		return false
 	for task: String in record.story.tasks:
 		var goal_now: PackedStringArray = record.story.goal_of(task)
 		if World.task(task)["steps"][int(record.story.tasks[task]["step"])].get("who", "") == id:
@@ -1703,6 +1878,12 @@ func map_points() -> Array[Dictionary]:
 		made.append({"at": one.position, "kind": "friend"})
 	if _board != null:
 		made.append({"at": _board.position, "kind": "board"})
+	if bundle_spot() != Vector3.INF:
+		made.append({"at": bundle_spot(), "kind": "bundle"})
+	for id: String in (record.story.tasks if record != null else {}):
+		var way: Array = record.story.way_to(id, area())
+		if not way.is_empty():
+			made.append({"at": Fighter.land.footing(Terrain.pair(way), 0.6), "kind": "news"})
 	for one: Dictionary in World.area(area())["exits"]:
 		made.append({"at": exit_spot(one), "kind": "exit"})
 	if zone != null:

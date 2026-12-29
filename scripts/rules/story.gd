@@ -1,18 +1,18 @@
 class_name Story
 ## What one hero has seen, promised and done in the world. It is saved with the hero.
 ## Data speaks to it in short words. Conditions: "flag:x", "task:x" (under way), "task:x=2" (at that step, from 0), "done:x",
-## "seen:area", "won:dungeon", "member:school", "level:8", "has:letter" or "has:herb:3", each also with "!" before it for the opposite.
+## "seen:area", "won:dungeon", "member:school" (or "member:any"), "level:8", "has:letter" or "has:herb:3", each also with "!" before it for the opposite.
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
 ## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
-## quietly how somebody treats others.
+## quietly how somebody treats others. "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then". A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean", "gear", "choose"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
@@ -23,6 +23,7 @@ var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
 var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
 var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "scene:x", "go:area"
+static var _chance: RandomNumberGenerator = RandomNumberGenerator.new()
 static var names: Callable  ## says what to press for "{strong}" in the text of a step
 
 var tasks: Dictionary[String, Dictionary] = {}  ## under way: {step, count, with: whether the person to be led walks along}
@@ -49,7 +50,7 @@ func holds(condition: String, hero: HeroRecord) -> bool:
 		"won":
 			return hero.runs.get(what, 0) > 0
 		"member":
-			return hero.is_member(what)
+			return hero.school() != "" if what == "any" else hero.is_member(what)
 		"level":
 			return hero.level() >= int(what)
 		"knows":
@@ -108,7 +109,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				news.append_array(happened("talk", what, hero))
 			"do":
 				news.append_array(happened("do", what, hero))
-			"film", "scene", "go":
+			"film", "scene", "go", "choose":
 				ahead.append(effect)
 			"lend":
 				if what == "":
@@ -122,7 +123,13 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				hero.join(what)
 			"lean":
 				leans[what] = leans.get(what, 0) + 1
+			"gear":
+				var item: Dictionary = Loot.roll(_chance, 2, 0.35, what, hero.families())
+				hero.take(item)
+				news.append(Words.say("Found: %s") % Loot.title(item))
 			"page":
+				if what == "own":
+					what = hero.in_use()[0]
 				hero.pages[what] = hero.pages.get(what, 0) + _amount(effect)
 				news.append(Words.say("A page of %s") % StyleData.told_name(what))
 			"standing":
@@ -211,6 +218,12 @@ func goal_of(id: String) -> PackedStringArray:
 	return parts
 
 
+## Where the present step leads to in this area, or [].
+func way_to(id: String, area: String) -> Array:
+	var step: Dictionary = World.task(id)["steps"][int(tasks[id]["step"])]
+	return step["at"] if step.has("at") and World.task(id).get("area", "") == area else []
+
+
 ## The line for the present step, with a count where there is one.
 func step_text(id: String) -> String:
 	var text: String = _named(World.task(id)["steps"][int(tasks[id]["step"])]["text"])
@@ -284,7 +297,7 @@ static func from_data(raw: Variant) -> Story:
 	made.seen = _list(raw.get("seen"), World.has_area)
 	made.done = _list(raw.get("done"), func(id: String) -> bool: return not World.task(id).is_empty())
 	made.ahead = _list(raw.get("ahead"), func(one: String) -> bool:
-		return one.begins_with("film:") and StyleData.films().has(one.get_slice(":", 1)) or one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
+		return one == "choose:gear" or one.begins_with("film:") and StyleData.films().has(one.get_slice(":", 1)) or one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
 	for one: String in LEANS:
 		if raw.get("leans") is Dictionary and raw["leans"].has(one):
 			made.leans[one] = clampi(int(Loot._number(raw["leans"][one])), 0, 999)

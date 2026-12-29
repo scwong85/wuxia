@@ -49,7 +49,7 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 			for other: Dictionary in World.area(id)["exits"]:
 				calm.append(World.arrival({"area": id, "from": other["to"]}))
 			for who: String in StyleData.world()["people"]:
-				if World.person(who)["area"] == id:
+				if World.person(who)["area"] == id and not World.person(who).has("here"):
 					calm.append(Terrain.pair(World.person(who)["at"]))
 			for spot: Vector2 in calm:
 				assert_gt(spot.distance_to(Fighter.flat(band.spot)), ground, "%s: a band is too near to %s" % [id, spot])

@@ -373,7 +373,7 @@ func _meet(options: Dictionary[String, String]) -> void:
 ## Every game settles only what its own hero does and suffers.
 func _on_struck(from: Fighter, window: Dictionary) -> void:
 	_sweep(from, window)
-	missiles.handle(from, window, from.foes if from == hero else _in_the_way())
+	missiles.handle(from, window, from.foes if from == hero or from is Follower else _in_the_way())
 
 
 ## Whom the blows of enemies can hurt in this game.

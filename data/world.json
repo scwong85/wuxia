@@ -29,7 +29,7 @@
 				{
 					"to": "oldroad",
 					"at": [-11.6, 6],
-					"needs": ["flag:open_tollbridge"],
+					"needs": ["flag:bridge_paved"],
 					"closed": "The bridge on the Old Road is out. From here it leads nowhere."
 				}
 			],
@@ -370,7 +370,311 @@
 			"map": [0.27, 0.82],
 			"exits": [{ "to": "village", "at": [-157.5, 8] }, { "to": "tea", "at": [157.5, -2] }],
 			"music": "road",
-			"air": "birds"
+			"air": "birds",
+			"company": [
+				{
+					"who": "m_wenren",
+					"if": ["member:qingyan", "task:roadhome", "!flag:willow_quiet"]
+				},
+				{ "who": "m_wenren", "if": ["member:qingyan", "task:roadhome", "flag:morning"] },
+				{ "who": "m_jiu", "if": ["member:wudeng", "task:roadhome", "!flag:willow_quiet"] },
+				{ "who": "m_jiu", "if": ["member:wudeng", "task:roadhome", "flag:morning"] },
+				{ "who": "m_huo", "if": ["member:beishuo", "task:roadhome", "!flag:willow_quiet"] },
+				{ "who": "m_huo", "if": ["member:beishuo", "task:roadhome", "flag:morning"] },
+				{ "who": "m_shen", "if": ["member:hanting", "task:roadhome", "!flag:willow_quiet"] },
+				{ "who": "m_shen", "if": ["member:hanting", "task:roadhome", "flag:morning"] },
+				{ "who": "m_shi", "if": ["member:zhenyue", "task:roadhome", "!flag:willow_quiet"] },
+				{ "who": "m_shi", "if": ["member:zhenyue", "task:roadhome", "flag:morning"] },
+				{ "who": "shu", "if": ["member:beishuo", "task:roadhome", "!flag:willow_quiet"] },
+				{ "who": "shu", "if": ["member:beishuo", "task:roadhome", "flag:morning"] }
+			],
+			"beats": [
+				{
+					"id": "begin",
+					"if": ["member:any", "!task:roadhome", "!done:roadhome"],
+					"then": ["start:roadhome"]
+				},
+				{
+					"id": "setoff",
+					"if": ["task:roadhome", "!flag:bridge_paved"],
+					"lines": {
+						"qingyan": [
+							[
+								"m_wenren",
+								"If we step along, we'll be in Willow Bend by sundown. If you get tired, tell me, and I'll tell you a story."
+							]
+						],
+						"wudeng": [["m_jiu", "Walk on my left. I need the right ear for the road."]],
+						"beishuo": [
+							[
+								"m_huo",
+								"Call this a march? We used to do twice that and carry the kettle! Shu! Your bootlace!"
+							]
+						],
+						"hanting": [["m_shen", "Keep up."]],
+						"zhenyue": [
+							[
+								"m_shi",
+								"They make a soup in Willow Bend. I thought about it all the way here. Now I get to think about it going back."
+							]
+						]
+					}
+				},
+				{
+					"id": "talk1",
+					"if": ["task:roadhome", "!flag:bridge_paved"],
+					"after": ["setoff", 24],
+					"lines": {
+						"qingyan": [
+							[
+								"m_wenren",
+								"That third stroke of yours last night. Who taught you that?"
+							]
+						],
+						"wudeng": [["m_jiu", "You come down on your heels."]],
+						"beishuo": [["m_huo", "You know how long your aunt stood out there?"]],
+						"hanting": [["m_shen", "You can be homesick. You don't have to hide it from me."]],
+						"zhenyue": [["m_shi", "You hungry?"]]
+					}
+				},
+				{
+					"id": "talk2",
+					"if": ["task:roadhome", "!flag:bridge_paved"],
+					"after": ["talk1", 9],
+					"lines": {
+						"qingyan": [["m_wenren", "Nobody. Well. That's even better."]],
+						"wudeng": [
+							[
+								"m_jiu",
+								"I'm not scolding. Village people do. They never had to mind who heard them."
+							]
+						],
+						"beishuo": [["m_huo", "Till we went around the bend. I looked."]],
+						"hanting": [["m_shen", "Just don't slow down."]],
+						"zhenyue": [["m_shi", "Me too. Talking helps."]]
+					}
+				},
+				{
+					"id": "wolves",
+					"if": ["task:roadhome"],
+					"beaten": "wolf",
+					"lines": {
+						"qingyan": [
+							[
+								"m_wenren",
+								"Wolves on the high road, in broad daylight. There used to be so many people on it, they wouldn't even howl."
+							]
+						],
+						"wudeng": [
+							[
+								"m_jiu",
+								"Six. Two got away. You missed the one on your left. Don't miss him next time."
+							]
+						],
+						"beishuo": [
+							[
+								"m_huo",
+								"You didn't back up! Good! Shu, you didn't back up either, you fell over! That doesn't count!"
+							]
+						],
+						"hanting": [["m_shen", "You swung early. But you didn't lose your head."]],
+						"zhenyue": [
+							[
+								"m_shi",
+								"Poor things. Look at the ribs on them. Nobody's come this way in a long time."
+							]
+						]
+					}
+				},
+				{
+					"id": "fallen",
+					"if": ["task:roadhome"],
+					"down": true,
+					"lines": {
+						"qingyan": [["m_wenren", "Up you come. We won't put that part in the book."]],
+						"wudeng": [["m_jiu", "That's one. I'm counting. I don't want to get to three."]],
+						"beishuo": [["m_huo", "Grab on! Nobody gets left!"]],
+						"hanting": [["m_shen", "Get up. You can."]],
+						"zhenyue": [
+							[
+								"m_shi",
+								"Take your time. Get your wind. They'll have to come through me."
+							]
+						]
+					}
+				},
+				{
+					"id": "stones",
+					"if": ["has:stone_note:2", "!task:missing_line", "!done:missing_line"],
+					"then": ["start:missing_line"]
+				},
+				{
+					"id": "stone3",
+					"if": ["task:roadhome", "flag:read_3"],
+					"lines": {
+						"qingyan": [
+							[
+								"m_wenren",
+								"“Very decent chisel work,” he said. He was walking faster. “It's getting late.”"
+							]
+						],
+						"wudeng": [
+							[
+								"m_jiu",
+								"“That's a good question,” she said, and that was all she said."
+							]
+						],
+						"beishuo": [["m_huo", "It's a rock! You never saw a rock before? Move!"]],
+						"hanting": [
+							[
+								"m_shen",
+								"She looked at it once, and then she looked at the road. “I know who. Don't ask me.”"
+							]
+						],
+						"zhenyue": [
+							[
+								"m_shi",
+								"“I'm not much of a reader,” he said. You'd heard him read the grace, and he'd gone through it like a man running downhill."
+							]
+						]
+					}
+				},
+				{
+					"id": "bridge",
+					"if": ["task:roadhome", "!flag:pang_spoke"],
+					"near": [-59, 4, 11],
+					"stands": "pang_four",
+					"then": ["scene:bridge"]
+				},
+				{
+					"id": "across",
+					"if": ["task:roadhome", "flag:bridge_paved"],
+					"near": [-32, 4, 9],
+					"lines": {
+						"qingyan": [
+							[
+								"m_wenren",
+								"A robber who tears up his own bridge. I'd like to know how he'd tell it. I'd write down both."
+							]
+						],
+						"wudeng": [
+							[
+								"m_jiu",
+								"Eleven men, scared half to death, and nobody ran. I've known better people who would have."
+							]
+						],
+						"beishuo": [
+							[
+								"m_huo",
+								"He lost three, and he's still standing there waiting for 'em. I'd take that man tomorrow!"
+							]
+						],
+						"hanting": [["m_shen", "I would have pulled up the planks, too."]],
+						"zhenyue": [
+							[
+								"m_shi",
+								"He was pulling his punches. Did you feel it? He didn't want to be doing that any more than we did."
+							]
+						]
+					}
+				},
+				{
+					"id": "birds",
+					"if": ["task:roadhome", "flag:bridge_paved"],
+					"near": [30, -2, 14],
+					"say": [
+						[
+							"",
+							"It was the same road on this side of the river. It took you a while to figure out what was the matter, and it was that you couldn't hear any birds."
+						]
+					]
+				},
+				{
+					"id": "close",
+					"if": ["task:roadhome", "!flag:supper"],
+					"near": [84, -2, 10],
+					"lines": {
+						"qingyan": [
+							[
+								"m_wenren",
+								"“Listen,” he said. You told him you didn't hear anything. “No,” he said."
+							]
+						],
+						"wudeng": [
+							[
+								"m_jiu",
+								"Smoke from the chimneys, and no dog barking. You ever walk up on a village and no dog barked?"
+							]
+						],
+						"beishuo": [
+							[
+								"m_huo",
+								"“Shu. In the middle.” He'd taken the spear down off his shoulder."
+							]
+						],
+						"hanting": [["", "She had slowed down. She hadn't done that all day."]],
+						"zhenyue": [
+							[
+								"m_shi",
+								"“Smell that?” He was smiling, and then a little at a time he wasn't. “That's the soup,” he said. “They're letting it burn.”"
+							]
+						]
+					}
+				},
+				{
+					"id": "supper",
+					"if": ["task:roadhome", "flag:bridge_paved", "!flag:supper"],
+					"near": [108, -2, 6],
+					"then": ["scene:supper"]
+				},
+				{
+					"id": "chorus",
+					"if": ["task:roadhome", "flag:supper"],
+					"fight": "beancurd",
+					"lines": {
+						"qingyan": [["m_wenren", "Don't look at their faces! Listen! Who's first?"]],
+						"wudeng": [["m_jiu", "One of them's early. Just a hair."]],
+						"beishuo": [["m_huo", "Legs! Go for the legs! They're only farmers!"]],
+						"hanting": [["m_shen", "I'll hold this end. Go and find him."]],
+						"zhenyue": [["m_shi", "Sorry, ma'am! Excuse me, grandpa!"]]
+					}
+				},
+				{
+					"id": "camp",
+					"if": ["task:polite=0"],
+					"near": [70, -39, 6],
+					"then": ["scene:camp"]
+				},
+				{
+					"id": "morning",
+					"if": ["task:roadhome", "flag:morning"],
+					"lines": {
+						"qingyan": [["m_wenren", "When we get there, let me be the one to tell it."]],
+						"wudeng": [["m_jiu", "I counted them again while you were asleep. Forty-four."]],
+						"beishuo": [["m_huo", "Shu hasn't said a word since last night. Go walk with him."]],
+						"hanting": [["m_shen", "You remember what I told you to do."]],
+						"zhenyue": [["m_shi", "It was burnt, and I had three bowls."]]
+					}
+				},
+				{
+					"id": "morning2",
+					"if": ["task:roadhome", "flag:morning"],
+					"after": ["morning", 7],
+					"lines": {
+						"qingyan": [["m_wenren", "Don't you say anything first."]],
+						"wudeng": [["m_jiu", "Forty-seven, with the robbers."]],
+						"beishuo": [],
+						"hanting": [["", "You said you did. She nodded."]],
+						"zhenyue": [["", "He patted his stomach. He didn't laugh, though."]]
+					}
+				},
+				{
+					"id": "onward",
+					"if": ["task:roadhome=6"],
+					"near": [147, -2, 6],
+					"then": ["flag:went_on"]
+				}
+			]
 		}
 	},
 	"people": {
@@ -724,6 +1028,15 @@
 			"look": 21,
 			"moves": [
 				{
+					"if": ["member:beishuo", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
+					"area": "oldroad",
+					"at": [120.6, 4.2],
+					"turn": 100,
+					"stays": true,
+					"clip": "broken",
+					"mute": true
+				},
+				{
 					"if": ["flag:spar", "!flag:won_shu"],
 					"area": "ring",
 					"at": [0, -0.5],
@@ -830,7 +1143,8 @@
 				{
 					"text": "Go put your name down, I'm on the list already. I'm right at the top! Okay, third from the bottom."
 				}
-			]
+			],
+			"fights": "saoye"
 		},
 		"headman": {
 			"name": "里正",
@@ -1115,6 +1429,13 @@
 			"clip": "sword_idle",
 			"carries": "book",
 			"moves": [
+				{
+					"if": ["member:qingyan", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
+					"area": "oldroad",
+					"at": [122, 3.1],
+					"turn": 120,
+					"stays": true
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [12.4, 3.4], "turn": 60 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [7.4, -6], "turn": 20 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [12.2, 4.4], "turn": 180 },
@@ -1134,6 +1455,19 @@
 				}
 			],
 			"talk": [
+				{
+					"if": ["task:roadhome=5"],
+					"text": [
+						"~Your master was sitting on the edge of the well, and looked ten years older than this morning. You both drank some water. It was a while before either of you said anything.",
+						"~“I'd meant to show you my home at a better time,” he said. “I had a speech ready, about the pond.” He opened his hand, and you saw that he'd dug his nails into the palm until it bled.",
+						"~“Well. It's a day's walk, and it has walls, and I told the other four that they'd find the door open if the roads went bad. I believe the roads have gone bad.”"
+					],
+					"answers": [{ "text": "Then let's get some sleep.", "then": ["scene:night"] }]
+				},
+				{
+					"if": ["task:roadhome", "flag:willow_quiet"],
+					"text": "~Your master waved you off, toward the people in the street. Go and ask them about their flood."
+				},
 				{
 					"if": ["flag:calm"],
 					"text": [
@@ -1211,7 +1545,8 @@
 					]
 				},
 				{ "text": "Good morning. I'd shake your hand, but I'm at a good part." }
-			]
+			],
+			"fights": "tingyu"
 		},
 		"m_jiu": {
 			"name": "九姨",
@@ -1224,6 +1559,13 @@
 			"weapon": "Dagger",
 			"clip": "dagger_idle",
 			"moves": [
+				{
+					"if": ["member:wudeng", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
+					"area": "oldroad",
+					"at": [122, 3.1],
+					"turn": 120,
+					"stays": true
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [18.8, 2.6], "turn": -70 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [19.2, 10.2], "turn": -150 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [18.2, 5.4], "turn": 190 },
@@ -1231,6 +1573,19 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [9.4, -2.4], "turn": -90 }
 			],
 			"talk": [
+				{
+					"if": ["task:roadhome=5"],
+					"text": [
+						"~Your master was sitting on the edge of the well, and looked ten years older than this morning. You both drank some water. It was a while before either of you said anything.",
+						"~“Eleven houses, forty-four people,” she said. “I counted them when we came in, and I counted them just now. Everybody's still here.” She turned her cup upside down on the wall of the well.",
+						"~“We don't go home tomorrow. We'd be leading that thing right to my kids. Wenren's got a library a day from here. It's got walls, and he can't cook, but it's got walls.”"
+					],
+					"answers": [{ "text": "Then let's get some sleep.", "then": ["scene:night"] }]
+				},
+				{
+					"if": ["task:roadhome", "flag:willow_quiet"],
+					"text": "~Your master waved you off, toward the people in the street. Go and ask them about their flood."
+				},
 				{
 					"if": ["flag:calm"],
 					"text": [
@@ -1311,7 +1666,8 @@
 					"text": "Don't look at me, look at who's behind me. Nobody? Good. You looked, though. Most people don't."
 				}
 			],
-			"size": 0.92
+			"size": 0.92,
+			"fights": "cangfeng"
 		},
 		"m_huo": {
 			"name": "霍校尉",
@@ -1324,6 +1680,13 @@
 			"weapon": "Spear",
 			"clip": "spear_idle",
 			"moves": [
+				{
+					"if": ["member:beishuo", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
+					"area": "oldroad",
+					"at": [122, 3.1],
+					"turn": 120,
+					"stays": true
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [20, 0.4], "turn": -90 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [18.6, -1.2], "turn": -120 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [20, 3.4], "turn": 190 },
@@ -1331,6 +1694,19 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [7.6, 4.6], "turn": -140 }
 			],
 			"talk": [
+				{
+					"if": ["task:roadhome=5"],
+					"text": [
+						"~Your master was sitting on the edge of the well, and looked ten years older than this morning. You both drank some water. It was a while before either of you said anything.",
+						"~“I've stood in front of cavalry,” he said. “I'll take cavalry.” It was the first time you'd heard him say anything quietly. Shu sat next to him on the ground and didn't say anything at all.",
+						"~“Can't march north through that with two recruits. The bookworm's got a big house a day from here, and he owes me a drink. We'll hole up there.”"
+					],
+					"answers": [{ "text": "Then let's get some sleep.", "then": ["scene:night"] }]
+				},
+				{
+					"if": ["task:roadhome", "flag:willow_quiet"],
+					"text": "~Your master waved you off, toward the people in the street. Go and ask them about their flood."
+				},
 				{
 					"if": ["flag:calm"],
 					"text": [
@@ -1409,7 +1785,8 @@
 				},
 				{ "text": "Stand up straight! …Huh. You already are." }
 			],
-			"size": 1.08
+			"size": 1.08,
+			"fights": "pozhen"
 		},
 		"m_shen": {
 			"name": "沈宫主",
@@ -1422,6 +1799,13 @@
 			"weapon": "Dao",
 			"clip": "sabre_idle",
 			"moves": [
+				{
+					"if": ["member:hanting", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
+					"area": "oldroad",
+					"at": [122, 3.1],
+					"turn": 120,
+					"stays": true
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [8.6, 1.8], "turn": 90 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [-3.9, 6.2], "turn": 90 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [9.4, 5.8], "turn": 170 },
@@ -1429,6 +1813,19 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [-6.4, 6.2], "turn": 150 }
 			],
 			"talk": [
+				{
+					"if": ["task:roadhome=5"],
+					"text": [
+						"~Your master was sitting on the edge of the well, and looked ten years older than this morning. You both drank some water. It was a while before either of you said anything.",
+						"~“You saw my mouth move,” she said. You said you had. “Good. Don't forget it. If you ever hear me finish that sentence, you knock me down, and you don't stop to be polite.”",
+						"~She stood up. “It's four weeks to my island. It is one day to Wenren's library. I don't like it there. We're going there.”"
+					],
+					"answers": [{ "text": "Then let's get some sleep.", "then": ["scene:night"] }]
+				},
+				{
+					"if": ["task:roadhome", "flag:willow_quiet"],
+					"text": "~Your master waved you off, toward the people in the street. Go and ask them about their flood."
+				},
 				{
 					"if": ["flag:calm"],
 					"text": [
@@ -1511,7 +1908,8 @@
 					]
 				},
 				{ "text": "You're standing next to me. People don't, as a rule. …You may stay." }
-			]
+			],
+			"fights": "duanjiang"
 		},
 		"m_shi": {
 			"name": "石长老",
@@ -1525,6 +1923,13 @@
 			"clip": "fist_idle",
 			"carries": "bowl",
 			"moves": [
+				{
+					"if": ["member:zhenyue", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
+					"area": "oldroad",
+					"at": [122, 3.1],
+					"turn": 120,
+					"stays": true
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [14.4, 6.2], "turn": 170 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [8.6, -7.2], "turn": 0 },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [15.8, 6.4], "turn": 180 },
@@ -1544,6 +1949,19 @@
 				}
 			],
 			"talk": [
+				{
+					"if": ["task:roadhome=5"],
+					"text": [
+						"~Your master was sitting on the edge of the well, and looked ten years older than this morning. You both drank some water. It was a while before either of you said anything.",
+						"~He'd eaten nothing, which was how you knew that it was bad. “I was going to say it, too,” he told you. “Another minute. It didn't feel like being pushed, you know. It felt like putting something down.”",
+						"~He slapped both his knees and got up. “Well! Young Wenren's got a library a day from here, with good stout doors on it. He's got nobody who can cook. We'll be doing him a favor.”"
+					],
+					"answers": [{ "text": "Then let's get some sleep.", "then": ["scene:night"] }]
+				},
+				{
+					"if": ["task:roadhome", "flag:willow_quiet"],
+					"text": "~Your master waved you off, toward the people in the street. Go and ask them about their flood."
+				},
 				{
 					"if": ["flag:calm"],
 					"text": [
@@ -1630,7 +2048,8 @@
 					"text": "Did you eat? You should eat. You can't decide anything on an empty stomach."
 				}
 			],
-			"size": 1.1
+			"size": 1.1,
+			"fights": "hanyue"
 		},
 		"shu_voice": {
 			"name": "阿树？",
@@ -1642,6 +2061,326 @@
 			"here": ["flag:never"],
 			"look": 21,
 			"talk": [{ "text": "“Just say it along with us.”" }]
+		},
+		"potwoman": {
+			"name": "烧了锅的娘子",
+			"english": "Woman with the Pot",
+			"body": "Hero",
+			"area": "oldroad",
+			"at": [109.6, -5.6],
+			"turn": 20,
+			"look": 3,
+			"moves": [
+				{
+					"if": ["!flag:supper"],
+					"mute": true,
+					"clip": "broken",
+					"area": "oldroad",
+					"at": [109.6, -5.6],
+					"turn": 180
+				},
+				{
+					"if": ["!flag:willow_quiet"],
+					"away": true,
+					"area": "oldroad",
+					"at": [109.6, -5.6],
+					"turn": 180
+				}
+			],
+			"talk": [
+				{
+					"if": ["flag:morning"],
+					"text": "There's soup left, if you want it. Don't tell me how it tastes. I know how it tastes."
+				},
+				{
+					"if": ["task:roadhome=4"],
+					"text": "Look at that. Look at it! That was my mother's pot! I only turned around for a second!",
+					"answers": [
+						{
+							"text": "They said there was a flood.",
+							"then": ["lean:ask"],
+							"reply": "Over at the Landing. Those poor people."
+						},
+						{ "text": "It's a good pot. It'll clean up." }
+					]
+				},
+				{
+					"text": [
+						"Look at that. Look at it! That was my mother's pot! I only turned around for a second!",
+						"~She'd turned around for most of an hour. Nobody told her."
+					]
+				}
+			]
+		},
+		"beancurd": {
+			"name": "卖豆腐的",
+			"english": "Bean-Curd Man",
+			"body": "Hero",
+			"area": "oldroad",
+			"at": [119.6, -3.4],
+			"turn": 30,
+			"look": 15,
+			"moves": [
+				{
+					"if": ["!flag:supper"],
+					"mute": true,
+					"clip": "broken",
+					"area": "oldroad",
+					"at": [119.6, -4.6],
+					"turn": 180
+				},
+				{
+					"if": ["!flag:willow_quiet"],
+					"away": true,
+					"area": "oldroad",
+					"at": [119.6, -4.6],
+					"turn": 180
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:roadhome=4"],
+					"text": [
+						"I had the best feeling. Like when you're a kid and you're falling asleep, and the grown-ups are still talking in the next room.",
+						"~He looked up, feeling the lump on his head with one finger. “Did I hit somebody?”"
+					],
+					"answers": [
+						{
+							"text": "What about that flood?",
+							"then": ["heard:beancurd"],
+							"reply": [
+								"The flood? Oh, sure. Twenty years back. Terrible thing. Thousands of people.",
+								"~You asked him whether the water had come up as far as his house.",
+								"Here? No, no. We never had a drop. That was over at the Landing."
+							]
+						},
+						{ "text": "Rest a while." }
+					]
+				},
+				{
+					"if": ["flag:morning"],
+					"text": "We never had a drop here, you know. I keep thinking about that. So how come we all said it?"
+				},
+				{
+					"text": [
+						"I had the best feeling. Like when you're a kid and you're falling asleep, and the grown-ups are still talking in the next room.",
+						"~He looked up, feeling the lump on his head with one finger. “Did I hit somebody?”"
+					]
+				}
+			]
+		},
+		"boy": {
+			"name": "捏鱼刺的娃娃",
+			"english": "Boy with the Fish Bone",
+			"body": "Hero",
+			"area": "oldroad",
+			"at": [116.4, -5],
+			"turn": -20,
+			"look": 7,
+			"size": 0.66,
+			"moves": [
+				{
+					"if": ["!flag:supper"],
+					"mute": true,
+					"clip": "broken",
+					"area": "oldroad",
+					"at": [116.4, -5],
+					"turn": 180
+				},
+				{
+					"if": ["!flag:willow_quiet"],
+					"away": true,
+					"area": "oldroad",
+					"at": [116.4, -5],
+					"turn": 180
+				}
+			],
+			"talk": [
+				{
+					"if": ["!task:polite", "!done:polite"],
+					"text": [
+						"There was a man. He had leaves in his beard. Mama gave him soup, and he told us about a war. Nobody believed him.",
+						"Then two more men came, and they were nice, and they asked where he went. And after that we were all happy.",
+						"~You knew a man with leaves in his beard. He'd been wrapped up in a bolt of white cloth, up the creek."
+					],
+					"answers": [
+						{
+							"text": "Which way did he go?",
+							"then": ["lean:ask", "start:polite"],
+							"reply": "Up there, where the big rocks are. He ran. He left his soup. He took the jar, though."
+						},
+						{ "text": "You should eat your fish." }
+					]
+				},
+				{ "if": ["done:polite"], "text": "Did you find him? Did he like the soup?" },
+				{ "text": "Up there, where the big rocks are." }
+			]
+		},
+		"five": {
+			"name": "小五",
+			"english": "Five",
+			"body": "Hero",
+			"area": "oldroad",
+			"at": [129, -4.7],
+			"turn": 180,
+			"look": 11,
+			"size": 0.94,
+			"moves": [
+				{
+					"if": ["!flag:supper"],
+					"mute": true,
+					"clip": "broken",
+					"area": "oldroad",
+					"at": [129, -4.7],
+					"turn": 180
+				},
+				{
+					"if": ["flag:five_awake", "!done:soup"],
+					"area": "oldroad",
+					"at": [-57.6, 2.6],
+					"turn": 60,
+					"mute": true
+				},
+				{ "if": ["flag:five_awake"], "area": "oldroad", "at": [-57.6, 2.6], "turn": 60 },
+				{
+					"if": ["!flag:willow_quiet"],
+					"away": true,
+					"area": "oldroad",
+					"at": [129, -4.7],
+					"turn": 180
+				}
+			],
+			"talk": [
+				{
+					"if": ["done:soup"],
+					"text": [
+						"He counts the planks now. Every night. He says there's forty-two.",
+						"~He leaned in close. “There's forty-one. Don't tell him.”"
+					]
+				},
+				{
+					"text": [
+						"~Three men were sitting at the table by the third house, with three bowls in front of them. The soup had been cold for two days, and there was a skin on it. The smallest one had a red scarf on. His chin was down on his chest, and he was snoring.",
+						"~You said, “Five.” You said it again. You said it four times, and the fifth time you hollered it, and he came up as if he'd been scalded.",
+						"I'm awake! I'm awake, Pang! I wasn't asleep!",
+						"~He stood there and rubbed his head. He looked at you. He looked at the bowl, and picked it up, and took a swallow. “It's cold,” he said, terribly hurt. “She just gave it to me.”"
+					],
+					"answers": [
+						{
+							"text": "You've been sitting there for two days.",
+							"then": ["flag:five_awake", "heard:five"],
+							"reply": [
+								"~He tried to work it out on his fingers. You could see the color going out of his face.",
+								"Two days. Did he eat? My brother? He doesn't eat if I'm not there. He forgets."
+							]
+						},
+						{
+							"text": "Your brother's at the bridge. He tore it up.",
+							"then": ["flag:five_awake", "heard:five"],
+							"reply": [
+								"Pang did? He's scared of the dark, you know. He always was.",
+								"~He was laughing. Then something went wrong with the laugh, and he turned around and wiped his face on the scarf."
+							]
+						}
+					]
+				}
+			]
+		},
+		"soup_0": {
+			"name": "讨汤的人",
+			"english": "Robber at the Table",
+			"body": "Hero",
+			"area": "oldroad",
+			"at": [126.8, -6.4],
+			"turn": 90,
+			"look": 17,
+			"clip": "broken",
+			"moves": [
+				{
+					"if": ["!flag:supper"],
+					"mute": true,
+					"clip": "broken",
+					"area": "oldroad",
+					"at": [126.8, -6.4],
+					"turn": 90
+				},
+				{
+					"if": ["flag:five_awake"],
+					"area": "oldroad",
+					"at": [126.8, -6.4],
+					"turn": 90,
+					"away": true
+				},
+				{
+					"if": ["!flag:willow_quiet"],
+					"away": true,
+					"area": "oldroad",
+					"at": [126.8, -6.4],
+					"turn": 90
+				}
+			],
+			"talk": [{ "text": "Huh? Is it supper?" }]
+		},
+		"soup_1": {
+			"name": "讨汤的人",
+			"english": "Robber at the Table",
+			"body": "Hero",
+			"area": "oldroad",
+			"at": [131.2, -6.4],
+			"turn": -90,
+			"look": 14,
+			"clip": "broken",
+			"moves": [
+				{
+					"if": ["!flag:supper"],
+					"mute": true,
+					"clip": "broken",
+					"area": "oldroad",
+					"at": [131.2, -6.4],
+					"turn": -90
+				},
+				{
+					"if": ["flag:five_awake"],
+					"area": "oldroad",
+					"at": [131.2, -6.4],
+					"turn": -90,
+					"away": true
+				},
+				{
+					"if": ["!flag:willow_quiet"],
+					"away": true,
+					"area": "oldroad",
+					"at": [131.2, -6.4],
+					"turn": -90
+				}
+			],
+			"talk": [{ "text": "Huh? Is it supper?" }]
+		},
+		"pang": {
+			"name": "庞四",
+			"english": "Pang",
+			"body": "Giant",
+			"area": "oldroad",
+			"at": [-59.4, 1.2],
+			"turn": 60,
+			"here": ["flag:bridge_paved"],
+			"size": 1.15,
+			"talk": [
+				{
+					"if": ["task:soup=1"],
+					"text": [
+						"~Pang saw the red scarf coming. He didn't say anything. He walked right up and smacked his brother on the back of the head, good and hard, and then he put both arms around him and didn't let go. It was a while before he remembered that you were there.",
+						"I haven't got a lot. Some of this I stole, and some of it's mine, and I couldn't tell you which any more. You pick something. And there's no toll. Not for anybody. I'm through with it."
+					]
+				},
+				{
+					"if": ["done:soup"],
+					"text": "Go on over! Watch the third one, I busted it getting it up!"
+				},
+				{
+					"text": "The little one's my brother. He's got a red scarf on. If you see him in there, his name's Five. You have to say it a bunch of times. He never would wake up."
+				}
+			]
 		}
 	},
 	"tasks": {
@@ -1845,6 +2584,84 @@
 				}
 			],
 			"gives": ["silver:50"]
+		},
+		"roadhome": {
+			"name": "归路",
+			"english": "The Road Home",
+			"about": "You follow your new master down the Old Road. By evening there's supposed to be soup at a place called Willow Bend.",
+			"story": true,
+			"area": "oldroad",
+			"steps": [
+				{
+					"text": "Follow the road east with your master",
+					"goal": "flag:pang_spoke",
+					"at": [-60, 4]
+				},
+				{
+					"text": "Beat Pang and his men. There's no other way across",
+					"goal": "flag:bridge_paved",
+					"at": [-59, 4]
+				},
+				{
+					"text": "Cross the bridge and go on to Willow Bend",
+					"goal": "flag:supper",
+					"at": [106, -2]
+				},
+				{
+					"text": "One of them always says it first. Drop that one",
+					"goal": "flag:willow_quiet"
+				},
+				{ "text": "Ask the people of Willow Bend about the flood", "goal": "talk:beancurd" },
+				{
+					"text": "Go back to your master, at the well",
+					"goal": "flag:morning",
+					"at": [122, 3.1]
+				},
+				{
+					"text": "Go on by the east end of Willow Bend",
+					"goal": "flag:went_on",
+					"at": [148, -2]
+				}
+			],
+			"gives": ["xp:120", "silver:40", "scene:road_end"]
+		},
+		"soup": {
+			"name": "三个讨汤的人",
+			"english": "Three for Soup",
+			"about": "Three of Pang's men went to Willow Bend for soup and never got up from the table. The smallest is his brother.",
+			"area": "oldroad",
+			"steps": [
+				{
+					"text": "Find the one with the red scarf, by the third house in Willow Bend",
+					"goal": "talk:five",
+					"at": [129, -4]
+				},
+				{ "text": "Go back to Pang at the bridge", "goal": "talk:pang", "at": [-59.4, 1.2] }
+			],
+			"gives": ["xp:60", "choose:gear"]
+		},
+		"missing_line": {
+			"name": "凿掉的一行字",
+			"english": "The Missing Line",
+			"about": "Somebody has chiseled a line off every milestone on the Old Road.",
+			"area": "oldroad",
+			"steps": [{ "text": "Read the five milestones along the road", "goal": "have:stone_note:5" }],
+			"gives": ["xp:50", "page:own:1"]
+		},
+		"polite": {
+			"name": "客气的人",
+			"english": "The Polite Ones",
+			"about": "Two very polite men are asking for the one with leaves in his beard.",
+			"area": "oldroad",
+			"steps": [
+				{
+					"text": "Look behind the big rocks, north of the road",
+					"goal": "flag:camp",
+					"at": [70, -40]
+				},
+				{ "text": "Beat both Night Walkers", "goal": "flag:camp_won", "at": [70, -40] }
+			],
+			"gives": ["xp:80", "gear:shoes"]
 		}
 	},
 	"things": {
@@ -1868,6 +2685,11 @@
 			"name": "名牌",
 			"english": "Name Tag",
 			"about": "Pear wood, with your name cut into it. The edges are still sharp."
+		},
+		"stone_note": {
+			"name": "碑上抄来的字",
+			"english": "Copied from a Milestone",
+			"about": "A line that somebody has chiseled off, or what is left of it. In your mother's blue book."
 		}
 	},
 	"bounties": {
@@ -2437,7 +3259,7 @@
 			]
 		},
 		"leave": {
-			"then": ["go:village"],
+			"then": ["go:oldroad"],
 			"lines": [
 				{
 					"who": "",
@@ -2459,9 +3281,207 @@
 					"who": "",
 					"text": "You'd gone maybe a dozen steps farther when you thought of what Shu had said about the well, and something turned over in your stomach, and you stood still in the middle of the road. Was it always in front?"
 				},
+				{ "who": "", "text": "End of the prologue. Chapter 1: the Old Road." }
+			]
+		},
+		"bridge": {
+			"lines": [
 				{
 					"who": "",
-					"text": "End of the prologue. The first chapter in your sect is still being written. Until then the road, the dungeons and your master's trial are open to you."
+					"text": "The road ran down to a river, and the river was wide and quick, and there wasn't any bridge. There had been one. The posts were still standing in the water. But somebody had pulled up every last plank, and stacked them on the bank, and stacked them neatly.",
+					"at": [-46, 4]
+				},
+				{
+					"who": "",
+					"text": "A dozen men were standing around the stack with axes and spears. They had a couple of ragged red flags, so that you'd know what they were. The funny thing was that none of them was looking at you. They were all looking at the other side.",
+					"at": [-56, 4]
+				},
+				{
+					"who": "",
+					"text": "“Bridge is out!” yelled the biggest one. His name was Pang. “Go home!”",
+					"at": [-56, 4],
+					"answers": [
+						{
+							"text": "Did you do that? How much do you want?",
+							"reply": "“Want?” said Pang. He looked up at his own flags as if he'd forgotten what they were for. “Day before yesterday I'd have told you. You couldn't pay me now.”"
+						},
+						{
+							"text": "What's over there that you're scared of?",
+							"then": ["lean:ask"],
+							"reply": "It got very quiet around the stack of planks. “Who's scared?” said Pang, but he'd stopped yelling."
+						}
+					]
+				},
+				{
+					"who": "",
+					"text": "“Three of my boys went over to Willow Bend, night before last, to see if they could get some soup. They got it. They sat down to it. They're still sitting.”",
+					"at": [-56, 4]
+				},
+				{
+					"who": "",
+					"text": "“I went and called them,” he said. “Through the door. They smiled at me. All three of them opened their mouths, and it was one voice that came out. I crawled back here on my hands and knees, and I don't care who knows it. I pulled up those planks myself. Nothing's going to walk over here from there.”",
+					"at": [-56, 4]
+				},
+				{ "who": "", "text": "“We have to get across,” said your master." },
+				{
+					"who": "",
+					"text": "“And then you'll sit down too! And then some night you'll all get up again, and you'll come this way!” He'd got his axe up in front of him, and his eyes were wet. “I'm sorry. I am. But I'll kill anybody who touches a plank.”",
+					"at": [-56, 4]
+				}
+			],
+			"then": ["flag:pang_spoke"]
+		},
+		"bridge_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Pang sat on the ground with his axe lying where he'd dropped it, and for a while all he did was breathe. “Okay,” he said. “Maybe you can. You hit a lot harder than they do.” He wiped his nose. “Put it back, boys.”",
+					"at": [-56, 4]
+				},
+				{
+					"who": "",
+					"text": "They laid the planks. Nobody said a word the whole time. When the last one was down, Pang took hold of your sleeve.",
+					"at": [-44, 4]
+				},
+				{
+					"who": "",
+					"text": "“The little one's my brother,” he said. “He's got a red scarf on. If you see him in there, his name's Five. You have to say it a bunch of times. He never would wake up.”",
+					"at": [-56, 4]
+				}
+			],
+			"then": ["flag:pang_spoke", "flag:bridge_paved", "start:soup"]
+		},
+		"supper": {
+			"lines": [
+				{
+					"who": "",
+					"text": "There was one street. The doors were all standing open, and by every door there was a table, and on every table supper was laid out: bowls, greens, a dish of salt fish. The people were there, too. They sat with their hands in their laps. Nobody was eating.",
+					"at": [119, -5]
+				},
+				{
+					"who": "",
+					"text": "In the first house the pot had boiled dry, and it was ticking on the stove the way hot iron does, and the woman of the house sat with her back to it, three feet away, and let it burn.",
+					"at": [109.6, -5.6]
+				},
+				{
+					"who": "",
+					"text": "“Stay behind me,” said your master, very quietly. You said hello. You felt stupid saying it, but you'd been raised to say hello when you walked past somebody's door."
+				},
+				{
+					"who": "",
+					"text": "Every head in Willow Bend turned around. “It was a flood,” they said.",
+					"at": [119, -5]
+				},
+				{
+					"who": "",
+					"text": "All of them said it, in all eleven houses, the babies' mothers and the old men and a boy of about five with a fish bone in his fingers. It was one voice, and it was perfectly friendly. You waited for the rest of it. There wasn't any rest. They breathed in, and they said it again. “It was a flood.”",
+					"at": [116.4, -5]
+				},
+				{
+					"who": "",
+					"text": "You looked up at your master, and you saw something that frightened you a good deal more than the people did. Your master's jaw was clenched tight, and there was sweat running down from the temple, and the lips were moving. They were just barely moving. They were trying to make the first word."
+				},
+				{
+					"who": "",
+					"text": "“I can hold it off,” your master said, through shut teeth. “Any of the five of us can, for an hour or so. It's like holding a door.” The eyes came around to you. “You're not even pushing, are you?”"
+				},
+				{
+					"who": "",
+					"text": "You weren't. It was only a sentence. It went by you like a cart on the road."
+				},
+				{
+					"who": "",
+					"text": "“Then you'll have to be the one who listens. Somebody starts it. Find out who.” They were getting up from their tables now.",
+					"at": [119, -3]
+				}
+			],
+			"then": ["flag:supper"]
+		},
+		"supper_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "It was the bean-curd man. He was a big, soft fellow with a carrying pole across his shoulders, and he said it was just a hair before anybody else did. When he went down, the sentence went with him. Somebody said “It was a—” and stopped, and looked around for the end of it.",
+					"at": [119.6, -3.4]
+				},
+				{
+					"who": "",
+					"text": "Then a chair scraped, and a baby started to yell, and the woman in the first house screamed, “My pot!”",
+					"at": [109.6, -5.6]
+				}
+			]
+		},
+		"night": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You slept in the barn. In the morning they gave you soup. It was very good, and it did taste a little burnt.",
+					"at": [150, -21]
+				}
+			],
+			"then": ["flag:morning"]
+		},
+		"road_end": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The Old Road ends here. The way on to the library of Green Eaves is still being written. Whatever you've left undone at Willow Bend, at the bridge or by the milestones will wait for you."
+				}
+			]
+		},
+		"camp": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The ashes were cold. There was a jar beside them with some soup left in the bottom, and you knew that soup. He'd left in a hurry. The lid was lying in the dirt.",
+					"at": [70, -42]
+				},
+				{
+					"who": "",
+					"text": "You could read the rest in the mud. One set of tracks went every which way, deep and shallow and deep, the way a man runs when he's worn out. The other two went along behind him. They were side by side. They hadn't hurried at all, and every step was as long as the one before it.",
+					"at": [70, -42]
+				},
+				{
+					"who": "",
+					"text": "You were squatting there looking at them when somebody behind you cleared his throat. “Pardon us,” he said. “We do hate to bother you,” said the other one. They were both in gray, and both of them bowed.",
+					"at": [70, -38]
+				},
+				{
+					"who": "",
+					"text": "“What you've just been looking at,” said the first. He had a very nice voice. “I wonder if we could ask you to forget it.”",
+					"at": [70, -38],
+					"answers": [
+						{
+							"text": "What did you do to him?",
+							"then": ["lean:ask"],
+							"reply": "“Nothing yet,” he said, and sighed, and you'd have sworn he was ashamed of himself. “He's faster than we are.”"
+						},
+						{
+							"text": "I've got a good memory.",
+							"then": ["lean:decide"],
+							"reply": "“Yes,” he said. “That's what we were told.”"
+						}
+					]
+				}
+			],
+			"then": ["flag:camp"]
+		},
+		"camp_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "When they fell, a slip of paper slid out of each gray sleeve. It was the same slip. The handwriting was the same, too, small and even, like a page in a copybook. It said: Creekside. No such person.",
+					"at": [70, -42]
+				},
+				{
+					"who": "",
+					"text": "You looked up. Behind the ashes there was a big bamboo, and somebody had scratched a word into it with the point of a knife. He'd been in a hurry, and he wasn't much of a speller, and the sap was still wet. THANKS.",
+					"at": [74.6, -43.6]
+				},
+				{
+					"who": "",
+					"text": "Under the jar there was a good pair of shoes.",
+					"at": [70, -42]
 				}
 			]
 		}

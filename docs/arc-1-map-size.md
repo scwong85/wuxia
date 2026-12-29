@@ -139,7 +139,7 @@ What the play test asked for:
 
 320 × 110 m from Creekside to the teahouse, about 100 enemies, 3 of them strong groups, 10 random spots out of 13, five milestones, and Willow Bend with its 11 houses. The river cuts the land in two. It is 14 m wide and too swift to leap on, the robbers have pulled up the planks of the only bridge, and it stays shut until they are beaten. The bot needs 131 seconds along the road, fighting only who comes and the robbers at the bridge, and 522 to 601 seconds (about 9 to 10 minutes) for everything, at level 8. Times 2.5, that is a first visit of about 22 to 25 minutes.
 
-The [script](script/arc1-old-road.en.md) is written and not in the game yet, so Willow Bend is still empty.
+Since version 0.32.0 the [script](script/arc1-old-road.en.md) is in the game, with the supper at Willow Bend. The minutes above were measured without it.
 
 ## 7. Sources
 
