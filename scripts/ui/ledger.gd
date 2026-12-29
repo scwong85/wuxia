@@ -10,6 +10,7 @@ var arts: ArtsPage
 var bag: BagPage
 var school: SchoolPage
 var game: Journey
+var world: bool = false  ## in a zone, the map of the world is open instead of that of the zone
 var _map: bool = false  ## the page of the world is open
 var _looks: LookPage  ## the page where the hero's look is changed
 var _spends: bool = false  ## the page of the points is open
@@ -35,6 +36,7 @@ func open(which: String = tab) -> void:
 	_looks = null
 	_spends = which == "points"
 	_map = which == "map"
+	world = false
 	tab = "self" if _spends else "way" if _map else which
 	arts.leave()
 	if game.record != null:
@@ -295,6 +297,14 @@ func _way(hero: HeroRecord) -> void:
 		return
 	if hero.count == 0:
 		words(rows, "The village is peaceful. Your enemies wait on the road: press the dark 1 to set out.", 21, 1.0, PaperTheme.SEAL)
+	for id: String in StyleData.world()["areas"]:
+		if World.is_zone(id) and game.area() != id:
+			var there: VBoxContainer = slip(rows, 0.7)
+			words(there, World.area(id)["name"], 26)
+			words(there, "A trial of size: a wide dry riverbed with many enemies and no story yet. Every new start of the game lays it out differently.", 18)
+			button(there, "Go there", func() -> void:
+				close()
+				game.walk_to(id, "tea"), not game.in_fight())
 	for id: String in StyleData.dungeons():
 		var about: Dictionary = StyleData.dungeons()[id]
 		if about.has("school"):

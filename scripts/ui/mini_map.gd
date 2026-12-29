@@ -14,6 +14,8 @@ var _stage: Stage
 var _ground: Ground
 var _marks: Control
 var _of: Terrain  ## what the ground was drawn from
+var _was_window: bool = false
+var _picture: Texture2D  ## of a zone, see ZonePaint
 
 
 func _init(stage: Stage) -> void:
@@ -47,12 +49,32 @@ func _process(_delta: float) -> void:
 		_of = Fighter.land
 		_ground.land = _of
 		_ground.queue_redraw()
+		_picture = ImageTexture.create_from_image(_of.picture) if _of != null and _of.picture != null else null
 	_ground.position = size * 0.5 - Fighter.flat(_stage.hero.position) * PER_METRE
 	_marks.queue_redraw()
+	if _picture != null or _was_window:
+		queue_redraw()
 
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(PaperTheme.PAPER, 0.88))
+	_was_window = _picture != null
+	if _picture != null:
+		_draw_window()
+
+
+## The part of a zone around the hero, and over it what this hero has not seen yet.
+func _draw_window() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(PaperTheme.INK, 0.16))  # beyond the edge nobody can go
+	var part: Rect2 = Rect2(Fighter.flat(_stage.hero.position) + _of.half - size * 0.5 / PER_METRE, size / PER_METRE)  # in metres from the corner
+	var there: Rect2 = part.intersection(Rect2(Vector2.ZERO, _of.half * 2.0))
+	if not there.has_area():
+		return
+	var on_map: Rect2 = Rect2((there.position - part.position) * PER_METRE, there.size * PER_METRE)
+	for sheet: Texture2D in [_picture, _stage.map_veil()] as Array[Texture2D]:
+		if sheet != null:
+			var dots: Vector2 = sheet.get_size() / (_of.half * 2.0)
+			draw_texture_rect_region(sheet, on_map, Rect2(there.position * dots, there.size * dots))
 
 
 ## Where a spot of the world lies on the map, and whether it is in sight there.
@@ -97,13 +119,16 @@ class Ground:
 	func _draw() -> void:
 		if land == null:
 			return
+		if land.picture != null:  # hundreds of rocks: painted once, see ZonePaint and _draw_window
+			return
 		if land.abyss:
 			draw_rect(Rect2(Vector2(-900, -900), Vector2(1800, 1800)), Color(PaperTheme.INK, 0.30))
 			for one: Dictionary in land.floors:
 				_shape(one, PaperTheme.PAPER)
 		elif land.half.x < 900.0:  # beyond this nobody can go
-			var free: Rect2 = Rect2(-land.half * PER_METRE, land.half * 2.0 * PER_METRE)
-			draw_rect(free.grow(450.0), Color(PaperTheme.INK, 0.16), false, 900.0)
+			var edge: Vector2 = land.half * PER_METRE
+			for strip: Rect2 in [Rect2(-edge.x - SIDE, -edge.y - SIDE, edge.x * 2.0 + SIDE * 2.0, SIDE), Rect2(-edge.x - SIDE, edge.y, edge.x * 2.0 + SIDE * 2.0, SIDE), Rect2(-edge.x - SIDE, -edge.y, SIDE, edge.y * 2.0), Rect2(edge.x, -edge.y, SIDE, edge.y * 2.0)] as Array[Rect2]:
+				draw_rect(strip, Color(PaperTheme.INK, 0.16))
 		for one: Dictionary in land.waters:
 			_shape(one, Color(0.45, 0.62, 0.68, 0.75))
 		for one: Dictionary in land.solids:

@@ -11,6 +11,11 @@ const WOOD: Color = Color("8a6c52")
 const RED: Color = Color("9d5a44")
 const PLANK: Color = Color("b59a74")
 const STONE: Color = Color("aaaea6")
+const STONE_TOP: Color = Color("c4c3b2")
+const REED: Color = Color("c9ad6e")
+const REED_GREEN: Color = Color("93a05f")
+const REED_EAR: Color = Color("8a6348")
+const DRIFT: Color = Color("a8967c")
 const MOSS: Color = Color("8d9871")
 
 var _tool: SurfaceTool = SurfaceTool.new()
@@ -213,6 +218,65 @@ func crag(half: Vector2, top: float, down: float, round_one: bool, paint: Color 
 			_face([rings[level + 1][i], rings[level + 1][j], rings[level][j], rings[level][i]], paint.darkened(_rng.randf() * 0.12 + minf(level * 0.05, 0.3)), 1.0)
 	if cap.a > 0.0:
 		_face(rings[0], cap, 1.0)
+
+
+## A boulder: broad at its foot, uneven all round, and flat enough on top to stand on.
+func boulder(half: float, top: float, paint: Color = STONE, cap: Color = STONE_TOP) -> void:
+	var steps: int = 9 if half < 1.4 else 12
+	var lumps: PackedFloat32Array = []
+	var start: float = _rng.randf() * TAU
+	for i: int in steps:
+		lumps.append(1.0 + 0.09 * sin(start + TAU * 2.0 * i / steps) + _rng.randf_range(-0.07, 0.07))
+	var levels: Array[Vector2] = [Vector2(-0.3, 1.10), Vector2(top * 0.42, 1.03), Vector2(top * 0.80, 0.90), Vector2(top, 0.66)]  # height and width
+	var rings: Array[PackedVector3Array] = []
+	for level: int in levels.size():
+		var ring: PackedVector3Array = []
+		for i: int in steps:
+			var out: Vector2 = Vector2.RIGHT.rotated(TAU * (i + 0.5 * (level % 2)) / steps) * half * lumps[i] * levels[level].y
+			ring.append(Vector3(out.x, levels[level].x + (_rng.randf_range(-0.1, 0.1) * top if level in [1, 2] else 0.0), out.y))
+		rings.append(ring)
+	for level: int in rings.size() - 1:
+		for i: int in steps:
+			var j: int = (i + 1) % steps
+			_face([rings[level][i], rings[level][j], rings[level + 1][j], rings[level + 1][i]], paint.lerp(cap, level * 0.28).darkened(_rng.randf() * 0.10 + 0.14 * (2 - level) * 0.5), 1.0)
+	_face(rings[-1], cap, 1.0)
+
+
+## Reeds in a bunch, dry by now.
+func reeds() -> void:
+	for i: int in 9:
+		var at: Vector2 = Vector2.RIGHT.rotated(TAU * i / 9.0 * 2.4) * (0.06 + 0.035 * i)
+		var tall: float = _rng.randf_range(1.15, 1.95)
+		var lean: Vector2 = at * _rng.randf_range(0.5, 1.6)
+		var wide: float = 0.028
+		var ink: Color = REED.lerp(REED_GREEN, _rng.randf() * 0.55)
+		for turn: int in 2:
+			var side: Vector3 = (Vector3(1, 0, 0) if turn == 0 else Vector3(0, 0, 1)) * wide
+			var foot: Vector3 = Vector3(at.x, 0, at.y)
+			var tip: Vector3 = Vector3(at.x + lean.x, tall, at.y + lean.y)
+			_face([foot - side, foot + side, tip + side * 0.5, tip - side * 0.5], ink, 0.3)
+			_face([tip - side * 0.5, tip + side * 0.5, foot + side, foot - side], ink, 0.3)
+		if i % 2 == 0:
+			var ear: Vector3 = Vector3(at.x + lean.x, tall, at.y + lean.y)
+			box(ear + Vector3(-0.045, -0.02, -0.045), ear + Vector3(0.045, 0.26, 0.045), REED_EAR, 0.5)
+
+
+## A trunk that the river has left.
+func driftwood() -> void:
+	var last: PackedVector3Array = []
+	for i: int in 6:
+		var share: float = i / 5.0
+		var middle: Vector3 = Vector3(lerpf(-1.3, 1.4, share), 0.16 + 0.10 * sin(share * 5.0), 0.16 * sin(share * 3.6))
+		var r: float = lerpf(0.21, 0.07, share)
+		var ring: PackedVector3Array = []
+		for j: int in 6:
+			ring.append(middle + Vector3(0, cos(TAU * j / 6.0), sin(TAU * j / 6.0)) * r)
+		for j: int in (6 if i > 0 else 0):
+			_face([last[j], last[(j + 1) % 6], ring[(j + 1) % 6], ring[j]], DRIFT.darkened(_rng.randf() * 0.16), 0.8)
+		last = ring
+	box(Vector3(-1.32, 0.02, -0.17), Vector3(-1.26, 0.34, 0.17), DRIFT.darkened(0.25))
+	for one: Array in [[-0.3, 0.25, 0.5, 0.45], [0.5, 0.2, -0.45, 0.4]]:
+		box(Vector3(one[0], one[1], minf(0.0, one[2])), Vector3(one[0] + 0.07, one[1] + 0.07, maxf(0.0, one[2])), DRIFT, 0.8)
 
 
 func tower(half: Vector2, top: float) -> void:

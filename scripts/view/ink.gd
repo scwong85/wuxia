@@ -27,6 +27,12 @@ static func show_scenery_outlines(on: bool) -> void:
 	material("scenery").next_pass = material("outline_scenery") if on else null
 
 
+## What a zone has painted on its ground, or null for bare paper.
+static func lay_ground(laid: Texture2D, half: Vector2) -> void:
+	material("ground").set_shader_parameter("laid", laid)
+	material("ground").set_shader_parameter("laid_half", half if laid != null else Vector2.ZERO)
+
+
 ## Scenery in front of this spot opens up.
 static func look_at(hero: Vector3) -> void:
 	for kind: String in ["scenery", "outline_scenery"]:

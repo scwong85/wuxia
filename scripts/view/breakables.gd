@@ -17,9 +17,9 @@ var debris: Debris
 var broken: int = 0
 var cost: int = 0  ## microseconds of work, for scripts/breaking.gd
 var _falling: Array[Array] = []  ## [thing, way, heavy, from] that are struck through and wait for their frame
-var _things: Array[Dictionary] = []  ## {kind, at, reach, left, place in its batch, form}
+var _things: Array[Dictionary] = []  ## {kind, at, reach, left, batch, place in it, form}
 var _cells: Dictionary[Vector2i, PackedInt32Array] = {}
-var _batches: Dictionary[String, MultiMesh] = {}
+var _meshes: Dictionary[String, Mesh] = {}
 var _stumps: Dictionary[String, MultiMesh] = {}
 var _pools: Dictionary[String, Array] = {}
 var _leaves: Dictionary[String, Debris.Pool] = {}
@@ -35,26 +35,17 @@ static func about(kind: String) -> Dictionary:
 	return StyleData.breakables().get(kind, {})
 
 
-## Takes over a batch of whole things.
-func add(kind: String, batch: MultiMesh, spots: Array) -> void:
+## Takes over a batch of whole things. A large place has several of one kind, and `most` says how many things there are in all.
+func add(kind: String, batch: MultiMesh, spots: Array, most: int = 0) -> void:
 	var data: Dictionary = about(kind)
-	_batches[kind] = batch
-	var pieces: Array = _pieces(kind, batch.mesh)
-	var few: bool = Settings.low_detail()
-	_pools[kind] = []
-	if data["how"] == "cut":
-		_stumps[kind] = _stand(pieces[0], spots.size())
-		_pools[kind].append(debris.pool(pieces[1], TOPS / 2 if few else TOPS))
-		if float(data.get("leaves", 0)) > 0.0:
-			_leaves[kind] = debris.pool(_leaf(Color(str(data["leaf"]))), 60 if few else 140)
-	else:
-		for one: Array in pieces:
-			_pools[kind].append(debris.pool(one[0], SETS / 2 if few else SETS))
+	if not _meshes.has(kind):
+		_meshes[kind] = batch.mesh
+		_prepare(kind, data, maxi(most, spots.size()))
 	for i: int in spots.size():
 		var form: Transform3D = spots[i]
 		var reach: float = float(data["reach"])
 		var index: int = _things.size()
-		_things.append({"kind": kind, "at": form.origin, "reach": reach, "left": int(data.get("hits", 1)), "place": i, "form": form})
+		_things.append({"kind": kind, "at": form.origin, "reach": reach, "left": int(data.get("hits", 1)), "batch": batch, "place": i, "form": form})
 		var from: Vector2i = _cell(form.origin - Vector3(reach, 0, reach))
 		var to: Vector2i = _cell(form.origin + Vector3(reach, 0, reach))
 		for x: int in range(from.x, to.x + 1):
@@ -62,6 +53,20 @@ func add(kind: String, batch: MultiMesh, spots: Array) -> void:
 				var here: PackedInt32Array = _cells.get(Vector2i(x, z), PackedInt32Array())
 				here.append(index)
 				_cells[Vector2i(x, z)] = here
+
+
+func _prepare(kind: String, data: Dictionary, most: int) -> void:
+	var pieces: Array = _pieces(kind, _meshes[kind])
+	var few: bool = Settings.low_detail()
+	_pools[kind] = []
+	if data["how"] == "cut":
+		_stumps[kind] = _stand(pieces[0], most)
+		_pools[kind].append(debris.pool(pieces[1], TOPS / 2 if few else TOPS))
+		if float(data.get("leaves", 0)) > 0.0:
+			_leaves[kind] = debris.pool(_leaf(Color(str(data["leaf"]))), 60 if few else 140)
+	else:
+		for one: Array in pieces:
+			_pools[kind].append(debris.pool(one[0], SETS / 2 if few else SETS))
 
 
 func whole() -> int:
@@ -135,7 +140,7 @@ func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
 	var data: Dictionary = about(kind)
 	var form: Transform3D = one["form"]
 	var size: float = form.basis.x.length()
-	_batches[kind].set_instance_transform(one["place"], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), form.origin - Vector3(0, 20, 0)))
+	(one["batch"] as MultiMesh).set_instance_transform(one["place"], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), form.origin - Vector3(0, 20, 0)))
 	if data["how"] == "cut":
 		var stumps: MultiMesh = _stumps[kind]
 		stumps.set_instance_transform(stumps.visible_instance_count, form)
@@ -146,7 +151,7 @@ func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
 		top.turn_at_first = form.basis.orthonormalized()
 		top.turn = top.turn_at_first
 		top.size = size
-		top.long = (_batches[kind].mesh.get_aabb().size.y - float(data["at"])) * size
+		top.long = (_meshes[kind].get_aabb().size.y - float(data["at"])) * size
 		top.axis = Vector3.UP.cross(way).normalized()
 		top.spin = 0.5 if heavy else 0.25
 		top.speed = way * (1.6 if heavy else 0.8)
@@ -163,7 +168,7 @@ func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
 			leaf.life = _rng.randf_range(4.0, 6.0)
 			_leaves[kind].add(leaf)
 		return
-	var pieces: Array = _pieces(kind, _batches[kind].mesh)
+	var pieces: Array = _pieces(kind, _meshes[kind])
 	for i: int in pieces.size():
 		var middle: Vector3 = form * (pieces[i][1] as Vector3)
 		var out: Vector3 = middle - form.origin

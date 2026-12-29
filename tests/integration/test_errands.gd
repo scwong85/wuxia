@@ -185,7 +185,9 @@ func test_who_is_led_can_be_hurt_and_fetched_again() -> void:
 	for i: int in 60 * 25:
 		if game.followers.is_empty():
 			break
-		one.position = band.foes[0].position + Vector3(1.4, 0, 0) if one.alive() else one.position
+		if one.alive():  # always in the way of the blow that is meant for the hero
+			game.hero.position = band.foes[0].position + Vector3(1.8, 0, 0)
+			one.position = band.foes[0].position + Vector3(1.2, 0, 0)
 		game._process(STEP)
 	assert_eq(game.followers.size(), 0, "a blow of the enemy reached them")
 	assert_true(story.tasks.has("scholar"))

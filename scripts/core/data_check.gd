@@ -266,6 +266,49 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well"]
 
 
+static func read_zones() -> Dictionary:
+	return StyleData.read("res://data/zones.json")
+
+
+## The parts of a zone, see Zone. What it makes of them is looked at in tests/unit/test_zone.gd.
+static func zones(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
+	var pieces: Dictionary = _object(data.get("pieces"))
+	for id: String in _object(data.get("traits")):
+		_texts("traits." + id, _object(data["traits"][id]), ["name", "english", "seal"], say)
+	for id: String in pieces:
+		var one: Dictionary = _object(pieces[id])
+		_texts("pieces." + id, one, ["name", "english"], say)
+		_numbers("pieces.%s." % id, one, ["reach"], say)
+		found.append_array(place("%s: pieces.%s" % [file, id], one))
+		_roaming("pieces.%s.bands" % id, one.get("bands", []), true, say)
+		if one.has("act") and (not ACTS.has(_object(one["act"]).get("kind")) or not _is_spot(_object(one["act"]).get("at"))):
+			say.call("pieces.%s.act" % id, "needs a place and one of %s" % ", ".join(ACTS))
+	for id: String in _object(data.get("zones")):
+		var one: Dictionary = _object(data["zones"][id])
+		for field: String in ["half", "start"]:
+			if not _is_spot(one.get(field)):
+				say.call("zones.%s.%s" % [id, field], "must be two numbers")
+		for kind: Variant in one.get("pool", []) + one.get("fixed", []).map(func(there: Variant) -> Variant: return _object(there).get("piece")):
+			if not pieces.has(kind):
+				say.call("zones.%s" % id, "does not know the piece %s" % kind)
+		if int(one.get("filled", 0)) > mini(one.get("pool", []).size(), one.get("open", []).size()):
+			say.call("zones.%s.filled" % id, "is more than there are spots or pieces")
+		for list: String in ["usual", "strong"]:
+			_roaming("zones.%s.groups.%s" % [id, list], _object(one.get("groups")).get(list, []), false, say)
+	return found
+
+
+static func _roaming(where: String, bands: Array, stands: bool, say: Callable) -> void:
+	for band: Variant in bands:
+		if _object(_object(band).get("foes")).is_empty() or stands and not _is_spot(band.get("at")):
+			say.call(where, "need foes and a place")
+		for kind: String in _object(_object(band).get("foes")):
+			if not StyleData.enemies().has(kind):
+				say.call(where, "do not know the enemy %s" % kind)
+
+
 static func place(file: String, data: Dictionary) -> PackedStringArray:
 	var found: PackedStringArray = []
 	var say: Callable = func(field: String, problem: String) -> void: found.append("%s: %s %s" % [file, field, problem])
@@ -288,6 +331,7 @@ static func place(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
+const ACTS: PackedStringArray = ["chest", "rescue", "blessing", "wager"]
 const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void", "plain"]  ## the last is for the wandering 内功: ink as it is
 
 
@@ -481,7 +525,10 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 	for id: String in areas:
 		var one: Dictionary = _object(areas[id])
 		_texts("areas." + id, one, ["name", "english"], say)
-		if not FileAccess.file_exists("res://data/places/%s.json" % one.get("place")):
+		if one.has("zone"):
+			if not _object(read_zones()["zones"]).has(one["zone"]):
+				say.call("areas.%s.zone" % id, "names a zone that does not exist")
+		elif not FileAccess.file_exists("res://data/places/%s.json" % one.get("place")):
 			say.call("areas.%s.place" % id, "names a place that does not exist")
 		if not _is_spot(one.get("map")):
 			say.call("areas.%s.map" % id, "must be two numbers")

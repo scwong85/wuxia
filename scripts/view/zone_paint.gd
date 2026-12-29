@@ -1,0 +1,95 @@
+class_name ZonePaint
+## Paints the ground of a zone from its layout, a dot for every metre: worn path in red, mud in green, sand in blue. The shader
+## of the ground gives it ragged edges. The picture for the map comes from the same paint, with rocks and houses on it.
+
+const MAP: int = 2  ## dots of the map for a metre
+const PAPER: Color = Color(0.90, 0.87, 0.78)
+const PATH: Color = Color(0.72, 0.60, 0.44)
+const MUD: Color = Color(0.72, 0.68, 0.61)
+const SAND: Color = Color(0.93, 0.87, 0.70)
+const WATER: Color = Color(0.50, 0.65, 0.70)
+const ROCK: Color = Color(0.42, 0.42, 0.40)
+const HOUSE: Color = Color(0.50, 0.30, 0.24)
+
+var ground: Texture2D
+var _size: Vector2i
+var _half: Vector2
+var _dots: PackedByteArray = []
+
+
+func _init(layout: Dictionary, terrain: Terrain) -> void:
+	_half = terrain.half
+	_size = Vector2i(_half * 2.0)
+	_dots.resize(_size.x * _size.y * 3)
+	for one: Dictionary in layout["paint"]:
+		var part: int = ["path", "mud", "sand"].find(one["what"])
+		if one.has("points"):
+			for i: int in one["points"].size() - 1:
+				_stroke(Terrain.pair(one["points"][i]), Terrain.pair(one["points"][i + 1]), float(one["wide"]) * 0.5, part)
+		else:
+			_blot(Terrain.pair(one["at"]), Terrain.pair(one["size"]) * 0.5, part)
+	ground = ImageTexture.create_from_image(Image.create_from_data(_size.x, _size.y, false, Image.FORMAT_RGB8, _dots))
+	terrain.picture = _map(terrain)
+
+
+func _dab(x: int, y: int, part: int, strength: float) -> void:
+	if x >= 0 and y >= 0 and x < _size.x and y < _size.y and strength > 0.0:
+		var at: int = (y * _size.x + x) * 3 + part
+		_dots[at] = maxi(_dots[at], int(minf(strength, 1.0) * 255.0))
+
+
+func _stroke(from: Vector2, to: Vector2, wide: float, part: int) -> void:
+	from += _half
+	to += _half
+	var a: Vector2i = Vector2i(from.min(to) - Vector2(wide + 1.5, wide + 1.5))
+	var b: Vector2i = Vector2i(from.max(to) + Vector2(wide + 1.5, wide + 1.5))
+	for y: int in range(a.y, b.y + 1):
+		for x: int in range(a.x, b.x + 1):
+			var p: Vector2 = Vector2(x + 0.5, y + 0.5)
+			_dab(x, y, part, (wide + 1.0 - p.distance_to(Geometry2D.get_closest_point_to_segment(p, from, to))) * 0.5)
+
+
+func _blot(at: Vector2, half: Vector2, part: int) -> void:
+	at += _half
+	for y: int in range(int(at.y - half.y), int(at.y + half.y) + 1):
+		for x: int in range(int(at.x - half.x), int(at.x + half.x) + 1):
+			_dab(x, y, part, (1.0 - ((Vector2(x + 0.5, y + 0.5) - at) / half).length()) * 3.0)
+
+
+func _map(terrain: Terrain) -> Image:
+	var made: PackedByteArray = []
+	made.resize(_size.x * _size.y * 3)
+	for i: int in _size.x * _size.y:
+		var ink: Color = PAPER
+		if _dots[i * 3 + 2] > 100:
+			ink = SAND
+		if _dots[i * 3 + 1] > 100:
+			ink = MUD
+		if _dots[i * 3] > 100:
+			ink = PATH
+		made[i * 3] = ink.r8
+		made[i * 3 + 1] = ink.g8
+		made[i * 3 + 2] = ink.b8
+	var map: Image = Image.create_from_data(_size.x, _size.y, false, Image.FORMAT_RGB8, made)
+	map.resize(_size.x * MAP, _size.y * MAP, Image.INTERPOLATE_BILINEAR)
+	for one: Dictionary in terrain.waters:
+		_stamp(map, one, WATER)
+	for one: Dictionary in terrain.solids:
+		if float(one["top"]) > Terrain.STEP:
+			_stamp(map, one, HOUSE if one.has("ridge") else ROCK)
+	return map
+
+
+func _stamp(map: Image, one: Dictionary, ink: Color) -> void:
+	var half: Vector2 = one["half"]
+	var reach: float = half.x if one["round"] else half.length()
+	var at: Vector2 = one["at"]
+	var from: Vector2i = Vector2i(((at + _half - Vector2(reach, reach)) * MAP).max(Vector2.ZERO))
+	var to: Vector2i = Vector2i(((at + _half + Vector2(reach, reach)) * MAP).min(Vector2(map.get_size() - Vector2i.ONE)))
+	if not one["round"] and is_zero_approx(one["turn"]):
+		map.fill_rect(Rect2i(from, to - from).intersection(Rect2i(Vector2i(((at + _half - half) * MAP).max(Vector2.ZERO)), Vector2i(half * 2.0 * MAP))), ink)
+		return
+	for y: int in range(from.y, to.y + 1):
+		for x: int in range(from.x, to.x + 1):
+			if Terrain.covers(one, (Vector2(x, y) + Vector2(0.5, 0.5)) / MAP - _half):
+				map.set_pixel(x, y, ink)

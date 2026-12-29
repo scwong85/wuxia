@@ -2,6 +2,7 @@ class_name Band
 extends RefCounted
 ## A group of enemies that is at home somewhere in the world, from "bands" of an area in data/world.json. It strolls around its
 ## place, goes for a hero whom it notices, gives up when the hero is far away, and once beaten stays away until the game is started again.
+## In a zone its members only exist while a hero is anywhere near: gather() makes them and scatter() takes them away again.
 ## Every game of a party builds the same bands and follows their mood; only the keeper moves them.
 
 enum Mood { AWAY, CALM, FIGHT, BACK }
@@ -17,46 +18,90 @@ var spot: Vector3
 var roam: float
 var tier: int
 var foes: Array[Foe] = []
+var first: int = 0  ## the number of its first member, the same in every game
+var here: bool = false  ## its members exist
+var kinds: PackedStringArray = []
+var fallen: Dictionary[int, bool] = {}  ## which of its members will not come back, by their place in "kinds"
+var _players: int = 1
 var mood: Mood = Mood.AWAY
 var since: float = INF  ## seconds in this mood
 var gone: bool = false  ## beaten since the game was started, or kept away by the story
 var paid: bool = false  ## its defeat has been counted in this game
 var _fight: Encounter = Encounter.new()
+var _next: int = 0  ## member to be made
 var _lost: float = 0.0
 var _goals: Dictionary[Foe, Vector3] = {}
 var _pause: Dictionary[Foe, float] = {}
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
-static func make(data: Dictionary, players: int) -> Band:
+## With `sleeps` nobody is there yet.
+static func make(data: Dictionary, players: int, sleeps: bool = false, number: int = 0) -> Band:
 	var made: Band = Band.new()
 	made.about = data
+	made.first = number
 	made.spot = Fighter.land.footing(Terrain.pair(data["at"]), 0.6)
 	made.roam = float(data.get("roam", 3.0))
 	made.tier = clampi(int(data.get("tier", 1)), 1, 5)
+	made._players = players
 	made._fight.players = players
 	made._fight.tier = made.tier
-	var kinds: PackedStringArray = []
 	for kind: String in data["foes"]:
 		var count: int = int(data["foes"][kind])
 		if StyleData.enemies()[kind]["rank"] == "fodder":
 			count = roundi(count * (1.0 + 0.5 * (players - 1)))
 		for i: int in count:
-			kinds.append(kind)
-	for i: int in kinds.size():
-		var foe: Foe = Foe.make(kinds[i], players, Encounter.LEVELS[made.tier - 1])
-		var out: Vector3 = Vector3(minf(made.roam, 1.6), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
-		foe.home = Fighter.land.footing(Fighter.flat(made.spot + out), made.spot.y + 0.6)
-		if data.has("stage") and foe.about.get("leads", false):  # who leads stands there for all to see, and stays there
-			foe.home = Fighter.land.footing(Terrain.pair(data["stage"]["at"]), 0.6)
-			foe.ground = Rect2(Terrain.pair(data["stage"]["from"]), Terrain.pair(data["stage"]["to"]) - Terrain.pair(data["stage"]["from"]))
-		foe.position = foe.home
-		foe.wait()
-		made.foes.append(foe)
-	made._fight.foes = made.foes
-	for foe: Foe in made.foes:
-		foe.friends = made.foes
+			made.kinds.append(kind)
+	if not sleeps:
+		while not made.here:
+			made.gather()
 	return made
+
+
+## Makes its next member and returns it, or null for one that has fallen. After the last one the band is here.
+func gather() -> Foe:
+	var i: int = _next
+	_next += 1
+	here = _next >= kinds.size()
+	if fallen.has(i):
+		return null
+	var foe: Foe = Foe.make(kinds[i], _players, Encounter.LEVELS[tier - 1])
+	if i == 0 and about.has("trait"):
+		foe.stand_out(about["trait"])
+	foe.number = first + i
+	var out: Vector3 = Vector3(minf(roam, 1.6), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
+	foe.home = Fighter.land.footing(Fighter.flat(spot + out), spot.y + 0.6)
+	if about.has("stage") and foe.about.get("leads", false):  # who leads stands there for all to see, and stays there
+		foe.home = Fighter.land.footing(Terrain.pair(about["stage"]["at"]), 0.6)
+		foe.ground = Rect2(Terrain.pair(about["stage"]["from"]), Terrain.pair(about["stage"]["to"]) - Terrain.pair(about["stage"]["from"]))
+	foe.position = foe.home
+	foe.wait()
+	foes.append(foe)
+	_fight.foes = foes
+	foe.friends = foes
+	return foe
+
+
+## Forgets its members. Whoever is hurt will be well again when they come back.
+func scatter() -> Array[Foe]:
+	var gone_now: Array[Foe] = foes.duplicate()
+	foes.clear()
+	here = false
+	_next = 0
+	mood = Mood.AWAY
+	since = INF
+	_goals.clear()
+	_pause.clear()
+	return gone_now
+
+
+## Some member of it, by number, is dead. True when that was the last one.
+func lose(number: int) -> bool:
+	var i: int = number - first
+	if i < 0 or i >= kinds.size() or fallen.has(i):
+		return false
+	fallen[i] = true
+	return fallen.size() == kinds.size()
 
 
 func up() -> bool:

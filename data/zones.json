@@ -1,0 +1,455 @@
+{
+	"zones": {
+		"shallows": {
+			"half": [120, 90],
+			"start": [-111, 40],
+			"harder": 120,
+			"water": [{ "at": [0, 85], "size": [300, 16] }],
+			"ridges": [
+				{ "points": [[-120, -87], [120, -87]], "wide": 7.5, "high": 3.2 },
+				{ "points": [[-118, -84], [-118, 33]], "wide": 7, "high": 2.8 },
+				{ "points": [[-118, 47], [-118, 76]], "wide": 7, "high": 2.2 },
+				{ "points": [[118, -84], [118, 76]], "wide": 7, "high": 2.8 },
+				{ "points": [[-70, -86], [-64, -56], [-70, -34]], "wide": 6, "high": 2.6 },
+				{ "points": [[-78, 4], [-52, 12], [-32, 7]], "wide": 5.5, "high": 2.2 },
+				{ "points": [[-10, -34], [8, -43], [28, -37], [36, -24]], "wide": 6.5, "high": 2.8 },
+				{ "points": [[0, 76], [3, 52], [-6, 36]], "wide": 5.5, "high": 1.9 },
+				{ "points": [[40, 11], [62, 17], [82, 10]], "wide": 5.5, "high": 2.2 },
+				{ "points": [[66, -86], [60, -62], [72, -46]], "wide": 6, "high": 2.6 },
+				{ "points": [[72, 76], [77, 52]], "wide": 5.5, "high": 1.9 }
+			],
+			"roads": [
+				{
+					"points": [
+						[-122, 40],
+						[-104, 39],
+						[-86, 33],
+						[-58, 29],
+						[-30, 25],
+						[-14, 15],
+						[6, 5],
+						[24, 1],
+						[38, -6],
+						[60, -10],
+						[84, -7],
+						[102, -1]
+					],
+					"wide": 4.2
+				},
+				{ "points": [[-86, 33], [-94, 8], [-92, -20], [-84, -40]], "wide": 2.4 },
+				{ "points": [[-60, -16], [-40, -40], [-36, -58]], "wide": 2.4 },
+				{ "points": [[-58, 29], [-42, 42], [-36, 52]], "wide": 2.4 },
+				{
+					"points": [[6, 5], [16, 26], [30, 44], [56, 38], [92, 30], [102, 6]],
+					"wide": 2.6
+				},
+				{ "points": [[38, -6], [50, -30], [40, -56], [16, -62]], "wide": 2.4 },
+				{ "points": [[84, -7], [92, -34], [92, -58]], "wide": 2.4 }
+			],
+			"fixed": [{ "piece": "ferry", "at": [106, -14] }, { "piece": "ship", "at": [-8, -8] }],
+			"marks": [
+				{ "name": "河湾", "english": "River Bend", "at": [-106, 40] },
+				{ "name": "搁浅滩", "english": "Stranded Ship", "at": [-14, 6] },
+				{ "name": "老渡口", "english": "Old Ferry", "at": [98, 0] }
+			],
+			"goal": 2,
+			"open": [[-96, -62], [-36, -66], [16, -66], [92, -66], [-36, 56], [30, 52], [98, 40], [13, -24]],
+			"filled": 6,
+			"pool": [
+				"camp",
+				"cart",
+				"den",
+				"shrine",
+				"wager",
+				"cargo",
+				"wolves",
+				"perch",
+				"poacher",
+				"boars"
+			],
+			"quiet": [
+				{ "at": [-70, 50], "size": [30, 26] },
+				{ "at": [96, 20], "size": [28, 16] },
+				{ "at": [-40, -14], "size": [24, 22] }
+			],
+			"groups": {
+				"foes": 130,
+				"great": 4,
+				"apart": 17,
+				"calm": 20,
+				"usual": [
+					{ "weight": 4, "foes": { "raider": 5, "archer": 1 }, "roam": 4, "sight": 9 },
+					{ "weight": 3, "foes": { "cutter": 4, "spearman": 2 }, "roam": 4, "sight": 9 },
+					{ "weight": 3, "foes": { "raider": 4, "shieldman": 2 }, "roam": 4, "sight": 9 },
+					{
+						"weight": 3,
+						"foes": { "wolf": 6 },
+						"roam": 6,
+						"sight": 10,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 2,
+						"foes": { "cutter": 3, "archer": 2, "healer": 1 },
+						"roam": 4,
+						"sight": 9
+					},
+					{
+						"weight": 2,
+						"foes": { "boar": 3 },
+						"roam": 5,
+						"sight": 8,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 2,
+						"foes": { "raider": 7, "crossbowman": 1 },
+						"roam": 5,
+						"sight": 9
+					},
+					{ "weight": 1, "foes": { "raider": 6, "drummer": 1 }, "roam": 4, "sight": 9 }
+				],
+				"strong": [
+					{ "foes": { "hammerer": 1, "raider": 5 }, "roam": 4, "sight": 9 },
+					{ "foes": { "giant": 1, "cutter": 4, "archer": 1 }, "roam": 4, "sight": 9 },
+					{ "foes": { "fanlady": 1, "spearman": 4 }, "roam": 4, "sight": 9 },
+					{
+						"foes": { "brute": 1, "shieldman": 2, "crossbowman": 1 },
+						"roam": 4,
+						"sight": 9
+					}
+				]
+			},
+			"fill": {
+				"rocks": [
+					{ "count": 90, "size": [1.4, 3.4], "top": [0.7, 2] },
+					{ "count": 70, "size": [4, 9], "top": [0.22, 0.38], "sand": true }
+				],
+				"wrecks": 14,
+				"heaps": 26,
+				"ground": [
+					{ "what": "mud", "count": 34, "size": [12, 34] },
+					{ "what": "sand", "count": 46, "size": [12, 40] }
+				],
+				"plants": [
+					{ "kind": "Reed", "patches": 95, "size": [7, 4], "count": 11, "room": 1 },
+					{ "kind": "Grass", "patches": 280, "size": [7, 5], "count": 8, "clump": true },
+					{ "kind": "Rock", "patches": 230, "size": [7, 6], "count": 3 },
+					{ "kind": "Driftwood", "patches": 60, "size": [3, 3], "count": 1, "room": 1.5 },
+					{ "kind": "Pine", "patches": 16, "size": [5, 4], "count": 1, "room": 3 }
+				]
+			}
+		}
+	},
+	"traits": {
+		"swift": { "name": "疾风", "english": "Swift", "seal": "疾", "speed": 1.45, "rest": 0.6 },
+		"iron": {
+			"name": "铁骨",
+			"english": "Iron-Boned",
+			"seal": "铁",
+			"health": 1.25,
+			"posture": 1.9,
+			"weight": 0.35
+		},
+		"rousing": {
+			"name": "振臂",
+			"english": "Rousing",
+			"seal": "振",
+			"rouses": true,
+			"reach": 9,
+			"damage": 1.2
+		},
+		"mending": { "name": "回春", "english": "Mending", "seal": "春", "mends": 0.03, "reach": 9 }
+	},
+	"pieces": {
+		"ferry": {
+			"name": "老渡口",
+			"english": "Old Ferry",
+			"reach": 11,
+			"solids": [
+				{ "kind": "house", "at": [0, -3], "size": [9, 6], "top": 3.1, "ridge": 4.7 },
+				{ "kind": "deck", "at": [0, 1.8], "size": [9.6, 3.4], "top": 0.45 },
+				{
+					"kind": "boat",
+					"at": [-8, 6],
+					"size": [5.7, 1.9],
+					"top": 0.8,
+					"turn": 24,
+					"scale": 1.5
+				}
+			],
+			"props": [
+				{ "kind": "Post", "at": [-5.6, 4.4] },
+				{ "kind": "Post", "at": [5.6, 4.4] },
+				{ "kind": "Banner", "at": [5.8, 1.2], "size": 1.1 },
+				{ "kind": "Jar", "at": [-5.4, 1] },
+				{ "kind": "Jar", "at": [-5.9, 1.7] },
+				{ "kind": "Crate", "at": [5.4, -1.4] }
+			],
+			"paint": [{ "what": "path", "at": [0, 5], "size": [18, 10] }]
+		},
+		"ship": {
+			"name": "搁浅滩",
+			"english": "Stranded Ship",
+			"reach": 10,
+			"solids": [
+				{
+					"kind": "boat",
+					"at": [0, 0],
+					"size": [12.4, 4],
+					"top": 1.7,
+					"turn": -14,
+					"scale": 3.2
+				},
+				{ "kind": "rock", "at": [7.5, 2.6], "size": [2.6, 2.6], "top": 1.1, "round": true }
+			],
+			"props": [
+				{ "kind": "Crate", "at": [-5, 4] },
+				{ "kind": "Crate", "at": [-4.1, 4.6], "turn": 30 },
+				{ "kind": "Jar", "at": [-6, 4.8] },
+				{ "kind": "Crate", "at": [4.4, 4.4], "turn": 12 },
+				{ "kind": "Jar", "at": [5.3, 4.9] }
+			],
+			"paint": [{ "what": "mud", "at": [0, 1], "size": [22, 14] }]
+		},
+		"camp": {
+			"name": "水寇营地",
+			"english": "Raiders' Camp",
+			"reach": 9,
+			"solids": [
+				{ "kind": "wall", "at": [0, -6], "size": [9, 0.7], "top": 1.5 },
+				{ "kind": "wall", "at": [-7, -2], "size": [0.7, 6], "top": 1.5 },
+				{ "kind": "wall", "at": [7, -2], "size": [0.7, 6], "top": 1.5 },
+				{ "kind": "stump", "at": [0, 0.5], "size": [1.3, 1.3], "top": 0.45 }
+			],
+			"props": [
+				{ "kind": "Banner", "at": [-5, -5], "size": 1.2 },
+				{ "kind": "Banner", "at": [5, -5], "size": 1.2 },
+				{ "kind": "Crate", "at": [-3, -4.8] },
+				{ "kind": "Crate", "at": [-2, -4.6], "turn": 20 },
+				{ "kind": "Jar", "at": [3, -4.7] },
+				{ "kind": "Jar", "at": [3.7, -4.2] },
+				{ "kind": "Jar", "at": [2.6, -4] },
+				{ "kind": "Crate", "at": [5.4, 1.8], "turn": 35 }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [16, 12] }],
+			"bands": [
+				{
+					"foes": { "raider": 6, "spearman": 1, "archer": 1 },
+					"at": [0, 1],
+					"roam": 3.5,
+					"sight": 9,
+					"gives": ["silver:20"]
+				}
+			],
+			"act": { "kind": "chest", "at": [0, -4.6], "gives": ["silver:25", "stuff:iron:3"], "gear": 1 }
+		},
+		"cart": {
+			"name": "遇劫的货郎",
+			"english": "Peddler in Trouble",
+			"reach": 8,
+			"solids": [{ "kind": "stump", "at": [-1.6, -2], "size": [2.2, 1.4], "top": 0.9, "turn": 18 }],
+			"props": [
+				{ "kind": "Crate", "at": [-3.6, -1.2], "turn": 24 },
+				{ "kind": "Crate", "at": [-3, 0.4], "turn": 60 },
+				{ "kind": "Jar", "at": [-0.2, -3.6] },
+				{ "kind": "Jar", "at": [0.9, -3.1] },
+				{ "kind": "Crate", "at": [1.8, 1.4], "turn": 10 }
+			],
+			"bands": [
+				{
+					"foes": { "cutter": 5 },
+					"at": [2.4, 1.6],
+					"roam": 2.5,
+					"sight": 9.5,
+					"gives": ["silver:10"]
+				}
+			],
+			"act": {
+				"kind": "rescue",
+				"at": [0.6, -1.4],
+				"who": "货郎",
+				"look": 3,
+				"clip": "idle",
+				"gives": ["silver:15", "stuff:salve:2"],
+				"text": "\"God bless you. God bless you, I mean it. They'd have had the shoes off my feet. Here, take this, and don't argue with me.\""
+			}
+		},
+		"den": {
+			"name": "虎穴",
+			"english": "Tiger's Den",
+			"reach": 9,
+			"solids": [
+				{ "kind": "rock", "at": [-5.5, -3], "size": [5, 5], "top": 2.4, "round": true },
+				{ "kind": "rock", "at": [0, -6], "size": [6, 6], "top": 3, "round": true },
+				{ "kind": "rock", "at": [5.5, -3], "size": [5, 5], "top": 2.2, "round": true }
+			],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [14, 9] }],
+			"bands": [
+				{
+					"foes": { "tiger": 1 },
+					"at": [0, 0.5],
+					"roam": 2.5,
+					"sight": 7,
+					"gives": ["silver:20", "stuff:hide:3"],
+					"gear": 1
+				}
+			]
+		},
+		"shrine": {
+			"name": "河神小庙",
+			"english": "River God's Shrine",
+			"reach": 7,
+			"solids": [{ "kind": "house", "at": [0, -2.6], "size": [4.2, 3], "top": 2.2, "ridge": 3.3 }],
+			"props": [
+				{ "kind": "Pine", "at": [-4.6, -3] },
+				{ "kind": "Banner", "at": [3.2, -1] },
+				{ "kind": "Jar", "at": [-1.5, -0.6], "size": 0.8 },
+				{ "kind": "Jar", "at": [1.5, -0.6], "size": 0.8 }
+			],
+			"paint": [{ "what": "path", "at": [0, 1], "size": [8, 6] }],
+			"act": { "kind": "blessing", "at": [0, 0], "seconds": 60, "damage": 0.35 }
+		},
+		"wager": {
+			"name": "老猎户",
+			"english": "Old Hunter",
+			"reach": 6,
+			"solids": [{ "kind": "stump", "at": [1.2, 0], "size": [1.1, 1.1], "top": 0.5 }],
+			"props": [
+				{ "kind": "Pine", "at": [-2.6, -2.2] },
+				{ "kind": "Jar", "at": [2.4, -0.6], "size": 0.8 }
+			],
+			"act": {
+				"kind": "wager",
+				"at": [0, -0.4],
+				"who": "老猎户",
+				"look": 11,
+				"clip": "idle",
+				"count": 10,
+				"seconds": 75,
+				"gives": ["silver:30", "stuff:steady:1"],
+				"text": "\"I've been watching you since the river bend. Thirty silver says you can't put ten of them down before my tea gets cold.\""
+			}
+		},
+		"cargo": {
+			"name": "沉船货堆",
+			"english": "Spilled Cargo",
+			"reach": 9,
+			"solids": [
+				{
+					"kind": "boat",
+					"at": [0, -3],
+					"size": [8, 2.7],
+					"top": 1.1,
+					"turn": 12,
+					"scale": 2.1
+				}
+			],
+			"props": [
+				{ "kind": "Crate", "at": [-4, 0] },
+				{ "kind": "Crate", "at": [-3, 0.7], "turn": 30 },
+				{ "kind": "Crate", "at": [-4.4, 1.3], "turn": 50 },
+				{ "kind": "Jar", "at": [-2, 0.2] },
+				{ "kind": "Jar", "at": [-1.3, 0.9] },
+				{ "kind": "Jar", "at": [0, 0.3] },
+				{ "kind": "Crate", "at": [1.4, 0.6], "turn": 15 },
+				{ "kind": "Crate", "at": [2.6, 0.2], "turn": 70 },
+				{ "kind": "Jar", "at": [3.4, 1.1] },
+				{ "kind": "Jar", "at": [4.1, 0.4] },
+				{ "kind": "Crate", "at": [0.6, 2], "turn": 42 },
+				{ "kind": "Jar", "at": [-0.8, 2.4] }
+			],
+			"paint": [{ "what": "mud", "at": [0, -1], "size": [18, 11] }],
+			"bands": [
+				{
+					"foes": { "raider": 5 },
+					"at": [0, 4.5],
+					"roam": 2,
+					"sight": 6,
+					"gives": ["silver:15"]
+				}
+			]
+		},
+		"wolves": {
+			"name": "狼群",
+			"english": "Wolf Pack",
+			"reach": 9,
+			"solids": [{ "kind": "rock", "at": [0, -3], "size": [4.4, 4.4], "top": 1.6, "round": true }],
+			"bands": [
+				{
+					"foes": { "wolf": 5 },
+					"at": [-3.5, 1.5],
+					"roam": 3,
+					"sight": 10,
+					"gives": ["stuff:hide:2"]
+				},
+				{
+					"foes": { "wolf": 5 },
+					"at": [3.5, 1.5],
+					"roam": 3,
+					"sight": 10,
+					"gives": ["stuff:hide:2"]
+				}
+			]
+		},
+		"perch": {
+			"name": "弓手石",
+			"english": "Archers' Rock",
+			"reach": 9,
+			"solids": [
+				{ "kind": "rock", "at": [0, -3], "size": [7, 7], "top": 2.6, "round": true },
+				{ "kind": "rock", "at": [-5.4, 0.6], "size": [3, 3], "top": 1.2, "round": true }
+			],
+			"bands": [
+				{
+					"foes": { "archer": 3 },
+					"at": [0, -3],
+					"roam": 1.5,
+					"sight": 11,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "shieldman": 2, "cutter": 2 },
+					"at": [0, 3.5],
+					"roam": 2.5,
+					"sight": 9,
+					"gives": ["silver:10"]
+				}
+			],
+			"act": { "kind": "chest", "at": [0, -5], "gives": ["silver:20", "stuff:jade:1"], "gear": 1 }
+		},
+		"poacher": {
+			"name": "熊出没",
+			"english": "Bear Country",
+			"reach": 8,
+			"solids": [{ "kind": "rock", "at": [-4, -3], "size": [4, 4], "top": 1.8, "round": true }],
+			"props": [{ "kind": "Pine", "at": [3.6, -3.4] }, { "kind": "Pine", "at": [5.4, -1.2] }],
+			"bands": [
+				{
+					"foes": { "bear": 1 },
+					"at": [0, 1],
+					"roam": 3,
+					"sight": 7,
+					"gives": ["silver:20", "stuff:hide:3"],
+					"gear": 1
+				}
+			]
+		},
+		"boars": {
+			"name": "野猪塘",
+			"english": "Boar Wallow",
+			"reach": 8,
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [17, 13] }],
+			"plants": [{ "kind": "Grass", "at": [0, -4], "size": [12, 4], "count": 14, "clump": true }],
+			"bands": [
+				{
+					"foes": { "boar": 5 },
+					"at": [0, 0.5],
+					"roam": 4,
+					"sight": 8,
+					"gives": ["stuff:hide:3"]
+				}
+			]
+		}
+	}
+}

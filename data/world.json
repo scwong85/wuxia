@@ -24,7 +24,8 @@
 					"at": [5.5, -8.8],
 					"needs": ["won:bamboo"],
 					"closed": "The mountain road is closed while bandits hold the valley."
-				}
+				},
+				{ "to": "shallows", "at": [12, 6] }
 			],
 			"board": { "at": [8.6, 1.2], "turn": -30 },
 			"music": "calm",
@@ -153,6 +154,15 @@
 			],
 			"music": "road",
 			"air": "bamboo"
+		},
+		"shallows": {
+			"name": "旱滩",
+			"english": "Dry Shallows",
+			"zone": "shallows",
+			"map": [0.62, 0.68],
+			"exits": [{ "to": "tea", "at": [-118, 40] }],
+			"music": "road",
+			"air": "wind"
 		},
 		"yard": {
 			"name": "老磨坊",

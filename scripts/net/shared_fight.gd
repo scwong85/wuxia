@@ -12,6 +12,7 @@ const SILENCE: float = 2.5
 const RANK: float = 0.6  ## seconds between the first and the next game that would take over
 const MOVE_EVERY: float = 0.05
 const SNAP_EVERY: float = 1.0 / 12.0
+const FALLEN_EVERY: float = 4.0
 const HELP_REACH: float = 1.9
 const HELP_TIME: float = 3.0
 const RESET_AFTER: float = 2.0
@@ -26,10 +27,11 @@ var _stage: Stage
 var _claims: Dictionary[int, Dictionary] = {}  ## what this game hit and the keeper has not settled yet
 var _claim: int = 0
 var _settled: Dictionary[String, bool] = {}
-var _health: Array[float] = []  ## of each enemy, as the keeper last said
+var _health: Dictionary[int, float] = {}  ## of each enemy, as the keeper last said
 var _silent: float = 0.0
 var _next_move: float = 0.0
 var _next_snap: float = 0.0
+var _next_fallen: float = FALLEN_EVERY
 var _sent: int = 0
 var _heard: Dictionary[int, int] = {}  ## last number of each friend's move, and of the keeper's snap under 0
 var _all_down: float = 0.0
@@ -51,7 +53,7 @@ func _ready() -> void:
 		Party.send("art", [what, Fighter.flat(at), Fighter.flat(direction), size]))
 	Events.felled.connect(func(who: Fighter) -> void:
 		if keeps() and who is Foe:
-			_note_death(_stage.foes.find(who), (who as Foe).life))
+			_note_death((who as Foe).number, (who as Foe).life))
 
 
 ## True when this game decides about the enemies, as it always does alone.
@@ -61,15 +63,19 @@ func keeps() -> bool:
 
 ## Hears what this enemy does.
 func watch(foe: Foe) -> void:
-	foe.acted.connect(func(what: String, id: String, dash: float) -> void: _on_foe_acted(what, id, dash, _stage.foes.find(foe)))
+	foe.acted.connect(func(what: String, id: String, dash: float) -> void: _on_foe_acted(what, id, dash, foe.number))
+
+
+## One more enemy has come near.
+func meet(foe: Foe) -> void:
+	_health[foe.number] = foe.health
 
 
 ## The enemies are others now. What was said about the old ones is void.
 func new_place() -> void:
-	_health.resize(_stage.foes.size())
-	_health.fill(0.0)
-	for i: int in _stage.foes.size():
-		_health[i] = _stage.foes[i].health
+	_health.clear()
+	for foe: Foe in _stage.foes:
+		_health[foe.number] = foe.health
 	_claims.clear()
 	_all_down = 0.0
 
@@ -135,6 +141,7 @@ func _on_came(id: int) -> void:
 	_stage.welcome(ally)
 	if keeps() and _stage.place > 0:
 		Party.send("place", [term, _stage.place, _stage.plan], id)
+		_tell_the_fallen(id)
 	_next_snap = 0.0
 
 
@@ -204,6 +211,10 @@ func tick(delta: float) -> void:
 		if _next_snap <= 0.0:
 			_next_snap = SNAP_EVERY
 			_send_snap()
+		_next_fallen -= delta
+		if _next_fallen <= 0.0:
+			_next_fallen = FALLEN_EVERY
+			_tell_the_fallen()
 		_watch_for_the_end(delta)
 		return
 	for number: int in _claims.keys():
@@ -233,11 +244,11 @@ func _send_snap() -> void:
 	var all: PackedFloat32Array = []
 	for foe: Foe in _stage.foes:
 		if foe.waiting:
-			all.append_array([foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0, foe.home.y, 0, 0])
+			all.append_array([foe.number, foe.home.x, foe.home.z, 0, 1, 0, 0, foe.health, 0, Foe.WAITING, foe.life, 0, foe.home.y, 0, 0])
 			continue
 		var pace: Vector3 = foe.wish.limit_length(1.0) * Fighter.SPEED if foe.state == Fighter.Kind.FREE else Vector3.ZERO
 		var way: Vector3 = foe.facing()
-		all.append_array([foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill, foe.position.y, foe.venom, foe.feeble])
+		all.append_array([foe.number, foe.position.x, foe.position.z, way.x, way.z, pace.x, pace.z, foe.health, foe.posture.value, foe.state, foe.life, foe.chill, foe.position.y, foe.venom, foe.feeble])
 	_sent += 1
 	Party.send("snap", [term, _sent, _stage.place, _stage.tide, all])
 
@@ -272,7 +283,7 @@ func _on_hero_acted(what: String, id: String, dash: float) -> void:
 
 func _on_foe_acted(what: String, id: String, dash: float, foe: int) -> void:
 	if what in ["move", "leap"] and keeps() and Party.together():
-		var who: Foe = _stage.foes[foe]
+		var who: Foe = _stage.numbered[foe]
 		Party.send("foe", [term, foe, who.life, id if what == "move" else "leap", who.position, who.facing() if what == "move" else who.leap.to, dash])
 
 
@@ -286,13 +297,13 @@ func report(hit: Dictionary) -> void:
 		return
 	var claim: Dictionary = {"age": 0.0, "direction": Fighter.flat(hit["direction"])}
 	if hit["attacker"] == _stage.hero:
-		claim.merge({"foe": _stage.foes.find(hit["target"]), "id": hit["id"], "window": hit["window"], "damage": 0.0 if hit["result"] == "parry" else hit["damage"], "power": (hit["power"] as Power).pack()})
+		claim.merge({"foe": (hit["target"] as Foe).number, "id": hit["id"], "window": hit["window"], "damage": 0.0 if hit["result"] == "parry" else hit["damage"], "power": (hit["power"] as Power).pack()})
 	elif hit["result"] == "parry":
-		claim.merge({"foe": _stage.foes.find(hit["attacker"]), "id": "parry:" + _stage.hero.family(), "window": 0, "damage": 0.0, "power": PackedFloat32Array()})
+		claim.merge({"foe": (hit["attacker"] as Foe).number, "id": "parry:" + _stage.hero.family(), "window": 0, "damage": 0.0, "power": PackedFloat32Array()})
 	else:
 		return
 	_claim += 1
-	claim["life"] = _stage.foes[claim["foe"]].life
+	claim["life"] = _stage.numbered[claim["foe"]].life
 	_send_claim(_claim, claim)
 	if keeps():
 		var broke: bool = hit.get("broke", false)
@@ -307,7 +318,7 @@ func _send_claim(number: int, claim: Dictionary) -> void:
 
 
 func _answer(from: int, number: int, foe: int, what: String) -> void:
-	var who: Foe = _stage.foes[foe]
+	var who: Foe = _stage.numbered[foe]
 	_settled["%d:%d" % [from, number]] = true
 	if what in ["fell", "finish"]:
 		_note_death(foe, who.life)
@@ -318,7 +329,7 @@ func _answer(from: int, number: int, foe: int, what: String) -> void:
 func _settle(from: int, number: int, claim: Dictionary, attacker: Fighter) -> void:
 	if _settled.has("%d:%d" % [from, number]):
 		return
-	var foe: Foe = _stage.foes[claim["foe"]]
+	var foe: Foe = _stage.numbered[claim["foe"]]
 	if foe.life != claim["life"] or not foe.alive():
 		if keeps():
 			_answer(from, number, claim["foe"], "late")
@@ -341,15 +352,27 @@ func _settle(from: int, number: int, claim: Dictionary, attacker: Fighter) -> vo
 
 
 func _show_health(foe: int) -> void:
-	var left: float = _health[foe]
+	if not _stage.numbered.has(foe):
+		return
+	var left: float = _health.get(foe, 0.0)
 	for number: int in _claims:
-		if _claims[number]["foe"] == foe and _claims[number]["life"] == _stage.foes[foe].life:
+		if _claims[number]["foe"] == foe and _claims[number]["life"] == _stage.numbered[foe].life:
 			left -= _claims[number]["damage"]
-	_stage.foes[foe].health = maxf(left, 1.0 if _health[foe] > 0.0 else 0.0)
+	_stage.numbered[foe].health = maxf(left, 1.0 if _health.get(foe, 0.0) > 0.0 else 0.0)
 
 
 func _note_death(foe: int, life: int) -> void:
-	deaths["%d:%d" % [foe, life]] = true
+	if not deaths.has("%d:%d" % [foe, life]):
+		deaths["%d:%d" % [foe, life]] = true
+		if life / Foe.PLACE == _stage.place:
+			_stage.on_death(foe)
+
+
+## Who came later, or was far away, may not know who has fallen.
+func _tell_the_fallen(to: int = 0) -> void:
+	var all: PackedInt32Array = _stage.all_fallen()
+	if not all.is_empty():
+		Party.send("fallen", [term, _stage.place, all], to)
 
 
 # --- Hearing from the others
@@ -384,7 +407,7 @@ func _on_heard(from: int, message: Array) -> void:
 				Signature.raise_banner(_deep(message[2]), minf(message[4], 4.0) * 4.0)
 			Events.art_shown.emit(ally, message[1], _deep(message[2]), _deep(message[3]), clampf(message[4], 0.0, 14.0 if (message[1] as String).begins_with("line:") else 4.0))
 		"hit":
-			if message[2] in range(_stage.foes.size()) and _knows(message[4], message[5]):
+			if _stage.numbered.has(message[2]) and _knows(message[4], message[5]):
 				_settle(from, message[1], {"foe": message[2], "life": message[3], "id": message[4], "window": message[5], "direction": message[6], "power": message[7]}, ally)
 		"result":
 			_hear_result(from, message)
@@ -392,6 +415,10 @@ func _on_heard(from: int, message: Array) -> void:
 			_hear_foe(from, message)
 		"snap":
 			_hear_snap(from, message)
+		"fallen":
+			if _follow(from, message[1]) and message[2] == _stage.place:
+				for number: int in message[3]:
+					_stage.on_death(number)
 		"keep":
 			_follow(from, message[1])
 		"attacks":
@@ -414,14 +441,14 @@ func _hear_result(from: int, message: Array) -> void:
 	_settled["%d:%d" % [message[2], message[3]]] = true
 	if message[2] == Party.me:
 		_claims.erase(message[3])
-	if not foe in range(_stage.foes.size()):
-		return
 	var what: String = message[6]
 	if what in ["fell", "finish"]:
 		_note_death(foe, message[5])
+	if not _stage.numbered.has(foe):
+		return
 	if not _follow(from, message[1]):
 		return
-	var who: Foe = _stage.foes[foe]
+	var who: Foe = _stage.numbered[foe]
 	if who.life != message[5]:
 		return
 	_health[foe] = message[7]
@@ -446,9 +473,9 @@ func _hear_result(from: int, message: Array) -> void:
 
 
 func _hear_foe(from: int, message: Array) -> void:
-	if not _follow(from, message[1]) or not message[2] in range(_stage.foes.size()):
+	if not _follow(from, message[1]) or not _stage.numbered.has(message[2]):
 		return
-	var who: Foe = _stage.foes[message[2]]
+	var who: Foe = _stage.numbered[message[2]]
 	if who.life != message[3] or not who.alive() or message[4] != "leap" and StyleData.find_move(message[4]).is_empty():
 		return
 	# This game has just hit it. The keeper will hear of that and stop the attack too.
@@ -464,13 +491,15 @@ func _hear_foe(from: int, message: Array) -> void:
 
 func _hear_snap(from: int, message: Array) -> void:
 	var all: PackedFloat32Array = message[5]
-	if not _follow(from, message[1]) or message[2] <= _heard.get(0, 0) or message[3] != _stage.place or all.size() != _stage.foes.size() * Wire.FOE:
+	if not _follow(from, message[1]) or message[2] <= _heard.get(0, 0) or message[3] != _stage.place or all.size() % Wire.FOE != 0:
 		return
 	_heard[0] = message[2]
 	_stage.set_tide(clampi(message[4], -1, 99))
-	for i: int in _stage.foes.size():
-		var at: int = i * Wire.FOE
-		var who: Foe = _stage.foes[i]
+	for at: int in range(1, all.size(), Wire.FOE):
+		var i: int = int(all[at - 1])
+		if not _stage.numbered.has(i):
+			continue  # far from here
+		var who: Foe = _stage.numbered[i]
 		if int(all[at + 8]) == Foe.WAITING:
 			continue
 		if who.waiting:  # a band of the world has come, see Band

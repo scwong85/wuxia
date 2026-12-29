@@ -13,6 +13,7 @@ const HITCH: float = 0.25  ## a frame that took longer than this holds the fight
 
 var hero: Fighter
 var foes: Array[Foe] = []
+var numbered: Dictionary[int, Foe] = {}  ## the enemies that are here, by the number that all games of a party know them by
 var everyone: Array[Fighter] = []
 var marks: InkMarks
 var camera: FightCamera
@@ -192,6 +193,11 @@ func map_points() -> Array[Dictionary]:
 	for ally: Ally in shared.allies.values():
 		made.append({"at": ally.position, "kind": "friend"})
 	return made
+
+
+## What lies over the part of the small map that nobody has seen, or null.
+func map_veil() -> Texture2D:
+	return null
 
 
 ## The page with the map, where there is one.
@@ -388,19 +394,45 @@ func things() -> Breakables:
 
 func put_foes(some: Array[Foe]) -> void:
 	for foe: Foe in some:
-		foe.life = place * Foe.PLACE
-		add_child(foe)
-		foes.append(foe)
-		everyone.append(foe)
-		foe.step = 0.03 if Settings.low_detail() and foe.rank() != "boss" else 0.0
-		foe.foes = [hero]
-		foe.foes.append_array(shared.allies.values())
-		foe.struck.connect(_on_struck)
-		foe.report = shared.report
-		hero.foes.append(foe)
-		shared.watch(foe)
-		foe.hand_to(shared.keeps())
+		foe.number = numbered.size()
+		_put_foe(foe)
 	shared.new_place()
+
+
+func _put_foe(foe: Foe) -> void:
+	numbered[foe.number] = foe
+	foe.life = place * Foe.PLACE
+	add_child(foe)
+	foes.append(foe)
+	everyone.append(foe)
+	foe.step = 0.03 if Settings.low_detail() and foe.rank() != "boss" else 0.0
+	foe.foes = [hero]
+	foe.foes.append_array(shared.allies.values())
+	foe.struck.connect(_on_struck)
+	foe.report = shared.report
+	hero.foes.append(foe)
+	shared.watch(foe)
+	foe.hand_to(shared.keeps())
+
+
+## They are too far away to matter.
+func take_away(some: Array[Foe]) -> void:
+	for foe: Foe in some:
+		numbered.erase(foe.number)
+		foes.erase(foe)
+		everyone.erase(foe)
+		hero.foes.erase(foe)
+		foe.queue_free()
+
+
+## The enemy with this number is dead, whether it is here or not.
+func on_death(_number: int) -> void:
+	pass
+
+
+## The numbers of all that have died where not everybody can have seen it.
+func all_fallen() -> PackedInt32Array:
+	return []
 
 
 func clear_foes() -> void:
@@ -415,6 +447,7 @@ func clear_foes() -> void:
 		hero.foes.erase(foe)
 		foe.queue_free()
 	foes.clear()
+	numbered.clear()
 	warnings.show_all(foes)
 	shared.new_place()
 
@@ -604,10 +637,13 @@ func _report(delta: float) -> void:
 	if Party.together():
 		var known: Array = shared.deaths.keys()
 		known.sort()
+		var fallen: PackedInt32Array = all_fallen()
+		fallen.sort()
 		result.merge({"me": Party.me, "keeper": shared.keeper, "term": shared.term, "friends": Party.friends(),
 			"direct": Party.friends().filter(Party.is_direct).size(), "deaths": known, "place": place, "tide": tide,
-			"lives": foes.map(func(foe: Foe) -> int: return foe.life),
-			"alive": foes.map(func(foe: Foe) -> bool: return foe.alive())})
+			# Far apart in a zone each game has other enemies around it, so there only the fallen can be compared.
+			"lives": Array(fallen) if map_veil() != null else foes.map(func(foe: Foe) -> int: return foe.life),
+			"alive": [] if map_veil() != null else foes.map(func(foe: Foe) -> bool: return foe.alive())})
 	print("ARENA_RESULT ", JSON.stringify(result))
 
 

@@ -1,0 +1,73 @@
+extends GutTest
+## Large stretches of land that a seed fills in, see Zone.
+
+const SEEDS: int = 12
+
+
+func test_the_data_is_sound() -> void:
+	StyleData.problems.clear()
+	assert_eq(DataCheck.zones("f", StyleData.zones()), PackedStringArray())
+	var wrong: Dictionary = StyleData.zones().duplicate(true)
+	wrong["zones"]["shallows"]["pool"].append("moon")
+	wrong["zones"]["shallows"]["groups"]["usual"][0]["foes"] = {"moonman": 2.0}
+	wrong["pieces"]["shrine"]["act"]["kind"] = "sleep"
+	assert_eq(DataCheck.zones("f", wrong).size(), 3)
+
+
+func test_a_seed_always_makes_the_same() -> void:
+	assert_eq(JSON.stringify(Zone.new().make("shallows", 5)), JSON.stringify(Zone.new().make("shallows", 5)))
+	assert_ne(JSON.stringify(Zone.new().make("shallows", 5)), JSON.stringify(Zone.new().make("shallows", 6)))
+
+
+func test_there_are_enough_enemies_and_all_can_be_reached() -> void:
+	for zone_seed: int in SEEDS:
+		var layout: Dictionary = Zone.new().make("shallows", zone_seed)
+		assert_eq(DataCheck.place("seed %d" % zone_seed, layout), PackedStringArray())
+		var foes: int = 0
+		for band: Dictionary in layout["bands"]:
+			for kind: String in band["foes"]:
+				foes += int(band["foes"][kind])
+		assert_between(foes, 118, 145, "seed %d" % zone_seed)
+		assert_eq(layout["bands"].filter(func(band: Dictionary) -> bool: return band.has("trait")).size(), 4, "strong groups, seed %d" % zone_seed)
+		var land: Terrain = Terrain.from_layout(layout)
+		var reached: Dictionary[Vector2i, bool] = _walk(land, Vector2i(Terrain.pair(layout["start"])))
+		var goals: Array = layout["bands"].map(func(band: Dictionary) -> Array: return [band["at"], str(band["foes"])])
+		goals.append_array(layout["marks"].map(func(mark: Dictionary) -> Array: return [mark["at"], mark["name"]]))
+		goals.append_array(layout["spots"].filter(func(spot: Dictionary) -> bool: return not spot["act"].is_empty()).map(func(spot: Dictionary) -> Array: return [spot["act"]["at"], spot["piece"]]))
+		for goal: Array in goals:
+			var at: Vector2i = Vector2i(Terrain.pair(goal[0]).round())
+			var near: bool = false
+			for x: int in range(-4, 5):
+				for y: int in range(-4, 5):
+					near = near or reached.has(at + Vector2i(x, y))
+			assert_true(near, "seed %d: no way to %s at %s" % [zone_seed, goal[1], at])
+
+
+## Everywhere that somebody gets to on foot, metre by metre.
+func _walk(land: Terrain, from: Vector2i) -> Dictionary[Vector2i, bool]:
+	var reached: Dictionary[Vector2i, bool] = {from: true}
+	var next: Array[Vector2i] = [from]
+	while not next.is_empty():
+		var here: Vector2i = next.pop_back()
+		for way: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var there: Vector2i = here + way
+			if not reached.has(there) and absf(there.x) < land.half.x and absf(there.y) < land.half.y and land.push_out(Vector2(there), 0.0, 0.35) == Vector2(there):
+				reached[there] = true
+				next.append(there)
+	return reached
+
+
+func test_looking_nearby_finds_the_same_as_looking_everywhere() -> void:
+	var land: Terrain = Terrain.from_layout(Zone.new().make("shallows", 3))
+	assert_gt(land.solids.size(), Terrain.MANY)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 4
+	for i: int in 400:
+		var p: Vector2 = Vector2(rng.randf_range(-118, 118), rng.randf_range(-88, 88))
+		var best: float = 0.0
+		for solid: Dictionary in land.solids:
+			if Terrain.covers(solid, p, 1.5):
+				assert_true(land.near(p).has(solid))
+			if Terrain.covers(solid, p):
+				best = maxf(best, Terrain.top_of(solid, p))
+		assert_eq(land.surface(p), best)

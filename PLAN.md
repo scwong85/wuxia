@@ -912,7 +912,7 @@ Built as a framework, with fourteen samples. A room can offer three 顿悟; one 
 
 ## World
 
-Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md). Three fresher worlds, found by mutation, stand beside it in [docs/research-world.md](docs/research-world.md). The user chose the third, 空座, with ideas of their own; the draft of the story is [docs/story-bible.md](docs/story-bible.md).
+Built as a framework. The areas, people and tasks in it are placeholders. A first draft of the real world, with story and map, waits for review in [docs/world-design.md](docs/world-design.md). Three fresher worlds, found by mutation, stand beside it in [docs/research-world.md](docs/research-world.md). The user chose the third, 空座, with ideas of their own; the draft of the story is [docs/story-bible.md](docs/story-bible.md) (first arc, draft: [arc-1.md](docs/arc-1.md)).
 
 - `data/world.json` holds everything. An area is a place from `data/places` with a spot on the map, `exits` to other areas (each with a way back) and `gates` where a journey begins. An exit can be closed until its `needs` hold.
 - People stand in an area and `talk`: the first part whose `if` holds is spoken, with answers and what they bring (`then`).
@@ -930,6 +930,10 @@ Built as a framework. The areas, people and tasks in it are placeholders. A firs
 - Decided after play testing 0.15.0: journeys become dungeon runs that are entered at their gates. Starting them from the book as well is only for now and does not matter until the world is planned.
 - The exits between areas are placeholders too. Their look and places change once the world is planned; what stays is that areas are joined by gates.
 - Tested by the user: cutting bamboo and breaking small things is smooth on a computer (a phone has not been tried), and 顿悟 do change how a style is played, for example leaping into a crowd to strike it.
+
+### Zones: large land from a seed
+
+`data/zones.json` names the size, ridges, roads, fixed places and the pool of pieces of a zone; `Zone` (rules) fills in the rest from a seed, and the same seed always gives the same land, so friends only send the number. An area of the world has `zone` instead of `place`. `Roaming` runs it: enemies exist within 32 m of a hero and are taken away beyond 46 m, who has fallen stays away until the game is started anew, the map is uncovered on the way, and whoever falls gets up at the last mark. Enemies carry a number that all games of a party share. The first zone is the Dry Shallows (旱滩), a trial of size without a story; what was measured is in `docs/arc-1-map-size.md`.
 
 ### Supplies, bounties, small map and music
 

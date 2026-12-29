@@ -86,6 +86,7 @@ func test_the_bag() -> void:
 	assert_true(game.record.worn.values().any(func(item: Dictionary) -> bool: return is_same(item, wanted)))
 	bag.wear()
 	assert_false(game.record.worn.values().any(func(item: Dictionary) -> bool: return is_same(item, wanted)), "a second time takes it off")
+	bag._choose(wanted)  # after a swap the piece that came off may be the chosen one
 	var had: int = game.record.gear.size()
 	bag.sell()
 	assert_eq(game.record.gear.size(), had - 1)
