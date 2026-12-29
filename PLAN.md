@@ -942,6 +942,8 @@ Built as a framework. The areas, people and tasks in it are placeholders. A firs
 - **Blessings** (`blessings`) add to `Build.extra` for a while, several at once.
 - **Captions:** `FightHud.caption(who, text)` writes a line at the foot of the picture, one after the other, while the game goes on. In a zone each line comes once: `when` is near, fight, beaten or escaped, and a mark can have a `line`. The story uses this for whoever travels with the hero: talk on the way never stops the game, only a choice does.
 - **Gains:** `FightHud.gain()` writes what was got at the top centre. The same thing adds up in one line.
+- **A bridge the player has to use** (rule of the user for every zone): water that forces it carries `swift`. Nobody finds a foothold on it, so leaps cannot be chained across, and it is wider than one leap (at least 12 m, the leap is 8.5 m). Whoever has to be beaten first keeps the bridge shut: the piece names it in `opens`, and it is only there once the bands of the piece are beaten. That is kept for the hero (`flag:open_<piece>`), an exit on the far side can ask for the same flag, and `test_zone` tries to leap across everywhere.
+- **Kinds of land:** `green` in a zone paints meadow and fields in place of sand; willows, banks of earth (`bank`), `field` and `meadow` in `paint`. The second zone is the Old Road (古道) with Willow Bend. Its story is written in `docs/script/arc1-old-road.*.md` and waits for approval; until then the land has no people.
 - **Planned:** entrances on the map into small dungeons for side tasks.
 
 ### Supplies, bounties, small map and music

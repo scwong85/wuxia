@@ -28,7 +28,8 @@ static func show_scenery_outlines(on: bool) -> void:
 
 
 ## What a zone has painted on its ground, or null for bare paper.
-static func lay_ground(laid: Texture2D, half: Vector2) -> void:
+static func lay_ground(laid: Texture2D, half: Vector2, green: bool = false) -> void:
+	material("ground").set_shader_parameter("green", 1.0 if green else 0.0)
 	material("ground").set_shader_parameter("laid", laid)
 	material("ground").set_shader_parameter("laid_half", half if laid != null else Vector2.ZERO)
 

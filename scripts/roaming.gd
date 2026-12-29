@@ -25,6 +25,7 @@ var wager: int = -1  ## the spot whose bet is on
 var left: float = 0.0  ## seconds of it
 var _game: Journey
 var _due: int = 0  ## how many have to fall for it
+var _open: Dictionary[int, bool] = {}  ## the spots whose way is open, see _open_ways()
 var _people: Dictionary[int, Person] = {}
 var _chests: Dictionary[int, Node3D] = {}
 var _look_in: float = 0.0
@@ -49,6 +50,7 @@ func _init(game: Journey, id: String) -> void:
 	for band: Band in game.bands:
 		_total += band.kinds.size() * int(not World.is_extra(band.about))
 	_furnish()
+	_open_ways(false)
 
 
 func _furnish() -> void:
@@ -100,6 +102,7 @@ func tick(delta: float) -> void:
 	if _look_in <= 0.0:
 		_look_in = 0.2
 		_uncover()
+		_open_ways()
 		_watch_the_marks()
 		_listen()
 
@@ -241,6 +244,25 @@ func _last_ones() -> Array[Band]:
 			if not band.gone and not World.is_extra(band.about):
 				made.append(band)
 	return made
+
+
+## What a band kept shut opens once it is beaten: the robbers have pulled up the planks of the bridge. It stays open for this hero.
+func _open_ways(now: bool = true) -> void:
+	for i: int in layout["spots"].size():
+		var spot: Dictionary = layout["spots"][i]
+		if not spot.has("opens") or _open.has(i):
+			continue
+		var flag: String = "open_" + str(spot["piece"])
+		if not _game.record.story.flags.has(flag):
+			if _bands_left(i):
+				continue
+			_game.record.story.flags.append(flag)
+		_open[i] = true
+		(_game.scenery as Place).add_solid(spot["opens"])
+		if now:
+			_game.hud.small_map.look_again()
+			_game.hud.toast("The planks are down again. The bridge is open.", PaperTheme.SEAL, 6.0)
+			_game.impact.sound.play("land")
 
 
 func beaten(band: Band) -> void:
@@ -458,7 +480,7 @@ func report() -> Array[PackedStringArray]:
 			spots += Vector2i(int(has_seen(_spot(spot["at"]))), 1)
 	var made: Array[PackedStringArray] = [
 		["Time in here", clock(my["spent"])],
-		["To the old ferry", clock(my["there"]) if my["there"] > 0.0 else "–"],
+		[Words.say("To %s") % layout["marks"][int(about["goal"])]["name"], clock(my["there"]) if my["there"] > 0.0 else "–"],
 		["Enemies", "%d / %d" % [felled_count(), _total]],
 		["Open spots", "%d / %d" % [spots.x, spots.y]],
 		["Chests opened", "%d / %d" % [chests.x, chests.y]],

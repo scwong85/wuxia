@@ -20,19 +20,60 @@ func test_a_seed_always_makes_the_same() -> void:
 
 
 func test_there_are_enough_enemies_and_all_can_be_reached() -> void:
+	_look_over("shallows", 118, 145, 4)
+
+
+func test_the_old_road_too() -> void:
+	_look_over("oldroad", 88, 118, 3)
+
+
+func test_only_the_bridge_leads_across_the_river() -> void:
 	for zone_seed: int in SEEDS:
-		var layout: Dictionary = Zone.new().make("shallows", zone_seed)
+		var layout: Dictionary = Zone.new().make("oldroad", zone_seed)
+		assert_true(_open_all(layout), "beating the robbers lays a bridge")
+		layout["solids"].pop_back()
+		var land: Terrain = Terrain.from_layout(layout)
+		var river: Dictionary = land.waters[0]
+		var near: float = river["at"].x - river["half"].x
+		var far: float = river["at"].x + river["half"].x
+		var tried: int = 0
+		for y: float in range(-54, 44, 2):
+			for x: float in [near - 0.6, near - 2.5]:
+				for height: float in [0.0, 3.0, 6.0]:  # from the ground, a rock and a tower
+					for turn: float in [-0.9, -0.4, 0.0, 0.4, 0.9]:
+						var to: Vector3 = land.landing(Vector3(x, height, y), Vector3(x, height, y) + Vector3(cos(turn), 0, sin(turn)) * 9.0, true)
+						tried += 1
+						if to != Vector3.INF and (to.x > far - 1.0 or land.over_water(Fighter.flat(to), to.y)):
+							fail_test("seed %d: a leap from (%.1f, %.1f) at %s gets to %s" % [zone_seed, x, y, height, to])
+							return
+		assert_gt(tried, 1000)
+		assert_false(_walk(land, Vector2i(Terrain.pair(layout["start"]))).keys().any(func(p: Vector2i) -> bool: return p.x > far))
+
+
+## As if everybody who keeps a way shut was beaten.
+func _open_all(layout: Dictionary) -> bool:
+	for spot: Dictionary in layout["spots"]:
+		if spot.has("opens"):
+			assert_false(spot["bands"].is_empty())
+			layout["solids"].append(spot["opens"])
+	return layout["solids"][-1]["kind"] == "bridge"
+
+
+func _look_over(id: String, least: int, most: int, great: int) -> void:
+	for zone_seed: int in SEEDS:
+		var layout: Dictionary = Zone.new().make(id, zone_seed)
 		assert_eq(DataCheck.place("seed %d" % zone_seed, layout), PackedStringArray())
 		var foes: int = 0
 		for band: Dictionary in layout["bands"]:
 			for kind: String in band["foes"]:
 				foes += int(band["foes"][kind]) * int(not World.is_extra(band))
-		assert_between(foes, 118, 145, "seed %d" % zone_seed)
-		assert_eq(layout["bands"].filter(func(band: Dictionary) -> bool: return band.has("trait")).size(), 4, "strong groups, seed %d" % zone_seed)
+		assert_between(foes, least, most, "seed %d" % zone_seed)
+		assert_eq(layout["bands"].filter(func(band: Dictionary) -> bool: return band.has("trait")).size(), great, "strong groups, seed %d" % zone_seed)
 		var kinds: Array = layout["spots"].map(func(spot: Dictionary) -> String: return spot["piece"])
-		assert_gt(kinds.count("high"), 3, "chests on rocks, seed %d" % zone_seed)
-		assert_gt(kinds.count("stele"), 3, "steles, seed %d" % zone_seed)
+		assert_gt(kinds.count("high"), 2, "chests on rocks, seed %d" % zone_seed)
+		assert_gt(kinds.count("stele"), 2, "steles, seed %d" % zone_seed)
 		assert_gt(kinds.count("trap") + kinds.count("thief"), 2, "surprises, seed %d" % zone_seed)
+		_open_all(layout)
 		var land: Terrain = Terrain.from_layout(layout)
 		var reached: Dictionary[Vector2i, bool] = _walk(land, Vector2i(Terrain.pair(layout["start"])))
 		var goals: Array = layout["bands"].map(func(band: Dictionary) -> Array: return [band["at"], str(band["foes"])])

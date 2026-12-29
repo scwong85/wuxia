@@ -56,6 +56,11 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
+## The picture of the land has changed.
+func look_again() -> void:
+	_of = null
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(PaperTheme.PAPER, 0.88))
 	_was_window = _picture != null

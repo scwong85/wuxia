@@ -42,9 +42,19 @@ static func from_layout(layout: Dictionary) -> Terrain:
 		made.solids.append(solid)
 	for one: Dictionary in layout.get("water", []):
 		made.waters.append(_shape(one))
+		made.waters[-1]["swift"] = one.get("swift", false)
 	for one: Dictionary in layout.get("floors", []):
 		made.floors.append(_shape(one))
 	return made
+
+
+## Something more to stand on, after everything else is there: a bridge that is laid again.
+func add(one: Dictionary) -> Dictionary:
+	var solid: Dictionary = _shape(one)
+	solid["top"] = float(one["top"])
+	solid["base"] = float(one.get("base", NOTHING))
+	solids.append(solid)
+	return solid
 
 
 ## The solids that matter at a spot, in their order.
@@ -138,6 +148,11 @@ func surface(p: Vector2, y: float = INF) -> float:
 			if top > best and top <= y + STEP:
 				best = top
 	return best
+
+
+## Water with a current that nobody can touch and leap on from.
+func swift(p: Vector2, y: float) -> bool:
+	return _waters_near(p).any(func(one: Dictionary) -> bool: return one["swift"] and covers(one, p)) and surface(p, y) <= 0.01
 
 
 ## True on open water, not on a bridge or a boat over it.
@@ -241,7 +256,8 @@ func ray(from: Vector3, way: Vector3) -> Vector3:
 
 ## Where a leap towards `wanted` comes down: the spot itself or the nearest one that carries a person.
 ## Vector3.INF when there is none. `any_height` takes the highest place there instead of the height aimed at.
-## Aimed at water it goes on to the far bank, or to a bank nearby. It ends in the water only where no bank is within reach.
+## A swift river carries nobody: what is too wide for one leap needs a bridge.
+## Aimed at other water it goes on to the far bank, or to a bank nearby. It ends in the water only where no bank is within reach.
 func landing(from: Vector3, wanted: Vector3, any_height: bool = false) -> Vector3:
 	var start: Vector2 = Vector2(from.x, from.z)
 	var aim: Vector2 = start + (Vector2(wanted.x, wanted.z) - start).limit_length(Leap.REACH)
@@ -256,6 +272,9 @@ func landing(from: Vector3, wanted: Vector3, any_height: bool = false) -> Vector
 			if there != Vector3.INF and not over_water(on, there.y, BANK):
 				return there
 			on += way
+		if swift(aim, highest - STEP):  # nobody finds a foothold on that: back to where it is dry
+			while way.dot(aim - start) > 0.0 and over_water(aim, highest - STEP, BANK):
+				aim -= way
 	var last: Vector3 = Vector3.INF
 	for ring: int in 6:
 		for i: int in (1 if ring == 0 else 10):
@@ -265,7 +284,7 @@ func landing(from: Vector3, wanted: Vector3, any_height: bool = false) -> Vector
 				continue
 			if not over_water(p, there.y, BANK):
 				return there
-			if last == Vector3.INF:
+			if last == Vector3.INF and not swift(p, there.y):
 				last = there
 	return last
 

@@ -5,6 +5,7 @@ class_name Zone
 ## same seed. What comes out is a layout like those in data/places, with these besides:
 ##   "paint": what the ground is, for ZonePaint          "bands": the enemies, as in an area of data/world.json
 ##   "spots": [{piece, at, act: {kind, at, ...}, bands: [index]}]     "marks": places to wake up at and to travel between
+## A spot with "opens" has something that is only there once its bands are beaten, such as a bridge.
 ## A plan names it "zone/<id>/<seed>".
 
 const PREFIX: String = "zone/"
@@ -46,13 +47,15 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_about = about(id)
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
-		"props": _about.get("props", []).duplicate(), "plants": [], "paint": [], "bands": [], "spots": [], "marks": _about["marks"]}
+		"props": _about.get("props", []).duplicate(), "plants": [], "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
 	for one: Dictionary in _made["solids"]:
 		_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
 	for one: Dictionary in _about["ridges"]:
 		_ridge(one)
 	for one: Dictionary in _about["roads"]:
 		_made["paint"].append({"what": "path", "points": one["points"], "wide": one["wide"]})
+	for one: Dictionary in _about.get("paint", []):
+		_made["paint"].append(one)
 	for one: Dictionary in _about.get("fixed", []):
 		_put_piece(one["piece"], Terrain.pair(one["at"]), false)
 	var open: Array = _about["open"].duplicate()
@@ -78,6 +81,10 @@ func _room(at: Vector2) -> float:
 	var least: float = INF
 	for one: Vector3 in _taken:
 		least = minf(least, Vector2(one.x, one.y).distance_to(at) - one.z)
+	for water: Dictionary in _about.get("water", []):
+		if water.get("swift", false):
+			var off: Vector2 = (at - Terrain.pair(water["at"])).abs() - Terrain.pair(water["size"]) * 0.5
+			least = minf(least, off.max(Vector2.ZERO).length() - 1.5 if maxf(off.x, off.y) > 0.0 else -1.0)
 	return least
 
 
@@ -115,11 +122,13 @@ func _ridge(one: Dictionary) -> void:
 		for j: int in parts + int(i == points.size() - 2):
 			var at: Vector2 = from.lerp(to, float(j) / parts) + Vector2(_rng.randf_range(-0.4, 0.4), _rng.randf_range(-0.4, 0.4))
 			var size: float = wide * _rng.randf_range(0.86, 1.12)
-			_rock(at, size, float(one["high"]) * _rng.randf_range(0.75, 1.2))
+			_rock(at, size, float(one["high"]) * _rng.randf_range(0.75, 1.2), one.get("bank", false))
 
 
-func _rock(at: Vector2, size: float, top: float) -> void:
+func _rock(at: Vector2, size: float, top: float, bank: bool = false) -> void:
 	_made["solids"].append({"kind": "rock", "at": [snappedf(at.x, 0.01), snappedf(at.y, 0.01)], "size": [snappedf(size, 0.01), snappedf(size, 0.01)], "top": snappedf(top, 0.01), "round": true})
+	if bank:
+		_made["solids"][-1]["bank"] = true
 	_take([at.x, at.y], size * 0.5)
 
 
@@ -161,6 +170,8 @@ func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
 		for one: Dictionary in it.get(kind, []):
 			_made[kind].append(_moved(one, at, side))
 	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": []}
+	if it.has("opens"):
+		spot["opens"] = _moved(it["opens"], at, side)
 	for one: Dictionary in it.get("bands", []):
 		spot["bands"].append(_made["bands"].size())
 		_band(_moved(one, at, side))
@@ -200,8 +211,9 @@ func _groups() -> void:
 	var traits: Array = StyleData.zones()["traits"].keys()
 	_shuffle(traits)
 	var count: int = 0
+	var greats: int = 0
 	while _foes < int(rule["foes"]) and count < 80:
-		var great: bool = count < int(rule["great"])
+		var great: bool = greats < int(rule["great"])
 		var best: Vector2 = Vector2.INF
 		var far: float = 0.0
 		for i: int in TRIES:
@@ -223,6 +235,7 @@ func _groups() -> void:
 		band.erase("weight")
 		band["at"] = [snappedf(best.x, 0.01), snappedf(best.y, 0.01)]
 		if great:
+			greats += 1
 			band["trait"] = traits[count % traits.size()]
 			band["gear"] = 1
 		if not band.has("gives"):

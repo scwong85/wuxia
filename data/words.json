@@ -1564,9 +1564,8 @@
 		"Go back to": "回到",
 		"Lay it out anew": "重新布置",
 		"Go there": "前往",
-		"A trial of size: a wide dry riverbed with many enemies and no story yet. Every new start of the game lays it out differently.": "试大小用的地方：一片开阔的旱滩，敌人很多，还没有故事。每次重开游戏，布置都不一样。",
+		"Open land with many enemies and no story yet. Every new start of the game lays it out differently.": "开阔的地方，敌人很多，还没有故事。每次重开游戏，布置都不一样。",
 		"Time in here": "在此多久",
-		"To the old ferry": "走到老渡口",
 		"Enemies": "敌人",
 		"Open spots": "散落之处",
 		"Ground seen": "走过的地面",
@@ -1595,7 +1594,10 @@
 		"All right! All right, take it. My arms were killing me anyway.": "罢了罢了，还你便是。背了半日，胳膊都要断了。",
 		"So long, slowpoke!": "后会有期，慢慢走！",
 		"What did I tell you? Leave a box out, and somebody always comes.": "我说什么来着？放个箱子在这儿，总有人来。",
-		"There. Look at that. Take my bag, I mean it, I can't carry it and hold myself shut both.": "多谢，多谢。这包袱你拿去，我一只手捂着伤口，实在提它不动。"
+		"There. Look at that. Take my bag, I mean it, I can't carry it and hold myself shut both.": "多谢，多谢。这包袱你拿去，我一只手捂着伤口，实在提它不动。",
+		"To %s": "走到%s",
+		"The planks are down again. The bridge is open.": "桥板铺回去了，桥可以走了。",
+		"The bridge on the Old Road is out. From here it leads nowhere.": "古道的桥断了，从这里走不过去。"
 	},
 	"en": {
 		"刀手": "Bladesman",

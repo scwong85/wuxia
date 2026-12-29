@@ -165,6 +165,208 @@
 				{ "piece": "stele", "count": 6, "road": 2 },
 				{ "piece": "stray", "count": 8, "road": 7 }
 			]
+		},
+		"oldroad": {
+			"half": [160, 55],
+			"start": [-150, 8],
+			"harder": 140,
+			"green": true,
+			"water": [
+				{ "at": [-44, 0], "size": [14, 110], "swift": true },
+				{ "at": [59, 50], "size": [220, 12], "swift": true }
+			],
+			"props": [],
+			"ridges": [
+				{ "points": [[-160, -51], [-56, -51]], "wide": 7.5, "high": 3, "bank": true },
+				{ "points": [[-31, -51], [160, -51]], "wide": 7.5, "high": 3, "bank": true },
+				{ "points": [[-160, 51], [-56, 51]], "wide": 7.5, "high": 2.4, "bank": true },
+				{ "points": [[-157, -46], [-157, 1]], "wide": 7, "high": 2.8, "bank": true },
+				{ "points": [[-157, 15], [-157, 46]], "wide": 7, "high": 2.4, "bank": true },
+				{ "points": [[157, -46], [157, -9]], "wide": 7, "high": 2.8, "bank": true },
+				{ "points": [[157, 5], [157, 40]], "wide": 7, "high": 2.4, "bank": true },
+				{
+					"points": [[-124, -48], [-118, -30], [-126, -14]],
+					"wide": 6,
+					"high": 2.4,
+					"bank": true
+				},
+				{
+					"points": [[-102, 48], [-96, 32], [-84, 24]],
+					"wide": 6,
+					"high": 2.2,
+					"bank": true
+				},
+				{
+					"points": [[-74, -48], [-78, -32], [-68, -20]],
+					"wide": 6,
+					"high": 2.6,
+					"bank": true
+				},
+				{
+					"points": [[-14, -48], [-10, -32], [4, -22]],
+					"wide": 6,
+					"high": 2.5,
+					"bank": true
+				},
+				{ "points": [[-10, 29], [8, 23], [24, 28]], "wide": 5.6, "high": 2, "bank": true },
+				{
+					"points": [[40, -48], [44, -34], [58, -26]],
+					"wide": 6,
+					"high": 2.6,
+					"bank": true
+				},
+				{ "points": [[56, 16], [70, 12], [80, 19]], "wide": 5.4, "high": 2, "bank": true },
+				{
+					"points": [[88, -48], [86, -32], [92, -24]],
+					"wide": 6,
+					"high": 2.4,
+					"bank": true
+				}
+			],
+			"roads": [
+				{
+					"points": [
+						[-162, 8],
+						[-140, 8],
+						[-114, 1],
+						[-90, 8],
+						[-64, 4],
+						[-24, 4],
+						[-6, 9],
+						[16, 4],
+						[40, -7],
+						[66, -4],
+						[92, 0],
+						[112, -2],
+						[162, -2]
+					],
+					"wide": 4.4
+				},
+				{ "points": [[-114, 1], [-104, -20], [-94, -38]], "wide": 2.2 },
+				{ "points": [[-90, 8], [-72, 30], [-60, 40]], "wide": 2.2 },
+				{ "points": [[-20, 5], [-22, -16], [-30, -36]], "wide": 2 },
+				{ "points": [[16, 4], [24, -22], [26, -40]], "wide": 2.2 },
+				{ "points": [[40, -7], [42, 20], [38, 36]], "wide": 2.2 },
+				{ "points": [[66, -4], [72, -26], [70, -40]], "wide": 2.2 },
+				{ "points": [[92, 0], [96, 24], [84, 36]], "wide": 2.2 }
+			],
+			"fixed": [
+				{ "piece": "willowbend", "at": [126, -2] },
+				{ "piece": "tollbridge", "at": [-56, 4] },
+				{ "piece": "coldcamp", "at": [70, -42] },
+				{ "piece": "stone1", "at": [-136, 4.6] },
+				{ "piece": "stone2", "at": [-84, 3.4] },
+				{ "piece": "stone3", "at": [0, 4] },
+				{ "piece": "stone4", "at": [46, -10] },
+				{ "piece": "stone5", "at": [96, -3.8] }
+			],
+			"paint": [
+				{ "what": "field", "at": [-136, 28], "size": [26, 18] },
+				{ "what": "field", "at": [-72, -8], "size": [16, 12] },
+				{ "what": "field", "at": [-22, 24], "size": [20, 16] },
+				{ "what": "field", "at": [30, 16], "size": [22, 12] },
+				{ "what": "field", "at": [62, 30], "size": [24, 14] },
+				{ "what": "field", "at": [8, -8], "size": [16, 10] },
+				{ "what": "field", "at": [108, -34], "size": [26, 14] }
+			],
+			"marks": [
+				{ "name": "村外弯道", "english": "The Last Bend", "at": [-146, 10] },
+				{ "name": "桥西", "english": "West of the Bridge", "at": [-88, 12] },
+				{ "name": "桥东", "english": "East of the Bridge", "at": [-18, 8] },
+				{ "name": "柳湾", "english": "Willow Bend", "at": [103, -2] }
+			],
+			"goal": 3,
+			"open": [
+				[-140, -34],
+				[-94, -40],
+				[-132, 34],
+				[-68, 38],
+				[-63, -36],
+				[-25, -38],
+				[26, -38],
+				[-26, 40],
+				[38, 36],
+				[76, 34],
+				[60, -14]
+			],
+			"filled": 10,
+			"pool": [
+				"robbers",
+				"kiln",
+				"snakes",
+				"watchtower",
+				"leopard",
+				"cart",
+				"den",
+				"shrine",
+				"wager",
+				"wolves",
+				"boars",
+				"merchant",
+				"wounded"
+			],
+			"quiet": [{ "at": [126, 0], "size": [66, 110] }],
+			"groups": {
+				"foes": 100,
+				"great": 3,
+				"apart": 16,
+				"calm": 22,
+				"usual": [
+					{ "weight": 4, "foes": { "cutter": 4, "archer": 1 }, "roam": 4, "sight": 9 },
+					{ "weight": 3, "foes": { "cutter": 3, "spearman": 2 }, "roam": 4, "sight": 9 },
+					{
+						"weight": 4,
+						"foes": { "wolf": 5 },
+						"roam": 6,
+						"sight": 10,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 3,
+						"foes": { "boar": 3 },
+						"roam": 5,
+						"sight": 8,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 2,
+						"foes": { "snake": 4 },
+						"roam": 4,
+						"sight": 7,
+						"gives": ["stuff:leaf:2"]
+					},
+					{
+						"weight": 2,
+						"foes": { "spearman": 3, "shieldman": 2 },
+						"roam": 4,
+						"sight": 9
+					}
+				],
+				"strong": [
+					{ "foes": { "hammerer": 1, "cutter": 4 }, "roam": 4, "sight": 9 },
+					{ "foes": { "giant": 1, "cutter": 3, "archer": 1 }, "roam": 4, "sight": 9 },
+					{ "foes": { "brute": 1, "spearman": 3 }, "roam": 4, "sight": 9 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 60, "size": [1.4, 3.2], "top": [0.7, 1.8] }],
+				"wrecks": 0,
+				"heaps": 16,
+				"ground": [{ "what": "meadow", "count": 70, "size": [14, 40] }],
+				"plants": [
+					{ "kind": "Bamboo", "patches": 46, "size": [8, 7], "count": 11, "room": 2.5 },
+					{ "kind": "Grass", "patches": 330, "size": [7, 5], "count": 8, "clump": true },
+					{ "kind": "Pine", "patches": 60, "size": [6, 5], "count": 2, "room": 2.5 },
+					{ "kind": "Rock", "patches": 90, "size": [7, 6], "count": 2 }
+				]
+			},
+			"scatter": [
+				{ "piece": "thief", "count": 2, "road": 3 },
+				{ "piece": "trap", "count": 2, "road": 5 },
+				{ "piece": "high", "count": 4, "road": 4 },
+				{ "piece": "stele", "count": 5, "road": 2 },
+				{ "piece": "stray", "count": 6, "road": 6 }
+			]
 		}
 	},
 	"traits": {
@@ -647,6 +849,388 @@
 				"at": [0, 0],
 				"gives": ["silver:12", "stuff:leaf:1", "stuff:salve:1"]
 			}
+		},
+		"willowbend": {
+			"name": "柳湾",
+			"english": "Willow Bend",
+			"reach": 30,
+			"solids": [
+				{
+					"kind": "house",
+					"at": [-17, -7.8],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": 3
+				},
+				{ "kind": "house", "at": [-9, -8.2], "size": [6.4, 4.8], "top": 3, "ridge": 4.4 },
+				{
+					"kind": "house",
+					"at": [-1, -7.8],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": -3
+				},
+				{ "kind": "house", "at": [7, -8.2], "size": [6.4, 4.8], "top": 3, "ridge": 4.4 },
+				{
+					"kind": "house",
+					"at": [15.2, -7.7],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": 4
+				},
+				{
+					"kind": "house",
+					"at": [-14.4, 8],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": -4
+				},
+				{ "kind": "house", "at": [9.4, 8.4], "size": [6.4, 4.8], "top": 3, "ridge": 4.4 },
+				{
+					"kind": "house",
+					"at": [17.8, 8],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": 5
+				},
+				{
+					"kind": "house",
+					"at": [-22, 18.6],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": 8
+				},
+				{
+					"kind": "house",
+					"at": [1.2, 19.4],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": -4
+				},
+				{
+					"kind": "house",
+					"at": [-6, -18.6],
+					"size": [6.4, 4.8],
+					"top": 3,
+					"ridge": 4.4,
+					"turn": 2
+				},
+				{ "kind": "well", "at": [-2, 3.4], "size": [1.9, 1.9], "top": 0.8, "round": true },
+				{
+					"kind": "house",
+					"at": [24, -19.6],
+					"size": [9.4, 6.6],
+					"top": 3.8,
+					"ridge": 5.2,
+					"turn": -6
+				},
+				{ "kind": "stump", "at": [3, -4.2], "size": [2, 1], "top": 0.75 },
+				{ "kind": "stump", "at": [-13, -4], "size": [2, 1], "top": 0.75 },
+				{ "kind": "wall", "at": [-9.4, 17], "size": [7, 0.5], "top": 0.9 },
+				{ "kind": "wall", "at": [14, 18], "size": [8, 0.5], "top": 0.9 },
+				{
+					"kind": "willow",
+					"at": [-26, 2],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 1.15
+				},
+				{
+					"kind": "willow",
+					"at": [26.5, 4],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 1.1
+				},
+				{
+					"kind": "willow",
+					"at": [-7, 29],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 1.2
+				},
+				{
+					"kind": "willow",
+					"at": [5, 30.6],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 1
+				},
+				{
+					"kind": "willow",
+					"at": [16, 29],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 1.25
+				},
+				{
+					"kind": "willow",
+					"at": [-19, 30],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 1.1
+				},
+				{
+					"kind": "willow",
+					"at": [3.4, 6.8],
+					"size": [0.8, 0.8],
+					"top": 2.6,
+					"round": true,
+					"scale": 0.8
+				}
+			],
+			"props": [
+				{ "kind": "Jar", "at": [-5.1, -5.2] },
+				{ "kind": "Jar", "at": [-4.5, -4.7], "size": 0.8 },
+				{ "kind": "Jar", "at": [11.2, -5] },
+				{ "kind": "Crate", "at": [20, -5], "turn": 20 },
+				{ "kind": "Crate", "at": [-21.4, -5] },
+				{ "kind": "Crate", "at": [18.4, -14.8], "turn": 35 },
+				{ "kind": "Crate", "at": [17.4, -15.6], "turn": 10 },
+				{ "kind": "Jar", "at": [3, -5.6] },
+				{ "kind": "Post", "at": [-27, -3] },
+				{ "kind": "Jar", "at": [5.4, 6.4] }
+			],
+			"plants": [
+				{ "kind": "Reed", "at": [0, 42], "size": [60, 5], "count": 60 },
+				{ "kind": "Grass", "at": [0, 24], "size": [50, 8], "count": 50, "clump": true }
+			],
+			"paint": [
+				{ "what": "field", "at": [-8, 24], "size": [16, 9] },
+				{ "what": "field", "at": [13, 24], "size": [17, 9] },
+				{ "what": "path", "at": [0, 0], "size": [60, 9] },
+				{ "what": "path", "at": [2, 24], "size": [4, 34] }
+			]
+		},
+		"tollbridge": {
+			"name": "买路桥",
+			"english": "Toll Bridge",
+			"reach": 10,
+			"solids": [
+				{ "kind": "wall", "at": [2.6, -5.6], "size": [0.7, 6], "top": 1.4 },
+				{ "kind": "wall", "at": [2.6, 5.6], "size": [0.7, 6], "top": 1.4 },
+				{ "kind": "deck", "at": [-1.5, -7.4], "size": [4.4, 1.8], "top": 0.9 },
+				{ "kind": "stump", "at": [-6.4, 4.6], "size": [1.6, 1.6], "top": 0.5 }
+			],
+			"props": [
+				{ "kind": "Banner", "at": [2.4, -2.4], "size": 1.2 },
+				{ "kind": "Banner", "at": [2.4, 2.4], "size": 1.2 },
+				{ "kind": "Post", "at": [4, -1.7] },
+				{ "kind": "Post", "at": [4, 1.7] },
+				{ "kind": "Post", "at": [20, -1.7] },
+				{ "kind": "Post", "at": [20, 1.7] },
+				{ "kind": "Crate", "at": [-6, -5.4] },
+				{ "kind": "Crate", "at": [-7, -4.8], "turn": 30 },
+				{ "kind": "Jar", "at": [-5.2, 6] },
+				{ "kind": "Jar", "at": [-8, 5.4] }
+			],
+			"paint": [{ "what": "path", "at": [-3, 0], "size": [16, 9] }],
+			"bands": [
+				{
+					"foes": { "giant": 1, "cutter": 4, "spearman": 3, "archer": 2 },
+					"at": [-3, 0],
+					"roam": 2,
+					"sight": 9,
+					"gives": ["silver:45"],
+					"gear": 1
+				}
+			],
+			"opens": { "kind": "bridge", "at": [12, 0], "size": [3.4, 17.6], "turn": 90, "top": 0.32 }
+		},
+		"stone1": {
+			"name": "第一块里碑",
+			"english": "First Stone",
+			"reach": 2,
+			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+		},
+		"stone2": {
+			"name": "第二块里碑",
+			"english": "Second Stone",
+			"reach": 2,
+			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+		},
+		"stone3": {
+			"name": "第三块里碑",
+			"english": "Third Stone",
+			"reach": 2,
+			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+		},
+		"stone4": {
+			"name": "第四块里碑",
+			"english": "Fourth Stone",
+			"reach": 2,
+			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+		},
+		"stone5": {
+			"name": "第五块里碑",
+			"english": "Fifth Stone",
+			"reach": 2,
+			"solids": [{ "kind": "wall", "at": [0, 0], "size": [0.9, 0.35], "top": 1.35 }],
+			"plants": [{ "kind": "Grass", "at": [0, 0.6], "size": [2.4, 1], "count": 4, "clump": true }]
+		},
+		"coldcamp": {
+			"name": "冷灶",
+			"english": "Cold Camp",
+			"reach": 7,
+			"solids": [
+				{ "kind": "rock", "at": [-3.4, -3], "size": [5, 5], "top": 2.6, "round": true },
+				{ "kind": "rock", "at": [2.6, -3.8], "size": [4, 4], "top": 1.9, "round": true },
+				{ "kind": "stump", "at": [0.4, 0.6], "size": [0.9, 0.9], "top": 0.35 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [-1.4, 0.4], "size": 0.7 },
+				{ "kind": "Bamboo", "at": [4.6, -1.6] },
+				{ "kind": "Bamboo", "at": [5.3, -0.6] },
+				{ "kind": "Bamboo", "at": [-5.6, 0.2] }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [7, 5] }]
+		},
+		"robbers": {
+			"name": "剪径人的窝棚",
+			"english": "Robbers' Lean-To",
+			"reach": 8,
+			"solids": [
+				{ "kind": "house", "at": [0, -4], "size": [5, 3.2], "top": 2.1, "ridge": 3 },
+				{ "kind": "wall", "at": [-5.4, -1.6], "size": [0.6, 5], "top": 1.2 },
+				{ "kind": "stump", "at": [0.6, 1], "size": [1.2, 1.2], "top": 0.45 }
+			],
+			"props": [
+				{ "kind": "Banner", "at": [-4.6, 1.4] },
+				{ "kind": "Crate", "at": [3.6, -2.4], "turn": 18 },
+				{ "kind": "Crate", "at": [4.4, -1.4], "turn": 50 },
+				{ "kind": "Jar", "at": [3.2, -0.8] },
+				{ "kind": "Jar", "at": [-3.6, -2] }
+			],
+			"bands": [
+				{
+					"foes": { "cutter": 4, "spearman": 2, "archer": 1 },
+					"at": [0, 2.6],
+					"roam": 2,
+					"sight": 8,
+					"gives": ["silver:15"]
+				}
+			],
+			"act": { "kind": "chest", "at": [2, -1.4], "gives": ["silver:18", "stuff:cloth:2"], "gear": 1 }
+		},
+		"kiln": {
+			"name": "炭窑",
+			"english": "Charcoal Kiln",
+			"reach": 8,
+			"solids": [
+				{
+					"kind": "rock",
+					"at": [0, -3],
+					"size": [6, 6],
+					"top": 2.4,
+					"round": true,
+					"bank": true
+				},
+				{ "kind": "rock", "at": [4.2, -0.8], "size": [2, 2], "top": 0.9, "round": true }
+			],
+			"props": [
+				{ "kind": "Crate", "at": [-3.8, 0] },
+				{ "kind": "Crate", "at": [-4.6, 1], "turn": 40 },
+				{ "kind": "Jar", "at": [2.2, 1.4] }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [12, 9] }],
+			"bands": [
+				{
+					"foes": { "hammerer": 1, "cutter": 3 },
+					"at": [0, 2.4],
+					"roam": 2,
+					"sight": 8,
+					"gives": ["silver:20"],
+					"gear": 1
+				}
+			],
+			"act": {
+				"kind": "chest",
+				"at": [0, -3],
+				"high": true,
+				"gives": ["silver:20", "stuff:iron:3"],
+				"gear": 1
+			}
+		},
+		"snakes": {
+			"name": "蛇窝子",
+			"english": "Snake Thicket",
+			"reach": 7,
+			"plants": [{ "kind": "Bamboo", "at": [0, 0], "size": [11, 9], "count": 34 }],
+			"bands": [
+				{
+					"foes": { "snake": 5 },
+					"at": [0, 0],
+					"roam": 3,
+					"ring": 3.4,
+					"sight": 9,
+					"gives": ["silver:10", "stuff:leaf:2"]
+				}
+			],
+			"act": { "kind": "chest", "at": [0, 0], "gives": ["silver:14", "stuff:clear:1"] }
+		},
+		"watchtower": {
+			"name": "旧望楼",
+			"english": "Old Watchtower",
+			"reach": 7,
+			"solids": [
+				{ "kind": "tower", "at": [0, -2], "size": [3.4, 3.4], "top": 5.4, "base": 5.2 },
+				{ "kind": "rock", "at": [3.6, -2.6], "size": [2.4, 2.4], "top": 1.6, "round": true }
+			],
+			"props": [{ "kind": "Post", "at": [-2.8, 1.2] }, { "kind": "Crate", "at": [-3.4, -1.4] }],
+			"bands": [
+				{
+					"foes": { "archer": 3, "shieldman": 2, "spearman": 1 },
+					"at": [0, 2.6],
+					"roam": 2.4,
+					"sight": 10,
+					"gives": ["silver:14"]
+				}
+			],
+			"act": {
+				"kind": "chest",
+				"at": [0, -2],
+				"high": true,
+				"gives": ["silver:25", "stuff:jade:1"],
+				"gear": 1
+			}
+		},
+		"leopard": {
+			"name": "豹子林",
+			"english": "Leopard's Tree",
+			"reach": 7,
+			"solids": [{ "kind": "rock", "at": [-3, -3], "size": [4, 4], "top": 1.9, "round": true }],
+			"props": [
+				{ "kind": "Pine", "at": [2.6, -3] },
+				{ "kind": "Pine", "at": [4.6, -0.6] },
+				{ "kind": "Pine", "at": [-5.4, 0.4] }
+			],
+			"bands": [
+				{
+					"foes": { "leopard": 1 },
+					"at": [0, 1],
+					"roam": 3,
+					"sight": 8,
+					"gives": ["silver:15", "stuff:hide:2"],
+					"gear": 1
+				}
+			]
 		}
 	},
 	"blessings": {

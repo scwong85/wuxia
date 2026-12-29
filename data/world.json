@@ -6,7 +6,7 @@
 			"english": "Creekside",
 			"place": "village",
 			"map": [0.12, 0.6],
-			"exits": [{ "to": "tea", "at": [25.6, 1.5] }],
+			"exits": [{ "to": "tea", "at": [25.6, 1.5] }, { "to": "oldroad", "at": [25.6, -11] }],
 			"board": { "at": [-20.5, -0.6], "turn": 20 },
 			"music": "calm",
 			"air": "water"
@@ -25,7 +25,13 @@
 					"needs": ["won:bamboo"],
 					"closed": "The mountain road is closed while bandits hold the valley."
 				},
-				{ "to": "shallows", "at": [12, 6] }
+				{ "to": "shallows", "at": [12, 6] },
+				{
+					"to": "oldroad",
+					"at": [-11.6, 6],
+					"needs": ["flag:open_tollbridge"],
+					"closed": "The bridge on the Old Road is out. From here it leads nowhere."
+				}
 			],
 			"board": { "at": [8.6, 1.2], "turn": -30 },
 			"music": "calm",
@@ -356,6 +362,15 @@
 			"battle_while": ["flag:chorus", "!flag:calm"],
 			"music": "calm",
 			"air": "wind"
+		},
+		"oldroad": {
+			"name": "古道",
+			"english": "Old Road",
+			"zone": "oldroad",
+			"map": [0.27, 0.82],
+			"exits": [{ "to": "village", "at": [-157.5, 8] }, { "to": "tea", "at": [157.5, -2] }],
+			"music": "road",
+			"air": "birds"
 		}
 	},
 	"people": {

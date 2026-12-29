@@ -72,7 +72,9 @@ func _show_zone(top: Control, zone: Roaming) -> void:
 	Screen.words(top, "What you have not seen yet is bare paper.", 18, 0.8)
 	var both: HBoxContainer = Screen.row(_book.rows, 18)
 	var sheet: ZoneSheet = ZoneSheet.new(_book.game)
-	sheet.custom_minimum_size = Vector2(HIGH * 4.0 / 3.0, HIGH) * 1.12
+	sheet.custom_minimum_size = _sheet_size(zone)
+	sheet.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	both.custom_minimum_size.y = HIGH * 1.12
 	both.add_child(sheet)
 	var list: VBoxContainer = Screen.column(both, 1.0, 6)
 	if not zone.my["marks"].is_empty():
@@ -90,7 +92,14 @@ func _show_zone(top: Control, zone: Roaming) -> void:
 	Screen.button(list, "Lay it out anew", func() -> void:
 		_book.close()
 		World.grounds.erase(_book.game.area())
-		_book.game.walk_to(_book.game.area(), "tea"), _book.game.shared.keeps() and zone.may_go())
+		_book.game.walk_to(_book.game.area(), World.area(_book.game.area())["exits"][0]["to"]), _book.game.shared.keeps() and zone.may_go())
+
+
+## As large as there is room, in the shape of the land.
+func _sheet_size(zone: Roaming) -> Vector2:
+	var half: Vector2 = Terrain.pair(zone.layout["half"])
+	var most: Vector2 = Vector2(HIGH * 1.65, HIGH * 1.12)
+	return half * minf(most.x / half.x, most.y / half.y)
 
 
 ## The small map, all of it at once.
