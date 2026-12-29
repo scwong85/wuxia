@@ -158,12 +158,17 @@ static func take_up_lessons(id: String, hero: HeroRecord) -> void:
 
 
 ## How many bands are left to beat, in one area or in "any".
+## Who lies in wait or runs away is met by chance, and nobody counts on them.
+static func is_extra(band: Dictionary) -> bool:
+	return band.has("hidden") or band.has("flees")
+
+
 static func bands_left(where: String, hero: HeroRecord) -> int:
 	var count: int = 0
 	for id: String in StyleData.world()["areas"]:
 		if where in [id, "any"]:
 			for i: int in area(id).get("bands", []).size():
-				count += int(roams(id, i, hero))
+				count += int(roams(id, i, hero) and not is_extra(area(id)["bands"][i]))
 	return count
 
 

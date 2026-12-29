@@ -1,6 +1,9 @@
 class_name HitResolver
 ## Settles an open hit window: who is touched, what it does and who hears about it.
 
+const CROWD_MS: float = 110.0  ## the longest pause for a blow on one of many: the long ones are for elites, bosses and finishers
+const STRUCK_MS: float = 70.0  ## the longest for a hero who is struck
+
 
 static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighter]) -> void:
 	var move: Dictionary = window["move"]
@@ -129,8 +132,10 @@ static func settle(attacker: Fighter, target: Fighter, move: Dictionary, away: V
 	if last:
 		var stop: float = StyleData.hit_stop(move, attacker.family())
 		var slowest: float = FightClock.HEAVY if hit["heavy"] else FightClock.LIGHT
-		attacker.clock.stop(stop, slowest)
-		target.clock.stop(stop, slowest)
+		if target is Foe and (target as Foe).rank() == "fodder" and not move.get("finisher", false):
+			stop = minf(stop, CROWD_MS)
+		attacker.clock.stop(stop, slowest, attacker.kit != null)
+		target.clock.stop(minf(stop, STRUCK_MS) if target.kit != null else stop, slowest, target.kit != null)
 	Events.hit_landed.emit(hit)
 	match hit["result"]:
 		"break":
@@ -150,7 +155,7 @@ static func parry(attacker: Fighter, target: Fighter, hit: Dictionary = {}, fami
 	hit.merge({"attacker": attacker, "target": target, "direction": (target.position - attacker.position).normalized(), "result": "parry"})
 	hit["at"] = (attacker.position + target.position) * 0.5 + Vector3(0, 1.3, 0)
 	attacker.clock.stop(110.0 if target.kit == null else 260.0)  # a moment to see it, and to answer
-	target.clock.stop(70.0)
+	target.clock.stop(70.0, FightClock.HEAVY, target.kit != null)
 	hit["broke"] = attacker.was_parried(target, float(reward["posture"]))
 	if not hit["broke"]:
 		match str(reward["effect"]):

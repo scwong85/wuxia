@@ -498,7 +498,8 @@ func _hear_snap(from: int, message: Array) -> void:
 	for at: int in range(1, all.size(), Wire.FOE):
 		var i: int = int(all[at - 1])
 		if not _stage.numbered.has(i):
-			continue  # far from here
+			_stage.missing(i)
+			continue  # far from here, or it lay in wait
 		var who: Foe = _stage.numbered[i]
 		if int(all[at + 8]) == Foe.WAITING:
 			continue

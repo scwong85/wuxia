@@ -11,6 +11,7 @@ const CELL: float = 4.0  ## metres to a dot of the uncovered map
 const SEES: float = 13.0
 const REACH: float = 2.3
 const MARK: float = 4.5
+const LAST: int = 12  ## so few enemies are shown on the map
 const HEAL: float = 0.1  ## of all health, for a beaten band
 
 
@@ -18,9 +19,8 @@ var about: Dictionary  ## its entry in data/zones.json
 var layout: Dictionary
 var fog: Image
 var veil: ImageTexture  ## the same, for the maps
-var my: Dictionary  ## {spent, felled, used: {spot: true}, marks: {mark: true}, at: the last of them, there: seconds it took to the far end, dots, seen}
-var blessed: float = 0.0  ## seconds
-var _strength: float = 0.0  ## of the blessing, as a share of all damage
+var my: Dictionary  ## {spent, used: {spot: true}, said: {line: true}, marks: {mark: true}, at: the last of them, there: seconds it took to the far end, dots, seen}
+var blessed: Dictionary[String, float] = {}  ## blessing -> seconds left
 var wager: int = -1  ## the spot whose bet is on
 var left: float = 0.0  ## seconds of it
 var _game: Journey
@@ -38,7 +38,7 @@ func _init(game: Journey, id: String) -> void:
 	layout = StyleData.place(World.area(id)["place"])
 	var key: String = "%s:%s" % [World.area(id)["place"], game.record.name]
 	if not World.zones_kept.has(key):
-		World.zones_kept[key] = {"spent": 0.0, "felled": 0, "used": {}, "marks": {}, "at": -1, "there": 0.0, "dots": 0, "seen": null}
+		World.zones_kept[key] = {"spent": 0.0, "used": {}, "said": {}, "marks": {}, "at": -1, "there": 0.0, "dots": 0, "seen": null}
 	my = World.zones_kept[key]
 	var size: Vector2i = Vector2i((Terrain.pair(layout["half"]) * 2.0 / CELL).ceil())
 	if my["seen"] == null:
@@ -47,7 +47,7 @@ func _init(game: Journey, id: String) -> void:
 	fog = my["seen"]
 	veil = ImageTexture.create_from_image(fog)
 	for band: Band in game.bands:
-		_total += band.kinds.size()
+		_total += band.kinds.size() * int(not World.is_extra(band.about))
 	_furnish()
 
 
@@ -59,14 +59,20 @@ func _furnish() -> void:
 				if not my["used"].has(i):
 					_chests[i] = Place.single("Chest")
 					_game.scenery.add_child(_chests[i])
-					_chests[i].position = _spot(act["at"])
-			"rescue", "wager":
+					_chests[i].position = _place_of(i)
+			"rescue", "wager", "shop", "plead":
 				var who: Person = Person.new("Hero")
 				_game.scenery.add_child(who)
 				who.dress(Appearance.stranger(int(act["look"])), {}, Color("#8d8a80"))
 				who.position = _spot(act["at"])
 				who.play(act.get("clip", "idle"))
 				_people[i] = who
+
+
+## Where one goes to for this spot. "high" is on top of whatever stands there: only a leap gets up.
+func _place_of(i: int) -> Vector3:
+	var act: Dictionary = layout["spots"][i]["act"]
+	return Fighter.land.footing(Terrain.pair(act["at"]), 9.0) if act.get("high", false) else _spot(act["at"])
 
 
 static func _spot(at: Array) -> Vector3:
@@ -83,9 +89,10 @@ func tick(delta: float) -> void:
 	for one: Person in _people.values():
 		if one.position.distance_to(_game.hero.position) < ANIMATED:
 			one.tick(delta)
-	if blessed > 0.0:
-		blessed -= delta
-		if blessed <= 0.0:
+	for id: String in blessed.keys():
+		blessed[id] -= delta
+		if blessed[id] <= 0.0:
+			blessed.erase(id)
 			_game.wear_record()
 	if wager >= 0:
 		_watch_the_wager(delta)
@@ -94,6 +101,7 @@ func tick(delta: float) -> void:
 		_look_in = 0.2
 		_uncover()
 		_watch_the_marks()
+		_listen()
 
 
 ## One enemy for each frame, so that nobody notices. The keeper makes them near everybody, the others near their own hero.
@@ -111,17 +119,61 @@ func _wake_and_rest() -> void:
 		if band.here:
 			if far > FAR + band.roam and band.mood in [Band.Mood.AWAY, Band.Mood.CALM]:
 				_game.take_away(band.scatter())
+			elif band.escaped and not band.gone and _game.shared.keeps():
+				_let_go(band)
+		elif band.about.has("hidden") and not band.sprung:
+			band.sprung = far < float(band.about["hidden"]) and not band.gone
 		elif far < NEAR + band.roam and far < least and not band.gone:
 			next = band
 			least = far
 	if next != null:
 		var foe: Foe = next.gather()
 		if foe != null:
-			foe.quiet = true
+			foe.quiet = not next.about.has("hidden")
 			_game.add_foe(foe)
 	for foe: Foe in _game.foes:
 		var coarse: bool = foe.position.distance_to(_game.hero.position) > ANIMATED
 		foe.step = 0.15 if coarse else 0.03 if Settings.low_detail() else 0.0
+
+
+## A thief was faster. Nobody is paid for that one.
+func _let_go(band: Band) -> void:
+	for foe: Foe in band.foes:
+		foe.show_art("gone", foe.position, foe.facing(), 1.2)
+	band.gone = true
+	World.beat(_game.area(), _game.bands.find(band), _game.record)
+	_game.take_away(band.scatter())
+
+
+## What people call out and what is worth a remark is written below the picture, once, and the game goes on.
+func _listen() -> void:
+	for i: int in layout["marks"].size():
+		if layout["marks"][i].has("line") and my["at"] == i:
+			_remark("mark%d" % i, "", layout["marks"][i]["line"])
+	for i: int in layout["spots"].size():
+		var spot: Dictionary = layout["spots"][i]
+		for line: Dictionary in Zone.piece(spot["piece"]).get("lines", []):
+			if my["said"].has("%d%s" % [i, line["when"]]):
+				continue
+			var bands: Array = spot["bands"].map(func(index: int) -> Band: return _game.bands[index])
+			var now: bool = false
+			match line["when"]:
+				"near":
+					now = not my["used"].has(i) and _spot(spot["at"]).distance_to(_game.hero.position) < float(line.get("reach", 12))
+				"fight":
+					now = bands.any(func(band: Band) -> bool: return band.mood == Band.Mood.FIGHT)
+				"beaten":
+					now = my["said"].has("%dfight" % i) and bands.all(func(band: Band) -> bool: return band.gone and band.paid)
+				"escaped":
+					now = my["said"].has("%dfight" % i) and bands.any(func(band: Band) -> bool: return band.gone and not band.paid)
+			if now:
+				_remark("%d%s" % [i, line["when"]], line.get("who", ""), line["text"])
+
+
+func _remark(key: String, who: String, text: String) -> void:
+	if not my["said"].has(key):
+		my["said"][key] = true
+		_game.hud.caption(who, text)
 
 
 func _uncover() -> void:
@@ -168,11 +220,27 @@ func _mark(i: int) -> Vector3:
 # --- The enemies
 
 func felled(who: Foe) -> void:
-	if who.number < 0:
-		return
-	my["felled"] += 1
-	if wager >= 0:
+	if who.number >= 0 and wager >= 0:
 		_due -= 1
+
+
+## How many of those that are counted have fallen, whoever did it.
+func felled_count() -> int:
+	var count: int = 0
+	for band: Band in _game.bands:
+		if not World.is_extra(band.about):
+			count += band.kinds.size() if band.gone else band.fallen.size()
+	return count
+
+
+## The last few, wherever they hide.
+func _last_ones() -> Array[Band]:
+	var made: Array[Band] = []
+	if _total - felled_count() <= LAST:
+		for band: Band in _game.bands:
+			if not band.gone and not World.is_extra(band.about):
+				made.append(band)
+	return made
 
 
 func beaten(band: Band) -> void:
@@ -180,13 +248,16 @@ func beaten(band: Band) -> void:
 	if hero.alive():
 		hero.health = minf(hero.health + hero.most_health * HEAL, hero.most_health)
 	_find_gear(int(band.about.get("gear", 0)), band.tier)
+	if not my["said"].has("last") and _total - felled_count() in range(1, LAST + 1):
+		my["said"]["last"] = true
+		_game.hud.toast("The last few enemies are marked on your map.", PaperTheme.SEAL, 8.0)
 
 
 func _find_gear(count: int, tier: int) -> void:
 	for i: int in count:
 		var item: Dictionary = Loot.roll(_game._rng, tier, 0.35, "", _game.record.families())
 		_game.record.take(item)
-		_game.hud.toast(Words.say("%s goes into the bag.") % Loot.title(item), Screen.grade_ink(item), 5.0)
+		_game.hud.gain(Words.say("Found: %s") % Loot.title(item), Screen.grade_ink(item))
 
 
 # --- The open spots
@@ -198,7 +269,7 @@ func _bands_left(i: int) -> bool:
 func nearby() -> Dictionary:
 	for i: int in layout["spots"].size():
 		var act: Dictionary = layout["spots"][i]["act"]
-		if act.is_empty() or my["used"].has(i) or wager == i or _spot(act["at"]).distance_to(_game.hero.position) > REACH or _bands_left(i):
+		if act.is_empty() or my["used"].has(i) or wager == i or _place_of(i).distance_to(_game.hero.position) > REACH or _bands_left(i):
 			continue
 		match act["kind"]:
 			"chest":
@@ -206,7 +277,12 @@ func nearby() -> Dictionary:
 			"rescue":
 				return {"text": Words.say("Speak to %s") % Zone.piece(layout["spots"][i]["piece"])["act"]["who"], "call": _hear_thanks.bind(i)}
 			"blessing":
-				return {"text": Words.say("Bow to the river god"), "call": _bow.bind(i)}
+				return {"text": Words.say("Lay your hand on the stone: %s") % Zone.blessing(act["blessing"])["name"], "call": _bow.bind(i)}
+			"plead":
+				return {"text": Words.say("Speak to %s") % _said(i)["who"], "call": _hear_plea.bind(i)}
+			"shop":
+				if not _game.in_fight():
+					return {"text": Words.say("Speak to %s") % _said(i)["who"], "call": func() -> void: _game.shop.open(act["shop"])}
 			"wager":
 				return {"text": Words.say("Speak to %s") % Zone.piece(layout["spots"][i]["piece"])["act"]["who"], "call": _hear_wager.bind(i)}
 	return {}
@@ -236,15 +312,40 @@ func _hear_thanks(i: int) -> void:
 
 func _bow(i: int) -> void:
 	_use(i)
-	blessed = float(layout["spots"][i]["act"]["seconds"])
-	_strength = float(layout["spots"][i]["act"]["damage"])
+	var id: String = layout["spots"][i]["act"]["blessing"]
+	blessed[id] = float(Zone.blessing(id)["seconds"])
 	_game.wear_record()
 	_game.hero.show_art("perfect", _game.hero.position, _game.hero.facing(), 2.0)
-	_game.hud.announce("River God", "For a minute, every blow of yours lands harder.")
+	_game.hud.announce(Zone.blessing(id)["name"], Zone.blessing(id)["about"])
 
 
-func damage() -> float:
-	return _strength if blessed > 0.0 else 0.0
+## What the blessings add, for Build.extra.
+func extra() -> Dictionary[String, float]:
+	var sum: Dictionary[String, float] = {}
+	for id: String in blessed:
+		var gives: Dictionary = Zone.blessing(id)["extra"]
+		for key: String in gives:
+			sum[key] = sum.get(key, 0.0) + float(gives[key])
+	return sum
+
+
+## Somebody needs a medicine, and pays with what they have.
+func _hear_plea(i: int) -> void:
+	var needs: String = _said(i)["needs"]
+	var pouch: Dictionary = _game.record.pouch
+	var answers: Dictionary[String, Callable] = {}
+	if pouch.get(needs, 0) > 0:
+		answers[Words.say("Give away: %s") % Craft.about(needs)["name"]] = func() -> void:
+			_game.talk.hush()
+			pouch[needs] -= 1
+			if pouch[needs] < 1:
+				pouch.erase(needs)
+			_game.hud.caption(_said(i)["who"], _said(i)["thanks"])
+			_use(i)
+		answers["\"Another day.\""] = _game.talk.hush
+	else:
+		answers["\"I've got nothing on me. I'll be back.\""] = _game.talk.hush
+	_game.talk.say(_said(i)["who"], _said(i)["text"], answers)
 
 
 func _hear_wager(i: int) -> void:
@@ -274,9 +375,9 @@ func _watch_the_wager(delta: float) -> void:
 func status() -> String:
 	if wager >= 0:
 		return Words.say("The bet: %d more in %d seconds") % [maxi(_due, 0), ceili(left)]
-	if blessed > 0.0:
-		return Words.say("The river god is with you: %d seconds") % ceili(blessed)
-	return Words.say("%s   ·   %d of %d beaten") % [World.area(_game.area())["name"], mini(my["felled"], _total), _total]
+	if not blessed.is_empty():
+		return "   ".join(blessed.keys().map(func(id: String) -> String: return "%s %d" % [Zone.blessing(id)["name"], ceili(blessed[id])]))
+	return Words.say("%s   ·   %d of %d beaten") % [World.area(_game.area())["name"], felled_count(), _total]
 
 
 func signs() -> Array[Dictionary]:
@@ -284,10 +385,13 @@ func signs() -> Array[Dictionary]:
 	var hero: Vector3 = _game.hero.position
 	for i: int in layout["spots"].size():
 		var act: Dictionary = layout["spots"][i]["act"]
-		if act.is_empty() or my["used"].has(i) or wager == i or _spot(act["at"]).distance_to(hero) > 14.0:
+		if act.is_empty() or my["used"].has(i) or wager == i or _place_of(i).distance_to(hero) > 14.0:
 			continue
-		var it: Dictionary = {"at": _spot(act["at"]) + Vector3(0, 2.5 if act["kind"] != "chest" else 1.4, 0), "ink": PaperTheme.SEAL, "text": Zone.piece(layout["spots"][i]["piece"])["name"]}
-		it["seal"] = {"chest": "箱", "rescue": "救", "blessing": "神", "wager": "赌"}[act["kind"]]
+		var it: Dictionary = {"at": _place_of(i) + Vector3(0, 2.5 if act["kind"] != "chest" else 1.4, 0), "ink": PaperTheme.SEAL, "text": Zone.piece(layout["spots"][i]["piece"])["name"]}
+		it["seal"] = {"chest": "箱", "rescue": "救", "blessing": "神", "wager": "赌", "shop": "商", "plead": "伤"}[act["kind"]]
+		if act["kind"] == "blessing":
+			it["seal"] = Zone.blessing(act["blessing"])["seal"]
+			it["text"] = Zone.blessing(act["blessing"])["name"]
 		made.append(it)
 	for band: Band in _game.bands:
 		if band.about.has("trait") and band.here and not band.foes.is_empty():
@@ -305,7 +409,9 @@ func map_points() -> Array[Dictionary]:
 	for i: int in layout["spots"].size():
 		var act: Dictionary = layout["spots"][i]["act"]
 		if not act.is_empty() and not my["used"].has(i) and has_seen(_spot(act["at"])):
-			made.append({"at": _spot(act["at"]), "kind": "find"})
+			made.append({"at": _place_of(i), "kind": "find"})
+	for band: Band in _last_ones():
+		made.append({"at": band.foes[0].position if band.up() else band.spot, "kind": "last"})
 	return made
 
 
@@ -338,18 +444,25 @@ func wake_up() -> void:
 
 ## The numbers of the test, line by line.
 func report() -> Array[PackedStringArray]:
-	var found: int = 0
-	var spots: int = 0
+	var spots: Vector2i = Vector2i.ZERO  # found and all
+	var chests: Vector2i = Vector2i.ZERO
+	var stones: Vector2i = Vector2i.ZERO
 	for i: int in layout["spots"].size():
-		var here: bool = has_seen(_spot(layout["spots"][i]["at"]))
-		if not about["fixed"].any(func(one: Dictionary) -> bool: return one["piece"] == layout["spots"][i]["piece"]):
-			spots += 1
-			found += int(here)
+		var spot: Dictionary = layout["spots"][i]
+		var kind: String = spot["act"].get("kind", "")
+		if kind == "chest":
+			chests += Vector2i(int(my["used"].has(i)), 1)
+		elif kind == "blessing":
+			stones += Vector2i(int(my["used"].has(i)), 1)
+		if not spot.has("small") and not about["fixed"].any(func(one: Dictionary) -> bool: return one["piece"] == spot["piece"]):
+			spots += Vector2i(int(has_seen(_spot(spot["at"]))), 1)
 	var made: Array[PackedStringArray] = [
 		["Time in here", clock(my["spent"])],
 		["To the old ferry", clock(my["there"]) if my["there"] > 0.0 else "–"],
-		["Enemies", "%d / %d" % [mini(my["felled"], _total), _total]],
-		["Open spots", "%d / %d" % [found, spots]],
+		["Enemies", "%d / %d" % [felled_count(), _total]],
+		["Open spots", "%d / %d" % [spots.x, spots.y]],
+		["Chests opened", "%d / %d" % [chests.x, chests.y]],
+		["Stones and shrines", "%d / %d" % [stones.x, stones.y]],
 		["Ground seen", "%d%%" % roundi(seen_share() * 100.0)],
 		["Pictures a second", "%d · %d ms" % [roundi(_stats.fps()), roundi(_stats.percentile(0.99))]]]
 	return made

@@ -285,12 +285,18 @@ static func zones(file: String, data: Dictionary) -> PackedStringArray:
 		_roaming("pieces.%s.bands" % id, one.get("bands", []), true, say)
 		if one.has("act") and (not ACTS.has(_object(one["act"]).get("kind")) or not _is_spot(_object(one["act"]).get("at"))):
 			say.call("pieces.%s.act" % id, "needs a place and one of %s" % ", ".join(ACTS))
+		for blessing: Variant in [_object(one.get("act")).get("blessing")] + _object(one.get("act")).get("any", []):
+			if blessing != null and not _object(data.get("blessings")).has(blessing):
+				say.call("pieces.%s.act" % id, "does not know the blessing %s" % blessing)
+		for line: Variant in one.get("lines", []):
+			if not _object(line).get("text") is String or not _object(line).get("when") in ["near", "fight", "beaten", "escaped"]:
+				say.call("pieces.%s.lines" % id, "need a text and one of near, fight, beaten, escaped")
 	for id: String in _object(data.get("zones")):
 		var one: Dictionary = _object(data["zones"][id])
 		for field: String in ["half", "start"]:
 			if not _is_spot(one.get(field)):
 				say.call("zones.%s.%s" % [id, field], "must be two numbers")
-		for kind: Variant in one.get("pool", []) + one.get("fixed", []).map(func(there: Variant) -> Variant: return _object(there).get("piece")):
+		for kind: Variant in one.get("pool", []) + (one.get("fixed", []) + one.get("scatter", [])).map(func(there: Variant) -> Variant: return _object(there).get("piece")):
 			if not pieces.has(kind):
 				say.call("zones.%s" % id, "does not know the piece %s" % kind)
 		if int(one.get("filled", 0)) > mini(one.get("pool", []).size(), one.get("open", []).size()):
@@ -331,7 +337,7 @@ static func place(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const ACTS: PackedStringArray = ["chest", "rescue", "blessing", "wager"]
+const ACTS: PackedStringArray = ["chest", "rescue", "blessing", "wager", "shop", "plead"]
 const SPREADS: PackedStringArray = ["flame", "frost", "earth", "wind", "void", "plain"]  ## the last is for the wandering 内功: ink as it is
 
 

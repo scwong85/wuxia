@@ -140,3 +140,20 @@ func test_soft_aim() -> void:
 	var far_off: Dictionary = SoftAim.pick(Vector2.ZERO, ahead, [Vector2(2.2, 2)])
 	assert_almost_eq(absf(rad_to_deg(ahead.angle_to(far_off["facing"]))), SoftAim.TURN, 0.1, "but only so far")
 	assert_eq(SoftAim.pick(Vector2.ZERO, ahead, [Vector2(0, -1), Vector2(0, 9)])["facing"], ahead)
+
+
+func test_a_hero_does_not_stop_again_and_again() -> void:
+	var hero: FightClock = FightClock.new()
+	var foe: FightClock = FightClock.new()
+	var lost: Vector2 = Vector2.ZERO
+	for i: int in 240:  # two seconds in a crowd, a heavy blow every tenth of a second
+		if i % 12 == 0:
+			hero.stop(110.0, FightClock.HEAVY, true)
+			foe.stop(110.0)
+		lost += Vector2(1.0 / 120.0 - hero.take(1.0 / 120.0), 1.0 / 120.0 - foe.take(1.0 / 120.0))
+	assert_lt(lost.x, 0.4, "time that a hero loses")
+	assert_gt(lost.y, 1.0)
+	for i: int in 240:
+		hero.take(1.0 / 120.0)
+	hero.stop(180.0, FightClock.HEAVY, true)
+	assert_almost_eq(hero.stop_left, 0.18, 0.001, "a single great blow keeps its weight")

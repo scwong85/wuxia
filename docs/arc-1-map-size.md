@@ -112,7 +112,28 @@ The five fallen places and all quests stay as planned. They now lie at the far e
 
 The bot always knows where the next group is and never stops to look at anything, so a person needs longer. The map page counts the real time.
 
-What the large land needed: scenery in tiles of 20 m, enemies that exist only within 32 m, a map that is painted once, and a check of only the nearby rocks. Entering takes 0.2 s on the computer that builds the game, and a step of the fight at most 9 ms. In a browser without a graphics card the zone was no slower than the bamboo grove. **Not measured: a real phone.** That is what the numbers on the map page are for.
+What the large land needed: scenery in tiles of 20 m, enemies that exist only within 32 m, a map that is painted once, and a check of only the nearby rocks. Entering takes 0.2 s on the computer that builds the game, and a step of the fight at most 9 ms. In a browser without a graphics card the zone was no slower than the bamboo grove. The first test on a real phone answered the rest:
+
+| Question | Answer from the play test |
+| --- | --- |
+| Does it run on a phone? | Yes, 50 to 60 pictures per second, no stutter |
+| Is the size right? | Yes, not too empty, but it wants more to find |
+| How long does it take? | **20 minutes** to explore everything, with 129 of 130 beaten and two falls. The bot needs 7 to 8, so a person who looks around needs about 2.5 times as long as the bot |
+| Do special leaders stand out? | Yes, by their longer health and special attacks |
+| Does it feel right? | Like exploring in Diablo, which is the aim |
+
+What that says about time: multiply the bot by 2.5 for a first visit. The other zones in this plan can be counted that way.
+
+### More to find (version 0.30.0)
+
+What the play test asked for:
+
+- **Every visit now has** 10 random spots out of 12, and on top of them about 6 chests on rocks that only a leap reaches, 8 small chests in far corners, 6 steles with one of four blessings, 3 chests that are bait for an ambush, and 2 thieves who run with their loot. A wounded traveller asks for a salve, and a peddler sells on the way. The chest on the stranded ship needs a leap too.
+- **The last 12 enemies are marked on both maps,** so nobody has to search for the last one. Thieves and ambushers do not count among the 130.
+- **Captions:** people call out and places are remarked upon in a line at the foot of the picture. The game never stops for it.
+- **What is got** stands large at the top centre, and the same thing adds up in one line.
+
+**Later:** entrances on the map that lead into a small dungeon for a side task.
 
 ## 7. Sources
 

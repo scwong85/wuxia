@@ -80,11 +80,11 @@ func test_who_has_fallen_stays_away_and_the_others_come_back() -> void:
 	_run(0.2)
 	assert_gt(game.record.xp, before)
 	assert_true(band.gone)
-	assert_eq(game.zone.my["felled"], band.kinds.size())
+	assert_eq(game.zone.felled_count(), band.kinds.size())
 	game.walk_to("tea", "shallows")
 	assert_null(game.zone)
 	game.walk_to("shallows", "tea")
-	assert_eq(game.zone.my["felled"], band.kinds.size(), "it is still the same ground")
+	assert_eq(game.zone.felled_count(), band.kinds.size(), "it is still the same ground")
 	assert_true(game.bands.any(func(other: Band) -> bool: return other.gone and other.spot == band.spot), "and they stay away")
 
 
@@ -124,7 +124,7 @@ func test_marks_are_where_one_wakes_up() -> void:
 
 func test_every_piece_gives_what_it_should() -> void:
 	var met: Dictionary[String, bool] = {}
-	for ground: int in 12:
+	for ground: int in 5:
 		World.grounds["shallows"] = ground
 		game.walk_to("shallows", "tea")
 		for i: int in game.zone.layout["spots"].size():
@@ -132,8 +132,12 @@ func test_every_piece_gives_what_it_should() -> void:
 			if spot["act"].is_empty() or met.has(spot["piece"]):
 				continue
 			met[spot["piece"]] = true
-			var at: Vector3 = Roaming._spot(spot["act"]["at"])
+			var at: Vector3 = game.zone._place_of(i)
 			for index: int in spot["bands"]:
+				if game.bands[index].about.has("hidden"):
+					_stand(at)
+					_run(0.3)
+					assert_true(game.bands[index].here, "they spring up")
 				_go_to(game.bands[index])
 				_stand(at)
 				assert_true(game.zone.nearby().is_empty(), "%s waits until nobody is left" % spot["piece"])
@@ -143,8 +147,15 @@ func test_every_piece_gives_what_it_should() -> void:
 			_stand(at)
 			var silver: int = game.record.silver
 			var there: Dictionary = game.zone.nearby()
-			assert_false(there.is_empty(), spot["piece"])
+			assert_false(there.is_empty(), "%s used %s wager %s left %s" % [spot["piece"], game.zone.my["used"], game.zone.wager, spot["bands"].map(func(b: int) -> Array: return [game.bands[b].kinds, game.bands[b].gone, game.bands[b].here, game.bands[b].fallen])])
+			if there.is_empty():
+				continue
+			game.record.pouch["salve"] = 1
 			(there["call"] as Callable).call()
+			if spot["act"]["kind"] == "shop":
+				assert_true(game.shop.visible)
+				game.shop.close()
+				continue
 			if spot["act"]["kind"] == "wager":
 				assert_true(game.talk.open())
 				game.zone.wager = i
@@ -154,15 +165,21 @@ func test_every_piece_gives_what_it_should() -> void:
 				_run(0.1)
 			elif spot["act"]["kind"] == "rescue":
 				game.talk.cancel()
+			elif spot["act"]["kind"] == "plead":
+				(game.talk.find_children("*", "Button", true, false).filter(func(one: Button) -> bool: return one.has_meta("first"))[0] as Button).pressed.emit()
+				await get_tree().process_frame
+				assert_eq(game.record.pouch.get("salve", 0), 0)
 			assert_true(game.zone.my["used"].has(i), spot["piece"])
 			if spot["act"].has("gives"):
 				assert_gt(game.record.silver, silver, spot["piece"])
 			else:
-				assert_gt(game.hero.build.extra.get("damage", 0.0), 0.3)
-				game.zone.blessed = 0.01
+				var id: String = spot["act"]["blessing"]
+				var gives: Dictionary = Zone.blessing(id)["extra"]
+				var with: float = game.hero.build.extra.get(gives.keys()[0], 0.0)
+				game.zone.blessed[id] = 0.01
 				_run(0.1)
-				assert_lt(game.hero.build.extra.get("damage", 0.0), 0.3)
-	assert_eq(met.size(), 5, "camp, cart, shrine, wager and perch: %s" % [met.keys()])
+				assert_almost_eq(with - game.hero.build.extra.get(gives.keys()[0], 0.0), float(gives.values()[0]), 0.001)
+	assert_eq(met.size(), 12, "every piece with something to do: %s" % [met.keys()])
 
 
 func test_leaders_stand_out() -> void:
@@ -193,3 +210,87 @@ func test_leaders_help_those_around_them() -> void:
 	pair[1].health = 1.0
 	pair[0]._lead_on(1.0)
 	assert_eq(pair[1].health, 1.0, "too far away")
+
+
+func _spot_of(piece: String) -> int:
+	for i: int in game.zone.layout["spots"].size():
+		if game.zone.layout["spots"][i]["piece"] == piece:
+			return i
+	return -1
+
+
+func test_a_chest_on_a_rock_needs_a_leap() -> void:
+	var i: int = _spot_of("high")
+	var at: Vector3 = game.zone._place_of(i)
+	assert_gt(at.y, 2.0)
+	game.hero.position = Fighter.land.footing(Fighter.flat(at) + Vector2(0, 3.4), 0.6)
+	assert_lt(game.hero.position.y, 1.0)
+	game._process(STEP)
+	assert_true(game.zone.nearby().is_empty(), "not from below")
+	assert_lt(Fighter.land.landing(game.hero.position, at, true).distance_to(at), 1.5, "a leap gets there")
+
+
+func test_a_thief_runs_and_can_get_away() -> void:
+	var band: Band = game.bands[game.zone.layout["spots"][_spot_of("thief")]["bands"][0]]
+	_go_to(band)
+	var silver: int = game.record.silver
+	game.hero.position = band.spot + Vector3(0, 0, 4)
+	_run(0.3)
+	assert_eq(band.mood, Band.Mood.FIGHT)
+	assert_false(game.hud._captions.is_empty(), "he shouts, and the game goes on")
+	assert_false(game.rests())
+	var thief: Foe = band.foes[0]
+	var from: Vector3 = thief.position
+	_run(4.0)
+	assert_gt(thief.position.distance_to(from), 7.0)
+	assert_eq(thief.state, Fighter.Kind.FREE, "he does not fight")
+	_run(21.0)
+	assert_true(band.gone)
+	assert_false(game.foes.has(thief))
+	assert_eq(game.record.silver, silver)
+	assert_eq(game.zone.felled_count(), 0, "he is not one of those that are counted")
+
+
+func test_the_last_ones_are_on_the_map() -> void:
+	assert_true(game.zone._last_ones().is_empty())
+	var counted: Array = game.bands.filter(func(band: Band) -> bool: return not World.is_extra(band.about))
+	for band: Band in counted.slice(1):
+		band.gone = true
+	assert_eq(game.zone._last_ones(), [counted[0]] as Array[Band])
+	assert_true(game.map_points().any(func(one: Dictionary) -> bool: return one["kind"] == "last"))
+	assert_true(MiniMap.FAR.has("last"), "also from far away")
+
+
+func test_what_is_got_adds_up() -> void:
+	game.hud._gains.clear()
+	for i: int in 3:
+		game.hud.gain("+2 " + str(Craft.about("iron")["name"]))
+	assert_eq(game.hud._gains.size(), 1)
+	assert_eq(game.hud._gains[0]["count"], 6)
+	for i: int in 2:
+		game.hud.gain(Words.say("+%d silver") % 5)
+	assert_eq(game.hud._gains[1]["count"], 10)
+	for one: String in ["+%d silver", "+%d experience"]:
+		assert_true(game.hud.is_gain(Words.say(one) % 5))
+	assert_false(game.hud.is_gain("Nobody laughs."))
+	game.hud._pass_time(9.0)
+	assert_true(game.hud._gains.is_empty())
+
+
+func test_the_small_map_leaves_the_thumbs_alone() -> void:
+	var before: bool = Settings.on_touch
+	Settings.on_touch = true
+	for size: Vector2 in [Vector2(1280, 720), Vector2(1560, 720), Vector2(1200, 554), Vector2(960, 540)]:
+		game.hud._bars.size = size
+		game.hud._corner.position.x = size.x - game.hud._corner.size.x - 16.0
+		game.hud._process(STEP)
+		var map: Rect2 = Rect2(game.hud.small_map.position, Vector2.ONE * MiniMap.SIDE * game.hud.small_map.scale.x)
+		var pads: TouchControls = TouchControls.new(game)
+		pads.size = size
+		pads.arrange()
+		for id: String in pads.pads:
+			var at: Vector2 = pads.pads[id]["at"]
+			var gap: float = at.distance_to(at.clamp(map.position, map.end)) - float(pads.pads[id]["r"])
+			assert_gt(gap, 4.0, "%s on a screen of %s" % [id, size])
+		pads.free()
+	Settings.on_touch = before

@@ -112,6 +112,9 @@ class ZoneSheet:
 			if one["kind"] in ["foe", "calm"]:
 				continue
 			var at: Vector2 = _on_paper(one["at"])
+			if one["kind"] == "last":
+				draw_circle(at, 5.0, MiniMap.INKS["last"], true, -1.0, true)
+				continue
 			draw_colored_polygon([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)] as PackedVector2Array, MiniMap.INKS[one["kind"]])
 		for i: int in _game.zone.layout["marks"].size():
 			var there: Vector2 = _on_paper(_game.zone._mark(i))
