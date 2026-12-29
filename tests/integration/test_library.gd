@@ -222,6 +222,11 @@ func _the_ice() -> void:
 			assert_eq(ferry.part, FerryFight.Part.WAIT if ferry.part != FerryFight.Part.ICE else FerryFight.Part.ICE)
 	_go(88, -8, 3.0)
 	assert_false(ferry.iced())
+	World.forget("Reed")  # as after a restart
+	game.walk_to("ship", "shallows")
+	game.walk_to("shallows", "ship")
+	game.hero.position = game.zone._place_of(0)
+	assert_false(game.zone.nearby().is_empty(), "the doorpost can be read")
 	assert_true(game.record.story.flags.has("ferry_quiet"))
 
 

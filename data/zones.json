@@ -1391,25 +1391,25 @@
 			"scatter": []
 		},
 		"ship": {
-			"half": [19.6, 7],
-			"start": [-16.6, 1.6],
+			"half": [23.6, 7],
+			"start": [-20.6, 1.6],
 			"harder": 999,
 			"water": [],
 			"solids": [
-				{ "kind": "deck", "at": [0, 0], "size": [38, 10.6], "top": 0.1 },
+				{ "kind": "deck", "at": [-2, 0], "size": [42, 10.6], "top": 0.1 },
 				{
 					"kind": "panel",
-					"at": [-12.6, -5.2],
-					"size": [12.8, 0.4],
+					"at": [-14.6, -5.2],
+					"size": [16.8, 0.4],
 					"top": 2.9,
 					"hull": true
 				},
 				{ "kind": "panel", "at": [0, -5.2], "size": [12, 0.4], "top": 2.9, "hull": true },
 				{ "kind": "tallies", "at": [12.6, -5.2], "size": [12.8, 0.4], "top": 3.1 },
-				{ "kind": "panel", "at": [0, 5.4], "size": [38, 0.4], "top": 0.8, "hull": true },
+				{ "kind": "panel", "at": [-2, 5.4], "size": [42, 0.4], "top": 0.8, "hull": true },
 				{
 					"kind": "panel",
-					"at": [-18.9, 0],
+					"at": [-22.9, 0],
 					"size": [10.6, 0.4],
 					"top": 2.7,
 					"turn": 90,
@@ -1489,11 +1489,11 @@
 			"roads": [],
 			"fixed": [
 				{ "piece": "ship_log", "at": [10.2, -3.5] },
-				{ "piece": "ship_snakes", "at": [-12.4, -1] },
+				{ "piece": "ship_snakes", "at": [-10.4, -1] },
 				{ "piece": "ship_robbers", "at": [0, 0.6] },
 				{ "piece": "ship_cabin", "at": [12.6, 0.2] }
 			],
-			"marks": [{ "name": "舱口", "english": "Hatch", "at": [-16.6, 1.6] }],
+			"marks": [{ "name": "舱口", "english": "Hatch", "at": [-20.6, 1.6] }],
 			"goal": 0,
 			"open": [],
 			"filled": 0,
@@ -1578,7 +1578,8 @@
 				"at": [6.4, 0.4],
 				"once": "read_doorpost",
 				"text": "They'd cut a notch into the post for every year, as high as the river came, and burned the year in next to it. There were sixty-one of them. Halfway down there was a place where there wasn't any notch. There was only a flat spot, planed off, very smooth. Next to it, lower than all the others, there was a sliver of the old cut that the plane had missed.",
-				"gives": ["flag:read_doorpost", "xp:20"]
+				"gives": ["flag:read_doorpost", "xp:20"],
+				"if": ["flag:ferry_quiet"]
 			}
 		},
 		"ship": {

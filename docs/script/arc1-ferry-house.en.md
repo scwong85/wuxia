@@ -1,6 +1,6 @@
 # Chapter 1: The Library and the Ferry House
 
-*For you to read. None of it is in the game yet. It goes on from the morning after [Willow Bend](arc1-old-road.en.md). Sections 1 and 2 are the arrival you know from [Chapter 1](arc1-chapter1.en.md), changed so that the other places are still out there and you're the one who has to go. The rest is new.*
+*In the game since version 0.34.0. It goes on from the morning after [Willow Bend](arc1-old-road.en.md). Sections 1 and 2 are the arrival you know from [Chapter 1](arc1-chapter1.en.md), changed so that the other places are still out there and you're the one who has to go. The rest is new.*
 
 *"■" is a caption while you play. "▸" is something you can choose to say. "◇" marks people you may talk to or walk past. Square brackets say what you are doing.*
 
@@ -10,7 +10,19 @@
 
 [Leave the Old Road at its east end. The library lies before you]
 
-The library of Green Eaves stood in the middle of a pond, as if it had waded in to get away from people. There were roofs above roofs, all of them tiled in green, and it had rained in the night and they were still dripping, every one on a different beat. A long plank bridge led out to the gate. On the bridge four masters were having an argument.
+As the pond comes into sight, your master speaks. It depends on where you belong:
+
+*(Sword sect.)* ■ "Well," said Master Wenren. "That's home. Yours, too, as of now." And then, lower: "The third board of the bridge is loose. Don't tell the guests."
+
+*(Dagger sect.)* ■ "That's Wenren's house," said Aunt Jiu. "Green Eaves. Watch what you say in there. They write everything down."
+
+*(Spear sect.)* ■ "Green Eaves!" said Captain Huo. "The whole sect lives in there, and every one of 'em's got his nose in a book! Wipe your boots. Wenren'll never say it, but he looks."
+
+*(Ice sect.)* ■ "Wenren's house," said Mistress Shen. "We're guests. Guests are quiet."
+
+*(Staff sect.)* ■ "That's Green Eaves," said Elder Shi. "Biggest house of the five of us, and not one good meal in it. They only think of books."
+
+This was the house of Green Eaves, the seat of the sword sect. It stood in the middle of a pond, as if it had waded in to get away from people. There were roofs above roofs, all of them tiled in green, and it had rained in the night and they were still dripping, every one on a different beat. A long plank bridge led out to the gate. On the bridge four masters were having an argument.
 
 You could hear it from the shore. Every one of them had left Creekside by a different road, and every one of them had turned back. There was a hamlet in the east. There was a ferry house in the north, and an inn, and a brickyard with sixty men in it. And in all of them the people were sitting at their tables, saying the same thing.
 

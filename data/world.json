@@ -1402,7 +1402,7 @@
 			"zone": "ship",
 			"inside": true,
 			"map": [0.76, 0.8],
-			"exits": [{ "to": "shallows", "at": [-18, 2.4] }],
+			"exits": [{ "to": "shallows", "at": [-22, 2.4] }],
 			"music": "road",
 			"air": "wind",
 			"light": "#c9b99c",
@@ -3282,6 +3282,21 @@
 				{
 					"if": ["flag:in_house"],
 					"text": "Their cook quit in the fall. Since then the pupils have been taking turns. Alphabetically. We're at a boy who thinks that salt is a rumor."
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
 				},
 				{
 					"if": ["task:waiting=2", "!has:lunch"],
@@ -5778,7 +5793,8 @@
 				"mate_quiet",
 				"great_boar",
 				"ba_fed"
-			]
+			],
+			"places": ["library", "shallows", "ship"]
 		}
 	]
 }

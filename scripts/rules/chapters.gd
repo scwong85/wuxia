@@ -61,5 +61,6 @@ static func _undo(one: Dictionary, hero: HeroRecord) -> void:
 		story.items.erase(thing)
 	story.flags = PackedStringArray(Array(story.flags).filter(func(flag: String) -> bool:
 		return not one.get("forgets", []).any(func(start: String) -> bool: return flag.begins_with(start))))
-	if story.seen.has(one["area"]):
-		story.seen.remove_at(story.seen.find(one["area"]))
+	for place: String in [one["area"]] + one.get("places", []):
+		if story.seen.has(place):
+			story.seen.remove_at(story.seen.find(place))
