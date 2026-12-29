@@ -113,11 +113,18 @@ func _name_and_school(list: Node) -> void:
 		Screen.words(list, "The prologue teaches everything that a hero needs. It takes about half an hour, and at its end you choose your sect.", 17, 0.8)
 		Screen.main_button(list, "Begin the story", is_done.emit).custom_minimum_size = Vector2(280, 60)
 		Screen.words(list, "For whoever has played it before:", 17, 0.7)
-		Screen.button(list, "Skip the prologue and choose a sect", func() -> void:
+		Screen.button(list, "Skip the prologue: start with chapter 1", func() -> void:
 			_skips = true
 			open())
 		return
 	Screen.words(list, "拜师: choose your sect. It teaches you its 内功 and its weapon. There is only one in a life; other styles find you on the road.", 17, 0.85)
+	sects(list, func(id: String) -> void:
+		school = id
+		is_done.emit())
+
+
+## The five sects, each with a button to join it. `picked` hears which.
+static func sects(list: Node, picked: Callable) -> void:
 	for id: String in StyleData.schools():
 		var about: Dictionary = StyleData.schools()[id]
 		var line: HBoxContainer = Screen.row(Screen.slip(list))
@@ -128,9 +135,7 @@ func _name_and_school(list: Node) -> void:
 		Screen.words(text, str(about["name"]), 22, 1.0, Color(str(about["ink"])))
 		Screen.words(text, about["about"], 17)
 		Screen.words(text, "%s   ·   %s" % [Screen.art_name(about["inner"]), "   ·   ".join(PackedStringArray(about["styles"].map(Screen.art_name)))], 16, 0.75)
-		Screen.main_button(line, "Join", func() -> void:
-			school = id
-			is_done.emit())
+		Screen.main_button(line, "Join", picked.bind(id))
 
 
 func _foot(right: Node) -> void:

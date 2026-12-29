@@ -184,6 +184,11 @@ func signs() -> Array[Dictionary]:
 	return []
 
 
+## What the hero has to do, see QuestList: {id, main, tag, name, text, at}.
+func quests() -> Array[Dictionary]:
+	return []
+
+
 ## Marks for the small map: {at, kind}, see MiniMap.
 func map_points() -> Array[Dictionary]:
 	var made: Array[Dictionary] = []

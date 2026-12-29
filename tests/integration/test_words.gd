@@ -22,6 +22,9 @@ func before_each() -> void:
 	hero.styles["tingyu"]["ways"] = [0, 1, -1]
 	hero.inners[hero.inner]["points"] = 120.0
 	hero.schools["qingyan"]["standing"] = 80
+	hero.story.act(["start:roadhome", "start:soup", "start:letter", "step:roadhome=4"], hero)
+	hero.story.done.append("first_lesson")
+	hero.story.ahead.clear()
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 7
 	for i: int in 20:
@@ -52,7 +55,7 @@ func _look_at(where: Node, page: String) -> void:
 func test_no_page_mixes_the_languages() -> void:
 	for which: String in Words.LANGUAGES:
 		_speak(which)
-		for tab: String in ["self", "points", "arts", "gear", "schools", "way"]:
+		for tab: String in ["self", "points", "arts", "gear", "schools", "quests", "way", "map"]:
 			game.ledger.open(tab)
 			_look_at(game.ledger, tab)
 		var kept: Dictionary = game.record.to_data()
@@ -113,6 +116,12 @@ func test_no_page_mixes_the_languages() -> void:
 		game.shop.close()
 		game.title.show_heroes()
 		_look_at(game.title, "title")
+		game.title.show_chapters(1, game.record)
+		_look_at(game.title, "chapters")
+		for one: Dictionary in Chapters.all():
+			for who: HeroRecord in [game.record, HeroRecord.begin("Test", 0, "")]:
+				game.title._ask_chapter(1, who, one["id"])
+				_look_at(game.title, "chapter " + one["id"])
 		game.title._make(3)
 		for step: String in LookPage.STEPS:
 			game.title._maker.open(step)
@@ -123,6 +132,13 @@ func test_no_page_mixes_the_languages() -> void:
 		await wait_process_frames(2)
 		_look_at(game.hud, "hud")
 		_look_at(game.practice, "practice")
+		for quest: Dictionary in game.quests():
+			for part: String in ["tag", "name", "text"]:
+				var line: Label = add_child_autofree(Label.new())
+				line.text = quest[part]
+				var paper: Node = add_child_autofree(Node.new())
+				line.reparent(paper)
+				_look_at(paper, "quest " + quest["id"])
 		for text: String in [game._next_step(), game.status(), game.leaving(), Settings.label("leap"), Settings.label("light")]:
 			var one: Label = Label.new()
 			one.text = text

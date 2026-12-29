@@ -512,6 +512,11 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 		say.call("opening.edition", "must be a number, another one whenever the steps of the prologue change")
 	if not areas.has(opening.get("area")) or not tasks.has(opening.get("task")) or not StyleData.player_styles().has(str(opening.get("style"))):
 		say.call("opening", "needs an area, a task and a style")
+	for one: Variant in data.get("chapters", []):
+		var chapter: Dictionary = _object(one)
+		_texts("chapters.%s" % chapter.get("id"), chapter, ["id", "seal", "name", "english", "about"], say)
+		if not areas.has(chapter.get("area")) or chapter.get("tasks", []).is_empty() or not tasks.has_all(chapter["tasks"]) or not things.has_all(chapter.get("things", [])):
+			say.call("chapters.%s" % chapter.get("id"), "needs an area and tasks and things that exist")
 	for id: String in _object(data.get("scenes")):
 		var one: Dictionary = _object(data["scenes"][id])
 		if one.get("lines", []).is_empty():
@@ -685,7 +690,7 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "does not understand %s" % one)
 		elif kind in ["has", "item", "lose"] and not things.has(one.get_slice(":", 1)):
 			say.call(here, "names a thing that does not exist: %s" % one)
-		elif kind in ["learn", "knows"] and not _is_art(one.get_slice(":", 1)):
+		elif kind in ["learn", "knows"] and one != "learn:own" and not _is_art(one.get_slice(":", 1)):
 			say.call(here, "names an art that does not exist: %s" % one)
 		elif kind == "scene" and not _object(all_of_it.get("scenes")).has(one.get_slice(":", 1)):
 			say.call(here, "names a scene that does not exist: %s" % one)

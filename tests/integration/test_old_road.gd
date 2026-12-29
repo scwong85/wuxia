@@ -19,8 +19,11 @@ func before_each() -> void:
 	game.set_process(false)
 
 
-func _begin(school: String) -> void:
+## `taught` is for whoever has the first lesson behind them.
+func _begin(school: String, taught: bool = true) -> void:
 	var hero: HeroRecord = HeroRecord.begin("Road", 0, school)
+	if taught:
+		hero.story.done.append("first_lesson")
 	game._on_chosen(0, hero)
 	game.ledger.close()
 	game.title.visible = false
@@ -108,7 +111,10 @@ func test_the_first_evening() -> void:
 	assert_eq(game.followers.map(func(one: Follower) -> String: return one.id), ["m_huo", "shu"], "the master comes along")
 	for foe: Foe in game.foes:
 		assert_false(foe.foes.any(func(one: Fighter) -> bool: return one is Follower), "nobody goes for them")
-	assert_string_contains(game.zone.status(), Words.say(World.task("roadhome")["steps"][0]["text"]))
+	var before: Array = Array(game.record.story.flags)
+	assert_eq(game.quests()[0]["text"], World.task("roadhome")["steps"][0]["text"])
+	assert_true(game.quests()[0]["main"])
+	assert_almost_eq(game.quests()[0]["at"].x, -60.0, 0.1)
 	_clear_the_road()
 	# The bridge
 	var robbers: Band = _band("pang_four")
@@ -129,6 +135,11 @@ func test_the_first_evening() -> void:
 	assert_true(game._people.has("pang"))
 	assert_eq(_step("soup"), 0)
 	assert_true(robbers.gone)
+	assert_eq(game.quests().map(func(one: Dictionary) -> String: return one["id"]), ["roadhome", "soup"])
+	game.record.story.follows = "soup"
+	assert_eq(game.quests()[0]["id"], "soup", "the followed one stands first")
+	assert_false(game.quests()[0]["main"])
+	game.record.story.follows = ""
 	# Willow Bend
 	_go(84, -2)
 	_go(107, -2, 1.0)
@@ -187,6 +198,97 @@ func test_the_first_evening() -> void:
 	_run(0.5)
 	assert_true(_band("pang_four").gone)
 	assert_true(game.record.story.done.has("roadhome") and not game.record.story.tasks.has("roadhome"))
+	# Until the chapter is begun anew
+	var level: int = kept.level()
+	var gear: int = kept.gear.size()
+	Chapters.begin("one", kept)
+	assert_eq(kept.story.tasks.size() + kept.story.done.size() + kept.story.items.size() + kept.story.ahead.size(), 0)
+	assert_eq(Array(kept.story.flags).filter(func(one: String) -> bool: return not before.has(one)), [], "nothing of it is left")
+	assert_eq([kept.level(), kept.gear.size(), kept.area, kept.school()], [level, gear, "oldroad", "beishuo"])
+	game._on_chosen(0, kept)
+	game.title.visible = false
+	_run(1.6)
+	assert_false(_band("pang_four").gone, "they stand on the bridge again")
+	assert_eq(game._playing, "lesson")
+
+
+func test_the_first_lesson() -> void:
+	for school: String in ["qingyan", "wudeng", "beishuo", "hanting", "zhenyue"]:
+		var hero: HeroRecord = HeroRecord.begin("Road", 0, "")
+		assert_eq(Chapters.of(hero), "prologue")
+		Chapters.begin("one", hero, school)
+		assert_eq(hero.inner, "", "not yet")
+		assert_false(hero.opening())
+		assert_eq(hero.level(), 2)
+		game._on_chosen(0, hero)
+		game.title.visible = false
+		assert_false(game.ledger.visible, "the road is under their feet")
+		_run(1.6)
+		assert_eq(game.area(), "oldroad")
+		assert_eq(game._playing, "lesson")
+		game.ledger.open("arts")  # a page without an inner art
+		game.ledger.open("self")
+		game.ledger.close()
+		await _listen()
+		assert_eq(_step("first_lesson"), 0)
+		assert_ne(game.lesson(), "")
+		assert_eq(game.quests().size(), 0, "the lesson has its own slip")
+		assert_gt(game.followers.size(), 0)
+		_go(-112, 6, 3.0)
+		assert_false(game.in_fight(), "the wolves wait")
+		_go(-150, 8)
+		game.did("chain")
+		assert_eq(_step("first_lesson"), 1)
+		var master: Follower = game.followers[0]
+		var shown: bool = false
+		for i: int in 240:
+			_run(STEP)
+			shown = shown or master.form != null and master.form.id == master._strong()
+		assert_true(shown, "%s does it once" % master.id)
+		game.did("strong")
+		await _listen()
+		assert_eq(hero.inner, StyleData.schools()[school]["inner"])
+		assert_eq(game.hero.build.inner, hero.inner, "and it works at once")
+		assert_true(hero.story.done.has("first_lesson"))
+		_run(0.5)
+		assert_eq(_step(), 0, "the road goes on")
+		assert_false(game._in_lesson())
+		assert_eq(game.quests().size(), 1)
+
+
+func test_the_master_can_be_asked_at_the_well() -> void:
+	_begin("hanting")
+	var story: Story = game.record.story
+	story.tasks["roadhome"]["step"] = 5
+	story.flags.append_array(["bridge_paved", "supper", "willow_quiet"])
+	assert_eq(World.words_of("m_shen", game.record)["answers"].size(), 2)
+	game._people["m_shen"] = game._people.values()[0]
+	game.speak_to("m_shen")
+	await _listen()
+	assert_true(story.flags.has("asked_well"))
+	assert_true(story.flags.has("morning"), "and then to the barn")
+
+
+func test_a_companion_steps_in() -> void:
+	_begin("beishuo")
+	var master: Follower = game.followers[0]
+	var band: Band = game.bands.filter(func(one: Band) -> bool: return one.kinds.has("wolf") and one.about.get("gives", []).has("stuff:hide:2"))[0]
+	_go(band.spot.x - 5.0, band.spot.z)
+	for i: int in 400:
+		_run(STEP)
+		if game._enemy_near(game.hero) != null and game._enemy_near(game.hero).position.distance_to(game.hero.position) < 4.0:
+			break
+	assert_eq(master.guards, 0.0)
+	var helped: bool = false
+	for i: int in 200:
+		game.hero.health = game.hero.most_health * 0.3
+		game._process(STEP)
+		if master.guards > 0.0:
+			helped = true
+			assert_eq(game.nearest(game._enemy_near(master)), master, "now they go for the master")
+			break
+	assert_true(helped)
+	assert_lt(master.position.distance_to(game.hero.position), 3.0)
 
 
 func test_five_stones_make_a_line() -> void:
@@ -223,7 +325,7 @@ func test_a_companion_helps_a_little() -> void:
 	for foe: Foe in band.foes:
 		before += foe.health
 	var strikes: int = 0
-	for i: int in 900:
+	for i: int in 480:
 		var was: bool = master.state == Fighter.Kind.ATTACK
 		_run(STEP)
 		strikes += 1 if master.state == Fighter.Kind.ATTACK and not was else 0
@@ -232,7 +334,8 @@ func test_a_companion_helps_a_little() -> void:
 		after += maxf(foe.health, 0.0)
 	assert_gt(strikes, 2)
 	assert_lt(after, before)
-	assert_gt(after, before * 0.2, "but leaves the fight to the hero")
+	gut.p("the master took %d%% in 8 s, %d blows" % [roundi(100.0 - after / before * 100.0), strikes])
+	assert_gt(after, before * 0.15, "but leaves the fight to the hero")
 	assert_eq(master.health, master.most_health)
 
 

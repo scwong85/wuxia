@@ -547,9 +547,10 @@ func _draw_signs() -> void:
 	var taken: Rect2 = _draw_lesson()
 	_draw_gains(maxf(100.0, taken.end.y + 4.0))
 	_draw_caption()
+	var under: float = QuestList.draw(_bars, _arena)
 	for i: int in _toasts.size():
 		var there: float = clampf(_toasts[i]["left"] * 1.5, 0.0, 1.0)
-		var at: Vector2 = Vector2(24, 104 + i * 26)
+		var at: Vector2 = Vector2(24, under + 20 + i * 26)
 		_bars.draw_string_outline(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 640, 19, 6, Color(PaperTheme.PAPER, 0.9 * there))
 		_bars.draw_string(PaperTheme.font(), at, _toasts[i]["text"], HORIZONTAL_ALIGNMENT_LEFT, 640, 19, Color(_toasts[i]["ink"], there))
 	for one: Dictionary in _arena.signs():
