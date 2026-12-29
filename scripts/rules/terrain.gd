@@ -9,6 +9,10 @@ const DEEP: float = -9.0  ## falling below this height ends in the abyss
 const TALL: float = 1.8
 const BANK: float = 0.1  ## metres that everybody on foot keeps away from water
 const AHEAD: float = 0.2  ## and as much again in front of their feet
+const MANY: int = 40  ## solids from which on it pays to look only at those nearby
+const NONE: Array[Dictionary] = []
+const CELL: float = 5.0
+const MARGIN: float = 1.7  ## no question here reaches further beyond a spot than this
 const ALONG: PackedFloat32Array = [0.35, 0.7, 1.05, 1.4]  ## radians by which a step turns aside at the edge of water
 
 ## Each: at (Vector2), half (Vector2), turn (radians), round, base, top, and ridge for a roof whose top is at the middle.
@@ -17,6 +21,10 @@ var waters: Array[Dictionary] = []
 var floors: Array[Dictionary] = []  ## with an abyss: the only places that have ground
 var abyss: bool = false
 var half: Vector2 = Vector2(INF, INF)  ## nobody leaves this rectangle
+var picture: Image  ## the ground of a zone as its map shows it, see ZonePaint; a small place is drawn from its shapes
+var _cells: Dictionary[Vector2i, Array] = {}  ## which solids lie near each cell; only a place with many needs it
+var _wet_cells: Dictionary[Vector2i, Array] = {}
+var _sorted: int = -1  ## how many solids were there when the cells were made
 
 
 static func from_layout(layout: Dictionary) -> Terrain:
@@ -37,6 +45,52 @@ static func from_layout(layout: Dictionary) -> Terrain:
 	for one: Dictionary in layout.get("floors", []):
 		made.floors.append(_shape(one))
 	return made
+
+
+## The solids that matter at a spot, in their order.
+func near(p: Vector2) -> Array[Dictionary]:
+	if solids.size() < MANY:
+		return solids
+	_sort()
+	return _cells.get(_cell(p), NONE)
+
+
+func _waters_near(p: Vector2) -> Array[Dictionary]:
+	if solids.size() < MANY:
+		return waters
+	_sort()
+	return _wet_cells.get(_cell(p), NONE)
+
+
+func _sort() -> void:
+	if _sorted == solids.size():
+		return
+	_sorted = solids.size()
+	_put_in_cells(solids, _cells)
+	_put_in_cells(waters, _wet_cells)
+
+
+static func _put_in_cells(shapes: Array[Dictionary], cells: Dictionary[Vector2i, Array]) -> void:
+	cells.clear()
+	for one: Dictionary in shapes:
+		var size: Vector2 = one["half"]
+		if one["round"]:
+			size = Vector2(size.x, size.x)
+		else:
+			var turn: float = one["turn"]
+			size = Vector2(absf(cos(turn)) * size.x + absf(sin(turn)) * size.y, absf(sin(turn)) * size.x + absf(cos(turn)) * size.y)
+		size += Vector2(MARGIN, MARGIN)
+		var from: Vector2i = _cell((one["at"] as Vector2) - size)
+		var to: Vector2i = _cell((one["at"] as Vector2) + size)
+		for x: int in range(from.x, to.x + 1):
+			for y: int in range(from.y, to.y + 1):
+				if not cells.has(Vector2i(x, y)):
+					cells[Vector2i(x, y)] = [] as Array[Dictionary]
+				cells[Vector2i(x, y)].append(one)
+
+
+static func _cell(p: Vector2) -> Vector2i:
+	return Vector2i((p / CELL).floor()) if p.is_finite() else Vector2i.ZERO
 
 
 static func pair(list: Array) -> Vector2:
@@ -78,7 +132,7 @@ func ground(p: Vector2) -> float:
 ## What somebody at height `y` stands on, or would fall to.
 func surface(p: Vector2, y: float = INF) -> float:
 	var best: float = ground(p)
-	for solid: Dictionary in solids:
+	for solid: Dictionary in near(p):
 		if covers(solid, p):
 			var top: float = top_of(solid, p)
 			if top > best and top <= y + STEP:
@@ -93,7 +147,7 @@ func wet(p: Vector2, y: float) -> bool:
 
 ## The same at any height: whoever comes down from here falls into it.
 func over_water(p: Vector2, y: float, more: float = 0.0) -> bool:
-	return waters.any(func(one: Dictionary) -> bool: return covers(one, p, more)) and surface(p, y) <= 0.01
+	return _waters_near(p).any(func(one: Dictionary) -> bool: return covers(one, p, more)) and surface(p, y) <= 0.01
 
 
 ## Where a step on foot from `from` to `to` ends: water stops it, or turns it along the bank or the side of a bridge.
@@ -121,11 +175,11 @@ func _enters(from: Vector2, step: Vector2, y: float) -> bool:
 ## Moves a point out of everything too high to walk up, out of water and back inside the bounds.
 func push_out(p: Vector2, y: float, radius: float, dry: bool = true) -> Vector2:
 	for turn: int in 2:
-		for solid: Dictionary in solids:
+		for solid: Dictionary in near(p):
 			if y + STEP < top_of(solid, p) and y + TALL > float(solid["base"]) and covers(solid, p, radius):
 				p = _out_of(solid, p, radius)
 	if dry and y < 0.4:
-		for water: Dictionary in waters:
+		for water: Dictionary in _waters_near(p):
 			if covers(water, p, 0.1) and surface(p, y) <= 0.01:
 				p = _out_of(water, p, 0.12)
 	return p.clamp(-half, half)
@@ -146,7 +200,7 @@ static func _out_of(shape: Dictionary, p: Vector2, radius: float) -> Vector2:
 
 ## The wall that somebody at `p` runs against when moving `way`, or an empty dictionary: {"out": direction away from it, "solid"}.
 func wall(p: Vector2, y: float, way: Vector2, radius: float) -> Dictionary:
-	for solid: Dictionary in solids:
+	for solid: Dictionary in near(p):
 		if y + STEP >= top_of(solid, p) or y + 0.6 < float(solid["base"]) or not covers(solid, p, radius + 0.12):
 			continue
 		var out: Vector2 = (p - _nearest_inside(solid, p))
@@ -176,8 +230,8 @@ func ray(from: Vector3, way: Vector3) -> Vector3:
 		at += step
 		if at.y <= 0.0:
 			break
-		for solid: Dictionary in solids:
-			var p: Vector2 = Vector2(at.x, at.z)
+		var p: Vector2 = Vector2(at.x, at.z)
+		for solid: Dictionary in near(p):
 			if covers(solid, p):
 				var top: float = top_of(solid, p)
 				if at.y <= top and at.y - step.y >= top - 0.05:
@@ -224,7 +278,7 @@ func _landing_at(p: Vector2, highest: float) -> Vector3:
 ## Whether something solid is at this point, so a missile stops there.
 func blocks(at: Vector3) -> bool:
 	var p: Vector2 = Vector2(at.x, at.z)
-	return solids.any(func(one: Dictionary) -> bool: return at.y > float(one["base"]) and covers(one, p, -0.1) and at.y < top_of(one, p) - 0.1)
+	return near(p).any(func(one: Dictionary) -> bool: return at.y > float(one["base"]) and covers(one, p, -0.1) and at.y < top_of(one, p) - 0.1)
 
 
 ## Whether one step this way stays on the level and dry.
@@ -243,7 +297,7 @@ func clear(from: Vector2, to: Vector2, y: float) -> bool:
 		var next: float = surface(p, level)
 		if absf(next - level) > STEP or wet(p, level):
 			return false
-		for solid: Dictionary in solids:
+		for solid: Dictionary in near(p):
 			if covers(solid, p, 0.3) and top_of(solid, p) > level + STEP and float(solid["base"]) < level + TALL:
 				return false
 		level = next

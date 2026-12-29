@@ -1,14 +1,23 @@
 class_name Place
 extends Node3D
 ## Everything one sees of a layout from data/places: ground, water, houses, plants. What it looks like and where one
-## can walk come from the same numbers.
+## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post"]
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Driftwood"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Driftwood"]  ## with the brush, and not in scenery.glb
+
+const SAND: Color = Color("b3a484")
+const SAND_TOP: Color = Color("cfc3a3")
+const LARGE: float = 60.0  ## half the length of a place that is built in tiles
+const TILE: float = 20.0
+const PLAIN: Vector2i = Vector2i.ZERO
 
 var terrain: Terrain
 var things: Breakables
 var _spots: Dictionary[String, Array] = {}
+var _paints: Dictionary[Vector2i, Brushwork] = {}
+var _in_tiles: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -17,7 +26,10 @@ func _init(layout: Dictionary) -> void:
 	_rng.seed = 11
 	things = Breakables.new(terrain)
 	add_child(things)
-	var paint: Brushwork = Brushwork.new()
+	_in_tiles = terrain.half.is_finite() and maxf(terrain.half.x, terrain.half.y) > LARGE
+	var paint: Brushwork = _paint_at(Vector2.ZERO)
+	var painted: ZonePaint = ZonePaint.new(layout, terrain) if layout.has("paint") else null
+	Ink.lay_ground(painted.ground if painted != null else null, terrain.half)
 	if terrain.abyss:
 		_plane(Vector2.ZERO, Vector2(200, 200), 0.0, "mist", -9.0)
 		for one: Dictionary in terrain.floors:
@@ -25,24 +37,37 @@ func _init(layout: Dictionary) -> void:
 			paint.crag(one["half"], -0.02, 9.5, one["round"], Color("8f938d"), Color.TRANSPARENT)
 			_plane(one["at"], (one["half"] as Vector2) * 2.0, one["turn"], "ground", 0.0, one["round"])
 	else:
-		_plane(Vector2.ZERO, Vector2(200, 200), 0.0, "ground")
+		_plane(Vector2.ZERO, (terrain.half * 2.0 + Vector2(80, 80)).max(Vector2(200, 200)) if _in_tiles else Vector2(200, 200), 0.0, "ground")
 	for one: Dictionary in terrain.waters:
 		_plane(one["at"], (one["half"] as Vector2) * 2.0, one["turn"], "water", 0.012)
 	var plain: Array = layout.get("solids", [])
 	for i: int in plain.size():
-		_solid(paint, str(plain[i]["kind"]), plain[i], terrain.solids[i])
+		_solid(_paint_at(terrain.solids[i]["at"]), str(plain[i]["kind"]), plain[i], terrain.solids[i])
 	for spot: Array in layout.get("doors", []):
-		paint.frame(Terrain.pair(spot), 0.0)
-		paint.gate()
+		_paint_at(Terrain.pair(spot)).frame(Terrain.pair(spot), 0.0)
+		_paint_at(Terrain.pair(spot)).gate()
 	for one: Dictionary in layout.get("props", []):
 		_put(str(one["kind"]), Vector3(one["at"][0], float(one.get("height", 0.0)), one["at"][1]), deg_to_rad(float(one.get("turn", 0.0))), float(one.get("size", 1.0)))
 	for one: Dictionary in layout.get("plants", []):
 		_scatter(one)
-	var built: MeshInstance3D = MeshInstance3D.new()
-	built.mesh = paint.mesh()
-	built.material_override = Ink.material("scenery")
-	add_child(built)
+	for tile: Vector2i in _paints:
+		var built: MeshInstance3D = MeshInstance3D.new()
+		built.mesh = _paints[tile].mesh()
+		built.material_override = Ink.material("scenery")
+		add_child(built)
+	_paints.clear()
 	_plant()
+
+
+func _tile(at: Vector2) -> Vector2i:
+	return Vector2i((at / TILE).floor()) if _in_tiles else PLAIN
+
+
+func _paint_at(at: Vector2) -> Brushwork:
+	var tile: Vector2i = _tile(at)
+	if not _paints.has(tile):
+		_paints[tile] = Brushwork.new()
+	return _paints[tile]
 
 
 func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary) -> void:
@@ -60,12 +85,17 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 		"tower":
 			paint.tower(half, solid["top"])
 		"rock":
-			paint.crag(half, solid["top"], 0.3, solid["round"])
+			if plain.has("sand"):
+				paint.boulder(half.x, solid["top"], SAND, SAND_TOP)
+			elif _in_tiles:
+				paint.boulder(half.x, solid["top"])
+			else:
+				paint.crag(half, solid["top"], 0.3, solid["round"])
 		"pine":  # stands for its lower and upper pad; the trunk is no obstacle
 			if plain.get("tree", true):
 				_put("Pine", Vector3(solid["at"].x, 0, solid["at"].y), float(plain.get("turn", 0.0)), float(plain.get("scale", 1.0)))
 		"boat":
-			_put("Boat", Vector3(solid["at"].x, 0, solid["at"].y), solid["turn"], 1.0)
+			_put("Boat", Vector3(solid["at"].x, 0, solid["at"].y), solid["turn"], float(plain.get("scale", 1.0)))
 		"well":
 			paint.well(half, solid["top"])
 		"stump":
@@ -115,19 +145,25 @@ func _plant() -> void:
 	for kind: String in _spots:
 		if kind == "Grass" and Settings.low_detail():
 			continue
-		var many: MultiMesh = MultiMesh.new()
-		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind not in ["Crate", "Post"] else _built(kind)
-		many.instance_count = _spots[kind].size()
-		for i: int in many.instance_count:
-			many.set_instance_transform(i, _spots[kind][i])
-		var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
-		node.multimesh = many
-		node.material_override = Ink.material("scenery")
-		add_child(node)
-		if StyleData.breakables().has(kind):
-			many.custom_aabb = Debris.FAR  # or it would be measured again after every cut
-			things.add(kind, many, _spots[kind])
+		var mesh: Mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind not in MADE else _built(kind)
+		var tiles: Dictionary[Vector2i, Array] = {}
+		for one: Transform3D in _spots[kind]:
+			tiles.get_or_add(_tile(Vector2(one.origin.x, one.origin.z)), []).append(one)
+		for tile: Vector2i in tiles:
+			var many: MultiMesh = MultiMesh.new()
+			many.transform_format = MultiMesh.TRANSFORM_3D
+			many.mesh = mesh
+			many.instance_count = tiles[tile].size()
+			for i: int in many.instance_count:
+				many.set_instance_transform(i, tiles[tile][i])
+			var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
+			node.multimesh = many
+			node.material_override = Ink.material("scenery")
+			add_child(node)
+			if StyleData.breakables().has(kind):
+				# Or it would be measured again after every cut.
+				many.custom_aabb = AABB(Vector3(tile.x - 0.25, -0.6, tile.y - 0.25) * Vector3(TILE, 1, TILE), Vector3(TILE * 1.5, 14, TILE * 1.5)) if _in_tiles else Debris.FAR
+				things.add(kind, many, tiles[tile], _spots[kind].size())
 	source.free()
 
 
@@ -136,6 +172,12 @@ static func _built(kind: String) -> Mesh:
 	if kind == "Post":  # with a name tag on a nail
 		paint.box(Vector3(-0.08, 0, -0.08), Vector3(0.08, 1.25, 0.08), Brushwork.WOOD)
 		paint.box(Vector3(-0.13, 0.72, 0.09), Vector3(0.13, 1.1, 0.13), Brushwork.WALL)
+		return paint.mesh()
+	if kind == "Reed":
+		paint.reeds()
+		return paint.mesh()
+	if kind == "Driftwood":
+		paint.driftwood()
 		return paint.mesh()
 	# Built a little higher and set down, because boxes that stand on the ground get no underside.
 	paint.frame(Vector2.ZERO, 0.0, -1.0)
@@ -165,7 +207,7 @@ static func notices() -> MeshInstance3D:
 static func single(kind: String) -> MeshInstance3D:
 	var source: Node = SCENERY.instantiate()
 	var made: MeshInstance3D = MeshInstance3D.new()
-	made.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind not in ["Crate", "Post"] else _built(kind)
+	made.mesh = (source.find_child(kind) as MeshInstance3D).mesh if kind not in MADE else _built(kind)
 	made.material_override = Ink.material("scenery")
 	source.free()
 	return made

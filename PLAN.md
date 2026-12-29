@@ -931,6 +931,10 @@ Built as a framework. The areas, people and tasks in it are placeholders. A firs
 - The exits between areas are placeholders too. Their look and places change once the world is planned; what stays is that areas are joined by gates.
 - Tested by the user: cutting bamboo and breaking small things is smooth on a computer (a phone has not been tried), and 顿悟 do change how a style is played, for example leaping into a crowd to strike it.
 
+### Zones: large land from a seed
+
+`data/zones.json` names the size, ridges, roads, fixed places and the pool of pieces of a zone; `Zone` (rules) fills in the rest from a seed, and the same seed always gives the same land, so friends only send the number. An area of the world has `zone` instead of `place`. `Roaming` runs it: enemies exist within 32 m of a hero and are taken away beyond 46 m, who has fallen stays away until the game is started anew, the map is uncovered on the way, and whoever falls gets up at the last mark. Enemies carry a number that all games of a party share. The first zone is the Dry Shallows (旱滩), a trial of size without a story; what was measured is in `docs/arc-1-map-size.md`.
+
 ### Supplies, bounties, small map and music
 
 Built in version 0.17.0. Numbers and texts are samples, like the rest of the content.

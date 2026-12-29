@@ -6,7 +6,7 @@ extends Stage
 ##
 ## For tests: auto=1 plays a new hero of school=qingyan (with xp=0) through dungeon=bamboo with seed=7 and tier=1, and prints RUN_RESULT.
 ## tell=1 prints where every button is, then BUTTONS, and FOES once there are some; tools/first_steps.mjs plays by it.
-## runs=4 goes on with the same hero, home=1 stays in the village, area=valley begins there and fights whoever roams it.
+## ground=7 lays out every zone from this seed. runs=4 goes on with the same hero, home=1 stays in the village, area=valley begins there and fights whoever roams it.
 
 const AFTER_TALK: float = 0.3  ## seconds in which one more press of A does not begin the talk again
 const CLEARED: int = 90  ## the tide once a room is done
@@ -28,6 +28,7 @@ var followers: Array[Follower] = []  ## who walks with this hero
 var doors: Array[Dictionary] = []  ## what lies behind them, once the room is done
 var epiphanies: PackedStringArray = []  ## what has come to this hero on the present journey
 var bands: Array[Band] = []  ## the enemies that roam this area
+var zone: Roaming  ## only in a zone, see Zone
 var chances: int = 1  ## times that a lone hero gets up again
 var spent: float = 0.0
 var _banner: BannerPanel
@@ -86,6 +87,10 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "0.8"))
 	_again = int(options.get("runs", "1")) - 1
 	_tells = options.get("tell", "") == "1"
+	if options.has("ground"):
+		for id: String in StyleData.world()["areas"]:
+			if World.is_zone(id):
+				World.grounds[id] = int(options["ground"])
 	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new(), FilmPanel.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
@@ -171,6 +176,8 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 	if shared.keeps() and (place == 0 or not in_run() and area() != record.area and Party.friends().is_empty()):
 		walk_to(record.area)
 	else:
+		if World.is_zone(area()) and zone == null:
+			zone = Roaming.new(self, area())
 		_arrived()
 
 
@@ -204,6 +211,8 @@ func _on_swapped(who: Fighter) -> void:
 func _build() -> Build:
 	var made: Build = record.build(record.place_of(hero.slot))
 	made.epiphanies = epiphanies + made.epiphanies
+	if zone != null and zone.damage() > 0.0:
+		made.extra["damage"] = made.extra.get("damage", 0.0) + zone.damage()
 	if _awake > 0.0:
 		for id: String in record.in_hands():
 			made.style_tiers[id] = Build.TOP
@@ -394,6 +403,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	super(new_place, new_plan)
 	clear_foes()
 	bands.clear()
+	zone = null
 	_send_followers_away()
 	tide = 0
 	fight = null
@@ -421,6 +431,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 			wear_record()
 		if record != null and World.peaceful(area()):
 			record.used = 0
+		if plan.has("ground"):
+			World.grounds[area()] = plan["ground"]
 		set_place(StyleData.place(World.area(area())["place"]))
 		start_at = Fighter.land.footing(World.arrival(plan), 0.6)
 		camera.jump_to(start_at)
@@ -464,18 +476,54 @@ func _place_bands() -> void:
 	if record != null:
 		World.take_up_lessons(area(), record)
 	var all: Array[Foe] = []
+	var sleeps: bool = World.is_zone(area())
+	var count: int = 0
 	for i: int in World.area(area()).get("bands", []).size():
 		var about: Dictionary = World.area(area())["bands"][i]
-		var band: Band = Band.make(about, clampi(int(plan.get("players", 1)), 1, Party.PLAYERS))
+		var band: Band = Band.make(about, clampi(int(plan.get("players", 1)), 1, Party.PLAYERS), sleeps, count)
+		count += band.kinds.size()
 		band.gone = record == null or not World.roams(area(), i, record)
 		bands.append(band)
 		all.append_array(band.foes)
 	put_foes(all)
+	if sleeps and record != null:
+		zone = Roaming.new(self, area())
+
+
+## One more enemy of a band that is making itself up.
+func add_foe(foe: Foe) -> void:
+	_put_foe(foe)
+	for one: Follower in followers:
+		foe.foes.append(one)
+	shared.meet(foe)
+
+
+func on_death(number: int) -> void:
+	if zone == null:
+		return
+	for band: Band in bands:
+		if band.lose(number) and band.foes.is_empty():  # friends did it, out of sight
+			band.gone = true
+			World.beat(area(), bands.find(band), record)
+
+
+func all_fallen() -> PackedInt32Array:
+	var made: PackedInt32Array = []
+	if zone != null:
+		for band: Band in bands:
+			for i: int in band.kinds.size():
+				if band.gone or band.fallen.has(i):
+					made.append(band.first + i)
+	return made
 
 
 func _move_bands(delta: float) -> void:
 	var heroes: Array[Fighter] = everyone.filter(func(who: Fighter) -> bool: return not who is Foe)
+	if zone != null:
+		zone.tick(delta)
 	for band: Band in bands:
+		if not band.here:
+			continue
 		band.tick(delta, heroes, shared.keeps(), nearest)
 	if auto_play and not bands.is_empty():
 		bot.errand = bands[int(now / 12.0) % bands.size()].spot
@@ -490,6 +538,8 @@ func _on_band_beaten(band: Band) -> void:
 		return
 	band.paid = true
 	World.beat(area(), bands.find(band), record)
+	if zone != null:
+		zone.beaten(band)
 	var pays: Callable = func() -> void: _after_talk(record.story.act(band.about.get("gives", []), record))
 	if band.foes.any(func(foe: Foe) -> bool: return foe.about.get("yields", false)):
 		_later.append({"left": Foe.YIELDS_MS / 1000.0, "call": pays})
@@ -747,7 +797,10 @@ func _watch_the_hero() -> void:
 
 ## In the prologue nobody is sent back: whoever falls gets up where they lie.
 func start_again() -> void:
-	if not in_run() and World.in_opening(area()) and not hero.alive():
+	if zone != null:
+		if not hero.alive():
+			zone.wake_up()
+	elif not in_run() and World.in_opening(area()) and not hero.alive():
 		hero.rise(0.8)
 		hud.toast("You get up again. Nobody laughs.", PaperTheme.SEAL, 5.0)
 
@@ -1028,7 +1081,7 @@ func _anybody_near(there: Vector3, reach: float) -> bool:
 func all_down() -> void:
 	if in_run():
 		set_tide(-1)
-	elif World.in_opening(area()):
+	elif World.in_opening(area()) or zone != null:
 		if Party.together():
 			shared.reset()
 		else:
@@ -1289,6 +1342,8 @@ func _on_felled(who: Fighter) -> void:
 	if record.level() > before:
 		hud.toast(Words.say("Level %d. 属性: %d points to spend, in your book.") % [record.level(), record.points_left()], PaperTheme.SEAL)
 		wear_record()
+	if zone != null:
+		zone.felled(who as Foe)
 	if band_of(who) != null:
 		_on_band_beaten(band_of(who))
 
@@ -1439,6 +1494,8 @@ func nearby() -> Dictionary:
 	var gate: String = gate_near()
 	if gate != "":
 		return {"text": Words.say("Enter %s") % StyleData.dungeons()[gate]["name"], "call": func() -> void: ledger.open("way")}
+	if zone != null and not in_fight() and not zone.nearby().is_empty():
+		return zone.nearby()
 	var id: String = teacher_near()
 	if id == "":
 		return {}
@@ -1465,7 +1522,7 @@ func _process(delta: float) -> void:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy
 		_quiet = 0.0 if busy or hud.busy() else _quiet + delta
-		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) or not nearby().is_empty()) and not in_fight() and not hud.busy()
+		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) and zone == null or not nearby().is_empty()) and not in_fight() and not hud.busy()
 		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("C" if not Settings.on_pad else "Start" if nearby().is_empty() else "A"))
 		_set_out.reset_size()
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
@@ -1565,7 +1622,11 @@ func _signs_of_the_world() -> Array[Dictionary]:
 	for one: Follower in followers:
 		if one.health < one.most_health:
 			made.append({"at": one.position + Vector3(0, 2.4, 0), "seal": str(World.person(one.id)["name"]).left(1), "ink": PaperTheme.INK, "text": "%s %d%%" % [World.person(one.id)["name"], roundi(one.health / one.most_health * 100.0)]})
+	if zone != null:
+		made.append_array(zone.signs())
 	for one: Dictionary in about["exits"]:
+		if zone != null and exit_spot(one).distance_to(hero.position) > 30.0:
+			continue
 		made.append({"at": exit_spot(one) + Vector3(0, 1.6, 0), "seal": "路", "ink": PaperTheme.INK, "text": World.area(one["to"])["name"]})
 	for one: Dictionary in about.get("gates", []):
 		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), 0.6) + Vector3(0, 3.6, 0), "seal": "战", "ink": PaperTheme.SEAL, "text": StyleData.dungeons()[one["dungeon"]]["name"]})
@@ -1587,6 +1648,10 @@ func _has_news(id: String) -> bool:
 
 func shows_map() -> bool:
 	return record != null
+
+
+func map_veil() -> Texture2D:
+	return zone.veil if zone != null else null
 
 
 func open_map() -> void:
@@ -1618,6 +1683,8 @@ func map_points() -> Array[Dictionary]:
 		made.append({"at": _board.position, "kind": "board"})
 	for one: Dictionary in World.area(area())["exits"]:
 		made.append({"at": exit_spot(one), "kind": "exit"})
+	if zone != null:
+		made.append_array(zone.map_points())
 	for one: Dictionary in World.area(area()).get("gates", []):
 		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), 0.6), "kind": "gate"})
 	return made
@@ -1647,6 +1714,8 @@ func status() -> String:
 			return ""
 		if World.in_opening(area()):
 			return World.area(area())["name"]
+		if zone != null:
+			return zone.status()
 		var leads: String = record.story.leading()
 		return World.area(area())["name"] + ("   ·   " + record.story.step_text(leads) if leads != "" else "   ·   " + Bounties.text(record.bounties[0], record) if not record.bounties.is_empty() else "")
 	return Words.say("%s   ·   difficulty %d   ·   %d of %d") % [dungeon()["name"], plan["tier"], plan["past"].size(), int(dungeon()["rooms"]) + 1]

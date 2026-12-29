@@ -6,15 +6,31 @@ class_name World
 
 const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
 
-static var _beaten: Dictionary[String, bool] = {}  ## "area:number:hero" of the bands that are beaten
+const MOST_GROUNDS: int = 1000000
+
+static var grounds: Dictionary[String, int] = {}  ## the seed of each zone; "ground" in the plan of a party
+static var zones_kept: Dictionary[String, Dictionary] = {}  ## {"place:hero": what this hero has seen and done there, see Roaming}
+static var _beaten: Dictionary[String, bool] = {}  ## "area:number:hero" (of a zone "area#ground:number:hero") of the bands that are beaten
 
 
 static func home() -> String:
 	return StyleData.world()["home"]
 
 
+## A zone gets its place and its enemies from the seed that it was given for as long as the game runs, see grounds.
 static func area(id: String) -> Dictionary:
-	return StyleData.world()["areas"].get(id, {})
+	var about: Dictionary = StyleData.world()["areas"].get(id, {})
+	if about.has("zone") and not about.has("place") or about.get("ground", -1) != grounds.get(id, -1):
+		if not grounds.has(id):
+			grounds[id] = randi() % MOST_GROUNDS
+		about["ground"] = grounds[id]
+		about["place"] = Zone.place_name(about["zone"], grounds[id])
+		about["bands"] = StyleData.place(about["place"])["bands"]
+	return about
+
+
+static func is_zone(id: String) -> bool:
+	return StyleData.world()["areas"].get(id, {}).has("zone")
 
 
 static func has_area(id: Variant) -> bool:
@@ -110,17 +126,23 @@ static func plan_to(id: String, from: String = "", players: int = 1) -> Dictiona
 		made["from"] = from
 	if players > 1:
 		made["players"] = players
+	if is_zone(id):
+		made["ground"] = area(id)["ground"]
 	return made
 
 
 ## This hero has beaten a band. It stays away until the game is started again, so this is not saved.
 static func beat(id: String, index: int, hero: HeroRecord) -> void:
-	_beaten["%s:%d:%s" % [id, index, hero.name]] = true
+	_beaten[_key(id, index, hero)] = true
+
+
+static func _key(id: String, index: int, hero: HeroRecord) -> String:
+	return "%s%s:%d:%s" % [id, "#%d" % grounds.get(id, 0) if is_zone(id) else "", index, hero.name]
 
 
 ## Whether a band of this area is there for this hero.
 static func roams(id: String, index: int, hero: HeroRecord) -> bool:
-	return not _beaten.has("%s:%d:%s" % [id, index, hero.name]) and Story.all_hold(area(id)["bands"][index].get("if", []), hero)
+	return not _beaten.has(_key(id, index, hero)) and Story.all_hold(area(id)["bands"][index].get("if", []), hero)
 
 
 ## Whoever was beaten before their lesson was over (possible before 0.25.1) comes back for it, or the task could never go on.
@@ -132,7 +154,7 @@ static func take_up_lessons(id: String, hero: HeroRecord) -> void:
 		for effect: String in band.get("gives", []):
 			if effect.begins_with("flag:"):
 				hero.story.flags.erase(effect.get_slice(":", 1))
-		_beaten.erase("%s:%d:%s" % [id, i, hero.name])
+		_beaten.erase(_key(id, i, hero))
 
 
 ## How many bands are left to beat, in one area or in "any".
@@ -147,6 +169,9 @@ static func bands_left(where: String, hero: HeroRecord) -> int:
 
 ## A new hero finds the world as it was, even with the name of an earlier one.
 static func forget(name: String) -> void:
+	for one: String in zones_kept.keys():
+		if one.get_slice(":", 1) == name:
+			zones_kept.erase(one)
 	for one: String in _beaten.keys():
 		if one.split(":", true, 2)[2] == name:
 			_beaten.erase(one)
@@ -159,7 +184,8 @@ static func peaceful(id: String) -> bool:
 
 static func makes_sense(plan: Dictionary) -> bool:
 	return has_area(plan.get("area")) and (not plan.has("from") or has_area(plan["from"])) and (not plan.has("players") or plan["players"] is int and plan["players"] in range(1, Party.PLAYERS + 1)) \
-			and plan.keys().all(func(key: Variant) -> bool: return key in ["area", "from", "players"])
+			and (not plan.has("ground") or plan["ground"] is int and plan["ground"] in range(MOST_GROUNDS)) and plan.has("ground") == is_zone(plan["area"]) \
+			and plan.keys().all(func(key: Variant) -> bool: return key in ["area", "from", "players", "ground"])
 
 
 ## Where somebody arrives: a few steps inside the exit that leads back, or at the start of the place.

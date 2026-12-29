@@ -11,6 +11,7 @@ class_name Wire
 ## foe      [term, foe, life, move id, place, heading, dash]  an enemy began an attack
 ## place    [term, number, plan]                             the party goes somewhere new
 ## snap     [term, number, place, tide, FOE floats for each]      12 times a second, may get lost
+## fallen   [term, number of the place, numbers]              who is dead in a zone, for those who were not near
 ## keep     [term]                                            "I keep the enemies now"
 ## attacks  [on]
 ## reset    [term]                                            everybody was down
@@ -26,11 +27,12 @@ const SHAPES: Dictionary[String, Array] = {
 	"foe": [TYPE_INT, TYPE_INT, TYPE_INT, TYPE_STRING, TYPE_VECTOR3, TYPE_VECTOR3, TYPE_FLOAT],
 	"place": [TYPE_INT, TYPE_INT, TYPE_DICTIONARY],
 	"snap": [TYPE_INT, TYPE_INT, TYPE_INT, TYPE_INT, TYPE_PACKED_FLOAT32_ARRAY],
+	"fallen": [TYPE_INT, TYPE_INT, TYPE_PACKED_INT32_ARRAY],
 	"keep": [TYPE_INT], "attacks": [TYPE_BOOL], "reset": [TYPE_INT],
 }
 const LOSSY: PackedStringArray = ["move", "snap"]
 const HERO: int = 12  ## x z, heading x z, pace x z, health, down, weapon, help, height, lean
-const FOE: int = 14  ## x z, heading x z, pace x z, health, posture, state, life, frost, height, poison and how weak a layer makes
+const FOE: int = 15  ## number, x z, heading x z, pace x z, health, posture, state, life, frost, height, poison and how weak a layer makes
 
 
 static func fits(message: Array) -> bool:

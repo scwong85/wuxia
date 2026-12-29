@@ -54,7 +54,7 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 			for spot: Vector2 in calm:
 				assert_gt(spot.distance_to(Fighter.flat(band.spot)), ground, "%s: a band is too near to %s" % [id, spot])
 			for foe: Foe in band.foes:
-				assert_lt(foe.home.distance_to(band.spot), 3.0, "%s: no room for the band" % id)
+				assert_lt(foe.home.distance_to(band.spot), 3.0 if band.foes.size() < 7 else 4.6, "%s: no room for the band" % id)
 				foe.free()
 
 
@@ -145,7 +145,7 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 	var hero: HeroRecord = game.record
 	var seen: int = 0
 	var all_bands: int = 0
-	for where: String in ["valley", "mountain", "grove"]:
+	for where: String in ["valley", "mountain", "grove", "shallows"]:
 		all_bands += (World.area(where)["bands"] as Array).size()
 	for left: int in [all_bands, 1, 0]:
 		assert_eq(World.bands_left("any", hero), left)
@@ -158,7 +158,7 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 					seen += 1
 					assert_lte(Bounties.needed(one), left)
 		if left == all_bands:
-			for where: String in ["valley", "mountain", "grove"]:
+			for where: String in ["valley", "mountain", "grove", "shallows"]:
 				for i: int in (World.area(where)["bands"] as Array).size():
 					if where != "grove" or i != 1:
 						World.beat(where, i, hero)

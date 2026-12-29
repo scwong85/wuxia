@@ -42,5 +42,13 @@
 		"chance": 0.35,
 		"yields": { "iron": 0.2 }
 	},
-	"StoneLamp": { "how": "shatter", "reach": 0.5, "hits": 3, "dust": "#8f938d", "sound": "break" }
+	"StoneLamp": { "how": "shatter", "reach": 0.5, "hits": 3, "dust": "#8f938d", "sound": "break" },
+	"Reed": {
+		"how": "cut",
+		"at": 0.32,
+		"reach": 0.45,
+		"leaves": 3,
+		"leaf": "#c9ad6e",
+		"sound": "contact_pole"
+	}
 }

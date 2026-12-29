@@ -14,6 +14,9 @@ const WAITING: int = 9  ## how SharedFight writes that an enemy has not come yet
 var about: Dictionary = {}  ## its entry in data/enemies.json
 var wave: int = 0
 var waiting: bool = false  ## has not entered yet
+var number: int = -1  ## what every game of a party calls it, see Stage.numbered
+var trait_of: Dictionary = {}  ## what sets the leader of a strong group apart, see "traits" in data/zones.json
+var quiet: bool = false  ## it comes without a sign, because it was there all the time
 var home: Vector3
 var ground: Rect2  ## it never leaves this part of the place, such as a stage; empty for everybody else
 var life: int = 0  ## counts how often it got up, so late news about an earlier life is recognised
@@ -26,7 +29,8 @@ var _lured: float = 0.0  ## seconds
 var _wrong: float = 0.0
 var friends: Array[Foe] = []  ## who came with it, itself included
 var heartened: float = 0.0  ## seconds in which a drum or a howl makes it stronger
-var _heart: Foe  ## whose
+var _heart: Foe  ## whose: without it that ends at once
+var _spur: float = 1.0  ## how much harder it strikes while it is heartened
 var _bare: float = 0.0  ## seconds in which its shield is down
 var _covered: bool = false  ## its shield has taken this blow
 var _done: FormClock  ## the move whose deed for its friends is done
@@ -67,12 +71,43 @@ func _init(kind: String, style_id: String, weapon: String, health_most: float, b
 	rises = false
 
 
+## The leader of a strong group in a zone.
+func stand_out(which: String) -> void:
+	trait_of = Zone.trait_of(which)
+	about = about.duplicate()
+	about["speed"] = float(about["speed"]) * float(trait_of.get("speed", 1.0))
+	if trait_of.has("rest"):
+		about["attacks"] = (about["attacks"] as Array).duplicate(true)
+		for one: Dictionary in about["attacks"]:
+			one["rest"] = [float(one["rest"][0]) * float(trait_of["rest"]), float(one["rest"][1]) * float(trait_of["rest"])]
+	scale *= 1.12
+	most_health *= float(trait_of.get("health", 1.0))
+	health = most_health
+	posture.most *= float(trait_of.get("posture", 1.0))
+	resist = minf(resist + float(trait_of.get("weight", 0.0)), 0.9)
+
+
+## What it does for those around it all the time. Every game counts the same; the keeper's word on health stands.
+func _lead_on(delta: float) -> void:
+	if not trait_of.has("reach"):
+		return
+	for friend: Foe in friends:
+		if friend == self or not friend.alive() or friend.position.distance_to(position) > float(trait_of["reach"]):
+			continue
+		if trait_of.has("rouses"):
+			friend.heartened = maxf(friend.heartened, 0.5)
+			friend._heart = self
+			friend._spur = float(trait_of["damage"])
+		elif mine:
+			friend.health = minf(friend.health + friend.most_health * float(trait_of["mends"]) * delta, friend.most_health)
+
+
 func rank() -> String:
 	return about.get("rank", "fodder")
 
 
 func title() -> String:
-	return about.get("name", "")
+	return about.get("name", "") if trait_of.is_empty() else "%s · %s" % [trait_of["name"], about.get("name", "")]
 
 
 ## Says whether this game keeps it.
@@ -101,7 +136,8 @@ func enter() -> void:
 	_safe = 0.4
 	guide.hear(home, facing(), Vector3.ZERO)
 	_rest()
-	show_art("enter", position, facing(), 1.0 if rank() == "fodder" else 1.7)
+	if not quiet:
+		show_art("enter", position, facing(), 1.0 if rank() == "fodder" else 1.7)
 
 
 func alive() -> bool:
@@ -119,6 +155,8 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	if not mine:
 		guide.steer(self, delta)
 	_track()
+	if (trait_of.has("rouses") or trait_of.has("mends")) and alive():
+		_lead_on(delta)
 	super(delta, now, view)
 	if mine and ground.has_area():
 		position = Vector3(clampf(position.x, ground.position.x, ground.end.x), position.y, clampf(position.z, ground.position.y, ground.end.y))
@@ -186,6 +224,7 @@ func _care() -> void:
 			if friend.alive() and friend.position.distance_to(position) < float(rally["reach"]):
 				friend.heartened = float(rally["seconds"])
 				friend._heart = self
+				friend._spur = float(rally["damage"])
 				show_art("whet", friend.position, friend.facing(), 0.8)
 	elif form.id == mends.get("move", "") and form.ms >= float(mends["atMs"]):
 		_done = form
@@ -214,7 +253,7 @@ func worst_hurt() -> Foe:
 
 
 func vigour() -> float:
-	return super() * (float(_heart.about["rally"]["damage"]) if heartened > 0.0 else 1.0)
+	return super() * (_spur if heartened > 0.0 else 1.0)
 
 
 func power() -> Power:

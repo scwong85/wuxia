@@ -4,7 +4,7 @@ extends Node3D
 ## All pieces of one shape are drawn at once. When there are too many, the oldest go first.
 
 const FALL: float = 15.0
-const FAR: AABB = AABB(Vector3(-60, -12, -60), Vector3(120, 40, 120))
+const FAR: AABB = AABB(Vector3(-200, -12, -200), Vector3(400, 40, 400))
 
 class Piece:
 	var pool: Pool

@@ -1,0 +1,259 @@
+class_name Zone
+## A stretch of land that is large enough to get lost in, from data/zones.json. Its borders, roads, ridges and landmarks are laid
+## by hand and never change; everything else is filled in by rule from a seed: rocks, wrecks, groups of enemies, and at some
+## of the open spots one of the "pieces" (a robbers' camp, a shrine, somebody in need). Every game of a party makes the same from the
+## same seed. What comes out is a layout like those in data/places, with these besides:
+##   "paint": what the ground is, for ZonePaint          "bands": the enemies, as in an area of data/world.json
+##   "spots": [{piece, at, act: {kind, at, ...}, bands: [index]}]     "marks": places to wake up at and to travel between
+## A plan names it "zone/<id>/<seed>".
+
+const PREFIX: String = "zone/"
+const TRIES: int = 26
+
+var _about: Dictionary
+var _made: Dictionary
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _taken: Array[Vector3] = []  ## x, z and radius of what stands there
+var _foes: int = 0
+
+
+static func about(id: String) -> Dictionary:
+	return StyleData.zones()["zones"].get(id, {})
+
+
+static func piece(id: String) -> Dictionary:
+	return StyleData.zones()["pieces"][id]
+
+
+static func trait_of(id: String) -> Dictionary:
+	return StyleData.zones()["traits"].get(id, {})
+
+
+static func place_name(id: String, zone_seed: int) -> String:
+	return "%s%s/%d" % [PREFIX, id, zone_seed]
+
+
+## The layout for a name as place_name() gives it.
+static func from_name(place: String) -> Dictionary:
+	return Zone.new().make(place.get_slice("/", 1), int(place.get_slice("/", 2)))
+
+
+func make(id: String, zone_seed: int) -> Dictionary:
+	_about = about(id)
+	_rng.seed = hash([id, zone_seed])
+	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
+		"props": _about.get("props", []).duplicate(), "plants": [], "paint": [], "bands": [], "spots": [], "marks": _about["marks"]}
+	for one: Dictionary in _made["solids"]:
+		_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
+	for one: Dictionary in _about["ridges"]:
+		_ridge(one)
+	for one: Dictionary in _about["roads"]:
+		_made["paint"].append({"what": "path", "points": one["points"], "wide": one["wide"]})
+	for one: Dictionary in _about.get("fixed", []):
+		_put_piece(one["piece"], Terrain.pair(one["at"]), false)
+	var open: Array = _about["open"].duplicate()
+	_shuffle(open)
+	var pool: Array = _about["pool"].duplicate()
+	_shuffle(pool)
+	for i: int in int(_about["filled"]):
+		_put_piece(pool[i], Terrain.pair(open[i]), _rng.randf() < 0.5)
+	for mark: Dictionary in _made["marks"]:
+		_take(mark["at"], 5.0)
+	_groups()
+	_fill()
+	return _made
+
+
+func _take(at: Array, radius: float) -> void:
+	_taken.append(Vector3(at[0], at[1], radius))
+
+
+## Metres from here to the nearest thing that stands somewhere already.
+func _room(at: Vector2) -> float:
+	var least: float = INF
+	for one: Vector3 in _taken:
+		least = minf(least, Vector2(one.x, one.y).distance_to(at) - one.z)
+	return least
+
+
+func _from_road(at: Vector2) -> float:
+	var least: float = INF
+	for road: Dictionary in _about["roads"]:
+		for i: int in road["points"].size() - 1:
+			var there: Vector2 = Geometry2D.get_closest_point_to_segment(at, Terrain.pair(road["points"][i]), Terrain.pair(road["points"][i + 1]))
+			least = minf(least, there.distance_to(at) - float(road["wide"]) * 0.5)
+	return least
+
+
+func _anywhere(edge: float) -> Vector2:
+	var half: Vector2 = Terrain.pair(_about["half"]) - Vector2(edge, edge)
+	return Vector2(_rng.randf_range(-half.x, half.x), _rng.randf_range(-half.y, half.y))
+
+
+## Array.shuffle() would not follow the seed.
+func _shuffle(list: Array) -> void:
+	for i: int in range(list.size() - 1, 0, -1):
+		var j: int = _rng.randi_range(0, i)
+		var kept: Variant = list[i]
+		list[i] = list[j]
+		list[j] = kept
+
+
+## {points, wide, high}: rocks shoulder to shoulder along a line, so nobody walks through.
+func _ridge(one: Dictionary) -> void:
+	var wide: float = one["wide"]
+	var points: Array = one["points"]
+	for i: int in points.size() - 1:
+		var from: Vector2 = Terrain.pair(points[i])
+		var to: Vector2 = Terrain.pair(points[i + 1])
+		var parts: int = maxi(ceili(from.distance_to(to) / (wide * 0.62)), 1)
+		for j: int in parts + int(i == points.size() - 2):
+			var at: Vector2 = from.lerp(to, float(j) / parts) + Vector2(_rng.randf_range(-0.4, 0.4), _rng.randf_range(-0.4, 0.4))
+			var size: float = wide * _rng.randf_range(0.86, 1.12)
+			_rock(at, size, float(one["high"]) * _rng.randf_range(0.75, 1.2))
+
+
+func _rock(at: Vector2, size: float, top: float) -> void:
+	_made["solids"].append({"kind": "rock", "at": [snappedf(at.x, 0.01), snappedf(at.y, 0.01)], "size": [snappedf(size, 0.01), snappedf(size, 0.01)], "top": snappedf(top, 0.01), "round": true})
+	_take([at.x, at.y], size * 0.5)
+
+
+## Sets a piece down, or its mirror image.
+func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
+	var it: Dictionary = piece(id)
+	var side: float = -1.0 if mirrored else 1.0
+	for kind: String in ["solids", "props", "plants", "paint"]:
+		for one: Dictionary in it.get(kind, []):
+			_made[kind].append(_moved(one, at, side))
+	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": []}
+	for one: Dictionary in it.get("bands", []):
+		spot["bands"].append(_made["bands"].size())
+		_band(_moved(one, at, side))
+	_made["spots"].append(spot)
+	_take([at.x, at.y], float(it["reach"]))
+
+
+static func _moved(one: Dictionary, at: Vector2, side: float) -> Dictionary:
+	var made: Dictionary = one.duplicate(true)
+	made["at"] = [snappedf(float(one["at"][0]) * side + at.x, 0.01), snappedf(float(one["at"][1]) + at.y, 0.01)]
+	if one.has("turn"):
+		made["turn"] = float(one["turn"]) * side
+	return made
+
+
+## The land is harder the further one goes from its start.
+func _tier(at: Vector2) -> int:
+	return 1 + int(at.distance_to(Terrain.pair(_about["start"])) > float(_about["harder"]))
+
+
+func _band(one: Dictionary) -> void:
+	if not one.has("tier"):
+		one["tier"] = _tier(Terrain.pair(one["at"]))
+	for kind: String in one["foes"]:
+		_foes += int(one["foes"][kind])
+	_made["bands"].append(one)
+
+
+## Groups spread themselves out: each goes to that one of several places by chance which is furthest from all others.
+func _groups() -> void:
+	var rule: Dictionary = _about["groups"]
+	var spots: PackedVector2Array = []
+	for one: Dictionary in _made["bands"]:
+		spots.append(Terrain.pair(one["at"]))
+	var strong: Array = rule["strong"].duplicate(true)
+	_shuffle(strong)
+	var traits: Array = StyleData.zones()["traits"].keys()
+	_shuffle(traits)
+	var count: int = 0
+	while _foes < int(rule["foes"]) and count < 80:
+		var great: bool = count < int(rule["great"])
+		var best: Vector2 = Vector2.INF
+		var far: float = 0.0
+		for i: int in TRIES:
+			var at: Vector2 = _anywhere(10.0)
+			var gap: float = INF
+			for other: Vector2 in spots:
+				gap = minf(gap, other.distance_to(at))
+			if gap <= far or _room(at) < 3.2 or at.distance_to(Terrain.pair(_about["start"])) < float(rule["calm"]) * (2.4 if great else 1.0) or _is_quiet(at):
+				continue
+			if _made["marks"].any(func(mark: Dictionary) -> bool: return Terrain.pair(mark["at"]).distance_to(at) < 17.0):
+				continue
+			best = at
+			far = gap
+		count += 1
+		if best == Vector2.INF or far < float(rule["apart"]):
+			continue
+		var pick: Dictionary = strong[count % strong.size()] if great else _weighed(rule["usual"])
+		var band: Dictionary = pick.duplicate(true)
+		band.erase("weight")
+		band["at"] = [snappedf(best.x, 0.01), snappedf(best.y, 0.01)]
+		if great:
+			band["trait"] = traits[count % traits.size()]
+			band["gear"] = 1
+		if not band.has("gives"):
+			var worth: int = 0
+			for kind: String in band["foes"]:
+				worth += int(band["foes"][kind]) * 2
+			band["gives"] = ["silver:%d" % (worth + (25 if great else 0))]
+		spots.append(best)
+		_band(band)
+
+
+func _is_quiet(at: Vector2) -> bool:
+	return _about.get("quiet", []).any(func(one: Dictionary) -> bool: return Rect2(Terrain.pair(one["at"]) - Terrain.pair(one["size"]) * 0.5, Terrain.pair(one["size"])).has_point(at))
+
+
+func _weighed(list: Array) -> Dictionary:
+	var sum: float = 0.0
+	for one: Dictionary in list:
+		sum += float(one["weight"])
+	var pick: float = _rng.randf() * sum
+	for one: Dictionary in list:
+		pick -= float(one["weight"])
+		if pick <= 0.0:
+			return one
+	return list[-1]
+
+
+## Rocks, wrecks, heaps of cargo, plants, and what the water left on the ground.
+func _fill() -> void:
+	var rule: Dictionary = _about["fill"]
+	for band: Dictionary in _made["bands"]:
+		_take(band["at"], 3.0)
+	for one: Dictionary in rule["rocks"]:
+		for i: int in int(one["count"]):
+			var at: Vector2 = _anywhere(6.0)
+			var size: float = _rng.randf_range(one["size"][0], one["size"][1])
+			if _room(at) > size * 0.5 + 2.6 and _from_road(at) > size * 0.5 + 1.0:
+				_rock(at, size, _rng.randf_range(one["top"][0], one["top"][1]))
+				if one.get("sand", false):
+					_made["solids"][-1]["sand"] = true
+	for i: int in int(rule["wrecks"]):
+		var at: Vector2 = _anywhere(12.0)
+		if _room(at) < 5.5 or _from_road(at) < 3.0:
+			continue
+		var size: float = _rng.randf_range(1.0, 1.7)
+		_made["solids"].append({"kind": "boat", "at": [snappedf(at.x, 0.01), snappedf(at.y, 0.01)], "size": [snappedf(3.8 * size, 0.01), snappedf(1.25 * size, 0.01)], "top": snappedf(0.55 * size, 0.01),
+			"turn": roundf(_rng.randf_range(0.0, 360.0)), "scale": snappedf(size, 0.01)})
+		_made["paint"].append({"what": "mud", "at": [at.x, at.y], "size": [9.0 * size, 7.0 * size]})
+		_take([at.x, at.y], 2.1 * size)
+		_heap(at + Vector2(0, 2.6 * size))
+	for i: int in int(rule["heaps"]):
+		var at: Vector2 = _anywhere(9.0)
+		if _room(at) > 2.0 and _from_road(at) > 0.5:
+			_heap(at)
+	for one: Dictionary in rule["ground"]:
+		for i: int in int(one["count"]):
+			var at: Vector2 = _anywhere(0.0)
+			_made["paint"].append({"what": one["what"], "at": [at.x, at.y], "size": [_rng.randf_range(one["size"][0], one["size"][1]), _rng.randf_range(one["size"][0], one["size"][1]) * 0.6]})
+	for one: Dictionary in rule["plants"]:
+		for i: int in int(one["patches"]):
+			var at: Vector2 = _anywhere(4.0)
+			if _room(at) > float(one.get("room", 0.0)) and _from_road(at) > 1.0:
+				_made["plants"].append({"kind": one["kind"], "at": [at.x, at.y], "size": one["size"], "count": one["count"], "clump": one.get("clump", false)})
+
+
+func _heap(at: Vector2) -> void:
+	for i: int in _rng.randi_range(2, 5):
+		var there: Vector2 = at + Vector2(_rng.randf_range(-1.5, 1.5), _rng.randf_range(-1.0, 1.0))
+		_made["props"].append({"kind": "Jar" if _rng.randf() < 0.55 else "Crate", "at": [snappedf(there.x, 0.01), snappedf(there.y, 0.01)], "turn": roundf(_rng.randf_range(0.0, 90.0)), "size": snappedf(_rng.randf_range(0.85, 1.15), 0.01)})

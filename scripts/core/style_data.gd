@@ -10,6 +10,7 @@ static var _attributes: Dictionary = {}
 static var _player_styles: PackedStringArray = []
 static var _enemies: Dictionary = {}
 static var _world: Dictionary = {}
+static var _zones: Dictionary = {}
 static var _breakables: Dictionary = {}
 static var _epiphanies: Dictionary = {}
 static var _craft: Dictionary = {}
@@ -186,10 +187,26 @@ static func dungeons() -> Dictionary:
 	return _dungeons
 
 
-## The layout of data/places/<id>.json, or {} for "".
+## data/zones.json: large stretches of land, see Zone.
+static func zones() -> Dictionary:
+	if _zones.is_empty():
+		_zones = read("res://data/zones.json")
+		problems.append_array(DataCheck.zones("data/zones.json", _zones))
+		Words.teach(_zones)
+	return _zones
+
+
+## The layout of data/places/<id>.json, or {} for "". A name that begins with "zone/" is worked out, see Zone.
 static func place(id: String) -> Dictionary:
 	if id == "":
 		return {}
+	if id.begins_with(Zone.PREFIX):
+		if not _places.has(id):
+			for old: String in _places.keys():
+				if old.begins_with(Zone.PREFIX) and _places.size() > 60:
+					_places.erase(old)
+			_places[id] = Zone.from_name(id)
+		return _places[id]
 	if not _places.has(id):
 		_places[id] = read("res://data/places/%s.json" % id)
 		problems.append_array(DataCheck.place("data/places/%s.json" % id, _places[id]))

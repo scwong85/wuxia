@@ -98,6 +98,22 @@ The five fallen places and all quests stay as planned. They now lie at the far e
 
 **First step: only the Dry Shallows,** at full size, with 130 enemies, 6 random spots and no story. It answers the three questions that decide everything else: does it run on your phone, is it fun to cross, and how long does it really take you? Zones for the other places and the story come after that.
 
+### The Dry Shallows are built (version 0.29.0)
+
+240 × 180 m, 130 enemies in about 23 groups, 4 of them led by somebody special, 6 random spots out of 10, three places to wake up at. A new start of the game lays it all out anew. Measured with a bot that plays the real game, not guessed:
+
+| | Seconds | Beaten |
+| --- | --- | --- |
+| Along the road, past everybody | 44 | 0 |
+| Along the road, fighting only who comes | 62 | 18 |
+| Everything, level 14 | 414 (about 7 min), 227 of them fighting | 130 |
+| Everything, level 8 | 466 to 498 (about 8 min), 241 to 245 fighting | 130 |
+| A weak player, level 5 | gave 404 s, 5 falls | 70 |
+
+The bot always knows where the next group is and never stops to look at anything, so a person needs longer. The map page counts the real time.
+
+What the large land needed: scenery in tiles of 20 m, enemies that exist only within 32 m, a map that is painted once, and a check of only the nearby rocks. Entering takes 0.2 s on the computer that builds the game, and a step of the fight at most 9 ms. In a browser without a graphics card the zone was no slower than the bamboo grove. **Not measured: a real phone.** That is what the numbers on the map page are for.
+
 ## 7. Sources
 
 - Speed: [Movement Speed, Diablo Wiki](https://www.diablowiki.net/Movement_Speed)
