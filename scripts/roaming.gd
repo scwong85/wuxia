@@ -461,7 +461,9 @@ func status() -> String:
 	if not blessed.is_empty():
 		return "   ".join(blessed.keys().map(func(id: String) -> String: return "%s %d" % [Zone.blessing(id)["name"], ceili(blessed[id])]))
 	var leads: String = _game.record.story.leading()
-	if leads != "" and World.task(leads).get("area", "") == _game.area():
+	if _game.lesson() != "":
+		return World.area(_game.area())["name"]
+	if leads != "" and not QuestList.shows(_game) and World.task(leads).get("area", "") == _game.area():
 		return "%s   ·   %s" % [World.area(_game.area())["name"], _game.record.story.step_text(leads)]
 	return Words.say("%s   ·   %d of %d beaten") % [World.area(_game.area())["name"], felled_count(), _total]
 

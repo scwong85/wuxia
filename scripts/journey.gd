@@ -5,7 +5,7 @@ extends Stage
 ## {dungeon, seed, tier, players, past: [room, room, ...]}. Everybody keeps their own hero and finds their own things.
 ##
 ## For tests: auto=1 plays a new hero of school=qingyan (with xp=0) through dungeon=bamboo with seed=7 and tier=1, and prints RUN_RESULT.
-## tell=1 prints where every button is, then BUTTONS, and FOES once there are some; tools/first_steps.mjs plays by it.
+## tell=1 prints where every button is, then BUTTONS, LESSON while one is under way, and FOES once there are some on a run; tools/first_steps.mjs plays by it.
 ## ground=7 lays out every zone from this seed. runs=4 goes on with the same hero, home=1 stays in the village, area=valley begins there and fights whoever roams it.
 
 const AFTER_TALK: float = 0.3  ## seconds in which one more press of A does not begin the talk again
@@ -49,6 +49,7 @@ var _may_leave: bool = false  ## everybody has stepped away from the exits since
 var _board: Node3D
 var _remedy_in: float = 0.0  ## until the next medicine
 var _closed_in: float = 0.0  ## until a closed way may say again that it is closed
+var _show_in: float = 0.9  ## seconds until the master shows a move, see _show_how()
 var _set_out: Button  ## at home, so that nobody looks for enemies in the village
 var _answered: float = -10.0  ## when a master last said that this is no place to fight
 var _untouched: bool = true  ## in this room
@@ -189,7 +190,7 @@ func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
 
 ## The village is peaceful. Who has never been on the road is shown it at once.
 func _show_the_way() -> void:
-	if record.count == 0 and not record.opening() and not in_run() and shared.keeps():
+	if record.count == 0 and not record.opening() and record.area == World.home() and not in_run() and shared.keeps():
 		ledger.open("way")
 
 
@@ -544,7 +545,7 @@ func _move_bands(delta: float) -> void:
 	for band: Band in bands:
 		if not band.here:
 			continue
-		band.holds = band.about.has("waits") and Story.all_hold(band.about["waits"], record)
+		band.holds = _in_lesson() or band.about.has("waits") and Story.all_hold(band.about["waits"], record)
 		band.tick(delta, heroes, shared.keeps(), nearest)
 	if auto_play and not bands.is_empty():
 		bot.errand = _errands()[int(now / 12.0) % _errands().size()]
@@ -664,6 +665,9 @@ func _in_the_way() -> Array[Fighter]:
 ## Friends do not see who walks with this hero, so in a party enemies go for heroes only.
 func nearest(foe: Foe) -> Fighter:
 	if followers.is_empty() or not Party.together():
+		for one: Follower in followers:
+			if one.guards > 0.0 and foe.position.distance_to(one.position) < 7.0:
+				return one
 		return super(foe)
 	var kept: Array[Fighter] = foe.foes
 	foe.foes = kept.filter(func(who: Fighter) -> bool: return not who is Follower)
@@ -675,7 +679,10 @@ func nearest(foe: Foe) -> Fighter:
 func _lead_followers(delta: float) -> void:
 	for one: Follower in followers.duplicate():
 		if one.fights:
-			one.stand_by(hero, _enemy_near(one) if not Party.together() else null, 1.0 if followers.find(one) % 2 == 0 else -1.0, delta)
+			var near: Foe = _enemy_near(one) if not Party.together() else null
+			if one.steps_in(hero, _enemy_near(hero) if near != null else null, delta):
+				hud.toast(Words.say("%s steps in front of you.") % World.person(one.id)["name"], PaperTheme.GOOD, 4.0)
+			one.stand_by(hero, near, 1.0 if followers.find(one) % 2 == 0 else -1.0, delta)
 			one.advance(delta, now, camera.basis.z)
 			continue
 		var danger: Vector3 = Vector3.INF
@@ -693,7 +700,7 @@ func _lead_followers(delta: float) -> void:
 
 
 ## Whom a companion goes for: the nearest of a group that is fighting.
-func _enemy_near(who: Fighter) -> Fighter:
+func _enemy_near(who: Fighter) -> Foe:
 	var found: Foe = null
 	for band: Band in bands:
 		if band.mood == Band.Mood.FIGHT:
@@ -751,9 +758,35 @@ static func _what_to_press(what: String) -> String:
 
 
 func lesson() -> String:
-	if record == null or in_run() or not record.opening() or not World.in_opening(area()):
+	if record == null or in_run() or record.opening() != World.in_opening(area()):
 		return ""
-	return record.story.step_text(World.opening()["task"])
+	if record.opening():
+		return record.story.step_text(World.opening()["task"])
+	return record.story.step_text(_lesson_now()) if _lesson_now() != "" else ""
+
+
+## A task that teaches ("lesson") tells its steps like the prologue, and no enemy comes near before it is over.
+func _lesson_now() -> String:
+	for id: String in (record.story.tasks if record != null else {} as Dictionary[String, Dictionary]):
+		if World.task(id).get("lesson", false) and World.task(id).get("area", "") == area():
+			return id
+	return ""
+
+
+func _in_lesson() -> bool:
+	return not auto_play and not Party.together() and _lesson_now() != ""
+
+
+## The master does it once before the pupil has to, see "shows" in a step.
+func _show_how(delta: float) -> void:
+	var id: String = _lesson_now()
+	var step: Dictionary = World.task(id)["steps"][int(record.story.tasks[id]["step"])] if id != "" else {}
+	if not step.has("shows") or followers.is_empty():
+		_show_in = 0.9
+		return
+	_show_in -= delta
+	if _show_in <= 0.0 and followers[0].show_strong(hero):
+		_show_in = 9.0
 
 
 ## What the story still wants to show comes when nothing else is open.
@@ -954,12 +987,21 @@ func _heard_out(id: String, part: Dictionary) -> void:
 	_after_talk(news)
 
 
+## An answer that leads back ("back") goes on with what they say next.
 func _answer(id: String, one: Dictionary) -> void:
 	_after_talk(record.story.act(one.get("then", []), record))
+	var next: Callable = _speak_on.bind(id) if one.get("back", false) else Callable()
 	if one.has("reply"):
-		_say_all(World.person(id)["name"], _pages_of(one["reply"]))
+		_say_all(World.person(id)["name"], _pages_of(one["reply"]), {}, next)
+	elif next.is_valid():
+		next.call()
 	else:
 		talk.cancel()
+
+
+func _speak_on(id: String) -> void:
+	if _people.has(id):
+		speak_to(id)
 
 
 func _after_talk(news: PackedStringArray) -> void:
@@ -1505,15 +1547,8 @@ func _has_the_bundle(number: int) -> bool:
 func _win_the_bundle() -> void:
 	record.bundle["silver"] = int(record.bundle["silver"]) + 10 + int(record.bundle["silver"]) / 5
 	hud.announce("Your bundle is yours again", _in_the_bundle())
-	_unpack()
+	record.unpack()
 	save()
-
-
-func _unpack() -> void:
-	record.silver += int(record.bundle["silver"])
-	for id: String in record.bundle["stuff"]:
-		Craft.give(record, id, int(record.bundle["stuff"][id]))
-	record.bundle = {}
 
 
 ## With a new start of the game the enemies are others, and nobody could say who has it.
@@ -1521,7 +1556,7 @@ func _bring_the_bundle_back() -> void:
 	if record.bundle.is_empty() or _has_the_bundle(int(record.bundle["number"])):
 		return
 	var what: String = _in_the_bundle()
-	_unpack()
+	record.unpack()
 	hud.toast(Words.say("Somebody left your bundle at the door: %s") % what, PaperTheme.GOOD, 7.0)
 
 
@@ -1725,6 +1760,8 @@ func _process(delta: float) -> void:
 		_watch_the_level()
 	if ready_to_play and not rests():
 		_go_on_with_the_story(delta)
+		if record != null:
+			_show_how(delta)
 		_remedy_in = maxf(_remedy_in - delta, 0.0)
 		_hint_at_heights(delta)
 	if _tells:
@@ -1765,6 +1802,8 @@ func _tell(delta: float) -> void:
 	var up: int = foes.filter(func(foe: Foe) -> bool: return foe.alive() and not foe.waiting).size()
 	if in_run() and up > 0:
 		print("FOES %d" % up)
+	if _in_lesson() and _playing == "":
+		print("LESSON")
 
 
 func signs() -> Array[Dictionary]:
@@ -1843,6 +1882,36 @@ func _has_news(id: String) -> bool:
 		return part.get("then", []).any(func(what: String) -> bool: return what.begins_with("start:") or what.begins_with("flag:bout_") or lends and what.begins_with("lend:")))
 
 
+## The quests as the screen lists them. A lesson has its own slip of paper, and on a run there are none.
+func quests() -> Array[Dictionary]:
+	var made: Array[Dictionary] = []
+	if record == null or in_run() or record.opening():
+		return made
+	for id: String in record.story.in_order():
+		if id != _lesson_now():
+			made.append({"id": id, "main": Story.is_main(id), "tag": "主" if Story.is_main(id) else "支", "name": World.task(id)["name"], "text": record.story.step_text(id), "at": quest_spot(id)})
+	for one: Dictionary in record.bounties:
+		made.append({"id": "", "main": false, "tag": "榜" if Words.language == "zh" else "Bounty", "name": Bounties.about(one["kind"])["name"], "text": Bounties.text(one, record), "at": Vector3.INF})
+	return made
+
+
+## Where the present step of a quest is, as far as it is in this area, or the way out that leads there. Vector3.INF when nobody can say.
+func quest_spot(id: String) -> Vector3:
+	var way: Array = record.story.way_to(id, area())
+	if not way.is_empty():
+		return Fighter.land.footing(Terrain.pair(way), 0.6)
+	var goal_now: PackedStringArray = record.story.goal_of(id)
+	if goal_now[0] in ["talk", "bring", "lead"] and _people.has(goal_now[1]):
+		return _people[goal_now[1]].position
+	var there: String = World.task(id).get("area", "") if goal_now[0] != "visit" else goal_now[1]
+	if goal_now[0] == "lead":
+		there = goal_now[2]
+	for one: Dictionary in World.area(area())["exits"]:
+		if one["to"] == there:
+			return exit_spot(one)
+	return Vector3.INF
+
+
 func shows_map() -> bool:
 	return record != null
 
@@ -1919,8 +1988,8 @@ func status() -> String:
 			return World.area(area())["name"]
 		if zone != null:
 			return zone.status()
-		var leads: String = record.story.leading()
-		return World.area(area())["name"] + ("   ·   " + record.story.step_text(leads) if leads != "" else "   ·   " + Bounties.text(record.bounties[0], record) if not record.bounties.is_empty() else "")
+		var leads: String = record.story.leading() if not QuestList.shows(self) else ""
+		return World.area(area())["name"] + ("   ·   " + record.story.step_text(leads) if leads != "" else "")
 	return Words.say("%s   ·   difficulty %d   ·   %d of %d") % [dungeon()["name"], plan["tier"], plan["past"].size(), int(dungeon()["rooms"]) + 1]
 
 

@@ -3,7 +3,7 @@ extends Screen
 ## The hero's own book: the hero, their arts, the bag, the schools and the journeys. It fills the window.
 ## A red number on a tab says that something waits there.
 
-const TABS: Dictionary[String, String] = {"self": "人物 Hero", "arts": "武学 Arts", "gear": "行囊 Bag", "schools": "门派 Sect", "way": "出行 Travel"}
+const TABS: Dictionary[String, String] = {"self": "人物 Hero", "arts": "武学 Arts", "gear": "行囊 Bag", "schools": "门派 Sect", "quests": "任务 Quests", "way": "出行 Travel"}
 
 var tab: String = "self"
 var arts: ArtsPage
@@ -31,7 +31,7 @@ func _init(journey: Journey) -> void:
 	tree_exiting.connect(func() -> void: get_viewport().disable_3d = false)
 
 
-## `which` may also be "points", the page where attribute points are spent, or "map", the world and the tasks.
+## `which` may also be "points", the page where attribute points are spent, or "map", the world.
 func open(which: String = tab) -> void:
 	_looks = null
 	_spends = which == "points"
@@ -124,6 +124,8 @@ func refresh() -> void:
 			bag.show_in(hero)
 		"schools":
 			school.show_in(hero)
+		"quests":
+			QuestPage.new(self).show_in(hero)
 		"way":
 			if _map:
 				MapPage.new(self).show_in(hero)
@@ -267,7 +269,7 @@ func _fights_with(card: Node, hero: HeroRecord, role: String, id: String) -> voi
 
 func _way(hero: HeroRecord) -> void:
 	var top: HBoxContainer = row(rows, 12)
-	button(top, "Map and tasks", open.bind("map"))
+	button(top, "Map", open.bind("map"))
 	var leads: String = hero.story.leading()
 	words(top, "%s: %s" % [World.task(leads)["name"], hero.story.step_text(leads)] if leads != "" else "Paths lead from place to place: look for the signs at the edge of the village.", 18, 0.85)
 	if game.in_run():
@@ -305,7 +307,7 @@ func _way(hero: HeroRecord) -> void:
 		if World.is_zone(id) and game.area() != id:
 			button(lands, World.area(id)["name"], func() -> void:
 				close()
-				game.walk_to(id, World.area(id)["exits"][0]["to"]), not game.in_fight())
+				game.walk_to(id), not game.in_fight())
 	for id: String in StyleData.dungeons():
 		var about: Dictionary = StyleData.dungeons()[id]
 		if about.has("school"):

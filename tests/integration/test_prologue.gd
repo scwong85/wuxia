@@ -280,7 +280,7 @@ func test_from_the_well_to_a_school() -> void:
 	_run(0.5)
 	assert_eq(game.area(), "oldroad", "the first chapter begins")
 	_run(0.5)
-	assert_true(hero.story.tasks.has("roadhome"))
+	assert_true(hero.story.tasks.has("first_lesson"))
 	assert_eq(game.followers[0].id, "m_shen")
 	game.walk_to("village", "oldroad")
 	assert_eq(hero.area, World.home())

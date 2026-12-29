@@ -1,4 +1,4 @@
-// What a newcomer does: make a hero, skip the prologue, join a school, choose the first journey, and meet somebody to fight.
+// What a newcomer does: make a hero, skip the prologue, join a sect, begin the first lesson, look at the quests, choose a journey, and meet somebody to fight.
 // Usage: node tools/first_steps.mjs [--phone] [--film] [--pictures folder]   (after tools/web.sh)
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -58,12 +58,15 @@ try {
 		await press('Go on');
 		await browser.close(); console.log('PASS'); process.exit(0);
 	}
-	await press('Skip the prologue and choose a sect');
+	await press('Skip the prologue: start with chapter 1');
 	await press('Join');
-	await page.waitForTimeout(1500); await picture('way');
-	await press('Close');
-	await page.waitForTimeout(1500); await picture('home');
-	await press('出行');
+	for (let i = 0; i < 3; i += 1) { await press('Go on'); if (i === 0) await picture('lesson'); }
+	if (!await heard('LESSON', 20)) throw new Error('No lesson');
+	await page.waitForTimeout(1500); await picture('road_begins');
+	if (phone) await press('Menu');
+	await press('Hero');
+	await press('任务 Quests'); await page.waitForTimeout(1200); await picture('quests');
+	await press('出行 Travel');
 	await press('1');
 	const foes = await heard('FOES ', 40);
 	await page.waitForTimeout(2500); await picture('road');

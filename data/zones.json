@@ -180,8 +180,7 @@
 				{ "points": [[-160, -51], [-56, -51]], "wide": 7.5, "high": 3, "bank": true },
 				{ "points": [[-31, -51], [160, -51]], "wide": 7.5, "high": 3, "bank": true },
 				{ "points": [[-160, 51], [-56, 51]], "wide": 7.5, "high": 2.4, "bank": true },
-				{ "points": [[-157, -46], [-157, 1]], "wide": 7, "high": 2.8, "bank": true },
-				{ "points": [[-157, 15], [-157, 46]], "wide": 7, "high": 2.4, "bank": true },
+				{ "points": [[-157, -46], [-157, 46]], "wide": 7, "high": 2.8, "bank": true },
 				{ "points": [[157, -46], [157, -9]], "wide": 7, "high": 2.8, "bank": true },
 				{ "points": [[157, 5], [157, 40]], "wide": 7, "high": 2.4, "bank": true },
 				{
@@ -226,7 +225,7 @@
 			"roads": [
 				{
 					"points": [
-						[-162, 8],
+						[-152, 8],
 						[-140, 8],
 						[-114, 1],
 						[-90, 8],

@@ -132,6 +132,7 @@ func _view() -> void:
 	_choice("Text and buttons", "text", 0.0, {"Automatic": 0.0, "Normal": 1.0, "Large": 1.3, "Very large": 1.6})
 	_choice("Sound", "volume", 0.8, {"Off": 0.0, "Quiet": 0.4, "Normal": 0.8, "Loud": 1.0})
 	_choice("Music", "music", 0.7, {"Off": 0.0, "Quiet": 0.35, "Normal": 0.7, "Loud": 1.0})
+	_choice("Quests on the screen", "quest_list", true, {"On": true, "Off": false})
 	_choice("Small map", "small_map", true, {"On": true, "Off": false})
 	_choice("Pause when a blow lands", "hit_pause", 1.0, {"None": 0.0, "Soft": 1.0, "Strong": 1.8})
 

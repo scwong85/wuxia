@@ -1,6 +1,6 @@
 # Chapter 1: The First Lesson
 
-*A new scene for you to read. None of it is in the game yet. It goes at the very start of the [Old Road](arc1-old-road.en.md), before the wolves, and it explains why you can already do what you can do. "■" is a caption while you play. "▸" is something you can choose to say. Square brackets say what you are doing.*
+*In the game since version 0.33.0. It goes at the very start of the [Old Road](arc1-old-road.en.md), before the wolves, and it explains why you can already do what you can do. "■" is a caption while you play. "▸" is something you can choose to say. Square brackets say what you are doing.*
 
 ---
 

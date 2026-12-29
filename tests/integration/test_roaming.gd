@@ -298,7 +298,10 @@ func test_the_small_map_leaves_the_thumbs_alone() -> void:
 
 func test_the_bridge_is_gone_until_the_robbers_are_beaten() -> void:
 	World.grounds["oldroad"] = 7
+	game.record.story.done.append("first_lesson")
 	game.walk_to("oldroad", "village")
+	assert_eq(World.area("oldroad")["exits"].size(), 1, "nobody goes back to the village")
+	assert_false(Fighter.land.clear(Vector2(-150, 8), Vector2(-159, 8), 0.0), "a bank of earth closes it")
 	var over: Vector2 = Vector2(-44, 4)
 	assert_true(Fighter.land.wet(over, 0.0), "no planks")
 	game.hero.position = Vector3(-52, 0, 4)

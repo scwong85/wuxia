@@ -74,11 +74,13 @@ static func begin(new_name: String, new_look: int, school: String) -> HeroRecord
 		return made
 	made.styles[World.opening()["style"]] = _art({})
 	made.hands = PackedStringArray([World.opening()["style"]])
-	made._begin_story()
+	made.begin_story()
 	return made
 
 
-func _begin_story() -> void:
+## The prologue, from its first morning.
+func begin_story() -> void:
+	World.forget(name)
 	story = Story.new()
 	lent.clear()
 	area = World.opening()["area"]
@@ -109,6 +111,14 @@ func unarmed() -> bool:
 
 func borrow(style: String) -> void:
 	lent = PackedStringArray([style] + Array(lent).filter(func(one: String) -> bool: return one != style).slice(0, 1))
+
+
+## What lay in the bundle is the hero's again.
+func unpack() -> void:
+	silver += int(bundle.get("silver", 0))
+	for id: String in bundle.get("stuff", {}):
+		Craft.give(self, id, int(bundle["stuff"][id]))
+	bundle = {}
 
 
 # --- Level
@@ -552,8 +562,9 @@ func school() -> String:
 	return ""
 
 
-## 拜师. Teaches the 内功 and the first style. What the hero could do before stays behind with the broom.
-func join(wanted: String) -> bool:
+## 拜师. Teaches the first style and the 内功. What the hero could do before stays behind with the broom.
+## Whoever joins at the end of the prologue has the 内功 still before them: it is the first lesson of chapter 1 ("learn:own").
+func join(wanted: String, all_at_once: bool = not opening()) -> bool:
 	if school() != "":
 		return false
 	schools[wanted] = {"member": true, "standing": 0, "trials": int(schools.get(wanted, {}).get("trials", 0))}
@@ -564,7 +575,8 @@ func join(wanted: String) -> bool:
 		hands.clear()
 		for place: int in 2:
 			_lay_into_bag(place)
-	learn(StyleData.schools()[wanted]["inner"])
+	if all_at_once:
+		learn(StyleData.schools()[wanted]["inner"])
 	learn(StyleData.schools()[wanted]["styles"][0])
 	return true
 
@@ -773,7 +785,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	made.bundle = _bundle(raw.get("bundle"))
 	made.area = raw["area"] if World.has_area(raw.get("area")) else World.home()
 	if made.opening() and int(Loot._number(_table(raw.get("story")).get("edition"))) != int(World.opening()["edition"]):
-		made._begin_story()  # the prologue has been written anew, and its steps are others
+		made.begin_story()  # the prologue has been written anew, and its steps are others
 	return made
 
 

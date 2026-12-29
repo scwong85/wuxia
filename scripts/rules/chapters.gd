@@ -1,0 +1,65 @@
+class_name Chapters
+## The chapters of the story, from "chapters" in data/world.json, in their order. Beginning one again is not going on: whatever
+## happened in it and after it has not happened yet, but level, arts, silver and bag stay with the hero.
+## Each says where it begins, which tasks and things are its own, and what the flags of its story begin with ("forgets").
+
+const PROLOGUE: String = "prologue"
+
+
+static func all() -> Array:
+	return StyleData.world()["chapters"]
+
+
+static func about(id: String) -> Dictionary:
+	for one: Dictionary in all():
+		if one["id"] == id:
+			return one
+	return {}
+
+
+## "Chapter 1 · Five Doors under One Roof"
+static func title(id: String) -> String:
+	return "%s · %s" % [Words.say(about(id)["seal"]), about(id)["name"]]
+
+
+## The last chapter in which this hero has done anything, or "" for one who only ever walked the open world.
+static func of(hero: HeroRecord) -> String:
+	var found: String = ""
+	for one: Dictionary in all():
+		if one["tasks"].any(func(task: String) -> bool: return hero.story.tasks.has(task) or hero.story.done.has(task)):
+			found = one["id"]
+	return found
+
+
+## The chapter begins. `sect` is for whoever has none yet, and so comes past the prologue.
+static func begin(id: String, hero: HeroRecord, sect: String = "") -> void:
+	if id == PROLOGUE:
+		hero.begin_story()
+		return
+	hero.unpack()
+	if hero.school() == "":
+		hero.join(sect, false)
+	if hero.opening():
+		hero.story = Story.new()
+	hero.lent.clear()
+	hero.story.ahead.clear()
+	var from: int = all().find(about(id))
+	for one: Dictionary in all().slice(from):
+		_undo(one, hero)
+	hero.area = about(id)["area"]
+	hero.xp = maxf(hero.xp, HeroRecord.xp_for(int(about(id).get("level", 1))))
+	World.forget(hero.name)
+
+
+static func _undo(one: Dictionary, hero: HeroRecord) -> void:
+	var story: Story = hero.story
+	for task: String in one["tasks"]:
+		story.tasks.erase(task)
+		if story.done.has(task):
+			story.done.remove_at(story.done.find(task))
+	for thing: String in one.get("things", []):
+		story.items.erase(thing)
+	story.flags = PackedStringArray(Array(story.flags).filter(func(flag: String) -> bool:
+		return not one.get("forgets", []).any(func(start: String) -> bool: return flag.begins_with(start))))
+	if story.seen.has(one["area"]):
+		story.seen.remove_at(story.seen.find(one["area"]))

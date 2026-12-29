@@ -6,7 +6,7 @@ class_name Story
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
 ## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
-## quietly how somebody treats others. "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from.
+## quietly how somebody treats others. "learn:own" is the 内功 of the own sect, "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then". A task ends with the first of its "endings" whose conditions hold, or else with "gives".
@@ -23,6 +23,7 @@ var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
 var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
 var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "scene:x", "go:area"
+var follows: String = ""  ## the task that the player has picked to be shown first
 static var _chance: RandomNumberGenerator = RandomNumberGenerator.new()
 static var names: Callable  ## says what to press for "{strong}" in the text of a step
 
@@ -96,7 +97,9 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				if tasks.has(what):
 					news.append_array(_end(what, hero))
 			"learn":
-				if hero.art(what).is_empty():
+				if what == "own":
+					what = StyleData.schools()[hero.school()]["inner"] if hero.school() != "" else ""
+				if what != "" and hero.art(what).is_empty():
 					var hands: int = hero.in_hands().size()
 					var family: bool = hero.is_new_weapon(what)
 					hero.learn(what)
@@ -247,12 +250,38 @@ func _pass(id: String, hero: HeroRecord) -> PackedStringArray:
 	return act(step.get("then", []), hero)
 
 
-## The task that is shown while walking: the story first.
+## The task that is shown while walking: the one the player follows, or else the story first.
 func leading() -> String:
+	if tasks.has(follows):
+		return follows
+	return leading_story() if leading_story() != "" else tasks.keys()[0] if not tasks.is_empty() else ""
+
+
+func leading_story() -> String:
 	for id: String in tasks:
 		if World.task(id).get("story", false):
 			return id
-	return tasks.keys()[0] if not tasks.is_empty() else ""
+	return ""
+
+
+## All tasks under way as they are listed: the followed one, the story, the others.
+func in_order() -> Array[String]:
+	var made: Array[String] = []
+	made.assign([follows, leading_story()] + tasks.keys().filter(is_main) + tasks.keys())
+	var once: Array[String] = []
+	for id: String in made:
+		if tasks.has(id) and not once.has(id):
+			once.append(id)
+	return once
+
+
+static func is_main(id: String) -> bool:
+	return World.task(id).get("story", false)
+
+
+## What was done in a task before its present step.
+func steps_behind(id: String) -> PackedStringArray:
+	return PackedStringArray(World.task(id)["steps"].slice(0, int(tasks[id]["step"])).map(func(step: Dictionary) -> String: return _named(step["text"])))
 
 
 ## Passes over steps that this hero has done before, and ends the task after its last.
@@ -285,7 +314,7 @@ func _end(id: String, hero: HeroRecord) -> PackedStringArray:
 # --- Saving
 
 func to_data() -> Dictionary:
-	return {"edition": int(World.opening()["edition"]), "flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "tasks": tasks.duplicate(true)}
+	return {"edition": int(World.opening()["edition"]), "flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "follows": follows, "tasks": tasks.duplicate(true)}
 
 
 ## Keeps what this version knows.
@@ -313,6 +342,7 @@ static func from_data(raw: Variant) -> Story:
 				made.tasks[id] = {"step": step, "count": clampi(int(Loot._number(under_way[id].get("count"))), 0, 9999)}
 				if under_way[id].get("with") is bool and under_way[id]["with"]:
 					made.tasks[id]["with"] = true
+	made.follows = str(raw["follows"]) if raw.get("follows") is String and made.tasks.has(raw["follows"]) else ""
 	return made
 
 

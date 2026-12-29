@@ -3,19 +3,27 @@ extends Fighter
 ## Somebody of the world who walks with the hero, see the goal "lead" in Story. They do not fight: they keep behind the hero,
 ## and blows that reach them hurt. Each game of a party has its own.
 ## A companion (see World.company, "fights" in data/world.json) is somebody who can look after themselves: no enemy goes for them, and alone with
-## the hero they strike at whoever attacks, lightly, so that the fight stays the hero's.
+## the hero they strike at whoever attacks, now and then with a strong move, a little weaker than the hero would. When the hero is
+## badly hurt they step in between: for a moment the enemies turn on them. Nothing can hurt them.
 
 const NEAR: float = 1.7
 const FAR: float = 2.8
 const HEALS: float = 0.04  ## share of the health that comes back every second when nobody fights
 
-const RESTS: Vector2 = Vector2(1.5, 2.6)  ## seconds between the blows of a companion
-const GENTLE: float = 0.55  ## how much weaker those are
+const RESTS: Vector2 = Vector2(1.2, 2.2)  ## seconds between the attacks of a companion
+const GENTLE: float = 0.5  ## how much weaker those are, unless "gentle" of the person says otherwise
+const ROUND: PackedInt32Array = [1, 0, 2, 1]  ## how many light blows an attack has; 0 is a strong move instead
+const HELPS_AT: float = 0.4  ## the share of the hero's health below which they step in
+const STANDS_FOR: float = 4.0  ## seconds that they stand before the hero
+const HELPS_AGAIN: float = 22.0
 
 var id: String
 var fights: bool = false
 var _rest_left: float = 1.0
+var guards: float = 0.0  ## seconds that the enemies go for them
+var _helps_in: float = 0.0
 var _blow: int = 0
+var _round: int = 0  ## place in ROUND
 var _side: float = 1.0
 var _going: bool = false
 var _stuck: float = 0.0
@@ -32,7 +40,7 @@ func _init(person: String, life: float) -> void:
 	if fights:
 		faint = 0.45
 		var weaker: Build = Build.new()
-		weaker.extra["damage"] = -GENTLE
+		weaker.extra["damage"] = -float(about.get("gentle", GENTLE))
 		learn(weaker, life)
 		if about.has("look"):
 			dress_up(Appearance.stranger(int(about["look"])), {})
@@ -44,10 +52,40 @@ func stance() -> String:
 	return super() if fights else "idle"
 
 
+## Comes between a hero who is badly hurt and the nearest enemy. True when they have just begun to.
+func steps_in(hero: Fighter, enemy: Fighter, delta: float) -> bool:
+	guards = maxf(guards - delta, 0.0) if hero.alive() and enemy != null else 0.0
+	_helps_in -= delta
+	if enemy == null or not hero.alive() or hero.health > hero.most_health * HELPS_AT or _helps_in > 0.0 or enemy.position.distance_to(hero.position) > 7.0 or state != Kind.FREE:
+		return false
+	_helps_in = HELPS_AGAIN
+	guards = STANDS_FOR
+	var way: Vector3 = (enemy.position - hero.position) * Vector3(1, 0, 1)
+	show_art("gone", position, facing(), 0.6)
+	position = land.footing(flat(hero.position + way.normalized() * minf(way.length() * 0.5, 1.2)), hero.position.y)
+	show_art("enter", position, way, 1.0)
+	begin(_strong(), way)
+	_rest_left = 0.3
+	return true
+
+
+## One strong move beside the hero, for them to look at. False while there is something else to do.
+func show_strong(hero: Fighter) -> bool:
+	if not fights or state != Kind.FREE or position.distance_to(hero.position) > 5.0:
+		return false
+	begin(_strong(), hero.facing())
+	return true
+
+
+func _strong() -> String:
+	return Kit.strong(style(), 0)[0]
+
+
 ## Goes for whoever attacks and stays near the hero. `enemy` is the nearest of them, or null.
 func stand_by(hero: Fighter, enemy: Fighter, side: float, delta: float) -> void:
 	_side = side
 	_rest_left -= delta
+	health = most_health
 	if enemy == null or enemy.position.distance_to(hero.position) > 9.0:
 		follow(hero, Vector3.INF, delta)
 		return
@@ -60,9 +98,13 @@ func stand_by(hero: Fighter, enemy: Fighter, side: float, delta: float) -> void:
 		wish = way.normalized() * 0.8
 	elif _rest_left <= 0.0:
 		var moves: Array = Kit.chain(style(), 0)
-		_rest_left = randf_range(RESTS.x, RESTS.y)
-		begin(moves[_blow % moves.size()], way)
+		var blows: int = ROUND[_round % ROUND.size()]
+		begin(moves[_blow % moves.size()] if blows > 0 else _strong(), way)
 		_blow += 1
+		if _blow >= blows:
+			_blow = 0
+			_round += 1
+			_rest_left = randf_range(RESTS.x, RESTS.y)
 	if position.distance_to(hero.position) > 14.0:
 		_catch_up(hero)
 
