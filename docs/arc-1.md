@@ -291,6 +291,8 @@ The road to the Mountain Foot stays closed until chapter 6 ends.
 
 ## 11. Length
 
+**Newer: [chapter 1 as a game](arc-1-chapter1-play.md)** shows how action and story alternate. With that density the arc comes to six to nine hours. The older estimate:
+
 Nineteen main quests with about fifty steps, twelve side quests and one dungeon. The aim is **two to three hours for the main story and one to two for the rest**. That is a target, not a measurement: your first play of chapters 1 and 2 will show it.
 
 ## 12. How I would build it
