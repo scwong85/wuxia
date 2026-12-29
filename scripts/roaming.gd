@@ -463,6 +463,8 @@ func _watch_the_wager(delta: float) -> void:
 # --- What the screen shows
 
 func status() -> String:
+	if ferry != null and ferry.status() != "":
+		return ferry.status()
 	if wager >= 0:
 		return Words.say("The bet: %d more in %d seconds") % [maxi(_due, 0), ceili(left)]
 	if not blessed.is_empty():

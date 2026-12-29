@@ -116,3 +116,55 @@ func test_water_is_a_border_everywhere() -> void:
 					at = place.ashore(at, at + way * 0.1, place.surface(at, 0.4))
 				assert_gt(at.distance_to(middle), 5.0, "%s: over the bridge" % file)
 	assert_gt(found, 7)
+
+
+## Rooms with a thin wall, a high house and a roof on posts.
+const WALLS: Dictionary = {
+	"half": [40, 40],
+	"solids": [
+		{"kind": "wall", "at": [0, 0], "size": [12, 0.4], "top": 1.5},
+		{"kind": "panel", "at": [20, 0], "size": [12, 0.4], "top": 2.7},
+		{"kind": "canopy", "at": [20, 0], "size": [12, 10], "top": 3.4, "ridge": 4.6, "base": 3.1},
+		{"kind": "house", "at": [-20, 0], "size": [10, 6], "top": 3.0, "ridge": 4.5},
+		{"kind": "column", "at": [0, 20], "size": [0.5, 0.5], "top": 3.0, "round": true},
+	],
+}
+
+
+## The arc never passes through a wall.
+func _is_free(there: Terrain, from: Vector3, to: Vector3) -> bool:
+	var way: Leap = there.bound(from, to)
+	for i: int in range(1, 40):
+		var at: Vector3 = way.at(way.seconds * i / 40.0)
+		for solid: Dictionary in there.solids:
+			var p: Vector2 = Vector2(at.x, at.z)
+			if Terrain.covers(solid, p) and at.y < Terrain.top_of(solid, p) - 0.6 and at.y + 1.0 > float(solid["base"]) and not Terrain.covers(solid, Vector2(to.x, to.z)):
+				return false
+	return true
+
+
+func test_a_leap_goes_over_a_wall_and_not_through_it() -> void:
+	var there: Terrain = Terrain.from_layout(WALLS)
+	var over: Vector3 = there.landing(Vector3(0, 0, 3), Vector3(0, 0, -4))
+	assert_almost_eq(over.z, -4.0, 0.01, "a garden wall is leapt over")
+	assert_gt(there.bound(Vector3(0, 0, 3), over).at(0.0).y + there.bound(Vector3(0, 0, 3), over).high, 1.5)
+	for x: float in [0.0, 20.0, -20.0]:
+		for z: float in [0.6, 1.5, 3.2, 5.0]:
+			for far: float in [2.0, 4.0, 6.0, 8.5]:
+				var from: Vector3 = Vector3(x, 0, z)
+				if there.push_out(Vector2(x, z), 0.0, 0.3) != Vector2(x, z):
+					continue
+				var to: Vector3 = there.landing(from, from + Vector3(0, 0, -far), true)
+				assert_true(_is_free(there, from, to), "from %s to %s" % [from, to])
+				if x == 20.0:
+					assert_gt(to.z, 0.0, "under a roof nobody gets past the wall: %s to %s" % [from, to])
+					assert_lt(to.y, 2.0, "nor up through the roof")
+
+
+func test_no_blow_through_a_wall() -> void:
+	var there: Terrain = Terrain.from_layout(WALLS)
+	assert_true(there.parts(Vector3(0, 0, 1), Vector3(0, 0, -1)))
+	assert_false(there.parts(Vector3(0, 0, 1), Vector3(3, 0, 1)))
+	assert_false(there.parts(Vector3(0, 1.5, 0), Vector3(0, 1.5, -1)), "from the top of it")
+	assert_false(there.parts(Vector3(-1, 0, 20), Vector3(1, 0, 20)), "a post is in nobody's way")
+	assert_false(there.parts(Vector3(20, 0, 1), Vector3(24, 0, 1)), "nor is a roof")

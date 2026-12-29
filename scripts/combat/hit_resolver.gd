@@ -17,6 +17,8 @@ static func resolve(attacker: Fighter, window: Dictionary, targets: Array[Fighte
 			continue
 		if not HitShapes.touches(move["shape"], Fighter.flat(attacker.position), Fighter.flat(facing), target.near(Fighter.flat(attacker.position)), target.girth):
 			continue
+		if Fighter.land.parts(attacker.position, target.position):
+			continue
 		var away: Vector3 = target.position - attacker.position
 		away.y = 0.0
 		away = (away.normalized() * 0.6 + facing).normalized()

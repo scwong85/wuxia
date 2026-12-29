@@ -9,6 +9,9 @@ const DEEP: float = -9.0  ## falling below this height ends in the abyss
 const TALL: float = 1.8
 const BANK: float = 0.1  ## metres that everybody on foot keeps away from water
 const AHEAD: float = 0.2  ## and as much again in front of their feet
+const THIN: float = 0.6  ## a trunk or a post up to this half width is in nobody's way
+const HIGH: float = 1.1  ## what is this much above the feet hides whoever stands behind it
+const HIGHEST_ARC: float = 4.5
 const MANY: int = 40  ## solids from which on it pays to look only at those nearby
 const NONE: Array[Dictionary] = []
 const CELL: float = 5.0
@@ -264,7 +267,105 @@ func ray(from: Vector3, way: Vector3) -> Vector3:
 ## Vector3.INF when there is none. `any_height` takes the highest place there instead of the height aimed at.
 ## A swift river carries nobody: what is too wide for one leap needs a bridge.
 ## Aimed at other water it goes on to the far bank, or to a bank nearby. It ends in the water only where no bank is within reach.
+## A wall on the way is leapt over. What cannot be leapt over is landed on, or else the leap ends in front of it.
 func landing(from: Vector3, wanted: Vector3, any_height: bool = false) -> Vector3:
+	return _in_front(from, _goal(from, wanted, any_height))
+
+
+## The leap to a place that landing() has named: high enough for the walls on the way, and low enough for a roof overhead.
+func bound(from: Vector3, to: Vector3) -> Leap:
+	var made: Leap = Leap.between(from, to)
+	made.high = _arc(from, to, made.high)["high"]
+	return made
+
+
+## {high, by}: how high the arc has to be, and the first solid that stops it at any height, or {}.
+func _arc(from: Vector3, to: Vector3, usual: float) -> Dictionary:
+	var start: Vector2 = Vector2(from.x, from.z)
+	var end: Vector2 = Vector2(to.x, to.z)
+	var steps: int = ceili(start.distance_to(end) / 0.25)
+	var least: float = 0.0
+	var most: float = HIGHEST_ARC
+	var walls: Array[Dictionary] = []
+	for i: int in range(1, steps):
+		var t: float = float(i) / steps
+		var p: Vector2 = start.lerp(end, t)
+		var level: float = lerpf(from.y, to.y, t)
+		var lift: float = 4.0 * t * (1.0 - t)
+		for solid: Dictionary in near(p):
+			if not _is_wide(solid) or not covers(solid, p, 0.2):
+				continue
+			var top: float = top_of(solid, p)
+			if covers(solid, end) and absf(top_of(solid, end) - to.y) < 0.1 or covers(solid, start) and top_of(solid, start) <= from.y + STEP:
+				continue  # what it takes off from, or comes down on
+			if float(solid["base"]) > NOTHING:
+				if solid.has("ridge") and level < float(solid["base"]):  # a roof overhead; branches give way
+					most = minf(most, maxf((float(solid["base"]) - TALL - level) / lift, 0.2))
+				continue
+			if top - STEP * 0.5 > level:
+				walls.append({"solid": solid, "need": (top - STEP * 0.5 - level) / lift, "at": p})
+	for one: Dictionary in walls:
+		if one["need"] > most:
+			return {"high": minf(usual, most), "by": one}
+		least = maxf(least, one["need"])
+	return {"high": clampf(usual, least, most), "by": {}}
+
+
+func _in_front(from: Vector3, goal: Vector3) -> Vector3:
+	if goal == Vector3.INF:
+		return goal
+	var start: Vector2 = Vector2(from.x, from.z)
+	var end: Vector2 = Vector2(goal.x, goal.z)
+	var highest: float = from.y + Leap.CLIMB
+	for solid: Dictionary in near(start):  # not up through the roof over one's head
+		if solid.has("ridge") and float(solid["base"]) > from.y and covers(solid, start):
+			highest = minf(highest, solid["base"])
+			if covers(solid, end) and goal.y > float(solid["base"]):
+				goal = _landing_at(end, from.y + STEP)
+				if goal == Vector3.INF:
+					goal = Vector3(end.x, from.y, end.y)  # in a wall there: the way to it is cut short below
+	var by: Dictionary = _arc(from, goal, 1.0)["by"]
+	if by.is_empty():
+		if push_out(end, goal.y, 0.3, false).distance_to(end) < 0.05:
+			return goal
+		by = {"solid": {"climb": false}, "at": end}
+	var step: Vector2 = (end - start).normalized() * 0.25
+	var p: Vector2 = by["at"]
+	if by["solid"].get("climb", true) != false:
+		for i: int in 6:
+			var on: Vector3 = _landing_at(p + step * i, highest)
+			if on != Vector3.INF and covers(by["solid"], p + step * i) and _arc(from, on, 1.0)["by"].is_empty():
+				return on
+	while (p - start).dot(step) > 0.0:
+		p -= step
+		var there: Vector3 = _landing_at(p, from.y + STEP * 2.0)
+		if there != Vector3.INF and not over_water(p, there.y, BANK):
+			return there
+	return from
+
+
+static func _is_wide(solid: Dictionary) -> bool:
+	var size: Vector2 = solid["half"]
+	return (size.x if solid["round"] else maxf(size.x, size.y)) > THIN
+
+
+## Whether a wall, a house or a big rock stands between two people, so that no blow gets from one to the other.
+func parts(from: Vector3, to: Vector3) -> bool:
+	if solids.is_empty():
+		return false
+	var a: Vector2 = Vector2(from.x, from.z)
+	var b: Vector2 = Vector2(to.x, to.z)
+	var steps: int = ceili(a.distance_to(b) / 0.15)
+	var level: float = maxf(from.y, to.y) + HIGH
+	for i: int in range(1, steps):
+		var p: Vector2 = a.lerp(b, float(i) / steps)
+		for solid: Dictionary in near(p):
+			if covers(solid, p) and _is_wide(solid) and top_of(solid, p) > level and float(solid["base"]) < level and not covers(solid, a) and not covers(solid, b):
+				return true
+	return false
+
+
+func _goal(from: Vector3, wanted: Vector3, any_height: bool) -> Vector3:
 	var start: Vector2 = Vector2(from.x, from.z)
 	var aim: Vector2 = start + (Vector2(wanted.x, wanted.z) - start).limit_length(Leap.REACH)
 	var highest: float = from.y + Leap.CLIMB

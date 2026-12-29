@@ -38,7 +38,7 @@ func show_it(from: Vector3, to: Vector3, now: float) -> void:
 		return
 	_ring.position = to + Vector3(0, 0.06, 0)
 	_ring.rotation.y = now * 1.4
-	var way: Leap = Leap.between(from, to)
+	var way: Leap = Fighter.land.bound(from, to)
 	for i: int in DOTS:
 		var at: Vector3 = way.at(way.seconds * (i + 1.0) / (DOTS + 1.0)) + Vector3(0, 0.3, 0)
 		_dots.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, at))
