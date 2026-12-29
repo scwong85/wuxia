@@ -547,6 +547,11 @@ func rests() -> bool:
 	return hud.settings.visible and Party.friends().is_empty()
 
 
+## Metres that the camera goes back here, to show more.
+func steps_back() -> float:
+	return 0.0
+
+
 func _process(delta: float) -> void:
 	if not ready_to_play:
 		return
@@ -581,7 +586,7 @@ func _go_on(delta: float) -> void:
 		ally.advance(delta, now, camera.basis.z)
 	_move_foes(delta)
 	missiles.tick(delta, now, camera.basis.z)
-	camera.back = 4.5 if missiles.spirits.busy() else 0.0
+	camera.back = maxf(4.5 if missiles.spirits.busy() else 0.0, steps_back())
 	if things() != null:
 		things().tick(delta, everyone)
 	_keep_apart()

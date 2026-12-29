@@ -75,10 +75,11 @@ func _show_zone(top: Control, zone: Roaming) -> void:
 		var one: HBoxContainer = Screen.row(card, 8)
 		Screen.words(one, line[0], 18, 0.8)
 		Screen.words(one, line[1], 19).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	Screen.button(list, "Lay it out anew", func() -> void:
-		_book.close()
-		World.grounds.erase(_book.game.area())
-		_book.game.walk_to(_book.game.area()), _book.game.shared.keeps() and zone.may_go())
+	if not World.peaceful(_book.game.area()):
+		Screen.button(list, "Lay it out anew", func() -> void:
+			_book.close()
+			World.grounds.erase(_book.game.area())
+			_book.game.walk_to(_book.game.area()), _book.game.shared.keeps() and zone.may_go())
 
 
 ## As large as there is room, in the shape of the land.

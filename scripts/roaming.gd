@@ -29,6 +29,7 @@ var _since: Dictionary[String, float] = {}  ## seconds since a beat of the story
 var _open: Dictionary[int, bool] = {}  ## the spots whose way is open, see _open_ways()
 var _people: Dictionary[int, Person] = {}
 var _chests: Dictionary[int, Node3D] = {}
+var ferry: FerryFight = null
 var _look_in: float = 0.0
 var _total: int = 0
 var _stats: FrameStats = FrameStats.new(20000)
@@ -59,6 +60,8 @@ func _init(game: Journey, id: String) -> void:
 
 func _furnish() -> void:
 	for i: int in layout["spots"].size():
+		if layout["spots"][i].has("ice"):
+			ferry = FerryFight.new(_game, i, layout["spots"][i]["ice"])
 		var act: Dictionary = layout["spots"][i]["act"]
 		match act.get("kind", ""):
 			"chest":
@@ -92,6 +95,8 @@ func tick(delta: float) -> void:
 	if my["dots"] > 0 and _game.hero.alive():
 		my["spent"] += delta
 	_wake_and_rest()
+	if ferry != null:
+		ferry.tick(delta)
 	for one: Person in _people.values():
 		if one.position.distance_to(_game.hero.position) < ANIMATED:
 			one.tick(delta)
@@ -170,6 +175,8 @@ func _listen() -> void:
 			match line["when"]:
 				"near":
 					now = not my["used"].has(i) and _spot(spot["at"]).distance_to(_game.hero.position) < float(line.get("reach", 12))
+				"sprung":
+					now = bands.any(func(band: Band) -> bool: return band.sprung)
 				"fight":
 					now = bands.any(func(band: Band) -> bool: return band.mood == Band.Mood.FIGHT)
 				"used":
@@ -344,7 +351,7 @@ func _bands_left(i: int) -> bool:
 func nearby() -> Dictionary:
 	for i: int in layout["spots"].size():
 		var act: Dictionary = layout["spots"][i]["act"]
-		if act.is_empty() or my["used"].has(i) or wager == i or _place_of(i).distance_to(_game.hero.position) > REACH or _bands_left(i):
+		if act.is_empty() or my["used"].has(i) or wager == i or not Story.all_hold(act.get("if", []), _game.record) or _place_of(i).distance_to(_game.hero.position) > REACH or _bands_left(i):
 			continue
 		match act["kind"]:
 			"chest":
@@ -463,8 +470,10 @@ func status() -> String:
 	var leads: String = _game.record.story.leading()
 	if _game.lesson() != "":
 		return World.area(_game.area())["name"]
-	if leads != "" and not QuestList.shows(_game) and World.task(leads).get("area", "") == _game.area():
+	if leads != "" and not QuestList.shows(_game) and _game.record.story.place_of(leads) == _game.area():
 		return "%s   ·   %s" % [World.area(_game.area())["name"], _game.record.story.step_text(leads)]
+	if _total == 0:
+		return World.area(_game.area())["name"]
 	return Words.say("%s   ·   %d of %d beaten") % [World.area(_game.area())["name"], felled_count(), _total]
 
 
@@ -554,6 +563,8 @@ func report() -> Array[PackedStringArray]:
 		["Stones and shrines", "%d / %d" % [stones.x, stones.y]],
 		["Ground seen", "%d%%" % roundi(seen_share() * 100.0)],
 		["Pictures a second", "%d · %d ms" % [roundi(_stats.fps()), roundi(_stats.percentile(0.99))]]]
+	if _total == 0:  # nobody to fight and nothing that a seed laid out
+		made = made.filter(func(line: PackedStringArray) -> bool: return line[0] in ["Time in here", "Ground seen", "Pictures a second"])
 	return made
 
 

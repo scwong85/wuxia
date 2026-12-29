@@ -825,6 +825,12 @@ func _tread(delta: float, wet: bool) -> void:
 		go_back()
 
 
+## Whoever falls into the water from here on is put down there.
+func safe_at(place: Vector3) -> void:
+	_firm = place
+	_dry = 0.0
+
+
 func go_back() -> void:
 	Events.sank.emit(self)
 	_sinking = 0.0

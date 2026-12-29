@@ -47,7 +47,7 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_about = about(id)
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
-		"props": _about.get("props", []).duplicate(), "plants": [], "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
+		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
 	for one: Dictionary in _made["solids"]:
 		_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
 	for one: Dictionary in _about["ridges"]:
@@ -172,6 +172,8 @@ func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
 	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": []}
 	if it.has("opens"):
 		spot["opens"] = _moved(it["opens"], at, side)
+	if it.has("ice"):  # a fight of its own, see FerryFight
+		spot["ice"] = it["ice"]
 	for one: Dictionary in it.get("bands", []):
 		spot["bands"].append(_made["bands"].size())
 		_band(_moved(one, at, side))

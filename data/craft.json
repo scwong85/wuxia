@@ -146,6 +146,22 @@
 			"price": 70,
 			"part": "land",
 			"strike": { "radius": 2.6, "share": 0.6 }
+		},
+		"supper": {
+			"kind": "meal",
+			"name": "一桌饭",
+			"english": "Supper for Forty-Three",
+			"about": "More health until your next journey ends.",
+			"price": 24,
+			"extra": { "life": 0.15 }
+		},
+		"feast": {
+			"kind": "meal",
+			"name": "整猪宴",
+			"english": "Elder Shi's Feast",
+			"about": "More health and more damage until your next journey ends.",
+			"price": 60,
+			"extra": { "life": 0.25, "damage": 0.08 }
 		}
 	},
 	"recipes": {

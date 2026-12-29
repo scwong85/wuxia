@@ -17,6 +17,9 @@ const REED_GREEN: Color = Color("93a05f")
 const REED_EAR: Color = Color("8a6348")
 const DRIFT: Color = Color("a8967c")
 const MOSS: Color = Color("8d9871")
+const GREEN_TILE: Color = Color("5e8a76")  ## the eaves of 青檐
+const CLOTH: Color = Color("cfc2a4")
+const SPINES: Array[Color] = [Color("4f6a73"), Color("8a5a44"), Color("d8cdb0"), Color("6f7f5c"), Color("b89a63"), Color("5b5560")]
 
 var _tool: SurfaceTool = SurfaceTool.new()
 var _frame: Transform3D = Transform3D.IDENTITY
@@ -99,7 +102,7 @@ func roof(half: Vector2, eave: float, ridge: float, paint: Color = TILE) -> void
 		box(Vector3(half.x * side - 0.15, ridge - 0.1, -0.12), Vector3(half.x * side + 0.15, ridge + 0.3, 0.12), INK, 1.0)
 
 
-func house(half: Vector2, eave: float, ridge: float, storeys: int = 1) -> void:
+func house(half: Vector2, eave: float, ridge: float, storeys: int = 1, tiles: Color = TILE) -> void:
 	var body: Vector2 = half - Vector2(0.55, 0.6)
 	box(Vector3(-body.x - 0.2, 0, -body.y - 0.2), Vector3(body.x + 0.2, 0.22, body.y + 0.2), STONE, 1.0)
 	box(Vector3(-body.x, 0.2, -body.y), Vector3(body.x, eave + 0.1, body.y), WALL, 0.7)
@@ -124,17 +127,244 @@ func house(half: Vector2, eave: float, ridge: float, storeys: int = 1) -> void:
 						var bx: float = x - wide + wide * 2.0 * (bar + 0.5) / 3.0
 						box(Vector3(bx - 0.12, from + 0.1, face_z - 0.07), Vector3(bx + 0.12, high - 0.1, face_z + 0.07), WALL, 0.3)
 		if level > 0:
-			box(Vector3(-body.x - 0.35, low - 0.28, -body.y - 0.35), Vector3(body.x + 0.35, low - 0.12, body.y + 0.35), TILE, 1.0)
+			box(Vector3(-body.x - 0.35, low - 0.28, -body.y - 0.35), Vector3(body.x + 0.35, low - 0.12, body.y + 0.35), tiles, 1.0)
 	box(Vector3(-body.x - 0.1, eave - 0.22, -body.y - 0.1), Vector3(body.x + 0.1, eave + 0.05, body.y + 0.1), WOOD, 0.8)
-	roof(half, eave, ridge)
+	roof(half, eave, ridge, tiles)
 
 
 ## A garden wall with a tiled cap.
-func wall(half: Vector2, top: float) -> void:
+func wall(half: Vector2, top: float, tiles: Color = TILE) -> void:
 	box(Vector3(-half.x, 0, -half.y * 0.7), Vector3(half.x, top - 0.25, half.y * 0.7), WALL, 0.9)
 	box(Vector3(-half.x, 0, -half.y * 0.78), Vector3(half.x, 0.35, half.y * 0.78), STONE, 0.9)
 	box(Vector3(-half.x, top - 0.3, -half.y), Vector3(half.x, top - 0.12, half.y), INK, 1.0)
-	box(Vector3(-half.x, top - 0.12, -half.y * 0.6), Vector3(half.x, top, half.y * 0.6), TILE, 1.0)
+	box(Vector3(-half.x, top - 0.12, -half.y * 0.6), Vector3(half.x, top, half.y * 0.6), tiles, 1.0)
+
+
+## A platform of dressed stone, laid with large flags.
+func terrace(half: Vector2, top: float) -> void:
+	box(Vector3(-half.x, -0.4, -half.y), Vector3(half.x, top - 0.03, half.y), STONE, 1.0)
+	var across: int = maxi(roundi(half.x * 2.0 / 2.4), 1)
+	var along: int = maxi(roundi(half.y * 2.0 / 1.8), 1)
+	for i: int in across:
+		for j: int in along:
+			var from: Vector2 = Vector2(lerpf(-half.x, half.x, float(i) / across), lerpf(-half.y, half.y, float(j) / along))
+			var to: Vector2 = Vector2(lerpf(-half.x, half.x, float(i + 1) / across), lerpf(-half.y, half.y, float(j + 1) / along))
+			var y: float = top
+			_face([Vector3(from.x + 0.04, y, from.y + 0.04), Vector3(to.x - 0.04, y, from.y + 0.04), Vector3(to.x - 0.04, y, to.y - 0.04), Vector3(from.x + 0.04, y, to.y - 0.04)],
+					STONE_TOP.darkened(_rng.randf() * 0.10), 0.35)
+
+
+## The gate of a great house: four posts, two beams with a board between them, three roofs. One walks through underneath.
+func arch(half: Vector2, top: float, tiles: Color = GREEN_TILE) -> void:
+	var inner: float = half.x * 0.52
+	for x: float in [-half.x + 0.25, -inner, inner, half.x - 0.25]:
+		var high: float = top if absf(x) <= inner + 0.01 else top - 1.1
+		box(Vector3(x - 0.24, 0, -0.24), Vector3(x + 0.24, high, 0.24), RED, 1.1)
+		box(Vector3(x - 0.46, 0, -0.62), Vector3(x + 0.46, 0.7, 0.62), STONE, 1.0)
+	box(Vector3(-inner, top - 1.75, -0.16), Vector3(inner, top - 1.4, 0.16), RED, 1.0)
+	box(Vector3(-inner, top - 0.45, -0.16), Vector3(inner, top - 0.1, 0.16), RED, 1.0)
+	box(Vector3(-inner * 0.62, top - 1.38, 0.05), Vector3(inner * 0.62, top - 0.47, 0.22), tiles.darkened(0.45), 1.0)
+	for i: int in 4:  # four characters on the board
+		var x: float = inner * (-0.42 + 0.28 * i)
+		box(Vector3(x - 0.2, top - 1.18, 0.22), Vector3(x + 0.2, top - 0.68, 0.24), REED, 0.4)
+	for side: float in [-1.0, 1.0]:
+		box(Vector3(minf(side * inner, side * (half.x - 0.25)), top - 1.75, -0.14), Vector3(maxf(side * inner, side * (half.x - 0.25)), top - 1.35, 0.14), RED, 1.0)
+	var kept: Transform3D = _frame
+	roof(Vector2(inner + 0.75, 1.0), top + 0.05, top + 0.95, tiles)
+	for side: float in [-1.0, 1.0]:
+		_frame = kept.translated_local(Vector3(side * (inner + half.x) * 0.5, 0, 0))
+		roof(Vector2((half.x - inner) * 0.5 + 0.35, 0.8), top - 1.1, top - 0.45, tiles)
+	_frame = kept
+
+
+## A tablet with writing on a stone foot.
+func stele(half: Vector2, top: float) -> void:
+	box(Vector3(-half.x - 0.12, -0.2, -half.y - 0.14), Vector3(half.x + 0.12, 0.28, half.y + 0.14), STONE.darkened(0.1), 1.0)
+	box(Vector3(-half.x, 0.28, -half.y), Vector3(half.x, top - 0.2, half.y), STONE, 1.0)
+	box(Vector3(-half.x - 0.08, top - 0.2, -half.y - 0.08), Vector3(half.x + 0.08, top, half.y + 0.08), STONE.darkened(0.16), 1.0)
+	for i: int in maxi(roundi(half.x * 2.0 / 0.2) - 1, 1):
+		var x: float = -half.x + 0.17 + 0.2 * i
+		box(Vector3(x - 0.03, 0.42 + 0.1 * _rng.randf(), half.y), Vector3(x + 0.03, top - 0.34, half.y + 0.012), DARK, 0.0)
+
+
+## A bookcase, full on both sides. One can stand on it.
+func shelf(half: Vector2, top: float) -> void:
+	for x: float in [-half.x, half.x]:
+		box(Vector3(x - 0.06, 0, -half.y), Vector3(x + 0.06, top, half.y), WOOD, 1.0)
+	box(Vector3(-half.x, 0.02, -0.03), Vector3(half.x, top, 0.03), WOOD.darkened(0.3), 0.4)
+	var rows: int = maxi(roundi((top - 0.1) / 0.52), 1)
+	for row: int in rows + 1:
+		var y: float = lerpf(0.12, top, float(row) / rows)
+		box(Vector3(-half.x - 0.06, y - 0.07, -half.y), Vector3(half.x + 0.06, y, half.y), WOOD, 0.9, PLANK)
+		if row == rows:
+			continue
+		for side: float in [-1.0, 1.0]:
+			var x: float = -half.x + 0.1
+			while x < half.x - 0.2:
+				var wide: float = _rng.randf_range(0.14, 0.42)
+				var high: float = _rng.randf_range(0.2, 0.36)
+				if _rng.randf() > 0.12:
+					box(Vector3(x, y, minf(side * 0.05, side * (half.y - 0.06))), Vector3(minf(x + wide, half.x - 0.08), y + high, maxf(side * 0.05, side * (half.y - 0.06))), SPINES[_rng.randi() % SPINES.size()], 0.5)
+				x += wide + 0.03
+
+
+## A table, and what lies on it: "books", "paper", "map", "cups", "supper", "swords", "herbs" or nothing.
+func table(half: Vector2, top: float, laid: String = "") -> void:
+	box(Vector3(-half.x, top - 0.09, -half.y), Vector3(half.x, top, half.y), PLANK, 1.0)
+	for x: float in [-half.x + 0.12, half.x - 0.12]:
+		for z: float in [-half.y + 0.12, half.y - 0.12]:
+			box(Vector3(x - 0.06, 0, z - 0.06), Vector3(x + 0.06, top - 0.08, z + 0.06), WOOD, 0.9)
+	var count: int = maxi(roundi(half.x * 2.0 / 0.72), 1)
+	for i: int in count:
+		var x: float = lerpf(-half.x, half.x, (i + 0.5) / count)
+		match laid:
+			"books", "paper":
+				for row: int in maxi(roundi(half.y * 2.0 / 0.62), 1):
+					var z: float = -half.y + 0.31 + 0.62 * row + _rng.randf_range(-0.04, 0.04)
+					var wide: float = 0.24 if laid == "books" else 0.17
+					if laid == "books":
+						box(Vector3(x - wide - 0.03, top, z - 0.2), Vector3(x + wide + 0.03, top + 0.025, z + 0.2), SPINES[_rng.randi() % 2], 0.5)
+					box(Vector3(x - wide, top + 0.01, z - 0.18), Vector3(x + wide, top + 0.05, z + 0.18), WALL, 0.5)
+					for stroke: int in 4:
+						var at: float = x - wide * 0.7 + wide * 1.4 * stroke / 3.0
+						box(Vector3(at - 0.012, top + 0.05, z - 0.13), Vector3(at + 0.012, top + 0.054, z + 0.13 * _rng.randf_range(0.2, 1.0)), INK, 0.0)
+			"supper":
+				_dish(Vector3(x, top, half.y - 0.28), 0.15, 0.11, REED)
+				_dish(Vector3(x, top, -half.y + 0.28), 0.15, 0.11, REED)
+				_dish(Vector3(x, top, 0), 0.24, 0.07, [REED_GREEN, DRIFT, REED_EAR][i % 3])
+			"swords":
+				box(Vector3(x - 0.03, top, -half.y * 0.8), Vector3(x + 0.03, top + 0.05, half.y * 0.6), STONE_TOP, 0.8)
+				box(Vector3(x - 0.09, top, half.y * 0.6), Vector3(x + 0.09, top + 0.06, half.y * 0.7), REED, 0.8)
+			"herbs":
+				_dish(Vector3(x, top, -half.y * 0.4), 0.27, 0.06, [REED_GREEN, REED, REED_EAR][i % 3])
+				_dish(Vector3(x, top, half.y * 0.45), 0.27, 0.06, [REED, MOSS, REED_GREEN][i % 3])
+	if laid in ["map", "cups"]:
+		box(Vector3(-half.x * 0.86, top, -half.y * 0.8), Vector3(half.x * 0.86, top + 0.02, half.y * 0.8), WALL, 0.7)
+		var last: Vector2 = Vector2(-half.x * 0.8, half.y * 0.3)
+		for i: int in range(1, 9):  # the river and the roads
+			var next: Vector2 = Vector2(lerpf(-half.x * 0.8, half.x * 0.8, i / 8.0), half.y * (0.3 * sin(i * 1.3) + 0.1))
+			box(Vector3(last.x, top + 0.02, minf(last.y, next.y) - 0.02), Vector3(next.x, top + 0.026, maxf(last.y, next.y) + 0.02), Color("6f8f98"), 0.0)
+			last = next
+		for one: Vector2 in [Vector2(-0.6, -0.4), Vector2(-0.1, 0.5), Vector2(0.3, -0.5), Vector2(0.7, 0.2)]:
+			_dish(Vector3(one.x * half.x, top + 0.02, one.y * half.y), 0.1, 0.1, REED_EAR)
+
+
+## A frame with swords hung in it, points down.
+func rack(half: Vector2, top: float) -> void:
+	for x: float in [-half.x, half.x]:
+		box(Vector3(x - 0.07, 0, -0.07), Vector3(x + 0.07, top, 0.07), WOOD, 1.0)
+		box(Vector3(x - 0.09, 0, -0.36), Vector3(x + 0.09, 0.12, 0.36), WOOD, 1.0)
+	for y: float in [0.42, top - 0.2]:
+		box(Vector3(-half.x, y - 0.05, -0.06), Vector3(half.x, y + 0.05, 0.06), WOOD, 0.9)
+	for i: int in maxi(roundi(half.x * 2.0 / 0.34) - 1, 1):
+		var x: float = -half.x + 0.3 + 0.34 * i
+		box(Vector3(x - 0.035, 0.2, 0.07), Vector3(x + 0.035, top - 0.05, 0.12), STONE_TOP, 0.8)
+		box(Vector3(x - 0.11, top - 0.05, 0.05), Vector3(x + 0.11, top + 0.02, 0.14), REED, 0.7)
+		box(Vector3(x - 0.03, top, 0.07), Vector3(x + 0.03, top + 0.25, 0.12), GREEN_TILE.darkened(0.3), 0.7)
+
+
+## An army tent: a roof that begins at the ground.
+func tent(half: Vector2, top: float) -> void:
+	for x: float in [-half.x + 0.1, half.x - 0.1]:
+		box(Vector3(x - 0.06, 0, -0.06), Vector3(x + 0.06, top + 0.3, 0.06), WOOD, 1.0)
+	for side: float in [-1.0, 1.0]:
+		var quad: PackedVector3Array = [Vector3(-half.x, top, 0), Vector3(half.x, top, 0), Vector3(half.x, 0.05, half.y * side), Vector3(-half.x, 0.05, half.y * side)]
+		if side < 0.0:
+			quad.reverse()
+		_face(quad, CLOTH.darkened(0.08 if side < 0.0 else 0.0), 1.0)
+	for side: float in [-1.0, 1.0]:
+		var x: float = (half.x - 0.12) * side
+		var end: PackedVector3Array = [Vector3(x, top, 0), Vector3(x, 0.05, half.y), Vector3(x, 0.05, -half.y)]
+		if side < 0.0:
+			end.reverse()
+		_face(end, CLOTH.darkened(0.16), 1.0)
+	box(Vector3(-0.45, 0.02, half.y * 0.72), Vector3(0.45, 0.9, half.y * 0.86), INK, 0.5)
+
+
+## Where worn-out brushes are buried: a grassy mound with their handles standing in it.
+func brush_mound(half: float, top: float) -> void:
+	boulder(half, top, Color("8c9474"), Color("aeb588"))
+	for i: int in 46:
+		var out: Vector2 = Vector2.RIGHT.rotated(TAU * i * 0.382) * half * sqrt(i / 46.0) * 0.8
+		var foot: float = lerpf(top, top * 0.55, clampf((out.length() / half - 0.45) * 2.0, 0.0, 1.0))
+		var high: float = _rng.randf_range(0.35, 0.8)
+		box(Vector3(out.x - 0.03, foot - 0.1, out.y - 0.03), Vector3(out.x + 0.03, foot + high, out.y + 0.03), [REED, REED_EAR, WOOD][i % 3], 0.6)
+		box(Vector3(out.x - 0.045, foot + high, out.y - 0.045), Vector3(out.x + 0.045, foot + high + 0.16, out.y + 0.045), INK if i % 4 else WALL, 0.4)
+
+
+## The inside of a room, or of a ship ("hull"): boards between posts.
+func panel(half: Vector2, top: float, hull: bool = false, eaves: bool = false) -> void:
+	box(Vector3(-half.x, 0, -half.y), Vector3(half.x, top, half.y), WOOD.darkened(0.12) if hull else WALL, 0.9, INK)
+	var bays: int = maxi(roundi(half.x * 2.0 / 1.9), 1)
+	for i: int in bays + 1:
+		var x: float = lerpf(-half.x, half.x, float(i) / bays)
+		box(Vector3(x - 0.12, 0, -half.y - 0.1), Vector3(x + 0.12, top + 0.05, half.y + 0.1), WOOD if hull else RED, 1.0)
+	for y: float in ([0.6, 1.2, 1.8] if hull else [0.45, top - 0.3]):
+		if y < top:
+			box(Vector3(-half.x, y - 0.05, -half.y - 0.05), Vector3(half.x, y + 0.05, half.y + 0.05), WOOD.darkened(0.25) if hull else WOOD, 0.8)
+	if eaves:  # what is left of the roof of a room that one looks into
+		roof(Vector2(half.x + 0.5, 0.85), top - 0.05, top + 0.55, GREEN_TILE)
+
+
+## A wall on which somebody has counted the days: 正, five strokes at a time.
+func tallies(half: Vector2, top: float) -> void:
+	panel(half, top, true)
+	var chalk: Color = Color("e9e2cf")
+	var z: float = half.y + 0.075
+	for row: int in floori((top - 0.7) / 0.34):
+		for i: int in floori((half.x * 2.0 - 0.8) / 0.32):
+			var at: Vector2 = Vector2(-half.x + 0.55 + i * 0.32 + _rng.randf_range(-0.02, 0.02), 0.5 + row * 0.34 + _rng.randf_range(-0.02, 0.02))
+			for line: Rect2 in [Rect2(-0.1, 0.19, 0.2, 0.025), Rect2(-0.01, 0.0, 0.025, 0.2), Rect2(0.0, 0.1, 0.09, 0.025), Rect2(-0.08, 0.0, 0.022, 0.12), Rect2(-0.12, -0.01, 0.24, 0.025)]:
+				var from: Vector2 = at + line.position
+				var to: Vector2 = from + line.size
+				_face([Vector3(from.x, from.y, z), Vector3(from.x, to.y, z), Vector3(to.x, to.y, z), Vector3(to.x, from.y, z)], chalk, 0.0)
+
+
+func column(half: float, top: float) -> void:
+	box(Vector3(-half * 1.6, 0, -half * 1.6), Vector3(half * 1.6, 0.55, half * 1.6), STONE, 1.0)
+	box(Vector3(-half, 0.5, -half), Vector3(half, top, half), RED, 1.0)
+	box(Vector3(-half * 1.5, top - 0.25, -half * 1.5), Vector3(half * 1.5, top, half * 1.5), GREEN_TILE.darkened(0.35), 0.8)
+
+
+## A roof on four posts, over whoever sits there.
+func canopy(half: Vector2, eave: float, ridge: float) -> void:
+	for x: float in [-half.x + 0.7, half.x - 0.7]:
+		for z: float in [-half.y + 0.6, half.y - 0.6]:
+			box(Vector3(x - 0.13, 0, z - 0.13), Vector3(x + 0.13, eave, z + 0.13), RED, 1.0)
+	box(Vector3(-half.x + 0.5, eave - 0.3, -half.y + 0.4), Vector3(half.x - 0.5, eave - 0.02, half.y - 0.4), WOOD, 0.8)
+	roof(half, eave, ridge, GREEN_TILE)
+
+
+## Leaves on the water, and one flower.
+func lotus() -> void:
+	for i: int in 6:
+		var at: Vector2 = Vector2.RIGHT.rotated(TAU * i * 0.382) * (0.28 + 0.2 * i)
+		var wide: float = _rng.randf_range(0.3, 0.52)
+		var leaf: PackedVector3Array = []
+		for j: int in 8:
+			leaf.append(Vector3(at.x + cos(TAU * j / 8.0) * wide, 0.05 + 0.012 * i, at.y + sin(TAU * j / 8.0) * wide))
+		_face(leaf, REED_GREEN.lerp(GREEN_TILE, _rng.randf()), 0.6)
+	for ring: Vector2 in [Vector2(0.2, 0.0), Vector2(0.12, 0.09)]:
+		for i: int in 6:
+			var way: Vector3 = Vector3(cos(TAU * i / 6.0 + ring.y * 5.0), 0, sin(TAU * i / 6.0 + ring.y * 5.0))
+			var side: Vector3 = Vector3(-way.z, 0, way.x) * 0.075
+			var foot: Vector3 = Vector3(0.2, 0.12 + ring.y, 0.1)
+			var tip: Vector3 = foot + way * ring.x + Vector3(0, 0.17, 0)
+			for back: float in [1.0, -1.0]:
+				_face([foot, foot + way * ring.x * 0.6 - side * back + Vector3(0, 0.07, 0), tip, foot + way * ring.x * 0.6 + side * back + Vector3(0, 0.07, 0)], Color("dba3a0"), 0.3)
+
+
+## Ice from one bank to the middle of a pool, along the local z axis. `worn` is how far it is gone, 0 to 1.
+func ice(half: Vector2, top: float) -> void:
+	var rows: int = maxi(roundi(half.y * 2.0 / 1.1), 2)
+	for i: int in rows:
+		var z0: float = lerpf(-half.y, half.y, float(i) / rows)
+		var z1: float = lerpf(-half.y, half.y, float(i + 1) / rows) - 0.05
+		var left: float = -half.x * _rng.randf_range(0.86, 1.06)
+		var right: float = half.x * _rng.randf_range(0.86, 1.06)
+		var split: float = _rng.randf_range(-0.4, 0.4)
+		box(Vector3(left, -0.1, z0), Vector3(split - 0.03, top, z1), Color("bcd6de"), 0.6, Color("e6f1f2").darkened(_rng.randf() * 0.07))
+		box(Vector3(split + 0.03, -0.1, z0), Vector3(right, top - 0.015, z1), Color("bcd6de"), 0.6, Color("eef5f4").darkened(_rng.randf() * 0.07))
 
 
 ## Two posts and a small roof over the way on.

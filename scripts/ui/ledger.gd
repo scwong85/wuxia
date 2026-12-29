@@ -304,7 +304,7 @@ func _way(hero: HeroRecord) -> void:
 	var lands: HBoxContainer = HBoxContainer.new()
 	there.add_child(lands)
 	for id: String in StyleData.world()["areas"]:
-		if World.is_zone(id) and game.area() != id:
+		if World.is_zone(id) and game.area() != id and not World.area(id).get("inside", false):
 			button(lands, World.area(id)["name"], func() -> void:
 				close()
 				game.walk_to(id), not game.in_fight())

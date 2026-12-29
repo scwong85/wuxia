@@ -34,6 +34,9 @@ var _spur: float = 1.0  ## how much harder it strikes while it is heartened
 var _bare: float = 0.0  ## seconds in which its shield is down
 var _covered: bool = false  ## its shield has taken this blow
 var _done: FormClock  ## the move whose deed for its friends is done
+var far_off: bool = false  ## nothing reaches it, see FerryFight
+var keeps: float = 0.0  ## the share of its health that nobody can take from it for now
+var worn: bool = false  ## it has lost all the rest
 var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
 static var _faces: int = 0
 var _last: String = ""  ## its last move, for what is still flying
@@ -338,11 +341,11 @@ func _least() -> float:
 ## The health at which the next phase begins, or 0.
 func _floor() -> float:
 	var phases: Array = about.get("phases", [])
-	return float(phases[phase - 1]["below"]) * most_health if phase <= phases.size() else 0.0
+	return maxf(float(phases[phase - 1]["below"]) if phase <= phases.size() else 0.0, keeps) * most_health
 
 
 func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Power = Power.new()) -> String:
-	if waiting:
+	if waiting or far_off:
 		return "miss"
 	if spared:
 		health = most_health
@@ -383,6 +386,11 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 func _next_phase() -> void:
 	health = _floor()
 	posture = Posture.new(posture.most)
+	if keeps > 0.0:
+		worn = true
+		_leave()
+		_rest()
+		return
 	var next: Dictionary = about["phases"][phase - 1]
 	phase += 1
 	_begin_phase(next)

@@ -1417,5 +1417,83 @@
 		"leads": true,
 		"gentle": 0.3,
 		"yields": true
+	},
+	"ferryman": {
+		"name": "船家",
+		"english": "Ferryman",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "elite",
+		"health": 440,
+		"posture": 110,
+		"speed": 0.7,
+		"keep": [1.6, 2.6],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.6, 2.4]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.2], "weight": 2, "rest": [1.6, 2.4] }
+		],
+		"xp": 60,
+		"looks": [11],
+		"leads": true,
+		"gentle": 0.12,
+		"yields": true,
+		"size": 1.12
+	},
+	"mate": {
+		"name": "看船的大副",
+		"english": "The Mate",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "elite",
+		"health": 330,
+		"posture": 110,
+		"speed": 0.86,
+		"keep": [2.2, 3.8],
+		"attacks": [
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back", "foe_staff.smash"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.4], "weight": 2, "rest": [1, 1.6] },
+			{
+				"moves": ["foe_staff.swing", "foe_staff.back"],
+				"reach": [0, 3],
+				"weight": 2,
+				"rest": [1, 1.7]
+			}
+		],
+		"xp": 40,
+		"looks": [58],
+		"gentle": 0.1,
+		"yields": true
+	},
+	"great_boar": {
+		"name": "大野猪",
+		"english": "The Big One",
+		"body": "Boar",
+		"style": "foe_boar",
+		"rank": "elite",
+		"health": 620,
+		"posture": 190,
+		"speed": 0.62,
+		"keep": [4.5, 7],
+		"attacks": [
+			{ "moves": ["foe_boar.gore"], "reach": [0, 2.4], "weight": 2, "rest": [1.8, 2.8] },
+			{ "moves": ["foe_boar.charge"], "reach": [3, 9], "weight": 4, "rest": [2.2, 3.2] },
+			{ "moves": ["foe_boar.whirl"], "reach": [0, 2.2], "weight": 1, "rest": [2, 3] }
+		],
+		"size": 1.95,
+		"prowls": true,
+		"crashes": "foe_boar.charge",
+		"weight": 0.05,
+		"xp": 60,
+		"drops": { "hide": 3 }
 	}
 }
