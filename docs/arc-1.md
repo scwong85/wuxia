@@ -1,6 +1,6 @@
 # Arc 1 · 那年大水 The Year of the Flood
 
-**First draft to review. Nothing here is built.** It follows the [story bible](story-bible.md) and begins on the morning after the prologue. Names marked ✚ are new and have not been checked against existing works. Section 2 lists what I would change in the bible.
+**Draft. Nothing here is built.** Chapters 1 and 2 are written as a script and wait for review: chapter 1 in [Chinese](script/arc1-chapter1.zh.md) and [English](script/arc1-chapter1.en.md), chapter 2 in [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows the [story bible](story-bible.md) and begins on the morning after the prologue. Names marked ✚ are new and have not been checked against existing works. Section 2 lists what I would change in the bible.
 
 ## 1. The story in one page
 
@@ -82,7 +82,8 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 | 2 | You can wake them, because you don't hear it. First fight beside your own master, who holds back and watches your hands |
 | 3 | The other four masters arrive by other roads, each with the same bad news. They agree on the library for forty days. It is the first thing they've agreed on in years, and it goes suspiciously fast |
 | 4 | The library: roofs over a pond, five courtyards. Your master's first lesson (table below) |
-| 5 | At supper Elder Shi says "the last time we all sat at one table…" and Mistress Shen puts down her cup. Nobody finishes the sentence |
+| 5 | At supper Elder Shi lays a sixth bowl by habit and takes it away again. He says "the last time we all sat at one table…" and Mistress Shen puts down her cup |
+| 6 | On the night watch you see a man in gray with a book, and overhear the masters: "It was a flood" is **their own sentence, word for word**. They agree to tell the pupils nothing |
 
 - **M1 The Road Home** 归路: reach Willow Bend, find the lead singer, wake the hamlet *(visit, fell)*
 - **M2 Five Doors** 五门: speak to all five masters, do your sect's first lesson *(talk, do)*
@@ -105,9 +106,10 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 | --- | --- |
 | 1 | The masters need food, medicine and news. You are the only one who can't be caught by One Voice, so you go |
 | 2 | Your aunt's tea stand at the crossroads. She has saved you a bowl. She also asks you, too lightly, whether you've been dreaming |
-| 3 | Bandits hold the valley. They are soldiers nobody ever paid. Their captain says: "Twenty years I've been waiting for my money from that flood," and spits |
+| 3 | Bandits hold the valley. They are soldiers nobody ever paid. **罗大山** ✚ Big Luo was told that there had been no army, only a flood, and that he had carried sandbags. He has a sabre scar and a pay slip "for nineteen days" |
 | 4 | You ask along the road where the flood was. The teahouse says the landing, and the landing says the teahouse. Old Pole laughs: "That summer you could walk across." You sit up with him for a night |
-| 5 | Back in the library the mender asks how he told it. **You can answer or not.** If you do, Night Walkers come to the landing two nights later |
+| 5 | Back in the library the mender asks how he told it. **You can answer or not.** If you do, Night Walkers come to the landing two nights later. You can save his life, but not his memory: from then on he too says it was a flood, next town over. Your mother's blue book is then the only place where his story still exists. If you don't, he sends you his oar |
+| 6 | At night somebody is stealing the library's books |
 
 - **M4 Bread and News** 粮信: clear the way from the library to the teahouse *(fell, visit, talk)*
 - **M5 Unpaid** 欠饷: break the band in the valley, decide about the young bandit *(fell, talk, choice)*
@@ -140,7 +142,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 | Beat | What happens |
 | --- | --- |
 | 1 | Yan's line names a bridge. Gu Chi sits there and will not say whom he's waiting for until you've sat down opposite him. Whoever strikes first has lost |
-| 2 | He was to fight one duel in place of two armies. The other never came. "So they fought it themselves." It's the first time that anybody has said *war* to your face |
+| 2 | He was to fight one duel in place of two armies. The other never came. "So they fought it themselves." The man from the north said *war* too, but everybody could call him mad. Nobody can call Gu Chi mad |
 | 3 | The hunter, the woodcutter and the child live deeper in. Each can be visited in any order. Each knows one piece, and one is enough to go on |
 | 4 | Three of the pieces lead to the same clearing, where people hear drums at night |
 | 5 | Shu, who came along, can't remember the way home. He laughs about it. Then he asks you what his mother's name is |
@@ -203,7 +205,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 | **五味 Five Bowls** | Library | Cook one supper that all five masters will eat | A lasting meal, and the best talk between the five |
 | **切磋 Friendly Bouts** | Library | Bouts with a pupil of each other sect, as in the prologue but in earnest | A page for your own art; you can train against every style |
 | **修书 Paste and Paper** | Library | Help the mender three evenings. They teach you to see where a page was replaced | Opens a clue in chapter 6; sets how much they know about you |
-| **断桨 The Broken Oar** | Landing | Old Pole dies while the river rises. Take him out on it | Last 突破 of 养息诀 (its deed counts double here) |
+| **断桨 The Broken Oar** | Landing | Old Pole dies while the river rises. Take him out on it. If he lost his memory, read him his own story from the blue book | Last 突破 of 养息诀 (its deed counts double here) |
 
 Notice boards in the village and at the teahouse go on as they are: enemies, bands, materials.
 
@@ -266,7 +268,7 @@ Neither one is the right answer, and no art, item or level depends on it. If Wen
 | Chapter | Ordinary | Strong | Boss |
 | --- | --- | --- | --- |
 | 1 | Chorus of the hamlet | Lead singer | |
-| 2 | Bladesmen, spearmen, archers, wolves | Iron Tower | The unpaid captain (a stronger Mountain Splitter) |
+| 2 | Bladesmen, spearmen, archers, wolves | Iron Tower | The unpaid captain Big Luo (a stronger Mountain Splitter) |
 | 3 | Night Walkers' helpers, raiders | Night Walker | **Captain of the Night Walkers** |
 | 4 | Boars, pythons, wolves, raiders | Tiger, Lady of the Iron Fan, Gourd Granny's band | |
 | 5 | Soldiers as they were then: shields, crossbows, drums | Tiger, heron (a role of the troupe) | **The Keeper of the Stage** |
@@ -301,7 +303,20 @@ Nineteen main quests with about fifty steps, twelve side quests and one dungeon.
 
 **Missing in the framework:** enemies that grow with the chapter, a page of the journal that groups quests by chapter, a duel of patience (who strikes first loses), and catching thrown knives as a game. Everything else in this plan uses what is there.
 
-## 13. What I need from you
+## 13. What the choices in chapters 1 and 2 count
+
+Never shown to the player.
+
+| Scene | 问 ask | 断 decide | Remembered |
+| --- | --- | --- | --- |
+| Big Luo after the fight | "What do you want?" | "Go home, all of you" | Whether he helps in chapter 6 |
+| Bean | "Where do you want to go?" He becomes Elder Shi's cook | Home to an empty house, or handed over for silver | Where he is later |
+| The brickmaker | "Tell me where to put my hands" | "I'll just hold him down" | |
+| The mender, about Willow Bend | | | What they know of you |
+| **The mender, about Old Pole** | | | **Old Pole's memory** |
+| Your aunt, about the dream | | | Whether she worries openly in chapter 4 |
+
+## 14. What I need from you
 
 1. **One shared beginning** in the library instead of five origins? *I suggest yes.*
 2. **"Where was the flood?"** as the question of the arc? *The prologue plants it already.*
