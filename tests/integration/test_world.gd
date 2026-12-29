@@ -57,7 +57,7 @@ func test_everybody_can_be_reached() -> void:
 		var spots: Array = World.area(id)["exits"].map(func(one: Dictionary) -> Array: return one["at"])
 		spots.append_array(World.area(id).get("gates", []).map(func(one: Dictionary) -> Array: return one["at"]))
 		for who: String in StyleData.world()["people"]:
-			if World.person(who)["area"] == id:
+			if World.person(who)["area"] == id and not World.person(who).get("high", false):  # up on a bookcase, spoken to from below
 				spots.append(World.person(who)["at"])
 		for other: String in StyleData.world()["areas"]:
 			if World.area(other)["exits"].any(func(one: Dictionary) -> bool: return one["to"] == id):

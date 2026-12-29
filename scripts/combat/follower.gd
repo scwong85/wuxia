@@ -21,6 +21,8 @@ var id: String
 var fights: bool = false
 var _rest_left: float = 1.0
 var guards: float = 0.0  ## seconds that the enemies go for them
+var kneels: Vector3 = Vector3.INF  ## where they have something to do and do not go away from, see FerryFight
+var struck_by: int = 0  ## how often somebody has struck them there
 var _helps_in: float = 0.0
 var _blow: int = 0
 var _round: int = 0  ## place in ROUND
@@ -49,7 +51,7 @@ func _init(person: String, life: float) -> void:
 
 
 func stance() -> String:
-	return super() if fights else "idle"
+	return "broken" if kneels != Vector3.INF else super() if fights else "idle"
 
 
 ## Comes between a hero who is badly hurt and the nearest enemy. True when they have just begun to.
@@ -85,7 +87,15 @@ func _strong() -> String:
 func stand_by(hero: Fighter, enemy: Fighter, side: float, delta: float) -> void:
 	_side = side
 	_rest_left -= delta
+	struck_by += int(health < most_health)
 	health = most_health
+	if kneels != Vector3.INF:
+		wish = Vector3.ZERO
+		look = Vector3.ZERO
+		posture.value = 0.0
+		if state == Kind.FREE:
+			position = kneels
+		return
 	if enemy == null or enemy.position.distance_to(hero.position) > 9.0:
 		follow(hero, Vector3.INF, delta)
 		return

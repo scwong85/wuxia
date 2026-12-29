@@ -28,6 +28,8 @@ var followers: Array[Follower] = []  ## who walks with this hero
 var doors: Array[Dictionary] = []  ## what lies behind them, once the room is done
 var epiphanies: PackedStringArray = []  ## what has come to this hero on the present journey
 var bands: Array[Band] = []  ## the enemies that roam this area
+const SEEN: float = 34.0  ## metres at which people are drawn
+
 var zone: Roaming  ## only in a zone, see Zone
 var bundle_at: Dictionary = {}  ## what was carried at the last safe place: {silver, pouch}, see _lose_the_bundle()
 var _fell_to: int = -1  ## the number of the enemy who struck the hero last
@@ -41,6 +43,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _log: Array[String] = []
 var _teachers: Dictionary[String, Person] = {}  ## school -> its master, at home
 var _quiet: float = 0.0  ## seconds without an open panel
+var crowd: Crowd = null  ## those who live here and have nothing to say, or null
 var _people: Dictionary[String, Person] = {}  ## who stands in this area, see World
 var _finds: Dictionary[int, Node3D] = {}  ## what lies here to be picked up, see World
 var _standing: String = ""  ## who and what is here, to notice when the story changes it
@@ -60,7 +63,11 @@ var _tells: bool = false
 var _tell_in: float = 0.0
 var _scene: Array = []  ## the lines still to come, see "scenes" in data/world.json
 var _playing: String = ""  ## the scene whose lines these are
+var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
 var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak
+const AFTER_A_MOVE: float = 0.5  ## seconds between the end of a move and the scene that it leads to
+const WAITS_FOR_MOVES: float = 6.0  ## whoever never stops striking gets the scene then
+var _in_moves: float = 0.0  ## for how long the hero has been in the middle of moves
 var _breath: float = 0.0  ## before the next scene, so that the last blow can be seen
 var _stirred: bool = false  ## the story has moved, and the place has to follow
 var _later: Array[Dictionary] = []  ## {left, call}
@@ -240,6 +247,10 @@ func _place_people() -> void:
 	_people.clear()
 	_finds.clear()
 	_board = null
+	crowd = null
+	if record != null and not in_run() and World.area(area()).has("crowd"):
+		crowd = Crowd.new(World.area(area())["crowd"], record)
+		scenery.add_child(crowd)
 	_standing = _cast()
 	for id: String in (World.people_in(area(), record) if record != null else [] as Array[String]):
 		var who: Dictionary = World.person(id)
@@ -248,8 +259,12 @@ func _place_people() -> void:
 		scenery.add_child(body)
 		body.scale = Vector3.ONE * float(who.get("size", 1.0))
 		if who.has("look"):
-			body.dress(Appearance.stranger(int(who["look"])), {}, Color("#8d8a80"))
-		body.position = Fighter.land.footing(Terrain.pair(there["at"]), 0.6)
+			var look: Dictionary = Appearance.stranger(int(who["look"]))
+			if who.has("dye"):  # the robe of a sect
+				look["outfit"] = 0
+				look["dye"] = int(who["dye"])
+			body.dress(look, {}, Color("#4f8a72" if who.has("dye") else "#8d8a80"))
+		body.position = Fighter.land.footing(Terrain.pair(there["at"]), 9.0 if there.get("high", false) else 0.6)
 		body.rotation.y = deg_to_rad(float(there.get("turn", 0.0)))
 		body.play(there.get("clip", who.get("clip", "idle")))
 		if there.has("carries"):
@@ -420,6 +435,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	doors.clear()
 	_teachers.clear()  # they go with the scenery
 	_people.clear()
+	crowd = null
 	_finds.clear()
 	_may_leave = false
 	if shop != null:
@@ -615,7 +631,7 @@ func _place_people_anew() -> void:
 	var before: Dictionary[String, Vector3] = {}
 	for id: String in _people:
 		before[id] = _people[id].position
-	for one: Node in _people.values() + _teachers.values() + _finds.values() + ([_board] if _board != null else []):
+	for one: Node in _people.values() + _teachers.values() + _finds.values() + ([_board] if _board != null else []) + ([crowd] if crowd != null else []):
 		one.queue_free()
 	_place_people()
 	_call_followers(before)
@@ -789,6 +805,16 @@ func _show_how(delta: float) -> void:
 		_show_in = 9.0
 
 
+## A move counts for the story as soon as it begins, but nothing may cover it before it is over and what it threw has landed.
+func _let_the_move_end(delta: float) -> void:
+	if not hero.state in [FightState.Kind.ATTACK, FightState.Kind.DODGE, FightState.Kind.LEAP] and not missiles.busy():
+		_in_moves = 0.0
+		return
+	_in_moves += delta
+	if _in_moves < WAITS_FOR_MOVES and not auto_play:
+		_breath = maxf(_breath, AFTER_A_MOVE)
+
+
 ## What the story still wants to show comes when nothing else is open.
 func _go_ahead() -> void:
 	if record == null or in_run() or record.story.ahead.is_empty() or _playing != "" or _breath > 0.0 or not _later.is_empty() or title.visible or choice.open() or hud.busy() or not hero.alive():
@@ -824,6 +850,7 @@ func _next_line() -> void:
 	if not Story.all_hold(line.get("if", []), record):
 		_next_line()
 		return
+	_glance_back = float(line.get("back", 0.0))
 	if line.has("at"):
 		_glance = Fighter.land.footing(Terrain.pair(line["at"]), 0.6)
 	elif _people.has(line["who"]):
@@ -852,6 +879,14 @@ func _end_scene() -> void:
 	if i >= 0:
 		record.story.ahead.remove_at(i)
 	_after_talk(record.story.act(World.scene(ended).get("then", []), record))
+
+
+func steps_back() -> float:
+	if in_run() or record == null:
+		return 0.0
+	if zone != null and zone.ferry != null and zone.ferry.busy():
+		return 5.0
+	return float(World.area(area()).get("back", 0.0))
 
 
 func light() -> Color:
@@ -905,16 +940,23 @@ func start_again() -> void:
 
 func person_near() -> String:
 	for id: String in _people:
-		if _people[id].position.distance_to(hero.position) < 2.4 and not World.place_of(id, record).get("mute", false):
+		var there: Dictionary = World.place_of(id, record)
+		var gap: Vector3 = _people[id].position - hero.position
+		if (gap.length() < 2.4 or there.get("high", false) and Fighter.flat(gap).length() < 2.6) and not there.get("mute", false):
 			return id
 	return ""
 
 
 func gate_near() -> String:
 	for one: Dictionary in ([] if in_run() else World.area(area()).get("gates", [])):
-		if Fighter.land.footing(Terrain.pair(one["at"]), 0.6).distance_to(hero.position) < 2.4:
-			return one["dungeon"]
+		if Fighter.land.footing(Terrain.pair(one["at"]), 0.6).distance_to(hero.position) < 2.4 and Story.all_hold(one.get("needs", []), record):
+			return _dungeon_of(one)
 	return ""
+
+
+## "trial_own" is the duel with the own master.
+func _dungeon_of(gate: Dictionary) -> String:
+	return str(gate["dungeon"]).replace("trial_own", "trial_" + record.school())
 
 
 ## Turns to whoever or whatever is near. False when there is nothing.
@@ -950,6 +992,11 @@ func speak_to(id: String) -> void:
 		answers["Show me what you have."] = _trade.bind(id)
 		if answers.size() == 1:
 			answers["Farewell."] = talk.cancel
+	if part.get("answers", []).is_empty() and part.get("then", []).is_empty() and World.person(id).has("teaches") and record.is_member(World.person(id)["teaches"]) and World.place_of(id, record).get("area", "") == "library":
+		answers["Teach me something."] = func() -> void:
+			talk.cancel()
+			ledger.open("schools")
+		answers["That's all for now."] = talk.cancel
 	_people[id].look_at(Vector3(hero.position.x, _people[id].position.y, hero.position.z), Vector3.UP, true)
 	_say_all(World.person(id)["name"], _pages_of(part["text"]), answers, _heard_out.bind(id, part) if part.get("answers", []).is_empty() else Callable())
 
@@ -1138,7 +1185,7 @@ func _move_foes(delta: float) -> void:
 			spent += delta
 		if shared.keeps():
 			_keep(delta)
-	if not in_run() and not bands.is_empty() and record != null:
+	if not in_run() and (zone != null or not bands.is_empty()) and record != null:
 		_move_bands(delta)
 	if not in_run() and record != null:
 		_lead_followers(delta)
@@ -1743,7 +1790,12 @@ func _process(delta: float) -> void:
 	for id: String in _teachers:
 		_teachers[id].tick(delta)
 	for id: String in _people:
-		_people[id].tick(delta)
+		var close: bool = _people[id].position.distance_to(hero.position) < SEEN
+		_people[id].visible = close
+		if close:
+			_people[id].tick(delta)
+	if crowd != null and not rests():
+		crowd.tick(delta, hero.position)
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy
@@ -1754,6 +1806,8 @@ func _process(delta: float) -> void:
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
 	super(delta)
+	if _glance != Vector3.INF and rests():
+		camera.back = maxf(_glance_back, steps_back())
 	if ready_to_play and rests() and _glance != Vector3.INF:
 		camera.follow(_glance, delta)
 	if ready_to_play and record != null:
@@ -1770,6 +1824,7 @@ func _process(delta: float) -> void:
 
 func _go_on_with_the_story(delta: float) -> void:
 	_breath = maxf(_breath - delta, 0.0)
+	_let_the_move_end(delta)
 	if _awake > 0.0:
 		_awake -= delta
 		if _awake <= 0.0:
@@ -1863,7 +1918,9 @@ func _signs_of_the_world() -> Array[Dictionary]:
 			continue
 		made.append({"at": exit_spot(one) + Vector3(0, 1.6, 0), "seal": "路", "ink": PaperTheme.INK, "text": World.area(one["to"])["name"]})
 	for one: Dictionary in about.get("gates", []):
-		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), 0.6) + Vector3(0, 3.6, 0), "seal": "战", "ink": PaperTheme.SEAL, "text": StyleData.dungeons()[one["dungeon"]]["name"]})
+		if not Story.all_hold(one.get("needs", []), record):
+			continue
+		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), 0.6) + Vector3(0, 3.6, 0), "seal": "战", "ink": PaperTheme.SEAL, "text": StyleData.dungeons()[_dungeon_of(one)]["name"]})
 	return made
 
 
@@ -1875,11 +1932,18 @@ func _has_news(id: String) -> bool:
 		var goal_now: PackedStringArray = record.story.goal_of(task)
 		if World.task(task)["steps"][int(record.story.tasks[task]["step"])].get("who", "") == id:
 			return true
+		if _still_to_meet(goal_now, id):
+			return true
 		if goal_now[1] == id and (goal_now[0] in ["talk", "lead"] or goal_now[0] == "bring" and record.story.items.get(goal_now[2], 0) >= int(goal_now[3])):
 			return true
 	var lends: bool = record.story.tasks.keys().any(func(task: String) -> bool: return record.story.goal_of(task)[1] in ["lend", "second"])
 	return ([World.words_of(id, record)] + World.words_of(id, record).get("answers", [])).any(func(part: Dictionary) -> bool:
 		return part.get("then", []).any(func(what: String) -> bool: return what.begins_with("start:") or what.begins_with("flag:bout_") or lends and what.begins_with("lend:")))
+
+
+## For a goal such as "flags:met_m_:5": the flag for each of them ends with their name.
+func _still_to_meet(goal_now: PackedStringArray, who: String) -> bool:
+	return goal_now[0] == "flags" and ("met_" + who).begins_with(goal_now[1]) and not record.story.flags.has("met_" + who)
 
 
 ## The quests as the screen lists them. A lesson has its own slip of paper, and on a run there are none.
@@ -1903,7 +1967,13 @@ func quest_spot(id: String) -> Vector3:
 	var goal_now: PackedStringArray = record.story.goal_of(id)
 	if goal_now[0] in ["talk", "bring", "lead"] and _people.has(goal_now[1]):
 		return _people[goal_now[1]].position
-	var there: String = World.task(id).get("area", "") if goal_now[0] != "visit" else goal_now[1]
+	if goal_now[0] == "flags":  # whoever of them is nearest and has not been spoken to
+		var next: Vector3 = Vector3.INF
+		for who: String in _people:
+			if _still_to_meet(goal_now, who) and (next == Vector3.INF or _people[who].position.distance_to(hero.position) < next.distance_to(hero.position)):
+				next = _people[who].position
+		return next
+	var there: String = record.story.place_of(id) if goal_now[0] != "visit" else goal_now[1]
 	if goal_now[0] == "lead":
 		there = goal_now[2]
 	for one: Dictionary in World.area(area())["exits"]:

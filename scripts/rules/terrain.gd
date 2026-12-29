@@ -57,6 +57,12 @@ func add(one: Dictionary) -> Dictionary:
 	return solid
 
 
+## And something that is gone again, such as ice.
+func remove(solid: Dictionary) -> void:
+	solids.erase(solid)
+	_sorted = -1
+
+
 ## The solids that matter at a spot, in their order.
 func near(p: Vector2) -> Array[Dictionary]:
 	if solids.size() < MANY:

@@ -34,6 +34,20 @@ func _step() -> int:
 
 
 ## Reads to the end of a scene, always with the same answer.
+## The scene after a move must not cover it: it comes once the move is over and what it threw has landed.
+func _let_it_end() -> void:
+	_run(0.1)
+	assert_eq(game.hero.state, FightState.Kind.ATTACK)
+	for i: int in 600:
+		if game.talk.open():
+			break
+		_run(STEP)
+		if game.talk.open():
+			assert_ne(game.hero.state, FightState.Kind.ATTACK, "the blow is over")
+			assert_false(game.missiles.busy(), "nothing is in the air")
+	assert_true(game.talk.open(), "then the scene comes")
+
+
 func _listen(answer: int = 0) -> void:
 	_run(0.2 if game.talk.open() else 1.6)
 	for i: int in 60:
@@ -146,7 +160,9 @@ func test_from_the_well_to_a_school() -> void:
 	for i: int in 2:
 		game.hero.kit.ready(game.hero.style())
 		game.hero.press("strong", game.now)
-		_run(1.2)
+		if i == 0:
+			_run(1.2)
+	_let_it_end()
 	await _listen()
 	assert_eq(_step(), 8, "two strong blows")
 	await _speak("shu", 1)

@@ -4,8 +4,8 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Driftwood", "Willow"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Driftwood", "Willow"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Driftwood", "Willow", "Lotus"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Driftwood", "Willow", "Lotus"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
@@ -63,6 +63,13 @@ func _init(layout: Dictionary) -> void:
 
 ## Builds one thing more, see Terrain.add().
 func add_solid(plain: Dictionary) -> void:
+	var solid: Dictionary = lay(plain)["solid"]
+	if terrain.picture != null:
+		ZonePaint.stamp(terrain.picture, solid, terrain.half, ZonePaint.PATH)
+
+
+## Something to stand on that may go again, see take_up(): {solid, built}.
+func lay(plain: Dictionary) -> Dictionary:
 	var paint: Brushwork = Brushwork.new()
 	var solid: Dictionary = terrain.add(plain)
 	_solid(paint, str(plain["kind"]), plain, solid)
@@ -70,8 +77,12 @@ func add_solid(plain: Dictionary) -> void:
 	built.mesh = paint.mesh()
 	built.material_override = Ink.material("scenery")
 	add_child(built)
-	if terrain.picture != null:
-		ZonePaint.stamp(terrain.picture, solid, terrain.half, ZonePaint.PATH)
+	return {"solid": solid, "built": built}
+
+
+func take_up(laid: Dictionary) -> void:
+	terrain.remove(laid["solid"])
+	(laid["built"] as Node3D).queue_free()
 
 
 func _tile(at: Vector2) -> Vector2i:
@@ -90,9 +101,35 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 	paint.frame(solid["at"], solid["turn"])
 	match kind:
 		"house":
-			paint.house(half, solid["top"], solid["ridge"], int(plain.get("storeys", 1)))
+			paint.house(half, solid["top"], solid["ridge"], int(plain.get("storeys", 1)), Brushwork.GREEN_TILE if plain.get("green", false) else Brushwork.TILE)
+		"terrace":
+			paint.terrace(half, solid["top"])
+		"arch":
+			paint.arch(half, solid["top"])
+		"stele":
+			paint.stele(half, solid["top"])
+		"shelf":
+			paint.shelf(half, solid["top"])
+		"table":
+			paint.table(half, solid["top"], str(plain.get("laid", "")))
+		"rack":
+			paint.rack(half, solid["top"])
+		"tent":
+			paint.tent(half, solid["top"])
+		"mound":
+			paint.brush_mound(half.x, solid["top"])
+		"panel":
+			paint.panel(half, solid["top"], plain.get("hull", false), plain.get("eaves", false))
+		"tallies":
+			paint.tallies(half, solid["top"])
+		"column":
+			paint.column(half.x, solid["top"])
+		"canopy":
+			paint.canopy(half, solid["top"], solid["ridge"])
+		"ice":
+			paint.ice(half, solid["top"])
 		"wall":
-			paint.wall(half, solid["top"])
+			paint.wall(half, solid["top"], Brushwork.GREEN_TILE if plain.get("green", false) else Brushwork.TILE)
 		"deck":
 			paint.deck(half, solid["top"], solid["base"])
 		"bridge":
@@ -199,6 +236,9 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Willow":
 		paint.willow()
+		return paint.mesh()
+	if kind == "Lotus":
+		paint.lotus()
 		return paint.mesh()
 	if kind == "Driftwood":
 		paint.driftwood()

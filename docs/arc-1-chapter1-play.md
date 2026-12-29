@@ -4,6 +4,8 @@
 
 **The first piece, the Old Road:** built, land and [script](script/arc1-old-road.en.md), up to the morning after the supper at Willow Bend (version 0.32.0).
 
+**The second piece, the library and the ferry house on the Dry Shallows:** script to read in [Chinese](script/arc1-ferry-house.zh.md) and [English](script/arc1-ferry-house.en.md), not built. The land of the Dry Shallows is there since version 0.30.0.
+
 **The sizes and all minutes on this page are out of date.** They were guesses, about five times too long for the small maps they assumed. [How big the map has to be](arc-1-map-size.md) replaces them. The quests, the fights and their order still hold.
 
 ## 1. What was missing

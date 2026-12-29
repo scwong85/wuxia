@@ -51,7 +51,7 @@ func test_only_who_is_near_exists() -> void:
 	_run(1.0)
 	assert_lt(game.foes.size(), 45)
 	assert_eq(game.everyone.size(), game.foes.size() + 1)
-	var far: Band = game.bands.filter(func(band: Band) -> bool: return not band.here)[0]
+	var far: Band = game.bands.filter(func(band: Band) -> bool: return not band.here and not band.about.has("if"))[0]
 	_go_to(far)
 	assert_true(far.here)
 	assert_eq(far.foes.size(), far.kinds.size())
@@ -64,7 +64,7 @@ func test_only_who_is_near_exists() -> void:
 
 
 func test_who_has_fallen_stays_away_and_the_others_come_back() -> void:
-	var band: Band = game.bands.filter(func(one: Band) -> bool: return one.kinds.size() > 4 and one.spot.distance_to(game.start_at) > 80.0)[0]
+	var band: Band = game.bands.filter(func(one: Band) -> bool: return one.kinds.size() > 4 and not World.is_extra(one.about) and one.spot.distance_to(game.start_at) > 80.0)[0]
 	_go_to(band)
 	var one: Foe = band.foes[1]
 	one.fall()
@@ -89,11 +89,12 @@ func test_who_has_fallen_stays_away_and_the_others_come_back() -> void:
 
 
 func test_friends_beat_a_band_out_of_sight() -> void:
-	var band: Band = game.bands.filter(func(one: Band) -> bool: return not one.here)[-1]
+	var band: Band = game.bands.filter(func(one: Band) -> bool: return not one.here and not one.about.has("if"))[-1]
+	var before: int = game.all_fallen().size()  # whoever is not there yet, because of the story
 	for i: int in band.kinds.size():
 		game.on_death(band.first + i)
 	assert_true(band.gone)
-	assert_eq(game.all_fallen().size(), band.kinds.size())
+	assert_eq(game.all_fallen().size() - before, band.kinds.size())
 
 
 func test_the_map_is_uncovered_on_the_way() -> void:
@@ -129,7 +130,7 @@ func test_every_piece_gives_what_it_should() -> void:
 		game.walk_to("shallows", "tea")
 		for i: int in game.zone.layout["spots"].size():
 			var spot: Dictionary = game.zone.layout["spots"][i]
-			if spot["act"].is_empty() or met.has(spot["piece"]):
+			if spot["act"].is_empty() or spot["act"].has("if") or met.has(spot["piece"]):  # those with "if" belong to the story
 				continue
 			met[spot["piece"]] = true
 			var at: Vector3 = game.zone._place_of(i)

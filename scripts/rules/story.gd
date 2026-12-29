@@ -6,14 +6,14 @@ class_name Story
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
 ## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
-## quietly how somebody treats others. "learn:own" is the 内功 of the own sect, "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from.
+## quietly how somebody treats others. "learn:own" is the 内功 of the own sect, "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from. "eat:stew" is a meal on the spot.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
-## "broke:Bamboo:10", "flag:x", "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
-## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then". A task ends with the first of its "endings" whose conditions hold, or else with "gives".
+## "broke:Bamboo:10", "flag:x", "flags:met_:5" (so many that begin so), "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
+## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean", "gear", "choose"]
-const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "have", "bring", "lead", "do"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat"]
+const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
 
@@ -86,6 +86,9 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 			"stuff":
 				Craft.give(hero, what, _amount(effect))
 				news.append("+%d %s" % [_amount(effect), Craft.about(what)["name"]])
+			"eat":
+				hero.meal = what
+				news.append(Words.say("Eaten: %s") % Craft.about(what)["name"])
 			"lose":
 				_lose(what, _amount(effect))
 			"step":
@@ -159,6 +162,8 @@ func happened(kind: String, what: String, hero: HeroRecord) -> PackedStringArray
 		var goal: PackedStringArray = goal_of(id)
 		var there: bool = false
 		match goal[0]:
+			"flags":
+				there = kind == "flag" and _begin_with(goal[1]) >= int(goal[2])
 			"have":
 				there = kind == "item" and items.get(goal[1], 0) >= int(goal[2])
 			"bring":
@@ -184,6 +189,10 @@ func happened(kind: String, what: String, hero: HeroRecord) -> PackedStringArray
 func grow_back() -> void:
 	flags = PackedStringArray(Array(flags).filter(func(one: String) -> bool:
 		return not one.begins_with("found/") or not World.find(one.get_slice("/", 1), int(one.get_slice("/", 2))).get("grows", false)))
+
+
+func _begin_with(start_of_it: String) -> int:
+	return Array(flags).filter(func(one: String) -> bool: return one.begins_with(start_of_it)).size()
 
 
 ## The number at the end of a word, or 1.
@@ -224,7 +233,12 @@ func goal_of(id: String) -> PackedStringArray:
 ## Where the present step leads to in this area, or [].
 func way_to(id: String, area: String) -> Array:
 	var step: Dictionary = World.task(id)["steps"][int(tasks[id]["step"])]
-	return step["at"] if step.has("at") and World.task(id).get("area", "") == area else []
+	return step["at"] if step.has("at") and place_of(id) == area else []
+
+
+## The area in which the present step is done.
+func place_of(id: String) -> String:
+	return World.task(id)["steps"][int(tasks[id]["step"])].get("area", World.task(id).get("area", ""))
 
 
 ## The line for the present step, with a count where there is one.
@@ -233,7 +247,7 @@ func step_text(id: String) -> String:
 	var goal: PackedStringArray = goal_of(id)
 	if goal[0] in ["bring", "lead"] or int(goal[2]) < 2:
 		return text
-	return "%s   %d/%d" % [text, items.get(goal[1], 0) if goal[0] == "have" else int(tasks[id]["count"]), int(goal[2])]
+	return "%s   %d/%d" % [text, items.get(goal[1], 0) if goal[0] == "have" else _begin_with(goal[1]) if goal[0] == "flags" else int(tasks[id]["count"]), int(goal[2])]
 
 
 static func _named(text: String) -> String:
@@ -290,7 +304,7 @@ func _go_on(id: String, hero: HeroRecord) -> PackedStringArray:
 	var news: PackedStringArray = []
 	while tasks.has(id) and int(tasks[id]["step"]) < steps.size():
 		var goal: PackedStringArray = goal_of(id)
-		if not (goal[0] == "win" and holds("won:" + goal[1], hero) or goal[0] == "visit" and seen.has(goal[1]) or goal[0] == "flag" and flags.has(goal[1]) \
+		if not (goal[0] == "win" and holds("won:" + goal[1], hero) or goal[0] == "visit" and seen.has(goal[1]) or goal[0] == "flag" and flags.has(goal[1]) or goal[0] == "flags" and _begin_with(goal[1]) >= int(goal[2]) \
 				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0 \
 				or goal[0] == "do" and goal[1] == "second" and hero.lent.size() > 1):
 			if goal[0] == "lead":
