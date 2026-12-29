@@ -136,6 +136,8 @@ You meet the Corrector early, as a kind, tired person who mends old books and as
 
 ## 7. How the story is built
 
+**Draft of the first arc, waiting for review: [arc-1.md](arc-1.md).** It proposes one shared beginning in place of the five origins below.
+
 | Part | Level | What it is |
 | --- | --- | --- |
 | **Prologue** The Spring Trial | 1 | The village, the event, the choice of a school |
