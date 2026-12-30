@@ -131,7 +131,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 			"lean":
 				leans[what] = leans.get(what, 0) + 1
 			"gear":
-				var item: Dictionary = Loot.roll(_chance, 2, 0.35, what, hero.families())
+				var item: Dictionary = Loot.roll(_chance, 2, 0.35, what, hero.families(), Chapters.finest(hero))
 				hero.take(item)
 				news.append(Words.say("Found: %s") % Loot.title(item))
 			"page":

@@ -81,10 +81,37 @@ func test_the_road_teaches_what_other_schools_know() -> void:
 
 func test_pages_of_unknown_styles_are_not_sold() -> void:
 	var hero: HeroRecord = HeroRecord.begin("A", 0, "qingyan")
-	assert_true(hero.within_reach().has("cangfeng"))
-	assert_false(hero.within_reach().has("liuying"))
+	hero.learn(StyleData.schools()["qingyan"]["inner"])
+	hero.silver = 100000
+	for i: int in 30:
+		hero.count = i
+		for one: Dictionary in Shop.stock("lib_copyist", hero) + Shop.stock("peddler", hero):
+			assert_true(one["what"] != "page" or not hero.art(one["art"]).is_empty(), "only arts that the hero knows")
+	assert_false(hero.within_reach().has("cangfeng"), "another sect gives its arts itself")
 	hero.learn("liuying")
 	assert_true(hero.within_reach().has("liuying"))
+	hero.styles["liuying"]["opened"] = 3
+	assert_false(hero.within_reach().has("liuying"), "nothing left to open")
+
+
+func test_nobody_loses_a_level() -> void:
+	for level: int in range(1, 31):
+		for share: float in [0.0, 0.3, 0.97]:
+			var before: float = snappedf(40.0 * lerpf(pow(level - 1, 1.65), pow(level, 1.65), share), 0.1)
+			var data: Dictionary = HeroRecord.begin("A", 0, "qingyan").to_data()
+			data["version"] = 1
+			data["xp"] = before
+			var read: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(data)))
+			assert_eq(read.level(), level, "%d and %.2f" % [level, share])
+			assert_eq(HeroRecord.from_data(JSON.parse_string(JSON.stringify(read.to_data()))).xp, read.xp, "only once")
+			if level < 30:
+				assert_almost_eq(read.level_share(), share, 0.03)
+
+
+func test_weak_enemies_teach_less() -> void:
+	assert_eq(HeroRecord.xp_for(2), 40.0, "the prologue needs it")
+	assert_eq([HeroRecord.teaches(3, 6), HeroRecord.teaches(6, 1), HeroRecord.teaches(30, 1)], [1.0, 1.0, 0.1])
+	assert_almost_eq(HeroRecord.teaches(8, 1), 0.6, 0.001)
 
 
 func test_an_art_can_be_pieced_together_but_grows_slowly() -> void:

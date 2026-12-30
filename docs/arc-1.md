@@ -39,9 +39,9 @@ That night One Voice takes the library, with Wenren at its head. You bring him d
 
 | Arc | Place | Level | Line of the war |
 | --- | --- | --- | --- |
-| **1 The Year of the Flood** | Creek Hills | 1 – 8 | The letter |
-| 2 | Twin Bridges and Cloud Terrace, in any order | 8 – 18 | The boats, the gate |
-| 3 | The two banks of the North, in any order | 18 – 26 | The beacon, the ice |
+| **1 The Year of the Flood** | Creek Hills | 1 – 15 | The letter |
+| 2 | Twin Bridges and Cloud Terrace, in any order | 13 – 22 | The boats, the gate |
+| 3 | The two banks of the North, in any order | 20 – 28 | The beacon, the ice |
 | 4 | The Nineteen Days, and the last voice | 26 – 30 | Who wore the mask |
 
 **Three changes to the bible:**
@@ -72,7 +72,7 @@ That night One Voice takes the library, with Wenren at its head. You bring him d
 
 Six chapters. **M** is a main quest. The words in brackets are the goals the game already knows.
 
-### Chapter 1 · 一檐五门 Five Doors under One Roof · level 1 – 2
+### Chapter 1 · 一檐五门 Five Doors under One Roof · level 2 – 9
 
 **In short:** the road is closed, and five rivals have to share a house.
 
@@ -98,7 +98,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 | 寒汀宫 | Sit in the pond until the ripples stop. Then cut the one drop that falls from the roof |
 | 镇岳门 | Carry a stone up the stairs, every time you pass. One day it's light |
 
-### Chapter 2 · 过路人 People on the Road · level 2 – 4
+### Chapter 2 · 过路人 People on the Road · level 7 – 10
 
 **In short:** you open the road again, and everybody on it remembers something that doesn't fit.
 
@@ -117,7 +117,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 - **Decision:** the young bandit. 问 let him choose where he goes; 断 send him home, or hand him over
 - **You gain:** the 内功 **养息诀** Tended Breath, first materials, the smith, the notice board
 
-### Chapter 3 · 缺页 The Missing Pages · level 3 – 5
+### Chapter 3 · 缺页 The Missing Pages · level 8 – 12
 
 **In short:** there is a thief in the library, and the thief is right.
 
@@ -135,7 +135,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 - **Decision:** 问 ask Yan what she wants you to say, and say that; 断 tell Wenren, or lie to him for her
 - **You gain:** **听雨剑法** Listening to Rain, if you are not of Green Eaves (they already have it: a 秘籍 page for it instead). First 突破
 
-### Chapter 4 · 竹海 The Bamboo Sea · level 4 – 6
+### Chapter 4 · 竹海 The Bamboo Sea · level 10 – 13
 
 **In short:** four people in the bamboo saw how it began. Together they know where the stage is.
 
@@ -152,7 +152,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 - **M12 Drums at Night** 夜鼓: find the clearing *(visit)*
 - **You gain:** **孤影剑法** Lone Shadow, and whatever the three teach: **归雁弓**, **见隙诀**, **流萤飞刀**. From here every hero can carry a second weapon of another kind
 
-### Chapter 5 · 幽篁谷 The First Scene · level 6 – 7
+### Chapter 5 · 幽篁谷 The First Scene · level 11 – 14
 
 **In short:** you step into a play and carry the letter yourself.
 
@@ -170,7 +170,7 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 - **Afterwards:** if you tell the Keeper who is still sitting at the bridge, he goes there. **The duel is fought, twenty years late.** You only watch. Both live, and neither says who won
 - **You gain:** second 突破, the sword of the Keeper, the dungeon for good
 
-### Chapter 6 · 三个字 Three Words · level 7 – 8
+### Chapter 6 · 三个字 Three Words · level 12 – 15
 
 **In short:** the man who wrote it is the man you eat supper with.
 

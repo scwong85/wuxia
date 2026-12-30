@@ -5,6 +5,10 @@
 		{ "name": "珍品", "english": "Fine", "traits": 2, "ink": "#33629a" },
 		{ "name": "绝品", "english": "Peerless", "traits": 3, "ink": "#b0402e" }
 	],
+	"chances": {
+		"tiers": [[0.42, 0.03, 0], [0.46, 0.05, 0], [0.5, 0.1, 0.01], [0.5, 0.16, 0.025], [0.48, 0.24, 0.05]],
+		"luck": 2
+	},
 	"slots": {
 		"weapon": { "name": "兵器", "english": "Weapon" },
 		"robe": { "name": "衣袍", "english": "Robe" },

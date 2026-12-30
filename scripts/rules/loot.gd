@@ -7,18 +7,38 @@ const HANDS: PackedStringArray = ["weapon", "weapon2"]  ## where the weapons of 
 const PLACES: PackedStringArray = ["weapon", "weapon2", "robe", "shoes", "jade"]  ## everywhere something can be worn
 const OWN_KIND: float = 0.7  ## chance that a weapon is of a kind the hero can use
 const MOST: int = 40  ## items in the bag
+const BEST: int = 3  ## the highest grade
 
 
-## The grade for a dungeon tier (1 to 5). `luck` lifts it, as for a boss.
-static func grade(rng: RandomNumberGenerator, tier: int, luck: float = 0.0) -> int:
-	var roll: float = rng.randf() + (tier - 1) * 0.07 + luck
-	return 3 if roll > 1.12 else 2 if roll > 0.86 else 1 if roll > 0.40 else 0
+## The chance of each grade at a difficulty (1 to 5), from "chances" in data/gear.json. `luck` (0 to 1), as for a chest or a boss,
+## makes the better grades likelier, but never opens one that this difficulty does not have. Nothing is better than `finest`.
+static func chances(tier: int, luck: float = 0.0, finest: int = BEST) -> PackedFloat32Array:
+	var about: Dictionary = StyleData.gear()["chances"]
+	var row: Array = about["tiers"][clampi(tier, 1, about["tiers"].size()) - 1]
+	var better: float = 1.0 + float(about["luck"]) * luck
+	var made: PackedFloat32Array = [0.0, minf(float(row[0]) * (1.0 + 0.5 * luck), 0.75), float(row[1]) * better, float(row[2]) * better]
+	for level: int in range(BEST, finest, -1):  # what may not be there yet is one grade less
+		made[level - 1] += made[level]
+		made[level] = 0.0
+	made[1] = clampf(made[1], 0.0, 1.0 - made[2] - made[3])
+	made[0] = maxf(1.0 - made[1] - made[2] - made[3], 0.0)
+	return made
 
 
-static func roll(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, slot: String = "", known: Array = []) -> Dictionary:
+static func grade(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, finest: int = BEST) -> int:
+	var left: float = rng.randf()
+	var all: PackedFloat32Array = chances(tier, luck, finest)
+	for level: int in range(BEST, 0, -1):
+		left -= all[level]
+		if left < 0.0:
+			return level
+	return 0
+
+
+static func roll(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, slot: String = "", known: Array = [], finest: int = BEST) -> Dictionary:
 	var data: Dictionary = StyleData.gear()
 	var bases: Array = data["items"].keys().filter(func(id: String) -> bool: return not data["items"][id].get("given", false) and (slot == "" or data["items"][id]["slot"] == slot))
-	var level: int = grade(rng, tier, luck)
+	var level: int = grade(rng, tier, luck, finest)
 	var item: Dictionary = {"base": bases[rng.randi() % bases.size()], "grade": level, "tier": tier, "traits": []}
 	var left: Array = data["traits"].keys()
 	for i: int in int(data["grades"][level]["traits"]):

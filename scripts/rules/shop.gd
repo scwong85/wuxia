@@ -14,13 +14,13 @@ static func about(person: String) -> Dictionary:
 	return World.person(person).get("shop", {})
 
 
-## The difficulty that suits this hero: goods and work go up to it.
+## The difficulty that suits this hero, as far as the story has come: goods and work go up to it.
 static func tier_for(hero: HeroRecord) -> int:
 	var made: int = 1
 	for i: int in World.SUITS.size():
 		if hero.level() >= World.SUITS[i]:
 			made = i + 1
-	return made
+	return mini(made, Chapters.goods(hero))
 
 
 ## Everything on offer: [{what: "gear", item} or {what: "page", art} or {what: "thing", id}, each with price and gone].
@@ -31,7 +31,7 @@ static func stock(person: String, hero: HeroRecord) -> Array[Dictionary]:
 	rng.seed = hash([person, hero.name, hero.count])
 	var slots: Array = shop.get("slots", Array(Loot.SLOTS))
 	for i: int in int(shop.get("gear", 0)):
-		var item: Dictionary = Loot.roll(rng, tier_for(hero), 0.1, slots[i % slots.size()], hero.families())
+		var item: Dictionary = Loot.roll(rng, tier_for(hero), 0.1, slots[i % slots.size()], hero.families(), Chapters.finest(hero))
 		made.append({"what": "gear", "item": item, "price": Loot.price(item) * MARKUP})
 	var arts: Array = hero.within_reach()
 	for i: int in mini(int(shop.get("pages", 0)), arts.size()):

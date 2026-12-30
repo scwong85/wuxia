@@ -97,7 +97,8 @@ func _on_hit(hit: Dictionary) -> void:
 	var heavy: bool = hit["heavy"]
 	var attacker: Fighter = hit["attacker"]
 	var ink: Color = Color(attacker.tint, 0.85)
-	var spill: Callable = func() -> void: marks.splash(hit["at"], hit["direction"], now, ink, (1.7 if heavy else 1.0) * attacker.faint)
+	var size: float = (1.7 if heavy else 1.0) * attacker.faint  # now: a friend who strikes may have left before it spills
+	var spill: Callable = func() -> void: marks.splash(hit["at"], hit["direction"], now, ink, size)
 	# A heavy clean cut opens a moment after the blade has passed. Light hits answer at once.
 	if heavy and family["splashDelayMs"] > 0.0:
 		_later.append({"at": now + float(family["splashDelayMs"]) / 1000.0, "do": spill})

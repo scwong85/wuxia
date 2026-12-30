@@ -466,6 +466,9 @@ func test_the_masters_are_shown_as_they_are_told() -> void:
 			seen[one] = true
 			assert_true(line.has("at"), told)
 			assert_lt(Terrain.pair(line["at"]).distance_to(Fighter.flat(game._people[one].position)), 0.6, told)
+			game._glance = Fighter.land.footing(Terrain.pair(line["at"]), 0.6)
+			game._process(0.01)
+			assert_true(game._people[one].visible, "the hero stands far away, and still %s is seen" % one)
 	assert_eq(seen.size(), 5)
 	assert_not_null(game._people["m_wenren"]._carried, "the book")
 	assert_not_null(game._people["m_shi"]._carried, "the bowl")

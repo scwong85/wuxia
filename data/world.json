@@ -8051,6 +8051,8 @@
 			"english": "The Spring Trial",
 			"about": "A village by the water, five masters, and one long day. About half an hour.",
 			"area": "yard",
+			"finest": 1,
+			"goods": 1,
 			"tasks": ["spring"]
 		},
 		{
@@ -8061,6 +8063,8 @@
 			"about": "Down the Old Road with your new master, from the last bend before the village.",
 			"area": "oldroad",
 			"level": 2,
+			"finest": 2,
+			"goods": 2,
 			"tasks": [
 				"first_lesson",
 				"roadhome",

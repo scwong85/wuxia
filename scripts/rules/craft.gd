@@ -82,7 +82,7 @@ static func make(id: String, hero: HeroRecord, rng: RandomNumberGenerator) -> Di
 	for need: String in one["needs"]:
 		give(hero, need, -int(one["needs"][need]))
 	if str(one["makes"]).begins_with("gear:"):
-		var item: Dictionary = Loot.roll(rng, Shop.tier_for(hero), LUCK, one["makes"].get_slice(":", 1), hero.families())
+		var item: Dictionary = Loot.roll(rng, Shop.tier_for(hero), LUCK, one["makes"].get_slice(":", 1), hero.families(), Chapters.finest(hero))
 		if item.has("family"):  # made to order
 			item["family"] = hero.families()[rng.randi() % hero.families().size()]
 		hero.take(item)

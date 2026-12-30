@@ -383,7 +383,7 @@ func beaten(band: Band) -> void:
 
 func _find_gear(count: int, tier: int) -> void:
 	for i: int in count:
-		var item: Dictionary = Loot.roll(_game._rng, tier, 0.35, "", _game.record.families())
+		var item: Dictionary = Loot.roll(_game._rng, tier, 0.35, "", _game.record.families(), Chapters.finest(_game.record))
 		_game.record.take(item)
 		_game.hud.gain(Words.say("Found: %s") % Loot.title(item), Screen.grade_ink(item))
 

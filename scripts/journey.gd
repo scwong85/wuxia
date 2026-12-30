@@ -64,7 +64,7 @@ var _tell_in: float = 0.0
 var _scene: Array = []  ## the lines still to come, see "scenes" in data/world.json
 var _playing: String = ""  ## the scene whose lines these are
 var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
-var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak
+var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak; whoever is near it is seen, too
 const AFTER_A_MOVE: float = 0.5  ## seconds between the end of a move and the scene that it leads to
 const WAITS_FOR_MOVES: float = 6.0  ## whoever never stops striking gets the scene then
 var _in_moves: float = 0.0  ## for how long the hero has been in the middle of moves
@@ -1362,24 +1362,22 @@ func _reward(what: String, luck: float) -> void:
 		"gear":
 			var items: Array[Dictionary] = []
 			for i: int in 2:
-				items.append(Loot.roll(_rng, tier, luck, "", record.families()))
+				items.append(Loot.roll(_rng, tier, luck, "", record.families(), Chapters.finest(record)))
 			_offers.append(_offer_gear.bind(items))
 		"page":
 			_offers.append(_offer_pages.bind(_pages(), 2 if room()["kind"] == "boss" else 1))
 
 
-## Three arts whose pages lie here: one that the hero waits for, the others by chance.
+## Up to three arts whose pages lie here, all known to the hero: one that waits for them, the others by chance.
 func _pages() -> Array[String]:
 	var own: Array[String] = []
 	own.assign(record.in_use())
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
 	var made: Array[String] = own.slice(0, 1)
 	var others: Array[String] = []
-	others.assign(record.within_reach() + dungeon()["pages"] + dungeon()["pages"])
-	while made.size() < 3:
-		var pick: String = others[_rng.randi() % others.size()]
-		if not made.has(pick):
-			made.append(pick)
+	others.assign(record.within_reach().filter(func(id: String) -> bool: return not made.has(id)))
+	while made.size() < 3 and not others.is_empty():
+		made.append(others.pop_at(_rng.randi() % others.size()))
 	return made
 
 
@@ -1513,7 +1511,8 @@ func _on_felled(who: Fighter) -> void:
 		return
 	var tier: int = _tier_of(who)
 	var before: int = record.level()
-	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (tier - 1))
+	var crowd: float = 1.0 + 0.5 * (int(plan.get("players", 1)) - 1) if (who as Foe).rank() == "fodder" else 1.0  # a party meets more of them
+	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (tier - 1)) * HeroRecord.teaches(before, World.SUITS[clampi(tier, 1, World.SUITS.size()) - 1]) / crowd
 	_practise(hero.style()["id"], Mastery.KILL * 0.5 * _worthy(tier))
 	_breath = 1.4
 	_moved(record.story.happened("fell", (who as Foe).about.get("id", ""), record))
@@ -1805,12 +1804,12 @@ func _process(delta: float) -> void:
 	for id: String in _teachers:
 		_teachers[id].tick(delta)
 	for id: String in _people:
-		var close: bool = _people[id].position.distance_to(hero.position) < SEEN
+		var close: bool = minf(_people[id].position.distance_to(hero.position), _people[id].position.distance_to(_glance)) < SEEN
 		_people[id].visible = close
 		if close:
 			_people[id].tick(delta)
 	if crowd != null and (not rests() or talk.open()):  # they eat on while somebody tells a story
-		crowd.tick(delta, hero.position)
+		crowd.tick(delta, _glance if _glance != Vector3.INF else hero.position)
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy

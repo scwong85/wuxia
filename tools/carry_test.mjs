@@ -27,7 +27,7 @@ const page = await browser.newPage({ viewport: { width: 640, height: 360 }, acce
 let given = '';
 page.on('console', (message) => { if (message.text().startsWith('HERO_GIVEN ')) given = message.text().split(' ')[1]; });
 const [download] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }),
-	page.goto(`http://127.0.0.1:${server.address().port}/?scene=journey&auto=1&home=1&school=hanting&xp=3000&give=1`)]);
+	page.goto(`http://127.0.0.1:${server.address().port}/?scene=journey&auto=1&home=1&school=hanting&xp=44000&give=1`)]);
 await download.saveAs(file);
 await writeFile(`${file}.sum`, given);
 await browser.close();
