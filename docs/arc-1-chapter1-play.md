@@ -1,10 +1,12 @@
 # Chapter 1 as a game · Five Doors under One Roof
 
-**Plan to review. Nothing here is built.** The [script](script/arc1-chapter1.en.md) is the spine: the big scenes. This page is the body around it. If it is approved, every other chapter gets one of these before it is built.
+**All of chapter 1 is built** (version 0.35.0), except the two optional side quests S4 and S5. The [first script](script/arc1-chapter1.en.md) was the spine: the big scenes. This page is the body around it. Every other chapter gets one of these before it is built.
 
 **The first piece, the Old Road:** built, land and [script](script/arc1-old-road.en.md), up to the morning after the supper at Willow Bend (version 0.32.0).
 
-**The second piece, the library and the ferry house on the Dry Shallows:** script to read in [Chinese](script/arc1-ferry-house.zh.md) and [English](script/arc1-ferry-house.en.md), not built. The land of the Dry Shallows is there since version 0.30.0.
+**The second piece, the library and the ferry house on the Dry Shallows:** built, with script in [Chinese](script/arc1-ferry-house.zh.md) and [English](script/arc1-ferry-house.en.md) (version 0.34.0).
+
+**The rest:** built in version 0.35.0. The second lesson and the Three Star Inn ([Chinese](script/arc1-second-lesson-and-inn.zh.md), [English](script/arc1-second-lesson-and-inn.en.md)), the Eastern Hamlet ([Chinese](script/arc1-hamlet.zh.md), [English](script/arc1-hamlet.en.md)), the brickyard, the supper and the night watch ([Chinese](script/arc1-brickyard-and-night.zh.md), [English](script/arc1-brickyard-and-night.en.md)).
 
 **The sizes and all minutes on this page are out of date.** They were guesses, about five times too long for the small maps they assumed. [How big the map has to be](arc-1-map-size.md) replaces them. The quests, the fights and their order still hold.
 

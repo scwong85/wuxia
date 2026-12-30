@@ -16,22 +16,23 @@ const LOOKS: int = 9  ## so many different faces, because each is a mesh of its 
 var _ones: Array[Dictionary] = []
 var _time: float = 0.0
 var _look_in: float = 0.0
+var _ask_in: float = 0.0
+var _record: HeroRecord  ## the story goes on while they are here, and some come or go with it
 
 
 func _init(entries: Array, record: HeroRecord) -> void:
+	_record = record
 	for i: int in entries.size():
 		var one: Dictionary = entries[i]
-		if not Story.all_hold(one.get("if", []), record):
-			continue
 		var block: Array = one.get("block", [1, 1, 0, 0])
 		for x: int in int(block[0]):
 			for z: int in int(block[1]):
 				var off: Vector2 = Vector2((x - (int(block[0]) - 1) * 0.5) * float(block[2]), (z - (int(block[1]) - 1) * 0.5) * float(block[3]))
-				_ones.append({"about": one, "at": Terrain.pair(one["at"]) + off.rotated(-deg_to_rad(float(one.get("turn", 0.0)))), "look": int(one.get("look", i * 5)) + x + z * int(block[0]), "body": null, "way": 0, "late": 0.04 * (x + z)})
+				_ones.append({"about": one, "at": Terrain.pair(one["at"]) + off.rotated(-deg_to_rad(float(one.get("turn", 0.0)))), "look": int(one.get("look", i * 5)) + x + z * int(block[0]), "body": null, "on": Story.all_hold(one.get("if", []), record), "way": 0, "late": 0.04 * (x + z)})
 
 
 func count() -> int:
-	return _ones.size()
+	return _ones.filter(func(one: Dictionary) -> bool: return one["on"]).size()
 
 
 func here() -> int:
@@ -41,6 +42,11 @@ func here() -> int:
 func tick(delta: float, hero: Vector3) -> void:
 	_time += delta
 	_look_in -= delta
+	_ask_in -= delta
+	if _ask_in <= 0.0:
+		_ask_in = 0.5
+		for one: Dictionary in _ones:
+			one["on"] = Story.all_hold(one["about"].get("if", []), _record)
 	if _look_in <= 0.0:
 		_look_in = 0.05
 		_come_and_go(Fighter.flat(hero))
@@ -55,7 +61,7 @@ func _come_and_go(hero: Vector2) -> void:
 	var least: float = NEAR
 	var there: int = 0
 	for one: Dictionary in _ones:
-		var far: float = hero.distance_to(one["at"])
+		var far: float = hero.distance_to(one["at"]) if one["on"] else INF
 		if one["body"] != null:
 			there += 1
 			if far > FAR:

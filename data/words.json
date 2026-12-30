@@ -2387,7 +2387,11 @@
 		"~You gave her the book. She read the title, and then she read it again. “There are nine,” said Yan. “I dusted them. There are nine.” She opened it, and ran her finger down the place where the page was gone. She could tell how sharp the knife had been.": "~你把那本书递给她。砚秋看了看书名，又看了一遍。「只有九部。」她道，「是我掸的灰，九部。」她翻开书来，手指顺着裁去的地方慢慢抹下去，那把刀有多快，她一摸便知。",
 		"~“He's neat,” she said. “I'd hate him less if he weren't so neat.”": "~「这人手真干净。」她道，「他若不是这么干净，我倒还不这么恨他。」",
 		"~“It's a ring,” she'd written on the back of the map, and under that, smaller: “Who drew it first?”": "~地图背面，她写了四个字：「是一个圈。」底下又添了一行小字：「头一笔是谁画的？」",
-		"The sixth one sat down in the gravy. You waited for the next one to say it. A cricket did something in the wall. Nobody said it.": "第六个一屁股坐进了一盆卤汁里。你凝神等着下一个开口。墙脚有只蟋蟀叫了两声。没有人开口。"
+		"The sixth one sat down in the gravy. You waited for the next one to say it. A cricket did something in the wall. Nobody said it.": "第六个一屁股坐进了一盆卤汁里。你凝神等着下一个开口。墙脚有只蟋蟀叫了两声。没有人开口。",
+		"On that night they all ate together. Elder Shi had taken over the kitchen, by force, some said, and in the great hall he'd told everybody to shove the papers aside and sit. The pupils sat down wherever there was room, and you couldn't have told any longer who belonged to whom.": "这一晚，大伙坐在一处吃饭。厨房早归了石长老，有人说是抢来的。他叫人把大厅桌上的书稿往旁边一推，便算摆好了席。五家弟子哪里有空便往哪里坐，挤作一团，再也分不清谁是谁家的。",
+		"Four. I've got two left, so hold still, all of you.": "四个了。我手里只剩两根，都给我站稳些！",
+		"The last yard had one kiln in it, as big as a temple, and one man in front of the kiln, and he wasn't a great deal smaller. He had the hammer they use for breaking the door in when the bricks are done. It takes two people to lift it. He had it on a chain.": "最末一个院子里只有一座窑，大得像座土山。窑前立着一条大汉，比那窑也小不了多少。他手里那柄大锤，原是砖烧好了砸窑门用的，寻常要两个人抬。他却用铁链拴了，单手提着。",
+		"“That's the Kiln Master,” said Captain Huo. “Nobody opens a kiln until he says so. Open it a day too early, and you've got a yard full of gravel. He says when.” The drum went. The hammer came down. It was the drum that said when.": "「这便是窑头。」霍校尉道，「砖烧好没有，几时开窑，全凭他一句话。早开一刻，满窑的砖便成了一堆渣。这里几时动手，从来是他说了算。」鼓声一响，大锤应声落下。如今说了算的，是那面鼓。"
 	},
 	"en": {
 		"刀手": "Bladesman",
@@ -2975,7 +2979,9 @@
 		"主线 Main story": "Main story",
 		"支线 Side quests": "Side quests",
 		"主": "Main",
-		"支": "Side"
+		"支": "Side",
+		"采茶人": "Tea Picker",
+		"弓手": "Archer"
 	},
 	"glossary": {
 		"初窥门径": "First Glimpse",

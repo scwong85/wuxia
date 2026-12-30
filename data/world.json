@@ -1175,6 +1175,8 @@
 					"near": [68, 61, 7],
 					"then": ["scene:no_more"]
 				},
+				{ "id": "full", "if": ["done:one_table", "done:kitchen"], "then": ["eat:feast"] },
+				{ "id": "thin", "if": ["done:one_table", "!done:kitchen"], "then": ["eat:supper"] },
 				{
 					"id": "eat",
 					"if": ["task:one_table"],
@@ -4651,6 +4653,41 @@
 					"then": ["item:lunch"]
 				},
 				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
 					"if": ["task:roadhome=5", "!flag:asked_well"],
 					"text": [
 						"~Your master was sitting on the edge of the well, and looked ten years older than this morning. You both drank some water. It was a while before either of you said anything.",
@@ -7780,13 +7817,13 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "The last yard had one kiln in it, as big as a church, and one man in front of the kiln, and he wasn't a great deal smaller. He had the hammer they use for breaking the door in when the bricks are done. It takes two people to lift it. He had it on a chain.",
+					"text": "The last yard had one kiln in it, as big as a temple, and one man in front of the kiln, and he wasn't a great deal smaller. He had the hammer they use for breaking the door in when the bricks are done. It takes two people to lift it. He had it on a chain.",
 					"at": [-41, -22],
 					"back": 6
 				},
 				{
 					"who": "",
-					"text": "“That's the Kiln Master,” said Captain Huo. “Nobody opens a kiln until he says so. Two hundred degrees too early, and you've got a yard full of gravel. He says when.” The drum went. The hammer came down. It was the drum that said when.",
+					"text": "“That's the Kiln Master,” said Captain Huo. “Nobody opens a kiln until he says so. Open it a day too early, and you've got a yard full of gravel. He says when.” The drum went. The hammer came down. It was the drum that said when.",
 					"at": [-41, -15]
 				}
 			],
@@ -7848,7 +7885,7 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "On that night they all ate together. Elder Shi had taken over the kitchen, by force, some said, and he'd pushed all the tables in the great hall end to end. The pupils sat down wherever there was room, and you couldn't have told any longer who belonged to whom.",
+					"text": "On that night they all ate together. Elder Shi had taken over the kitchen, by force, some said, and in the great hall he'd told everybody to shove the papers aside and sit. The pupils sat down wherever there was room, and you couldn't have told any longer who belonged to whom.",
 					"at": [0, 4],
 					"back": 5
 				},
@@ -7925,7 +7962,7 @@
 					"at": [0, 8]
 				}
 			],
-			"then": ["flag:supper_two", "eat:supper"]
+			"then": ["flag:supper_two"]
 		},
 		"gray_man": {
 			"lines": [

@@ -6,6 +6,7 @@ extends RefCounted
 
 const NEAR: float = 32.0  ## metres at which a band is made; nobody sees that far
 const FAR: float = 46.0
+const BEHIND_WALLS: float = 6.0  ## less, where walls stand between the bands ("inside" of an area)
 const ANIMATED: float = 17.0  ## who is further away than this moves in coarse steps, unseen
 const CELL: float = 4.0  ## metres to a dot of the uncovered map
 const SEES: float = 13.0
@@ -171,18 +172,19 @@ func _wake_and_rest() -> void:
 			heroes.append(ally.position)
 	var next: Band = null
 	var least: float = INF
+	var behind_walls: float = BEHIND_WALLS if World.area(_game.area()).get("inside", false) else 0.0
 	for band: Band in _game.bands:
 		var far: float = INF
 		for one: Vector3 in heroes:
 			far = minf(far, one.distance_to(band.spot) if not band.about.has("wave") else 0.0)
 		if band.here:
-			if far > FAR + band.roam and band.mood in [Band.Mood.AWAY, Band.Mood.CALM]:
+			if far > FAR + band.roam - behind_walls and band.mood in [Band.Mood.AWAY, Band.Mood.CALM]:
 				_game.take_away(band.scatter())
 			elif band.escaped and not band.gone and _game.shared.keeps():
 				_let_go(band)
 		elif band.about.has("hidden") and not band.sprung:
 			band.sprung = far < float(band.about["hidden"]) and not band.gone
-		elif far < NEAR + band.roam and far < least and not band.gone:
+		elif far < NEAR + band.roam - behind_walls and far < least and not band.gone:
 			next = band
 			least = far
 	if next != null:

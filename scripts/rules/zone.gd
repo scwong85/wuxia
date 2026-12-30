@@ -140,6 +140,7 @@ func _scatter() -> void:
 	var blessing: int = _rng.randi() % 97
 	for rule: Dictionary in _about.get("scatter", []):
 		var reach: float = float(piece(rule["piece"])["reach"])
+		var fights: bool = piece(rule["piece"]).has("bands")
 		for i: int in int(rule["count"]):
 			var best: Vector2 = Vector2.INF
 			var far: float = 12.0
@@ -148,7 +149,7 @@ func _scatter() -> void:
 				var gap: float = INF
 				for other: Vector2 in spots:
 					gap = minf(gap, other.distance_to(at))
-				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0:
+				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0 and not (fights and _is_quiet(at)):
 					best = at
 					far = gap
 			if best == Vector2.INF:

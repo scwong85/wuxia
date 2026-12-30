@@ -154,7 +154,7 @@ func _tell(felled: bool, slipped: bool) -> void:
 	var who: String = _about.get("who", "")
 	if felled:
 		_game.hud.announce("It jumps", "One of the others has it now. Look for the chopstick.")
-		_say("down%d" % count, who, _lines(["Down! And there it goes. Next!", "That's two. He's under the table, leave him be.", "Three. My sticks are getting short.", "One more. Quick, before it finds a good one."], count - 1))
+		_say("down%d" % count, who, _lines(["Down! And there it goes. Next!", "That's two. He's under the table, leave him be.", "Three. My sticks are getting short.", "Four. I've got two left, so hold still, all of you.", "One more. Quick, before it finds a good one."], count - 1))
 	elif slipped:
 		_say("late", who, "Too slow. It's gone to somebody else.")
 

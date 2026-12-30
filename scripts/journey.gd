@@ -1809,7 +1809,7 @@ func _process(delta: float) -> void:
 		_people[id].visible = close
 		if close:
 			_people[id].tick(delta)
-	if crowd != null and not rests():
+	if crowd != null and (not rests() or talk.open()):  # they eat on while somebody tells a story
 		crowd.tick(delta, hero.position)
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()

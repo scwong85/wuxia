@@ -12,7 +12,10 @@ const there = results.slice(killed);
 there.forEach((result, i) => { if (!result) problems.push(`game ${i + 1 + killed} gave no result`); });
 const good = there.filter((result) => result?.friends);
 if (good.length < there.length) problems.push(`${there.length - good.length} games lost the room`);
-for (const field of ['lives', 'alive', 'deaths', 'keeper', 'term']) {
+// In an open land 'lives' lists everybody who has fallen for good. 'deaths' also has each time that one of a choir fell and got up
+// again, and a game whose hero is far away does not hear of those.
+const fields = round === 'world' ? ['lives', 'alive', 'keeper', 'term'] : ['lives', 'alive', 'deaths', 'keeper', 'term'];
+for (const field of fields) {
 	const kinds = new Set(good.map((result) => JSON.stringify(result[field])));
 	if (kinds.size > 1) problems.push(`they do not agree on ${field}:\n  ${[...kinds].join('\n  ')}`);
 }
