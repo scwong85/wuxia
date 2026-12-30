@@ -856,6 +856,13 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**Scenes show whom they tell about, and calm people look calm** (version 0.37.1, asked for by the user):
+
+- `art/blender/build_poses.py` makes `poses.glb`: twelve clips without a model for what people do when nobody fights (sit, eat, drink, write, sit on the floor, stand with folded arms, lower a weapon and so on). `Person.live(clip)` takes one up with all that belongs to it: a stool, chopsticks, a cup, and the weapon put away. "broken" is only for the beaten.
+- In `data/world.json` a person's `clip` is how they stand in general and `ease` how they stand where a place says `stays`. `seat` says what they sit on: a stool, or "bricks".
+- A scene waits, at most 90 frames, until the bands near what it shows have come (`Journey._still_come`). A band whose scene has yet to be told is there already and `waits`. While a scene stops the game, heroes and companions lower their weapons.
+- A band can stand in line: `rows` is how many side by side, `head` where the first of them stands.
+
 **Levels fit the large lands** (version 0.36.0, asked for by the user):
 
 - `HeroRecord.xp_for`: 66 × (level − 1)^2.4 − 26, so that level 2 comes at 40, where the prologue needs it. Chapter 1 ends at level 7 on the roads and 9 with everything; Arc 1 at 13 to 15. Before the next chapter is built, add up its experience the same way.

@@ -54,6 +54,10 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 			for spot: Vector2 in calm:
 				assert_gt(spot.distance_to(Fighter.flat(band.spot)), ground, "%s: a band is too near to %s" % [id, spot])
 			for foe: Foe in band.foes:
+				if one.has("rows"):  # wider than a ring, but everybody has their place in it
+					assert_lt(Fighter.flat(foe.home).distance_to(Fighter.flat(band.spot + band.place_of(foe.number - band.first))), 0.8, "%s: no room in the rows" % id)
+					foe.free()
+					continue
 				assert_lt(foe.home.distance_to(band.spot), 3.0 if band.foes.size() < 7 and not one.has("ring") else 5.4, "%s: no room for the band" % id)
 				foe.free()
 

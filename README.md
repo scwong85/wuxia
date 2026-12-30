@@ -106,6 +106,7 @@ Models, animation and textures come from scripts, which need `pip install bpy fo
 
 ```bash
 python art/blender/build_characters.py
+python art/blender/build_poses.py
 python art/blender/build_scenery.py
 python art/blender/build_spirits.py
 python art/make_textures.py

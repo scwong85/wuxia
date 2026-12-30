@@ -247,56 +247,56 @@
 					"at": [103, -11.6],
 					"turn": 200,
 					"look": 1,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [105, -11.8],
 					"turn": 190,
 					"look": 6,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [108.6, -11.6],
 					"turn": 170,
 					"look": 9,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [100.4, -8.6],
 					"turn": 230,
 					"look": 12,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [102.8, -7.4],
 					"turn": 250,
 					"look": 15,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [97.6, -6.6],
 					"turn": 200,
 					"look": 3,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [109.6, -8.2],
 					"turn": 180,
 					"look": 5,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"if": ["!flag:ferry_quiet"]
 				},
 				{
 					"at": [103, -11.6],
 					"turn": 20,
 					"look": 1,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"carries": "bowl",
 					"if": ["flag:ferry_quiet"]
 				},
@@ -304,7 +304,7 @@
 					"at": [108.6, -11.8],
 					"turn": -20,
 					"look": 9,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"carries": "bowl",
 					"if": ["flag:ferry_quiet"]
 				},
@@ -312,7 +312,7 @@
 					"at": [100.4, -8.6],
 					"turn": 60,
 					"look": 12,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"carries": "bowl",
 					"if": ["flag:ferry_quiet"]
 				},
@@ -320,7 +320,7 @@
 					"at": [102.2, -6.6],
 					"turn": 200,
 					"look": 15,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"carries": "bowl",
 					"if": ["flag:ferry_quiet"]
 				},
@@ -920,6 +920,149 @@
 					"near": [147, -2, 6],
 					"then": ["flag:went_on"]
 				}
+			],
+			"crowd": [
+				{
+					"at": [112.45, -6.98],
+					"turn": 0,
+					"look": 60,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [112.45, -6.98],
+					"turn": 0,
+					"look": 60,
+					"clip": "sit",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [113.55, -6.98],
+					"turn": 0,
+					"look": 61,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [113.55, -6.98],
+					"turn": 0,
+					"look": 61,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [113.1, -5.02],
+					"turn": 180,
+					"look": 62,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [113.1, -5.02],
+					"turn": 180,
+					"look": 62,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [117.85, -7.28],
+					"turn": 0,
+					"look": 66,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [118.95, -7.28],
+					"turn": 0,
+					"look": 67,
+					"size": 0.68,
+					"clip": "sit",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [118.5, -5.32],
+					"turn": 180,
+					"look": 68,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [118.5, -5.32],
+					"turn": 180,
+					"look": 68,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [135.05, -7.28],
+					"turn": 0,
+					"look": 69,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [135.05, -7.28],
+					"turn": 0,
+					"look": 69,
+					"clip": "sit",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [136.15, -7.28],
+					"turn": 0,
+					"look": 70,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [136.15, -7.28],
+					"turn": 0,
+					"look": 70,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [135.7, -5.32],
+					"turn": 180,
+					"look": 71,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [135.7, -5.32],
+					"turn": 180,
+					"look": 71,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [141.85, -6.88],
+					"turn": 0,
+					"look": 72,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [141.85, -6.88],
+					"turn": 0,
+					"look": 72,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				},
+				{
+					"at": [142.95, -6.88],
+					"turn": 0,
+					"look": 73,
+					"clip": "sit",
+					"if": ["!flag:supper"]
+				},
+				{
+					"at": [142.95, -6.88],
+					"turn": 0,
+					"look": 73,
+					"clip": "eat",
+					"if": ["flag:willow_quiet"]
+				}
 			]
 		},
 		"library": {
@@ -1217,7 +1360,7 @@
 				{
 					"at": [-3.6, 34.6],
 					"turn": 0,
-					"clip": "sword_idle",
+					"clip": "hold_low",
 					"weapon": "Sword",
 					"look": 3,
 					"dye": 5,
@@ -1226,7 +1369,7 @@
 				{
 					"at": [3.6, 34.6],
 					"turn": 0,
-					"clip": "sword_idle",
+					"clip": "hold_low",
 					"weapon": "Sword",
 					"look": 6,
 					"dye": 5,
@@ -1235,7 +1378,7 @@
 				{
 					"at": [-19.4, -41],
 					"turn": 0,
-					"clip": "sword_idle",
+					"clip": "hold_low",
 					"weapon": "Sword",
 					"look": 8,
 					"dye": 5,
@@ -1244,7 +1387,7 @@
 				{
 					"at": [-38, -29.2],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "write",
 					"look": 2,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1252,7 +1395,7 @@
 				{
 					"at": [-26.8, -29.2],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "write",
 					"look": 3,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1260,7 +1403,7 @@
 				{
 					"at": [-38, -25.4],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "write",
 					"look": 4,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1268,7 +1411,7 @@
 				{
 					"at": [-32.4, -25.4],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "write",
 					"look": 5,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1276,7 +1419,7 @@
 				{
 					"at": [-26.8, -25.4],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "write",
 					"look": 6,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1302,7 +1445,7 @@
 				{
 					"at": [9.6, -23.6],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"look": 7,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1356,33 +1499,33 @@
 					"sash": "#4f8a72"
 				},
 				{
-					"at": [-37, 16],
+					"at": [-37, 16.8],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "eat",
 					"look": 3,
 					"dye": 6,
 					"sash": "#7a8b99"
 				},
 				{
-					"at": [-33.6, 16],
+					"at": [-33.6, 16.8],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "eat",
 					"look": 5,
 					"dye": 3,
 					"sash": "#b0503c"
 				},
 				{
-					"at": [-29, 20.8],
+					"at": [-29, 20],
 					"turn": 180,
-					"clip": "broken",
+					"clip": "eat",
 					"look": 7,
 					"dye": 1,
 					"sash": "#5b7fa6"
 				},
 				{
-					"at": [-26, 16],
+					"at": [-26, 16.8],
 					"turn": 0,
-					"clip": "broken",
+					"clip": "eat",
 					"look": 8,
 					"dye": 4,
 					"sash": "#a98644"
@@ -1390,7 +1533,7 @@
 				{
 					"at": [34.8, 23.6],
 					"turn": -90,
-					"clip": "dagger_idle",
+					"clip": "hold_low",
 					"look": 5,
 					"dye": 6,
 					"sash": "#7a8b99",
@@ -1399,7 +1542,7 @@
 				{
 					"at": [25.6, 21.6],
 					"turn": 30,
-					"clip": "dagger_idle",
+					"clip": "hold_low",
 					"look": 2,
 					"dye": 6,
 					"sash": "#7a8b99",
@@ -1423,16 +1566,15 @@
 				{
 					"at": [41.6, 26.2],
 					"turn": 60,
-					"clip": "broken",
+					"clip": "eat",
 					"look": 6,
 					"dye": 3,
-					"sash": "#b0503c",
-					"carries": "bowl"
+					"sash": "#b0503c"
 				},
 				{
 					"at": [42.4, 3.6],
 					"turn": 0,
-					"clip": "sabre_idle",
+					"clip": "hold_low",
 					"look": 4,
 					"dye": 0,
 					"sash": "#5b7fa6",
@@ -1441,7 +1583,7 @@
 				{
 					"at": [51, 3.8],
 					"turn": -40,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"look": 1,
 					"dye": 0,
 					"sash": "#5b7fa6"
@@ -1466,7 +1608,7 @@
 				{
 					"at": [33, -13.6],
 					"turn": 90,
-					"clip": "broken",
+					"clip": "sit",
 					"look": 8,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1474,7 +1616,7 @@
 				{
 					"at": [45, -17],
 					"turn": 180,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"look": 5,
 					"dye": 5,
 					"sash": "#4f8a72"
@@ -1487,7 +1629,7 @@
 					"dye": 5,
 					"sash": "#4f8a72"
 				},
-				{ "at": [36.4, -15], "turn": -90, "clip": "broken", "look": 2, "dye": 1 },
+				{ "at": [36.4, -15], "turn": -90, "clip": "sit", "look": 2, "dye": 1 },
 				{
 					"at": [-5.4, 18],
 					"turn": 60,
@@ -1561,103 +1703,147 @@
 					"if": ["task:bout=0"]
 				},
 				{
-					"at": [-10.8, 3.8],
-					"turn": 90,
+					"at": [-9.4, 1.4],
+					"turn": 0,
 					"look": 20,
 					"dye": 5,
 					"sash": "#4f8a72",
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [-6.4, 3.8],
-					"turn": -90,
+					"at": [-7.8, 1.4],
+					"turn": 0,
 					"look": 22,
 					"dye": 2,
 					"sash": "#5b5560",
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [-10.8, 6.8],
-					"turn": 90,
+					"at": [-8.4, 3.42],
+					"turn": 180,
 					"look": 24,
 					"dye": 3,
 					"sash": "#b5473c",
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "drink",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [-6.4, 6.8],
-					"turn": -90,
+					"at": [-9.3, 4.4],
+					"turn": 0,
 					"look": 26,
 					"dye": 4,
 					"sash": "#7fa3b5",
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [6.4, 3.8],
-					"turn": 90,
+					"at": [-8.9, 6.4],
+					"turn": 180,
 					"look": 28,
 					"dye": 1,
 					"sash": "#b08a4a",
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "sit",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [10.8, 3.8],
-					"turn": -90,
+					"at": [-7.5, 6.4],
+					"turn": 180,
 					"look": 30,
 					"dye": 5,
 					"sash": "#4f8a72",
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [6.4, 6.8],
-					"turn": 90,
+					"at": [-9.4, 9.25],
+					"turn": 180,
 					"look": 32,
 					"dye": 2,
 					"sash": "#5b5560",
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "drink",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [10.8, 6.8],
-					"turn": -90,
+					"at": [-7.8, 9.25],
+					"turn": 180,
 					"look": 34,
 					"dye": 3,
 					"sash": "#b5473c",
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [-8.6, 9.6],
-					"turn": 180,
+					"at": [9.4, 1.4],
+					"turn": 0,
 					"look": 36,
 					"dye": 4,
 					"sash": "#7fa3b5",
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				},
 				{
-					"at": [8.6, 9.6],
-					"turn": 180,
+					"at": [7.8, 1.4],
+					"turn": 0,
 					"look": 38,
 					"dye": 1,
 					"sash": "#b08a4a",
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [8.4, 3.42],
+					"turn": 180,
+					"look": 40,
+					"dye": 5,
+					"sash": "#4f8a72",
+					"clip": "drink",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [9.6, 4.4],
+					"turn": 0,
+					"look": 42,
+					"dye": 2,
+					"sash": "#5b5560",
+					"clip": "eat",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [7.6, 4.4],
+					"turn": 0,
+					"look": 44,
+					"dye": 3,
+					"sash": "#b5473c",
+					"clip": "sit",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [8.9, 6.4],
+					"turn": 180,
+					"look": 46,
+					"dye": 4,
+					"sash": "#7fa3b5",
+					"clip": "eat",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [7.8, 9.25],
+					"turn": 180,
+					"look": 48,
+					"dye": 1,
+					"sash": "#b08a4a",
+					"clip": "drink",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [9.4, 9.25],
+					"turn": 180,
+					"look": 50,
+					"dye": 5,
+					"sash": "#4f8a72",
+					"clip": "eat",
 					"if": ["task:one_table"]
 				}
 			],
@@ -1870,163 +2056,155 @@
 			],
 			"crowd": [
 				{
-					"at": [-1.4, 22.4],
+					"at": [-1.4, 22.65],
 					"turn": 0,
 					"look": 5,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [-1.4, 22.4],
+					"at": [-1.4, 22.65],
 					"turn": 0,
 					"look": 5,
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [1, 22.4],
+					"at": [1, 22.65],
 					"turn": 0,
 					"look": 9,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [-1.4, 25.2],
+					"at": [-1.4, 24.95],
 					"turn": 180,
 					"look": 12,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [-1.4, 25.2],
+					"at": [-1.4, 24.95],
 					"turn": 180,
 					"look": 12,
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [10.6, 21.8],
+					"at": [10.6, 22.05],
 					"turn": 0,
 					"look": 14,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [10.6, 21.8],
+					"at": [10.6, 22.05],
 					"turn": 0,
 					"look": 14,
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [13, 21.8],
+					"at": [13, 22.05],
 					"turn": 0,
 					"look": 16,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [11.8, 24.6],
+					"at": [11.8, 24.35],
 					"turn": 180,
 					"look": 21,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [11.8, 24.6],
+					"at": [11.8, 24.35],
 					"turn": 180,
 					"look": 21,
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [-1.8, 28.4],
+					"at": [-1.8, 28.65],
 					"turn": 0,
 					"look": 25,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [-1.8, 28.4],
+					"at": [-1.8, 28.65],
 					"turn": 0,
 					"look": 25,
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [0.6, 28.4],
+					"at": [0.6, 28.65],
 					"turn": 0,
 					"look": 27,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [-0.6, 31.2],
+					"at": [-0.6, 30.95],
 					"turn": 180,
 					"look": 31,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [-0.6, 31.2],
+					"at": [-0.6, 30.95],
 					"turn": 180,
 					"look": 31,
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [11.2, 28.6],
+					"at": [11.2, 28.85],
 					"turn": 0,
 					"look": 36,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [13.6, 28.6],
+					"at": [13.6, 28.85],
 					"turn": 0,
 					"look": 5,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [13.6, 28.6],
+					"at": [13.6, 28.85],
 					"turn": 0,
 					"look": 5,
-					"clip": "idle",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				},
 				{
-					"at": [12.4, 31.4],
+					"at": [12.4, 31.15],
 					"turn": 180,
 					"look": 9,
-					"clip": "broken",
+					"clip": "sit",
 					"carries": "bowl",
 					"if": ["!flag:inn_seen"]
 				},
 				{
-					"at": [12.4, 31.4],
+					"at": [12.4, 31.15],
 					"turn": 180,
 					"look": 9,
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:inn_quiet"]
 				}
 			]
@@ -2048,7 +2226,7 @@
 					"at": [-13, -4.4],
 					"turn": 0,
 					"look": 40,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2056,7 +2234,7 @@
 					"turn": 180,
 					"look": 41,
 					"size": 0.98,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2064,14 +2242,14 @@
 					"turn": 10,
 					"look": 42,
 					"size": 0.96,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
 					"at": [-3.6, 4],
 					"turn": 170,
 					"look": 43,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2079,7 +2257,7 @@
 					"turn": -10,
 					"look": 44,
 					"size": 0.94,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2087,7 +2265,7 @@
 					"turn": -150,
 					"look": 45,
 					"size": 0.66,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2095,14 +2273,14 @@
 					"turn": 0,
 					"look": 46,
 					"size": 1.02,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
 					"at": [7.6, 3.8],
 					"turn": 180,
 					"look": 47,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2110,7 +2288,7 @@
 					"turn": 0,
 					"look": 48,
 					"size": 0.95,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
@@ -2118,22 +2296,21 @@
 					"turn": 190,
 					"look": 49,
 					"size": 0.6,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
 					"at": [-15.4, 2.4],
 					"turn": 120,
 					"look": 50,
-					"clip": "broken",
+					"clip": "sit",
 					"if": ["!flag:hamlet_seen"]
 				},
 				{
 					"at": [-13.5, -4.4],
 					"turn": 30,
 					"look": 40,
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:hamlet_safe"]
 				},
 				{
@@ -2168,8 +2345,7 @@
 					"turn": 30,
 					"look": 46,
 					"size": 1.02,
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:hamlet_safe"]
 				},
 				{
@@ -2194,8 +2370,7 @@
 					"turn": 160,
 					"look": 49,
 					"size": 0.6,
-					"clip": "broken",
-					"carries": "bowl",
+					"clip": "eat",
 					"if": ["flag:hamlet_safe"]
 				},
 				{
@@ -2337,6 +2512,116 @@
 					"if": ["task:brickyard=3"],
 					"near": [-32, -17, 9],
 					"then": ["scene:kiln_start"]
+				}
+			],
+			"crowd": [
+				{
+					"at": [-44.6, -14.4],
+					"turn": -45,
+					"clip": "sit_floor",
+					"size": 0.96,
+					"if": ["flag:kiln_quiet"],
+					"look": 70,
+					"folk": 0
+				},
+				{
+					"at": [-42.9, -13.4],
+					"turn": 2,
+					"clip": "sit_floor",
+					"size": 0.98,
+					"if": ["flag:kiln_quiet"],
+					"look": 71,
+					"folk": 0
+				},
+				{
+					"at": [-39.4, -13.6],
+					"turn": -41,
+					"clip": "sit_floor",
+					"size": 1,
+					"if": ["flag:kiln_quiet"],
+					"look": 72,
+					"folk": 0
+				},
+				{
+					"at": [-37.4, -14.6],
+					"turn": 6,
+					"clip": "sit_floor",
+					"size": 1.02,
+					"if": ["flag:kiln_quiet"],
+					"look": 73,
+					"folk": 0
+				},
+				{
+					"at": [-45.6, -11.6],
+					"turn": -37,
+					"clip": "sit_floor",
+					"size": 0.96,
+					"if": ["flag:kiln_quiet"],
+					"look": 74,
+					"folk": 0
+				},
+				{
+					"at": [-43.4, -10.6],
+					"turn": 10,
+					"clip": "sit_floor",
+					"size": 0.98,
+					"if": ["flag:kiln_quiet"],
+					"look": 75,
+					"folk": 0
+				},
+				{
+					"at": [-41, -11.4],
+					"turn": -33,
+					"clip": "sit_floor",
+					"size": 1,
+					"if": ["flag:kiln_quiet"],
+					"look": 76,
+					"folk": 0
+				},
+				{
+					"at": [-38.6, -10.8],
+					"turn": 14,
+					"clip": "sit_floor",
+					"size": 1.02,
+					"if": ["flag:kiln_quiet"],
+					"look": 77,
+					"folk": 0
+				},
+				{
+					"at": [-36.2, -12],
+					"turn": -29,
+					"clip": "sit_floor",
+					"size": 0.96,
+					"if": ["flag:kiln_quiet"],
+					"look": 78,
+					"folk": 0
+				},
+				{
+					"at": [-47.2, -13.6],
+					"turn": 18,
+					"clip": "sit_floor",
+					"size": 0.98,
+					"if": ["flag:kiln_quiet"],
+					"look": 79,
+					"folk": 0
+				},
+				{
+					"at": [-41.6, -8.4],
+					"turn": -25,
+					"clip": "sit_floor",
+					"size": 1,
+					"if": ["flag:kiln_quiet"],
+					"look": 80,
+					"folk": 0
+				},
+				{
+					"at": [-38, -8.2],
+					"turn": 22,
+					"clip": "sit_floor",
+					"size": 1.02,
+					"if": ["flag:kiln_quiet"],
+					"look": 81,
+					"folk": 0
 				}
 			]
 		},
@@ -2708,9 +2993,17 @@
 			"turn": 40,
 			"here": ["task:spring"],
 			"weapon": "Staff",
-			"clip": "staff_idle",
+			"clip": "hold_tall",
 			"look": 21,
 			"moves": [
+				{
+					"if": ["flag:in_house", "task:one_table"],
+					"area": "library",
+					"at": [8.6, 4.4],
+					"turn": 0,
+					"stays": true,
+					"clip": "eat"
+				},
 				{
 					"if": ["flag:in_house", "member:beishuo", "task:second_lesson"],
 					"area": "library",
@@ -2739,7 +3032,7 @@
 					"at": [120.6, 4.2],
 					"turn": 100,
 					"stays": true,
-					"clip": "broken",
+					"clip": "sit_floor",
 					"mute": true
 				},
 				{
@@ -2761,7 +3054,7 @@
 					"area": "dusk",
 					"at": [14, -4.6],
 					"turn": 0,
-					"clip": "broken"
+					"clip": "sit_floor"
 				},
 				{ "if": ["flag:third"], "area": "dusk", "at": [15, -5.2], "turn": 0, "away": true },
 				{
@@ -2865,7 +3158,8 @@
 				}
 			],
 			"fights": "saoye",
-			"gentle": 0.85
+			"gentle": 0.85,
+			"ease": "talk"
 		},
 		"headman": {
 			"name": "里正",
@@ -3226,7 +3520,7 @@
 			"turn": 0,
 			"here": ["task:spring"],
 			"weapon": "Sword",
-			"clip": "sword_idle",
+			"clip": "hold_low",
 			"carries": "book",
 			"moves": [
 				{
@@ -3239,9 +3533,10 @@
 				{
 					"if": ["flag:in_house", "task:one_table"],
 					"area": "library",
-					"at": [0, -1],
+					"at": [0, -0.52],
 					"turn": 0,
-					"stays": true
+					"stays": true,
+					"clip": "drink"
 				},
 				{
 					"if": ["flag:in_house", "member:qingyan", "task:fivedoors=0"],
@@ -3470,7 +3765,8 @@
 				{ "text": "Good morning. I'd shake your hand, but I'm at a good part." }
 			],
 			"fights": "tingyu",
-			"teaches": "qingyan"
+			"teaches": "qingyan",
+			"ease": "hands_back"
 		},
 		"m_jiu": {
 			"name": "九姨",
@@ -3481,7 +3777,7 @@
 			"turn": 10,
 			"here": ["task:spring"],
 			"weapon": "Dagger",
-			"clip": "dagger_idle",
+			"clip": "hold_low",
 			"moves": [
 				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
@@ -3493,9 +3789,10 @@
 				{
 					"if": ["flag:in_house", "task:one_table"],
 					"area": "library",
-					"at": [-2.4, -1],
-					"turn": 20,
-					"stays": true
+					"at": [-1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "eat"
 				},
 				{
 					"if": ["flag:in_house", "task:inn=0"],
@@ -3758,7 +4055,8 @@
 			],
 			"size": 0.92,
 			"fights": "cangfeng",
-			"teaches": "wudeng"
+			"teaches": "wudeng",
+			"ease": "hand_on_hip"
 		},
 		"m_huo": {
 			"name": "霍校尉",
@@ -3769,7 +4067,7 @@
 			"turn": -15,
 			"here": ["task:spring"],
 			"weapon": "Spear",
-			"clip": "spear_idle",
+			"clip": "hold_tall",
 			"moves": [
 				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
@@ -3781,9 +4079,10 @@
 				{
 					"if": ["flag:in_house", "task:one_table"],
 					"area": "library",
-					"at": [2.4, -1.1],
-					"turn": -20,
-					"stays": true
+					"at": [1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "eat"
 				},
 				{
 					"if": ["flag:in_house", "task:brickyard=0"],
@@ -3798,7 +4097,8 @@
 					"at": [-34, -11.4],
 					"turn": -40,
 					"stays": true,
-					"clip": "broken"
+					"clip": "sit",
+					"seat": "bricks"
 				},
 				{
 					"if": ["flag:in_house", "task:brickyard=6"],
@@ -3814,7 +4114,7 @@
 					"at": [15.8, 21.2],
 					"turn": 20,
 					"stays": true,
-					"clip": "broken"
+					"clip": "sit"
 				},
 				{
 					"if": ["flag:in_house", "member:beishuo", "task:fivedoors=0"],
@@ -4066,7 +4366,8 @@
 			"size": 1.08,
 			"fights": "pozhen",
 			"gentle": 0.7,
-			"teaches": "beishuo"
+			"teaches": "beishuo",
+			"ease": "arms_folded"
 		},
 		"m_shen": {
 			"name": "沈宫主",
@@ -4077,7 +4378,7 @@
 			"turn": -30,
 			"here": ["task:spring"],
 			"weapon": "Dao",
-			"clip": "sabre_idle",
+			"clip": "hold_low",
 			"moves": [
 				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
@@ -4089,9 +4390,10 @@
 				{
 					"if": ["flag:in_house", "task:one_table"],
 					"area": "library",
-					"at": [3.4, 0.9],
+					"at": [2.95, 0.9],
 					"turn": -90,
-					"stays": true
+					"stays": true,
+					"clip": "drink"
 				},
 				{
 					"if": ["flag:in_house", "member:hanting", "task:fivedoors=0"],
@@ -4150,7 +4452,7 @@
 					"at": [5.4, 13.4],
 					"turn": 0,
 					"stays": true,
-					"clip": "broken"
+					"clip": "sit"
 				},
 				{
 					"if": ["flag:in_house", "flag:who_goes", "!task:ferry"],
@@ -4354,7 +4656,8 @@
 				{ "text": "You're standing next to me. People don't, as a rule. …You may stay." }
 			],
 			"fights": "duanjiang",
-			"teaches": "hanting"
+			"teaches": "hanting",
+			"ease": "hands_sleeves"
 		},
 		"m_shi": {
 			"name": "石长老",
@@ -4365,7 +4668,7 @@
 			"turn": -10,
 			"here": ["task:spring"],
 			"weapon": "Guards",
-			"clip": "fist_idle",
+			"clip": "hand_on_hip",
 			"carries": "bowl",
 			"moves": [
 				{
@@ -4378,9 +4681,10 @@
 				{
 					"if": ["flag:in_house", "task:one_table"],
 					"area": "library",
-					"at": [-3.4, 0.9],
+					"at": [-2.95, 0.9],
 					"turn": 90,
-					"stays": true
+					"stays": true,
+					"clip": "eat"
 				},
 				{
 					"if": ["flag:in_house", "task:hamlet=0"],
@@ -4803,7 +5107,8 @@
 			],
 			"size": 1.1,
 			"fights": "hanyue",
-			"teaches": "zhenyue"
+			"teaches": "zhenyue",
+			"ease": "talk"
 		},
 		"shu_voice": {
 			"name": "阿树？",
@@ -4828,9 +5133,9 @@
 				{
 					"if": ["!flag:supper"],
 					"mute": true,
-					"clip": "broken",
+					"clip": "sit",
 					"area": "oldroad",
-					"at": [109.6, -5.6],
+					"at": [113.1, -5.22],
 					"turn": 180
 				},
 				{
@@ -4878,10 +5183,10 @@
 				{
 					"if": ["!flag:supper"],
 					"mute": true,
-					"clip": "broken",
+					"clip": "sit",
 					"area": "oldroad",
-					"at": [119.6, -4.6],
-					"turn": 180
+					"at": [117.85, -7.28],
+					"turn": 0
 				},
 				{
 					"if": ["!flag:willow_quiet"],
@@ -4936,10 +5241,10 @@
 				{
 					"if": ["!flag:supper"],
 					"mute": true,
-					"clip": "broken",
+					"clip": "sit",
 					"area": "oldroad",
-					"at": [116.4, -5],
-					"turn": 180
+					"at": [118.95, -7.28],
+					"turn": 0
 				},
 				{
 					"if": ["!flag:willow_quiet"],
@@ -4983,9 +5288,9 @@
 				{
 					"if": ["!flag:supper"],
 					"mute": true,
-					"clip": "broken",
+					"clip": "sit",
 					"area": "oldroad",
-					"at": [129, -4.7],
+					"at": [129.1, -5.22],
 					"turn": 180
 				},
 				{
@@ -5045,32 +5350,32 @@
 			"english": "Robber at the Table",
 			"body": "Hero",
 			"area": "oldroad",
-			"at": [126.8, -6.4],
-			"turn": 90,
+			"at": [128.45, -7.18],
+			"turn": 0,
 			"look": 17,
-			"clip": "broken",
+			"clip": "sit",
 			"moves": [
 				{
 					"if": ["!flag:supper"],
 					"mute": true,
-					"clip": "broken",
+					"clip": "sit",
 					"area": "oldroad",
-					"at": [126.8, -6.4],
-					"turn": 90
+					"at": [128.45, -7.18],
+					"turn": 0
 				},
 				{
 					"if": ["flag:five_awake"],
 					"area": "oldroad",
-					"at": [126.8, -6.4],
-					"turn": 90,
+					"at": [128.45, -7.18],
+					"turn": 0,
 					"away": true
 				},
 				{
 					"if": ["!flag:willow_quiet"],
 					"away": true,
 					"area": "oldroad",
-					"at": [126.8, -6.4],
-					"turn": 90
+					"at": [128.45, -7.18],
+					"turn": 0
 				}
 			],
 			"talk": [{ "text": "Huh? Is it supper?" }]
@@ -5080,32 +5385,32 @@
 			"english": "Robber at the Table",
 			"body": "Hero",
 			"area": "oldroad",
-			"at": [131.2, -6.4],
-			"turn": -90,
+			"at": [129.55, -7.18],
+			"turn": 0,
 			"look": 14,
-			"clip": "broken",
+			"clip": "sit",
 			"moves": [
 				{
 					"if": ["!flag:supper"],
 					"mute": true,
-					"clip": "broken",
+					"clip": "sit",
 					"area": "oldroad",
-					"at": [131.2, -6.4],
-					"turn": -90
+					"at": [129.55, -7.18],
+					"turn": 0
 				},
 				{
 					"if": ["flag:five_awake"],
 					"area": "oldroad",
-					"at": [131.2, -6.4],
-					"turn": -90,
+					"at": [129.55, -7.18],
+					"turn": 0,
 					"away": true
 				},
 				{
 					"if": ["!flag:willow_quiet"],
 					"away": true,
 					"area": "oldroad",
-					"at": [131.2, -6.4],
-					"turn": -90
+					"at": [129.55, -7.18],
+					"turn": 0
 				}
 			],
 			"talk": [{ "text": "Huh? Is it supper?" }]
@@ -5144,7 +5449,7 @@
 			"at": [-7.3, -14.6],
 			"turn": 25,
 			"high": true,
-			"clip": "broken",
+			"clip": "sit_floor",
 			"look": 10,
 			"dye": 5,
 			"size": 0.93,
@@ -5244,11 +5549,13 @@
 				{
 					"if": ["task:one_table"],
 					"area": "library",
-					"at": [-4.4, 7.4],
-					"turn": 150,
-					"stays": true
+					"at": [-7.7, 4.4],
+					"turn": 0,
+					"stays": true,
+					"clip": "eat"
 				}
-			]
+			],
+			"ease": "sit_floor"
 		},
 		"lib_steward": {
 			"name": "罗管事",
@@ -5355,7 +5662,7 @@
 			"look": 24,
 			"dye": 5,
 			"weapon": "Sword",
-			"clip": "sword_idle",
+			"clip": "hold_low",
 			"talk": [
 				{
 					"text": "Eight of them. There used to be sixty in this yard at dusk, and you could hear it from the road, like rain starting. If you want to try yourself against your own master, there's sand on the floor behind the split stone. Go easy on the racks."
@@ -5372,7 +5679,7 @@
 			"here": ["flag:ferry_quiet"],
 			"look": 11,
 			"size": 1.12,
-			"clip": "broken",
+			"clip": "sit_floor",
 			"carries": "bowl",
 			"talk": [
 				{
@@ -5430,7 +5737,7 @@
 			"here": ["flag:mate_quiet"],
 			"look": 58,
 			"weapon": "Staff",
-			"clip": "staff_idle",
+			"clip": "hold_tall",
 			"talk": [
 				{
 					"if": ["task:waiting=2", "has:lunch"],
@@ -5540,8 +5847,8 @@
 			"english": "The Kiln Master",
 			"body": "Hammerer",
 			"area": "brickyard",
-			"at": [-41, -20.4],
-			"turn": 0,
+			"at": [-41, -19.7],
+			"turn": 180,
 			"here": ["flag:kiln_quiet"],
 			"size": 1.3,
 			"talk": [
@@ -5555,18 +5862,19 @@
 				{
 					"text": "Come back when I've got a load in. A kiln that size, she's never the same twice. And there's always somebody in there who's still hearing that drum."
 				}
-			]
+			],
+			"clip": "hands_sleeves"
 		},
 		"brickmaker": {
 			"name": "半醒的窑工",
 			"english": "The Half-Awake Man",
 			"body": "Hero",
 			"area": "brickyard",
-			"at": [-51, -9.6],
-			"turn": 60,
+			"at": [-49.8, -9],
+			"turn": 70,
 			"here": ["flag:kiln_quiet"],
 			"look": 55,
-			"clip": "broken",
+			"clip": "sit_floor",
 			"size": 1.12,
 			"talk": [
 				{
@@ -7065,7 +7373,12 @@
 					"who": "",
 					"text": "You could read the rest in the mud. One set of tracks went every which way, deep and shallow and deep, the way a man runs when he's worn out. The other two went along behind him. They were side by side. They hadn't hurried at all, and every step was as long as the one before it.",
 					"at": [70, -42]
-				},
+				}
+			],
+			"then": ["flag:camp", "scene:camp_two"]
+		},
+		"camp_two": {
+			"lines": [
 				{
 					"who": "",
 					"text": "You were squatting there looking at them when somebody behind you cleared his throat. “Pardon us,” he said. “We do hate to bother you,” said the other one. They were both in gray, and both of them bowed.",
@@ -7089,7 +7402,7 @@
 					]
 				}
 			],
-			"then": ["flag:camp"]
+			"then": ["flag:camp_met"]
 		},
 		"camp_after": {
 			"lines": [

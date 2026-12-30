@@ -86,14 +86,15 @@ func _make(one: Dictionary) -> Person:
 			look["dye"] = int(about["dye"])
 		body.dress(look, {}, Color(str(about.get("sash", "#8d8a80"))))
 	body.scale = Vector3.ONE * float(about.get("size", 0.94 + 0.02 * (int(one["look"]) % 5)))
-	body.position = Fighter.land.footing(one["at"], 9.0 if about.get("high", false) else 0.6)
+	body.position = Person.place_for(about.get("clip", "idle"), one["at"], about.get("high", false))
 	body.rotation.y = deg_to_rad(float(about.get("turn", 0.0)))
 	if about.has("carries"):
 		body.carry(about["carries"])
 	if about.has("walk"):
 		body.play("run", 0.0, 0.45)
 	elif not about.has("drill"):
-		body.play(about.get("clip", "idle"), 0.0, 0.92 + 0.03 * (int(one["look"]) % 6))
+		body.live(about.get("clip", "idle"), 0.0, 0.92 + 0.03 * (int(one["look"]) % 6))
+		body.player.advance(float(int(one["look"]) * 7 % 10) * 0.31)  # nobody lifts the bowl together
 	one["now"] = -1
 	return body
 

@@ -28,6 +28,7 @@ var followers: Array[Follower] = []  ## who walks with this hero
 var doors: Array[Dictionary] = []  ## what lies behind them, once the room is done
 var epiphanies: PackedStringArray = []  ## what has come to this hero on the present journey
 var bands: Array[Band] = []  ## the enemies that roam this area
+const NEAR_THE_SCENE: float = 12.0  ## metres from what the camera looks at
 const SEEN: float = 34.0  ## metres at which people are drawn
 
 var zone: Roaming  ## only in a zone, see Zone
@@ -62,6 +63,8 @@ var _hint_in: float = 0.0
 var _tells: bool = false
 var _tell_in: float = 0.0
 var _scene: Array = []  ## the lines still to come, see "scenes" in data/world.json
+var _eased: bool = false  ## see _stand_easy()
+var _waited: int = 0  ## frames, see _still_come()
 var _playing: String = ""  ## the scene whose lines these are
 var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
 var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak; whoever is near it is seen, too
@@ -266,9 +269,10 @@ func _place_people() -> void:
 				look["outfit"] = 0
 				look["dye"] = int(who["dye"])
 			body.dress(look, {}, Color("#4f8a72" if who.has("dye") else "#8d8a80"))
-		body.position = Fighter.land.footing(Terrain.pair(there["at"]), 9.0 if there.get("high", false) else 0.6)
+		var clip: String = there.get("clip", who.get("ease", who.get("clip", "idle")) if there.get("stays", false) else who.get("clip", "idle"))
+		body.position = Person.place_for(clip, Terrain.pair(there["at"]), there.get("high", false))
 		body.rotation.y = deg_to_rad(float(there.get("turn", 0.0)))
-		body.play(there.get("clip", who.get("clip", "idle")))
+		body.live(clip, 0.0, 1.0, there.get("seat", "stool"))
 		if there.has("carries"):
 			body.carry(there["carries"])
 		_people[id] = body
@@ -848,6 +852,8 @@ func _go_ahead() -> void:
 		_end_scene()
 		return
 	if next.begins_with("scene:"):
+		if _still_come(next.get_slice(":", 1)):
+			return
 		_playing = next.get_slice(":", 1)
 		_scene = World.scene(_playing)["lines"].duplicate()
 		_next_line()
@@ -855,6 +861,31 @@ func _go_ahead() -> void:
 	record.story.ahead.remove_at(0)
 	if shared.keeps():
 		walk_to(next.get_slice(":", 1))
+
+
+## A scene that looks at a place waits until those who belong there have come, but not for long.
+func _still_come(id: String) -> bool:
+	var spots: Array = World.scene(id)["lines"].filter(func(line: Dictionary) -> bool: return line.has("at")).map(func(line: Dictionary) -> Vector2: return Terrain.pair(line["at"]))
+	var late: bool = zone != null and bands.any(func(band: Band) -> bool: return not band.gone and not band.about.has("hidden") and (not band.here or not band.up()) and zone.wakes(band) and spots.any(func(at: Vector2) -> bool: return at.distance_to(Fighter.flat(band.spot)) < NEAR_THE_SCENE))
+	_waited = _waited + 1 if late else 0
+	if late and _waited < 90:
+		return true
+	_waited = 0
+	return false
+
+
+## While a scene has stopped the game, heroes and companions lower their weapons, and everybody goes on breathing.
+func _stand_easy(delta: float) -> void:
+	var now_on: bool = _playing != "" and talk.open() and rests()
+	if now_on != _eased:
+		_eased = now_on
+		for who: Fighter in everyone:
+			if not who is Foe and who.alive() and who.state == FightState.Kind.FREE and who.leap == null:
+				who.play(who.easy() if now_on else who.stance(), 0.25)
+	if now_on:
+		for who: Fighter in everyone:
+			if who.leap == null:
+				who.tick(delta)
 
 
 func _next_line() -> void:
@@ -1822,6 +1853,7 @@ func _process(delta: float) -> void:
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
 		hero.climbs = hero.climbs and not busy
 	super(delta)
+	_stand_easy(delta)
 	if _glance != Vector3.INF and rests():
 		camera.back = maxf(_glance_back, steps_back())
 	if ready_to_play and rests() and _glance != Vector3.INF:

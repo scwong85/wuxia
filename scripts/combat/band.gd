@@ -12,6 +12,7 @@ const BEHIND: float = 0.45  ## how much of its sight it has at its back
 const FOLLOWS: float = 9.0  ## metres that it goes beyond its own ground
 const DUEL: float = 30.0  ## a band with more sight than this was called by the story: it knows where you are and never gives up
 const STROLL: float = 0.4
+const APART: float = 1.7  ## metres between those who stand in rows
 const FLIGHT: float = 0.84  ## how fast a thief runs, as a share of a hero's pace
 
 var about: Dictionary
@@ -79,8 +80,7 @@ func gather() -> Foe:
 		foe.most_health *= float(about["tough"])
 		foe.health = foe.most_health
 	foe.number = first + i
-	var out: Vector3 = Vector3(float(about.get("ring", minf(roam, 1.6))), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size()) if kinds.size() > 1 else Vector3.ZERO
-	foe.home = Fighter.land.footing(Fighter.flat(spot + out), spot.y + 0.6)
+	foe.home = Fighter.land.footing(Fighter.flat(spot + place_of(i)), spot.y + 0.6)
 	if about.has("stage") and foe.about.get("leads", false):  # who leads stands there for all to see, and stays there
 		foe.home = Fighter.land.footing(Terrain.pair(about["stage"]["at"]), 0.6)
 		foe.ground = Rect2(Terrain.pair(about["stage"]["from"]), Terrain.pair(about["stage"]["to"]) - Terrain.pair(about["stage"]["from"]))
@@ -90,6 +90,19 @@ func gather() -> Foe:
 	_fight.foes = foes
 	foe.friends = foes
 	return foe
+
+
+## Where its i-th member belongs, seen from the spot of the band.
+func place_of(i: int) -> Vector3:
+	if about.has("head") and i == 0:  # one stands before the others
+		return Vector3(float(about["head"][0]), 0, float(about["head"][1]))
+	if about.has("rows"):  # they stand in line, that many side by side
+		var wide: int = int(about["rows"])
+		var place: int = i - int(about.has("head"))
+		return Vector3((place % wide - (wide - 1) * 0.5) * APART, 0, (floori(float(place) / wide) - 1) * APART)
+	if kinds.size() == 1:
+		return Vector3.ZERO
+	return Vector3(float(about.get("ring", minf(roam, 1.6))), 0, 0).rotated(Vector3.UP, TAU * i / kinds.size())
 
 
 ## Forgets its members. Whoever is hurt will be well again when they come back.
@@ -143,7 +156,7 @@ func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) 
 		Mood.CALM:
 			if _notices(heroes):
 				_be(Mood.FIGHT)
-			elif leads:
+			elif leads and not about.has("rows"):
 				_stroll(delta)
 		Mood.FIGHT:
 			_lost = 0.0 if _near(heroes, spot, _reach()) else _lost + delta
