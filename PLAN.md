@@ -856,6 +856,13 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**Levels fit the large lands** (version 0.36.0, asked for by the user):
+
+- `HeroRecord.xp_for`: 66 × (level − 1)^2.4 − 26, so that level 2 comes at 40, where the prologue needs it. Chapter 1 ends at level 7 on the roads and 9 with everything; Arc 1 at 13 to 15. Before the next chapter is built, add up its experience the same way.
+- `HeroRecord.teaches`: enemies more than five levels below the hero give a fifth less for each further level, down to a tenth.
+- Saves have version 2. Older ones are read with their level and share kept (`xp_from_before`); a game older than 0.36.0 refuses the new ones without touching them.
+- Pages are only sold and found for arts that the hero knows (`within_reach`). Arts of other sects come from people and places.
+
 **The best grade comes late** (version 0.35.1, asked for by the user):
 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.

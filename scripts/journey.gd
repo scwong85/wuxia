@@ -1368,18 +1368,16 @@ func _reward(what: String, luck: float) -> void:
 			_offers.append(_offer_pages.bind(_pages(), 2 if room()["kind"] == "boss" else 1))
 
 
-## Three arts whose pages lie here: one that the hero waits for, the others by chance.
+## Up to three arts whose pages lie here, all known to the hero: one that waits for them, the others by chance.
 func _pages() -> Array[String]:
 	var own: Array[String] = []
 	own.assign(record.in_use())
 	own.sort_custom(func(a: String, b: String) -> bool: return int(record.ripe(a)) * 10 - int(record.art(a)["opened"]) > int(record.ripe(b)) * 10 - int(record.art(b)["opened"]))
 	var made: Array[String] = own.slice(0, 1)
 	var others: Array[String] = []
-	others.assign(record.within_reach() + dungeon()["pages"] + dungeon()["pages"])
-	while made.size() < 3:
-		var pick: String = others[_rng.randi() % others.size()]
-		if not made.has(pick):
-			made.append(pick)
+	others.assign(record.within_reach().filter(func(id: String) -> bool: return not made.has(id)))
+	while made.size() < 3 and not others.is_empty():
+		made.append(others.pop_at(_rng.randi() % others.size()))
 	return made
 
 
@@ -1513,7 +1511,8 @@ func _on_felled(who: Fighter) -> void:
 		return
 	var tier: int = _tier_of(who)
 	var before: int = record.level()
-	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (tier - 1))
+	var crowd: float = 1.0 + 0.5 * (int(plan.get("players", 1)) - 1) if (who as Foe).rank() == "fodder" else 1.0  # a party meets more of them
+	record.xp += float((who as Foe).about.get("xp", 0.0)) * (1.0 + 0.35 * (tier - 1)) * HeroRecord.teaches(before, World.SUITS[clampi(tier, 1, World.SUITS.size()) - 1]) / crowd
 	_practise(hero.style()["id"], Mastery.KILL * 0.5 * _worthy(tier))
 	_breath = 1.4
 	_moved(record.story.happened("fell", (who as Foe).about.get("id", ""), record))

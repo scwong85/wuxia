@@ -16,7 +16,6 @@
 		"elites": ["brute", "nightwalker", "fanlady", "tiger", "heron"],
 		"boss": "keeper",
 		"boss_room": "bamboo_court",
-		"pages": ["liuying", "guiyan", "guixu", "beishuo", "gudeng", "fuzui", "lishou"],
 		"music": "road",
 		"air": "bamboo",
 		"packs": [{ "wolf": 4 }, { "boar": 3 }, { "snake": 3 }, { "wolf": 2, "boar": 2 }],
@@ -40,7 +39,6 @@
 		"elites": ["guardian", "nightwalker", "hammerer", "giant", "bear", "leopard"],
 		"boss": "abbot",
 		"boss_room": "cliff_summit",
-		"pages": ["qiansi", "luozi", "yewu", "saoye", "tingsong", "zhuixing", "panyue"],
 		"music": "road",
 		"air": "wind",
 		"packs": [{ "wolf": 5 }, { "wolf": 3, "boar": 2 }],
@@ -64,7 +62,6 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "master_qingyan",
 		"boss_room": "trial_hall",
-		"pages": ["tingyu", "caiyun", "liulan", "xingcao", "lishou", "gudeng"],
 		"music": "road",
 		"air": "wind"
 	},
@@ -86,7 +83,6 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "master_wudeng",
 		"boss_room": "trial_hall",
-		"pages": ["cangfeng", "liuyingbi", "guixu", "tingsong", "bingdi", "xizhou"],
 		"music": "road",
 		"air": "wind"
 	},
@@ -108,7 +104,6 @@
 		"elites": ["guardian", "nightwalker"],
 		"boss": "master_beishuo",
 		"boss_room": "trial_hall",
-		"pages": ["pozhen", "tieshuan", "chiyao", "saoye", "zhuixing", "liqi"],
 		"music": "road",
 		"air": "wind"
 	},
@@ -130,7 +125,6 @@
 		"elites": ["brute", "nightwalker"],
 		"boss": "master_hanting",
 		"boss_room": "trial_hall",
-		"pages": ["duanjiang", "baobing", "hantan", "beishuo", "tuichao", "guzhu"],
 		"music": "road",
 		"air": "wind"
 	},
@@ -152,7 +146,6 @@
 		"elites": ["guardian", "nightwalker"],
 		"boss": "master_zhenyue",
 		"boss_room": "trial_hall",
-		"pages": ["hanyue", "baoshi", "panyue", "talang", "wenmai", "fuzui"],
 		"music": "road",
 		"air": "wind"
 	},
@@ -173,7 +166,6 @@
 		"elites": ["hammerer", "giant", "brute"],
 		"boss": "kilnmaster",
 		"boss_room": "brick_kiln",
-		"pages": ["tieshuan", "baoshi", "caiyun", "baobing", "liuyingbi"],
 		"music": "road",
 		"air": "wind",
 		"packs": [{ "wolf": 4 }, { "boar": 3 }],

@@ -1,6 +1,6 @@
 # Items for the whole story · plan for review
 
-**Nothing in this plan is built.** Only the chance of the grades was changed (version 0.35.1, see the [chapter 1 guide](arc-1-chapter1-guide.md)). Names are new and have not been checked against existing works. Numbers are first guesses for the bot to test. Section 9 has the four questions I need answered.
+**Approved, all four questions of section 9 with yes.** Built so far: the chance of the grades (0.35.1), levels and pages (0.36.0), see the [chapter 1 guide](arc-1-chapter1-guide.md). Everything else is still to come, in the order of section 10. Names are new and have not been checked against existing works. Numbers are first guesses for the bot to test.
 
 ## 1. What is wrong today
 
@@ -168,7 +168,7 @@ Today's 27 stay for Arc 1. From Arc 2 on, at least one trait of a 珍品 or 绝�
 
 ## 8. Levels have to fit
 
-Chapter 1 now ends at level 23 to 30, while the whole of Arc 1 was planned for level 1 to 8. Items cannot be balanced against that. My proposal:
+**Built for chapter 1 in version 0.36.0.** It ended at level 23 to 30, while the whole of Arc 1 was planned for level 1 to 8. The later chapters are built towards this:
 
 | | Roads only | Everything |
 | --- | --- | --- |
@@ -183,9 +183,9 @@ Chapter 1 now ends at level 23 to 30, while the whole of Arc 1 was planned for l
 - **Why level 7:** the new fights of chapter 1 were tested with bots of level 7. The inn, the hamlet and the Kiln Master would be as hard as they were measured, and not the walk-over they are at level 20.
 - **Your heroes keep their level.** Their experience is converted.
 
-## 9. What I need from you
+## 9. Decided: yes to all four
 
-| | Question | My recommendation |
+| | Question | Why |
 | --- | --- | --- |
 | 1 | **绝品 in Arc 1 only as named pieces?** | Yes. The first one then means something |
 | 2 | **Stones in all four pieces, each with its own effect?** | Yes. It is the largest gain in variety. It means about 40 new effects, and roughly half need new rules in the fight |
@@ -194,7 +194,7 @@ Chapter 1 now ends at level 23 to 30, while the whole of Arc 1 was planned for l
 
 ## 10. In which order
 
-1. **Levels** and the pages of other sects
+1. **Levels** and the pages of other sects: *built in 0.36.0*
 2. **Grades with stones in clothing,** three qualities, the six stones of today in all four places
 3. **New kinds and traits** for Arc 1 and 2, with drops by region
 4. **Named pieces of Arc 1,** each together with its chapter

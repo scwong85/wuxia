@@ -23,7 +23,7 @@ play() {
 	local scene=arena; [[ $round == trial ]] && scene=trial
 	local more=()
 	[[ $round == run || $round == world ]] && scene=journey
-	[[ $round == world ]] && more=(area="${AREA:-grove}" ground=7 xp=900)
+	[[ $round == world ]] && more=(area="${AREA:-grove}" ground=7 xp=4900)
 	copy "$round" 1 "${more[@]}" scene=$scene fight=raid host=1 direct=$direct
 	local keeper=$!
 	for _ in $(seq 60); do

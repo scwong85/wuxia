@@ -1,6 +1,6 @@
 # Chapter 1 guide · everything to do and to collect
 
-**What is in the game now.** Counted from the game's own data (version 0.35.1), as an average of 30 different layouts, because every new start lays the wide lands out anew. Contains spoilers.
+**What is in the game now.** Counted from the game's own data (version 0.36.0), as an average of 30 different layouts, because every new start lays the wide lands out anew. Contains spoilers.
 
 **Is chapter 1 finished?** The main story is complete, from the Old Road to what you hear under the tiles. The optional side quests that are built are listed below. Two small ones from the first plan are not built: *Friendly Bouts* and *Shu's Staff*. Nothing in the story needs them.
 
@@ -106,8 +106,8 @@ They give a little experience and fill in the story.
 | --- | --- |
 | **内功** | One: that of your sect |
 | **Styles** | Two: the first since the prologue, the second in the library |
-| **Pages** | Up to 16 from quests and people. More from Xiaoman the Copyist, the peddler, trials and the brickyard dungeon |
-| **Arts of other sects** | Pages of them turn up at the copyist, the peddler and in dungeons, and 3 pages teach the art. This is left over from the time before the story. **It goes against the rule that other sects' styles come only through the story,** see section 9 of the item plan |
+| **Pages** | For arts you know. Up to 16 from quests and people. More from Xiaoman the Copyist, the peddler, trials and the brickyard dungeon |
+| **Arts of other sects** | None. Since 0.36.0 only pages of arts that you already know are sold or found. Pages you own already stay yours |
 | **Stones for weapons** | Granny Forge makes all six: Frost Jade, Lodestone, Thunder Stone, Eye of the Wind, Echo Stone, Fallen Star. Each costs 3 to 5 jade dust, another material and 60 to 80 silver. About 35 jade dust lie in the chapter, so 7 or 8 stones are possible |
 | **Materials** | Raw iron, bamboo, herbs, cloth, hides, jade dust |
 | **Medicine** | Wound salve, clear breath powder, steady mind pill |
@@ -142,21 +142,23 @@ The Innkeeper of the Three Stars also sells stew, tea and salve once the inn is 
 
 ## 7. Expected levels
 
-**What the game gives today,** added up from its data. "Roads" means the main quests and everybody within 10 m of a road. "Everything" also means every band, side quest and find. A real hero should lie between the two.
+**Changed in 0.36.0.** Before, a hero ended chapter 1 at level 23 on the roads, and at 30, the highest there is, by clearing everything. The lands had grown to the size of Diablo's, and the experience for each enemy had stayed as it was.
+
+Added up from the game's data. "Roads" means the main quests and everybody within 10 m of a road. "Everything" also means every band, side quest and find. A real hero should lie between the two.
 
 | After | Roads | Everything |
 | --- | --- | --- |
 | Start of the chapter | 2 | 2 |
-| Old Road | 8 | 11 |
-| First day in the library | 9 | 12 |
-| Shallows and ferry house | 13 | 19 |
-| Second lesson and bout | 14 | 19 |
-| Tea hills and inn | 17 | 24 |
-| Eastern Hamlet | 18 | 25 |
-| Clay Pits | 20 | 28 |
-| Brickyard | 22 | 30, the highest there is |
-| **End of chapter 1** | **23** | **30** |
+| Old Road | 4 | 5 |
+| Shallows and ferry house | 5 | 6 |
+| Second lesson and bout | 5 | 7 |
+| Tea hills and inn | 6 | 8 |
+| Eastern Hamlet | 6 | 8 |
+| Clay Pits | 7 | 8 |
+| Brickyard | 7 | 9 |
+| **End of chapter 1** | **7** | **9** |
 
-**This is far too high.** The plan was level 1 to 8 for all six chapters of Arc 1. The lands grew to the size of Diablo's, and the experience for each enemy stayed as it was. The enemies here are made for a hero of about level 1 to 10, so the second half of the chapter gets easier and easier.
-
-**Nothing about levels has been changed yet.** A proposal is in section 8 of the [item plan](items-plan.md), because levels and items have to fit each other.
+- **A level costs more,** and more so the higher it is: level 5 asks for 1,810 experience in all, level 7 for 4,840, level 9 for 9,680.
+- **Enemies far below you teach less.** Up to five levels above them you get everything, then a fifth less for each further level, and never less than a tenth.
+- **Heroes from before keep their level** and their way to the next one. In chapter 1 an old hero of level 20 is still far too strong; a new one shows how hard it is meant to be.
+- **In a party** the extra enemies no longer mean extra experience.

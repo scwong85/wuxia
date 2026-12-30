@@ -2,7 +2,7 @@ class_name HeroRecord
 extends RefCounted
 ## One hero: everything that is learned, owned and saved, and what it adds up to in a fight. No nodes.
 
-const VERSION: int = 1
+const VERSION: int = 2
 const TOP_LEVEL: int = 30
 const STOLEN: float = 0.5  ## share of practice that counts for an art of another school that nobody has shown
 const PAGES_TO_LEARN: int = 3
@@ -123,8 +123,25 @@ func unpack() -> void:
 
 # --- Level
 
+## The first levels come quickly, the later ones ask for whole regions. Chapter 1 ends at about level 7, or 9 for whoever explores it all.
+## Level 2 has to stay at 40: the prologue teaches how to spend its points right after the bout with Shu.
 static func xp_for(level_wanted: int) -> float:
-	return snappedf(40.0 * pow(level_wanted - 1, 1.65), 0.1)
+	return snappedf(66.0 * pow(level_wanted - 1, 2.4) - 26.0, 0.1) if level_wanted > 1 else 0.0
+
+
+## Until version 1 of the saves a level cost far less. Everybody keeps their level, and their way to the next one.
+static func xp_from_before(was: float) -> float:
+	var steps: float = pow(was / 40.0, 1.0 / 1.65)  # level 5 and a half is 4.5
+	if steps >= TOP_LEVEL - 1:
+		return xp_for(TOP_LEVEL)
+	var now: int = floori(steps + 0.0005) + 1
+	var low: float = 40.0 * pow(now - 1, 1.65)
+	return ceilf(10.0 * lerpf(xp_for(now), xp_for(now + 1), clampf((was - low) / (40.0 * pow(now, 1.65) - low), 0.0, 0.999))) / 10.0
+
+
+## What an enemy made for level `suits` still teaches a hero of this level: everything up to five levels above it, then less and less.
+static func teaches(level_now: int, suits: int) -> float:
+	return clampf(1.0 - 0.2 * (level_now - suits - 5), 0.1, 1.0)
 
 
 func level() -> int:
@@ -511,9 +528,12 @@ func prove(school: String) -> PackedStringArray:
 	return proved
 
 
-## Arts whose pages are sold or lie anywhere: those of the schools, and what the hero has met on the road.
+## Pages for these can be found and bought: only arts that the hero already knows. All others are for people and places to give.
+## Those that still wait for a 突破 come first.
 func within_reach() -> Array:
-	return (Array(StyleData.player_styles()) + StyleData.inners().keys()).filter(func(id: String) -> bool: return not wanders(id) or not art(id).is_empty())
+	var known: Array = styles.keys() + inners.keys()
+	var open: Array = known.filter(func(id: String) -> bool: return int(art(id)["opened"]) < Mastery.GATES.size())
+	return open if not open.is_empty() else known
 
 
 ## 偷学: pages of an unknown art, put together.
@@ -734,6 +754,8 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	made.look = clampi(int(Loot._number(raw.get("look"))), 0, 9)
 	made.appearance = Appearance.tidy(raw.get("appearance"), made.look)
 	made.xp = clampf(Loot._number(raw.get("xp")), 0.0, 1.0e7)
+	if version < 2.0:
+		made.xp = xp_from_before(made.xp)
 	made.silver = clampi(int(Loot._number(raw.get("silver"))), 0, 9999999)
 	made.count = maxi(int(Loot._number(raw.get("count"))), 0)
 	for id: String in _table(raw.get("styles")):
