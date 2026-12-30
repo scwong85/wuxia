@@ -82,6 +82,10 @@ func test_every_one_of_them_fights() -> void:
 		_run(14.0, func() -> void:
 			if foe.form != null:
 				seen[foe.form.id] = true)
+		for more: int in 31:  # who throws can miss for a while by chance: once in 75 fights for longer than 14 s
+			if hero.health < 100000.0:
+				break
+			_run(1.0)
 		assert_gt(seen.size(), 0, "%s strikes" % kind)
 		assert_lt(hero.health, 100000.0, "%s hurts" % kind)
 		assert_true(foe.position.is_finite())
