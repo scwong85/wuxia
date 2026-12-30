@@ -1,48 +1,68 @@
 # Chapter 2: People on the Road
 
-*"▸" marks something you can choose to say. "◇" marks people you may talk to or walk past. Square brackets say what you are doing.*
+*Second version, to read. It goes with the [play plan](../arc-1-chapter2-play.md). "▸" marks something you can choose to say. "◇" marks people you may talk to or walk past. Square brackets say what you are doing. What is marked "said in passing" comes as a line at the bottom of the picture while you play, and never stops you.*
 
 ---
 
 ## 1. Four Days of Rice
 
-You didn't tell anybody what you'd heard on the roof. You meant to. You carried it around with you all the next day like a stone in your shoe, and every time you got ready to open your mouth, your master would do something decent, such as ask you whether you'd slept.
+You didn't tell anybody what you'd heard under the roof tiles. You meant to. You carried it around with you all the next day like a stone in your shoe, and every time you got ready to open your mouth, your master would do something decent, such as ask you whether you'd slept.
 
 On the fifth morning Captain Huo turned a rice sack upside down in front of the whole company, and shook it, and one mouse fell out.
 
-"Four days!" he said. "If the mouse is on short rations! No cart's come up that road since we got here!"
+"Four days!" he said. His voice had come back, most of it. "If the mouse is on short rations!"
 
-"I'll go," said Elder Shi, and got up.
+"So who goes for the rice?" said Elder Shi. He'd asked that once before, down at the shore, and nobody had answered him then either. The five of them studied the ceiling. It was a good ceiling. It had cranes on it.
 
-"And when you hear it?" said Mistress Shen. "You can hold it off for an hour. The road takes three. I don't want to have to fight you coming home." She wasn't being cruel. She was doing sums. "That's true of all of us. If one of us starts to sing, there are perhaps four people alive who could stop it, and they're in this room."
+"Oh, for heaven's sake," said Aunt Jiu. "Look at the kid or don't look at the kid, but quit looking at the *cranes*."
 
-It got quiet. And then, one after another, they all looked at you.
+So they looked at you.
 
-You'd had a feeling that they might.
+"It can't get into you," Mistress Shen said. She said it the way you'd read a number off a scale. "It got into Huo in an hour, and the road takes three. There are perhaps four people alive who could stop one of us, and they're sitting at this table. I don't like it. I've added it up twice."
 
-"I don't like it," said Master Wenren.
+"I don't like it either," said your master.
 
-"Nobody asked you to like it," said Aunt Jiu. She was already pushing a list into your hand. "Rice, salt, medicine. Your aunt's opened up her stand at the crossroads. Start there. And keep your ears open, kid. People will tell you things that they'd never tell one of us."
+"Nobody asked anybody to like it." Aunt Jiu was already pushing a list into your hand. "Rice, salt, medicine. Your aunt's opened a stand at the crossroads. Start there. And keep your ears open, kid. People will tell you things that they'd never tell one of us."
 
 It was an odd way to put it. But you were getting used to odd.
 
-[Take the road to the crossroads. Clear it as you go]
+[Get ready. Three people in the house want something from you]
 
-Shu walked with you as far as the end of the pond. He wasn't allowed any farther. "Say hi to your aunt," he said. "Ask her if she's still got my shoes." You had no idea what he meant, and then you did. You were six, and he was seven, and he'd left his shoes at the mill one night because they were wet. That was eleven years ago. He'd asked as if it had been last week.
+**Steward Luo** had a form for it. "Sign here for the list," he said. "And here, that you've been told that the road is dangerous. And this one's for me." He turned that one over before you could read it, and then he turned it back. "It's a receipt," said Steward Luo. "I had a brother. He was hired to carry sandbags in the flood, and the water took him. They gave me this. It doesn't say *where*, you see. Twenty years I've been keeping it, and I can't file it, because it doesn't say where." He squared the edges of the paper. "If you should happen to hear."
+
+**Yan** came down the ladder for you, which she didn't do for many people. She had a clean sheet under her arm. "I've been asking it wrong," she said. "Where was the flood, where was the flood! They've got the answer to that one all ready. It comes out like a cough." She pushed the sheet at you. "So ask them something they haven't got ready. Ask them what they *did* that summer."
+
+**Shu** walked with you as far as the end of the pond. Captain's orders said no farther. "Say hi to your aunt," he told you. "Ask her if she's still got my shoes." You had no idea what he meant, and then you did. You were six, and he was seven, and he'd left his shoes at the mill one night because they were wet. That was eleven years ago. He'd asked as if it had been last week.
 
 ◇ **A sign on a tree.** *ROAD CLOSED ON ACCOUNT OF HIGH WATER.* It was a new sign. The ditch beside it was so dry that it had cracked.
 
 ---
 
-## 2. The Tea Stand
+## 2. The White Reeds
+
+*Said in passing, as you come over the rise:*
+
+■ You'd forgotten about the reeds. They started at the bottom of the hill and went on until there was sky. They were last year's, dead and dry and higher than your head, and as white as an old man's hair, and the wind went over them in long strokes, like a hand over a cat.
+
+■ Any other spring they'd have been standing in water. You put your foot down, and it crunched.
+
+■ Somewhere out in the middle there was a hill with a cloth on a pole. That would be your aunt.
+
+■ There was a road. It went about forty steps in, and then you couldn't see it any more, or anything else.
+
+■ *(the first time that something moves in the reeds)* The stalks were shaking, over there on the left, in a line. The wind wasn't blowing in a line.
+
+[Find your way to the tea stand]
+
+### The tea stand
 
 She'd hung out a cloth, and there were four tables, and one of them was level. Your aunt was wiping it. She looked up, and the rag stopped, and she put her hand flat on her chest for a second. Then she was furious.
 
-"Look at you! You're *thin!* It's been six days! What do they feed you over there, books?" She already had a bowl in her hand. It was full, and it was hot. "Sit. No, that one wobbles. Sit here."
+"Look at you! You're *thin!* It's been three *weeks!* What do they feed you over there, books?" She already had a bowl in her hand. It was full, and it was hot. "Sit. No, that one wobbles. Sit here."
 
 "How'd you know I was coming?"
 
-"I didn't," she said. "I've been making one extra."
+"I didn't," she said. "I've been making one extra. Every day."
 
 You ate. She sat across from you with her chin on her fist and watched every bite go down, and for the length of one bowl of noodles there was nothing wrong anywhere in the world.
 
@@ -50,7 +70,7 @@ You ate. She sat across from you with her chin on her fist and watched every bit
 > She laughed. Then she saw your face, and the laugh got smaller and went away. "He's asking about those *now?*" she said. She wiped the table, which was clean. "You be patient with that boy. If he asks you something twice, you just tell him twice. Will you do that for me?"
 >
 > ▸ **"Was there ever a flood around here?"**
-> "Here? No, honey. That was over at the Landing." It came out quick and smooth, like a thing you've said a lot of times. Then a little line showed up between her eyebrows. "At least, I always… Now who was it told me that?" she said. She sat there and looked for it. She didn't find it.
+> "Here? No, honey. That was over at the Landing, down by the river." It came out quick and smooth, like a thing you've said a lot of times. Then a little line showed up between her eyebrows. "At least, I always… Now who was it told me that?" she said. She sat there and looked for it. She didn't find it.
 
 "Have you been dreaming?" your aunt asked. She was folding her rag when she said it, and folding it very small. "I only ask because you used to. When you were little."
 
@@ -64,7 +84,76 @@ You ate. She sat across from you with her chin on her fist and watched every bit
 
 ◇ **The peddler.** "Two weeks I've been stuck here! My mule's gained forty pounds! It's that bunch in the valley. They've got every sack of rice that was headed your way, and they've got a big fellow with an axe sitting on top of it."
 
-◇ **An old woman with a basket.** "You want to hear about the flood, you go down to the Landing. They had it bad there. I've never been, myself."
+> ▸ **"What did you do that summer? The flood summer?"**
+> "I had you to look after," said your aunt. Then she stood there with the pot in her hand. "It was so hot," she said slowly, "and we had to learn all those… There was such a lot to learn by heart." She put the pot down. "Recipes, I guess it must have been."
+
+◇ **The peddler's mule.** It was eating your aunt's sign.
+
+### Next Town Over
+
+The peddler had gotten up on a bench. He was looking east, with his hand over his eyes. "Here they come again," he said.
+
+It was a cloud of dust first. Then it was people. They were coming along the road through the reeds, forty or so of them, two by two, and they had shovels on their shoulders, and some of them had sandbags. They weren't marching. They walked like people who are late for something, and who've been late for it for a long time.
+
+Your aunt had started taking in the bowls. She was doing it fast, and she wasn't looking at the road. "They came by four days ago," she said. "And four days before that. They don't hurt anybody. They only say it, going past, and they're so *nice* about it." A bowl clicked against another bowl. "Last time the potter was sitting right where you're sitting. He was telling me about his kiln. And he got up in the middle of a word and went along."
+
+"What do they say?"
+
+"Honey," said your aunt, "I put my fingers in my ears."
+
+[Go down to the road]
+
+The man in front had a wide, sunburned, helpful sort of face. He didn't stop when you stepped in front of him. He walked up until his chest was against your hand, and then he went on walking, there on the spot, like a toy that's come up against a wall.
+
+"There's been a flood," he said. "Next town over. They'll be needing hands."
+
+"There's been a flood," said thirty-nine people behind him. "Next town over."
+
+It was a warm day. He was wearing a winter coat. You looked down, and there weren't any soles left on his shoes. He'd worn them right off, and then he'd gone on.
+
+"How long have you been walking?" you asked him.
+
+"Since this morning," said the man, and smiled at you, and pushed.
+
+> *(If you strike him down)* He sat down in the road, quite softly. And the woman behind him stepped over his legs, and she took the shovel off his shoulder as she did it. "There's been a flood," she said. "Next town over." He got up and went to the back of the line.
+
+They went by you on both sides. There was a post where the road split, with a board on it, and the board said NEXT TOWN and had a hand painted on it, pointing. Nobody in the line looked at you, and nobody looked at anybody else. But every one of them, as he came to that post, looked up at the hand.
+
+[The signposts can be turned. Three of them close the road into a ring, around the mat weavers' yard]
+
+*Said in passing, while you do it:*
+
+■ *(the first post)* The post was old, and it turned as easily as a head. The man in front looked up at it. He went left. All forty of them went left.
+
+■ *(the first raiders)* Something came out of the reeds with a hook in its hand. Of course it did. You don't often get forty people who'll walk past you with their purses on, and never look up.
+
+■ *(the second time around)* The man in front looked at the scarecrow as he went by. It had a blue hat on. He went on walking, but he looked at it.
+
+■ *(somebody has been dragged off)* One of the shovels was lying in the road. The line closed up over the place as if there'd never been anybody in it.
+
+■ *(the third time around)* "There's been a flood," said the man in front. "Next town… next…"
+
+He stopped. The whole line walked into his back, one after another, like carts.
+
+"We've been by here," he said.
+
+Nobody spoke. You could hear the reeds. The man lifted his arm slowly, as though it might not be his, and he pointed at the scarecrow. "I *know* that hat," he said. "That's *my hat!* My wife made that scarecrow!"
+
+And somewhere near the back a woman began to laugh. It wasn't a very good laugh, it was cracked and it hadn't been used for a while. But it was hers, and nobody else was laughing it. Then the man beside her started. Then you couldn't have told any longer who'd started, because forty people were sitting in the road, holding their feet and howling.
+
+[Talk to the man in front]
+
+**Feng the well digger.** "The morning after your Trial," he said. He'd got one shoe off and was looking at the sky through it. "There was still frost. That's how long. I only wanted to help." He turned the shoe over. "And they weren't even… we'd get there, and they'd say, no, no, not here, next town over. So we'd go on. You would, wouldn't you? If somebody needed help?"
+
+> ▸ **"What did you do that summer? The flood summer?"**
+> "I dug," he said straight off. Then he thought about it, and you could see him walk all the way around it, as if it were a hole in his yard. "I dug a ditch. Me and two hundred others. A long one, with the dirt thrown up on the one side." He wiped his mouth. "It was at the top of a *hill*," said Feng. "What do you want with a ditch at the top of a hill? In a flood?"
+>
+> ▸ **"Go home. Your wife's waiting."**
+> "She'll kill me," said Feng, and his whole face lit up. He took the hat off the scarecrow on his way.
+
+**The potter** went straight back up the hill and sat down where you'd been sitting. "…at the *back* of the kiln," he told your aunt, "because that's where the draft is."
+
+*(If all forty walked home)* They left their shovels with you. They stood them in a row against the tea stand, forty of them, very straight. "In case somebody does need help," said Feng.
 
 ---
 
@@ -74,13 +163,51 @@ There are robbers who do it for fun, and you can usually hear them a mile away. 
 
 You remember thinking: *These are the neatest bandits in the world.*
 
-[Break through the camp in the valley]
+There were three ways in, if you took the time to look.
 
-The big fellow with the axe came last. He came out of his tent buttoning his collar, as if there might be an inspection.
+◇ **The gate.** Two sentries, gray as badgers, one on each side. They changed the guard to the minute. There wasn't anybody to change it for.
 
-"You're from the masters," he said. "I can see it by the way you stand. How are they? They eating all right?" And he spat, and he swung.
+◇ **The cliff.** Three ledges, and an archer's nest on each, and the archers all looking down the road, where an enemy ought to come from.
 
-[Beat Big Luo]
+◇ **The cook's path.** Somebody small had been crawling in and out under the palisade. There was a trail of onion skins.
+
+*Said in passing, in the camp:*
+
+■ *(you overhear the password)* "Who's there?" — "The nineteenth." — "Pass, the nineteenth." They'd said it so often that they sang it. Neither of them seemed to wonder what it was the nineteenth *of*.
+
+■ *(you give it at the next post)* "Pass, the nineteenth," said the old man. He even saluted. Then he looked after you for a while, as if he'd remembered something, and lost it.
+
+■ *(the gong)* So much for that. All over the hillside, old men were putting on their helmets.
+
+■ *(a tent with sick men in it)* None of these was going to get up and fight you. One of them raised his bowl. "You wouldn't be the doctor?" he said.
+
+[Reach the last tent]
+
+The big fellow with the axe came out of it buttoning his collar, as if there might be an inspection. Behind you they were coming up from all sides, but nobody lifted a weapon. They formed a ring. They dressed the line of it with their feet, without looking down.
+
+"You're from the masters," he said. "I can see it by the way you stand. How are they? They eating all right?" And he spat, and he put up his hand, and a flag went up behind him.
+
+[Beat Big Luo. Watch the flags]
+
+*Said in passing, in the fight:*
+
+■ **Big Luo:** "Shields!"
+
+■ **Big Luo:** "Archers! On the ground there, where the kid's standing!"
+
+■ **Big Luo:** "Close up! Close *up!*"
+
+■ *(you strike down a flag in time)* The shields had turned left. There wasn't anything on the left. "Who gave that order?" said Big Luo.
+
+■ *(the last flag lies in the grass)* The boy who'd carried it was sixty if he was a day. He'd let go of the flag, and he looked at you as if you ought to know what to do with it.
+
+[Pick up the flag]
+
+You had it in your hand, and your mouth opened. "*STAND!*" you said.
+
+It didn't come out loud. It didn't have to. It was a voice that had never in its life been told no, and you'd never heard it before, and it had come out of *you*. All around the ring, twenty old men stood. Their heels clicked. And Big Luo stood too, with the axe over his head and his mouth open, like a man who's heard somebody call him by a name he used to have.
+
+[Now]
 
 He sat down hard on a sack of rice. He looked at the axe, lying over there in the grass, and he didn't bother to go after it.
 
@@ -100,13 +227,13 @@ You unfolded the paper. It was a pay slip. The ink had gone brown. It said, *Sgt
 > Nobody had asked him that in a while. You could tell, because he took it so seriously. "I'd like for somebody to say it," he said at last. "That they owe us. I don't even need the money any more. Half of the boys are dead. I'd just like for somebody to look at that paper and say, yes, that's right, you were there." You said it. You said: yes, that's right. You were there. He put his hand over his eyes. "Well," he said after a time. "It's a start."
 >
 > ▸ **"Go home, all of you. It's over."**
-> His back went straight before he knew it. All around the camp you could see it happen, twenty gray heads coming up. "Yes, sir," said Big Luo. They had their tents down in less time than it takes to tell it. He was the last to go, and he turned around at the edge of the trees with a look on his face as if he'd smelled something from when he was a boy. "Funny," he said. "I had an order just like that one time. I *waited* for it."
+> His back went straight before he knew it. All around the camp you could see it happen, twenty gray heads coming up. "Yes, sir," said Big Luo. They had their tents down in less time than it takes to tell it. He was the last to go, and he turned around at the edge of the trees with a look on his face as if he'd smelled something from when he was a boy. "Funny," he said. "I had an order just like that one time. I *waited* for it." He thought about it. "It was the same voice," he said.
 
 He let you keep the pay slip. He said he knew it by heart.
 
 ### The one who got left behind
 
-When they'd gone there was still somebody in the last tent. He was sitting under a table with a cooking pot on his head. He was maybe thirteen.
+When the camp was empty there was still somebody in the last tent. *(If you came by the cook's path, you've met him.)* He was sitting under a table with a cooking pot on his head. He was maybe thirteen.
 
 "I'm not one of them," said the boy. "I mean, I am. I'm the cook. They call me Bean." He looked past you at the empty camp. "Did they leave?" he said. "They said they'd *say* when they left."
 
@@ -114,30 +241,98 @@ When they'd gone there was still somebody in the last tent. He was sitting under
 > He pushed the pot up so he could see you better. He'd plainly never thought there might be a choice. "Is there someplace that's got a kitchen?" he said. You thought of Elder Shi. "There's a place," you told him, "that needs one very badly."
 >
 > ▸ **"I'm taking you home to your mother."**
-> He came along without any fuss. It was a long way, and he was good company, and he showed you the house himself. It had been empty for a couple of years at least. There was a bird's nest in the stove. "I was going to tell you," said Bean, "but you seemed so sure." You left him with the elder in Creekside, who had a spare bed and couldn't quite remember why.
+> He came along without any fuss. It was a long way, and he was good company, and he showed you the house himself. It had been empty for a couple of years at least. There was a bird's nest in the stove. "I was going to tell you," said Bean, "but you seemed so sure." You left him with the elder in the village, who had a spare bed and couldn't quite remember why.
 >
 > ▸ **"You stole that rice. You'll answer to the village elder for it."**
 > "I know," said Bean. He walked in front of you all the way, with the pot in his arms. The elder paid you for him, seven silver pieces, counted out on the table. Bean watched him count. "That's more than I thought," he said. He seemed to be trying to cheer you up.
 
-[Send the rice to the library]
+---
+
+## 4. Three Carts
+
+There was more rice than anyone had thought. It filled three carts, and one of the carts had a square wheel, according to the muleteer.
+
+"There's two roads," the muleteer said. "There's the short one, through the reeds, and we'll get robbed. And there's the long one, along the ridge, and we'll get shot at, and the bridge is out. My mule doesn't care for either of them." He looked at the mule. "I'm not telling you what he *said*."
+
+[Choose the road]
+
+*(If you asked Big Luo what he wants)* He was standing by the first cart when you came down, with seven of the old men behind him. They'd shaved. "We've got nowhere to be," said Big Luo. "And we know that rice. We've carried it farther than you have." He cleared his throat, and looked straight past your ear. "You'd have to say it, though," he said. "When to stand, and when to push. The way you did up there. I'd like… the boys would like to hear that again."
+
+*(If you sent them home)* The valley was empty, and so was the road. But at the first house along the way an old man was leaning on a gate. He had no helmet on, and it took you a moment. "Three of them, behind the willows," he said, out of the corner of his mouth. "I thought I'd report it." And then, as if it were a wonderful thing, "This is my gate."
+
+*(If all forty walked home)* Feng was there, with eleven others and their shovels. "Well," said Feng. "You said somebody needed help."
+
+*Said in passing, on the road:*
+
+■ *(a wheel sticks)* **The muleteer:** "There! What did I tell you? Square!"
+
+■ *(Luo's men hold the line)* They stood there in the dust, shoulder to shoulder, eight of them, and nothing got by. The youngest was fifty-eight.
+
+■ *(a cart is lost)* It went over slowly. The rice ran out of it for a long time.
+
+■ *(within sight of the pond)* You could smell the lotus. The mule started to trot. Nobody had asked it to.
+
+### Two men named Luo
+
+[Bring the rice to the library]
+
+Steward Luo was waiting on the shore with his table. He'd carried a *table* down there. "Sign here for the first cart," he said, without looking up. "And here for the second. Name?"
+
+*(If Big Luo came along)*
+
+"Luo," said Big Luo.
+
+"That's *my* name. I need—" said Steward Luo, and then he looked up.
+
+It was quiet for so long that the mule turned around to see what was the matter.
+
+"You drowned," said Steward Luo. "I've got the receipt."
+
+"I carried sandbags," Big Luo said. He was turning his helmet around in his hands, and around. "That's what they told me. You've gotten fat."
+
+The steward took the paper out of his coat. He looked at it, and at his brother, and he looked at it again. You could see what it cost him. He'd never in his life thrown out a receipt. Then he laid it down on the table, very straight, and he wrote across it, in his beautiful small hand: *Goods found. Returned to owner.*
+
+*(If you sent the soldiers home, and give him the pay slip)*
+
+You put the pay slip down on top of the list. He read it the way he read everything, starting with the date. "This isn't in order," he said. "'Sergeant Luo, and thirty.' You can't owe a man wages who…" He took out his own paper, and laid it beside the other. There they were. One of them said that his brother had been drowned, and the other one said that his brother was owed for nineteen days.
+
+"These can't both be right," said Steward Luo.
+
+You told him about the axe, and the collar. You told him which way they'd gone.
+
+"I'll need a day off," the steward said. He said it in a tone of the purest amazement. "I've never *taken* a day off. I don't believe there's a form."
+
+### The shoes
+
+*(If you fetched them from the old mill)* Your aunt had kept them behind the stove, wrapped in a cloth. They were about as long as your hand.
+
+Shu held one of them against the bottom of his foot. He looked at it for a good while, and then he looked at you, and you wished that he hadn't. "But they fit me," said Shu. "They *fit* me. I only just…" Then he grinned. It was very nearly the old grin. "Boy," he said, "they must have got *really* wet."
+
+He hung them on the nail over his bed. Every morning after that you'd see him look at them, the way other people look at a calendar.
 
 ---
 
-## 4. The Landing
+## 5. The Landing
 
 If there was one place where people ought to know about the flood, it was the Landing. Everybody you'd met had told you so.
 
 The river had gone away. That was how it looked. You came down between the houses to the waterfront, and there was the pier, on its long legs, and there were the boats, nine or ten of them, sitting on dry mud with their ropes still tied. You could have walked in under them. The water was way out in the middle, brown and thin, and hardly seemed to be moving.
 
-[Ask at the Landing about the flood]
+[Ask at the Landing. Nobody has ever asked them this]
 
-◇ **A woman mending nets.** "Here? Goodness, no. You want the teahouse. Up at the crossroads. That's where it was."
+◇ **A woman mending nets.** "The flood? Not here. You want the teahouse, up at the crossroads." It stood on a hill, and you'd just come from there.
+> ▸ **"What did *you* do that summer?"**
+> "I sewed." She bit off a thread. "Shirts. We all did, all along the row here, day and night. Four hundred shirts." The needle slowed down. "They were all the one size," said the woman. "Now, isn't that funny? Who's got four hundred people that are all the one size?"
 
-You'd just come from the teahouse. It stood on top of a hill.
-
-◇ **A boatman.** "The flood? Terrible. Terrible." He shook his head. "No, I didn't see it. I don't know anybody who saw it. Everybody who saw it drowned, I guess." You watched him hear what he'd said. It bothered him for a second or so. Then it didn't.
+◇ **A boatman.** "Terrible. Terrible! No, I didn't see it. Everybody who saw it drowned, I guess."
+> ▸ **"What did *you* do that summer?"**
+> "Painted my boat. They paid for the paint and all." He pointed with his chin. It was lying on its side in the mud. You could still see it in the cracks, under the green. It was black. "I never cared for the color," the boatman said. "You couldn't see her at night."
 
 ◇ **A little girl, on the pier.** "Old Pole says there wasn't any flood," she told you. "He says it all the time. We're not supposed to listen, because he's sick." She pointed with her foot. "He's in there. He smells."
+
+*Said in passing:*
+
+■ *(the first time the river rises)* Somebody rang a bell, out on the piers, and everybody who was down on the mud picked up what they had and climbed a ladder, without hurrying. And then the river came. It slid in between the posts as quietly as a cat, and it lifted the boats up, one after another, and looked at them, and put them down again somewhere else.
 
 ### The house with the blue door
 
@@ -145,7 +340,7 @@ The physician had the door open before you could knock. She was a square, tired 
 
 "You're not sick," said Su He. "So you're either selling something, or you're in my way."
 
-You gave her the medicine that Big Luo hadn't touched. She read every label twice. Then she stood aside.
+You gave her the medicine that Big Luo hadn't touched, and told her who had packed it, up at the library. She read every label twice. "That's the baby of the family," said Su He. "Still can't spell." She put the labels in her pocket. Then she stood aside.
 
 "He's the oldest ferryman on the river," she said, "and he's dying, and he knows it, so don't go in there and be cheerful. He's got a rib broken on the inside and there's water on his chest. He won't last till morning unless he learns to breathe around it. I've told him. He says he's been breathing for eighty years and doesn't need lessons." She rubbed her eyes with the back of her wrist. "I've been up three nights. If you've come to be useful, sit with him and count. If he stops, yell."
 
@@ -177,6 +372,25 @@ You breathed in when she came up, and out when she went down, and after a while 
 
 "They walked by me all that night, and they walked by me all the next night. I never saw so many people, and I never heard so many people be so quiet. I asked one boy where they were all going, and he said they'd been told not to say.
 
+[Walk with them]
+
+*You are out on the river bed, by moonlight. The water comes up to your ankles. You can walk, and you can look around you.*
+
+You could *see* them. You never told anybody about that. They were coming down between the houses, and the moon was on their faces, and you were standing in the water, in the middle of them, and it was cold.
+
+■ They went by on the left, and they went by on the right. Nobody splashed. You could hear the boots knocking against each other, very softly, all the way back to the shore.
+
+■ There was a boy beside you who was singing something under his breath, just the shape of it, without any sound. When he saw you looking he went red.
+
+■ "Do you know where it is we're going?" you asked him.
+"*Sh*," said the boy. And then, because he was a nice kid, "We're not supposed to say."
+
+■ You noticed it only when you were nearly across. They were nodding to you. As each of them went past, he nodded, not very much, the way you'd nod to somebody you knew.
+
+■ On the far bank they sat down in rows, and dried their feet, and put their boots on. Then they went up over the edge. There wasn't one who looked back.
+
+*The bed creaked. The window was dark. You were sitting where you'd been sitting, and your feet were wet.*
+
 "So I got the boat ready. I scraped her, and I tarred her, and I put a new rope on. Because the rains were coming, see, and there'd be water, and all those boys would be wanting to get home. And I can take forty at a time. So I waited for them."
 
 In. Out. The river turned over in the dark.
@@ -193,13 +407,13 @@ They were gone. You hadn't even noticed.
 
 ---
 
-## 5. Three Points
+## 6. Three Points
 
 *A side story. You find it at the Landing as soon as Old Pole is asleep.*
 
-There was a man tied to the bed in Su He's back room. He was a brickmaker. He had arms like a pair of hams, and he'd broken one bed already.
+There was a man tied to the bed in Su He's back room. You knew him. The last time you'd seen him he was sitting against a stack of bricks, trying to look at his own mouth. He had arms like a pair of hams, and he'd broken one bed already.
 
-"He's one of the sixty," Su He told you. "The rest of them woke up. He only woke up halfway. It's got hold of the one end of him, and he's got hold of the other, and he's going to tear himself in two." The man on the bed said, "It was a, it was a, it was a," and threw himself against the ropes. "I can quiet him if I can get at him for as long as it takes to say good morning. I need somebody to hold him. And I don't want to see one mark on him. He's had enough people hurt him."
+"Fifty-nine and a half," Su He said. "I've heard. This is the half. The rest of them woke up. He only woke up halfway. It's got hold of the one end of him, and he's got hold of the other, and he's going to tear himself in two." The man on the bed said, "It was a, it was a, it was a," and threw himself against the ropes. "I can quiet him if I can get at him for as long as it takes to say good morning. I need somebody to hold him. And I don't want to see one mark on him. He's had enough people hurt him."
 
 > ▸ **"Tell me where to put my hands."**
 > "Finally," said Su He. "You're the first one who ever asked. The others all go for the arms." She showed you on herself: here, under the collarbone. Here, inside the elbow. Here, below the ribs. "Not hard. You're not locking him up. You're only telling three doors that they can close."
@@ -235,13 +449,33 @@ Afterward you put the door back on its hinges, and she bandaged up the raiders. 
 
 ---
 
-## 6. How Did He Tell It?
+## 7. The Bell, the Well and the Pool
 
-The rice had gotten there ahead of you. You could smell it from the bridge. In the great hall Elder Shi was standing on a bench, making a speech in honor of a cabbage.
+*Three things that you may find on the way, or not.*
+
+**The dry well.** A reed cutter had nailed boards over his well. "It's been dry since my father's time," he told you. "Last week it started talking." You bent down over it. It was black in there, and it smelled of stones. *It was a flood,* said the well. There was nobody in it. That was the worst of it. All those other places, there'd been somebody that you could wake up.
+
+■ *(when it is quiet again)* You said something down into it, to see. You said your name. It took its time. Then it gave you back your name, and nothing else, and you and the farmer both let out your breath.
+
+**The bell in the mud.** It must have weighed as much as a house. It had come up out of the river bed when the water fell, leaning a little, with weeds in its mouth. *DO NOT,* somebody had written on it in chalk. You never did find out who, because by the time you'd rung it there was other business.
+
+■ *(afterward)* There was writing around the rim, cast in the bronze. *For those who crossed.* And a year. You counted back on your fingers, twice.
+
+**The pool.** There wasn't a breath of wind on it. You stood on the stones and looked down, and there you were, upside down, with your feet against your feet. You lifted your hand. It took a moment before the other one did.
+
+---
+
+## 8. How Did He Tell It?
+
+You could smell the rice from the bridge. In the great hall Elder Shi was standing on a bench, making a speech in honor of a cabbage.
 
 You told your master about Old Pole. You told all of it, the boots around their necks and the new rope, and you watched your master's face. You weren't proud of that, but you did it. Your master listened right through to the end, and then asked whether the old man had enough blankets.
 
+You could have been told something then. You left him all the room in the world. But there'd been a promise, at a table in the middle of the night, and your master had no idea that you'd been lying on the roof when it was given.
+
 That was all. The next morning, before it was light, somebody carried two good quilts down to the Landing. It was your master's own bed that they'd come off.
+
+**Yan** had pinned the clean sheet to the end of a shelf. *Shirts, 400, one size. Boats, black. A ditch on a hill.* She stood in front of it for a long time with the brush in her mouth. "I know what this looks like," she said. She didn't say what. She looked at the door first, and then she still didn't say it.
 
 [In the evening, look in at the workshop]
 
@@ -262,21 +496,31 @@ That night you got out your mother's blue book. You found a clean page, and you 
 
 ---
 
-## 7. Two Nights Later
+## 9. Two Nights Later
 
 ### *If you told him about Old Pole*
 
-The girl from the pier had run the whole way. She stood in the gate, holding her side, and it was some time before she could get it out. "There's two men with Old Pole," she said. "They're being *nice* to him."
+The girl from the pier had run the whole way. She stood in the gate, holding her side, and it was some time before she could get it out. "There's three men with Old Pole," she said. "They're being *nice* to him."
 
 [Run to the Landing]
 
 The blue door was shut. Su He was sitting against it on the outside with blood in her hair, trying to stand up. You went over her and through it.
 
-They'd brought chairs. That was what you couldn't get over, later. There were two men in gray, one on each side of the bed, and they'd brought chairs and sat down, and each of them was holding one of those big brown hands. All three of them were talking. They were talking very softly, and all together, the way you'd say a prayer with a child.
+They'd brought chairs. That was what you couldn't get over, later. There were three men in gray around the bed, and they'd brought chairs and sat down, and two of them were holding those big brown hands. They were talking to him very softly, taking turns, the way you'd say a prayer with a child.
 
-[Beat the two Night Walkers]
+[Don't let them finish. Strike the one who is about to speak]
 
-One of them went out through the window. The other one didn't. He lay on the floor and smiled at you with a split lip, and then there wasn't anybody behind the smile any more, just some fellow in a gray coat who didn't know where he was and wanted to go home.
+*At the top stand three lines:* **Boots around their necks. A new rope. I waited till the snow.**
+
+■ **The first:** "You're tired. You've been carrying that around for so long."
+
+■ **The second:** "There weren't any boys. There was only the water."
+
+■ **The third:** "Say it with us. It's much lighter. *It was a…*"
+
+■ *(a line is struck out)* Old Pole's lips were moving. Something went out of his face, no bigger than a word.
+
+One of them went out through the window. The other two didn't. They lay on the floor and smiled at you with their split lips, and then there wasn't anybody behind the smiles any more, just a couple of fellows in gray coats who didn't know where they were and wanted to go home.
 
 Old Pole was sitting up. He had good color. He was breathing by himself, in and out, as easy as you please.
 
@@ -292,9 +536,19 @@ Su He had come in behind you. You heard her stop.
 
 "Why, next town over," said the old man, and patted your hand, and smiled, and smiled. "We never had a drop."
 
+*(If you saved the rope)* But his hands hadn't stopped. All that time they'd been working at the corner of the blanket, over and under and through, and you saw that it was a knot. It was a good one.
+"What's that you're doing, Pole?" you asked him.
+"Putting a new rope on," said Old Pole.
+"On what?"
+He looked down at his hands, and you could see him wonder about them. "Now, why would I be doing that?" he said. He didn't stop, though.
+
+*(If you saved the boots)* "Take your shoes off before you go," he told you kindly, when you got up. "You'll want them dry on the other side."
+
+*(If you saved the snow)* He asked Su He whether it had started snowing yet. It was a warm evening in spring, with the window open. When she said that it hadn't, he nodded, and seemed content. "Then I'll wait a bit," he said.
+
 You walked home along the river. You didn't run any more. There wasn't anything to run for. You wondered how they'd known. (Everybody at the Landing had heard him say it at one time or another. You told yourself that. It was even true.) When you got back you took out the blue book and you read the page again: the boots around their necks, and the new rope, and the snow.
 
-There was nobody left in the world who remembered that. There was just this.
+There was nobody left in the world who remembered all of it. There was just this.
 
 *Paper doesn't mean well,* your aunt had said. *Paper just sits there and remembers.*
 
@@ -302,9 +556,27 @@ You put it inside your shirt, next to your skin, and after that you never went a
 
 ### *If you didn't tell him*
 
-The girl from the pier had walked the whole way, and she'd dragged something behind her that was twice as long as she was. She let it drop on the planks of the bridge, and it made a noise like a falling tree.
+You heard it from the hall, a scraping noise, coming closer. You went out on the bridge. The girl from the pier was walking down the hill in the last of the light, and she was dragging something behind her that was twice as long as she was.
 
-"That's from Old Pole," she said. "He's eating. He yelled at the doctor. He says you've got the right kind of breath, and it's a shame to waste it on land." She rubbed her shoulder. "He says it's a good one, and he's got no use for two."
+There were two men with her, one on each side. They were in gray, and they had their hands folded.
+
+"We've offered," the first of them said to you, over her head. "It's much too heavy for her."
+
+"We could take it off her," said the other one, "and she'd never have to think about it again."
+
+"They've been saying that since the *mill*," said the girl. She didn't let go.
+
+[Keep them off the girl and the oar]
+
+■ **The first:** "It's only a piece of wood."
+
+■ **The second:** "Then why is she holding on to it?"
+
+■ *(you are between them)* **The girl:** "I'm right behind you!" she yelled. She was. You could feel the oar in your back.
+
+They went as politely as they'd come. The one with the split lip bowed to you. You noticed that it was the oar he was looking at.
+
+She let it drop on the planks, and it made a noise like a falling tree. "That's from Old Pole," she said. "He's eating. He yelled at the doctor. He says you've got the right kind of breath, and it's a shame to waste it on land." She rubbed her shoulder. "He says it's a good one, and he's got no use for two."
 
 It was an oar. The handle was worn down in two places, where his hands had gone, for sixty years, and when you took hold of it, yours went there too.
 
