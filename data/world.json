@@ -8053,7 +8053,8 @@
 			"area": "yard",
 			"finest": 1,
 			"goods": 1,
-			"tasks": ["spring"]
+			"tasks": ["spring"],
+			"stones": 0
 		},
 		{
 			"id": "one",
@@ -8135,7 +8136,8 @@
 				"roof_heard",
 				"yaya_dog"
 			],
-			"places": ["library", "shallows", "ship", "terraces", "hamlet", "claypits", "brickyard", "roofs"]
+			"places": ["library", "shallows", "ship", "terraces", "hamlet", "claypits", "brickyard", "roofs"],
+			"stones": 0
 		}
 	]
 }

@@ -67,6 +67,7 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	for mark: Dictionary in _made["marks"]:
 		_take(mark["at"], 5.0)
 	_scatter()
+	_hide_the_stone()
 	_groups()
 	_fill()
 	return _made
@@ -161,6 +162,20 @@ func _scatter() -> void:
 			if spot["act"].has("any"):
 				spot["act"]["blessing"] = spot["act"]["any"][blessing % spot["act"]["any"].size()]
 				blessing += 1
+
+
+## The "stone" of a zone lies in that chest on a rock which is furthest from where one comes in.
+func _hide_the_stone() -> void:
+	var best: Dictionary = {}
+	var far: float = 0.0
+	for one: Dictionary in _made["spots"]:
+		var gap: float = Terrain.pair(one["at"]).distance_to(Terrain.pair(_about["start"]))
+		if one["piece"] == "high" and gap > far:
+			best = one
+			far = gap
+	if _about.has("stone") and not best.is_empty():
+		best["act"] = best["act"].duplicate()
+		best["act"]["gives"] = best["act"]["gives"] + ["stone:" + str(_about["stone"])]
 
 
 ## Sets a piece down, or its mirror image.

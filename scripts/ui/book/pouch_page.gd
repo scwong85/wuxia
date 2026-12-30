@@ -3,6 +3,7 @@ extends RefCounted
 ## The part of the bag that is counted and not worn: materials, medicine, meals and stones, see Craft.
 
 const KINDS: Dictionary[String, String] = {"remedy": "Medicine", "meal": "Meals", "stone": "Stones", "stuff": "Materials"}
+const PLACES: Dictionary[String, String] = {"weapon": "In a weapon", "robe": "In a robe", "shoes": "In shoes", "jade": "In a pendant"}
 
 var _book: Ledger
 var _chosen: String = ""
@@ -42,7 +43,7 @@ func show_in(hero: HeroRecord, middle: Node, all: Node) -> void:
 			one.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			if id == _chosen:
 				one.set_meta("first", true)
-			Screen.plain(box, Craft.about(id)["name"], 20)
+			Screen.words(box, Craft.about(id)["name"], 20 if Craft.quality(id) == 0 else 17)
 			Screen.plain(box, "×%d" % hero.pouch[id] + (Words.say("  ready to hand") if hero.remedy == id else ""), 15, 0.8)
 	var look: VBoxContainer = Screen.column(all, 0.85, 10)
 	if _chosen != "":
@@ -54,7 +55,10 @@ func _details(look: Node, hero: HeroRecord) -> void:
 	var card: VBoxContainer = Screen.slip(look)
 	Screen.words(card, KINDS[about["kind"]], 16, 0.75)
 	Screen.words(card, about["name"], 27)
-	Screen.words(card, about["about"], 18)
+	if about["kind"] != "stone":
+		Screen.words(card, about["about"], 18)
+	elif Craft.quality(_chosen) > 0:
+		Screen.words(card, Words.say("Its effect is %d%% stronger.") % roundi(Craft.BETTER * Craft.quality(_chosen) * 100.0), 16, 0.8)
 	match about["kind"]:
 		"remedy":
 			Screen.words(look, Words.say("%d can be taken on one journey. Press %s.") % [Craft.each_journey(), Settings.label("remedy")], 17, 0.8)
@@ -70,17 +74,43 @@ func _details(look: Node, hero: HeroRecord) -> void:
 			if _book.game.in_run():
 				Screen.words(look, "Only between two journeys.", 16, 0.75)
 		"stone":
-			if hero.weapon_at(0).is_empty() and hero.weapon_at(1).is_empty():
-				Screen.words(look, "Wear a weapon first.", 17, 0.8)
-			for place: int in 2:
-				var weapon: Dictionary = hero.weapon_at(place)
-				if weapon.is_empty():
-					continue
-				Screen.words(look, Words.say("Your weapon: %s, %d of %d stones") % [Loot.title(weapon), Craft.stones_in(weapon).size(), Craft.holes(weapon)], 17, 0.8)
-				Screen.main_button(look, "Set into the weapon", func() -> void:
-					if Craft.set_stone(_chosen, weapon, hero):
-						_book.changed(), Craft.can_set(_chosen, weapon, hero) and _book.game.may_change())
-				if Craft.stones_in(weapon).size() >= Craft.holes(weapon):
-					Screen.words(look, "It is full. Take a stone out on the page of the weapon.", 16, 0.75)
+			_settings(look, hero)
 		"stuff":
 			Screen.words(look, "The smith and the tea keeper make things of it.", 17, 0.8)
+
+
+## A stone does something else in every place. Each says what, and offers what the hero wears there.
+func _settings(look: Node, hero: HeroRecord) -> void:
+	for slot: String in Loot.SLOTS:
+		var card: VBoxContainer = Screen.slip(look)
+		var line: HBoxContainer = Screen.row(card, 8)
+		KindIcon.put(line, slot, 18.0)
+		Screen.words(line, PLACES[slot], 17, 0.8)
+		Screen.words(card, Craft.effect(_chosen, slot), 18)
+		var pieces: Array[Dictionary] = []
+		if slot == "weapon":
+			for place: int in 2:
+				if not hero.weapon_at(place).is_empty():
+					pieces.append(hero.weapon_at(place))
+		elif hero.worn.has(slot):
+			pieces.append(hero.worn[slot])
+		if pieces.is_empty():
+			Screen.words(card, "You wear nothing there.", 16, 0.7)
+		for item: Dictionary in pieces:
+			_setting(card, hero, item)
+
+
+func _setting(card: Node, hero: HeroRecord, item: Dictionary) -> void:
+	var holes: int = Craft.holes(item)
+	var there: Array = Craft.stones_in(item)
+	Screen.words(card, Loot.title(item) + ("" if holes == 0 else " · " + Words.say("%d of %d stones") % [there.size(), holes]), 16, 1.0, Screen.grade_ink(item))
+	if holes == 0:
+		Screen.words(card, "Only fine pieces and better have room for a stone.", 16, 0.7)
+	elif there.any(func(one: String) -> bool: return Craft.plain(one) == Craft.plain(_chosen)):
+		Screen.words(card, "It holds one of this kind already.", 16, 0.7)
+	elif there.size() >= holes:
+		Screen.words(card, "It is full. Take a stone out on the page of this piece.", 16, 0.7)
+	else:
+		Screen.main_button(card, "Set it here", func() -> void:
+			if Craft.set_stone(_chosen, item, hero):
+				_book.changed(), _book.game.may_change()).name = "Set_" + Loot.slot_of(item)

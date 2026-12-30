@@ -377,7 +377,8 @@
 				{ "piece": "high", "count": 4, "road": 4 },
 				{ "piece": "stele", "count": 5, "road": 2 },
 				{ "piece": "stray", "count": 6, "road": 6 }
-			]
+			],
+			"stone": "frost"
 		},
 		"library": {
 			"half": [78, 72],
@@ -3608,7 +3609,8 @@
 				{ "piece": "high", "count": 5, "road": 4 },
 				{ "piece": "stele", "count": 4, "road": 2 },
 				{ "piece": "stray", "count": 7, "road": 7 }
-			]
+			],
+			"stone": "wind"
 		},
 		"hamlet": {
 			"half": [50, 40],
@@ -3929,7 +3931,8 @@
 				{ "piece": "high", "count": 4, "road": 4 },
 				{ "piece": "stele", "count": 3, "road": 2 },
 				{ "piece": "stray", "count": 4, "road": 6 }
-			]
+			],
+			"stone": "thunder"
 		},
 		"roofs": {
 			"half": [78, 72],
@@ -6053,7 +6056,7 @@
 				"kind": "chest",
 				"at": [0, 0],
 				"high": true,
-				"gives": ["silver:40", "stuff:jade:1"],
+				"gives": ["silver:40", "stuff:jade:1", "stone:echo"],
 				"gear": 1
 			}
 		},
@@ -6084,7 +6087,7 @@
 					"hidden": 6.5,
 					"tier": 2,
 					"if": ["task:kitchen"],
-					"gives": ["flag:great_boar", "xp:80", "stuff:hide:4", "gear:shoes"]
+					"gives": ["flag:great_boar", "xp:80", "stuff:hide:4", "gear:shoes", "stone:lode"]
 				}
 			],
 			"lines": [{ "when": "sprung", "text": "You'd thought it was the bank. The bank stood up." }]
@@ -6865,7 +6868,7 @@
 					"tier": 1,
 					"called": true,
 					"if": ["flag:kiln_seen", "!flag:kiln_quiet"],
-					"gives": ["flag:kiln_quiet", "xp:200", "scene:kiln_after"]
+					"gives": ["flag:kiln_quiet", "xp:200", "scene:kiln_after", "stone:fall"]
 				}
 			],
 			"play": { "kind": "kiln", "who": "m_huo", "kneels": [-34, -11], "holds": 13 }

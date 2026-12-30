@@ -7,7 +7,7 @@ class_name Epiphanies
 
 const MOMENTS: PackedStringArray = ["dash", "swap", "land"]
 const ANY: String = "any"
-const OWN: PackedStringArray = ["name", "english", "about", "part", "needs", "families", "most", "borrow", "strike", "kind", "price"]
+const OWN: PackedStringArray = ["name", "english", "about", "part", "needs", "families", "most", "borrow", "strike", "kind", "price", "robe", "shoes", "jade"]
 const MOST: int = 24  ## that one hero can carry
 
 

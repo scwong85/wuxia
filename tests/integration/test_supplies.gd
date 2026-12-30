@@ -216,6 +216,9 @@ func test_the_smith_and_the_pouch_page() -> void:
 	hero.silver = 900
 	hero.pouch.assign({"iron": 20, "jade": 9, "salve": 1, "stew": 1})
 	hero.worn["weapon"] = {"base": "cold_iron", "grade": 0, "tier": 1, "traits": []}
+	assert_false(Craft.can_make("frost", hero), "nobody has shown the smith one")
+	hero.story.act(["stone:frost"], hero)
+	hero.pouch.erase("frost")
 	game.shop.open("smith")
 	assert_true(await _press(game.shop, Words.say("Make for %d") % 60))
 	assert_eq(hero.pouch.get("frost", 0), 1)
@@ -224,7 +227,7 @@ func test_the_smith_and_the_pouch_page() -> void:
 	game.ledger.open("gear")
 	game.ledger.bag._pouch._chosen = "frost"
 	game.ledger.refresh()
-	assert_true(await _press(game.ledger, "Set into the weapon"))
+	assert_true(await _press(game.ledger, "Set it here"))
 	assert_eq(hero.worn["weapon"]["stones"], ["frost"])
 	game.ledger.bag.kind = "weapon"
 	game.ledger.refresh()
@@ -255,3 +258,57 @@ func test_what_is_heard_follows_the_fight() -> void:
 	assert_eq(game.mood()[0], "fight")
 	for id: String in Array(Music.TRACKS) + Array(Music.AIRS):
 		assert_true(ResourceLoader.exists(Music.file_of(id)), id)
+
+
+func test_stones_in_clothes() -> void:
+	var robe: Dictionary = {"base": "hemp", "grade": 1, "tier": 1, "traits": []}
+	Craft.give(hero, "frost", 3)
+	Craft.give(hero, "frost+")
+	assert_false(Craft.set_stone("frost", robe, hero), "only from 珍品 on")
+	robe["grade"] = 2
+	assert_true(Craft.set_stone("frost", robe, hero))
+	assert_false(Craft.can_set("lode", robe, hero))
+	hero.worn["robe"] = robe
+	assert_eq(hero.build().stones, {"robe": "frost"} as Dictionary[String, String])
+	assert_eq(hero.build().epiphanies, PackedStringArray(), "it does nothing to the weapon")
+	assert_has(Array(Loot.lines(robe)), "%s: %s" % [Craft.about("frost")["name"], Craft.effect("frost", "robe")])
+	assert_eq(_saved().worn["robe"]["stones"], ["frost"])
+	var sword: Dictionary = {"base": "cold_iron", "grade": 3, "tier": 1, "traits": []}
+	assert_true(Craft.set_stone("frost+", sword, hero))
+	assert_false(Craft.can_set("frost", sword, hero), "a finer one is still the same kind")
+	assert_eq(Epiphanies.tidy(["frost+", "moon+"]), PackedStringArray(["frost+"]))
+
+
+func test_three_alike_make_a_finer_one() -> void:
+	hero.silver = 1000
+	Craft.give(hero, "wind", 7)
+	hero.story.tasks["first_lesson"] = {"step": 0, "count": 0}
+	assert_false(Craft.grind("wind", hero), "not in the first chapter")
+	hero.story.tasks.clear()
+	assert_eq(Chapters.finest_stone(hero), 2)
+	assert_true(Craft.grind("wind", hero))
+	assert_eq([hero.pouch["wind"], hero.pouch["wind+"], hero.silver], [4, 1, 960])
+	assert_eq(_saved().pouch["wind+"], 1)
+	assert_eq(Craft.carried(hero, "stone"), ["wind", "wind+"] as Array[String])
+	Craft.give(hero, "wind+", 2)
+	assert_true(Craft.grind("wind+", hero))
+	Craft.give(hero, "wind++", 5)
+	assert_false(Craft.grind("wind++", hero), "nothing is clearer than clear")
+
+
+func test_a_stone_is_found_once_and_shows_how() -> void:
+	hero.story.act(["stone:lode"], hero)
+	assert_eq(hero.pouch["lode"], 1)
+	hero.story.act(["stone:lode"], hero)
+	assert_eq(hero.pouch["lode"], 1)
+	assert_eq(hero.pouch["jade"], 2)
+	assert_true(Craft.knows("lode", hero))
+	assert_false(Craft.knows("wind", hero))
+	var old: Dictionary = JSON.parse_string(JSON.stringify(hero.to_data()))
+	old["story"]["flags"] = []
+	assert_true(Craft.knows("lode", HeroRecord.from_data(old)), "a hero from before has it already")
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	var found: PackedStringArray = []
+	for i: int in 60:
+		found.append_array(Array(Craft.drops(rng, "boss")).filter(func(id: String) -> bool: return Craft.kind_of(id) == "stone"))
+	assert_between(found.size(), 4, 30)

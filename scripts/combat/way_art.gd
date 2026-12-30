@@ -90,7 +90,7 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 	var inner: float = (hit["power"] as Power).inner
 	if here.has("again"):
 		for i: int in int(here["again"]["count"]):
-			_coming.append({"in": PAUSE * (i + 1), "target": target, "way": hit["direction"], "strength": strength * float(here["again"]["share"]), "inner": inner})
+			again(hit, float(here["again"]["share"]), i + 1)
 	if here.has("splash"):
 		var others: Array[Fighter] = near(target.position, float(here["splash"]["radius"]))
 		if others.size() > 1:
@@ -100,6 +100,12 @@ func hit_landed(hit: Dictionary, id: String) -> void:
 				var over: Vector3 = foe.position - target.position
 				who.show_art("pass", target.position, over.normalized() if over.length() > 0.05 else who.facing(), minf(over.length(), 4.0))
 				touch(foe, foe.position - target.position, strength * float(here["splash"]["share"]), inner)
+
+
+## The same blow once more, a moment later.
+func again(hit: Dictionary, share: float, place: int = 1) -> void:
+	var power: Power = hit["power"]
+	_coming.append({"in": PAUSE * place, "target": hit["target"], "way": hit["direction"], "strength": power.damage * float(hit["move"]["damage"]) * share, "inner": power.inner})
 
 
 func tick(delta: float) -> void:
@@ -173,7 +179,7 @@ func touch(target: Fighter, direction: Vector3, strength: float, inner: float, h
 	power.damage = strength
 	power.inner = inner
 	power.posture = who.build.factor("posture") * strength
-	power.knock = 0.4
+	power.knock = float(here.get("knock", 0.4))
 	power.chill = float(here.get("chill", 0.0))
 	power.pull = float(here.get("pull", 0.0))
 	power.bleed = float(here.get("bleed", 0.0)) * Damage.BASE

@@ -41,6 +41,7 @@ func measure(style: String, inner: String, tier: int, move: String, picks: Array
 	hero.clock = FightClock.new()
 	missiles.clear()
 	hero.way_art.clear()
+	hero.stone_art.clear()
 	hero.forget_signs()
 	for target: Dummy in targets:
 		target.most_health = 100000.0

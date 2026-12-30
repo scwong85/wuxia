@@ -7,7 +7,8 @@ Usage: tools/heroes.py [repeats] [fight ...]
        tools/heroes.py accords [repeats] [fight]   every style with its own 内功, once with and once without what 相合 adds
        tools/heroes.py builds [repeats] [fight]   the builds of tools/builds.json, ranked; SOME= as above
        LEVEL=30 for another level, JOBS=2 for fewer at a time, OUT=file.json to keep the results
-       tools/heroes.py insights [repeats] [fight]   every 顿悟 alone, and some that come together, with the same hero"""
+       tools/heroes.py insights [repeats] [fight]   every 顿悟 alone, and some that come together, with the same hero
+       tools/heroes.py stones [repeats] [fight]   every stone alone in robe, shoes and pendant, and all four places filled"""
 import json, os, re, subprocess, sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -37,6 +38,7 @@ INNER_WAYS = {}
 WAYS = {}  # hero: the 变招 of both styles, where they are not the first ones
 PLAIN = set()  # heroes who go without what 相合 adds
 BRINGS = {}  # hero: the 顿悟 it has
+SET = {}  # hero: the stones in robe, shoes and pendant
 STACKS = {"blows": "chain,chain2,whirl,cold", "strong": "spill,draw,embers,borrow", "moments": "trail,draw_new,meteor", "last": "storm,seal,embers", "eight": "chain,chain2,cold,spill,embers,borrow,trail,storm"}
 
 
@@ -47,7 +49,7 @@ def one(job):
     points = " ".join("%s=%d" % (k, round(v * 2 * (level - 1))) for k, v in share.items())
     first_ways, second_ways = WAYS.get(hero, ["0,0,0", "0,0,0"])
     more = "epiphanies=" + BRINGS[hero] if hero in BRINGS else ""
-    line = f"scene=trial auto=1 fight={fight} skill=0.8 difficulty={difficulty} level={level} tier={tier} inner={inner} ways1={first_ways} ways2={second_ways} inner_way={INNER_WAYS.get(hero, 0)} style1={first} style2={second} extra={extra} {points} {more}{' accord=0' if hero in PLAIN else ''}"
+    line = f"scene=trial auto=1 fight={fight} skill=0.8 difficulty={difficulty} level={level} tier={tier} inner={inner} ways1={first_ways} ways2={second_ways} inner_way={INNER_WAYS.get(hero, 0)} style1={first} style2={second} extra={extra} {points} {more} stones={SET.get(hero, '')}{' accord=0' if hero in PLAIN else ''}"
     done = subprocess.run([os.environ.get("GODOT", "godot"), "--headless", "--fixed-fps", "60", "--quit-after", "9000", "--"] + line.split(),
                           cwd=ROOT, capture_output=True, text=True, timeout=110)
     for bad in sorted(set(re.findall(r"SCRIPT ERROR: .*\n.*", done.stdout + done.stderr))):
@@ -96,6 +98,15 @@ def compare(kind, repeats, fight):
         BRINGS.update({n: n for n in json.load(open(f"{ROOT}/data/epiphanies.json"))}, **STACKS)
         HEROES = {n: (("tingyu", "duanjiang") if n != "scatter" else ("liuying", "tingyu")) + ("chiyao", {"force": 0.3, "agility": 0.2, "breath": 0.2, "body": 0.3}) for n in ["none"] + list(BRINGS)}
         HEROES["thrower"] = HEROES["scatter"]
+    elif kind == "stones":
+        stones = [n for n, one in json.load(open(f"{ROOT}/data/craft.json"))["supplies"].items() if one["kind"] == "stone"]
+        SET.update({f"{slot}.{n}": f"{slot}:{n}" for slot in ("robe", "shoes", "jade") for n in stones})
+        full = {"struck": "robe:echo,shoes:lode,jade:echo", "leaps": "robe:wind,shoes:thunder,jade:lode", "dashes": "robe:thunder,shoes:echo,jade:thunder"}
+        SET.update(full, **{n + "++": ",".join(one + "++" for one in what.split(",")) for n, what in full.items()})
+        BRINGS.update({"weapon": "thunder", **{n: "thunder" for n in full}, **{n + "++": "thunder++,echo++" for n in full}})
+        names = ["none", "weapon"] + list(SET)
+        names = [n for n in names if n in os.environ["SOME"].split(",")] if "SOME" in os.environ else names
+        HEROES = {n: ("tingyu", "duanjiang", "chiyao", {"force": 0.3, "agility": 0.2, "breath": 0.2, "body": 0.3}) for n in names}
     else:
         names = [""] + list(json.load(open(f"{ROOT}/data/neigong.json")))
         names = [n for n in names if n in os.environ["SOME"].split(",")] if "SOME" in os.environ else names
@@ -116,7 +127,7 @@ def compare(kind, repeats, fight):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("styles", "inners", "insights", "pairs", "accords", "builds"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("styles", "inners", "insights", "stones", "pairs", "accords", "builds"):
         return compare(sys.argv[1], int((sys.argv + ["3"])[2]) if len(sys.argv) > 2 else 3, sys.argv[3] if len(sys.argv) > 3 else "keeper")
     repeats = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     fights = sys.argv[2:] or list(FIGHTS)

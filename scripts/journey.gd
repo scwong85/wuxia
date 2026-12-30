@@ -1553,7 +1553,7 @@ func _feel_safe() -> void:
 		bundle_at = {"silver": record.silver, "pouch": record.pouch.duplicate()}
 
 
-## Silver and what lies in the pouch, never equipment or things of the story. A second defeat loses the first bundle.
+## Silver and what lies in the pouch, never equipment, stones or things of the story. A second defeat loses the first bundle.
 func _lose_the_bundle() -> void:
 	if record == null or in_run() or bundle_at.is_empty():
 		return
@@ -1564,6 +1564,8 @@ func _lose_the_bundle() -> void:
 	var silver: int = maxi(record.silver - int(bundle_at["silver"]), 0)
 	var stuff: Dictionary[String, int] = {}
 	for id: String in record.pouch:
+		if Craft.kind_of(id) == "stone":
+			continue
 		var more: int = record.pouch[id] - int(bundle_at["pouch"].get(id, 0))
 		if more > 0:
 			stuff[id] = more
