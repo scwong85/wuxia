@@ -1362,7 +1362,7 @@ func _reward(what: String, luck: float) -> void:
 		"gear":
 			var items: Array[Dictionary] = []
 			for i: int in 2:
-				items.append(Loot.roll(_rng, tier, luck, "", record.families()))
+				items.append(Loot.roll(_rng, tier, luck, "", record.families(), Chapters.finest(record)))
 			_offers.append(_offer_gear.bind(items))
 		"page":
 			_offers.append(_offer_pages.bind(_pages(), 2 if room()["kind"] == "boss" else 1))

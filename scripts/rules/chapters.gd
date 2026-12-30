@@ -31,6 +31,16 @@ static func of(hero: HeroRecord) -> String:
 	return found
 
 
+## The best grade of equipment that can be found as long as this is the last chapter of the hero ("finest").
+static func finest(hero: HeroRecord) -> int:
+	return int(about(of(hero)).get("finest", Loot.BEST))
+
+
+## The highest difficulty that shops and smiths work for, however high the level is ("goods").
+static func goods(hero: HeroRecord) -> int:
+	return int(about(of(hero)).get("goods", World.SUITS.size()))
+
+
 ## The chapter begins. `sect` is for whoever has none yet, and so comes past the prologue.
 static func begin(id: String, hero: HeroRecord, sect: String = "") -> void:
 	if id == PROLOGUE:

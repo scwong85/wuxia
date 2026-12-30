@@ -15,6 +15,28 @@ func test_sorting() -> void:
 	assert_eq(Loot.sorted(gear, "new", "weapon"), [3, 0] as Array[int])
 
 
+func test_the_best_comes_late() -> void:
+	for tier: int in range(1, 6):
+		for luck: float in [0.0, 0.35, 1.0]:
+			var all: PackedFloat32Array = Loot.chances(tier, luck)
+			assert_almost_eq(all[0] + all[1] + all[2] + all[3], 1.0, 0.001)
+			assert_true(all[0] >= 0.0 and (all[3] > 0.0) == (tier >= 3), "difficulty %d" % tier)
+	assert_eq(Loot.chances(5, 1.0, 2)[3], 0.0)
+	var hero: HeroRecord = HeroRecord.begin("Late", 0, "qingyan")
+	hero.xp = HeroRecord.xp_for(30)
+	assert_eq(Shop.tier_for(hero), 5)
+	hero.story.done.append("roadhome")
+	assert_eq([Chapters.finest(hero), Shop.tier_for(hero)], [2, 2], "chapter 1, whatever the level")
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 5
+	var fine: int = 0
+	for i: int in 2000:
+		var found: int = int(Loot.roll(rng, 5, 1.0, "", [], Chapters.finest(hero))["grade"])
+		assert_true(found < 3)
+		fine += int(found == 2)
+	assert_gt(fine, 0)
+
+
 func test_every_number_has_a_word() -> void:
 	for id: String in StyleData.gear()["traits"]:
 		assert_ne(Loot.word_for(StyleData.gear()["traits"][id]["key"]), "", id)
