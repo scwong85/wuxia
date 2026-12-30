@@ -215,6 +215,8 @@ func wear_record() -> void:
 
 ## The weapon of the other hand comes into use, with its own numbers, stones and colour. Friends hear of it with the next change.
 func _on_swapped(who: Fighter) -> void:
+	if who == hero:
+		did("swap")
 	if who != hero or record == null or not record.lent.is_empty() or record.weapon_for(0) == record.weapon_for(1):
 		return
 	var place_now: int = record.place_of(hero.slot)
@@ -426,6 +428,8 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 	var was_out: bool = in_run()
 	super(new_place, new_plan)
 	clear_foes()
+	if zone != null:
+		zone.leave()
 	bands.clear()
 	zone = null
 	_send_followers_away()
@@ -574,6 +578,8 @@ func _move_bands(delta: float) -> void:
 func _errands() -> Array:
 	if zone == null:
 		return bands.map(func(band: Band) -> Vector3: return band.spot)
+	if bands.all(func(band: Band) -> bool: return World.is_extra(band.about)):
+		return [hero.position]
 	var made: Array = bands.filter(func(band: Band) -> bool: return not World.is_extra(band.about)).map(func(band: Band) -> Vector3: return band.spot)
 	var start: Vector3 = Roaming._spot(zone.layout["start"])
 	made.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(start) < b.distance_squared_to(start))
@@ -675,11 +681,17 @@ func _send_away(one: Follower) -> void:
 func _in_the_way() -> Array[Fighter]:
 	var made: Array[Fighter] = [hero]
 	made.append_array(followers.filter(func(one: Follower) -> bool: return not one.fights))
+	if zone != null:
+		for one: SetPiece in zone.plays:
+			made.append_array(one.in_the_way())
 	return made
 
 
 ## Friends do not see who walks with this hero, so in a party enemies go for heroes only.
 func nearest(foe: Foe) -> Fighter:
+	var wanted: Fighter = zone.wanted(foe) if zone != null else null
+	if wanted != null:
+		return wanted
 	if followers.is_empty() or not Party.together():
 		for one: Follower in followers:
 			if one.guards > 0.0 and foe.position.distance_to(one.position) < 7.0:
@@ -739,6 +751,9 @@ func _tell_news(news: PackedStringArray) -> void:
 
 ## The hero has done what a button does. Lessons wait for it, see the goal "do" in Story.
 func did(what: String) -> void:
+	if zone != null:
+		for one: SetPiece in zone.plays:
+			one.did(what)
 	if record != null:
 		_moved(record.story.happened("do", what, record))
 
@@ -884,8 +899,8 @@ func _end_scene() -> void:
 func steps_back() -> float:
 	if in_run() or record == null:
 		return 0.0
-	if zone != null and zone.ferry != null and zone.ferry.busy():
-		return 5.0
+	if zone != null and zone.steps_back() > 0.0:
+		return zone.steps_back()
 	return float(World.area(area()).get("back", 0.0))
 
 
@@ -1924,13 +1939,19 @@ func _signs_of_the_world() -> Array[Dictionary]:
 	return made
 
 
+## Whom the present step of a task names. "own" is the master of the own sect.
+func _who_waits(task: String) -> String:
+	var who: String = World.task(task)["steps"][int(record.story.tasks[task]["step"])].get("who", "")
+	return str(World.OWN.get(record.school(), "")) if who == "own" else who
+
+
 ## Somebody whom a task waits for, or who has one to give.
 func _has_news(id: String) -> bool:
 	if World.place_of(id, record).get("mute", false):
 		return false
 	for task: String in record.story.tasks:
 		var goal_now: PackedStringArray = record.story.goal_of(task)
-		if World.task(task)["steps"][int(record.story.tasks[task]["step"])].get("who", "") == id:
+		if _who_waits(task) == id:
 			return true
 		if _still_to_meet(goal_now, id):
 			return true
@@ -1967,6 +1988,8 @@ func quest_spot(id: String) -> Vector3:
 	var goal_now: PackedStringArray = record.story.goal_of(id)
 	if goal_now[0] in ["talk", "bring", "lead"] and _people.has(goal_now[1]):
 		return _people[goal_now[1]].position
+	if _people.has(_who_waits(id)):
+		return _people[_who_waits(id)].position
 	if goal_now[0] == "flags":  # whoever of them is nearest and has not been spoken to
 		var next: Vector3 = Vector3.INF
 		for who: String in _people:

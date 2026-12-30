@@ -1,0 +1,33 @@
+{
+	"name": "积水坑",
+	"english": "Flooded Pit",
+	"half": [17, 12.5],
+	"start": [0, 10.6],
+	"doors": [[-5, -10.6], [5, -10.6]],
+	"solids": [
+		{ "kind": "stump", "at": [-1.5, 5.4], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [1.2, 2.6], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [-2.6, 0.6], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [0.6, -2], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [-1.6, -4.6], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [5.2, 4.4], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [6.4, 0.8], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [5, -3], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [-7.4, 3], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "stump", "at": [-8.6, -1.6], "size": [0.9, 0.9], "top": 0.45 },
+		{ "kind": "boat", "at": [9.8, -2], "size": [3.4, 1.1], "top": 0.36, "turn": 70 },
+		{ "kind": "rock", "at": [-12, 1], "size": [3, 3], "top": 1.4, "round": true }
+	],
+	"water": [{ "at": [0, 0], "size": [40, 14] }],
+	"props": [{ "kind": "Banner", "at": [0, -11.4] }, { "kind": "Chest", "at": [0, -9.4] }],
+	"plants": [
+		{ "kind": "Rock", "at": [0, -13.7], "size": [38, 2.4], "count": 7, "clump": true },
+		{ "kind": "Rock", "at": [-18.4, 0], "size": [2.2, 25], "count": 3, "clump": true },
+		{ "kind": "Rock", "at": [18.4, 0], "size": [2.2, 25], "count": 3, "clump": true },
+		{ "kind": "Rock", "at": [0, 15.1], "size": [34, 1.6], "count": 2, "clump": true },
+		{ "kind": "Grass", "at": [0, 0], "size": [34, 25], "count": 60 },
+		{ "kind": "Rock", "at": [0, -12.5], "size": [34, 2], "count": 5 }
+	],
+	"spots": [[-5, -8.6], [5, -8.6], [0, -10.6], [9, -8.4], [-9, -8.4]],
+	"goal": [0, -8.6]
+}

@@ -128,6 +128,14 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 			paint.canopy(half, solid["top"], solid["ridge"])
 		"ice":
 			paint.ice(half, solid["top"])
+		"hill":
+			paint.hill(half, solid["top"])
+		"hedge":
+			paint.hedge(half, solid["top"], float(plain.get("foot", 0.0)))
+		"bricks":
+			paint.bricks(half, solid["top"])
+		"kiln":
+			paint.kiln(half.x, solid["top"])
 		"wall":
 			paint.wall(half, solid["top"], Brushwork.GREEN_TILE if plain.get("green", false) else Brushwork.TILE)
 		"deck":

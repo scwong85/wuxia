@@ -19,6 +19,10 @@ const DRIFT: Color = Color("a8967c")
 const MOSS: Color = Color("8d9871")
 const GREEN_TILE: Color = Color("5e8a76")  ## the eaves of 青檐
 const CLOTH: Color = Color("cfc2a4")
+const EARTH: Color = Color("a08b68")
+const TEA_GRASS: Color = Color("b3b987")
+const TEA: Color = Color("5f7d4e")
+const CLAY: Color = Color("b0715a")
 const SPINES: Array[Color] = [Color("4f6a73"), Color("8a5a44"), Color("d8cdb0"), Color("6f7f5c"), Color("b89a63"), Color("5b5560")]
 
 var _tool: SurfaceTool = SurfaceTool.new()
@@ -591,3 +595,42 @@ func tower(half: Vector2, top: float) -> void:
 		box(Vector3(-half.x + 0.1, y, -half.y + 0.12), Vector3(half.x - 0.1, y + 0.12, -half.y + 0.24), WOOD, 0.8)
 		box(Vector3(-half.x + 0.1, y, half.y - 0.24), Vector3(half.x - 0.1, y + 0.12, half.y - 0.12), WOOD, 0.8)
 	deck(half, top, 5.0)
+
+
+## A step of a tea hill: earth with grass on it, held by a low bank of stones.
+func hill(half: Vector2, top: float) -> void:
+	box(Vector3(-half.x, -0.4, -half.y), Vector3(half.x, top - 0.02, half.y), EARTH, 0.8)
+	var across: int = maxi(roundi(half.x * 2.0 / 4.0), 1)
+	for i: int in across:
+		var a: float = lerpf(-half.x, half.x, float(i) / across)
+		var b: float = lerpf(-half.x, half.x, float(i + 1) / across)
+		_face([Vector3(a, top, -half.y), Vector3(b, top, -half.y), Vector3(b, top, half.y), Vector3(a, top, half.y)], TEA_GRASS.darkened(_rng.randf() * 0.07), 0.2)
+
+
+## A row of tea, clipped round.
+func hedge(half: Vector2, top: float, base: float) -> void:
+	var parts: int = maxi(roundi(half.x * 2.0 / 1.5), 1)
+	for i: int in parts:
+		var a: float = lerpf(-half.x, half.x, float(i) / parts)
+		var b: float = lerpf(-half.x, half.x, float(i + 1) / parts)
+		var h: float = top * _rng.randf_range(0.93, 1.05)
+		var paint: Color = TEA.lightened(_rng.randf() * 0.10)
+		var low: float = lerpf(base, h, 0.62)
+		box(Vector3(a + 0.03, base - 0.1, -half.y), Vector3(b - 0.03, low, half.y), paint.darkened(0.22), 0.7)
+		box(Vector3(a + 0.12, low, -half.y * 0.72), Vector3(b - 0.12, h, half.y * 0.72), paint, 0.6, paint.lightened(0.14))
+
+
+## Bricks, stacked with gaps so that the wind gets through.
+func bricks(half: Vector2, top: float) -> void:
+	var rows: int = maxi(roundi(top / 0.42), 1)
+	for i: int in rows:
+		var in_by: float = 0.07 * (i % 2)
+		box(Vector3(-half.x + in_by, top * i / rows - (0.3 if i == 0 else 0.0), -half.y + in_by), Vector3(half.x - in_by, top * (i + 1) / rows - 0.05, half.y - in_by), CLAY.darkened(_rng.randf() * 0.16), 0.9)
+
+
+## A great round kiln with its mouth to the south, where one looks in.
+func kiln(half: float, top: float) -> void:
+	boulder(half, top, CLAY.darkened(0.14), CLAY.darkened(0.05))
+	box(Vector3(-half * 0.36, 0, half * 0.62), Vector3(half * 0.36, top * 0.52, half * 1.02), CLAY.darkened(0.3), 1.1)
+	box(Vector3(-half * 0.22, 0, half * 1.0), Vector3(half * 0.22, top * 0.38, half * 1.05), Color("d9622e"), 0.5)
+	box(Vector3(-half * 0.2, top * 0.9, -half * 0.2), Vector3(half * 0.2, top * 1.55, half * 0.2), CLAY.darkened(0.2), 1.0, INK)

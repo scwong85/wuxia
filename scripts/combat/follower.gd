@@ -22,6 +22,7 @@ var fights: bool = false
 var _rest_left: float = 1.0
 var guards: float = 0.0  ## seconds that the enemies go for them
 var kneels: Vector3 = Vector3.INF  ## where they have something to do and do not go away from, see FerryFight
+var post: Vector3 = Vector3.INF  ## which they hold instead of staying near the hero, see VillageWatch
 var struck_by: int = 0  ## how often somebody has struck them there
 var _helps_in: float = 0.0
 var _blow: int = 0
@@ -96,8 +97,14 @@ func stand_by(hero: Fighter, enemy: Fighter, side: float, delta: float) -> void:
 		if state == Kind.FREE:
 			position = kneels
 		return
-	if enemy == null or enemy.position.distance_to(hero.position) > 9.0:
-		follow(hero, Vector3.INF, delta)
+	var middle: Vector3 = post if post != Vector3.INF else hero.position
+	if enemy == null or enemy.position.distance_to(middle) > 9.0:
+		if post == Vector3.INF:
+			follow(hero, Vector3.INF, delta)
+		elif alive() and state == Kind.FREE:
+			var home: Vector3 = (post - position) * Vector3(1, 0, 1)
+			wish = home.normalized() if home.length() > 1.0 else Vector3.ZERO
+			look = Vector3.ZERO
 		return
 	if not alive() or state != Kind.FREE:
 		return
@@ -114,8 +121,8 @@ func stand_by(hero: Fighter, enemy: Fighter, side: float, delta: float) -> void:
 		if _blow >= blows:
 			_blow = 0
 			_round += 1
-			_rest_left = randf_range(RESTS.x, RESTS.y)
-	if position.distance_to(hero.position) > 14.0:
+			_rest_left = randf_range(RESTS.x, RESTS.y) * (1.0 if post == Vector3.INF else 0.35)
+	if post == Vector3.INF and position.distance_to(hero.position) > 14.0:
 		_catch_up(hero)
 
 

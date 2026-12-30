@@ -30,6 +30,8 @@ var _open: Dictionary[int, bool] = {}  ## the spots whose way is open, see _open
 var _people: Dictionary[int, Person] = {}
 var _chests: Dictionary[int, Node3D] = {}
 var ferry: FerryFight = null
+var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
+var _drummed: Dictionary[Foe, bool] = {}
 var _look_in: float = 0.0
 var _total: int = 0
 var _stats: FrameStats = FrameStats.new(20000)
@@ -62,6 +64,8 @@ func _furnish() -> void:
 	for i: int in layout["spots"].size():
 		if layout["spots"][i].has("ice"):
 			ferry = FerryFight.new(_game, i, layout["spots"][i]["ice"])
+		if layout["spots"][i].has("play"):
+			plays.append(SetPiece.make(_game, i, layout["spots"][i]["play"]))
 		var act: Dictionary = layout["spots"][i]["act"]
 		match act.get("kind", ""):
 			"chest":
@@ -94,6 +98,9 @@ func tick(delta: float) -> void:
 	_stats.add(delta * 1000.0)
 	if my["dots"] > 0 and _game.hero.alive():
 		my["spent"] += delta
+	for one: SetPiece in plays:
+		one.tick(delta)
+	_hear_the_drum()
 	_wake_and_rest()
 	if ferry != null:
 		ferry.tick(delta)
@@ -119,6 +126,43 @@ func tick(delta: float) -> void:
 		_tell_beats()
 
 
+## The drum of a chorus is loud: it says when the next blow comes.
+func _hear_the_drum() -> void:
+	for foe: Foe in _game.foes:
+		if foe.about.get("drums", false):
+			var now: bool = foe.form != null and foe.form.id == "foe_drum.beat" and foe.form.ms >= 1000.0
+			if now and not _drummed.get(foe, false) and foe.position.distance_to(_game.hero.position) < 24.0:
+				_game.impact.sound.play("body_heavy", 2.0, 0.42)
+				_game.camera.kick(Vector3.DOWN, 0.25)
+				foe.show_art("quake", foe.position, foe.facing(), 1.1)
+			_drummed[foe] = now
+
+
+## Whom an enemy goes for in a fight with rules of its own, or null.
+func wanted(foe: Foe) -> Fighter:
+	for one: SetPiece in plays:
+		var found: Fighter = one.wanted(foe)
+		if found != null:
+			return found
+	return null
+
+
+## How many metres the camera goes back.
+func steps_back() -> float:
+	if ferry != null and ferry.busy():
+		return 5.0
+	for one: SetPiece in plays:
+		if one.busy():
+			return one.back()
+	return 0.0
+
+
+## The place is left behind.
+func leave() -> void:
+	for one: SetPiece in plays:
+		one.leave()
+
+
 ## One enemy for each frame, so that nobody notices. The keeper makes them near everybody, the others near their own hero.
 func _wake_and_rest() -> void:
 	var heroes: Array[Vector3] = [_game.hero.position]
@@ -130,7 +174,7 @@ func _wake_and_rest() -> void:
 	for band: Band in _game.bands:
 		var far: float = INF
 		for one: Vector3 in heroes:
-			far = minf(far, one.distance_to(band.spot))
+			far = minf(far, one.distance_to(band.spot) if not band.about.has("wave") else 0.0)
 		if band.here:
 			if far > FAR + band.roam and band.mood in [Band.Mood.AWAY, Band.Mood.CALM]:
 				_game.take_away(band.scatter())
@@ -465,6 +509,9 @@ func _watch_the_wager(delta: float) -> void:
 func status() -> String:
 	if ferry != null and ferry.status() != "":
 		return ferry.status()
+	for one: SetPiece in plays:
+		if one.busy() and one.status() != "":
+			return one.status()
 	if wager >= 0:
 		return Words.say("The bet: %d more in %d seconds") % [maxi(_due, 0), ceili(left)]
 	if not blessed.is_empty():
@@ -497,6 +544,8 @@ func signs() -> Array[Dictionary]:
 			var leader: Foe = band.foes[0]
 			if not leader.trait_of.is_empty() and leader.alive() and leader.position.distance_to(hero) < 15.0:
 				made.append({"at": leader.position + Vector3(0, leader.crown * leader.scale.y + 0.7, 0), "seal": leader.trait_of["seal"], "ink": PaperTheme.SEAL, "text": leader.title()})
+	for one: SetPiece in plays:
+		made.append_array(one.signs())
 	return made
 
 

@@ -494,7 +494,7 @@ func _hear_snap(from: int, message: Array) -> void:
 	if not _follow(from, message[1]) or message[2] <= _heard.get(0, 0) or message[3] != _stage.place or all.size() % Wire.FOE != 0:
 		return
 	_heard[0] = message[2]
-	_stage.set_tide(clampi(message[4], -1, 99))
+	_stage.set_tide(clampi(message[4], -1, SetPiece.MOST))
 	for at: int in range(1, all.size(), Wire.FOE):
 		var i: int = int(all[at - 1])
 		if not _stage.numbered.has(i):

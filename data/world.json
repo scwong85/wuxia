@@ -934,6 +934,18 @@
 					"at": [-17, -69],
 					"needs": ["!task:fivedoors", "!task:ferry=0"],
 					"closed": "Not yet. They're waiting for you inside."
+				},
+				{
+					"to": "terraces",
+					"at": [74.6, 61.6],
+					"needs": ["flag:roads_mended"],
+					"closed": "The road is out. They're shoveling."
+				},
+				{
+					"to": "roofs",
+					"at": [-20.4, 26.6],
+					"needs": ["task:watch"],
+					"closed": "The ladder to the roofs. It's for whoever has the watch."
 				}
 			],
 			"music": "calm",
@@ -949,7 +961,8 @@
 				{ "who": "m_shi", "if": ["member:zhenyue", "task:fivedoors=0"] },
 				{ "who": "shu", "if": ["member:beishuo", "task:fivedoors=0"] },
 				{ "who": "m_shen", "if": ["task:ferry=1"] },
-				{ "who": "m_shen", "if": ["task:ferry=5"] }
+				{ "who": "m_shen", "if": ["task:ferry=5"] },
+				{ "who": "m_huo", "if": ["task:brickyard=6"] }
 			],
 			"beats": [
 				{
@@ -1098,6 +1111,86 @@
 					"near": [-17, -52, 6],
 					"say": [["m_huo", "Two of them! Upright! Both of them!"]],
 					"then": ["scene:upright"]
+				},
+				{
+					"id": "mending",
+					"if": ["done:ferry", "!task:second_lesson", "!done:second_lesson"],
+					"then": ["start:second_lesson"]
+				},
+				{
+					"id": "bout_say",
+					"if": ["task:bout=0"],
+					"near": [0, 24, 9],
+					"say": [
+						[
+							"",
+							"Word had gotten around. There were pupils of all five sects along both sides of the court, and somebody was selling melon seeds."
+						]
+					]
+				},
+				{
+					"id": "bout_say_qingyan",
+					"if": ["task:bout=0", "member:qingyan"],
+					"near": [0, 21.5, 6],
+					"say": [["", "My mistress says you wait well. I'd like to see it."]]
+				},
+				{
+					"id": "bout_say_wudeng",
+					"if": ["task:bout=0", "member:wudeng"],
+					"near": [0, 21.5, 6],
+					"say": [["", "I'll try not to land on you. No promises!"]]
+				},
+				{
+					"id": "bout_say_beishuo",
+					"if": ["task:bout=0", "member:beishuo"],
+					"near": [0, 21.5, 6],
+					"say": [["", "Count to ten. If you can still find me, you win."]]
+				},
+				{
+					"id": "bout_say_hanting",
+					"if": ["task:bout=0", "member:hanting"],
+					"near": [0, 21.5, 6],
+					"say": [["", "Orders are to go easy on you! I didn't hear any orders!"]]
+				},
+				{
+					"id": "bout_say_zhenyue",
+					"if": ["task:bout=0", "member:zhenyue"],
+					"near": [0, 21.5, 6],
+					"say": [
+						[
+							"",
+							"Whichever of us wins, somebody will write down that it was the other one."
+						]
+					]
+				},
+				{
+					"id": "roads",
+					"if": ["task:bout=1"],
+					"near": [0, 8, 6],
+					"then": ["scene:two_roads"]
+				},
+				{
+					"id": "huo_back",
+					"if": ["task:brickyard=6"],
+					"near": [68, 61, 7],
+					"then": ["scene:no_more"]
+				},
+				{
+					"id": "eat",
+					"if": ["task:one_table"],
+					"near": [0, 8, 6],
+					"then": ["scene:one_table"]
+				},
+				{
+					"id": "ladder",
+					"if": ["task:watch=0"],
+					"after": ["eat", 4],
+					"say": [
+						[
+							"",
+							"You'd drawn the first watch of the night. Walk the roofs, they'd told you, until the moon's over the gate."
+						]
+					]
 				}
 			],
 			"back": 4.5,
@@ -1392,7 +1485,179 @@
 					"dye": 5,
 					"sash": "#4f8a72"
 				},
-				{ "at": [36.4, -15], "turn": -90, "clip": "broken", "look": 2, "dye": 1 }
+				{ "at": [36.4, -15], "turn": -90, "clip": "broken", "look": 2, "dye": 1 },
+				{
+					"at": [-5.4, 18],
+					"turn": 60,
+					"look": 20,
+					"dye": 5,
+					"sash": "#4f8a72",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [-5.6, 21],
+					"turn": 90,
+					"look": 23,
+					"dye": 2,
+					"sash": "#5b5560",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [-5.4, 24],
+					"turn": 110,
+					"look": 26,
+					"dye": 3,
+					"sash": "#b5473c",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [5.4, 17.6],
+					"turn": -60,
+					"look": 29,
+					"dye": 4,
+					"sash": "#7fa3b5",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [5.6, 20],
+					"turn": -90,
+					"look": 32,
+					"dye": 1,
+					"sash": "#b08a4a",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [5.4, 24.4],
+					"turn": -110,
+					"look": 35,
+					"dye": 5,
+					"sash": "#4f8a72",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [-3, 30],
+					"turn": 180,
+					"look": 38,
+					"dye": 2,
+					"sash": "#5b5560",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [3, 30],
+					"turn": 180,
+					"look": 41,
+					"dye": 3,
+					"sash": "#b5473c",
+					"clip": "idle",
+					"if": ["task:bout=0"]
+				},
+				{
+					"at": [-10.8, 3.8],
+					"turn": 90,
+					"look": 20,
+					"dye": 5,
+					"sash": "#4f8a72",
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [-6.4, 3.8],
+					"turn": -90,
+					"look": 22,
+					"dye": 2,
+					"sash": "#5b5560",
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [-10.8, 6.8],
+					"turn": 90,
+					"look": 24,
+					"dye": 3,
+					"sash": "#b5473c",
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [-6.4, 6.8],
+					"turn": -90,
+					"look": 26,
+					"dye": 4,
+					"sash": "#7fa3b5",
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [6.4, 3.8],
+					"turn": 90,
+					"look": 28,
+					"dye": 1,
+					"sash": "#b08a4a",
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [10.8, 3.8],
+					"turn": -90,
+					"look": 30,
+					"dye": 5,
+					"sash": "#4f8a72",
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [6.4, 6.8],
+					"turn": 90,
+					"look": 32,
+					"dye": 2,
+					"sash": "#5b5560",
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [10.8, 6.8],
+					"turn": -90,
+					"look": 34,
+					"dye": 3,
+					"sash": "#b5473c",
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [-8.6, 9.6],
+					"turn": 180,
+					"look": 36,
+					"dye": 4,
+					"sash": "#7fa3b5",
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				},
+				{
+					"at": [8.6, 9.6],
+					"turn": 180,
+					"look": 38,
+					"dye": 1,
+					"sash": "#b08a4a",
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["task:one_table"]
+				}
 			],
 			"inside": true
 		},
@@ -1445,6 +1710,653 @@
 					]
 				}
 			]
+		},
+		"terraces": {
+			"name": "茶山",
+			"english": "Tea Terraces",
+			"zone": "terraces",
+			"map": [0.6, 0.9],
+			"exits": [
+				{ "to": "library", "at": [-127.4, 18] },
+				{
+					"to": "hamlet",
+					"at": [127.4, -8],
+					"needs": ["flag:shi_joined"],
+					"closed": "The road to the hamlet. Elder Shi doesn't want you to go there without him."
+				},
+				{
+					"to": "claypits",
+					"at": [60, -107.4],
+					"needs": ["flag:huo_joined"],
+					"closed": "The cart track to the brickyard. Captain Huo said: Not one step without him."
+				}
+			],
+			"music": "road",
+			"air": "birds",
+			"company": [
+				{ "who": "m_jiu", "if": ["task:inn=1"] },
+				{ "who": "m_jiu", "if": ["task:inn=2"] },
+				{ "who": "m_shi", "if": ["task:hamlet=1"] },
+				{ "who": "m_huo", "if": ["task:brickyard=1"] },
+				{ "who": "m_huo", "if": ["task:brickyard=6"] }
+			],
+			"beats": [
+				{
+					"id": "begin_",
+					"if": ["member:any"],
+					"say": [
+						[
+							"",
+							"The hills went up in steps, and every step had a row of tea on it. From far away it looked as if somebody had combed the country."
+						]
+					]
+				},
+				{
+					"id": "gravel",
+					"if": ["task:inn=1"],
+					"after": ["begin_", 3],
+					"say": [["m_jiu", "Walk on the grass. Gravel tells people things."]]
+				},
+				{
+					"id": "baskets",
+					"if": ["task:inn=1"],
+					"after": ["gravel", 14],
+					"say": [
+						[
+							"",
+							"There were baskets standing between the rows, half full. The leaves in them had gone black."
+						],
+						["m_jiu", "Nobody leaves a basket. Not in the first week of picking."]
+					]
+				},
+				{
+					"id": "tree",
+					"if": ["task:inn=1"],
+					"beaten": "any",
+					"say": [
+						[
+							"m_jiu",
+							"That's all of them. There's one more up a pine back there, but he's been holding his breath so nicely, I thought I'd let him have it."
+						]
+					]
+				},
+				{
+					"id": "wax",
+					"if": ["task:inn=1", "!member:wudeng"],
+					"after": ["tree", 12],
+					"say": [
+						[
+							"m_jiu",
+							"Wenren tells me you're quick. I don't care about quick. Can you tell which one of six people is lying?"
+						]
+					]
+				},
+				{
+					"id": "own",
+					"if": ["task:inn=1", "member:wudeng"],
+					"after": ["tree", 12],
+					"say": [
+						[
+							"m_jiu",
+							"That half step of yours. Do it again, back there where nobody's looking. I want to see something. …No. Never mind."
+						]
+					]
+				},
+				{
+					"id": "inn",
+					"if": ["task:inn=1"],
+					"near": [6, 38.5, 6],
+					"then": ["scene:inn_start"]
+				},
+				{
+					"id": "leaf",
+					"if": ["task:hamlet=1"],
+					"after": ["begin_", 4],
+					"say": [
+						["m_shi", "First leaves of the year! Smell that!"],
+						[
+							"",
+							"He picked one, and smelled it, and looked around at the empty hills, and stuck it back on the bush."
+						]
+					]
+				},
+				{
+					"id": "howl",
+					"if": ["task:hamlet=1"],
+					"after": ["leaf", 22],
+					"say": [
+						[
+							"m_shi",
+							"You hear that? Wolves, in broad daylight. They only come down when there's nobody to yell at them."
+						]
+					]
+				},
+				{
+					"id": "own_shi",
+					"if": ["task:hamlet=1", "member:zhenyue"],
+					"beaten": "any",
+					"say": [
+						[
+							"m_shi",
+							"You've been walking behind me and stepping where I step. That's good. Only I've got bad knees, so don't copy the limp."
+						]
+					]
+				},
+				{
+					"id": "other_shi",
+					"if": ["task:hamlet=1", "!member:zhenyue"],
+					"beaten": "any",
+					"say": [
+						[
+							"m_shi",
+							"You hit that one twice, and he'd quit after the first. I'm only mentioning it."
+						]
+					]
+				},
+				{
+					"id": "path_huo",
+					"if": ["task:brickyard=1"],
+					"after": ["begin_", 3],
+					"say": [["m_huo", "Two abreast! There's only two of us? Then ONE abreast!"]]
+				},
+				{
+					"id": "huo_song",
+					"if": ["task:brickyard=1"],
+					"after": ["path_huo", 24],
+					"say": [["m_huo", "I used to know a song for walking. I don't seem to have it on me."]]
+				}
+			],
+			"crowd": [
+				{
+					"at": [-1.4, 22.4],
+					"turn": 0,
+					"look": 5,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [-1.4, 22.4],
+					"turn": 0,
+					"look": 5,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [1, 22.4],
+					"turn": 0,
+					"look": 9,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [-1.4, 25.2],
+					"turn": 180,
+					"look": 12,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [-1.4, 25.2],
+					"turn": 180,
+					"look": 12,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [10.6, 21.8],
+					"turn": 0,
+					"look": 14,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [10.6, 21.8],
+					"turn": 0,
+					"look": 14,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [13, 21.8],
+					"turn": 0,
+					"look": 16,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [11.8, 24.6],
+					"turn": 180,
+					"look": 21,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [11.8, 24.6],
+					"turn": 180,
+					"look": 21,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [-1.8, 28.4],
+					"turn": 0,
+					"look": 25,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [-1.8, 28.4],
+					"turn": 0,
+					"look": 25,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [0.6, 28.4],
+					"turn": 0,
+					"look": 27,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [-0.6, 31.2],
+					"turn": 180,
+					"look": 31,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [-0.6, 31.2],
+					"turn": 180,
+					"look": 31,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [11.2, 28.6],
+					"turn": 0,
+					"look": 36,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [13.6, 28.6],
+					"turn": 0,
+					"look": 5,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [13.6, 28.6],
+					"turn": 0,
+					"look": 5,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				},
+				{
+					"at": [12.4, 31.4],
+					"turn": 180,
+					"look": 9,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["!flag:inn_seen"]
+				},
+				{
+					"at": [12.4, 31.4],
+					"turn": 180,
+					"look": 9,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["flag:inn_quiet"]
+				}
+			]
+		},
+		"hamlet": {
+			"name": "东村",
+			"english": "Eastern Hamlet",
+			"zone": "hamlet",
+			"map": [0.76, 0.9],
+			"exits": [{ "to": "terraces", "at": [-47.4, 1] }],
+			"music": "calm",
+			"air": "wind",
+			"company": [
+				{ "who": "m_shi", "if": ["task:hamlet=1"] },
+				{ "who": "m_shi", "if": ["task:hamlet=2"] }
+			],
+			"crowd": [
+				{
+					"at": [-13, -4.4],
+					"turn": 0,
+					"look": 40,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [-10.4, 3.6],
+					"turn": 180,
+					"look": 41,
+					"size": 0.98,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [-7.4, -4.6],
+					"turn": 10,
+					"look": 42,
+					"size": 0.96,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [-3.6, 4],
+					"turn": 170,
+					"look": 43,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [-1.4, -4.4],
+					"turn": -10,
+					"look": 44,
+					"size": 0.94,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [2.6, 3.2],
+					"turn": -150,
+					"look": 45,
+					"size": 0.66,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [4.4, -4.4],
+					"turn": 0,
+					"look": 46,
+					"size": 1.02,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [7.6, 3.8],
+					"turn": 180,
+					"look": 47,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [10, -4.6],
+					"turn": 0,
+					"look": 48,
+					"size": 0.95,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [12.6, 4.2],
+					"turn": 190,
+					"look": 49,
+					"size": 0.6,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [-15.4, 2.4],
+					"turn": 120,
+					"look": 50,
+					"clip": "broken",
+					"if": ["!flag:hamlet_seen"]
+				},
+				{
+					"at": [-13.5, -4.4],
+					"turn": 30,
+					"look": 40,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [-9.8, 3.6],
+					"turn": 150,
+					"look": 41,
+					"size": 0.98,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [-7.9, -4.6],
+					"turn": 40,
+					"look": 42,
+					"size": 0.96,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [-1.9, -4.4],
+					"turn": 20,
+					"look": 44,
+					"size": 0.94,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [3.9, -4.4],
+					"turn": 30,
+					"look": 46,
+					"size": 1.02,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [8.2, 3.8],
+					"turn": 150,
+					"look": 47,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [9.5, -4.6],
+					"turn": 30,
+					"look": 48,
+					"size": 0.95,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [13.2, 4.2],
+					"turn": 160,
+					"look": 49,
+					"size": 0.6,
+					"clip": "broken",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				},
+				{
+					"at": [-15.9, 2.4],
+					"turn": 150,
+					"look": 50,
+					"clip": "idle",
+					"carries": "bowl",
+					"if": ["flag:hamlet_safe"]
+				}
+			],
+			"beats": [
+				{
+					"id": "street",
+					"if": ["task:hamlet=1"],
+					"near": [-24, 1, 8],
+					"then": ["scene:hamlet_start"]
+				}
+			]
+		},
+		"claypits": {
+			"name": "泥坑",
+			"english": "Clay Pits",
+			"zone": "claypits",
+			"map": [0.72, 0.93],
+			"exits": [{ "to": "terraces", "at": [-4, 77.4] }, { "to": "brickyard", "at": [8, -77.4] }],
+			"music": "road",
+			"air": "wind",
+			"company": [
+				{ "who": "m_huo", "if": ["task:brickyard=1"] },
+				{ "who": "m_huo", "if": ["task:brickyard=6"] }
+			],
+			"gates": [{ "dungeon": "brickyard", "at": [18, -66], "needs": ["done:brickyard"] }],
+			"beats": [
+				{
+					"id": "begin_",
+					"if": ["member:any"],
+					"say": [
+						[
+							"",
+							"For two hundred years they'd dug the hill up and baked it and carted it off. What was left was the holes."
+						]
+					]
+				},
+				{
+					"id": "drum",
+					"if": ["task:brickyard=1"],
+					"after": ["begin_", 5],
+					"say": [
+						[
+							"",
+							"You felt it before you heard it. It came up through your shoes: one, and a long wait, and one."
+						],
+						[
+							"m_huo",
+							"That's a marching drum. Who's got a marching drum in a brickyard?"
+						]
+					]
+				},
+				{
+					"id": "dash",
+					"if": ["task:brickyard=1"],
+					"after": ["drum", 26],
+					"say": [
+						[
+							"m_huo",
+							"Listen! One beat, one blow! You're not dodging sixty men. You're dodging ONE drum!"
+						]
+					]
+				},
+				{
+					"id": "own_huo",
+					"if": ["task:brickyard=1", "member:beishuo"],
+					"beaten": "any",
+					"say": [
+						[
+							"m_huo",
+							"If I go quiet, hit my shield. Right in the middle. That's an order. You ever hear me go quiet? No! Nobody has! That's how you'll know!"
+						]
+					]
+				},
+				{
+					"id": "oth_huo",
+					"if": ["task:brickyard=1", "!member:beishuo"],
+					"beaten": "any",
+					"say": [
+						[
+							"m_huo",
+							"If I go quiet, hit my shield. Right in the middle, as hard as you can. Your own master would just go stiff. Me, you'll notice."
+						]
+					]
+				}
+			]
+		},
+		"brickyard": {
+			"name": "砖窑",
+			"english": "Brickyard",
+			"zone": "brickyard",
+			"inside": true,
+			"map": [0.8, 0.98],
+			"exits": [{ "to": "claypits", "at": [-60.6, 17] }],
+			"music": "road",
+			"air": "wind",
+			"light": "#d8b9a0",
+			"company": [
+				{ "who": "m_huo", "if": ["task:brickyard=1"] },
+				{ "who": "m_huo", "if": ["task:brickyard=2"] },
+				{ "who": "m_huo", "if": ["task:brickyard=3"] },
+				{ "who": "m_huo", "if": ["task:brickyard=4"] },
+				{ "who": "m_huo", "if": ["task:brickyard=6"] }
+			],
+			"beats": [
+				{ "id": "yard", "if": ["task:brickyard=1"], "then": ["scene:yard_start"] },
+				{
+					"id": "open_",
+					"if": ["task:brickyard=2"],
+					"fight": "brickman",
+					"say": [["m_huo", "NOW! Right after they swing! They're wide open!"]]
+				},
+				{
+					"id": "one",
+					"if": ["task:brickyard=2"],
+					"beaten": "any",
+					"say": [["m_huo", "That's one drum. Do you hear? The others didn't even slow down."]]
+				},
+				{
+					"id": "late",
+					"if": ["task:brickyard=2"],
+					"after": ["one", 30],
+					"say": [
+						[
+							"m_huo",
+							"I had a drummer. Best I ever saw. I gave him an order that… Never mind. Next yard!"
+						]
+					]
+				},
+				{
+					"id": "great",
+					"if": ["task:brickyard=3"],
+					"near": [-32, -17, 9],
+					"then": ["scene:kiln_start"]
+				}
+			]
+		},
+		"roofs": {
+			"name": "夜里的书楼",
+			"english": "The Library at Night",
+			"zone": "roofs",
+			"inside": true,
+			"map": [0.47, 0.84],
+			"exits": [
+				{
+					"to": "library",
+					"at": [-20.4, 26.6],
+					"needs": ["!task:watch"],
+					"closed": "Your watch isn't over. The moon's still on this side of the gate."
+				}
+			],
+			"music": "calm",
+			"air": "wind",
+			"light": "#93a3c4",
+			"back": 4.5,
+			"beats": [{ "id": "up", "if": ["task:watch=0"], "then": ["scene:gray_man"] }]
 		}
 	},
 	"people": {
@@ -1798,6 +2710,13 @@
 			"look": 21,
 			"moves": [
 				{
+					"if": ["flag:in_house", "member:beishuo", "task:second_lesson"],
+					"area": "library",
+					"at": [14.6, 22.4],
+					"turn": 60,
+					"stays": true
+				},
+				{
 					"if": ["flag:in_house", "task:fivedoors=0"],
 					"area": "library",
 					"at": [0, 30],
@@ -2050,6 +2969,32 @@
 			],
 			"talk": [
 				{
+					"if": ["flag:in_house", "flag:huo_home", "!flag:mender_huo"],
+					"text": "~“With a drum,” said the mender. He'd put his brush down. “And he, too? The Captain?” He shook his head. “Sixty of them, and one says when. It ought to be so restful. Did they look rested?”",
+					"answers": [
+						{
+							"text": "One of them won't wake up.",
+							"then": ["flag:mender_huo"],
+							"reply": "~“No,” said the mender. All the color had gone out of his face. “No, that isn't… Nobody ought to be left in the middle.” He asked you what the man's name was, and wrote it down, and asked you how it was spelled."
+						},
+						{
+							"text": "They looked tired.",
+							"then": ["flag:mender_huo", "lean:ask"],
+							"reply": "~“Tired,” said the mender. He seemed to think that you must be mistaken. “It was the drum, I expect,” he said after a while. “It would be better without the drum.”"
+						}
+					]
+				},
+				{
+					"if": ["flag:in_house", "flag:jiu_spoke", "!flag:mender_inn"],
+					"text": "~“And it jumped?” said the mender. “From the one to the next? Like yawning?” He smiled. “That's very neat. So it needn't matter who begins.” You said that it had mattered to the man with the chopstick in his hat.",
+					"then": ["flag:mender_inn"]
+				},
+				{
+					"if": ["flag:in_house", "flag:shi_spoke", "!flag:mender_hamlet"],
+					"text": "~“Wolves?” said the mender. “Oh, no. Oh, but that's dreadful. They just sat there?” He got up and walked to the window and back. “One would have to think of that,” he said. “They'd have to be able to look after themselves.”",
+					"then": ["flag:mender_hamlet"]
+				},
+				{
 					"if": ["flag:in_house", "!flag:mender_tea"],
 					"text": [
 						"~The room smelled of paste. A man sat at a bench with a hundred loose pages spread out around him, and he was easing a torn one flat with a bone knife, as tenderly as you'd wash a cut. You had to look at him twice before you knew him. You'd had to do that the first time, too.",
@@ -2283,6 +3228,20 @@
 			"carries": "book",
 			"moves": [
 				{
+					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
+					"area": "roofs",
+					"at": [0, -1],
+					"turn": 0,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:one_table"],
+					"area": "library",
+					"at": [0, -1],
+					"turn": 0,
+					"stays": true
+				},
+				{
 					"if": ["flag:in_house", "member:qingyan", "task:fivedoors=0"],
 					"area": "library",
 					"at": [0, 30],
@@ -2359,6 +3318,28 @@
 				}
 			],
 			"talk": [
+				{
+					"if": ["member:qingyan", "task:second_lesson=4"],
+					"text": "~“All right,” said your master. “Let me see it.”",
+					"then": ["scene:second_after"]
+				},
+				{
+					"if": ["member:qingyan", "task:second_lesson=1"],
+					"text": "Once more around, if you please. I'm enjoying this."
+				},
+				{
+					"if": ["member:qingyan", "task:second_lesson=2"],
+					"text": "Once more around, if you please. I'm enjoying this."
+				},
+				{
+					"if": ["member:qingyan", "task:second_lesson=3"],
+					"text": "Once more around, if you please. I'm enjoying this."
+				},
+				{
+					"if": ["member:qingyan", "task:second_lesson=0"],
+					"text": "~Master Wenren was looking at the sky. He had a pair of scissors in his hand, and he didn't seem to know it.",
+					"then": ["scene:second_lesson"]
+				},
 				{
 					"if": ["task:fivedoors=1", "!flag:met_m_wenren"],
 					"text": [
@@ -2501,6 +3482,41 @@
 			"clip": "dagger_idle",
 			"moves": [
 				{
+					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
+					"area": "roofs",
+					"at": [-2.4, -1],
+					"turn": 20,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:one_table"],
+					"area": "library",
+					"at": [-2.4, -1],
+					"turn": 20,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:inn=0"],
+					"area": "library",
+					"at": [69.4, 60.4],
+					"turn": -90,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:inn=3"],
+					"area": "terraces",
+					"at": [9.6, 33],
+					"turn": 200,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:inn=4"],
+					"area": "terraces",
+					"at": [9.6, 33],
+					"turn": 200,
+					"stays": true
+				},
+				{
 					"if": ["flag:in_house", "member:wudeng", "task:fivedoors=0"],
 					"area": "library",
 					"at": [0, 30],
@@ -2557,6 +3573,61 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [9.4, -2.4], "turn": -90 }
 			],
 			"talk": [
+				{
+					"if": ["task:inn=0"],
+					"text": "~She was sitting on the signpost. She wasn't leaning on it. She was sitting on it. “Pick up your feet,” she said, “and don't talk to me on the hills. I'll be counting.”",
+					"then": ["heard:m_jiu"]
+				},
+				{ "if": ["task:inn=3"], "text": "Go and ask him. He's the one with the slate." },
+				{
+					"if": ["task:inn=4"],
+					"text": [
+						"~She was going from table to table and pulling her chopsticks out of people's hats. “Two misses,” she said. “I'm getting old.”",
+						"~She wiped them, and put them back in the jar. “He got paid for six nights and he didn't do a thing. I had a job like that once. I had some boats. Somebody wanted them to come late. That's all, only late, only the one night. It was the best money I ever made.”"
+					],
+					"answers": [
+						{
+							"text": "Who was waiting for the boats?",
+							"then": ["flag:jiu_spoke", "lean:ask"],
+							"reply": "~“I didn't count them,” said Aunt Jiu. It was the first time you'd ever heard her say that about anything."
+						},
+						{
+							"text": "You don't have to tell me.",
+							"then": ["flag:jiu_spoke"],
+							"reply": "~“I know I don't,” she said. “That's the thing. I've told that one before, and I always told it as a joke.”"
+						}
+					]
+				},
+				{
+					"if": ["flag:in_house", "flag:jiu_spoke", "!flag:jiu_steps"],
+					"text": [
+						"~“You know what I count in this house?” said Aunt Jiu. “Feet. After midnight there's four people who go to the great hall on tiptoe. Every night since we came.”",
+						"~You asked her what they did there, and she said that you'd have to ask them. You were halfway down the path before it came to you. She'd have had to be there to know. There were five. She'd forgotten to count herself."
+					],
+					"then": ["flag:jiu_steps"]
+				},
+				{
+					"if": ["member:wudeng", "task:second_lesson=4"],
+					"text": "~“All right,” said your master. “Let me see it.”",
+					"then": ["scene:second_after"]
+				},
+				{
+					"if": ["member:wudeng", "task:second_lesson=1"],
+					"text": "There and back. I'm counting."
+				},
+				{
+					"if": ["member:wudeng", "task:second_lesson=2"],
+					"text": "There and back. I'm counting."
+				},
+				{
+					"if": ["member:wudeng", "task:second_lesson=3"],
+					"text": "There and back. I'm counting."
+				},
+				{
+					"if": ["member:wudeng", "task:second_lesson=0"],
+					"text": "“You're late,” said Aunt Jiu. You hadn't had an appointment.",
+					"then": ["scene:second_lesson"]
+				},
 				{
 					"if": ["task:fivedoors=1", "!flag:met_m_jiu"],
 					"text": "Five courtyards, two gates, and a hole in the north wall behind the bamboo. The hole's mine now. If you're ever in trouble in here, and I don't care whose pupil you are, you go to the hole in the wall and you say my name.",
@@ -2699,6 +3770,51 @@
 			"clip": "spear_idle",
 			"moves": [
 				{
+					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
+					"area": "roofs",
+					"at": [2.4, -1.1],
+					"turn": -20,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:one_table"],
+					"area": "library",
+					"at": [2.4, -1.1],
+					"turn": -20,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:brickyard=0"],
+					"area": "library",
+					"at": [70.4, 63.4],
+					"turn": -110,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:brickyard=5"],
+					"area": "brickyard",
+					"at": [-34, -11.4],
+					"turn": -40,
+					"stays": true,
+					"clip": "broken"
+				},
+				{
+					"if": ["flag:in_house", "task:brickyard=6"],
+					"area": "library",
+					"at": [66.4, 60.6],
+					"turn": -90,
+					"stays": true,
+					"away": true
+				},
+				{
+					"if": ["flag:in_house", "flag:huo_home"],
+					"area": "library",
+					"at": [15.8, 21.2],
+					"turn": 20,
+					"stays": true,
+					"clip": "broken"
+				},
+				{
 					"if": ["flag:in_house", "member:beishuo", "task:fivedoors=0"],
 					"area": "library",
 					"at": [0, 30],
@@ -2762,6 +3878,65 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [7.6, 4.6], "turn": -140 }
 			],
 			"talk": [
+				{
+					"if": ["task:brickyard=0", "task:inn"],
+					"text": "Brickyard! Sixty men! Now listen. If you've still got business at that inn, get it done first. After this one I don't think anybody's going to feel like a walk.",
+					"answers": [
+						{ "text": "Let's go now.", "then": ["flag:huo_joined", "heard:m_huo"] },
+						{ "text": "I'll see to the inn first." }
+					]
+				},
+				{
+					"if": ["task:brickyard=0", "task:hamlet"],
+					"text": "Brickyard! Sixty men! Now listen. If you've still got business in that hamlet, get it done first. After this one I don't think anybody's going to feel like a walk.",
+					"answers": [
+						{ "text": "Let's go now.", "then": ["flag:huo_joined", "heard:m_huo"] },
+						{ "text": "I'll see to the hamlet first." }
+					]
+				},
+				{
+					"if": ["task:brickyard=0"],
+					"text": "Brickyard! Sixty men! Finally something I know how to do! Shu's staying here. He cried. Don't tell him I told you. FORWARD!",
+					"then": ["flag:huo_joined", "heard:m_huo"]
+				},
+				{
+					"if": ["task:brickyard=5"],
+					"text": "~“Give me a minute,” said Captain Huo. He was looking at his hands as if they belonged to one of his men."
+				},
+				{
+					"if": ["flag:in_house", "flag:huo_home", "!flag:huo_cold"],
+					"text": [
+						"~Shu had put a blanket around him. He'd put three. Captain Huo held a cup in both hands, and most of the tea was in the saucer.",
+						"~“You know what it's like?” he said. He said it so quietly that you had to sit down next to him. “It's like getting an order. A good one. Clear. You don't have to work out if it's right. You just pass it on.” He tried to drink. “I passed one on like that once,” said Captain Huo. “It was a day old.”"
+					],
+					"then": ["flag:huo_cold", "xp:20"]
+				},
+				{
+					"if": ["flag:in_house", "flag:huo_home"],
+					"text": "~“Dismissed,” said Captain Huo, not very loud."
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=4"],
+					"text": "~“All right,” said your master. “Let me see it.”",
+					"then": ["scene:second_after"]
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=1"],
+					"text": "Keep it up! Shu, get off the ground!"
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=2"],
+					"text": "Keep it up! Shu, get off the ground!"
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=3"],
+					"text": "Keep it up! Shu, get off the ground!"
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=0"],
+					"text": "Two days off, and what do you do with it? You walk around! Fetch your spear!",
+					"then": ["scene:second_lesson"]
+				},
 				{
 					"if": ["task:fivedoors=1", "!flag:met_m_huo"],
 					"text": "Forty-three people! Eight days of rice! I asked him what he's got laid in for a siege, and do you know what he said? Ink!",
@@ -2903,6 +4078,20 @@
 			"clip": "sabre_idle",
 			"moves": [
 				{
+					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
+					"area": "roofs",
+					"at": [3.4, 0.9],
+					"turn": -90,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:one_table"],
+					"area": "library",
+					"at": [3.4, 0.9],
+					"turn": -90,
+					"stays": true
+				},
+				{
 					"if": ["flag:in_house", "member:hanting", "task:fivedoors=0"],
 					"area": "library",
 					"at": [0, 30],
@@ -2989,6 +4178,19 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [-6.4, 6.2], "turn": 150 }
 			],
 			"talk": [
+				{
+					"if": ["member:hanting", "task:second_lesson=4"],
+					"text": "~“All right,” said your master. “Let me see it.”",
+					"then": ["scene:second_after"]
+				},
+				{ "if": ["member:hanting", "task:second_lesson=1"], "text": "Not yet." },
+				{ "if": ["member:hanting", "task:second_lesson=2"], "text": "Not yet." },
+				{ "if": ["member:hanting", "task:second_lesson=3"], "text": "Not yet." },
+				{
+					"if": ["member:hanting", "task:second_lesson=0"],
+					"text": "~She had bandages on eight of her ten fingers. “Good. You're here,” she said. “Don't look at my hands. Look at yours.”",
+					"then": ["scene:second_lesson"]
+				},
 				{
 					"if": ["task:fivedoors=1", "!flag:met_m_shen"],
 					"text": [
@@ -3165,6 +4367,41 @@
 			"carries": "bowl",
 			"moves": [
 				{
+					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
+					"area": "roofs",
+					"at": [-3.4, 0.9],
+					"turn": 90,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:one_table"],
+					"area": "library",
+					"at": [-3.4, 0.9],
+					"turn": 90,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:hamlet=0"],
+					"area": "library",
+					"at": [67.2, 63.2],
+					"turn": -90,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:hamlet=3"],
+					"area": "hamlet",
+					"at": [5.4, 1.6],
+					"turn": 200,
+					"stays": true
+				},
+				{
+					"if": ["flag:in_house", "task:hamlet=4"],
+					"area": "hamlet",
+					"at": [5.4, 1.6],
+					"turn": 200,
+					"stays": true
+				},
+				{
 					"if": ["flag:in_house", "member:zhenyue", "task:fivedoors=0"],
 					"area": "library",
 					"at": [0, 30],
@@ -3234,6 +4471,56 @@
 			],
 			"talk": [
 				{
+					"if": ["task:hamlet=0"],
+					"text": "~He had a sack over his shoulder that was bigger than you were. “Bread,” said Elder Shi. “Soup. Bandages. And a ball, in case there's kids.”",
+					"then": ["flag:shi_joined", "heard:m_shi"]
+				},
+				{
+					"if": ["task:hamlet=3"],
+					"text": "Go and talk to somebody who's awake! I've got to find a dog."
+				},
+				{
+					"if": ["task:hamlet=4"],
+					"text": [
+						"~He'd gotten the ball out. The kids were kicking it against the wall where the wolves had come in. “That's how they always come,” said Elder Shi. “Not by themselves. There was a boy with a goat, he came running in, and nobody shut the gate behind him.”",
+						"~“I'd have left it open, too,” he said. “You see somebody running, you open up. I did that once. It was a bigger gate.”"
+					],
+					"answers": [
+						{
+							"text": "Did they get in?",
+							"then": ["flag:shi_spoke", "lean:ask"],
+							"reply": "~“Every one of 'em,” said Elder Shi. “All the ones who were running.” He watched the ball for a while. “I didn't look to see what they were running from,” he said."
+						},
+						{
+							"text": "You did right.",
+							"then": ["flag:shi_spoke", "lean:decide"],
+							"reply": "~“That's what everybody told me,” said Elder Shi. “All four of 'em. The very same words.” He got up, and his knees cracked. “Come on. Those kids can't kick.”"
+						}
+					]
+				},
+				{
+					"if": ["member:zhenyue", "task:second_lesson=4"],
+					"text": "~“All right,” said your master. “Let me see it.”",
+					"then": ["scene:second_after"]
+				},
+				{
+					"if": ["member:zhenyue", "task:second_lesson=1"],
+					"text": "Take it outside! Outside! That's the good crock!"
+				},
+				{
+					"if": ["member:zhenyue", "task:second_lesson=2"],
+					"text": "Take it outside! Outside! That's the good crock!"
+				},
+				{
+					"if": ["member:zhenyue", "task:second_lesson=3"],
+					"text": "Take it outside! Outside! That's the good crock!"
+				},
+				{
+					"if": ["member:zhenyue", "task:second_lesson=0"],
+					"text": "Put down that spoon! No, don't put it down. Lick it, and then put it down.",
+					"then": ["scene:second_lesson"]
+				},
+				{
 					"if": ["task:fivedoors=1", "!flag:met_m_shi"],
 					"text": "~“I've seen the kitchen,” he said, and laid a hand on your shoulder, and shook his head, like a doctor coming out of a sickroom.",
 					"then": ["flag:met_m_shi"]
@@ -3282,6 +4569,41 @@
 				{
 					"if": ["flag:in_house"],
 					"text": "Their cook quit in the fall. Since then the pupils have been taking turns. Alphabetically. We're at a boy who thinks that salt is a rumor."
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
+				},
+				{
+					"if": ["task:waiting=2", "!has:lunch"],
+					"text": "~You told him about the man on the ship. He didn't ask a single question. He got down a box, and filled it, and pressed down on the rice with the back of the spoon, and filled it again. “Twenty years of his own cooking,” said Elder Shi. “Buddha have mercy. Take it to him hot.”",
+					"then": ["item:lunch"]
 				},
 				{
 					"if": ["task:waiting=2", "!has:lunch"],
@@ -3791,6 +5113,28 @@
 			"size": 0.93,
 			"talk": [
 				{
+					"if": ["flag:gray_book", "done:watch", "!flag:yan_tenth"],
+					"text": [
+						"~You gave her the book. She read the title, and then she read it again. “There are nine,” said Yan. “I dusted them. There are nine.” She opened it, and ran her finger down the place where the page was gone. She could tell how sharp the knife had been.",
+						"~“He's neat,” she said. “I'd hate him less if he weren't so neat.”"
+					],
+					"then": ["flag:yan_tenth", "xp:30", "page:own:1"]
+				},
+				{
+					"if": ["done:watch"],
+					"text": "~“It's a ring,” she'd written on the back of the map, and under that, smaller: “Who drew it first?”"
+				},
+				{
+					"if": ["task:hamlet=5"],
+					"text": "~“The inn,” you told her. “On top of a hill,” said Yan. She put down the brush. “They were bitten,” she said, “and they sat there? And smiled?” You said yes. She made the dot very small, and didn't look at it.",
+					"then": ["flag:yan_hamlet"]
+				},
+				{
+					"if": ["task:inn=5"],
+					"text": "~“The brickyard,” you told her. Yan had stopped crossing out the dots. She'd started drawing lines between them instead. “Look at it,” she said. “They're not all pointing at different places. They're pointing at each other.”",
+					"then": ["flag:yan_inn"]
+				},
+				{
 					"if": ["task:fivedoors=2", "!flag:yan_dots"],
 					"text": [
 						"~There were more books in there than you'd have thought there were things to say. It smelled of dust and camphor. You'd gone about halfway when a voice over your head said: “You're the one who was at Willow Bend.”",
@@ -3857,6 +5201,15 @@
 				},
 				{
 					"text": "The ladder's for the other people. I just come up here because nobody ever looks for a person on top of a thing."
+				}
+			],
+			"moves": [
+				{
+					"if": ["task:one_table"],
+					"area": "library",
+					"at": [-4.4, 7.4],
+					"turn": 150,
+					"stays": true
 				}
 			]
 		},
@@ -4055,6 +5408,135 @@
 				},
 				{
 					"text": "If you see the captain, tell him she's dry and her ropes are good. Only one side's painted. I can't get at the other. She's lying on it."
+				}
+			]
+		},
+		"inn_host": {
+			"name": "客店掌柜",
+			"english": "Innkeeper of the Three Stars",
+			"body": "Hero",
+			"area": "terraces",
+			"at": [6.6, 19.6],
+			"turn": 0,
+			"here": ["flag:inn_quiet"],
+			"look": 34,
+			"clip": "idle",
+			"carries": "book",
+			"talk": [
+				{
+					"if": ["task:inn=3"],
+					"text": [
+						"~“The flood?” said the innkeeper. “Certainly. Twenty years ago. Terrible thing. Not here! We're on a hill.” He pointed at the hill, in case you'd missed it.",
+						"~“It was over at the brickyard. Everybody knows that. Sixty men they've got down there, you go and ask any one of them.”",
+						"You want to hear something funny? The night before all this, I had two gentlemen in the room upstairs. Gray coats. Lovely manners. In the morning they'd made the bed. Thirty years I've been in this business. Nobody makes the bed."
+					]
+				},
+				{ "text": "Rooms are ten coppers. Twelve with a roof." }
+			],
+			"shop": { "supplies": ["stew", "tea", "salve"], "buys": true }
+		},
+		"villager": {
+			"name": "村里人",
+			"english": "Villager",
+			"body": "Hero",
+			"area": "hamlet",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"hamlet_widow": {
+			"name": "魏大娘",
+			"english": "Widow Wei",
+			"body": "Hero",
+			"area": "hamlet",
+			"at": [-3.2, 4.6],
+			"turn": 160,
+			"here": ["flag:hamlet_safe"],
+			"look": 43,
+			"clip": "idle",
+			"carries": "bowl",
+			"talk": [
+				{
+					"if": ["task:hamlet=3", "flag:hamlet_all"],
+					"text": [
+						"~She went down the street from one end to the other and touched every one of them on the head, like somebody counting melons. She came out right. She did it again anyhow.",
+						"~“The flood?” she said. “That was over at the inn, on the hill. All those poor travelers.” She heard herself say it. “On the hill,” said Widow Wei again, more slowly."
+					]
+				},
+				{
+					"if": ["task:hamlet=3"],
+					"text": [
+						"~She was tearing a bedsheet into strips. “He'll keep the arm,” she said. “He keeps asking me how he got it, and I keep telling him a wolf, and he laughs.”",
+						"~“The flood?” she said. “That was over at the inn, on the hill. All those poor travelers.” She heard herself say it. “On the hill,” said Widow Wei again, more slowly."
+					]
+				},
+				{
+					"text": "It's a dry place, this. We carry water up from the inn's well in August. If there's ever a flood here, I'd like to be told."
+				}
+			]
+		},
+		"hamlet_girl": {
+			"name": "丫丫",
+			"english": "Yaya",
+			"body": "Hero",
+			"area": "hamlet",
+			"at": [2.4, 2.6],
+			"turn": -160,
+			"here": ["flag:hamlet_safe"],
+			"look": 45,
+			"size": 0.66,
+			"clip": "idle",
+			"talk": [
+				{
+					"if": ["!flag:yaya_dog"],
+					"text": [
+						"Is he coming back? The fat one? He said he'd find out whose dog it was.",
+						"~You said he'd be back. She thought about it. “It was nice,” she told you, “when everybody said it with me. Usually nobody lets me finish.”"
+					],
+					"then": ["flag:yaya_dog", "xp:10"]
+				},
+				{ "text": "I'm going to get one. I'm going to call it Flood." }
+			]
+		},
+		"foreman": {
+			"name": "窑头",
+			"english": "The Kiln Master",
+			"body": "Hammerer",
+			"area": "brickyard",
+			"at": [-41, -20.4],
+			"turn": 0,
+			"here": ["flag:kiln_quiet"],
+			"size": 1.3,
+			"talk": [
+				{
+					"if": ["task:brickyard=5"],
+					"text": [
+						"~“The flood?” said the Kiln Master. He wiped his face with a hand like a shovel. “Not here. We'd have lost the kilns. You get water in a hot kiln, it goes up like thunder. No. It was over at that little place, on the Old Road. Eleven houses.”",
+						"~“Willow Bend,” you said. “That's it,” said the Kiln Master. “Poor devils.”"
+					]
+				},
+				{
+					"text": "Come back when I've got a load in. A kiln that size, she's never the same twice. And there's always somebody in there who's still hearing that drum."
+				}
+			]
+		},
+		"brickmaker": {
+			"name": "半醒的窑工",
+			"english": "The Half-Awake Man",
+			"body": "Hero",
+			"area": "brickyard",
+			"at": [-51, -9.6],
+			"turn": 60,
+			"here": ["flag:kiln_quiet"],
+			"look": 55,
+			"clip": "broken",
+			"size": 1.12,
+			"talk": [
+				{
+					"text": [
+						"That year it was. That year it was. That year it was.",
+						"~You said his mates' names to him, the way they told you to. He held on to your sleeve. He was very strong. His mouth went on without him."
+					]
 				}
 			]
 		}
@@ -4501,6 +5983,261 @@
 				}
 			],
 			"gives": ["eat:supper", "xp:120", "silver:40", "stuff:stew:1"]
+		},
+		"second_lesson": {
+			"name": "第二课",
+			"english": "The Second Lesson",
+			"about": "The rain has taken out the roads to the east and the south. It will take two days to mend them. Your master means to use them.",
+			"area": "library",
+			"steps": [
+				{ "text": "Go and see your own master", "goal": "flag:second_begun", "who": "own" },
+				{
+					"text": "{swap}: take up the new style. If it isn't in either hand, put it there on the page of arts",
+					"goal": "do:swap"
+				},
+				{
+					"text": "{light} again and again: go through the new style to the end of the chain",
+					"goal": "do:chain"
+				},
+				{ "text": "{strong}: the strong blow of the new style", "goal": "do:strong" },
+				{
+					"text": "Show your master what you can do",
+					"goal": "flag:second_done",
+					"who": "own"
+				}
+			],
+			"gives": ["xp:80", "start:bout"],
+			"story": true,
+			"lesson": true
+		},
+		"bout": {
+			"name": "院中比试",
+			"english": "A Bout in the Court",
+			"about": "A pupil of another sect has heard that you had a second lesson, and would like to see it.",
+			"area": "library",
+			"steps": [
+				{
+					"text": "Go to the front court and fight the pupil who is waiting there",
+					"goal": "flag:bout_won",
+					"at": [0, 24]
+				},
+				{
+					"text": "They're calling for you at the great hall",
+					"goal": "flag:two_roads",
+					"at": [0, 8]
+				}
+			],
+			"gives": ["xp:80", "silver:30", "start:inn", "start:hamlet"],
+			"story": true
+		},
+		"inn": {
+			"name": "三星客店",
+			"english": "The Three Star Inn",
+			"about": "Twelve guests, and they've been holding up their soup for six days. Aunt Jiu goes with you.",
+			"area": "terraces",
+			"steps": [
+				{
+					"text": "Meet Aunt Jiu at the signpost on the east shore",
+					"goal": "talk:m_jiu",
+					"area": "library",
+					"at": [69.4, 61.4]
+				},
+				{
+					"text": "Walk over the tea hills to the inn with Aunt Jiu",
+					"goal": "flag:inn_seen",
+					"at": [6, 39]
+				},
+				{
+					"text": "Strike down whoever begins the sentence. When it jumps, look for the chopstick",
+					"goal": "flag:inn_quiet",
+					"at": [6, 26]
+				},
+				{ "text": "Ask the innkeeper about the flood", "goal": "talk:inn_host" },
+				{
+					"text": "Go back to Aunt Jiu",
+					"goal": "flag:jiu_spoke",
+					"who": "m_jiu",
+					"at": [9.6, 34]
+				},
+				{
+					"text": "Tell Yan where the inn says the flood was",
+					"goal": "flag:yan_inn",
+					"who": "yan",
+					"area": "library",
+					"at": [-7.3, -13]
+				}
+			],
+			"gives": ["xp:220", "silver:80", "page:own:2", "choose:gear", "start:brickyard"],
+			"story": true,
+			"endings": [
+				{
+					"if": ["flag:masters_in", "!flag:inn_quiet"],
+					"text": "While you were at the brickyard, the pupils went, twenty of them, with wool in their ears. It took them all day. Nobody's got a story to tell about it.",
+					"gives": ["xp:40"]
+				}
+			]
+		},
+		"hamlet": {
+			"name": "东村",
+			"english": "The Eastern Hamlet",
+			"about": "Nobody fights there, they only sit. That's what worries Elder Shi. He goes with you.",
+			"area": "hamlet",
+			"steps": [
+				{
+					"text": "Meet Elder Shi at the signpost on the east shore",
+					"goal": "talk:m_shi",
+					"area": "library",
+					"at": [67.4, 62.4]
+				},
+				{
+					"text": "Walk through the tea hills to the hamlet with Elder Shi",
+					"goal": "flag:hamlet_seen",
+					"at": [-22, 1]
+				},
+				{
+					"text": "Keep the wolves away from the people. Elder Shi holds the east end, and the west is yours",
+					"goal": "flag:hamlet_safe",
+					"at": [-14, 0]
+				},
+				{
+					"text": "Ask Widow Wei about the flood",
+					"goal": "talk:hamlet_widow",
+					"at": [-3.2, 3]
+				},
+				{
+					"text": "Go back to Elder Shi",
+					"goal": "flag:shi_spoke",
+					"who": "m_shi",
+					"at": [5.4, 0]
+				},
+				{
+					"text": "Tell Yan where the hamlet says the flood was",
+					"goal": "flag:yan_hamlet",
+					"who": "yan",
+					"area": "library",
+					"at": [-7.3, -13]
+				}
+			],
+			"gives": ["xp:180", "silver:60", "start:brickyard"],
+			"story": true,
+			"endings": [
+				{
+					"if": ["flag:masters_in", "!flag:hamlet_safe"],
+					"text": "While you were at the brickyard, the pupils went, twenty of them, with wool in their ears. It took them all day. Nobody's got a story to tell about it.",
+					"gives": ["xp:40"]
+				},
+				{
+					"if": ["flag:hamlet_all"],
+					"text": "Nobody in the whole street had been bitten. They'll never know it.",
+					"gives": [
+						"xp:260",
+						"silver:120",
+						"page:own:2",
+						"choose:gear",
+						"stuff:hide:4",
+						"start:brickyard"
+					]
+				},
+				{
+					"if": ["flag:hamlet_most"],
+					"text": "A few of them will have scars, and will wonder where they came from.",
+					"gives": ["xp:220", "silver:80", "page:own:1", "choose:gear", "start:brickyard"]
+				}
+			]
+		},
+		"brickyard": {
+			"name": "砖窑",
+			"english": "The Brickyard",
+			"about": "Sixty men, and a drum that tells them when. Captain Huo goes with you.",
+			"area": "brickyard",
+			"steps": [
+				{
+					"text": "Meet Captain Huo at the signpost on the east shore",
+					"goal": "flag:huo_joined",
+					"who": "m_huo",
+					"area": "library",
+					"at": [69.8, 62]
+				},
+				{
+					"text": "Go north through the tea hills and the Clay Pits to the brickyard",
+					"goal": "flag:yard_seen",
+					"at": [-57, 17]
+				},
+				{
+					"text": "Break the drum in each of the five yards. Dash on the beat, and strike when they've swung",
+					"goal": "flags:drum_broken_:5"
+				},
+				{
+					"text": "Go to the great kiln in the last yard",
+					"goal": "flag:kiln_seen",
+					"at": [-33, -17]
+				},
+				{
+					"text": "Bring down the Kiln Master",
+					"goal": "flag:kiln_quiet",
+					"at": [-41, -15]
+				},
+				{
+					"text": "Ask the Kiln Master about the flood",
+					"goal": "talk:foreman",
+					"at": [-41, -18.6]
+				},
+				{
+					"text": "Bring Captain Huo home",
+					"goal": "flag:huo_home",
+					"area": "library",
+					"at": [68, 61]
+				}
+			],
+			"gives": [
+				"xp:320",
+				"silver:120",
+				"page:own:3",
+				"choose:gear",
+				"end:inn",
+				"end:hamlet",
+				"start:one_table"
+			],
+			"story": true
+		},
+		"one_table": {
+			"name": "一桌饭",
+			"english": "Supper",
+			"about": "Elder Shi has set all the tables end to end. Everybody's coming.",
+			"area": "library",
+			"steps": [
+				{
+					"text": "They're calling everybody to supper in the great hall",
+					"goal": "flag:supper_two",
+					"at": [0, 8]
+				}
+			],
+			"gives": ["xp:60", "start:watch"],
+			"story": true
+		},
+		"watch": {
+			"name": "守夜",
+			"english": "First Watch",
+			"about": "The first watch of the night is yours.",
+			"area": "roofs",
+			"steps": [
+				{
+					"text": "Climb the ladder behind the gatehouse, and walk the roofs",
+					"goal": "flag:gray_seen",
+					"at": [-18.4, 25.4]
+				},
+				{ "text": "Chase the man in gray across the roofs. Leap", "goal": "flag:gray_gone" },
+				{ "text": "Listen", "goal": "flag:roof_heard" }
+			],
+			"gives": ["xp:320", "silver:100", "page:own:2", "choose:gear"],
+			"story": true,
+			"endings": [
+				{
+					"if": ["flag:gray_book"],
+					"text": "He'd dropped his book. It was a history of the salt tax, the tenth one. The library has nine. One page has been cut out of it, with a ruler.",
+					"gives": ["xp:400", "silver:140", "page:own:3", "choose:gear", "stuff:jade:2"]
+				}
+			]
 		}
 	},
 	"things": {
@@ -5648,7 +7385,17 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "That left the inn, the brickyard, and the hamlet in the east. But the rain had taken out both of the roads. For now, nobody could get through. The library is yours to walk around in until then, and the Shallows are wide."
+					"text": "That left the inn, the hamlet in the east, and the brickyard. But the rain had taken out both of the roads, and it would take two days to put them back."
+				},
+				{
+					"who": "",
+					"text": "“Two days,” your master said, and looked at you, and began to roll up his sleeves.",
+					"if": ["!member:wudeng", "!member:hanting"]
+				},
+				{
+					"who": "",
+					"text": "“Two days,” your master said, and looked at you, and began to roll up her sleeves.",
+					"if": ["!member:qingyan", "!member:beishuo", "!member:zhenyue"]
 				}
 			]
 		},
@@ -5733,6 +7480,530 @@
 					"at": [12.6, -2]
 				}
 			]
+		},
+		"second_lesson": {
+			"lines": [
+				{
+					"who": "",
+					"text": "“Listening to Rain is for one person,” he said. “One drop, one cut. It's a very polite style. The trouble is that nobody's coming at us one at a time any more.” He held up a sheet of paper and shut the scissors on it, and opened them, and shut them, and turned the paper while he did it. He never cut in a straight line, and he never stopped.",
+					"if": ["member:qingyan"]
+				},
+				{
+					"who": "",
+					"text": "What he had, when he was done, was one long curl of paper, and the whole sheet was hanging from it. “Cloud Shears,” said Master Wenren. “You don't cut the cloud. You go around it, and it comes along with you. Try it with six people. You'll find that they come along, too.”",
+					"if": ["member:qingyan"]
+				},
+				{
+					"who": "",
+					"text": "“Hidden Edge gets you in,” she said. “Now I'm going to show you how to get out.” She walked past you to the wall. You turned your head to follow her, and there she was at the wall, and there she was, too, back where she'd been standing, with her arms folded.",
+					"if": ["member:wudeng"]
+				},
+				{
+					"who": "",
+					"text": "The one with the folded arms was a bit thin around the edges. “Left-Behind Shadow,” said the one at the wall. “When you dash, leave it there. Let them hit it. And when they're all standing around it, wondering, you go home.” She was back. There were four leaves on the floor between the two places, and all four of them were in halves.",
+					"if": ["member:wudeng"]
+				},
+				{
+					"who": "",
+					"text": "“Line Breaker goes forward!” he yelled. “You're good at forward! Everybody's good at forward! Now. There's a gate behind you, and there's forty people behind the gate, and you're the bar on it! Which way do you go?” “Nowhere?” you said.",
+					"if": ["member:beishuo"]
+				},
+				{
+					"who": "",
+					"text": "“NOWHERE!” He was delighted. He planted the spear crossways, and Shu ran at him, because Shu had been told to, and Shu stopped. It looked as if he'd run into the side of a house. “Barred Gate!” said Captain Huo. “They want to get past you! So let 'em come, let 'em run! They do all the work!” “I'm fine,” said Shu, from the ground.",
+					"if": ["member:beishuo"]
+				},
+				{
+					"who": "",
+					"text": "“River Cleaver is one cut,” she said. “You wait, and then it's over. I've heard that people admire it.” She drew her sabre and touched the pond with it, lightly, five or six times, as though she were testing soup. Each time there was a little more ice on the blade, until it looked like a branch in January.",
+					"if": ["member:hanting"]
+				},
+				{
+					"who": "",
+					"text": "“This one is Thin Ice. It has many cuts, and none of them matters.” Then she struck, once, hard, at nothing. All the ice came off the blade together. On the other side of the bridge a row of reeds lay down. “Except the last,” said Mistress Shen.",
+					"if": ["member:hanting"]
+				},
+				{
+					"who": "",
+					"text": "“Mountain Shaker's fine if you've got room,” he said. “But what do you do in a kitchen? With people in it? You can't go shaking a kitchen.” He looked around, and picked up the pupil who was peeling onions. He did it gently, with one arm. The pupil went on peeling. He was from Bedrock Gate, and he was used to it.",
+					"if": ["member:zhenyue"]
+				},
+				{
+					"who": "",
+					"text": "“Stone Bearer,” said Elder Shi. “You take one. The nearest one, don't be fussy. Now you've got something to stand behind. And when the rest of them come running…” He looked at the pupil, and he looked at the door, and he sighed, and set him down again. “Well. You throw him. But not in here.”",
+					"if": ["member:zhenyue"]
+				}
+			],
+			"then": ["learn:second", "flag:second_begun"]
+		},
+		"second_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You showed him. Around and around, and at the end you turned your wrist over, and stepped out backward, and the whole curl of it closed up behind you like a door.",
+					"if": ["member:qingyan"]
+				},
+				{
+					"who": "",
+					"text": "“That's very nice,” said Master Wenren, slowly. “That last part. Backing out.” You said that you'd only done what he'd shown you. “I didn't show you that,” he said. “I'd thought that I'd leave it for the summer.”",
+					"if": ["member:qingyan"]
+				},
+				{
+					"who": "",
+					"text": "You did it for her, there and back. On the way back you let the shadow go first, and came in half a step behind it, so that anybody who struck at the one would have his back to the other.",
+					"if": ["member:wudeng"]
+				},
+				{
+					"who": "",
+					"text": "Aunt Jiu didn't say anything for as long as it took to count to nine. You could see her do it. “There's four people alive who know that half step,” she said. “I taught two of them. I didn't teach you.” And then: “Yet. I didn't teach you yet. Go on, get some lunch.”",
+					"if": ["member:wudeng"]
+				},
+				{
+					"who": "",
+					"text": "Shu ran at you five times. The fifth time, you gave a little, a hand's breadth, and let him think he'd gotten through, and then you locked it. He sat down so hard that his hat came off.",
+					"if": ["member:beishuo"]
+				},
+				{
+					"who": "",
+					"text": "“Who showed you that?” said Captain Huo. He said it so quietly that Shu looked up. You said that he had. “No,” he said. “I'd have told you never to do it. That's for when the gate's already lost.” He picked up Shu's hat, and turned it around in his hands, and put it back on Shu, crooked. “It's good,” he said. “It's… Dismissed!”",
+					"if": ["member:beishuo"]
+				},
+				{
+					"who": "",
+					"text": "You did it for her: light, light, light, light, and then the one that matters. But you held it back for a breath, first. You'd seen that the ice wasn't clear yet. When it was, you let it go.",
+					"if": ["member:hanting"]
+				},
+				{
+					"who": "",
+					"text": "“I told you to wait,” said Mistress Shen. “I didn't tell you what for.” You said that it had looked cloudy. “Yes,” she said. “It does. It took me nine years to see that.” She pulled the end of a bandage tight with her teeth. “You may go,” she said, and when you looked back from the end of the bridge, she was still standing there, looking at the place where you'd stood.",
+					"if": ["member:hanting"]
+				},
+				{
+					"who": "",
+					"text": "You did it for him in the yard, with a sack of turnips. You picked it up, and turned, and let it go. Only, before you let it go, you put your other hand under it, so that it came down on the grass as softly as a baby.",
+					"if": ["member:zhenyue"]
+				},
+				{
+					"who": "",
+					"text": "“Ha!” said Elder Shi, and then he quit laughing. “Now, where did you get that? The hand under it?” You said you hadn't wanted to hurt the turnips. He looked at you for a good while. “I knew somebody who threw people like that,” he said. “A whole room of 'em. And not one so much as bit his tongue.” You asked him who. “Go wash up,” said Elder Shi.",
+					"if": ["member:zhenyue"]
+				},
+				{
+					"who": "",
+					"text": "That was twice now. Twice you'd been shown the first half of a thing, and your hands had known the rest.",
+					"answers": [
+						{
+							"text": "Tell your master so.",
+							"then": ["lean:ask"],
+							"reply": [
+								"“You've got good hands,” said your master. “Some people just do.” It was a kind thing to say. You were nearly at the corner before you noticed that it hadn't been an answer."
+							]
+						},
+						{
+							"text": "Keep it to yourself.",
+							"then": ["lean:decide"],
+							"reply": [
+								"You kept it to yourself. That made two people in the yard who were doing that."
+							]
+						}
+					]
+				}
+			],
+			"then": ["flag:second_done"]
+		},
+		"two_roads": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The steward had mud up to his knees, and he was the happiest man in the house. “Both roads open!” he said. “Two days, eleven carts of stone, and I've got a receipt for every one of them.”",
+					"at": [0, 3]
+				},
+				{
+					"who": "",
+					"text": "There was still the inn, over the tea hills, and the hamlet past it. And there was the brickyard. Nobody said anything about the brickyard."
+				},
+				{
+					"who": "m_jiu",
+					"text": "“I'll take the inn,” said Aunt Jiu. “I like a place with a lot of doors.”"
+				},
+				{
+					"who": "m_shi",
+					"text": "“Then I'll go and see to those poor folks in the east,” said Elder Shi. “Five days sitting down! Think of their knees!”"
+				},
+				{
+					"who": "m_shen",
+					"text": "And then they all looked at you. You'd known that they would. “One at a time,” said Mistress Shen. “Whichever you like. But one of us goes with you, every time. And if that one starts to sing, you know what to do.”"
+				}
+			],
+			"then": ["flag:two_roads", "flag:roads_mended"]
+		},
+		"inn_start": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The Three Star Inn had been called something else once. Then a piece of the roof fell in, and a guest who was lying in bed that night counted what he could see through the hole. The owner thought it sounded classy.",
+					"at": [6, 20],
+					"back": 8
+				},
+				{
+					"who": "",
+					"text": "There were twelve people at the tables in the yard. All of them were holding up their bowls. They were all holding them at the same height.",
+					"at": [6, 27]
+				},
+				{
+					"who": "",
+					"text": "“It was a flood,” said the twelve of them. You'd got it. The salt peddler, by the well. You took one step toward him, and they said it again, and this time it wasn't the salt peddler. It was a woman at the other end.",
+					"at": [10, 30]
+				},
+				{
+					"who": "",
+					"text": "“It jumps,” said Aunt Jiu. She'd stuffed her ears with candle wax, and she was talking a little too loud. “You knock one down, and it's in the next one. So don't listen. You'll always be late. I'm not listening. I'm watching their throats.”",
+					"at": [6, 35]
+				},
+				{
+					"who": "",
+					"text": "There was a jar of chopsticks on the nearest table. She took all of them. “You hit,” said Aunt Jiu. “I'll point.”",
+					"at": [3, 32]
+				}
+			],
+			"then": ["flag:inn_seen"]
+		},
+		"inn_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The sixth one sat down in the gravy. You waited for the next one to say it. A cricket did something in the wall. Nobody said it.",
+					"at": [6, 27]
+				},
+				{
+					"who": "",
+					"text": "Then twelve people noticed that they were holding soup, and that it had been cold for six days, and that they were hungry enough to drink it."
+				},
+				{
+					"who": "",
+					"text": "The owner was the first one on his feet. He looked around at his guests, and counted on his fingers, and went inside, and came out again with a slate. “Six nights,” he said. “With breakfast.”",
+					"at": [6, 20]
+				}
+			]
+		},
+		"hamlet_start": {
+			"lines": [
+				{
+					"who": "",
+					"text": "They were sitting on both sides of the street, on benches and doorsteps and one upside-down bucket, with their hands in their laps. It might have been a funeral, or a wedding. It might have been a very long story.",
+					"at": [0, 0],
+					"back": 8
+				},
+				{
+					"who": "",
+					"text": "Nobody got up. Nobody came at you. “It was a flood,” they said, very kindly, and that was all they meant to do about you. Elder Shi had already picked out the ones he could carry.",
+					"at": [-6, 0]
+				},
+				{
+					"who": "",
+					"text": "And then something came around the last house, with its nose down, in no hurry at all. A second one came behind it. They looked over the whole street, both sides, the way you'd look over a table that somebody had set for you.",
+					"at": [-28, 1],
+					"back": 4
+				},
+				{
+					"who": "",
+					"text": "An old man had a wolf breathing on his knee. He smiled at it. “It was a flood,” he said.",
+					"at": [-13, -4]
+				},
+				{
+					"who": "",
+					"text": "“You take this end!” said Elder Shi, and he was running. You hadn't known that he could.",
+					"at": [6, 0]
+				}
+			],
+			"then": ["flag:hamlet_seen"]
+		},
+		"hamlet_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The wolves were gone. The street sat there exactly as before, only a little out of breath. Some of them were bleeding. They hadn't noticed that, either.",
+					"at": [0, 0],
+					"back": 6
+				},
+				{
+					"who": "",
+					"text": "“It was a flood.” This time you had it. It was a high voice, a thin one, just ahead of the others. She was sitting on the edge of the well, and her feet didn't reach the ground. She was about six.",
+					"at": [3, 3]
+				},
+				{
+					"who": "",
+					"text": "You looked at what you had in your hand. “No,” said Elder Shi. “You put that away.”"
+				},
+				{
+					"who": "",
+					"text": "He sat down next to her. The well creaked. He folded his hands on his stomach, and he looked where she was looking, and for a while there were just the two of them, waiting for nothing. “Your dog's got fleas,” said Elder Shi."
+				},
+				{
+					"who": "",
+					"text": "“It was a flood,” said the little girl, and the street. “Big ones,” said Elder Shi. “I saw one that was wearing a hat.”"
+				},
+				{
+					"who": "",
+					"text": "The little girl opened her mouth. Nothing came out of it. She frowned. She turned around and looked at him. “I don't have a dog,” she said."
+				},
+				{
+					"who": "",
+					"text": "“I don't have a dog,” said the whole street. An old man of eighty said it, and a woman with a baby on her arm, and the fellow on the bucket. And then they all looked at each other, because it was true, except for the old man, who had two.",
+					"at": [-2, 0],
+					"back": 5
+				}
+			],
+			"then": ["flag:girl_woke"]
+		},
+		"yard_start": {
+			"lines": [
+				{
+					"who": "",
+					"text": "They weren't sitting. That was the first thing. In all the other places, they'd been sitting. Here there were sixty men with staves and shovels, standing in rows, and in every yard there was one man with a drum.",
+					"at": [-41, 15],
+					"back": 8
+				},
+				{
+					"who": "",
+					"text": "The drum went. Sixty staves came down on nothing. The dust jumped. “It was a flood,” said the brickyard, and the drum went."
+				},
+				{
+					"who": "",
+					"text": "“Would you look at that,” said Captain Huo. “Straight as a string. I drilled men for eleven years, and I never got a line like that.” It took you a second to understand what was wrong with it. He'd said it with love.",
+					"at": [-52, 17]
+				}
+			],
+			"then": ["flag:yard_seen"]
+		},
+		"kiln_start": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The last yard had one kiln in it, as big as a church, and one man in front of the kiln, and he wasn't a great deal smaller. He had the hammer they use for breaking the door in when the bricks are done. It takes two people to lift it. He had it on a chain.",
+					"at": [-41, -22],
+					"back": 6
+				},
+				{
+					"who": "",
+					"text": "“That's the Kiln Master,” said Captain Huo. “Nobody opens a kiln until he says so. Two hundred degrees too early, and you've got a yard full of gravel. He says when.” The drum went. The hammer came down. It was the drum that said when.",
+					"at": [-41, -15]
+				}
+			],
+			"then": ["flag:kiln_seen"]
+		},
+		"kiln_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Fifty-nine men sat down in the dust and asked each other what day it was. Somebody told them. They didn't believe it. A brick kiln has to be watched for three days and three nights, and they'd been baking the same load for eight.",
+					"at": [-41, -15],
+					"back": 8
+				},
+				{
+					"who": "",
+					"text": "The Kiln Master put his hand flat on the kiln door, and took it away, and looked at it. “Well, that's all glass now,” he said, and began to cry, without any noise, a man the size of a barn.",
+					"at": [-41, -20]
+				},
+				{
+					"who": "",
+					"text": "Fifty-nine. The sixtieth sat with his back against the wall. “That year it was,” he said. “That year it was. That year it was.” His eyes were wide open. He was looking at his own mouth, as well as anybody can.",
+					"at": [-50, -10]
+				},
+				{
+					"who": "",
+					"text": "You looked around for Captain Huo, to have him laugh at something. He was sitting on a stack of bricks. He was trying to do up the top button of his coat, and he couldn't, because of his hands.",
+					"at": [-34, -12]
+				}
+			]
+		},
+		"no_more": {
+			"lines": [
+				{
+					"who": "",
+					"text": "They were all standing at the shore. Somebody had seen you coming, and had seen who was holding up whom.",
+					"at": [68, 61],
+					"back": 5
+				},
+				{
+					"who": "",
+					"text": "Captain Huo stopped in front of them, and saluted, with the wrong hand. “Sixty,” he said. “Fifty-nine and a half.” And then he said: “I said it. Not all of it. I got as far as was.”"
+				},
+				{
+					"who": "",
+					"text": "Nobody made a joke. Aunt Jiu took his left arm, and Mistress Shen, of all people, took the right."
+				},
+				{
+					"who": "m_wenren",
+					"text": "“That's enough,” said Master Wenren. “That was an hour. He's the loudest man I know, and it took an hour. From now on none of us goes out through that gate. Not one step.”"
+				},
+				{
+					"who": "m_shi",
+					"text": "“And who goes for the rice?” said Elder Shi. Nobody answered him. You noticed that they weren't looking at you. They were all being very careful about it."
+				}
+			],
+			"then": ["flag:huo_home", "flag:masters_in"]
+		},
+		"one_table": {
+			"lines": [
+				{
+					"who": "",
+					"text": "On that night they all ate together. Elder Shi had taken over the kitchen, by force, some said, and he'd pushed all the tables in the great hall end to end. The pupils sat down wherever there was room, and you couldn't have told any longer who belonged to whom.",
+					"at": [0, 4],
+					"back": 5
+				},
+				{
+					"who": "",
+					"text": "It was boar, with cress. There were seconds, and there were thirds.",
+					"if": ["done:kitchen"]
+				},
+				{
+					"who": "",
+					"text": "It was soup. If you looked straight down into the bowl, you could see the pattern on the bottom, and if you looked for a while you could see a turnip.",
+					"if": ["!done:kitchen"]
+				},
+				{
+					"who": "",
+					"text": "Shu had a girl from Cold Isle on his left and one of Aunt Jiu's boys on his right, and he was trying to show both of them the thing with the staff. He'd already broken a dish. “What was that dog's name?” he yelled at you across the table. “Our dog! I had it this morning!”"
+				},
+				{
+					"who": "",
+					"text": "Yan squeezed in next to you. She had the map under her coat. She didn't say anything. She only opened it a little way, under the edge of the table, so that you could see."
+				},
+				{
+					"who": "",
+					"text": "Willow Bend said it was at the ferry house. The ferry house said the hamlet, and the hamlet said the inn, and the inn said the brickyard. And the brickyard said Willow Bend. She'd drawn all the lines in blue. It was a ring. There wasn't any flood in it. There was just a ring."
+				},
+				{
+					"who": "yan",
+					"text": "“Everybody knows about it,” said Yan, very low, “and nobody was there.”",
+					"answers": [
+						{
+							"text": "So who told them?",
+							"then": ["lean:ask"],
+							"reply": [
+								"She looked at you, and then she looked up at the front of the hall, and folded the map very small."
+							]
+						},
+						{
+							"text": "Put it away. Your master's looking.",
+							"then": ["lean:decide"],
+							"reply": [
+								"She put it away. He was looking. He smiled at the two of you, and lifted his cup."
+							]
+						}
+					]
+				},
+				{
+					"who": "",
+					"text": "The masters had a table to themselves. Elder Shi laid it himself, and you were carrying the rice, so you were standing right there. He set down a bowl and a pair of chopsticks, and moved over, and set down another. Four. Five. Six.",
+					"at": [0, 1]
+				},
+				{
+					"who": "",
+					"text": "He stopped. He looked at the sixth bowl. Then he picked it up, quickly, and wiped it, although it was clean, and put it back on the stack. “Habit,” he said to you."
+				},
+				{
+					"who": "",
+					"text": "It was so good to sit there that for a while the five of them forgot themselves. Aunt Jiu told the one about the mule and the paymaster, because the Captain wasn't up to it, and Master Wenren said that that wasn't how the mule had told it. And Elder Shi, red in the face, with his sleeves rolled up, sighed like a man who's finally got his boots off."
+				},
+				{
+					"who": "m_shi",
+					"text": "“You know,” he said, “the last time we all sat at one table…”"
+				},
+				{
+					"who": "",
+					"text": "Mistress Shen set down her cup. She didn't slam it. It was only a small click. But all along the front of the hall the talk went out, and none of the five looked at any of the others."
+				},
+				{
+					"who": "",
+					"text": "Elder Shi's mouth was still a little open. You could see him looking for some other way to finish that sentence, and you could see that there wasn't one. “…it was fish,” he said."
+				},
+				{
+					"who": "",
+					"text": "Nobody asked him when that was. The pupils down at the far end hadn't noticed a thing, and Shu broke another dish.",
+					"at": [0, 8]
+				}
+			],
+			"then": ["flag:supper_two", "eat:supper"]
+		},
+		"gray_man": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Up here the wind had dropped. The whole country lay out there in the moonlight, black hills and one gray road, and five little places along it where people were lying in their own beds because of you.",
+					"at": [-12.2, 30],
+					"back": 14
+				},
+				{
+					"who": "",
+					"text": "On the roof of the gatehouse somebody was standing. He wore gray, and he wasn't hiding. He had a book under his arm.",
+					"at": [-12.2, 28]
+				},
+				{
+					"who": "",
+					"text": "When he saw that you'd seen him, he bowed to you, not very low, the way you'd bow to somebody you'd be meeting again. And then he turned around and stepped off the edge, and came down on the next roof.",
+					"at": [-6, 30]
+				}
+			],
+			"then": ["flag:gray_seen"]
+		},
+		"roof_talk": {
+			"lines": [
+				{
+					"who": "",
+					"text": "He was gone. He'd been there against the moon, and then there was only the moon.",
+					"at": [-9, -5.6],
+					"back": 6
+				},
+				{
+					"who": "",
+					"text": "But there was a book lying on the tiles.",
+					"if": ["flag:gray_book"]
+				},
+				{
+					"who": "",
+					"text": "You lay flat on the roof of the great hall, listening for footsteps and trying to get your breath back. You didn't hear any footsteps. You heard voices, and they were coming from right underneath you."
+				},
+				{
+					"who": "",
+					"text": "There weren't supposed to be any people in there. It was past midnight. You found a gap between two tiles and put your eye to it. All five masters were sitting at the front table. They hadn't brought any pupils. Nobody had made tea.",
+					"at": [0, 2]
+				},
+				{
+					"who": "m_shen",
+					"text": "“‘It was a flood,’” said Mistress Shen. “Word for word.”"
+				},
+				{ "who": "m_wenren", "text": "“I know what it was,” said Master Wenren." },
+				{
+					"who": "m_huo",
+					"text": "“Sixty men in a brickyard,” said Captain Huo. He didn't have to try to whisper. It was all he had left. “And every one of 'em says it just exactly the way we—”"
+				},
+				{ "who": "m_jiu", "text": "“Captain,” said Aunt Jiu." },
+				{
+					"who": "",
+					"text": "Nobody spoke for a while. Elder Shi had both his big hands flat on the table, and he was looking at the place where the sixth bowl had been. “The kids are going to ask,” he said."
+				},
+				{
+					"who": "",
+					"text": "“The kids,” said Master Wenren, “are going to be told that we're looking for a cure. It's true. It just isn't the whole of it.” You'd never heard him sound like that. He sounded like someone reading aloud from a page he hated. “Not one word to any of them. Are we agreed?”"
+				},
+				{ "who": "", "text": "“Agreed.” “Agreed.”" },
+				{
+					"who": "",
+					"text": "You lay there with your cheek on the cold tiles. A voice had come and talked through all those people, and nobody knew where it came from. That was what you'd been told. That was what everybody had been told.",
+					"at": [-6, -5.6]
+				},
+				{
+					"who": "",
+					"text": "But your master had known that sentence before you ever got to Willow Bend."
+				},
+				{
+					"who": "",
+					"text": "They laid six bowls, and one was put away. Who in that hall will ask about the day? · End of Chapter 1"
+				}
+			],
+			"then": ["flag:roof_heard", "go:library"]
 		}
 	},
 	"chapters": [
@@ -5762,7 +8033,14 @@
 				"fivedoors",
 				"ferry",
 				"waiting",
-				"kitchen"
+				"kitchen",
+				"second_lesson",
+				"bout",
+				"inn",
+				"hamlet",
+				"brickyard",
+				"one_table",
+				"watch"
 			],
 			"things": ["stone_note", "lunch", "cress"],
 			"forgets": [
@@ -5792,9 +8070,31 @@
 				"told_master",
 				"mate_quiet",
 				"great_boar",
-				"ba_fed"
+				"ba_fed",
+				"found/terraces/",
+				"found/claypits/",
+				"found/hamlet/",
+				"found/brickyard/",
+				"second_",
+				"bout_won",
+				"two_roads",
+				"roads_mended",
+				"inn_",
+				"jiu_",
+				"hamlet_",
+				"girl_woke",
+				"shi_",
+				"huo_",
+				"masters_in",
+				"yard_seen",
+				"drum_broken_",
+				"kiln_",
+				"supper_two",
+				"gray_",
+				"roof_heard",
+				"yaya_dog"
 			],
-			"places": ["library", "shallows", "ship"]
+			"places": ["library", "shallows", "ship", "terraces", "hamlet", "claypits", "brickyard", "roofs"]
 		}
 	]
 }

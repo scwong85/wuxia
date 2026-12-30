@@ -1495,5 +1495,177 @@
 		"weight": 0.05,
 		"xp": 60,
 		"drops": { "hide": 3 }
+	},
+	"guest": {
+		"name": "客人",
+		"english": "Guest",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "fodder",
+		"health": 165,
+		"posture": 80,
+		"speed": 0.62,
+		"keep": [1.9, 2.7],
+		"attacks": [
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.6], "weight": 2, "rest": [1, 1.2] },
+			{ "moves": ["foe_staff.swing"], "reach": [0, 3.4], "weight": 2, "rest": [1, 1.2] }
+		],
+		"xp": 5,
+		"looks": [5, 9, 12, 14, 16, 21, 25, 27, 31, 36],
+		"chorus": true,
+		"gentle": 0.32,
+		"yields": true
+	},
+	"street_wolf": {
+		"name": "饿狼",
+		"english": "Hungry Wolf",
+		"body": "Wolf",
+		"style": "foe_wolf",
+		"rank": "fodder",
+		"health": 46,
+		"posture": 36,
+		"speed": 0.92,
+		"keep": [1.6, 2.4],
+		"attacks": [
+			{ "moves": ["foe_wolf.bite"], "reach": [0, 2.6], "weight": 3, "rest": [1.2, 2] },
+			{ "moves": ["foe_wolf.leap"], "reach": [2.6, 5.4], "weight": 2, "rest": [1.6, 2.6] }
+		],
+		"leaps": true,
+		"xp": 4,
+		"drops": { "hide": 0.35 },
+		"wolf": true
+	},
+	"great_wolf": {
+		"name": "老狼",
+		"english": "The Old One",
+		"body": "Wolf",
+		"style": "foe_wolf",
+		"rank": "elite",
+		"health": 700,
+		"posture": 210,
+		"speed": 0.8,
+		"keep": [3.6, 5.2],
+		"attacks": [
+			{ "moves": ["foe_wolf.bite"], "reach": [0, 2.6], "weight": 3, "rest": [1.5, 2.6] },
+			{ "moves": ["foe_wolf.leap"], "reach": [2.6, 5.4], "weight": 3, "rest": [1.8, 3] },
+			{
+				"moves": ["foe_wolf.howl"],
+				"reach": [3, 12],
+				"weight": 1,
+				"rest": [2.6, 3.8],
+				"when": "friends"
+			}
+		],
+		"pack": true,
+		"prowls": true,
+		"flanks": true,
+		"leaps": true,
+		"rally": { "move": "foe_wolf.howl", "atMs": 700, "reach": 11, "seconds": 6, "damage": 1.15 },
+		"xp": 60,
+		"drops": { "hide": 4 },
+		"size": 1.62,
+		"weight": 0.2,
+		"wolf": true
+	},
+	"brickman": {
+		"name": "窑工",
+		"english": "Brickmaker",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "fodder",
+		"health": 125,
+		"posture": 90,
+		"speed": 0.62,
+		"keep": [1.9, 2.7],
+		"attacks": [
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.6], "weight": 2, "rest": [1, 1.2] },
+			{ "moves": ["foe_staff.swing"], "reach": [0, 3.4], "weight": 2, "rest": [1, 1.2] }
+		],
+		"xp": 5,
+		"looks": [7, 11, 15, 33, 37, 51, 52, 53, 54, 55],
+		"chorus": true,
+		"gentle": 0.28,
+		"yields": true,
+		"hard": 0.5,
+		"opens": { "seconds": 1.5, "more": 2.8 }
+	},
+	"drumman": {
+		"name": "鼓手",
+		"english": "Drum Man",
+		"body": "Drummer",
+		"style": "foe_drum",
+		"rank": "fodder",
+		"health": 340,
+		"posture": 160,
+		"speed": 0.36,
+		"keep": [2, 4],
+		"attacks": [{ "moves": ["foe_drum.ram"], "reach": [0, 3.2], "weight": 2, "rest": [2.4, 3.4] }],
+		"xp": 14,
+		"hard": 0.55,
+		"chorus": false,
+		"leads": true,
+		"drums": true,
+		"yields": true,
+		"gentle": 0.3
+	},
+	"kilnmaster": {
+		"name": "窑头",
+		"english": "The Kiln Master",
+		"body": "Hammerer",
+		"style": "foe_meteor",
+		"rank": "boss",
+		"health": 3000,
+		"posture": 520,
+		"speed": 0.5,
+		"keep": [3.6, 5],
+		"attacks": [
+			{ "moves": ["foe_meteor.ring"], "reach": [1.4, 4.2], "weight": 3, "rest": [1.2, 1.68] },
+			{ "moves": ["foe_meteor.drop"], "reach": [1.2, 4.6], "weight": 3, "rest": [1.28, 1.76] },
+			{ "moves": ["foe_meteor.cast"], "reach": [2.6, 6], "weight": 3, "rest": [1.12, 1.6] },
+			{
+				"moves": ["foe_meteor.knee", "foe_meteor.ring"],
+				"reach": [0, 2.2],
+				"weight": 3,
+				"rest": [0.96, 1.44]
+			}
+		],
+		"size": 1.42,
+		"poise": "heavy",
+		"resist": 0.8,
+		"weight": 0.95,
+		"xp": 200,
+		"yields": true
+	},
+	"roofwalker": {
+		"name": "夜行人",
+		"english": "Night Walker",
+		"body": "Assassin",
+		"style": "foe_night",
+		"rank": "elite",
+		"health": 430,
+		"posture": 170,
+		"speed": 0.85,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_night.stab", "foe_night.slash", "foe_night.cross"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_night.shadow"], "reach": [2.6, 7], "weight": 3, "rest": [1.5, 2.2] },
+			{
+				"moves": ["foe_night.knives"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [1.4, 2],
+				"far": "also"
+			}
+		],
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.35,
+		"xp": 40,
+		"leaps": true
 	}
 }

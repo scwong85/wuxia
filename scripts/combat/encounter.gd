@@ -6,6 +6,7 @@ extends RefCounted
 const HIGH: float = 1.3  ## metres; blows from the ground reach a little higher
 const LEVELS: PackedInt32Array = [0, 1, 3, 7, 12]  ## how much stronger enemies are at each of the five difficulties
 const BEAT: float = 3.3
+const DRUM: float = 0.75  ## seconds that a drummer begins before the others, so that the drum is heard just before the blow
 const TURNS: int = 2  ## how many fodder attack at once against one hero
 
 var foes: Array[Foe] = []
@@ -14,6 +15,7 @@ var players: int = 1
 var tier: int = 1  ## harder dungeons let more strike at once, and sooner
 var _breath: float = 0.0
 var _beat: float = 1.6  ## seconds until the chorus strikes, see "chorus" in data/enemies.json
+var _drummed: bool = false  ## for this beat
 
 
 ## `waves` is a list of {enemy id: how many}. Fodder grows with the party. `spots` are places to stand, nearest first.
@@ -107,17 +109,27 @@ func think(delta: float, nearest: Callable) -> void:
 	_sing(delta, nearest)
 
 
-## Those who speak with one voice strike in one breath, so one dash answers them all.
+## Those who speak with one voice strike in one breath, so one dash answers them all. Where one of them "drums", the beat is steady
+## and can be heard. Someone important among them strikes in the same beat, in their own way.
 func _sing(delta: float, nearest: Callable) -> void:
 	var voices: Array[Foe] = foes.filter(func(foe: Foe) -> bool: return foe.alive() and foe.about.get("chorus", false))
 	_beat -= delta
+	var drummers: Array[Foe] = foes.filter(func(foe: Foe) -> bool: return foe.alive() and foe.about.get("drums", false))
+	if not drummers.is_empty() and _beat < DRUM and not _drummed:
+		_drummed = true
+		if drummers[0].state == Fighter.Kind.FREE:
+			drummers[0].begin("foe_drum.beat", drummers[0].facing())
 	if voices.is_empty() or _beat > 0.0:
 		return
-	var attacks: Array = voices[0].about["attacks"]
+	_drummed = false
+	var singers: Array[Foe] = voices.filter(func(foe: Foe) -> bool: return foe.rank() == "fodder")
+	var attacks: Array = (singers[0] if not singers.is_empty() else voices[0]).about["attacks"]
 	var next: Dictionary = attacks[randi() % attacks.size()]
-	if not voices.any(func(foe: Foe) -> bool: return foe.state == Fighter.Kind.FREE and foe.position.distance_to(nearest.call(foe).position) < float(next["reach"][1])):
+	if drummers.is_empty() and not voices.any(func(foe: Foe) -> bool: return foe.state == Fighter.Kind.FREE and foe.position.distance_to(nearest.call(foe).position) < float(next["reach"][1])):
 		return
 	_beat = BEAT
 	for foe: Foe in voices:
 		if foe.state == Fighter.Kind.FREE:
-			foe.mind.join_in(next, nearest.call(foe))
+			var own: Dictionary = next if foe.rank() == "fodder" else foe.mind.fitting(nearest.call(foe))
+			if not own.is_empty():
+				foe.mind.join_in(own, nearest.call(foe))

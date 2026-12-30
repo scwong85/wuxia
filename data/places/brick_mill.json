@@ -1,0 +1,38 @@
+{
+	"name": "练泥场",
+	"english": "Clay Mill",
+	"half": [16, 12],
+	"start": [0, 10],
+	"doors": [[-4.4, -10], [4.4, -10]],
+	"solids": [
+		{ "kind": "wall", "at": [-16.6, 0], "size": [0.8, 24], "top": 2.7 },
+		{ "kind": "wall", "at": [16.6, 0], "size": [0.8, 24], "top": 2.7 },
+		{ "kind": "wall", "at": [0, 12.6], "size": [34, 0.8], "top": 2.7 },
+		{ "kind": "wall", "at": [-11.4, -12.4], "size": [10, 0.8], "top": 2.7 },
+		{ "kind": "wall", "at": [0, -12.4], "size": [5, 0.8], "top": 2.7 },
+		{ "kind": "wall", "at": [11.4, -12.4], "size": [10, 0.8], "top": 2.7 },
+		{ "kind": "well", "at": [0, -7], "size": [3.4, 3.4], "top": 0.9, "round": true },
+		{ "kind": "bricks", "at": [-11, -3], "size": [1.6, 6], "top": 1.5 },
+		{ "kind": "bricks", "at": [11, -3], "size": [1.6, 6], "top": 1.5 },
+		{ "kind": "bricks", "at": [-6, 7], "size": [5, 1.6], "top": 1.5 },
+		{ "kind": "bricks", "at": [6, 7], "size": [5, 1.6], "top": 1.5 }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Crate", "at": [-14, 2], "turn": 20, "size": 1 },
+		{ "kind": "Jar", "at": [14, -8], "turn": 0, "size": 1 },
+		{ "kind": "Crate", "at": [13.4, 9], "turn": 40, "size": 1 }
+	],
+	"plants": [{ "kind": "Rock", "at": [0, -11.6], "size": [32, 2], "count": 6 }],
+	"spots": [
+		[-3, 0],
+		[3, 0],
+		[0, 2.4],
+		[0, -3.4],
+		[-6, 1.6],
+		[6, 1.6],
+		[-4, -9.6],
+		[-6, 7, 1.55],
+		[6, 7, 1.55]
+	]
+}

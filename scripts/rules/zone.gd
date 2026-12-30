@@ -172,8 +172,9 @@ func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
 	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": []}
 	if it.has("opens"):
 		spot["opens"] = _moved(it["opens"], at, side)
-	if it.has("ice"):  # a fight of its own, see FerryFight
-		spot["ice"] = it["ice"]
+	for kind: String in ["ice", "play"]:  # a fight with rules of its own, see FerryFight and SetPiece
+		if it.has(kind):
+			spot[kind] = it[kind]
 	for one: Dictionary in it.get("bands", []):
 		spot["bands"].append(_made["bands"].size())
 		_band(_moved(one, at, side))

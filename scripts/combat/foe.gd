@@ -38,6 +38,8 @@ var far_off: bool = false  ## nothing reaches it, see FerryFight
 var keeps: float = 0.0  ## the share of its health that nobody can take from it for now
 var worn: bool = false  ## it has lost all the rest
 var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
+var sung: bool = false  ## the voice goes on whoever falls, see JumpingLead
+var _spent: float = 0.0  ## seconds that one who "opens" has its guard down after a blow
 static var _faces: int = 0
 var _last: String = ""  ## its last move, for what is still flying
 
@@ -154,6 +156,8 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	_wrong += delta
 	_lured = maxf(_lured - delta, 0.0)
 	_bare = maxf(_bare - delta, 0.0)
+	if about.has("opens"):  # between two blows of the chorus
+		_spent = float(about["opens"]["seconds"]) if state == Kind.ATTACK else maxf(_spent - delta, 0.0)
 	heartened = maxf(heartened - delta, 0.0) if is_instance_valid(_heart) and _heart.alive() else 0.0
 	if not mine:
 		guide.steer(self, delta)
@@ -238,9 +242,22 @@ func _care() -> void:
 				friend.heal(friend.most_health * float(mends["share"]))
 
 
+## Becomes the one who begins, or one of the others again. Who was struck down while leading is awake and out of it.
+func lead_on(leads: bool, awake: bool = false) -> void:
+	if about.get("leads", false) == leads and not awake or not about.has("chorus"):
+		return
+	about = about.duplicate()
+	about["leads"] = leads
+	about["chorus"] = not leads and not awake
+	about["passes"] = leads
+	if leads:
+		health = most_health
+		posture.value = 0.0
+
+
 ## Somebody sings first, and the others follow.
 func led() -> bool:
-	return friends.any(func(friend: Foe) -> bool: return friend.about.get("leads", false) and friend.alive())
+	return sung or friends.any(func(friend: Foe) -> bool: return friend.about.get("leads", false) and friend.alive())
 
 
 ## Who needs its flask most, or null.
@@ -272,6 +289,10 @@ func power() -> Power:
 ## A shield takes most of what comes from the front while its bearer is not striking. A heavy blow knocks it aside.
 func meets(attacker: Fighter, move: Dictionary, power_of_it: Power) -> void:
 	_covered = false
+	if about.has("hard") and state != Kind.BROKEN:  # it takes more than that, unless a perfect dash has opened it
+		power_of_it.damage *= float(about["hard"])
+	elif _spent > 0.0 and state != Kind.ATTACK:
+		power_of_it.damage *= float(about["opens"]["more"])
 	var guard: Dictionary = about.get("shield", {})
 	if guard.is_empty() or state != Kind.FREE or _bare > 0.0 or move.get("finisher", false):
 		return
@@ -422,7 +443,7 @@ func was_parried(by: Fighter, amount: float) -> bool:
 		guide.calm = 0.35
 		stagger(true, by.position - position)
 		return false
-	var breaks: bool = posture.add(amount * by.build.factor("parryPosture"))
+	var breaks: bool = posture.add(amount * by.build.factor("parryPosture")) or about.get("opened", false)
 	stagger(true, by.position - position)
 	_hurt_ms = 700.0
 	if mind != null:
@@ -441,7 +462,7 @@ func fall() -> void:
 	super()
 	if about.get("yields", false):
 		play("broken", 0.1)
-	if about.get("leads", false):  # and the others wake up
+	if about.get("leads", false) and not about.get("passes", false):  # and the others wake up
 		for friend: Foe in friends:
 			if friend.alive() and friend.about.get("chorus", false):
 				friend.fall()

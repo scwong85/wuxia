@@ -6,6 +6,8 @@ class_name World
 
 const SUITS: PackedInt32Array = [1, 6, 12, 18, 24]  ## the level that each difficulty is meant for
 
+const OWN: Dictionary[String, String] = {"qingyan": "m_wenren", "wudeng": "m_jiu", "beishuo": "m_huo", "hanting": "m_shen", "zhenyue": "m_shi"}  ## who teaches in each sect
+
 const MOST_GROUNDS: int = 1000000
 
 static var grounds: Dictionary[String, int] = {}  ## the seed of each zone; "ground" in the plan of a party
@@ -192,9 +194,9 @@ static func forget(name: String) -> void:
 			_beaten.erase(one)
 
 
-## Nobody attacks here.
+## Nobody attacks here, unless the story has called them.
 static func peaceful(id: String) -> bool:
-	return area(id).get("bands", []).is_empty()
+	return area(id).get("bands", []).all(func(band: Dictionary) -> bool: return band.get("called", false))
 
 
 static func makes_sense(plan: Dictionary) -> bool:

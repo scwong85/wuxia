@@ -263,7 +263,7 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well", "willow", "terrace", "arch", "stele", "shelf", "table", "rack", "tent", "mound", "panel", "column", "canopy", "ice", "tallies"]
+const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well", "willow", "terrace", "arch", "stele", "shelf", "table", "rack", "tent", "mound", "panel", "column", "canopy", "ice", "tallies", "hill", "hedge", "bricks", "kiln"]
 
 
 static func read_zones() -> Dictionary:
@@ -708,7 +708,7 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "does not understand %s" % one)
 		elif kind in ["has", "item", "lose"] and not things.has(one.get_slice(":", 1)):
 			say.call(here, "names a thing that does not exist: %s" % one)
-		elif kind in ["learn", "knows"] and one != "learn:own" and not _is_art(one.get_slice(":", 1)):
+		elif kind in ["learn", "knows"] and one not in ["learn:own", "learn:second"] and not _is_art(one.get_slice(":", 1)):
 			say.call(here, "names an art that does not exist: %s" % one)
 		elif kind == "scene" and not _object(all_of_it.get("scenes")).has(one.get_slice(":", 1)):
 			say.call(here, "names a scene that does not exist: %s" % one)
