@@ -64,7 +64,7 @@ var _tell_in: float = 0.0
 var _scene: Array = []  ## the lines still to come, see "scenes" in data/world.json
 var _playing: String = ""  ## the scene whose lines these are
 var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
-var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak
+var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak; whoever is near it is seen, too
 const AFTER_A_MOVE: float = 0.5  ## seconds between the end of a move and the scene that it leads to
 const WAITS_FOR_MOVES: float = 6.0  ## whoever never stops striking gets the scene then
 var _in_moves: float = 0.0  ## for how long the hero has been in the middle of moves
@@ -1804,12 +1804,12 @@ func _process(delta: float) -> void:
 	for id: String in _teachers:
 		_teachers[id].tick(delta)
 	for id: String in _people:
-		var close: bool = _people[id].position.distance_to(hero.position) < SEEN
+		var close: bool = minf(_people[id].position.distance_to(hero.position), _people[id].position.distance_to(_glance)) < SEEN
 		_people[id].visible = close
 		if close:
 			_people[id].tick(delta)
 	if crowd != null and (not rests() or talk.open()):  # they eat on while somebody tells a story
-		crowd.tick(delta, hero.position)
+		crowd.tick(delta, _glance if _glance != Vector3.INF else hero.position)
 	if ready_to_play and title != null:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy

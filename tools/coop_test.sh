@@ -17,6 +17,20 @@ copy() {  # round, number, options
 	pids+=($!)
 }
 
+# Until every game that is left has told its result three times: the bots rest by then, and the last results agree. A busy
+# computer may need longer to start four games, so this waits as long as it takes, but not for ever.
+results() {  # round, first game that counts
+	for _ in $(seq 70); do
+		local ready=1
+		for i in $(seq "$2" 4); do
+			[[ $(grep -c '^ARENA_RESULT ' "$work/$1$i.log") -ge 3 ]] || ready=0
+		done
+		[[ $ready == 1 ]] && break
+		sleep 1
+	done
+	sleep 2
+}
+
 play() {
 	local round=$1 direct=1 count=4 room="" bad=0
 	[[ $round == direct ]] || direct=0
@@ -37,7 +51,10 @@ play() {
 		sleep 6 && kill -CONT $keeper   # it comes back and has to follow
 		sleep 4 && kill -9 $keeper
 	fi
-	sleep $([[ $round == keeper ]] && echo 14 || echo 38)
+	results "$round" $([[ $round == keeper ]] && echo 2 || echo 1)
+	kill -9 "${pids[@]:1}" 2>/dev/null  # or they go on beside the next round and starve it
+	wait "${pids[@]:1}" 2>/dev/null
+	pids=("${pids[0]}")
 	node tools/coop_check.mjs "$round" "$work/$round"[1-4].log || bad=1
 	grep -hE "SCRIPT ERROR|signal 11" -A3 "$work/$round"*.log | head -12 | grep . && bad=1
 	return $bad
