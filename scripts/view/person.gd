@@ -4,6 +4,11 @@ extends Node3D
 ## The owner moves its clock with tick(), so each body can later be slowed or stopped on its own.
 
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
+const POSES: PackedScene = preload("res://assets/characters/poses.glb")  ## what they do when nobody fights
+const EASY: PackedStringArray = ["sit", "eat", "drink", "write", "sit_floor", "hands_back", "hands_sleeves", "arms_folded", "hand_on_hip", "talk", "hold_low", "hold_tall"]
+const SEATED: PackedStringArray = ["sit", "eat", "drink", "write"]  ## on a stool
+const IN_HAND: Dictionary[String, String] = {"eat": "sticks", "drink": "cup", "write": "brush"}
+const SEAT: float = 0.44  ## height of a stool, as in art/blender/build_poses.py
 const GUARDS: String = "Guards"  ## 铁护手 and 铁护腿: a weapon that is worn on the arms and legs and not held
 const ARM: Vector2 = Vector2(1.441, -0.066)  ## height and depth of the arms in the pose in which people.glb is made
 const KEPT: int = 16  ## bodies with tied sleeves that are remembered
@@ -33,6 +38,8 @@ var _loose: Mesh  ## the body with its sleeves as they were sewn
 var _shown: Dictionary = {}  ## the equipment that can be seen
 var _carried: MeshInstance3D  ## see carry()
 var _left: int = -1
+var _stool: MeshInstance3D  ## see live()
+var _tool: BoneAttachment3D
 
 
 ## `kind` is a mesh in people.glb or beasts.glb.
@@ -42,6 +49,8 @@ func _init(kind: String, weapon: String = "") -> void:
 	add_child(model)
 	skeleton = model.find_children("*", "Skeleton3D")[0]
 	player = model.find_children("*", "AnimationPlayer")[0]
+	if not beast:
+		_learn_poses(player)
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	for clip: String in LOOPS:
 		if player.has_animation(clip):
@@ -64,6 +73,59 @@ func _init(kind: String, weapon: String = "") -> void:
 	wield(weapon)
 
 
+## All bodies share one library of clips, so the first one brings the poses for all.
+static func _learn_poses(all: AnimationPlayer) -> void:
+	var library: AnimationLibrary = all.get_animation_library("")
+	if library.has_animation(EASY[0]):
+		return
+	var model: Node = POSES.instantiate()
+	var bones: String = str(library.get_animation("idle").track_get_path(0)).get_slice(":", 0)
+	var from: AnimationPlayer = model.find_children("*", "AnimationPlayer")[0]
+	for clip: String in EASY:
+		var pose: Animation = from.get_animation(clip).duplicate()
+		for i: int in pose.get_track_count():
+			pose.track_set_path(i, bones + ":" + str(pose.track_get_path(i)).get_slice(":", 1))
+		pose.loop_mode = Animation.LOOP_LINEAR
+		library.add_animation(clip, pose)
+	model.free()
+
+
+## Takes up a clip of daily life with all that belongs to it: a stool, chopsticks, a cup. Weapons are put away, unless it is a pose with one.
+func live(clip: String, blend: float = 0.0, speed: float = 1.0, seat: String = "stool") -> void:
+	play(clip, blend, speed)
+	if beast:
+		return
+	if EASY.has(clip) and not clip.begins_with("hold"):
+		wield("")
+	if SEATED.has(clip) and _stool == null:
+		_stool = MeshInstance3D.new()
+		_stool.mesh = _small_thing(seat)
+		_paint(_stool)
+		add_child(_stool)
+	if _stool != null:
+		_stool.visible = SEATED.has(clip)
+	if _tool != null:
+		_tool.queue_free()
+		_tool = null
+	if IN_HAND.has(clip):
+		_tool = BoneAttachment3D.new()
+		skeleton.add_child(_tool)
+		_tool.bone_idx = _grip
+		var small: MeshInstance3D = MeshInstance3D.new()
+		small.mesh = _small_thing(IN_HAND[clip])
+		_paint(small)
+		_tool.add_child(small)
+	if clip == "eat" and _carried == null:
+		carry("bowl")
+
+
+## Where a body with this clip belongs: a stool stands on the ground, and not on the bench or the table next to it.
+static func place_for(clip: String, at: Vector2, high: bool = false) -> Vector3:
+	if SEATED.has(clip) and not high:
+		return Vector3(at.x, maxf(Fighter.land.surface(at, SEAT - 0.04), 0.0), at.y)
+	return Fighter.land.footing(at, 9.0 if high else 0.6)
+
+
 ## Something small on the left hand, always upright: "book" or "bowl".
 func carry(what: String) -> void:
 	_carried = MeshInstance3D.new()
@@ -75,8 +137,9 @@ func carry(what: String) -> void:
 
 ## The arm bends, whatever the clip does with it.
 func _hold_up() -> void:
-	_point("DEF-upper_arm.L", Vector3(0.28, -1.0, 0.12))
-	_point("DEF-forearm.L", Vector3(-0.35, 0.18, 1.0))
+	if not IN_HAND.has(player.assigned_animation):
+		_point("DEF-upper_arm.L", Vector3(0.28, -1.0, 0.12))
+		_point("DEF-forearm.L", Vector3(-0.35, 0.18, 1.0))
 	var hand: Transform3D = skeleton.get_bone_global_pose(_left)
 	_carried.position = skeleton.transform * (hand.origin + hand.basis.y.normalized() * 0.09) + Vector3(0, 0.03, 0)
 
@@ -96,6 +159,23 @@ static func _small_thing(what: String) -> Mesh:
 			var lies: Transform3D = Transform3D(Basis(Vector3.BACK, side * 0.32).rotated(Vector3.RIGHT, 0.5), Vector3(side * 0.082, 0.05, 0.06))
 			_block(tool, lies, Vector3(0.17, 0.012, 0.23), Color(0.20, 0.29, 0.40))
 			_block(tool, lies * Transform3D(Basis.IDENTITY, Vector3(0, 0.014, 0)), Vector3(0.155, 0.018, 0.21), Color(0.90, 0.86, 0.75))
+	elif what == "stool":
+		var wood: Color = Color(0.47, 0.33, 0.22)
+		_block(tool, Transform3D(Basis.IDENTITY, Vector3(0, SEAT - 0.03, 0)), Vector3(0.42, 0.06, 0.34), wood.lightened(0.12))
+		for x: float in [-0.16, 0.16]:
+			for z: float in [-0.12, 0.12]:
+				_block(tool, Transform3D(Basis.IDENTITY, Vector3(x, SEAT * 0.5 - 0.03, z)), Vector3(0.055, SEAT - 0.06, 0.055), wood)
+	elif what == "bricks":
+		for i: int in 4:
+			_block(tool, Transform3D(Basis.IDENTITY, Vector3(0.03 * (i % 2), SEAT * (i + 0.5) / 4.0, 0)), Vector3(0.78, SEAT / 4.0 - 0.012, 0.5), Color(0.62, 0.27, 0.19).darkened(0.08 * (i % 2)))
+	elif what == "sticks":
+		for x: float in [-0.012, 0.012]:
+			_block(tool, Transform3D(Basis(Vector3.BACK, x * 3.0), Vector3(x, 0.10, 0)), Vector3(0.012, 0.27, 0.012), Color(0.55, 0.20, 0.14))
+	elif what == "brush":
+		_block(tool, Transform3D(Basis.IDENTITY, Vector3(0, 0.0, 0)), Vector3(0.016, 0.24, 0.016), Color(0.62, 0.47, 0.28))
+		_block(tool, Transform3D(Basis.IDENTITY, Vector3(0, -0.14, 0)), Vector3(0.026, 0.05, 0.026), Color(0.12, 0.11, 0.12))
+	elif what == "cup":
+		_block(tool, Transform3D(Basis.IDENTITY, Vector3(0, 0.03, 0)), Vector3(0.085, 0.08, 0.085), Color(0.86, 0.87, 0.82))
 	else:
 		var last: Vector2 = Vector2(0.045, 0.0)
 		for ring: Vector2 in [Vector2(0.05, 0.02), Vector2(0.10, 0.06), Vector2(0.135, 0.115), Vector2(0.12, 0.108), Vector2(0.0, 0.112)]:
@@ -220,7 +300,7 @@ func _paint(piece: MeshInstance3D) -> void:
 func play(clip: String, blend: float = 0.12, speed: float = 1.0, from: float = 0.0) -> void:
 	player.speed_scale = 1.0
 	player.play(clip, blend, speed)
-	if from > 0.0 or not LOOPS.has(clip):
+	if from > 0.0 or not LOOPS.has(clip) and not EASY.has(clip):
 		player.seek(from, false)
 
 
@@ -289,6 +369,7 @@ func dress(look: Dictionary, shown: Dictionary, sash: Color) -> void:
 static func clips() -> PackedStringArray:
 	if _clips.is_empty():
 		var model: Node = MODEL.instantiate()
+		_learn_poses(model.find_children("*", "AnimationPlayer")[0])
 		_clips = (model.find_children("*", "AnimationPlayer")[0] as AnimationPlayer).get_animation_list()
 		model.free()
 	return _clips

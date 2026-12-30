@@ -5584,7 +5584,10 @@
 					"top": 2.6,
 					"round": true,
 					"scale": 0.8
-				}
+				},
+				{ "kind": "stump", "at": [-7.6, -4.3], "size": [2, 1], "top": 0.75, "laid": true },
+				{ "kind": "stump", "at": [9.6, -4.3], "size": [2, 1], "top": 0.75, "laid": true },
+				{ "kind": "stump", "at": [16.4, -3.9], "size": [2, 1], "top": 0.75, "laid": true }
 			],
 			"props": [
 				{ "kind": "Jar", "at": [-5.1, -5.2] },
@@ -5764,7 +5767,8 @@
 					"tough": 0.55,
 					"called": true,
 					"if": ["flag:camp", "!flag:camp_won"],
-					"gives": ["flag:camp_won", "scene:camp_after"]
+					"gives": ["flag:camp_won", "scene:camp_after"],
+					"waits": ["!flag:camp_met"]
 				}
 			]
 		},
@@ -6640,10 +6644,11 @@
 					"foes": { "drumman": 1, "brickman": 8 },
 					"at": [0, -1],
 					"roam": 2.4,
-					"ring": 4.4,
 					"sight": 13,
 					"tier": 1,
-					"gives": ["flag:drum_broken_first", "xp:40"]
+					"gives": ["flag:drum_broken_first", "xp:40"],
+					"rows": 4,
+					"head": [0, -3.4]
 				}
 			]
 		},
@@ -6669,10 +6674,11 @@
 					"foes": { "drumman": 1, "brickman": 10 },
 					"at": [0, 0],
 					"roam": 2.4,
-					"ring": 4.4,
 					"sight": 13,
 					"tier": 1,
-					"gives": ["flag:drum_broken_mill", "xp:40"]
+					"gives": ["flag:drum_broken_mill", "xp:40"],
+					"rows": 5,
+					"head": [0, -3.4]
 				}
 			],
 			"lines": [
@@ -6705,10 +6711,11 @@
 					"foes": { "drumman": 1, "brickman": 10 },
 					"at": [0, 1],
 					"roam": 2.4,
-					"ring": 4.4,
 					"sight": 13,
 					"tier": 1,
-					"gives": ["flag:drum_broken_twins", "xp:40"]
+					"gives": ["flag:drum_broken_twins", "xp:40"],
+					"rows": 5,
+					"head": [0, -3.4]
 				}
 			],
 			"lines": [
@@ -6741,10 +6748,11 @@
 					"foes": { "drumman": 1, "brickman": 10 },
 					"at": [0, 1],
 					"roam": 2.4,
-					"ring": 4.4,
 					"sight": 13,
 					"tier": 1,
-					"gives": ["flag:drum_broken_carts", "xp:40"]
+					"gives": ["flag:drum_broken_carts", "xp:40"],
+					"rows": 5,
+					"head": [0, -3.4]
 				}
 			],
 			"act": { "kind": "chest", "at": [0, -6.6], "gives": ["silver:30", "stuff:iron:3"], "gear": 1 },
@@ -6778,10 +6786,11 @@
 					"foes": { "drumman": 1, "brickman": 10 },
 					"at": [0, -0.5],
 					"roam": 2.4,
-					"ring": 4.4,
 					"sight": 13,
 					"tier": 1,
-					"gives": ["flag:drum_broken_store", "xp:40"]
+					"gives": ["flag:drum_broken_store", "xp:40"],
+					"rows": 5,
+					"head": [0, -3.4]
 				}
 			],
 			"act": {
@@ -6821,10 +6830,11 @@
 					"foes": { "drumman": 1, "brickman": 10 },
 					"at": [1, 0],
 					"roam": 2.4,
-					"ring": 4.4,
 					"sight": 13,
 					"tier": 1,
-					"gives": ["flag:drum_broken_cook", "xp:40"]
+					"gives": ["flag:drum_broken_cook", "xp:40"],
+					"rows": 5,
+					"head": [0, -3.4]
 				}
 			],
 			"act": {
@@ -6861,14 +6871,16 @@
 			"bands": [
 				{
 					"foes": { "kilnmaster": 1, "drumman": 1, "brickman": 12 },
-					"at": [0, 0.6],
+					"at": [0, 3.4],
 					"roam": 2,
-					"ring": 5.4,
 					"sight": 40,
 					"tier": 1,
 					"called": true,
-					"if": ["flag:kiln_seen", "!flag:kiln_quiet"],
-					"gives": ["flag:kiln_quiet", "xp:200", "scene:kiln_after", "stone:fall"]
+					"if": ["flag:yard_seen", "!flag:kiln_quiet"],
+					"gives": ["flag:kiln_quiet", "xp:200", "scene:kiln_after", "stone:fall"],
+					"rows": 5,
+					"head": [0, -4.6],
+					"waits": ["!flag:kiln_seen"]
 				}
 			],
 			"play": { "kind": "kiln", "who": "m_huo", "kneels": [-34, -11], "holds": 13 }

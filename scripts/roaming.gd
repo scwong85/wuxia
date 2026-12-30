@@ -79,7 +79,7 @@ func _furnish() -> void:
 				_game.scenery.add_child(who)
 				who.dress(Appearance.stranger(int(act["look"])), {}, Color("#8d8a80"))
 				who.position = _spot(act["at"])
-				who.play(act.get("clip", "idle"))
+				who.live(act.get("clip", "idle"))
 				_people[i] = who
 
 
@@ -195,6 +195,11 @@ func _wake_and_rest() -> void:
 	for foe: Foe in _game.foes:
 		var coarse: bool = foe.position.distance_to(_game.hero.position) > ANIMATED
 		foe.step = 0.15 if coarse else 0.03 if Settings.low_detail() else 0.0
+
+
+## Whether this hero is near enough for the band to be made.
+func wakes(band: Band) -> bool:
+	return _game.hero.position.distance_to(band.spot) < NEAR + band.roam - (BEHIND_WALLS if World.area(_game.area()).get("inside", false) else 0.0)
 
 
 ## A thief was faster. Nobody is paid for that one.

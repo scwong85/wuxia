@@ -147,6 +147,13 @@ func stance() -> String:
 	return style()["stance"] if not bare else "idle"
 
 
+## How it stands while others talk, with its weapon lowered.
+func easy() -> String:
+	if bare or not held.visible:
+		return "idle"
+	return "hold_tall" if stance() in ["spear_idle", "staff_idle"] else "hold_low"
+
+
 ## Takes on another build. Health and posture keep their share.
 func learn(next: Build, life: float = 0.0) -> void:
 	build = next
