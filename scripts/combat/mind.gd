@@ -90,6 +90,11 @@ func think(delta: float, hero: Fighter) -> void:
 	_hover(delta, way, far)
 
 
+## What it would do to somebody who stands there, or {}.
+func fitting(hero: Fighter) -> Dictionary:
+	return _choose(((foe.sees(hero) - foe.position) * Vector3(1, 0, 1)).length())
+
+
 ## One of a chorus strikes when all the others do.
 func join_in(attack: Dictionary, hero: Fighter) -> void:
 	target = hero

@@ -44,7 +44,7 @@ static func make(data: Dictionary, players: int, sleeps: bool = false, number: i
 	var made: Band = Band.new()
 	made.about = data
 	made.first = number
-	made.spot = Fighter.land.footing(Terrain.pair(data["at"]), 0.6)
+	made.spot = Fighter.land.footing(Terrain.pair(data["at"]), 20.0 if data.get("high", false) else 0.6)
 	made.roam = float(data.get("roam", 3.0))
 	made.tier = clampi(int(data.get("tier", 1)), 1, 5)
 	made._players = players
@@ -115,7 +115,15 @@ func lose(number: int) -> bool:
 
 
 func up() -> bool:
-	return foes.any(func(foe: Foe) -> bool: return foe.alive())
+	return foes.any(func(foe: Foe) -> bool: return foe.alive() or foe.sung)
+
+
+## All of them are there again, as before the fight.
+func restore() -> void:
+	fallen.clear()
+	for foe: Foe in foes:
+		if not foe.alive():
+			foe.rise()
 
 
 ## `heroes` are all who may be noticed. Only with `leads` does it move anybody.

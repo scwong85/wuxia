@@ -41,7 +41,7 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 		var land: Terrain = Terrain.from_layout(StyleData.place(World.area(id)["place"]))
 		Fighter.land = land
 		for one: Dictionary in World.area(id).get("bands", []):
-			if Array(one.get("if", [])).any(func(needs: String) -> bool: return needs.begins_with("flag:")):
+			if one.get("called", false) or Array(one.get("if", [])).any(func(needs: String) -> bool: return needs.begins_with("flag:")):
 				continue  # the story calls them, and they are meant to come
 			var band: Band = Band.make(one, 4)
 			var ground: float = band.roam + float(one.get("sight", Band.SIGHT))
@@ -145,7 +145,7 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 	var hero: HeroRecord = game.record
 	var seen: int = 0
 	var all_bands: int = 0
-	for where: String in ["valley", "mountain", "grove", "shallows", "oldroad", "ship"]:
+	for where: String in ["valley", "mountain", "grove", "shallows", "oldroad", "ship", "terraces", "hamlet", "claypits", "brickyard", "roofs"]:
 		all_bands += World.area(where)["bands"].filter(func(one: Dictionary) -> bool: return not World.is_extra(one)).size()
 	for left: int in [all_bands, 1, 0]:
 		assert_eq(World.bands_left("any", hero), left)
@@ -158,7 +158,7 @@ func test_the_boards_ask_only_for_bands_that_are_left() -> void:
 					seen += 1
 					assert_lte(Bounties.needed(one), left)
 		if left == all_bands:
-			for where: String in ["valley", "mountain", "grove", "shallows", "oldroad", "ship"]:
+			for where: String in ["valley", "mountain", "grove", "shallows", "oldroad", "ship", "terraces", "hamlet", "claypits", "brickyard", "roofs"]:
 				for i: int in (World.area(where)["bands"] as Array).size():
 					if where != "grove" or i != 1:
 						World.beat(where, i, hero)

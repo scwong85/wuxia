@@ -155,5 +155,28 @@
 		"pages": ["hanyue", "baoshi", "panyue", "talang", "wenmai", "fuzui"],
 		"music": "road",
 		"air": "wind"
+	},
+	"brickyard": {
+		"name": "砖窑",
+		"english": "The Brickyard",
+		"about": "The yards stand differently every time, and some of the men still hear the drum. The Kiln Master is glad of the exercise.",
+		"rooms": 6,
+		"rooms_of": {
+			"horde": ["brick_first", "brick_mill", "brick_carts"],
+			"elite": ["brick_twins", "brick_store", "brick_cook"],
+			"crossing": ["brick_posts"],
+			"treasure": ["brick_find"],
+			"rest": ["brick_rest"]
+		},
+		"fodder": ["raider", "raider", "raider", "cutter", "spearman", "shieldman", "drummer", "crossbowman"],
+		"guards": ["archer", "raider"],
+		"elites": ["hammerer", "giant", "brute"],
+		"boss": "kilnmaster",
+		"boss_room": "brick_kiln",
+		"pages": ["tieshuan", "baoshi", "caiyun", "baobing", "liuyingbi"],
+		"music": "road",
+		"air": "wind",
+		"packs": [{ "wolf": 4 }, { "boar": 3 }],
+		"lone": ["bear"]
 	}
 }

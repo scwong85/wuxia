@@ -1,0 +1,22 @@
+{
+	"name": "大窑",
+	"english": "The Great Kiln",
+	"half": [16, 12],
+	"start": [0, 9.6],
+	"doors": [],
+	"solids": [
+		{ "kind": "wall", "at": [-16.6, 0], "size": [0.8, 24], "top": 2.7 },
+		{ "kind": "wall", "at": [16.6, 0], "size": [0.8, 24], "top": 2.7 },
+		{ "kind": "wall", "at": [0, 12.6], "size": [34, 0.8], "top": 2.7 },
+		{ "kind": "kiln", "at": [0, -9.4], "size": [9, 9], "top": 5.6, "round": true },
+		{ "kind": "bricks", "at": [-13, -4], "size": [1.6, 5], "top": 1.5 },
+		{ "kind": "bricks", "at": [13, -4], "size": [1.6, 5], "top": 1.5 }
+	],
+	"water": [],
+	"props": [
+		{ "kind": "Banner", "at": [-6, -6], "turn": 0, "size": 1 },
+		{ "kind": "Banner", "at": [6, -6], "turn": 0, "size": 1 }
+	],
+	"plants": [{ "kind": "Rock", "at": [0, -11.6], "size": [32, 2], "count": 6 }],
+	"spots": [[0, -2], [-6, 0], [6, 0], [-9, 5], [9, 5], [0, 3]]
+}

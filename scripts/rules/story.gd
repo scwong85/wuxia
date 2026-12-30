@@ -6,7 +6,7 @@ class_name Story
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
 ## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
-## quietly how somebody treats others. "learn:own" is the 内功 of the own sect, "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from. "eat:stew" is a meal on the spot.
+## quietly how somebody treats others. "learn:own" is the 内功 of the own sect and "learn:second" its second style, "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from. "eat:stew" is a meal on the spot.
 ## Goals of a task: "visit:area", "talk:person", "win:dungeon", "fell:any:12" or "fell:brute:2",
 ## "broke:Bamboo:10", "flag:x", "flags:met_:5" (so many that begin so), "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
@@ -100,8 +100,9 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				if tasks.has(what):
 					news.append_array(_end(what, hero))
 			"learn":
-				if what == "own":
-					what = StyleData.schools()[hero.school()]["inner"] if hero.school() != "" else ""
+				if what in ["own", "second"]:  # the 内功 of the own sect, or its second style
+					var sect: Dictionary = StyleData.schools().get(hero.school(), {})
+					what = "" if sect.is_empty() else sect["inner"] if what == "own" else sect["styles"][1]
 				if what != "" and hero.art(what).is_empty():
 					var hands: int = hero.in_hands().size()
 					var family: bool = hero.is_new_weapon(what)

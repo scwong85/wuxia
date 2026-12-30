@@ -140,6 +140,7 @@ func _scatter() -> void:
 	var blessing: int = _rng.randi() % 97
 	for rule: Dictionary in _about.get("scatter", []):
 		var reach: float = float(piece(rule["piece"])["reach"])
+		var fights: bool = piece(rule["piece"]).has("bands")
 		for i: int in int(rule["count"]):
 			var best: Vector2 = Vector2.INF
 			var far: float = 12.0
@@ -148,7 +149,7 @@ func _scatter() -> void:
 				var gap: float = INF
 				for other: Vector2 in spots:
 					gap = minf(gap, other.distance_to(at))
-				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0:
+				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0 and not (fights and _is_quiet(at)):
 					best = at
 					far = gap
 			if best == Vector2.INF:
@@ -172,8 +173,9 @@ func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
 	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": []}
 	if it.has("opens"):
 		spot["opens"] = _moved(it["opens"], at, side)
-	if it.has("ice"):  # a fight of its own, see FerryFight
-		spot["ice"] = it["ice"]
+	for kind: String in ["ice", "play"]:  # a fight with rules of its own, see FerryFight and SetPiece
+		if it.has(kind):
+			spot[kind] = it[kind]
 	for one: Dictionary in it.get("bands", []):
 		spot["bands"].append(_made["bands"].size())
 		_band(_moved(one, at, side))
