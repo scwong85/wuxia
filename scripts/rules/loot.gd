@@ -113,7 +113,7 @@ static func lines(item: Dictionary) -> PackedStringArray:
 	for one: Array in item["traits"]:
 		made.append(str(StyleData.gear()["traits"][one[0]]["text"]) % int(one[1]))
 	for id: String in Craft.stones_in(item):
-		made.append("%s: %s" % [Craft.about(id)["name"], Craft.about(id)["about"]])
+		made.append("%s: %s" % [Craft.about(id)["name"], Craft.effect(id, slot_of(item))])
 	return made
 
 
@@ -197,7 +197,7 @@ static func tidy(raw: Variant) -> Dictionary:
 	if raw.get("stones") is Array:
 		var stones: Array = []
 		for id: Variant in raw["stones"]:
-			if id is String and Craft.kind_of(id) == "stone" and not stones.has(id) and stones.size() < Craft.holes(item):
+			if id is String and Craft.kind_of(id) == "stone" and not stones.any(func(there: String) -> bool: return Craft.plain(there) == Craft.plain(id)) and stones.size() < Craft.holes(item):
 				stones.append(id)
 		if not stones.is_empty():
 			item["stones"] = stones

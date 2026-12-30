@@ -237,14 +237,14 @@ func _about_styles(hero: HeroRecord, is_worn: bool) -> void:
 		Screen.words(_look, Words.say("%s needs another weapon and would be put away.") % Screen.art_name(now), 16, 1.0, PaperTheme.BAD)
 
 
-## The stones in a weapon, and the room that is left.
+## The stones in this piece, and the room that is left.
 func _stones(card: Node, hero: HeroRecord) -> void:
 	if Craft.holes(_chosen) == 0:
 		return
 	card.add_child(HSeparator.new())
 	for id: String in Craft.stones_in(_chosen):
 		var line: HBoxContainer = Screen.row(card, 6)
-		Screen.words(line, "%s: %s" % [Craft.about(id)["name"], Craft.about(id)["about"]], 16, 1.0, PaperTheme.GOOD)
+		Screen.words(line, "%s: %s" % [Craft.about(id)["name"], Craft.effect(id, Loot.slot_of(_chosen))], 16, 1.0, PaperTheme.GOOD)
 		Screen.button(line, "Take out", func() -> void:
 			Craft.take_stone(id, _chosen, hero)
 			_book.changed(), _book.game.may_change())

@@ -867,7 +867,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.
 - A chapter in `data/world.json` names the best grade that can be found in it (`finest`) and the highest difficulty that shops and smiths work for (`goods`), whatever the level of the hero. Chapter 1: 珍品 and 2. **Every new chapter needs both.**
-- What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), which waits for review.
+- What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
 
 Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.
 
@@ -996,12 +996,13 @@ Built in version 0.17.0. Numbers and texts are samples, like the rest of the con
 - **Medicine** has one button: E, LB, or 药 on a touch screen. Three can be taken on one journey, eight seconds apart (`remedies`). In the world the count begins anew in every peaceful area. Which one lies under the button is chosen in the pouch.
 - **Meals** are eaten between journeys, one at a time, and last until the next journey ends.
 - **Crafting:** a person makes the `crafts` of their shop out of materials and silver. The smith makes equipment and stones, the tea keeper medicine and meals. Made equipment costs more than it sells for (tested).
+- **Stones in clothing** (`scripts/combat/stone_art.gd`): robes, shoes and pendants from 珍品 on hold one stone, and there each of the six does something else (`robe`, `shoes`, `jade` in `data/craft.json`). Three qualities: `frost`, `frost+`, `frost++`; radius, duration and counts stay the same, everything else grows by 40% each. Three alike are ground to the next quality; a chapter says how far (`stones` in `data/world.json`: 0 in the prologue and chapter 1). A smith only makes a kind that the hero has held (flag `known/frost`). Finds: the effect `stone:frost`, and `stone` of a zone for its furthest high chest. Bots at level 20: `tools/heroes.py stones`; full sets of stones, also clear ones, stay within 1.17 times the speed of the middle hero. The bots hardly leap, so the shoes are measured only in part.
 - **Stones** sit in weapons: one in each, two in the best grade. They are written like a 顿悟 and run through the same code, so a stone changes how blows behave and new ones need only data. They can be taken out at no cost and come back when the weapon is sold.
 - **Bounties** (`scripts/rules/bounties.gd`, `bounties` in `data/world.json`): boards in the village and at the teahouse show three notices, easy, usual and hard, made from the kinds in the data. Three can be under way at once. Goals are enemies, strong enemies, roaming bands, a dungeon, or materials to hand over. They are paid at any board, in silver and jade dust. New notices come after each journey and each payment.
 - **Small map** (`scripts/ui/mini_map.gd`): ground, water and houses around the hero, with people, tasks, exits, gates, herbs, boards, friends and enemies. News, exits and gates stand at its edge when they are far away. A press on it, or M, opens the map page. It can be turned off.
 - **Music** (`scripts/view/music.gd`, `assets/music`, made by `art/make_music.py`): `music` and `air` of an area or a dungeon name the piece and the sound of the place. A fight and a boss have pieces of their own, and everything fades over. It has its own volume. Since version 0.27.0 four stand-ins made from CC0 recordings play (`art/make_battle_music.py`, sources in `art/source/music`): `village` where it is peaceful, `road` elsewhere, `battle` (war drums and an erhu) in every fight, and a cut of the same players for the opening film. `battle_while` of an area holds conditions; while they are true the music of battle goes on between its fights, as on the last evening of the prologue. `Music.PIECES` says which file belongs to which name (`calm`, `road`, `fight`, `boss`), so the final music only needs new files and new lines there. It is made when the world is built and the scripts are final.
 
-Still open: day and night, more boards and recipes once the world is planned, and whether stones may also sit in other equipment.
+Still open: day and night, more boards and recipes once the world is planned.
 
 ## Story
 

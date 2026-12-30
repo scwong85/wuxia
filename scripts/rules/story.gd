@@ -3,7 +3,7 @@ class_name Story
 ## Data speaks to it in short words. Conditions: "flag:x", "task:x" (under way), "task:x=2" (at that step, from 0), "done:x",
 ## "seen:area", "won:dungeon", "member:school" (or "member:any"), "level:8", "has:letter" or "has:herb:3", each also with "!" before it for the opposite.
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
-## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
+## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "stone:frost" for a stone that is found only once, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
 ## leads there. "lend:style" puts a borrowed weapon into the hands, beside the one borrowed before (which is "do:second"); "lend:" gives all back. "join:school". "lean:ask" and "lean:decide" count
 ## quietly how somebody treats others. "learn:own" is the 内功 of the own sect and "learn:second" its second style, "page:own" is one for the art in the first hand, "gear:shoes" a find of that kind, "choose:gear" three good pieces to pick one from. "eat:stew" is a meal on the spot.
@@ -12,7 +12,7 @@ class_name Story
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
@@ -86,6 +86,12 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 			"stuff":
 				Craft.give(hero, what, _amount(effect))
 				news.append("+%d %s" % [_amount(effect), Craft.about(what)["name"]])
+			"stone":
+				if hero.story.flags.has(Craft.KNOWN + what):  # a second time there is only dust
+					news.append_array(act(["stuff:jade:2"], hero))
+				else:
+					Craft.give(hero, what)
+					news.append(Words.say("A stone: %s") % Craft.about(what)["name"])
 			"eat":
 				hero.meal = what
 				news.append(Words.say("Eaten: %s") % Craft.about(what)["name"])

@@ -41,6 +41,11 @@ static func goods(hero: HeroRecord) -> int:
 	return int(about(of(hero)).get("goods", World.SUITS.size()))
 
 
+## The best quality that stones can be ground to: 0 rough, 1 polished, 2 clear ("stones").
+static func finest_stone(hero: HeroRecord) -> int:
+	return int(about(of(hero)).get("stones", Craft.QUALITIES.size() - 1))
+
+
 ## The chapter begins. `sect` is for whoever has none yet, and so comes past the prologue.
 static func begin(id: String, hero: HeroRecord, sect: String = "") -> void:
 	if id == PROLOGUE:

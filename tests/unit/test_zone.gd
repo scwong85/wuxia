@@ -116,3 +116,11 @@ func test_looking_nearby_finds_the_same_as_looking_everywhere() -> void:
 			if Terrain.covers(solid, p):
 				best = maxf(best, Terrain.top_of(solid, p))
 		assert_eq(land.surface(p), best)
+
+
+func test_each_stone_lies_in_one_chest() -> void:
+	for id: String in ["oldroad", "terraces", "claypits"]:
+		for zone_seed: int in [1, 7, 23]:
+			var holding: Array = Zone.new().make(id, zone_seed)["spots"].filter(func(spot: Dictionary) -> bool: return spot["act"].get("gives", []).any(func(one: String) -> bool: return one.begins_with("stone:")))
+			assert_eq(holding.size(), 1, "%s, seed %d" % [id, zone_seed])
+	assert_false(Zone.piece("high")["act"]["gives"].any(func(one: String) -> bool: return one.begins_with("stone:")), "the piece itself stays as it is")

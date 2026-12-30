@@ -23,6 +23,7 @@ var ways: Dictionary[String, Array] = {}  ## style -> the 变招 chosen at each 
 var inner_way: int = Ways.NONE
 var extra: Dictionary[String, float] = {}  ## from equipment and level
 var epiphanies: PackedStringArray = []  ## what has come on this journey, see Epiphanies
+var stones: Dictionary[String, String] = {}  ## in robe, shoes and pendant, see StoneArt
 var feats: PackedStringArray = []  ## what the attributes have brought, see FeatArt
 
 

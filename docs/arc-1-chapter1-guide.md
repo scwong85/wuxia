@@ -108,10 +108,23 @@ They give a little experience and fill in the story.
 | **Styles** | Two: the first since the prologue, the second in the library |
 | **Pages** | For arts you know. Up to 16 from quests and people. More from Xiaoman the Copyist, the peddler, trials and the brickyard dungeon |
 | **Arts of other sects** | None. Since 0.36.0 only pages of arts that you already know are sold or found. Pages you own already stay yours |
-| **Stones for weapons** | Granny Forge makes all six: Frost Jade, Lodestone, Thunder Stone, Eye of the Wind, Echo Stone, Fallen Star. Each costs 3 to 5 jade dust, another material and 60 to 80 silver. About 35 jade dust lie in the chapter, so 7 or 8 stones are possible |
+| **Stones** | All six lie in the chapter, one of each, see below. Once you have found a kind, Granny Forge and the village smith can make more of it for 3 to 5 jade dust, another material and 60 to 80 silver |
 | **Materials** | Raw iron, bamboo, herbs, cloth, hides, jade dust |
 | **Medicine** | Wound salve, clear breath powder, steady mind pill |
 | **Meals** | Early spring tea, bamboo shoot stew, strong wine; supper or Elder Shi's feast from the kitchen quest |
+
+**Where the six stones lie (since 0.37.0)**
+
+| Stone | Where |
+| --- | --- |
+| 寒玉 Frost Jade | Old Road: the chest on a high rock furthest from the start |
+| 回音石 Echo Stone | Library: the chest on the Tower of Ten Thousand Scrolls |
+| 磁石 Lodestone | Shallows: the Great Boar |
+| 风眼石 Eye of the Wind | Tea hills: the chest on a high rock furthest from the start |
+| 雷击石 Thunder Stone | Clay Pits: the chest on a high rock furthest from the start |
+| 陨星石 Fallen Star | Brickyard: the Kiln Master |
+
+A weapon has room for one stone. Robes, shoes and pendants have room from 珍品 on, and there each stone does something else. Whoever finds a kind a second time in one of these places gets 2 jade dust. Bosses drop a stone of any kind about one time in four. Three alike can be ground to a better one, but not before Arc 2.
 
 **People who sell and make things, all in the library**
 

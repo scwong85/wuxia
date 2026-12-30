@@ -177,6 +177,9 @@ func build(place: int = 0) -> Build:
 	made.extra = Attributes.gives(level(), all)
 	made.feats = Attributes.feats(all)
 	made.epiphanies = PackedStringArray(Craft.stones_in(weapon_for(place) if lent.is_empty() else {}))
+	for slot: String in Craft.SETTINGS:
+		if worn.has(slot) and not Craft.stones_in(worn[slot]).is_empty():
+			made.stones[slot] = Craft.stones_in(worn[slot])[0]
 	var more: Dictionary[String, float] = _from_worn(place)
 	for key: String in more:
 		made.extra[key] = made.extra.get(key, 0.0) + more[key]
@@ -799,6 +802,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	made.story = Story.from_data(raw.get("story"))
 	made.bought = Shop.tidy(raw.get("bought"))
 	made.pouch = Craft.tidy(raw.get("pouch"))
+	Craft.remember(made)
 	made.remedy = raw["remedy"] if raw.get("remedy") is String and Craft.kind_of(raw["remedy"]) == "remedy" else ""
 	made.used = clampi(int(Loot._number(raw.get("used"))), 0, 99)
 	made.meal = raw["meal"] if raw.get("meal") is String and Craft.kind_of(raw["meal"]) == "meal" else ""

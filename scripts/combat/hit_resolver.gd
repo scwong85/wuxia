@@ -70,6 +70,7 @@ static func land(attacker: Fighter, target: Fighter, move: Dictionary, away: Vec
 	if attacker.way_art != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		attacker.way_art.hit_landed(hit, id)
 		attacker.feat_art.hit_landed(hit, id)
+		attacker.stone_art.hit_landed(hit, id)
 		attacker.passives.hit_landed(hit)
 	if signature != null and not hit["result"] in ["miss", "dodge", "parry"]:
 		signature.hit_landed(hit, id)
@@ -106,6 +107,7 @@ static func mourn(attacker: Fighter, target: Fighter) -> void:
 	attacker.gain_qi(attacker.build.plus("qiOnKill"))
 	if attacker.passives != null:
 		attacker.passives.killed()
+		attacker.stone_art.killed(target)
 	if attacker.art != null:
 		attacker.art.killed(target)
 	if attacker.signature() != null:

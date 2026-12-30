@@ -41,7 +41,7 @@ So the first 绝品 you ever hold has a name, and you know who carried it.
 | | Chance finds up to | 珍品 to expect | Named pieces | Stones |
 | --- | --- | --- | --- | --- |
 | **Arc 1** · chapter 1 | 珍品 | about 6 | – | The six of today |
-| chapter 2 | 珍品 | about 6 | – | **First stones in clothing** |
+| chapter 2 | 珍品 | about 6 | – | The same, now also in clothing (possible with the first 珍品 of chapter 1) |
 | chapter 3 | 珍品 | about 8 | The first two | 蛇眼石, 火镰石 |
 | chapters 4 to 6 | 珍品 | about 10 each | The other seven | 蝉蜕 |
 | **Arc 2** Twin Bridges, Cloud Terrace | 绝品, about 1 in 60 finds | 1 in 6 | Seven | 哑石, 沉水石; polished stones |
@@ -88,9 +88,9 @@ Today's 27 stay for Arc 1. From Arc 2 on, at least one trait of a 珍品 or 绝�
 | **寒玉** Frost Jade | 攻 leaves frost* | Whoever hits you gets frost | A landing leaves frost on the ground | A perfect dash chills everybody near |
 | **磁石** Lodestone | 强 pulls in* | Your posture breaks more slowly in a crowd | A dash drags the nearest enemy along | 绝 pulls in before it strikes |
 | **雷击石** Thunder Stone | The last touch of 绝 comes twice* | Every fifth blow you take strikes back | The first blow after a landing comes twice | An answer comes twice |
-| **风眼石** Eye of the Wind | A dash strikes whom you pass* | Every 10 s a hit throws everybody back | A leap strikes whom you fly over | After a swap you strike faster for 3 s |
-| **回音石** Echo Stone | A swap strikes everybody near* | A tenth of each blow you take hits everybody near | A second dash right after the first strikes at its end | Every fourth effect of your 内功 comes twice |
-| **陨星石** Fallen Star | A landing shakes everybody near* | Below a third of your health a star falls, every 30 s | The higher the leap, the harder the landing | Beating a strong enemy readies 绝 |
+| **风眼石** Eye of the Wind | A dash strikes whom you pass* | Every 10 s a hit throws everybody near back | A leap strikes whom you fly over | After a swap you strike faster for 3 s |
+| **回音石** Echo Stone | A swap strikes everybody near* | Part of each blow you take hits everybody near | A second dash right after the first strikes everybody near | After every twelve hits your 内功 acts once more by itself |
+| **陨星石** Fallen Star | A landing shakes everybody near* | Struck with less than 30% of your health left, you shake everybody near, every 30 s | The higher the leap, the harder the landing | Beating a strong enemy readies 绝, every 20 s |
 | **蛇眼石** ✚ Snake's Eye | 攻 leaves a little poison | Whoever hits you is poisoned | Your dash leaves a poisonous trail | Poisoned enemies strike more weakly |
 | **火镰石** ✚ Fire Striker | Every eighth blow sets fire | Burning enemies hurt you less | A landing leaves embers for two seconds | A broken posture sets fire |
 | **蝉蜕** ✚ Cicada Shell | A blow from behind is stronger | Every 20 s, after a hit, enemies lose you for a second | A perfect dash leaves an empty shell that they strike | 真气 returns when enemies strike at nothing |
@@ -111,7 +111,7 @@ Today's 27 stay for Arc 1. From Arc 2 on, at least one trait of a 珍品 or 绝�
 | 回音石 + 沉水石 | **沉钟 Sunken Bell:** a broken posture rings and hits everybody near |
 | 血珀 + 哑石 | **无声 Without a Word:** a finisher from behind returns twice the health |
 
-**Where they come from.** Rough stones: chests on rocks, strong beasts, Granny Forge. **A recipe has to be found first,** so she no longer sells all six from the start. Taking a stone out stays free.
+**Where they come from.** Rough stones: chests on rocks, strong beasts, Granny Forge. **She needs a pattern:** she only makes a kind of stone that you have found once, so she no longer sells all six from the start. Taking a stone out stays free.
 
 ## 7. Named pieces and sets
 
@@ -195,7 +195,7 @@ Today's 27 stay for Arc 1. From Arc 2 on, at least one trait of a 珍品 or 绝�
 ## 10. In which order
 
 1. **Levels** and the pages of other sects: *built in 0.36.0*
-2. **Grades with stones in clothing,** three qualities, the six stones of today in all four places
+2. **Grades with stones in clothing,** three qualities, the six stones of today in all four places: *built in 0.37.0*
 3. **New kinds and traits** for Arc 1 and 2, with drops by region
 4. **Named pieces of Arc 1,** each together with its chapter
 5. **Six new stones, pairs in accord, sets,** together with Arc 2

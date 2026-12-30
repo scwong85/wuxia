@@ -325,6 +325,8 @@ func _dress_hero(options: Dictionary[String, String]) -> void:
 	build.extra = Attributes.gives(int(options.get("level", "1")), Attributes.tidy(points, 99))
 	build.feats = Attributes.feats(Attributes.tidy(points, 99))
 	build.epiphanies = Epiphanies.tidy(Array(options.get("epiphanies", "").split(",", false)))
+	for one: String in options.get("stones", "").split(",", false):  # stones=robe:frost,shoes:wind+
+		build.stones[one.get_slice(":", 0)] = one.get_slice(":", 1)
 	for one: String in options.get("extra", "").split(",", false):  # like equipment: extra=damage:0.1,life:0.2
 		build.extra[one.get_slice(":", 0)] = build.extra.get(one.get_slice(":", 0), 0.0) + float(one.get_slice(":", 1))
 	hero.learn(build, Attributes.life(build.extra))
@@ -452,6 +454,7 @@ func clear_foes() -> void:
 		for id: String in hero.signs:
 			hero.signs[id].clear()
 		hero.feat_art.clear()
+		hero.stone_art.clear()
 	for foe: Foe in foes:
 		everyone.erase(foe)
 		hero.foes.erase(foe)

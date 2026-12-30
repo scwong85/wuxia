@@ -144,7 +144,10 @@ func _break_up(index: int) -> void:
 
 ## What this person can make, with what it takes. Missing materials stand in red.
 func _making(right: Node, hero: HeroRecord, recipes: Array) -> void:
+	var hidden: Array = recipes.filter(func(id: String) -> bool: return not Craft.knows(id, hero))
 	for id: String in recipes:
+		if hidden.has(id):
+			continue
 		var one: Dictionary = Craft.recipe(id)
 		var gear: bool = str(one["makes"]).begins_with("gear:")
 		var line: HBoxContainer = row(slip(right), 10)
@@ -157,7 +160,11 @@ func _making(right: Node, hero: HeroRecord, recipes: Array) -> void:
 			words(about, "A new piece, better than most that lie on the road.", 16, 0.8)
 		else:
 			words(about, str(Craft.about(one["makes"])["name"]) + (" ×%d" % int(one["count"]) if int(one["count"]) > 1 else ""), 21)
-			words(about, Craft.about(one["makes"])["about"], 16, 0.8)
+			if Craft.kind_of(one["makes"]) == "stone":
+				for slot: String in Loot.SLOTS:
+					words(about, "%s: %s" % [Words.say(PouchPage.PLACES[slot]), Craft.effect(one["makes"], slot)], 15, 0.8)
+			else:
+				words(about, Craft.about(one["makes"])["about"], 16, 0.8)
 		var needs: HFlowContainer = HFlowContainer.new()
 		needs.add_theme_constant_override("h_separation", 12)
 		about.add_child(needs)
@@ -165,6 +172,27 @@ func _making(right: Node, hero: HeroRecord, recipes: Array) -> void:
 			var have: int = hero.pouch.get(need, 0)
 			plain(needs, "%s %d/%d" % [Craft.about(need)["name"], have, int(one["needs"][need])], 16, 1.0, PaperTheme.GOOD if have >= int(one["needs"][need]) else PaperTheme.BAD)
 		button(line, Words.say("Make for %d") % int(one["silver"]), _make.bind(id), Craft.can_make(id, hero))
+	for id: String in Craft.carried(hero, "stone"):
+		if recipes.has(Craft.plain(id)) and Craft.quality(id) < Chapters.finest_stone(hero):
+			_grinding(right, hero, id)
+	if not hidden.is_empty():
+		words(right, "Stones are made after a pattern. Bring one of a kind that you have found.", 16, 0.75)
+
+
+func _grinding(right: Node, hero: HeroRecord, id: String) -> void:
+	var line: HBoxContainer = row(slip(right), 10)
+	var about: VBoxContainer = VBoxContainer.new()
+	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(about)
+	words(about, Craft.about(id + "+")["name"], 21)
+	words(about, "Three alike make a better one.", 16, 0.8)
+	var have: int = hero.pouch.get(id, 0)
+	plain(about, "%s %d/%d" % [Craft.about(id)["name"], have, Craft.ALIKE], 16, 1.0, PaperTheme.GOOD if have >= Craft.ALIKE else PaperTheme.BAD)
+	button(line, Words.say("Grind for %d") % Craft.grind_price(id), func() -> void:
+		if Craft.grind(id, game.record):
+			_said = Words.say("Made: %s") % Craft.about(id + "+")["name"]
+		game.traded([])
+		refresh(), Craft.can_grind(id, hero))
 
 
 func _make(id: String) -> void:

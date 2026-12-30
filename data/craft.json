@@ -100,7 +100,21 @@
 			"about": "攻 leaves a little frost.",
 			"price": 60,
 			"part": "basic",
-			"chill": 0.4
+			"chill": 0.4,
+			"robe": { "about": "Whoever hits you gets frost.", "share": 0.12, "chill": 1.2 },
+			"shoes": {
+				"about": "A leap leaves frost on the ground where you land.",
+				"share": 0.06,
+				"chill": 0.6,
+				"radius": 2.4,
+				"seconds": 2.6
+			},
+			"jade": {
+				"about": "A perfect dash chills everybody near.",
+				"share": 0.12,
+				"chill": 2,
+				"radius": 4
+			}
 		},
 		"lode": {
 			"kind": "stone",
@@ -109,7 +123,25 @@
 			"about": "强 pulls enemies in.",
 			"price": 60,
 			"part": "strong",
-			"pull": 1.2
+			"pull": 1.2,
+			"robe": {
+				"about": "With three or more enemies near, your posture breaks more slowly.",
+				"steady": 0.25,
+				"radius": 5,
+				"crowd": 3
+			},
+			"shoes": {
+				"about": "A dash drags the nearest enemy along.",
+				"share": 0.15,
+				"pull": 2.4,
+				"radius": 4.5
+			},
+			"jade": {
+				"about": "绝 pulls enemies in before it strikes.",
+				"share": 0.1,
+				"pull": 2.6,
+				"radius": 7
+			}
 		},
 		"thunder": {
 			"kind": "stone",
@@ -118,7 +150,10 @@
 			"about": "The last touch of 绝 is followed by another.",
 			"price": 80,
 			"part": "ultimate",
-			"again": { "count": 1, "share": 0.35 }
+			"again": { "count": 1, "share": 0.35 },
+			"robe": { "about": "Every fifth blow you take strikes back.", "share": 1.4, "every": 5 },
+			"shoes": { "about": "The first blow after a leap is followed by another.", "share": 0.6 },
+			"jade": { "about": "The answer after a perfect dash is followed by another.", "share": 0.5 }
 		},
 		"wind": {
 			"kind": "stone",
@@ -127,7 +162,19 @@
 			"about": "A dash strikes whoever you pass.",
 			"price": 70,
 			"part": "dash",
-			"strike": { "radius": 1.4, "share": 0.45 }
+			"strike": { "radius": 1.4, "share": 0.45 },
+			"robe": {
+				"about": "A blow that hits you throws everybody near back, once in ten seconds.",
+				"share": 0.35,
+				"radius": 3.2,
+				"apart": 10
+			},
+			"shoes": { "about": "A leap strikes whoever you fly over.", "share": 0.45, "radius": 1.5 },
+			"jade": {
+				"about": "For three seconds after changing the weapon you strike faster.",
+				"speed": 0.1,
+				"seconds": 3
+			}
 		},
 		"echo": {
 			"kind": "stone",
@@ -136,7 +183,23 @@
 			"about": "Changing the weapon strikes everybody near.",
 			"price": 70,
 			"part": "swap",
-			"strike": { "radius": 2.4, "share": 0.45 }
+			"strike": { "radius": 2.4, "share": 0.45 },
+			"robe": {
+				"about": "Part of every blow you take strikes everybody near.",
+				"share": 0.6,
+				"radius": 3
+			},
+			"shoes": {
+				"about": "A second dash right after the first strikes everybody near.",
+				"share": 0.5,
+				"radius": 2.4
+			},
+			"jade": {
+				"about": "After every twelve hits your 内功 acts once more by itself.",
+				"share": 0.8,
+				"every": 12,
+				"apart": 2
+			}
 		},
 		"fall": {
 			"kind": "stone",
@@ -145,7 +208,24 @@
 			"about": "Landing from 轻功 shakes everybody near.",
 			"price": 70,
 			"part": "land",
-			"strike": { "radius": 2.6, "share": 0.6 }
+			"strike": { "radius": 2.6, "share": 0.6 },
+			"robe": {
+				"about": "Struck with less than 30% of your health left, you shake everybody near, once in thirty seconds.",
+				"share": 1.6,
+				"radius": 3.6,
+				"below": 0.3,
+				"apart": 30
+			},
+			"shoes": {
+				"about": "The higher you leap, the harder your landing shakes everybody near.",
+				"share": 0.24,
+				"most": 1,
+				"radius": 2.4
+			},
+			"jade": {
+				"about": "Beating a strong enemy makes 绝 ready at once, once in twenty seconds.",
+				"apart": 20
+			}
 		},
 		"supper": {
 			"kind": "meal",
@@ -186,7 +266,7 @@
 	"drops": {
 		"fodder": { "iron": 0.16, "cloth": 0.14, "leaf": 0.1 },
 		"elite": { "iron": 1, "cloth": 0.7, "jade": 0.6 },
-		"boss": { "iron": 3, "jade": 3 }
+		"boss": { "iron": 3, "jade": 3, "stone": 0.25 }
 	},
 	"broken_up": { "weapon": "iron", "robe": "cloth", "shoes": "cloth", "jade": "jade" }
 }

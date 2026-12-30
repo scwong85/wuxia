@@ -299,6 +299,8 @@ static func zones(file: String, data: Dictionary) -> PackedStringArray:
 		for kind: Variant in one.get("pool", []) + (one.get("fixed", []) + one.get("scatter", [])).map(func(there: Variant) -> Variant: return _object(there).get("piece")):
 			if not pieces.has(kind):
 				say.call("zones.%s" % id, "does not know the piece %s" % kind)
+		if one.has("stone") and not _is_supply(one["stone"]):
+			say.call("zones.%s.stone" % id, "names a stone that does not exist")
 		if int(one.get("filled", 0)) > mini(one.get("pool", []).size(), one.get("open", []).size()):
 			say.call("zones.%s.filled" % id, "is more than there are spots or pieces")
 		for list: String in ["usual", "strong"]:
@@ -724,7 +726,7 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "names a supply that does not exist: %s" % one)
 		elif kind == "lean" and not Story.LEANS.has(one.get_slice(":", 1)):
 			say.call(here, "knows only ask and decide: %s" % one)
-		elif kind == "stuff" and not _is_supply(one.get_slice(":", 1)):
+		elif kind in ["stuff", "stone"] and not _is_supply(one.get_slice(":", 1)):
 			say.call(here, "names a supply that does not exist: %s" % one)
 		elif kind in ["task", "done", "start", "step", "end"] and not tasks.has(one.get_slice(":", 1).get_slice("=", 0)):
 			say.call(here, "names a task that does not exist: %s" % one)
@@ -762,6 +764,11 @@ static func craft(file: String, data: Dictionary) -> PackedStringArray:
 			say.call("supplies.%s.kind" % id, "must be one of %s" % ", ".join(Craft.KINDS))
 		if one.get("kind") == "stone":
 			found.append_array(epiphanies("%s: supplies" % file, {id: one}))
+			for slot: String in Craft.SETTINGS:
+				var here: Dictionary = _object(one.get(slot))
+				if not here.get("about") is String or here.size() < 2:
+					say.call("supplies.%s.%s" % [id, slot], "must say what it does there")
+				_numbers("supplies.%s.%s." % [id, slot], here, here.keys().filter(func(key: String) -> bool: return key != "about"), say)
 		elif one.get("kind") == "meal" and _object(one.get("extra")).is_empty():
 			say.call("supplies.%s.extra" % id, "must say what it adds")
 		elif one.get("kind") == "remedy" and not ["heal", "qi", "posture", "ready"].any(func(key: String) -> bool: return one.has(key)):
@@ -777,7 +784,7 @@ static func craft(file: String, data: Dictionary) -> PackedStringArray:
 				say.call("recipes.%s.needs" % id, "names %s, which does not exist" % need)
 	for rank: String in _object(data.get("drops")):
 		for id: String in data["drops"][rank]:
-			if not all.has(id):
+			if not all.has(id) and id != "stone":
 				say.call("drops." + rank, "names %s, which does not exist" % id)
 	for slot: String in Loot.SLOTS:
 		if not all.has(_object(data.get("broken_up")).get(slot)):

@@ -65,6 +65,7 @@ var way_art: WayArt  ## the 变招 of a hero, only in the game of its owner
 var signs: Dictionary[String, Signature] = {}  ## the small rule of each style in hand, see Signature
 var passives: Passives  ## what lasts whichever 内功 is active
 var feat_art: FeatArt  ## and what the hero's attributes have brought
+var stone_art: StoneArt  ## and the stones in what the hero wears
 var since_leap: float = INF
 var slowed: float = 0.0  ## seconds in which its own time runs slowly
 var endless_qi: bool = true  ## enemies never run out
@@ -153,6 +154,7 @@ func learn(next: Build, life: float = 0.0) -> void:
 	if mine and kit != null and way_art == null:
 		way_art = WayArt.new(self)
 		feat_art = FeatArt.new(self)
+		stone_art = StoneArt.new(self)
 		passives = Passives.new(self)
 	_take_signs()
 	tint = build.inner_ink() if build.inner != "" else own_tint
@@ -407,6 +409,7 @@ func _dash_perfectly(attacker: Fighter, move: Dictionary) -> bool:
 	kit.perfect(style())
 	if feat_art != null:
 		feat_art.dashed_perfectly()
+		stone_art.dashed_perfectly()
 	show_art("perfect", position, facing(), 1.0)
 	return not move.get("unparryable", false) and attacker.position.distance_to(position) < 5.0
 
@@ -499,6 +502,8 @@ func fly(way: Leap) -> void:
 	leap = way
 	if way.high > 0.0:
 		face(Vector3(way.to.x - way.from.x, 0, way.to.z - way.from.z))
+		if stone_art != null:
+			stone_art.took_off()
 		Events.leapt.emit(self)
 
 
@@ -523,6 +528,7 @@ func _dodge() -> void:
 	Events.dodged.emit(self)
 	if feat_art != null:
 		feat_art.dashed()
+		stone_art.dashed()
 	if signature() != null:
 		signature().dashed(position)
 	acted.emit("dodge", "", 0.0)
@@ -540,6 +546,7 @@ func swap() -> void:
 			_fresh *= 1.6
 			_fresh_hits = 3
 		feat_art.swapped()
+		stone_art.swapped()
 		way_art.moment("swap")
 	acted.emit("swap", "", 0.0)
 	show_weapon()
@@ -620,6 +627,7 @@ func start(id: String, heading: Vector3, dash: float) -> void:
 		art.form_started(form)
 	if way_art != null:
 		way_art.form_started(form)
+		stone_art.form_started(form)
 	if signature() != null:
 		signature().form_started(form)
 
@@ -660,6 +668,7 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	if way_art != null:
 		way_art.tick(delta)
 		feat_art.tick(delta)
+		stone_art.tick(delta)
 		passives.tick(delta)
 		for id: String in signs:
 			signs[id].pass_time(delta)
@@ -810,11 +819,12 @@ func _drop(speed: Vector3) -> Leap:
 
 
 func _touch_down() -> void:
-	var high: bool = leap.high > 0.0
+	var ended: Leap = leap
 	position = leap.to
 	leap = null
-	if way_art != null and high:
+	if way_art != null and ended.high > 0.0:
 		way_art.moment("land")
+		stone_art.landed(ended)
 	Events.landed.emit(self)
 	if state == Kind.LEAP:
 		_enter(Kind.FREE)
@@ -908,7 +918,7 @@ func _walk(delta: float) -> void:
 
 
 func _attack(delta: float, now: float, view: Vector3) -> void:
-	var left: float = delta * minf(build.factor("speed") * (signature().pace() if signature() != null else 1.0), FASTEST)
+	var left: float = delta * minf((build.factor("speed") + (stone_art.pace() if stone_art != null else 0.0)) * (signature().pace() if signature() != null else 1.0), FASTEST)
 	while left > 0.0 and form != null and state == Kind.ATTACK:
 		var part: float = minf(left, FINE_STEP) if _near_stroke(left) else left
 		left -= part
@@ -1038,12 +1048,13 @@ func receive(attacker: Fighter, move: Dictionary, direction: Vector3, power: Pow
 		lost = health - 1.0
 		_safe = 1.0
 	health = maxf(health - lost, 0.0)
-	var breaks: bool = posture.add(Damage.posture(move, was_broken, power))
+	var breaks: bool = posture.add(Damage.posture(move, was_broken, power) * (stone_art.steadies() if stone_art != null else 1.0))
 	_feel(attacker, move, direction, power)
 	if art != null:
 		art.hit_taken(lost)
 	if passives != null:
 		passives.hit_taken(lost, attacker)
+		stone_art.hit_taken(lost, attacker)
 	if signature() != null:
 		signature().hit_taken(lost, attacker)
 	if was_broken and move.get("finisher", false):
