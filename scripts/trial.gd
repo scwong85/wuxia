@@ -9,6 +9,7 @@ var _banner: BannerPanel
 var _wanted: String = ""
 var _difficulty: int = 1
 var _told: bool = false
+var _quits: bool = false  ## quit=1: the game ends with the fight, for tools/heroes.py
 
 
 func _furnish() -> void:
@@ -18,6 +19,7 @@ func _furnish() -> void:
 
 func _begin_play(options: Dictionary[String, String]) -> void:
 	bot.skill = float(options.get("skill", "1"))
+	_quits = options.has("quit")
 	_difficulty = clampi(int(options.get("difficulty", "1")), 1, 5)
 	_banner = BannerPanel.new()
 	hud.add_child(_banner)
@@ -96,6 +98,8 @@ func _end(won: bool) -> void:
 	if auto_play and not Party.together():
 		print("TRIAL_RESULT ", JSON.stringify({"fight": plan["fight"], "players": plan["players"], "won": won, "seconds": snappedf(spent, 0.1), "health": roundi(hero.health / hero.most_health * 100.0), "hits": counts["hits"],
 			"left": foes.filter(func(foe: Foe) -> bool: return foe.alive() or foe.waiting).size(), "parries": counts["parries"], "breaks": counts["breaks"]}))
+		if _quits:
+			get_tree().quit()
 	if won and not hero.alive():
 		hero.rise(0.3)
 	var choices: Dictionary[String, Callable] = {}

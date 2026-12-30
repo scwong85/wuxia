@@ -49,7 +49,7 @@ def one(job):
     points = " ".join("%s=%d" % (k, round(v * 2 * (level - 1))) for k, v in share.items())
     first_ways, second_ways = WAYS.get(hero, ["0,0,0", "0,0,0"])
     more = "epiphanies=" + BRINGS[hero] if hero in BRINGS else ""
-    line = f"scene=trial auto=1 fight={fight} skill=0.8 difficulty={difficulty} level={level} tier={tier} inner={inner} ways1={first_ways} ways2={second_ways} inner_way={INNER_WAYS.get(hero, 0)} style1={first} style2={second} extra={extra} {points} {more} stones={SET.get(hero, '')}{' accord=0' if hero in PLAIN else ''}"
+    line = f"scene=trial auto=1 quit=1 fight={fight} skill=0.8 difficulty={difficulty} level={level} tier={tier} inner={inner} ways1={first_ways} ways2={second_ways} inner_way={INNER_WAYS.get(hero, 0)} style1={first} style2={second} extra={extra} {points} {more} stones={SET.get(hero, '')}{' accord=0' if hero in PLAIN else ''}"
     done = subprocess.run([os.environ.get("GODOT", "godot"), "--headless", "--fixed-fps", "60", "--quit-after", "9000", "--"] + line.split(),
                           cwd=ROOT, capture_output=True, text=True, timeout=110)
     for bad in sorted(set(re.findall(r"SCRIPT ERROR: .*\n.*", done.stdout + done.stderr))):
