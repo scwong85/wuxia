@@ -25,10 +25,10 @@ const heard = async (word, seconds) => { for (let i = 0; i < seconds * 5; i += 1
 let number = 0;
 const picture = async (name) => { number += 1; if (folder) await page.screenshot({ path: path.join(folder, `${phone ? 'phone' : 'desk'}_${number}_${name}.png`) }); };
 // The game prints where a button is, so that nothing here depends on the layout.
-const press = async (text) => {
+const press = async (text, seconds = 30) => {
 	said.length = 0;
 	const start = `BUTTON ${text} `;
-	for (let i = 0; i < 300; i += 1) {
+	for (let i = 0; i < seconds * 10; i += 1) {
 		// Twice at the same place: a page that has just opened still moves. Of several with this name, the first.
 		const looks = [];
 		let round = [];
@@ -60,7 +60,8 @@ try {
 	}
 	await press('Skip the prologue: start with chapter 1');
 	await press('Join');
-	for (let i = 0; i < 3; i += 1) { await press('Go on'); if (i === 0) await picture('lesson'); }
+	// The page of the chapter comes first, and a slow machine takes its time over it.
+	for (let i = 0; i < 3; i += 1) { await press('Go on', i === 0 ? 120 : 30); if (i === 0) await picture('lesson'); }
 	if (!await heard('LESSON', 20)) throw new Error('No lesson');
 	await page.waitForTimeout(1500); await picture('road_begins');
 	if (phone) await press('Menu');
