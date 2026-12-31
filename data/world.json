@@ -7256,7 +7256,7 @@
 			"english": "The Woman on the Boat",
 			"body": "Hero",
 			"area": "landing",
-			"at": [0, -300],
+			"at": [-34, -3],
 			"turn": 0,
 			"look": 44,
 			"away": true,
@@ -7267,7 +7267,7 @@
 			"english": "Old Pole",
 			"body": "Hero",
 			"area": "bluedoor",
-			"at": [0, -300],
+			"at": [-3, 1],
 			"turn": 0,
 			"look": 88,
 			"away": true,
@@ -7286,7 +7286,7 @@
 				{
 					"if": ["task:visit=1"],
 					"area": "bluedoor",
-					"at": [0, -300],
+					"at": [-3, 1],
 					"turn": 0,
 					"away": true
 				},

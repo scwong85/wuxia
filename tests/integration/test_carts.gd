@@ -103,6 +103,15 @@ func test_the_long_road_and_its_bridge() -> void:
 	assert_true(game.record.story.done.has("twoluo"))
 
 
+func test_the_bridge_stays_mended() -> void:
+	_chapter_two()
+	game.record.story.flags.append_array(["road_chosen", "road_long", "carts_home"])
+	game.walk_to("ridge", "library")
+	_run(1.0)
+	var gap: Dictionary = Zone.piece("ridgecarts")["play"]["gap"]
+	assert_gt(Fighter.land.surface(Terrain.pair(gap["solid"]["at"])), 0.0)
+
+
 func test_nobody_gets_through_the_wall_and_a_cart_can_be_lost() -> void:
 	var it: Carts = _on_the_road(true, ["luo_asked"])
 	_stand(it.front() + Vector3(0, 0, 2))

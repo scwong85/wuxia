@@ -73,6 +73,9 @@ func _set_up() -> void:
 	head = APART * CARTS
 	if on():
 		_remember()
+	elif _about.has("gap") and _game.record.story.flags.has("carts_home"):  # it was mended then, and it stays mended
+		laid = true
+		(_game.scenery as Place).add_solid(_moved_solid(_about["gap"]["solid"]))
 
 
 ## What this hero has done of it already, after they have been somewhere else.
@@ -89,7 +92,7 @@ func _remember() -> void:
 
 
 func on() -> bool:
-	return not over and not spent() and Story.all_hold(_about.get("if", []), _game.record)
+	return not over and not spent() and not _game.record.story.flags.has("carts_home") and Story.all_hold(_about.get("if", []), _game.record)
 
 
 ## The planks lie further away than the carts can be seen.
