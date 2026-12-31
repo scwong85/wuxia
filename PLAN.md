@@ -856,6 +856,8 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The Ones Who Were Taken** (version 0.41.0, asked for by the user): whoever loses some of the forty walkers can win them back. Feng asks for it, also when the quest was finished in an older version. In a hideout southeast of the ring (`takers`, fixed, there only as long as the quest runs) as many people as were lost, six at most, sit tied to a post (`Captives`). One cuts them loose one by one, before the fight or in the middle of it, and each freed walker knocks a raider over with a shovel now and then. It pays what the better ending of Next Town Over would have paid on top, and sets `column_all` for the three carts.
+
 **After the first play of chapter 2** (version 0.40.2):
 
 - The button "Notes" on the quest page never worked: a `Callable` of a page that nobody kept. The book keeps the page now, X switches between the two, and a test presses the buttons.

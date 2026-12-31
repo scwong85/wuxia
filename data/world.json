@@ -6347,6 +6347,19 @@
 					]
 				},
 				{
+					"if": ["task:taken=1"],
+					"text": "~He went from one to the next and touched each of them on the shoulder, and you could see his lips move. “Forty,” he said. “That's everybody. That's everybody, isn't it?” Then he dug around in his winter coat for a while. “We brought this along for whoever needed it,” said Feng. “I guess that's you.”"
+				},
+				{
+					"if": ["task:taken"],
+					"text": "They were at the back of the line. I never turned around. All that way, and I never turned around once."
+				},
+				{
+					"if": ["done:nexttown", "!flag:column_all", "!done:taken"],
+					"text": "I count thirty-some. We were forty when we started out. The raiders have got the rest of us, over in the reeds, southeast. You wouldn't… I don't like to ask.",
+					"then": ["start:taken"]
+				},
+				{
 					"text": "Two blisters and a hat. I've had worse days. I just can't remember any of them."
 				}
 			]
@@ -7430,10 +7443,25 @@
 				},
 				{
 					"if": ["!flag:column_all"],
-					"text": "Feng counted them. Then he counted them again, and it still didn't come out to forty. “They got the rest of us out there,” he said, and nodded at the reeds. “We'll go and look for them. This time we'll know where we're going.”",
-					"gives": ["xp:420", "silver:110", "page:own:2", "choose:gear"]
+					"text": "Feng counted them. Then he counted them again, and it still didn't come out to forty. “They've got the rest of us out there,” he said, and he nodded southeast, at the reeds. “And these folks can't hardly stand up. Would you…” He didn't finish. He'd gone red in the face. Three weeks he'd been on his way to help somebody, and he'd forgotten how you ask for it.",
+					"gives": ["xp:420", "silver:110", "page:own:2", "choose:gear", "start:taken"]
 				}
 			]
+		},
+		"taken": {
+			"name": "被掳的人",
+			"english": "The Ones Who Were Taken",
+			"about": "Raiders dragged some of Feng's people off the road. They're tied up somewhere in the reeds to the southeast.",
+			"area": "reeds",
+			"steps": [
+				{
+					"text": "Find the raiders' hideout in the reeds southeast of the road, and cut the walkers loose",
+					"goal": "flag:column_brought",
+					"at": [66, 74]
+				},
+				{ "text": "Tell Feng that they're on their way home", "goal": "talk:feng" }
+			],
+			"gives": ["xp:100", "silver:50", "page:own:1", "stuff:jade:2", "flag:column_all"]
 		},
 		"unpaid": {
 			"name": "欠饷",
@@ -9486,7 +9514,7 @@
 			"finest": 2,
 			"goods": 2,
 			"stones": 0,
-			"tasks": ["rice", "nexttown", "unpaid"],
+			"tasks": ["rice", "nexttown", "taken", "unpaid"],
 			"things": ["payslip"],
 			"forgets": [
 				"rice_",

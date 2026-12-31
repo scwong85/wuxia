@@ -1,6 +1,6 @@
 # Chapter 2 guide · what is in the game now
 
-**The first half of the chapter: the White Reeds and the Old Camp Valley** (version 0.40.2). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
+**The first half of the chapter: the White Reeds and the Old Camp Valley** (version 0.41.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
 
 **Where it ends for now:** with what you tell Bean at the last tent. The three carts of rice, the Landing, the crossing and the last two quests are not built yet.
 
@@ -49,7 +49,9 @@ Quest 3 begins with the peddler near the tea stand, once quest 2 is done. That a
 | | "I'm taking you home to your mother." | He lives in the eastern hamlet |
 | | "You'll answer to the village elder." | He sweeps for the elder there, and you have his seven silver |
 
-**The forty walkers.** Losing some of them only makes the reward smaller, and Feng says that they will look for the missing. A red 打 over a raider means that he is grabbing at the walkers: strike him down.
+**Side quest: The Ones Who Were Taken** 被掳的人. Feng offers it if you lost any of the forty. The missing sit tied to a post in a hideout in the southeast. Come from the south and cut them loose before the raiders notice you: each of them then knocks raiders over with a shovel. You gain 100 experience, 50 silver, 1 page and 2 jade dust, which is what the better ending pays on top, and all forty count as saved.
+
+**The forty walkers.** A red 打 over a raider means that he is grabbing at the walkers: strike him down.
 
 **Enemies in both lands are stronger since 0.40.2,** and one more of them strikes at once. An ordinary group takes about 20 to 30% of the health of a level 10 hero, where it used to take 10%.
 

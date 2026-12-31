@@ -5015,7 +5015,8 @@
 				{ "piece": "teahill", "at": [2, -6] },
 				{ "piece": "reedmarch", "at": [20, 40] },
 				{ "piece": "matyard", "at": [20, 40] },
-				{ "piece": "cleanpeddler", "at": [-66, 16] }
+				{ "piece": "cleanpeddler", "at": [-66, 16] },
+				{ "piece": "takers", "at": [66, 74] }
 			],
 			"paint": [],
 			"marks": [
@@ -5032,11 +5033,11 @@
 				[96, -60],
 				[84, -26],
 				[104, 46],
-				[66, 74],
 				[-18, 76],
 				[-92, 40],
 				[-112, 76],
-				[-60, -22]
+				[-60, -22],
+				[128, -70]
 			],
 			"filled": 11,
 			"always": ["strawmen", "hidenseek", "reedfire", "reedbones"],
@@ -5044,7 +5045,8 @@
 			"quiet": [
 				{ "at": [2, -6], "size": [44, 40] },
 				{ "at": [20, 40], "size": [104, 72] },
-				{ "at": [136, 12], "size": [34, 44] }
+				{ "at": [136, 12], "size": [34, 44] },
+				{ "at": [66, 74], "size": [40, 40] }
 			],
 			"reeds": {
 				"apart": 1.35,
@@ -8519,6 +8521,42 @@
 				{ "kind": "Grass", "at": [1.4, 1.8] },
 				{ "kind": "Jar", "at": [-7.6, 2.6], "size": 0.7 }
 			]
+		},
+		"takers": {
+			"name": "水寇窝子",
+			"english": "The Hideout",
+			"reach": 10,
+			"solids": [
+				{ "kind": "tent", "at": [-5.4, -6.4], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [4.8, -7], "size": [4.2, 3.8], "top": 2.5 }
+			],
+			"props": [
+				{ "kind": "Crate", "at": [-1.6, -7.4], "turn": 15 },
+				{ "kind": "Crate", "at": [-0.4, -7.8] },
+				{ "kind": "Jar", "at": [1.2, -7.2] },
+				{ "kind": "Banner", "at": [8, -3.6], "size": 1.2 }
+			],
+			"paint": [{ "what": "path", "at": [0, -1], "size": [17, 15] }],
+			"bands": [
+				{
+					"foes": { "hammerer": 1, "raider": 6, "cutter": 2 },
+					"at": [0, -3.4],
+					"roam": 2.4,
+					"sight": 6.5,
+					"tier": 2,
+					"if": ["task:taken"],
+					"gives": ["silver:40", "xp:30"],
+					"gear": 1,
+					"called": true
+				}
+			],
+			"play": {
+				"kind": "captives",
+				"if": ["task:taken"],
+				"post": [0, 5.2],
+				"home": [-30, -16],
+				"gives": ["flag:column_brought"]
+			}
 		}
 	},
 	"blessings": {

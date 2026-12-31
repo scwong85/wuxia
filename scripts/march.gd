@@ -347,6 +347,8 @@ func _wake() -> void:
 	var effects: Array = _about["ends"].duplicate()
 	if lost == 0:
 		effects.push_front("flag:" + str(_about["all"]))
+	else:
+		effects.push_front("flag:%s%d" % [Captives.LOST, lost])
 	_game._after_talk(_game.record.story.act(effects, _game.record))
 
 
