@@ -856,6 +856,17 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The second half of chapter 2** (version 0.42.0, asked for by the user; steps 4 to 6 of `docs/arc-1-chapter2-play.md`):
+
+- **Three Carts** (`Carts`): an escort on either of two roads, the reeds or the new land `ridge`, whose sides fall away (`abyss`). Who helps depends on earlier choices: Luo's wall of shields, his men at their gates, the people with the shovels. The whole state is one tide code, so it can be shared. Only enemies within 24 m of the carts stop them.
+- **The Landing** (`landing`) has a river that comes and goes: `Tides`, switched on by `tides` in a zone (edges, refuges, boats with a low and a high place). A growing shape in `Terrain` has `within`, the cells that it may ever touch. At high water the bed is swift water, boats are floors, heroes are carried to a refuge for 6% of their health, and foes who fight there are swept away and count as beaten.
+- **Events:** `StuckBoat`, `SwimChest`, `MudBell`, and `Echoes` for both the pool and the dry well: copies that do what the hero did some breaths ago and can only be hit by each other.
+- **Quiet scenes that are played:** `RiverBreath` (hold and let go of attack with the river), `Crossing` (thirty-four men walk past, nothing can be fought), `ThreePoints` (close three points on a man who must not be hurt; teaches 问脉手). `keeps_still()` of a set piece keeps the hero in place.
+- **Two endings:** what the hero tells the mender (`told_mender`) leads to `Visitors` (each finished sentence takes one of three memories, `saved_boots`, `saved_rope`, `saved_snow`) or to `GirlGuard` (the oar with 103 strokes).
+- A step of a task can have `if`: it is passed over by whoever chose otherwise.
+- Clothes with a dye of -1 are gray, and nobody can choose them: they belong to the men in gray.
+- **Not built:** the net wives, the kennel, the buffalo and the army's cellar.
+
 **The Ones Who Were Taken** (version 0.41.0, asked for by the user): whoever loses some of the forty walkers can win them back. Feng asks for it, also when the quest was finished in an older version. In a hideout southeast of the ring (`takers`, fixed, there only as long as the quest runs) as many people as were lost, six at most, sit tied to a post (`Captives`). One cuts them loose one by one, before the fight or in the middle of it, and each freed walker knocks a raider over with a shovel now and then. It pays what the better ending of Next Town Over would have paid on top, and sets `column_all` for the three carts.
 
 **After the first play of chapter 2** (version 0.40.2):

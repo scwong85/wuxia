@@ -1,6 +1,6 @@
 # Chapter 2 as a game · 过路人 People on the Road
 
-**Steps 1 to 3 are built (versions 0.38.0 to 0.40.0), the rest is a plan.** What is in the game now, and what to look at when testing, is in the [chapter 2 guide](arc-1-chapter2-guide.md). The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
+**Steps 1 to 5 and the main story of step 6 are built (versions 0.38.0 to 0.42.0). The rest of the side quests is a plan.** What is in the game now, and what to look at when testing, is in the [chapter 2 guide](arc-1-chapter2-guide.md). The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
 
 | You said | What this plan does |
 | --- | --- |
@@ -228,9 +228,9 @@ Each step is playable, goes to the branch `test`, and waits for your word.
 1. **The repairs in chapter 1.** They build the mark and the hints that chapter 2 needs anyway
 2. **The White Reeds** with M1, M2 and four of its events. *You play it, and we know whether the lands feel different.* **Built in 0.39.0**, with five events: the scarecrow, the fire, hide and seek, the mat yard and the peddler with clean shoes. The buffalo wait until the end, because they need a new body
 3. **The Old Camp Valley** with M3, Bean and the finds by region. **Built in 0.40.0**, with five events: the password, the logs, one at a time, thirty paces and the sick tent. The kennel waits, because dogs need a new body
-4. **Three Carts** (M4) and the two men named Luo
-5. **The Landing** with M5, the crossing and Three Points
-6. **M6, M7,** the rest of the side quests, the cellar, and the chapter in the chapter selection
+4. **Three Carts** (M4) and the two men named Luo. **Built in 0.42.0**
+5. **The Landing** with M5, the crossing and Three Points. **Built in 0.42.0**, without the net wives, who need a new body
+6. **M6, M7,** the shoes and the dry well: **built in 0.42.0.** Still open: the rest of the side quests, the cellar, and the chapter in the chapter selection
 
 **If something has to go,** I'd drop the dogs, the buffalo and the net wives first. Each needs a new body, and the chapter stands without them.
 

@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -41,6 +41,26 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return Bouts.new(game, index, about)
 		"paces":
 			return Paces.new(game, index, about)
+		"carts":
+			return Carts.new(game, index, about)
+		"stuckboat":
+			return StuckBoat.new(game, index, about)
+		"swimchest":
+			return SwimChest.new(game, index, about)
+		"mudbell":
+			return MudBell.new(game, index, about)
+		"echoes":
+			return Echoes.new(game, index, about)
+		"breath":
+			return RiverBreath.new(game, index, about)
+		"crossing":
+			return Crossing.new(game, index, about)
+		"points":
+			return ThreePoints.new(game, index, about)
+		"visitors":
+			return Visitors.new(game, index, about)
+		"girlguard":
+			return GirlGuard.new(game, index, about)
 		"captives":
 			return Captives.new(game, index, about)
 		"logs":
@@ -114,6 +134,11 @@ func did(_what: String) -> void:
 ## What the hero can do with their hands here, also in the middle of a fight: {text, call}, or {}.
 func at_hand() -> Dictionary:
 	return {}
+
+
+## The hero sits or stands here and does nothing else.
+func keeps_still() -> bool:
+	return false
 
 
 ## More to see on the map.

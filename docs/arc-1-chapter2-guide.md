@@ -1,8 +1,8 @@
 # Chapter 2 guide · what is in the game now
 
-**The first half of the chapter: the White Reeds and the Old Camp Valley** (version 0.41.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
+**The whole main story of chapter 2** (version 0.42.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
 
-**Where it ends for now:** with what you tell Bean at the last tent. The three carts of rice, the Landing, the crossing and the last two quests are not built yet.
+**Where it ends:** at night in the stacks, with the verse and the end-of-chapter card.
 
 **How to start:** finish chapter 1, or choose chapter 2 in the chapter selection. A hero who is below level 7 begins it at level 7.
 
@@ -12,21 +12,26 @@ The most important first. The bots and tests can't judge these things.
 
 | | Look at | The question |
 | --- | --- | --- |
+| **new 1** | **The river at the Landing** | When the bell rings, do you know at once where to climb? Is a minute of low water enough? Did the river ever surprise you in a way that felt unfair? |
+| **new 2** | **The night at Old Pole's** | Hold attack while the ring grows, let go while it shrinks. Is it calm, or a chore? Is it too long? |
+| **new 3** | **Three Carts** | Is it clear when to call "Stand!" and when "Push!"? Which road did you take, and was the mule too slow? |
+| **new 4** | **Visitors** | Did you see who was about to speak? Would you play the chapter again to answer the mender differently? |
+| **new 5** | **Echoes** (the pool, the dry well) | Did you find out without reading it that your blows do nothing, and that they can hit each other? |
 | **1** | **The sentries of the valley**, on the phone above all | Is the ink of their sight easy to see? Do you have enough time to step out of it? Is eight seconds until the gong fair? |
 | **2** | **Big Luo** | Did you work out the flag before the game told you? Can you see the flag bearer in the crowd? Is the flag clearly better than striking only Luo? |
 | **3** | **The three ways in** | Did you notice there were three? Try the cliff or the cook's hole once, not only the gate. Does each feel like a way of its own? |
 | **4** | **Next Town Over** in the reeds | Do you understand that the people must not be fought, and that the signposts turn them? |
-| **5** | **Smoothness on the phone** | The two heaviest places: the walkers in the reeds with raiders around them, and Luo's ring of twenty men. Any stutter or slow motion? |
+| **5** | **Smoothness on the phone** | The two heaviest places: the walkers in the reeds with raiders around them, and Luo's ring of twenty men. Any stutter or slow motion? New: the thirty-four men crossing the river at night |
 | **6** | **Variety** | Do the two lands feel different from each other and from chapter 1? Which event was dull? |
 | **7** | **Difficulty** | Your level when you arrive in the valley and when you leave it, how often you fell, and how many remedies Luo cost you |
 | **8** | **The story** | Any line that sounds wrong or doesn't follow, in either language. Do people stand calmly when nobody fights? |
 | **9** | **The map button** | D-pad up opens the map, B closes it. Change it once in Settings, Controls |
 
-**Not checked by me:** a real phone, and the valley played by several people. If you play together, please try Luo and the logs.
+**Not checked by me:** a real phone, and the lands of this chapter played by several people. If you play together, please try Luo, the carts and the river.
 
 **When something goes wrong,** a screenshot helps most, with the name of the land and what you did just before.
 
-**Known gaps, no need to report them:** no kennel in the valley and no buffalo in the reeds. The scrap at the crooked pine hints at the army's cellar, which can't be entered yet.
+**Known gaps, no need to report them:** no kennel in the valley, no buffalo in the reeds and no net wives at the Landing. The scrap at the crooked pine hints at the army's cellar, which can't be entered yet.
 
 ## 2. Main quests
 
@@ -36,6 +41,11 @@ The most important first. The bots and tests can't judge these things.
 | 2 | **Next Town Over** 下一处 | White Reeds | Turn three signposts so that forty walkers go in a ring, and keep the raiders off them | 420 experience, 110 silver, 2 pages, choose one of three |
 | ↳ | *All forty get home* | | | 520 experience, 160 silver, 3 pages, choose one of three, 2 jade dust |
 | 3 | **Unpaid** 欠饷 | Old Camp Valley | Reach the last tent, beat Big Luo, hear him out, talk to Bean | 460 experience, 130 silver, 2 pages, choose one of three |
+
+| 4 | **Three Carts** 三车米 | White Reeds or the Ridge | Bring three carts of rice to the library, by the short road or the long one | 580 experience, 110 silver, 2 pages. Two carts: 640, 130 silver, choose one of three. All three: 720, 160 silver, 3 pages, choose one of three, 2 jade dust |
+| 5 | **The Lowest Water** 最浅的水 | The Landing | Ask somebody "What did you do that summer?", find the blue door, sit with Old Pole through the night | 560 experience, 60 silver, 2 pages, and the 内功 **养息诀** |
+| 6 | **How Did He Tell It?** 他是怎么说的 | Library | Your master, Yan's sheet, and the man who mends books | 240 experience, 1 page |
+| 7 | **Visitors** 客人 | The blue door, or the library's bridge | Depends on what you told the mender, see below | 640 to 700 experience, 80 silver, 2 pages, choose one of three |
 
 Quest 3 begins with the peddler near the tea stand, once quest 2 is done. That also opens the road east.
 
@@ -48,6 +58,31 @@ Quest 3 begins with the peddler near the tea stand, once quest 2 is done. That a
 | **Bean** | "Where do you want to go?" | He cooks in the library, and there is a stew for you |
 | | "I'm taking you home to your mother." | He lives in the eastern hamlet |
 | | "You'll answer to the village elder." | He sweeps for the elder there, and you have his seven silver |
+
+**Three Carts.** The mule walks only while you stay beside it. The enemies come for the rice, not for you.
+
+| Road | What it is like |
+| --- | --- |
+| **The short road**, through the reeds | More and stronger bands. If you asked Big Luo what he wanted, he comes along with a wall of shields: call "Stand!" when they come and "Push!" when they are close to the shields. "Down!" is for arrows |
+| **The long road**, over the Ridge | Fewer bands and a broken bridge: find the planks. If you sent Luo's men home, they stand at their gates and tell you what waits ahead, so some bands never come |
+
+A stuck wheel has to be lifted three times. If all forty walkers got home, people with shovels do it for you, and need only one plank for the bridge.
+
+**The mender's question** decides the end of the chapter:
+
+| You say | Two nights later |
+| --- | --- |
+| "Tell him about Old Pole" | Three men in gray sit at Old Pole's bed. Strike whoever is about to speak (说). Each sentence that is finished takes one of his three memories: the boots, the rope, the snow. What you save, he keeps in some way |
+| Either of the other two answers | The girl from the pier brings you his oar. Two men in gray want it. Stay between them and her, and strike the one who reaches (取) |
+
+**Side quests**
+
+| Quest | Where it begins | What you do | You gain |
+| --- | --- | --- | --- |
+| **Two Men Named Luo** 两个姓罗的 | The pay slip, after quest 3 | Take it to Steward Luo in the library, or bring him Big Luo | 160 experience, 40 silver, choose one of three |
+| **Three Points** 三点 | Su He, after the night at Old Pole's | Close three points on a big man without hurting him: step back while he throws himself about, step in when he is out of breath. Then six raiders | 260 experience, 40 silver, and the style **问脉手** |
+| **The Shoes** 那双鞋 | Ah Shu's question in quest 1 | Get them from your aunt at the tea stand, bring them to Shu | 140 experience, 20 silver, 1 page |
+| **The Dry Well** 枯井 | The reed cutter in the White Reeds, after quest 1 | Echoes, see the Landing | 160 experience, 60 silver, the stone **回音石**, 1 find |
 
 **Side quest: The Ones Who Were Taken** 被掳的人. Feng offers it if you lost any of the forty. The missing sit tied to a post in a hideout in the southeast. Come from the south and cut them loose before the raiders notice you: each of them then knocks raiders over with a shovel. You gain 100 experience, 50 silver, 1 page and 2 jade dust, which is what the better ending pays on top, and all forty count as saved.
 
@@ -97,12 +132,29 @@ At the end a flag lies in the grass. Pick it up.
 
 After Luo is beaten, his soldiers no longer fight.
 
-## 5. What lies in the two lands
+## 5. The Landing
+
+**The rule:** the river comes and goes, all the time. About a minute of low water, eight seconds of bell, ten in which it rises, half a minute of high water. While it is out you can walk and fight on its bed. When the bell rings, climb on a pier, a boat or a rock. The river does you little harm: it carries you to a pier and takes a sixteenth of your health. Enemies who fight on the bed when it comes are swept away, and that counts as a win.
+
+| Event | What to do | You gain |
+| --- | --- | --- |
+| **Stuck** 陷船 | Two ropes, the ballast, then push, before the river comes | 60 silver, 120 experience, jade dust, 2 finds |
+| **The Chest That Swims** 漂箱 | Only at high water: keep up with it over the piers and catch it at the edge | 70 silver, 90 experience, a stone, 2 finds |
+| **The Bell in the Mud** 沉钟 | It says DO NOT. Ring it all the same: three waves, and the river | 160 silver, 220 experience, 1 page, 2 jade dust, 5 finds |
+| **The One in the Water** 水里的人 | Four copies of you, on the eastern shore. Your blows do nothing. They strike where you just were, so run in a circle and let them hit each other | 80 silver, 160 experience, 2 Clear Breath Powders, 2 finds |
+| **以物易物** Swapping | The boy with the snails, Third Aunt, the old boatwright, and back | 120 experience, 3 jade dust, choose one of three |
+
+Ask the net mender and the boatman what they did that summer. Both answers go into your notes.
+
+## 6. What lies in the lands
 
 | Land | Enemies | of them strong bands | Finds | Steles | Silver |
 | --- | --- | --- | --- | --- | --- |
 | White Reeds 白苇荡 | about 155, and the raiders around the walkers | 4 | about 19 | 5 | about 900 |
 | Old Camp Valley 老营谷 | about 127 | 3 | about 17 | 3 | about 980 |
+
+| The Ridge 山梁 | about 44, and those who come for the carts | none | few | none | not counted |
+| The Landing 渡头 | about 97 | 3 | not counted | 2 | not counted |
 
 Finds are pieces of equipment from bands, chests and events. The rewards of the quests come on top. 珍品 stays the best grade.
 
@@ -112,9 +164,10 @@ Finds are pieces of equipment from bands, chests and events. The rewards of the 
 | --- | --- |
 | White Reeds | 竹节 Bamboo-Jointed weapons (faster), 蓑衣 Straw Raincoat (less inner damage, more posture). *Only here* |
 | Old Camp Valley | 寒铁 Cold Iron, 夹棉袍 Quilted Robe, and 旧铜钱 Worn Coin (12% more silver from people and tasks, *only here*) |
+| The Landing | 百磨 Honed weapons, 千层底 Thick Cloth Soles, 清玉 Clear Jade |
 
 **Known from chapter 1,** not in every layout: the resting peddler, the river shrine, the old hunter's bet, boars, snakes and the tiger's den; in the reeds also a wounded traveller and a raiders' camp. Scattered about are thieves, trapped chests, chests on rocks and small chests.
 
-**Notes on the main story:** ten in this half, in the quest page under "Notes".
+**Notes on the main story:** seventeen in all, in the quest page under "Notes".
 
-**Levels:** planned are 7 to 9 on arrival in the reeds. How far the two lands lift a hero has not been measured. That is why your levels are among the things to watch for.
+**Levels:** planned are 7 to 9 on arrival in the reeds. How far the lands lift a hero has not been measured. That is why your levels are among the things to watch for.

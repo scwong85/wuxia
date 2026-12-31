@@ -84,6 +84,11 @@ func relief(p: Vector2) -> float:
 	return best
 
 
+## After something was changed that lies in the cells.
+func sort_again() -> void:
+	_sorted = -1
+
+
 ## And something that is gone again, such as ice.
 func remove(solid: Dictionary) -> void:
 	solids.erase(solid)
@@ -116,15 +121,20 @@ func _sort() -> void:
 static func _put_in_cells(shapes: Array[Dictionary], cells: Dictionary[Vector2i, Array]) -> void:
 	cells.clear()
 	for one: Dictionary in shapes:
+		var middle: Vector2 = one["at"]
 		var size: Vector2 = one["half"]
-		if one["round"]:
+		if one.has("within"):  # it moves or grows, and never leaves this Rect2
+			var whole: Rect2 = one["within"]
+			middle = whole.get_center()
+			size = whole.size * 0.5
+		elif one["round"]:
 			size = Vector2(size.x, size.x)
 		else:
 			var turn: float = one["turn"]
 			size = Vector2(absf(cos(turn)) * size.x + absf(sin(turn)) * size.y, absf(sin(turn)) * size.x + absf(cos(turn)) * size.y)
 		size += Vector2(MARGIN, MARGIN)
-		var from: Vector2i = _cell((one["at"] as Vector2) - size)
-		var to: Vector2i = _cell((one["at"] as Vector2) + size)
+		var from: Vector2i = _cell(middle - size)
+		var to: Vector2i = _cell(middle + size)
 		for x: int in range(from.x, to.x + 1):
 			for y: int in range(from.y, to.y + 1):
 				if not cells.has(Vector2i(x, y)):

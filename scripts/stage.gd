@@ -535,6 +535,8 @@ func act(action: String) -> void:
 	if action == "map":
 		if ready_to_play and shows_map():
 			open_map()
+	elif keeps_still():
+		return
 	elif ready_to_play and not auto_play and action == "remedy":
 		use_remedy()
 	elif ready_to_play and not auto_play:
@@ -546,6 +548,11 @@ func act(action: String) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and ready_to_play and not back():
 		get_tree().quit()
+
+
+## Whether the hero does nothing now but watch or breathe, whatever is pressed.
+func keeps_still() -> bool:
+	return false
 
 
 ## Alone, the fight waits while the settings are open. With friends in the room it cannot.
@@ -584,8 +591,11 @@ func _go_on(delta: float) -> void:
 		var stick: Vector2 = Settings.stick()
 		hero.wish = Vector3(stick.x, 0, stick.y)
 		hero.aim = _aim()
-		_aim_leap(delta)
-		_keep_striking(delta)
+		if keeps_still():
+			hero.wish = Vector3.ZERO
+		else:
+			_aim_leap(delta)
+			_keep_striking(delta)
 	# The hero goes first, so a parry pressed now meets a blow that lands in this frame.
 	hero.advance(delta, now, camera.basis.z)
 	for ally: Ally in shared.allies.values():

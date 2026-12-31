@@ -34,6 +34,7 @@ var _chests: Dictionary[int, Node3D] = {}
 var ferry: FerryFight = null
 var reeds: Reeds = null
 var watch: Watch = null
+var tides: Tides = null
 var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
 var _drummed: Dictionary[Foe, bool] = {}
 var _marks: Dictionary[Band, LeadMark] = {}
@@ -68,6 +69,8 @@ func _init(game: Journey, id: String) -> void:
 		reeds = Reeds.new(game)
 	if about.has("watch"):
 		watch = Watch.new(game)
+	if about.has("tides"):
+		tides = Tides.new(game, about["tides"])
 	_open_ways(false)
 
 
@@ -116,6 +119,8 @@ func tick(delta: float) -> void:
 		reeds.tick(delta)
 	if watch != null:
 		watch.tick(delta)
+	if tides != null:
+		tides.tick(delta)
 	_point_out()
 	_hear_the_drum()
 	_wake_and_rest()
@@ -149,6 +154,11 @@ func at_hand() -> Dictionary:
 		if not one.at_hand().is_empty():
 			return one.at_hand()
 	return watch.at_hand() if watch != null else {}
+
+
+## Whether an event has the hero sitting or standing where they are, so that no button moves them.
+func keeps_still() -> bool:
+	return plays.any(func(one: SetPiece) -> bool: return one.keeps_still())
 
 
 ## What a fight with a trick keeps on the screen for a hero who has fallen there more than once.
@@ -221,6 +231,8 @@ func leave() -> void:
 		one.leave()
 	if watch != null:
 		watch.leave()
+	if tides != null:
+		tides.leave()
 
 
 ## One enemy for each frame, so that nobody notices. The keeper makes them near everybody, the others near their own hero.
@@ -431,8 +443,10 @@ func _open_ways(now: bool = true) -> void:
 		(_game.scenery as Place).add_solid(spot["opens"])
 		if now:
 			_game.hud.small_map.look_again()
-			_game.hud.toast("The planks are down again. The bridge is open.", PaperTheme.SEAL, 6.0)
-			_game.impact.sound.play("land")
+			var news: String = spot["opens"].get("text", "The planks are down again. The bridge is open.")
+			if news != "":
+				_game.hud.toast(news, PaperTheme.SEAL, 6.0)
+				_game.impact.sound.play("land")
 
 
 func beaten(band: Band) -> void:
@@ -580,6 +594,8 @@ func status() -> String:
 			return one.status()
 	if watch != null and watch.status() != "":
 		return watch.status()
+	if tides != null and tides.status() != "":
+		return tides.status()
 	if wager >= 0:
 		return Words.say("The bet: %d more in %d seconds") % [maxi(_due, 0), ceili(left)]
 	if not blessed.is_empty():
@@ -589,7 +605,7 @@ func status() -> String:
 		return World.area(_game.area())["name"]
 	if leads != "" and not QuestList.shows(_game) and _game.record.story.place_of(leads) == _game.area():
 		return "%s   ·   %s" % [World.area(_game.area())["name"], _game.record.story.step_text(leads)]
-	if _total == 0:
+	if _total == 0 or World.area(_game.area()).get("inside", false):
 		return World.area(_game.area())["name"]
 	return Words.say("%s   ·   %d of %d beaten") % [World.area(_game.area())["name"], felled_count(), _total]
 

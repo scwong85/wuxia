@@ -16,6 +16,7 @@ var _made: Dictionary
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _taken: Array[Vector3] = []  ## x, z and radius of what stands there
 var _foes: int = 0
+var _ground: Array[Dictionary] = []  ## with an abyss around it: what there is to stand on
 
 
 static func about(id: String) -> Dictionary:
@@ -48,6 +49,11 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
 		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
+	if _about.get("abyss", false):
+		_made["abyss"] = true
+		_made["floors"] = _about["floors"]
+		for one: Dictionary in _made["floors"]:
+			_ground.append(Terrain._shape(one))
 	for one: Dictionary in _made["solids"]:
 		if not one["kind"] in ["level", "stakes"]:  # the land itself, and what runs all around a part of it
 			_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
@@ -84,6 +90,8 @@ func _take(at: Array, radius: float) -> void:
 ## Metres from here to the nearest thing that stands somewhere already.
 func _room(at: Vector2) -> float:
 	var least: float = INF
+	if not _ground.is_empty() and not _ground.any(func(one: Dictionary) -> bool: return Terrain.covers(one, at, -1.6)):
+		return -1.0
 	for one: Vector3 in _taken:
 		least = minf(least, Vector2(one.x, one.y).distance_to(at) - one.z)
 	for water: Dictionary in _about.get("water", []):

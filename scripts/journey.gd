@@ -2091,6 +2091,10 @@ func quest_spot(id: String) -> Vector3:
 	return Vector3.INF
 
 
+func keeps_still() -> bool:
+	return zone != null and zone.keeps_still()
+
+
 func shows_map() -> bool:
 	return record != null
 

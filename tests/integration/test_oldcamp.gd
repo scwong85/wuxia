@@ -392,7 +392,7 @@ func test_there_is_room_for_every_band_in_any_layout() -> void:
 	var many: int = int(OS.get_environment("LAYOUTS")) if OS.has_environment("LAYOUTS") else 20
 	var first: int = int(OS.get_environment("FIRST_LAYOUT"))
 	var digs: Vector2 = Vector2(-11.6, 73.7)  # where the scrap at the crooked pine leads to
-	for id: String in ["oldcamp", "reeds"]:
+	for id: String in ["oldcamp", "reeds", "ridge", "landing"]:
 		for i: int in many:
 			World.grounds[id] = first + i
 			Fighter.land = Terrain.from_layout(StyleData.place(World.area(id)["place"]))

@@ -303,7 +303,7 @@ static func is_main(id: String) -> bool:
 
 ## What was done in a task before its present step.
 func steps_behind(id: String) -> PackedStringArray:
-	return PackedStringArray(World.task(id)["steps"].slice(0, int(tasks[id]["step"])).map(func(step: Dictionary) -> String: return _named(step["text"])))
+	return PackedStringArray(World.task(id)["steps"].slice(0, int(tasks[id]["step"])).filter(func(step: Dictionary) -> bool: return Array(step.get("if", [])).all(func(one: String) -> bool: return flags.has(one.get_slice(":", 1)) != one.begins_with("!"))).map(func(step: Dictionary) -> String: return _named(step["text"])))
 
 
 ## Passes over steps that this hero has done before, and ends the task after its last.
@@ -311,6 +311,9 @@ func _go_on(id: String, hero: HeroRecord) -> PackedStringArray:
 	var steps: Array = World.task(id)["steps"]
 	var news: PackedStringArray = []
 	while tasks.has(id) and int(tasks[id]["step"]) < steps.size():
+		if not all_hold(steps[int(tasks[id]["step"])].get("if", []), hero):  # a step that is only for those who chose otherwise
+			tasks[id] = {"step": int(tasks[id]["step"]) + 1, "count": 0}
+			continue
 		var goal: PackedStringArray = goal_of(id)
 		if not (goal[0] == "win" and holds("won:" + goal[1], hero) or goal[0] == "visit" and seen.has(goal[1]) or goal[0] == "flag" and flags.has(goal[1]) or goal[0] == "flags" and _begin_with(goal[1]) >= int(goal[2]) \
 				or goal[0] == "have" and items.get(goal[1], 0) >= int(goal[2]) or goal[0] == "do" and goal[1] == "points" and hero.points_left() == 0 \
