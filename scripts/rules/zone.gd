@@ -74,6 +74,7 @@ func make(id: String, zone_seed: int) -> Dictionary:
 		_put_piece(pool[i], Terrain.pair(open[i]), _rng.randf() < 0.5)
 	for mark: Dictionary in _made["marks"]:
 		_take(mark["at"], 5.0)
+	_leave_room_for_people(id)
 	_scatter()
 	_hide_the_stone()
 	_groups()
@@ -81,6 +82,18 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	if _about.has("reeds"):
 		_grow_reeds(_about["reeds"])
 	return _made
+
+
+## No rock where somebody stands, nor in a way out.
+func _leave_room_for_people(id: String) -> void:
+	for area: String in StyleData.world()["areas"]:
+		if StyleData.world()["areas"][area].get("zone", "") != id:
+			continue
+		for way: Dictionary in StyleData.world()["areas"][area].get("exits", []):
+			_take(way["at"], 3.0)
+		for one: Dictionary in StyleData.world()["people"].values():
+			if one["area"] == area:
+				_take(one["at"], 2.0)
 
 
 func _take(at: Array, radius: float) -> void:
