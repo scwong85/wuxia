@@ -2,7 +2,7 @@ class_name NamelessGrave
 extends SetPiece
 ## A grave with something lying on it and a board with nothing on it. Somebody who is still alive remembers whose it was. The hero says the
 ## name, one of those they have been told. A wrong one costs nothing.
-##   "name": key in NAMES   "thing": what lies there   "looks": what one sees   "right": what happens   "gives"
+##   "who": key in NAMES   "thing": what lies there   "looks": what one sees   "right": what happens   "gives"
 ##   With "row" there are so many graves side by side, and all their names are read out at once, once the flag "known" is there.
 
 const REACH: float = 2.0
@@ -66,7 +66,7 @@ func _ask() -> void:
 
 
 func _say_it(id: String) -> void:
-	if id == _about["name"]:
+	if id == _about["who"]:
 		_right()
 	else:
 		_game.talk.say("", "You said it out loud. The wind went by, and that was all. It wasn't his.")

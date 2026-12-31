@@ -57,7 +57,7 @@ func test_a_grave_wants_the_right_name() -> void:
 	_at("oldcamp", "reeds", {"names": 0}, ["alive_luo"])
 	var graves: Array = game.zone.plays.filter(func(one: SetPiece) -> bool: return one is NamelessGrave)
 	assert_eq(graves.size(), 3)
-	var grave: NamelessGrave = graves.filter(func(one: NamelessGrave) -> bool: return one._about["name"] == "he")[0]
+	var grave: NamelessGrave = graves.filter(func(one: NamelessGrave) -> bool: return one._about["who"] == "he")[0]
 	_stand(grave.place([0, 1.2]))
 	(grave.at_hand()["call"] as Callable).call()
 	assert_true(game.talk.open(), "one can only look")
@@ -95,7 +95,7 @@ func test_thirty_one_names() -> void:
 	assert_eq(_step("names"), 3)
 	game.walk_to("oldcamp", "reeds")
 	_run(0.3)
-	var row: NamelessGrave = game.zone.plays.filter(func(one: SetPiece) -> bool: return one is NamelessGrave and one._about["name"] == "seven")[0]
+	var row: NamelessGrave = game.zone.plays.filter(func(one: SetPiece) -> bool: return one is NamelessGrave and one._about["who"] == "seven")[0]
 	_stand(row.place([3, 1.2]))
 	(row.at_hand()["call"] as Callable).call()
 	await _listen()

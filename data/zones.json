@@ -10090,7 +10090,7 @@
 			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
 			"play": {
 				"kind": "grave",
-				"name": "he",
+				"who": "he",
 				"thing": "shoes",
 				"flag": "named_he",
 				"looks": "Somebody had put a pair of shoes on the grave. They'd been polished, not lately. They were both for the left foot.",
@@ -10105,7 +10105,7 @@
 			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
 			"play": {
 				"kind": "grave",
-				"name": "bai",
+				"who": "bai",
 				"thing": "flute",
 				"flag": "named_bai",
 				"looks": "There was a flute on this one, cut from a bamboo cane. It had been there for so long that it had started to split. If the wind stood right, it still made a sound.",
@@ -10120,7 +10120,7 @@
 			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
 			"play": {
 				"kind": "grave",
-				"name": "shao",
+				"who": "shao",
 				"thing": "ladle",
 				"flag": "named_shao",
 				"looks": "There was a ladle stuck in the earth, handle up. It was a big one, the kind you'd cook with for thirty. The rim was dented all the way around.",
@@ -10135,7 +10135,7 @@
 			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
 			"play": {
 				"kind": "grave",
-				"name": "tian",
+				"who": "tian",
 				"thing": "dice",
 				"flag": "named_tian",
 				"looks": "Three dice lay on the grave, side by side. Somebody must have come by to turn them over, after every storm. They showed three sixes.",
@@ -10150,7 +10150,7 @@
 			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
 			"play": {
 				"kind": "grave",
-				"name": "lu",
+				"who": "lu",
 				"thing": "float",
 				"flag": "named_lu",
 				"looks": "It was a small grave. There was a fishing float on it, whittled out of cork and painted red, and somebody had tied a new string to it not long ago.",
@@ -10165,7 +10165,7 @@
 			"paint": [{ "what": "path", "at": [0, 0.8], "size": [12.8, 3] }],
 			"play": {
 				"kind": "grave",
-				"name": "seven",
+				"who": "seven",
 				"thing": "",
 				"flag": "seven_named",
 				"looks": "Seven boards in a row, behind the last tent, all cut from the same plank. There was nothing written on any of them. Somebody had meant to come back and do it.",
