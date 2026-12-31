@@ -856,6 +856,17 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The herd, the kennel and the net wives** (version 0.44.0, asked for by the user; the last events of `docs/arc-1-chapter2-play.md`):
+
+- **New bodies:** Mastiff and Buffalo, built by `art/blender/build_beasts.py` like the other animals.
+- **`Herd`** (White Reeds): seven buffalo that nobody can hurt. Noise makes them run in one of 32 directions, away from the hero; the direction is part of the tide code, so every game of a party sees the same run. Ordinary raiders fall at once, somebody big loses half.
+- **`Kennel`** (Old Camp Valley): opened by a hero, the dogs are friends for 90 seconds and hold enemies (`be_held` with a thread); opened by their master's whistle, they are his second band.
+- **`NetWives`** (The Landing): a net falls where it was thrown and catches whoever is there, thrower's sister included; three racks can be cut. Two sisters feel 45% of a blow while free, 220% in a net, and a net takes 40% of their posture.
+- **Held heroes** (net, dog, web, chain) tear free: every press takes 230 ms from what holds them.
+- `_keep_here()` of a set piece keeps a band on its ground, so that knockback never carries a fight away from what belongs to it.
+- **Bean** cooks something else at every visit: `Story.visits` counts visits to the library, and the condition `guest:2/7` asks for the remainder.
+- **Measured** with a bot of middling skill, at the level of each land: herd 13 s with the shout, 18 to over 60 s without; nets 12 to 24 s with them, 46 to over 60 s without; kennel about as long either way, but no health lost with the dogs, and 0.5 to 1.5 times all health without.
+
 **The Army's Cellar, That Summer and Thirty-One Names** (version 0.43.0, asked for by the user; S7, S1 and S6 of `docs/arc-1-chapter2-play.md`):
 
 - **The cellar** (`cellar`, an inside zone) has four rooms in a row. `CellarRoom` is what they share: a door that is a solid until the room is over, a tide code per room, rewards of the first time (`gives`) and of every later one (`again`). `RationScale` (sacks that must add up to nineteen), `RiceHeaps` (foes under the rice; a blow brings one out broken), `Millstone` (a roller that goes over heroes and foes alike), `GrainChutes` (a guard who feels 40% of a blow until a chute buries him). Rooms are set up again when the game is started again, like bands.
@@ -863,7 +874,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - **Thirty-One Names** is a riddle without a fight: `NamelessGrave` offers only the names that somebody has told the hero (`remembers_`).
 - **Gifts:** the effect `gift:x` gives what `gifts` in `data/world.json` says, for good and once. The first is 10 真气.
 - **The Shoes** make Ah Shu hit harder whenever he comes along as a companion. No quest of chapter 2 takes him along, so it is first felt in chapter 3.
-- **Not built:** the net wives, the kennel and the buffalo.
+- **Not built then:** the net wives, the kennel and the buffalo.
 
 **The second half of chapter 2** (version 0.42.0, asked for by the user; steps 4 to 6 of `docs/arc-1-chapter2-play.md`):
 

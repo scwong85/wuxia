@@ -50,6 +50,8 @@ var health: float
 var most_health: float
 var posture: Posture = Posture.new()
 var clock: FightClock = FightClock.new()
+const TEARS_MS: float = 230.0  ## every press takes this much from what a net or a dog holds
+
 var buffer: InputBuffer = InputBuffer.new()
 var form: FormClock  ## the running move, or null
 var chain: int = 0  ## place in the light chain; it survives a weapon swap
@@ -305,6 +307,8 @@ func busy() -> bool:
 # --- Input
 
 func press(action: String, now: float) -> void:
+	if mine and state == Kind.HELD and hold == Power.Hold.THREAD:
+		_hold_ms -= TEARS_MS
 	buffer.press(action, now)
 	if signature() != null:
 		signature().pressed(action, true)

@@ -13,6 +13,8 @@ const KINDS: Dictionary[String, Dictionary] = {
 	"Boar": {"girth": 0.42, "fore": 0.75, "aft": 0.5, "breast": 0.65, "crown": 1.35},
 	"Snake": {"girth": 0.55, "fore": 0.5, "aft": 0.3, "breast": 0.6, "crown": 1.6},
 	"Heron": {"girth": 0.36, "fore": 0.35, "aft": 0.35, "breast": 1.0, "crown": 2.25},
+	"Mastiff": {"girth": 0.4, "fore": 0.7, "aft": 0.5, "breast": 0.75, "crown": 1.6},
+	"Buffalo": {"girth": 0.62, "fore": 1.2, "aft": 0.95, "breast": 1.0, "crown": 2.0},
 }
 
 static var _clips: Dictionary[String, AnimationLibrary] = {}

@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -73,6 +73,12 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return GrainChutes.new(game, index, about)
 		"grave":
 			return NamelessGrave.new(game, index, about)
+		"herd":
+			return Herd.new(game, index, about)
+		"kennel":
+			return Kennel.new(game, index, about)
+		"nets":
+			return NetWives.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -220,6 +226,14 @@ func has(one: Band) -> bool:
 
 func bands() -> int:
 	return _game.zone.layout["spots"][_index]["bands"].size()
+
+
+## Those of a band stay between these two spots, so that no blow carries the fight away from what belongs to it.
+func _keep_here(those: Array[Foe], from: Vector2, to: Vector2) -> void:
+	var area: Rect2 = Rect2(middle() + from, to - from)
+	for foe: Foe in those:
+		if foe.ground != area:
+			foe.ground = area
 
 
 func companion(id: String) -> Follower:

@@ -1,0 +1,88 @@
+{
+	"id": "foe_mastiff",
+	"name": "獒犬",
+	"english": "Mastiff",
+	"about": "",
+	"family": "fist",
+	"school": "",
+	"stance": "idle",
+	"brush": { "split": 0.2, "wash": 0, "bump": 0 },
+	"chain": [],
+	"weapon": { "model": "", "tip": 0.12 },
+	"moves": {
+		"foe_mastiff.hold": {
+			"name": "咬袖",
+			"clip": "bite",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 830,
+			"hitWindowsMs": [[448, 500]],
+			"dodgeFromMs": 600,
+			"cancelFromMs": 716,
+			"shape": { "type": "capsule", "length": 1.75, "radius": 0.4 },
+			"damage": 0.35,
+			"posture": 12,
+			"qi": 0,
+			"knockback": 0,
+			"dash": { "metres": 1.2, "fromMs": 376, "toMs": 486 },
+			"strokes": [
+				{
+					"ms": [440, 502],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.35,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"bleed": 0,
+			"trackMs": 350,
+			"hold": { "by": "thread", "ms": 1500 }
+		},
+		"foe_mastiff.leap": {
+			"name": "腾扑",
+			"clip": "pounce",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1450,
+			"hitWindowsMs": [[930, 990]],
+			"dodgeFromMs": 1040,
+			"cancelFromMs": 1240,
+			"shape": { "type": "circle", "radius": 1, "ahead": 0.8 },
+			"damage": 0.75,
+			"posture": 18,
+			"qi": 0,
+			"knockback": 1.4,
+			"dash": { "metres": 4.2, "fromMs": 794, "toMs": 966 },
+			"strokes": [
+				{
+					"ms": [905, 990],
+					"kind": "thrust",
+					"from": "weapon",
+					"width": 0.4,
+					"life": 0.35,
+					"reach": 0.2
+				}
+			],
+			"trackMs": 750
+		},
+		"foe_mastiff.bark": {
+			"name": "低吠",
+			"clip": "bark",
+			"clipFromMs": 0,
+			"clipSpeed": 1,
+			"lengthMs": 1000,
+			"hitWindowsMs": [[240, 300]],
+			"dodgeFromMs": 760,
+			"cancelFromMs": 900,
+			"shape": { "type": "circle", "radius": 0.1, "ahead": -40 },
+			"damage": 0,
+			"posture": 0,
+			"qi": 0,
+			"knockback": 0,
+			"dash": { "metres": 0, "fromMs": 0, "toMs": 1 },
+			"strokes": [],
+			"trackMs": 300
+		}
+	}
+}

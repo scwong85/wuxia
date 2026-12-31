@@ -263,7 +263,7 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well", "willow", "terrace", "arch", "stele", "shelf", "table", "rack", "tent", "mound", "panel", "column", "canopy", "ice", "tallies", "hill", "hedge", "bricks", "kiln", "knoll", "level", "stakes", "sacks"]
+const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well", "willow", "terrace", "arch", "stele", "shelf", "table", "rack", "tent", "mound", "panel", "column", "canopy", "ice", "tallies", "hill", "hedge", "bricks", "kiln", "knoll", "level", "stakes", "sacks", "cage"]
 
 
 static func read_zones() -> Dictionary:

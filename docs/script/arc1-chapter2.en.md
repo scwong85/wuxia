@@ -785,3 +785,81 @@ He read it from the first line to the thirty-first with his lips moving. He got 
 At the top of the page there was a place for what it was. Killed by. Lost at. He held the brush over that for a long time. In the end he wrote: Present.
 
 Big Luo had come in behind you. He'd taken his hat off. Somebody ought to call it out, he said, the once. So you did. Thirty-one names, in the steward's office, with the ink still wet. And every time, out of the dark at the back of the room, a voice like a millstone said: “Here.”
+
+## 13. The Herd *(on the way)*
+
+There were seven water buffalo in the clearing, tearing up grass. On the last one, cross-legged and with his mouth open, sat a boy, asleep. The raiders had their camp just beyond. One of them dropped a pot, and all seven heads came up at once.
+
+They stopped as suddenly as they'd started, and put their heads down, and went on eating. The boy hadn't woken up.
+
+He turned around to see what the noise was. He had a spoon in his hand. Then the buffalo went over him, and the spoon was still going up.
+
+The oldest of them let you come right up to her. She was grey around the eyes, and she smelled of mud and grass, and she went on chewing.
+
+There were burns on her horns. One on each side, near the tip, black, and as deep as your thumb. They were old. Somebody had tied something there once, something soaked in oil, and lit it.
+
+“She doesn't like people behind her,” said the boy. He was awake after all. “Grandpa says she's the last one. He says there were forty. They only went the once.” You asked him where. He thought about it. “Straight on,” he said.
+
+The boy opened his eyes. He looked at what was left of the camp, and at the pots, and at you. “Are we there?” he said.
+
+It was quiet. The buffalo had watched the whole thing, chewing. They looked as if they could have told you an easier way.
+
+## 14. The Kennel *(on the way)*
+
+You heard them before you saw them, and what you heard was breathing. There were three of them, each as big as a calf, with red cords around their necks. They weren't barking. They were waiting to be told.
+
+The biggest one stopped and put its nose up. Somewhere, somebody was cooking. It looked at you, not without regret, and then all three of them were gone.
+
+You pulled the pin out. The first one came and stood in front of you and smelled your hand, all of it, back and front, taking its time. Then it leaned on you. It nearly knocked you down.
+
+He put two fingers in his mouth and whistled, and the cage door flew open all by itself.
+
+It took hold of his sleeve and sat down. It didn't growl. It just looked at you, over the arm, as if to say: well, go on.
+
+He'd been their master for nine years, and they lay there and watched him lose. One of them yawned.
+
+There was a straw man in the cage. It was what they'd been taught on. It hung from the bars by its arms, and it had been bitten so often that it was mostly string.
+
+They'd dressed it, so the dogs would know what to look for. A white shirt. It had been a good one once, with small, even stitches, and it was exactly the same size as all the others.
+
+It had walked all the way here on its own, forty miles, with the red cord still around its neck. Nobody had told it to. That may have been the point.
+
+It put its head on your foot and shut its eyes. Its head weighed about as much as a sack of rice.
+
+## 15. The Net Wives *(on the way)*
+
+“Is it him?” said the one on the left. “It's never him,” said the one on the right. “Throw it anyway.”
+
+They sat down where they were, on the nets, one on each side, and began at once to look for the holes.
+
+“You did that on purpose,” said the net. “I did not,” said her sister. “Last week you did.”
+
+It came down over you like cold wet hair, and it had weights in it. The more you pulled, the more of it there was.
+
+**Elder Sister Net**: Pull up a net. It's all right, we've finished being angry. It goes off as the day goes on.
+
+You held a piece of it up, and you could put your whole arm through the mesh. There wasn't a fish in this river that wouldn't have swum out again.
+
+**Elder Sister Net**: Our mother taught us the knot, that summer. She said, make them wide, girls, make them for something about your size.
+
+**Elder Sister Net**: We never did ask her what it was for. We've thrown it at everybody who comes by since. You keep hoping you'll see somebody, and it'll come to you.
+
+**Elder Sister Net**: It isn't you. We've had a good look now.
+
+**Younger Sister Net**: She threw it at me first. I want that understood.
+
+“I'll throw it at you again,” said her sister, without looking up from her needle.
+
+## 16. Bean's kitchen
+
+**Bean**: Fish soup. There's no fish in it. The fish got away. But I'd already put the ginger in.
+
+**Bean**: These are dumplings. They're supposed to be shut. Sister Lu says that a dumpling that won't stay shut has got something on its mind.
+
+**Bean**: I did the egg the way she used to. I don't know who “she” is. My hands just went and did it.
+
+**Bean**: It's cabbage. It was cabbage yesterday too, but yesterday I was sad.
+
+**Bean**: Elder Shi ate three bowls and said it was adequate. Then he came back with the bowl and stood there.
+
+**Bean**: I always lay one bowl too many. I've stopped taking it away again. It looks better with it there.

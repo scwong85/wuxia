@@ -5028,7 +5028,8 @@
 				{ "piece": "takers", "at": [66, 74] },
 				{ "piece": "reedcarts", "at": [0, 0] },
 				{ "piece": "drywell", "at": [-34, 62] },
-				{ "piece": "grave_shao", "at": [126, 24] }
+				{ "piece": "grave_shao", "at": [126, 24] },
+				{ "piece": "buffalo", "at": [-58, -42] }
 			],
 			"paint": [],
 			"marks": [
@@ -5039,8 +5040,6 @@
 			"goal": 2,
 			"open": [
 				[-104, -26],
-				[-82, -66],
-				[-22, -60],
 				[24, -64],
 				[96, -60],
 				[84, -26],
@@ -5048,17 +5047,19 @@
 				[-18, 76],
 				[-92, 40],
 				[-112, 76],
-				[-60, -22],
-				[128, -70]
+				[128, -70],
+				[46, -4],
+				[-16, -66]
 			],
-			"filled": 11,
+			"filled": 10,
 			"always": ["strawmen", "hidenseek", "reedfire", "reedbones"],
 			"pool": ["merchant", "wounded", "shrine", "boars", "snakes", "den", "camp", "wager"],
 			"quiet": [
 				{ "at": [2, -6], "size": [44, 40] },
 				{ "at": [20, 40], "size": [104, 72] },
 				{ "at": [130, 16], "size": [64, 66] },
-				{ "at": [66, 74], "size": [40, 40] }
+				{ "at": [66, 74], "size": [40, 40] },
+				{ "at": [-58, -42], "size": [54, 50] }
 			],
 			"reeds": {
 				"apart": 1.35,
@@ -5651,7 +5652,8 @@
 				{ "piece": "cellarhatch", "at": [-8, 83] },
 				{ "piece": "grave_he", "at": [-26, 87] },
 				{ "piece": "grave_bai", "at": [74, 87] },
-				{ "piece": "grave_seven", "at": [20, -85] }
+				{ "piece": "grave_seven", "at": [20, -85] },
+				{ "piece": "kennel", "at": [94, -14] }
 			],
 			"paint": [
 				{
@@ -5683,7 +5685,7 @@
 				{ "name": "伙房后头", "english": "Behind the Kitchen", "at": [58, -31] }
 			],
 			"goal": 2,
-			"open": [[-104, 83], [24, 86], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76]],
+			"open": [[-104, 83], [13, 82], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76]],
 			"filled": 6,
 			"always": [],
 			"pool": ["merchant", "shrine", "boars", "snakes", "den", "wager"],
@@ -5693,7 +5695,8 @@
 				{ "at": [-23, 79], "size": [58, 46] },
 				{ "at": [64, 78], "size": [58, 48] },
 				{ "at": [-76, 80], "size": [22, 30] },
-				{ "at": [-76, 88.6], "size": [42, 42] }
+				{ "at": [-76, 88.6], "size": [42, 42] },
+				{ "at": [95, -7], "size": [46, 46] }
 			],
 			"groups": {
 				"foes": 112,
@@ -6131,7 +6134,7 @@
 				{ "kind": "Post", "at": [76.8, 44] },
 				{ "kind": "Willow", "at": [-88, -6], "size": 1.2, "turn": 0 },
 				{ "kind": "Willow", "at": [88, -7], "size": 1.1, "turn": 90 },
-				{ "kind": "Willow", "at": [-114, -12], "size": 1.2, "turn": 40 },
+				{ "kind": "Willow", "at": [-126, -24], "size": 1.2, "turn": 40 },
 				{ "kind": "Willow", "at": [112, -10], "size": 1.2, "turn": 10 },
 				{ "kind": "Driftwood", "at": [-56, 14], "size": 1, "turn": 20 },
 				{ "kind": "Driftwood", "at": [33, 40], "size": 1, "turn": 80 },
@@ -6178,7 +6181,8 @@
 				{ "piece": "swimchest", "at": [0, 0] },
 				{ "piece": "mudbell", "at": [37, 52] },
 				{ "piece": "pool", "at": [108, -24] },
-				{ "piece": "grave_tian", "at": [-88, -64] }
+				{ "piece": "grave_tian", "at": [-88, -64] },
+				{ "piece": "netwives", "at": [-112, -15] }
 			],
 			"marks": [
 				{ "name": "渡头", "english": "The Landing", "at": [-70, -22] },
@@ -6186,7 +6190,7 @@
 				{ "name": "船坞", "english": "The Boatyard", "at": [92, -20] }
 			],
 			"goal": 2,
-			"open": [[-112, -32], [108, -58], [-20, -66], [56, -66]],
+			"open": [[108, -58], [-20, -66], [56, -66], [-54, -68]],
 			"filled": 3,
 			"always": [],
 			"pool": ["shrine", "merchant", "snakes", "thief"],
@@ -6194,7 +6198,8 @@
 				{ "at": [0, -18], "size": [218, 56] },
 				{ "at": [0, 49], "size": [165, 14] },
 				{ "at": [0, 28], "size": [34, 42] },
-				{ "at": [-94, -62], "size": [62, 54] }
+				{ "at": [-94, -62], "size": [62, 54] },
+				{ "at": [-112, -15], "size": [36, 34] }
 			],
 			"groups": {
 				"foes": 96,
@@ -10173,6 +10178,128 @@
 				"gives": ["xp:80"],
 				"row": 7,
 				"known": "seven_known"
+			}
+		},
+		"buffalo": {
+			"name": "惊牛",
+			"english": "The Herd",
+			"reach": 24,
+			"solids": [
+				{ "kind": "tent", "at": [22.4, -6], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [22.4, 5.4], "size": [4.2, 3.8], "top": 2.5 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [15.6, -5], "size": 0.9 },
+				{ "kind": "Crate", "at": [19, -4.6], "size": 1, "turn": 20 }
+			],
+			"paint": [{ "what": "path", "at": [14, -1], "size": [11, 9] }],
+			"bands": [
+				{
+					"foes": { "raider": 7, "spearman": 3 },
+					"places": [
+						[0, 0],
+						[-2, 2.6],
+						[2.4, -1.4],
+						[-1.6, -3],
+						[3.4, 2.4],
+						[0.6, -8.4],
+						[1.4, 9],
+						[-3.6, 0.4],
+						[4, -9.6],
+						[5.4, 10]
+					],
+					"at": [14, -1],
+					"roam": 2,
+					"sight": 8,
+					"tier": 2,
+					"tough": 1.5,
+					"gives": ["silver:40", "xp:60"]
+				}
+			],
+			"play": {
+				"kind": "herd",
+				"home": [-10, 1],
+				"camp": [14, -1],
+				"count": 7,
+				"boy": 19,
+				"enough": 5,
+				"gives": ["xp:120", "silver:60", "stuff:hide:3"],
+				"gear": 2,
+				"less": ["xp:50"]
+			}
+		},
+		"kennel": {
+			"name": "獒栏",
+			"english": "The Kennel",
+			"reach": 7,
+			"solids": [{ "kind": "cage", "at": [0, -5], "size": [4.9, 3.1], "top": 2 }],
+			"props": [
+				{ "kind": "Jar", "at": [3.6, -4.4], "size": 0.8 },
+				{ "kind": "Jar", "at": [4.3, -3.8], "size": 0.6 }
+			],
+			"paint": [
+				{ "what": "mud", "at": [0, -3], "size": [9, 7] },
+				{ "what": "path", "at": [1, 7], "size": [3, 17] }
+			],
+			"bands": [
+				{
+					"foes": { "kennelman": 1, "vet_spear": 2 },
+					"at": [1, 1],
+					"roam": 2,
+					"ring": 1.6,
+					"sight": 9,
+					"tier": 2,
+					"round": [[1, 1], [2, 16]],
+					"eyes": { "far": 9, "wide": 60 },
+					"gives": ["silver:30", "xp:50"]
+				},
+				{
+					"foes": { "mastiff": 3 },
+					"at": [0, -1],
+					"roam": 1,
+					"ring": 1.2,
+					"sight": 40,
+					"tier": 2,
+					"called": true,
+					"gives": ["xp:40"]
+				}
+			],
+			"play": {
+				"kind": "kennel",
+				"cage": [0, -5],
+				"gate": [0, -3],
+				"whistle": 8.5,
+				"for": 90,
+				"gives": ["xp:90", "silver:40", "stuff:hide:2"],
+				"gear": 1
+			}
+		},
+		"netwives": {
+			"name": "渔网婆",
+			"english": "The Net Wives",
+			"reach": 9,
+			"props": [
+				{ "kind": "Jar", "at": [-7.6, 3.4], "size": 0.9 },
+				{ "kind": "Crate", "at": [7.8, -1], "size": 0.9, "turn": 14 }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [13, 12] }],
+			"bands": [
+				{
+					"foes": { "netwife": 2 },
+					"at": [0, 0],
+					"roam": 5,
+					"ring": 1.6,
+					"sight": 8,
+					"tier": 2,
+					"if": ["!flag:nets_done"],
+					"gives": ["xp:60", "silver:40"]
+				}
+			],
+			"play": {
+				"kind": "nets",
+				"racks": [[-6.4, -4.2], [0, -6.4], [6.4, -4.2]],
+				"gives": ["flag:nets_done", "xp:150", "silver:50", "stuff:cloth:3"],
+				"gear": 2
 			}
 		}
 	},

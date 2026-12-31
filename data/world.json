@@ -7248,6 +7248,36 @@
 					"text": "I'm not cooking. I'm sitting here. If anybody asks, I've got a stomach ache."
 				},
 				{
+					"if": ["flag:bean_kitchen", "guest:0/7"],
+					"text": "Fish soup. There's no fish in it. The fish got away. But I'd already put the ginger in.",
+					"then": ["eat:stew"]
+				},
+				{
+					"if": ["flag:bean_kitchen", "guest:1/7"],
+					"text": "These are dumplings. They're supposed to be shut. Sister Lu says that a dumpling that won't stay shut has got something on its mind.",
+					"then": ["eat:stew"]
+				},
+				{
+					"if": ["flag:bean_kitchen", "guest:2/7"],
+					"text": "I did the egg the way she used to. I don't know who “she” is. My hands just went and did it.",
+					"then": ["eat:stew"]
+				},
+				{
+					"if": ["flag:bean_kitchen", "guest:3/7"],
+					"text": "It's cabbage. It was cabbage yesterday too, but yesterday I was sad.",
+					"then": ["eat:stew"]
+				},
+				{
+					"if": ["flag:bean_kitchen", "guest:4/7"],
+					"text": "Elder Shi ate three bowls and said it was adequate. Then he came back with the bowl and stood there.",
+					"then": ["eat:stew"]
+				},
+				{
+					"if": ["flag:bean_kitchen", "guest:5/7"],
+					"text": "I always lay one bowl too many. I've stopped taking it away again. It looks better with it there.",
+					"then": ["eat:stew"]
+				},
+				{
 					"if": ["flag:bean_kitchen"],
 					"text": "Elder Shi says I may use one egg. I've used four. Don't tell him. Try this, it's different from the last one.",
 					"then": ["eat:stew"]
@@ -7824,6 +7854,68 @@
 					"then": ["flag:alive_landing", "flag:remembers_lu", "xp:30"]
 				},
 				{ "text": "Come in, the water's fine! No? No. Nobody ever does." }
+			]
+		},
+		"netwife_a": {
+			"name": "网大娘",
+			"english": "Elder Sister Net",
+			"body": "Hero",
+			"area": "landing",
+			"at": [-113.6, -14],
+			"turn": 60,
+			"look": 43,
+			"clip": "sit_floor",
+			"here": ["flag:nets_done"],
+			"talk": [
+				{
+					"if": ["!flag:nets_mesh"],
+					"text": [
+						"Pull up a net. It's all right, we've finished being angry. It goes off as the day goes on.",
+						"~You held a piece of it up, and you could put your whole arm through the mesh. There wasn't a fish in this river that wouldn't have swum out again.",
+						"Our mother taught us the knot, that summer. She said, make them wide, girls, make them for something about your size.",
+						"We never did ask her what it was for. We've thrown it at everybody who comes by since. You keep hoping you'll see somebody, and it'll come to you."
+					],
+					"then": ["flag:nets_mesh", "xp:30"]
+				},
+				{ "text": "It isn't you. We've had a good look now." }
+			]
+		},
+		"netwife_b": {
+			"name": "网二娘",
+			"english": "Younger Sister Net",
+			"body": "Hero",
+			"area": "landing",
+			"at": [-110.4, -14],
+			"turn": -60,
+			"look": 3,
+			"clip": "sit_floor",
+			"here": ["flag:nets_done"],
+			"talk": [
+				{
+					"text": [
+						"She threw it at me first. I want that understood.",
+						"~“I'll throw it at you again,” said her sister, without looking up from her needle."
+					]
+				}
+			]
+		},
+		"big_dog": {
+			"name": "大獒",
+			"english": "The Biggest Dog",
+			"body": "Mastiff",
+			"area": "library",
+			"at": [31.6, 14.6],
+			"turn": 20,
+			"clip": "idle",
+			"size": 1.1,
+			"here": ["flag:kennel_open"],
+			"talk": [
+				{
+					"text": [
+						"~It had walked all the way here on its own, forty miles, with the red cord still around its neck. Nobody had told it to. That may have been the point.",
+						"~It put its head on your foot and shut its eyes. Its head weighed about as much as a sack of rice."
+					]
+				}
 			]
 		}
 	},
@@ -11361,7 +11453,10 @@
 				"asked_net",
 				"asked_boat",
 				"summer_",
-				"low_asked_"
+				"low_asked_",
+				"herd_",
+				"kennel_",
+				"nets_"
 			],
 			"places": ["reeds", "oldcamp", "ridge", "landing", "bluedoor", "crossing", "cellar"],
 			"motto": "Two nights on the dry river, a thousand people crossing. One sickbed, the third watch, and somebody who only came to listen.",
@@ -11871,6 +11966,30 @@
 			"head": "Thirty-one",
 			"fact": "Sergeant Luo and thirty. Nineteen are alive, and twelve are not, and now they've all got names.",
 			"doubt": "Where it says what they died of, the steward didn't know what to write."
+		},
+		{
+			"id": "cow_horns",
+			"chapter": "two",
+			"if": ["flag:herd_horns"],
+			"head": "The old cow",
+			"fact": "She has old burns on both her horns. Once, there were forty of them, and they were sent straight on.",
+			"doubt": "Who ties fire to a cow? And what was straight on?"
+		},
+		{
+			"id": "straw_man",
+			"chapter": "two",
+			"if": ["flag:kennel_straw"],
+			"head": "The dogs' straw man",
+			"fact": "The camp's dogs were taught on a straw man in a white shirt. It's one of the four hundred.",
+			"doubt": "So the dogs knew whom to look for in the dark, and people have forgotten it."
+		},
+		{
+			"id": "wide_mesh",
+			"chapter": "two",
+			"if": ["flag:nets_mesh"],
+			"head": "Nets for no fish",
+			"fact": "Two sisters at the Landing knot nets with a mesh as wide as an arm. Their mother taught them, that summer.",
+			"doubt": "“Something about your size.”"
 		}
 	],
 	"gifts": { "thirty_one": { "mostQi": 10 } }

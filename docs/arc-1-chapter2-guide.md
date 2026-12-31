@@ -1,6 +1,6 @@
 # Chapter 2 guide · what is in the game now
 
-**The whole main story of chapter 2** and all its side quests (version 0.43.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
+**The whole main story of chapter 2** and all its side quests (version 0.44.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
 
 **Where it ends:** at night in the stacks, with the verse and the end-of-chapter card.
 
@@ -17,6 +17,7 @@ The most important first. The bots and tests can't judge these things.
 | **new 3** | **Three Carts** | Is it clear when to call "Stand!" and when "Push!"? Which road did you take, and was the mule too slow? |
 | **new 4** | **Visitors** | Did you see who was about to speak? Would you play the chapter again to answer the mender differently? |
 | **new 5** | **Echoes** (the pool, the dry well) | Did you find out without reading it that your blows do nothing, and that they can hit each other? |
+| **new 6** | **The herd, the kennel, the net wives** | Did you find out by yourself that the buffalo run away from noise, that the cage can be opened while the master is away, and that a net catches its own people too? Which of the three was the most fun? |
 | **1** | **The sentries of the valley**, on the phone above all | Is the ink of their sight easy to see? Do you have enough time to step out of it? Is eight seconds until the gong fair? |
 | **2** | **Big Luo** | Did you work out the flag before the game told you? Can you see the flag bearer in the crowd? Is the flag clearly better than striking only Luo? |
 | **3** | **The three ways in** | Did you notice there were three? Try the cliff or the cook's hole once, not only the gate. Does each feel like a way of its own? |
@@ -31,7 +32,7 @@ The most important first. The bots and tests can't judge these things.
 
 **When something goes wrong,** a screenshot helps most, with the name of the land and what you did just before.
 
-**Known gaps, no need to report them:** no kennel in the valley, no buffalo in the reeds and no net wives at the Landing.
+**Nothing of the plan for chapter 2 is missing any more.**
 
 ## 2. Main quests
 
@@ -55,7 +56,7 @@ Quest 3 begins with the peddler near the tea stand, once quest 2 is done. That a
 | --- | --- | --- |
 | **Big Luo** | "What do you want?" | He tells you, and will remember that you asked. It counts for the three carts later |
 | | "Go home, all of you." | His men go home, and somebody sweeps the street before leaving |
-| **Bean** | "Where do you want to go?" | He cooks in the library, and there is a stew for you |
+| **Bean** | "Where do you want to go?" | He cooks in the library, and there is another dish each time you come back |
 | | "I'm taking you home to your mother." | He lives in the eastern hamlet |
 | | "You'll answer to the village elder." | He sweeps for the elder there, and you have his seven silver |
 
@@ -120,6 +121,7 @@ The last seven are in the storekeeper's book, so you need the army's cellar for 
 | **Hide and Seek** 捉迷藏 | Follow the giggling | 70 experience, 20 silver, jade dust, 1 find |
 | **The Mat Yard** 苇席场 | Strike in turn with the weavers | Supper, 70 experience, 30 silver, 2 cloth |
 | **The Peddler with Clean Shoes** 干净的货郎 | Ask about his shoes, or buy his salve | *Ask:* he runs and leaves 70 experience, 60 silver, a salve, 1 find. *Buy:* 2 salves and an ambush, which holds 60 silver, 40 experience, 1 find |
+| **The Herd** 惊牛, west of the middle | Stand so that the seven buffalo are between you and the raiders' camp, and shout (or strike the air). The arrow on the ground shows where they'll run; it is golden when somebody is in the way. Keep out of it yourself. Afterwards look at the oldest cow | Five run over: 120 experience, 60 silver, 3 hides, 2 finds. Otherwise 50 experience |
 
 ## 4. The Old Camp Valley
 
@@ -148,6 +150,9 @@ At the end a flag lies in the grass. Pick it up.
 | **One at a Time** 单挑 | Three bouts in a ring, southeast before the ditch | 180 experience in all, 60 silver, 1 page, 1 find |
 | **Thirty Paces** 歪松三十步 | Read the scrap at the crooked pine, go thirty paces east, then towards the smoke, and dig | 80 experience, 90 silver, jade dust, 2 finds |
 | **The Sick Tent** 伤兵棚 | Give a wound salve, west side of the second terrace | The password, 70 experience, 30 silver, 1 find |
+| **The Kennel** 獒栏, east, near the cook's path | Wait until the master of the dogs is at the far end of his round, and pull the pin out. The dogs stay with you for 90 seconds, also in other fights nearby, and hold your enemies by the sleeve. If he is near them in a fight, he whistles, and they are against you. Afterwards look into the cage | 140 experience, 70 silver, 2 hides, 1 find. The biggest dog walks to the library by itself |
+
+**Held by a dog or a net?** Every press of a button tears you a little freer. A perfect dash avoids it altogether.
 
 After Luo is beaten, his soldiers no longer fight.
 
@@ -172,6 +177,7 @@ The first time: about 560 experience, 210 silver, 2 pages, 4 finds. Then talk to
 | **The Chest That Swims** 漂箱 | Only at high water: keep up with it over the piers and catch it at the edge | 70 silver, 90 experience, a stone, 2 finds |
 | **The Bell in the Mud** 沉钟 | It says DO NOT. Ring it all the same: three waves, and the river | 160 silver, 220 experience, 1 page, 2 jade dust, 5 finds |
 | **The One in the Water** 水里的人 | Four copies of you, on the eastern shore. Your blows do nothing. They strike where you just were, so run in a circle and let them hit each other | 80 silver, 160 experience, 2 Clear Breath Powders, 2 finds |
+| **The Net Wives** 渔网婆, western shore | Two sisters throw nets, and hardly feel your blows. Stay close to one of them and step out of the red ring when the other one throws, or cut a rack's net when one of them stands under it. Whoever is in a net feels every blow twice as much. When one has given up, the other one is easy. Then sit down with them | 210 experience, 90 silver, 3 cloth, 2 finds |
 | **以物易物** Swapping | The boy with the snails, Third Aunt, the old boatwright, and back | 120 experience, 3 jade dust, choose one of three |
 
 Ask the net mender and the boatman what they did that summer. Both answers go into your notes.

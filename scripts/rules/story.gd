@@ -1,7 +1,7 @@
 class_name Story
 ## What one hero has seen, promised and done in the world. It is saved with the hero.
 ## Data speaks to it in short words. Conditions: "flag:x", "task:x" (under way), "task:x=2" (at that step, from 0), "done:x",
-## "seen:area", "won:dungeon", "member:school" (or "member:any"), "level:8", "has:letter" or "has:herb:3", each also with "!" before it for the opposite.
+## "seen:area", "won:dungeon", "member:school" (or "member:any"), "level:8", "has:letter" or "has:herb:3", "guest:2/6" (it is such a visit to the library that its number leaves 2 when divided by 6), each also with "!" before it for the opposite.
 ## Effects: "flag:x", "start:task", "silver:50", "xp:60", "page:art:2", "standing:school:10",
 ## "item:letter" or "item:herb:2", "lose:letter", "stuff:iron:2" for the pouch, "stone:frost" for a stone that is found only once, "step:task=2" goes on elsewhere in a task, "end:task" ends it here.
 ## "heard:person" counts as having talked with them, "do:x" as having done it. "scene:x" is played as soon as nothing else is open, "go:area"
@@ -11,7 +11,7 @@ class_name Story
 ## "broke:Bamboo:10", "flag:x", "flags:met_:5" (so many that begin so), "have:herb:3" (carry so many), "bring:person:herb:3" (hand them over), "lead:person:area" (walk
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
-const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
+const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows", "guest"]
 const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat", "gift"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
@@ -24,6 +24,7 @@ var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
 var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
 var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "card:chapter", "scene:x", "go:area"
+var visits: int = 0  ## to the library
 var follows: String = ""  ## the task that the player has picked to be shown first
 static var _chance: RandomNumberGenerator = RandomNumberGenerator.new()
 static var names: Callable  ## says what to press for "{strong}" in the text of a step
@@ -59,6 +60,8 @@ func holds(condition: String, hero: HeroRecord) -> bool:
 			return not hero.art(what).is_empty()
 		"has":
 			return items.get(what, 0) >= _amount(condition)
+		"guest":
+			return visits % maxi(int(what.get_slice("/", 1)), 1) == int(what.get_slice("/", 0))
 	return false
 
 
@@ -170,6 +173,8 @@ func happened(kind: String, what: String, hero: HeroRecord) -> PackedStringArray
 	var news: PackedStringArray = []
 	if kind == "visit" and not seen.has(what):
 		seen.append(what)
+	if kind == "visit" and what == "library":
+		visits += 1
 	for id: String in tasks.keys():
 		if not tasks.has(id):  # another one has ended it just now
 			continue
@@ -345,7 +350,7 @@ func _end(id: String, hero: HeroRecord) -> PackedStringArray:
 # --- Saving
 
 func to_data() -> Dictionary:
-	return {"edition": int(World.opening()["edition"]), "flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "follows": follows, "tasks": tasks.duplicate(true)}
+	return {"edition": int(World.opening()["edition"]), "flags": Array(flags), "seen": Array(seen), "done": Array(done), "items": items.duplicate(), "leans": leans.duplicate(), "ahead": Array(ahead), "follows": follows, "visits": visits, "tasks": tasks.duplicate(true)}
 
 
 ## Keeps what this version knows.
@@ -373,6 +378,7 @@ static func from_data(raw: Variant) -> Story:
 				made.tasks[id] = {"step": step, "count": clampi(int(Loot._number(under_way[id].get("count"))), 0, 9999)}
 				if under_way[id].get("with") is bool and under_way[id]["with"]:
 					made.tasks[id]["with"] = true
+	made.visits = clampi(int(Loot._number(raw.get("visits"))), 0, 9999)
 	made.follows = str(raw["follows"]) if raw.get("follows") is String and made.tasks.has(raw["follows"]) else ""
 	return made
 

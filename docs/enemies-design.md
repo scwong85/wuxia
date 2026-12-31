@@ -48,8 +48,8 @@ Animals have their own skeletons. They turn with their whole length: the nose is
 | 月熊 Moon Bear | Cloud Stairs, and its dungeon | Paws that throw you back; rises and falls on you in crimson | Never staggers; rising means leaving | Posture styles, bleeding, patience | **Built**, elite |
 | 雪雕 Snow Eagle | The North | Cannot be reached until it dives | Fights in the air | 轻功 styles, arrows of 内功 | Idea |
 | 猿群 Macaques | Bamboo Sea, Cloud Terrace | Throw stones from the bamboo, steal a medicine and flee with it | Wants your bag, not your life | Speed | Idea |
-| 水牛 Water Buffalo | Fields by the creek | Peaceful until the drum or a fight comes near; then the whole herd runs | A danger for both sides | Leading enemies into its way | Idea |
-| 獒 Mastiff | Border posts | Holds on to your sleeve while its master strikes | Two enemies that act as one | Perfect dash, parry | Idea |
+| 水牛 Water Buffalo | Fields by the creek | Peaceful until the drum or a fight comes near; then the whole herd runs | A danger for both sides | Leading enemies into its way | Built (0.44.0, White Reeds) |
+| 獒 Mastiff | Border posts | Holds on to your sleeve while its master strikes | Two enemies that act as one | Perfect dash, parry | Built (0.44.0, Old Camp Valley) |
 
 ## 4. The strange things of the water
 
