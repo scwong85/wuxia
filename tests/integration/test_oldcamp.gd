@@ -391,6 +391,7 @@ func test_each_land_has_finds_of_its_own() -> void:
 func test_there_is_room_for_every_band_in_any_layout() -> void:
 	var many: int = int(OS.get_environment("LAYOUTS")) if OS.has_environment("LAYOUTS") else 20
 	var first: int = int(OS.get_environment("FIRST_LAYOUT"))
+	var digs: Vector2 = Vector2(-11.6, 73.7)  # where the scrap at the crooked pine leads to
 	for id: String in ["oldcamp", "reeds"]:
 		for i: int in many:
 			World.grounds[id] = first + i
@@ -399,6 +400,8 @@ func test_there_is_room_for_every_band_in_any_layout() -> void:
 				if one.has("rows") or one.has("places") or one.get("called", false):
 					continue
 				var band: Band = Band.make(one, 4)
+				if id == "oldcamp" and Fighter.flat(band.spot).distance_to(digs) < band.roam + float(one.get("sight", Band.SIGHT)):
+					fail_test("layout %d: somebody disturbs the digging from %s" % [first + i, one["at"]])
 				var wide: float = 3.0 if band.foes.size() < 7 and not one.has("ring") else maxf(5.4, float(one.get("ring", 0.0)) + 0.6)
 				for foe: Foe in band.foes:
 					if foe.home.distance_to(band.spot) > wide:
