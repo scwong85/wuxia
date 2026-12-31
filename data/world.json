@@ -6488,14 +6488,18 @@
 			"carries": "book",
 			"talk": [
 				{
-					"if": ["task:rice=1", "!flag:pack_steward"],
+					"if": ["flag:carts_home", "!flag:rice_signed", "!flag:luo_sent"],
 					"text": [
-						"Sign here for the list. And here, that you've been told that the road is dangerous. And this one's for me.",
-						"~He turned that one over before you could read it, and then he turned it back. “It's a receipt,” said Steward Luo.",
-						"I had a brother. He was hired to carry sandbags in the flood, and the water took him. They gave me this. It doesn't say where, you see. Twenty years I've been keeping it, and I can't file it, because it doesn't say where.",
-						"~He squared the edges of the paper. “If you should happen to hear,” he said."
+						"~Steward Luo was waiting on the shore with his table. He'd carried a table down there. “Sign here for the first cart,” he said, without looking up. “And here for the second. Name?”",
+						"~“Luo,” said Big Luo.",
+						"~“That's my name. I need—” said Steward Luo, and then he looked up.",
+						"~It was quiet for so long that the mule turned around to see what was the matter.",
+						"You drowned. I've got the receipt.",
+						"~“I carried sandbags,” Big Luo said. He was turning his helmet around in his hands, and around. “That's what they told me. You've gotten fat.”",
+						"~The steward took the paper out of his coat. He looked at it, and at his brother, and he looked at it again. You could see what it cost him. He'd never in his life thrown out a receipt.",
+						"~Then he laid it down on the table, very straight, and he wrote across it, in his beautiful small hand: Goods found. Returned to owner."
 					],
-					"then": ["flag:pack_steward", "xp:10", "stuff:salve:2"]
+					"then": ["flag:rice_signed", "flag:two_luo"]
 				},
 				{
 					"if": ["flag:carts_home", "!flag:rice_signed", "flag:luo_sent"],
@@ -6510,18 +6514,14 @@
 					"then": ["flag:rice_signed", "flag:two_luo"]
 				},
 				{
-					"if": ["flag:carts_home", "!flag:rice_signed", "!flag:luo_sent"],
+					"if": ["task:rice=1", "!flag:pack_steward"],
 					"text": [
-						"~Steward Luo was waiting on the shore with his table. He'd carried a table down there. “Sign here for the first cart,” he said, without looking up. “And here for the second. Name?”",
-						"~“Luo,” said Big Luo.",
-						"~“That's my name. I need—” said Steward Luo, and then he looked up.",
-						"~It was quiet for so long that the mule turned around to see what was the matter.",
-						"You drowned. I've got the receipt.",
-						"~“I carried sandbags,” Big Luo said. He was turning his helmet around in his hands, and around. “That's what they told me. You've gotten fat.”",
-						"~The steward took the paper out of his coat. He looked at it, and at his brother, and he looked at it again. You could see what it cost him. He'd never in his life thrown out a receipt.",
-						"~Then he laid it down on the table, very straight, and he wrote across it, in his beautiful small hand: Goods found. Returned to owner."
+						"Sign here for the list. And here, that you've been told that the road is dangerous. And this one's for me.",
+						"~He turned that one over before you could read it, and then he turned it back. “It's a receipt,” said Steward Luo.",
+						"I had a brother. He was hired to carry sandbags in the flood, and the water took him. They gave me this. It doesn't say where, you see. Twenty years I've been keeping it, and I can't file it, because it doesn't say where.",
+						"~He squared the edges of the paper. “If you should happen to hear,” he said."
 					],
-					"then": ["flag:rice_signed", "flag:two_luo"]
+					"then": ["flag:pack_steward", "xp:10", "stuff:salve:2"]
 				},
 				{
 					"if": ["task:names=4"],
