@@ -385,3 +385,23 @@ func test_each_land_has_finds_of_its_own() -> void:
 	var before: int = game.record.silver
 	game.record.story.act(["silver:100"], game.record)
 	assert_eq(game.record.silver - before, 112)
+
+
+## A land is laid out anew for each game, so one that is right may be luck.
+func test_there_is_room_for_every_band_in_any_layout() -> void:
+	var many: int = int(OS.get_environment("LAYOUTS")) if OS.has_environment("LAYOUTS") else 20
+	var first: int = int(OS.get_environment("FIRST_LAYOUT"))
+	for id: String in ["oldcamp", "reeds"]:
+		for i: int in many:
+			World.grounds[id] = first + i
+			Fighter.land = Terrain.from_layout(StyleData.place(World.area(id)["place"]))
+			for one: Dictionary in World.area(id)["bands"]:
+				if one.has("rows") or one.has("places") or one.get("called", false):
+					continue
+				var band: Band = Band.make(one, 4)
+				var wide: float = 3.0 if band.foes.size() < 7 and not one.has("ring") else maxf(5.4, float(one.get("ring", 0.0)) + 0.6)
+				for foe: Foe in band.foes:
+					if foe.home.distance_to(band.spot) > wide:
+						fail_test("%s, layout %d: no room for the band at %s" % [id, first + i, one["at"]])
+					foe.free()
+	pass_test("")
