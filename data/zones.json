@@ -1377,7 +1377,8 @@
 				{ "piece": "lib_signpost", "at": [8, 61.6] },
 				{ "piece": "lib_ropes", "at": [-38.4, -10.6] },
 				{ "piece": "bout", "at": [0, 21] },
-				{ "piece": "lib_signpost2", "at": [8, 61.6] }
+				{ "piece": "lib_signpost2", "at": [8, 61.6] },
+				{ "piece": "lib_closed", "at": [31.6, 66.4] }
 			],
 			"marks": [
 				{ "name": "池边", "english": "Pond Shore", "at": [-8, 60] },
@@ -4930,6 +4931,211 @@
 			"groups": { "foes": 0, "great": 0, "apart": 17, "calm": 20, "usual": [], "strong": [] },
 			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] },
 			"scatter": []
+		},
+		"reeds": {
+			"half": [150, 100],
+			"start": [-141, 4],
+			"harder": 175,
+			"tier": 2,
+			"green": false,
+			"water": [],
+			"ridges": [
+				{ "points": [[-150, -96], [150, -96]], "wide": 7.5, "high": 2.8, "bank": true },
+				{ "points": [[-150, 96], [150, 96]], "wide": 7.5, "high": 2.6, "bank": true },
+				{ "points": [[-147, -92], [-147, -4]], "wide": 7.5, "high": 2.6, "bank": true },
+				{ "points": [[-147, 12], [-147, 92]], "wide": 7.5, "high": 2.6, "bank": true },
+				{ "points": [[147, -92], [147, 92]], "wide": 7.5, "high": 2.8, "bank": true },
+				{
+					"points": [[-100, -92], [-96, -70], [-104, -52]],
+					"wide": 7.5,
+					"high": 2.2,
+					"bank": true
+				},
+				{
+					"points": [[-62, 92], [-56, 72], [-66, 58]],
+					"wide": 7.5,
+					"high": 2.2,
+					"bank": true
+				},
+				{ "points": [[-40, -92], [-46, -74]], "wide": 7.5, "high": 2.4, "bank": true },
+				{
+					"points": [[62, -92], [58, -72], [70, -58]],
+					"wide": 7.5,
+					"high": 2.4,
+					"bank": true
+				},
+				{ "points": [[92, 92], [88, 74]], "wide": 7.5, "high": 2.2, "bank": true },
+				{
+					"points": [[108, -26], [122, -18], [116, -2]],
+					"wide": 7.5,
+					"high": 2,
+					"bank": true
+				}
+			],
+			"roads": [
+				{ "points": [[-152, 4], [-136, 4], [-120, 1], [-106, 4]], "wide": 4.4 },
+				{ "points": [[-22, 2], [-10, -1], [2, 2], [14, 8], [22, 14], [20, 25]], "wide": 3 },
+				{ "points": [[22, 16], [30, 14], [48, 10], [70, 8], [92, 12]], "wide": 3.4 },
+				{
+					"points": [
+						[20, 25],
+						[26.21, 25.51],
+						[32, 27.01],
+						[36.97, 29.39],
+						[40.78, 32.5],
+						[43.18, 36.12],
+						[44, 40],
+						[43.18, 43.88],
+						[40.78, 47.5],
+						[36.97, 50.61],
+						[32, 52.99],
+						[26.21, 54.49],
+						[20, 55],
+						[13.79, 54.49],
+						[8, 52.99],
+						[3.03, 50.61],
+						[-0.78, 47.5],
+						[-3.18, 43.88],
+						[-4, 40],
+						[-3.18, 36.12],
+						[-0.78, 32.5],
+						[3.03, 29.39],
+						[8, 27.01],
+						[13.79, 25.51],
+						[20, 25]
+					],
+					"wide": 4.2
+				}
+			],
+			"fixed": [
+				{ "piece": "teahill", "at": [2, -6] },
+				{ "piece": "reedmarch", "at": [20, 40] },
+				{ "piece": "matyard", "at": [20, 40] },
+				{ "piece": "cleanpeddler", "at": [-66, 16] }
+			],
+			"paint": [],
+			"marks": [
+				{ "name": "苇荡口", "english": "Edge of the Reeds", "at": [-132, 7] },
+				{ "name": "茶亭", "english": "Tea Stand", "at": [2, 11] },
+				{ "name": "东头", "english": "East End", "at": [96, 14] }
+			],
+			"goal": 2,
+			"open": [
+				[-104, -26],
+				[-82, -66],
+				[-22, -60],
+				[24, -64],
+				[96, -60],
+				[84, -26],
+				[104, 46],
+				[66, 74],
+				[-18, 76],
+				[-92, 40],
+				[-112, 76],
+				[-60, -22]
+			],
+			"filled": 11,
+			"always": ["strawmen", "hidenseek", "reedfire", "reedbones"],
+			"pool": ["merchant", "wounded", "shrine", "boars", "snakes", "den", "camp", "wager"],
+			"quiet": [{ "at": [2, -6], "size": [44, 40] }, { "at": [20, 40], "size": [104, 72] }],
+			"reeds": {
+				"apart": 1.35,
+				"share": 0.56,
+				"wide": 17,
+				"trails": [
+					{
+						"points": [[-106, 4], [-88, 10], [-66, 17], [-44, 10], [-22, 2]],
+						"wide": 2.2
+					},
+					{
+						"points": [
+							[-106, 4],
+							[-104, -26],
+							[-82, -62],
+							[-22, -58],
+							[24, -62],
+							[60, -44],
+							[96, -58]
+						],
+						"wide": 1.8
+					},
+					{ "points": [[-88, 10], [-92, 40], [-108, 72]], "wide": 1.8 },
+					{
+						"points": [[-44, 10], [-40, 44], [-18, 74], [66, 74], [100, 48], [92, 12]],
+						"wide": 1.8
+					},
+					{ "points": [[-60, -22], [-66, 17]], "wide": 1.8 },
+					{ "points": [[60, -44], [84, -26], [92, 12]], "wide": 1.8 },
+					{ "points": [[2, -20], [0, -40], [-22, -58]], "wide": 1.8 },
+					{
+						"points": [[40.8, 47.5], [52, 55], [63, 53], [63, 40], [52, 39], [42, 47]],
+						"wide": 3.6
+					},
+					{
+						"points": [[-0.8, 47.5], [-12, 55], [-23, 52], [-22, 39], [-11, 39], [-1, 47]],
+						"wide": 3.6
+					}
+				]
+			},
+			"groups": {
+				"foes": 132,
+				"great": 4,
+				"apart": 17,
+				"calm": 22,
+				"usual": [
+					{ "weight": 5, "foes": { "raider": 5 }, "roam": 5, "sight": 10 },
+					{ "weight": 3, "foes": { "raider": 3, "archer": 2 }, "roam": 4, "sight": 10 },
+					{
+						"weight": 3,
+						"foes": { "boar": 3 },
+						"roam": 6,
+						"sight": 8,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 3,
+						"foes": { "snake": 4 },
+						"roam": 4,
+						"sight": 7,
+						"gives": ["stuff:leaf:2"]
+					},
+					{
+						"weight": 3,
+						"foes": { "wolf": 5 },
+						"roam": 7,
+						"sight": 10,
+						"gives": ["stuff:hide:2"]
+					},
+					{ "weight": 2, "foes": { "cutter": 3, "spearman": 2 }, "roam": 4, "sight": 9 }
+				],
+				"strong": [
+					{ "foes": { "hammerer": 1, "raider": 4 }, "roam": 4, "sight": 10 },
+					{ "foes": { "giant": 1, "raider": 4 }, "roam": 4, "sight": 10 },
+					{ "foes": { "leopard": 1 }, "roam": 7, "sight": 11 },
+					{ "foes": { "brute": 1, "cutter": 3 }, "roam": 4, "sight": 9 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 26, "size": [1.4, 2.8], "top": [0.7, 1.6] }],
+				"wrecks": 3,
+				"heaps": 12,
+				"ground": [
+					{ "what": "meadow", "count": 30, "size": [12, 30] },
+					{ "what": "mud", "count": 26, "size": [10, 26] }
+				],
+				"plants": [
+					{ "kind": "Willow", "patches": 26, "size": [3, 3], "count": 1, "room": 3.5 },
+					{ "kind": "Grass", "patches": 220, "size": [7, 5], "count": 7, "clump": true },
+					{ "kind": "Rock", "patches": 60, "size": [7, 6], "count": 2 }
+				]
+			},
+			"scatter": [
+				{ "piece": "thief", "count": 2, "road": 3 },
+				{ "piece": "trap", "count": 2, "road": 5 },
+				{ "piece": "high", "count": 3, "road": 4 },
+				{ "piece": "stele", "count": 5, "road": 2 },
+				{ "piece": "stray", "count": 7, "road": 6 }
+			]
 		}
 	},
 	"traits": {
@@ -6988,6 +7194,333 @@
 				"seconds": 150,
 				"caught": "gray_book",
 				"ends": ["flag:gray_gone", "scene:roof_talk"]
+			}
+		},
+		"reedmarch": {
+			"name": "下一处",
+			"english": "Next Town Over",
+			"reach": 1,
+			"props": [{ "kind": "BlueHat", "at": [-4.76, 17.73], "turn": 180 }],
+			"paint": [{ "what": "field", "at": [-4.76, 20.73], "size": [13, 7] }],
+			"bands": [
+				{
+					"foes": { "raider": 3 },
+					"at": [31, 4],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 16,
+					"if": ["task:nexttown"]
+				},
+				{
+					"foes": { "raider": 4 },
+					"at": [-6, 25],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 62,
+					"if": ["task:nexttown"]
+				},
+				{
+					"foes": { "raider": 3 },
+					"at": [-34, 6],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 104,
+					"if": ["task:nexttown"]
+				},
+				{
+					"foes": { "raider": 3, "archer": 1 },
+					"at": [24, -20],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 146,
+					"if": ["task:nexttown"]
+				},
+				{
+					"foes": { "raider": 4 },
+					"at": [33, 10],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 186,
+					"if": ["task:nexttown"]
+				},
+				{
+					"foes": { "raider": 3 },
+					"at": [-30, -14],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 226,
+					"if": ["task:nexttown"]
+				},
+				{
+					"foes": { "raider": 4 },
+					"at": [8, 27],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 262,
+					"if": ["task:nexttown"]
+				}
+			],
+			"play": {
+				"kind": "march",
+				"if": ["task:nexttown"],
+				"ring": [24, 15],
+				"in": [[50, -32], [28, -28], [10, -24], [2, -20]],
+				"posts": [
+					{ "at": -90, "wrong": [] },
+					{ "at": 30, "wrong": [[32, 15], [43, 13], [43, 0], [32, -1]] },
+					{ "at": 150, "wrong": [[-32, 15], [-43, 12], [-42, -1], [-31, -1]] }
+				],
+				"hat": 100,
+				"scene": "column_meet",
+				"ends": ["flag:column_awake", "xp:150", "scene:column_wakes"],
+				"all": "column_all"
+			}
+		},
+		"teahill": {
+			"name": "茶亭",
+			"english": "Tea Stand",
+			"reach": 14,
+			"solids": [
+				{ "kind": "knoll", "at": [0, 0], "size": [26, 26], "top": 0.4, "round": true },
+				{ "kind": "knoll", "at": [0, -0.6], "size": [20, 20], "top": 0.8, "round": true },
+				{ "kind": "canopy", "at": [-0.6, -5.4], "size": [7, 3.6], "top": 3.4, "ridge": 4.3 },
+				{
+					"kind": "table",
+					"at": [-3.4, -1.2],
+					"size": [1.9, 1.1],
+					"top": 1.55,
+					"laid": "supper"
+				},
+				{
+					"kind": "table",
+					"at": [1.6, -1.4],
+					"size": [1.9, 1.1],
+					"top": 1.55,
+					"laid": "supper"
+				},
+				{ "kind": "table", "at": [-1.6, 2.4], "size": [1.9, 1.1], "top": 1.55 },
+				{
+					"kind": "table",
+					"at": [4.6, 1.8],
+					"size": [1.9, 1.1],
+					"top": 1.55,
+					"laid": "cups"
+				},
+				{ "kind": "stump", "at": [-3.4, 0], "size": [0.5, 0.5], "top": 1.22 },
+				{ "kind": "stump", "at": [-1.6, 3.6], "size": [0.5, 0.5], "top": 1.22 },
+				{ "kind": "stump", "at": [-2.6, 2.4], "size": [0.5, 0.5], "top": 1.22 },
+				{ "kind": "stump", "at": [1.6, -0.2], "size": [0.5, 0.5], "top": 1.22 },
+				{ "kind": "stump", "at": [4.6, 3], "size": [0.5, 0.5], "top": 1.22 },
+				{ "kind": "stump", "at": [5.8, 1.8], "size": [0.5, 0.5], "top": 1.22 },
+				{ "kind": "stump", "at": [-0.4, 1.6], "size": [0.5, 0.5], "top": 1.22 }
+			],
+			"props": [
+				{ "kind": "Banner", "at": [-6.2, -3.4], "size": 1.7, "height": 0.8 },
+				{ "kind": "Jar", "at": [-4.8, -5.6], "size": 1, "height": 0.8 },
+				{ "kind": "Jar", "at": [-4.9, -4.7], "size": 0.8, "height": 0.8 },
+				{ "kind": "Jar", "at": [3.4, -5.8], "size": 0.9, "height": 0.8 },
+				{ "kind": "Mule", "at": [-7.4, -1.7], "turn": 145, "height": 0.78 },
+				{ "kind": "Crate", "at": [6.8, -2.2], "turn": 20, "height": 0.8 },
+				{ "kind": "Crate", "at": [7.6, -1.2], "turn": 50, "height": 0.8 }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [30, 30] }]
+		},
+		"cleanpeddler": {
+			"name": "干净的货郎",
+			"english": "The Peddler with Clean Shoes",
+			"reach": 5.5,
+			"props": [
+				{ "kind": "Crate", "at": [1.8, -1.2], "turn": 15 },
+				{ "kind": "Crate", "at": [2.7, -0.3], "turn": 50 },
+				{ "kind": "Jar", "at": [-1.6, -1.2] },
+				{ "kind": "Mule", "at": [-2.9, 0.2], "turn": 70 }
+			],
+			"paint": [{ "what": "path", "at": [0, 0.6], "size": [8, 6] }],
+			"bands": [
+				{
+					"foes": { "cutter": 3, "raider": 2 },
+					"at": [0, 6],
+					"roam": 2,
+					"ring": 4,
+					"sight": 40,
+					"called": true,
+					"tier": 2,
+					"if": ["flag:clean_robbed"],
+					"gives": ["silver:60", "xp:40"],
+					"gear": 1
+				}
+			]
+		},
+		"strawmen": {
+			"name": "会喘气的草人",
+			"english": "The Scarecrow That Breathes",
+			"reach": 9.5,
+			"props": [
+				{ "kind": "Scarecrow", "at": [-5, -3], "turn": 10 },
+				{ "kind": "Scarecrow", "at": [-1.4, -4.2], "turn": -15 },
+				{ "kind": "Scarecrow", "at": [2.8, -3.2], "turn": 5 },
+				{ "kind": "Scarecrow", "at": [5.4, 0], "turn": -30 },
+				{ "kind": "Scarecrow", "at": [2.4, 2.6], "turn": 20 },
+				{ "kind": "Scarecrow", "at": [-2, 1.4], "turn": -8 },
+				{ "kind": "Scarecrow", "at": [-5.6, 2.6], "turn": 25 }
+			],
+			"paint": [{ "what": "field", "at": [0, -0.4], "size": [15, 11] }],
+			"bands": [
+				{
+					"foes": { "raider": 6, "archer": 1 },
+					"at": [0, 0],
+					"roam": 3,
+					"ring": 7.6,
+					"sight": 40,
+					"tier": 2,
+					"hidden": 14,
+					"gives": ["silver:40", "xp:30"],
+					"gear": 1
+				}
+			],
+			"play": {
+				"kind": "scarecrows",
+				"spots": [[-5, -3], [-1.4, -4.2], [2.8, -3.2], [5.4, 0], [2.4, 2.6], [-2, 1.4], [-5.6, 2.6]],
+				"gives": ["silver:70", "xp:60", "stuff:jade:1"],
+				"gear": 2
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 13,
+					"text": "Seven scarecrows on one bean patch. Nobody has that many beans. The wind had dropped, and one of them was still moving."
+				}
+			]
+		},
+		"hidenseek": {
+			"name": "捉迷藏",
+			"english": "Hide and Seek",
+			"reach": 10,
+			"plants": [{ "kind": "Rushes", "at": [0, 0], "size": [18, 17], "apart": 1.3 }],
+			"play": {
+				"kind": "seek",
+				"who": "reed_child",
+				"look": 45,
+				"spots": [[-4.5, -3.5], [5.5, -1], [-1, 5.6]],
+				"gives": ["xp:70", "stuff:jade:1", "silver:20"],
+				"gear": 1
+			}
+		},
+		"matyard": {
+			"name": "苇席场",
+			"english": "The Mat Yard",
+			"reach": 8,
+			"solids": [
+				{ "kind": "canopy", "at": [0, -6], "size": [6, 3], "top": 2.4, "ridge": 3.2 },
+				{ "kind": "rack", "at": [-5.6, -1], "size": [0.5, 3], "top": 1.5 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [3.4, -4.4] },
+				{ "kind": "Crate", "at": [-2.8, -5.6], "turn": 10 }
+			],
+			"paint": [
+				{ "what": "path", "at": [0, 0], "size": [16, 14] },
+				{ "what": "field", "at": [0, 0], "size": [3.6, 3.6] }
+			],
+			"play": {
+				"kind": "mats",
+				"who": "weaver",
+				"people": [[-1.9, 0, 31], [0, -1.9, 37], [1.9, 0, 43]],
+				"place": [0, 1.9],
+				"gives": ["eat:supper", "xp:70", "silver:30", "stuff:cloth:2"],
+				"gear": 0
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "编席的",
+					"reach": 12,
+					"text": "We're one short! There's four mallets and three of us, and you can hear it!"
+				}
+			]
+		},
+		"reedfire": {
+			"name": "风火",
+			"english": "Fire on the Wind",
+			"reach": 12,
+			"solids": [{ "kind": "house", "at": [0, 10], "size": [5, 3.4], "top": 2.2, "ridge": 3.4 }],
+			"props": [{ "kind": "Jar", "at": [3.4, 8.8] }, { "kind": "Jar", "at": [4.1, 9.6], "size": 0.8 }],
+			"plants": [{ "kind": "Rushes", "at": [0, 0], "size": [14, 13], "apart": 1.3 }],
+			"play": {
+				"kind": "fire",
+				"who": "hut_owner",
+				"look": 49,
+				"field": [7, 6.5],
+				"house": 10,
+				"spares": { "gives": ["xp:90", "silver:50", "stuff:iron:2"], "gear": 1 }
+			}
+		},
+		"reedbones": {
+			"name": "旱塘",
+			"english": "Dry Pond",
+			"reach": 5,
+			"solids": [
+				{
+					"kind": "boat",
+					"at": [0, -1],
+					"size": [4.6, 1.5],
+					"top": 0.6,
+					"turn": 24,
+					"scale": 1.2
+				}
+			],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [12, 9] }],
+			"act": { "kind": "chest", "at": [1.2, 1], "gives": ["silver:30", "stuff:cloth:1"], "gear": 1 },
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 9,
+					"text": "A punt, sitting on its bottom in the dry mud, tied up neatly. Somebody had expected the water back."
+				}
+			]
+		},
+		"lib_closed": {
+			"name": "路牌",
+			"english": "Signpost",
+			"reach": 1,
+			"solids": [{ "kind": "stele", "at": [0, -0.4], "size": [1, 0.4], "top": 1.7 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0.6],
+				"once": "read_road_closed",
+				"if": ["flag:roof_heard"],
+				"gives": ["flag:read_road_closed", "xp:20"],
+				"text": "ROAD CLOSED ON ACCOUNT OF HIGH WATER. It was a new sign. The ditch beside it was so dry that it had cracked."
 			}
 		}
 	},

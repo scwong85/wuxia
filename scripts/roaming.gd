@@ -32,6 +32,7 @@ var _open: Dictionary[int, bool] = {}  ## the spots whose way is open, see _open
 var _people: Dictionary[int, Person] = {}
 var _chests: Dictionary[int, Node3D] = {}
 var ferry: FerryFight = null
+var reeds: Reeds = null
 var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
 var _drummed: Dictionary[Foe, bool] = {}
 var _marks: Dictionary[Band, LeadMark] = {}
@@ -61,6 +62,8 @@ func _init(game: Journey, id: String) -> void:
 		if game.record.story.flags.has(layout["spots"][i]["act"].get("once", "-")):
 			my["used"][i] = true
 	_furnish()
+	if about.has("reeds"):
+		reeds = Reeds.new(game)
 	_open_ways(false)
 
 
@@ -105,6 +108,8 @@ func tick(delta: float) -> void:
 	for one: SetPiece in plays:
 		one.tick(delta)
 		one.count_falls()
+	if reeds != null:
+		reeds.tick(delta)
 	_point_out()
 	_hear_the_drum()
 	_wake_and_rest()
@@ -130,6 +135,14 @@ func tick(delta: float) -> void:
 		_watch_the_marks()
 		_listen()
 		_tell_beats()
+
+
+## What a fight or an event with rules of its own lets the hero do right here, or {}.
+func at_hand() -> Dictionary:
+	for one: SetPiece in plays:
+		if not one.at_hand().is_empty():
+			return one.at_hand()
+	return {}
 
 
 ## What a fight with a trick keeps on the screen for a hero who has fallen there more than once.
@@ -605,6 +618,8 @@ func map_points() -> Array[Dictionary]:
 		var act: Dictionary = layout["spots"][i]["act"]
 		if not act.is_empty() and not my["used"].has(i) and has_seen(_spot(act["at"])):
 			made.append({"at": _place_of(i), "kind": "find"})
+	for one: SetPiece in plays:
+		made.append_array(one.map_points())
 	for band: Band in _last_ones():
 		made.append({"at": band.foes[0].position if band.up() else band.spot, "kind": "last"})
 	return made

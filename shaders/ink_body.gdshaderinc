@@ -7,9 +7,29 @@ instance uniform float glaze : hint_range(0.0, 1.0) = 0.0;  // frost
 
 varying vec3 place;
 
+#ifdef REEDS
+uniform vec4 movers[12];  // x, z, how much the reeds shake there, and how far around
+uniform int moving = 0;
+
+void vertex() {
+	place = VERTEX;
+	vec3 foot = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float up = max(VERTEX.y - foot.y, 0.0) * 0.42;
+	vec2 lean = vec2(0.24, 0.07) * (sin(TIME * 1.25 - foot.x * 0.17 - foot.z * 0.06) + 0.3 * sin(TIME * 2.9 + foot.x * 1.7 + foot.z * 2.3));
+	for (int i = 0; i < moving; i++) {
+		vec2 off = foot.xz - movers[i].xy;
+		float near = 1.0 - smoothstep(0.1, movers[i].w, length(off));
+		lean += (off / max(length(off), 0.05) * 1.25 + vec2(0.30, 0.18) * sin(TIME * 21.0 + foot.x * 5.0)) * near * movers[i].z;
+	}
+	lean *= up * up;
+	VERTEX.xz += lean;
+	VERTEX.y -= dot(lean, lean) * 0.30;
+}
+#else
 void vertex() {
 	place = VERTEX;
 }
+#endif
 
 void fragment() {
 #ifdef SEE_THROUGH
@@ -20,6 +40,9 @@ void fragment() {
 	// The blots push the edge between two tones back and forth, like a wet brush.
 	lit += (texture(ink_noise, place.xy * 0.45 + place.z * 0.3).g - 0.5) * 0.22;
 	float shade = 0.34 + 0.33 * smoothstep(0.36, 0.40, lit) + 0.33 * smoothstep(0.60, 0.64, lit);
+#ifdef REEDS  // thin blades have no side in the shade, only a wash here and there
+	shade = 0.80 + 0.20 * smoothstep(0.40, 0.55, texture(ink_noise, place.xz * 0.11).g);
+#endif
 	vec3 paint = pow(COLOR.rgb, vec3(1.6));
 	paint = mix(paper_colour * dot(paint, vec3(0.3, 0.6, 0.1)) * 1.1, paint, pigment);
 	vec3 colour = mix(ink_colour, paint, shade);

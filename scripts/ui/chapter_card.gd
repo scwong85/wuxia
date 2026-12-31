@@ -150,7 +150,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	clock += minf(delta, 0.05)  # the walk to the next area may take a moment, and the page waits for it
+	clock += minf(delta, 0.25)  # the walk to the next area may take a moment, and the page waits for it; more, or it would stand forever on a slow machine
 	if clock >= SPREADS and not _told:
 		_told = true
 		covered.emit()

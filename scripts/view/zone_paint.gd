@@ -82,7 +82,7 @@ func _map(terrain: Terrain) -> Image:
 		stamp(map, one, _half, WATER)
 	for one: Dictionary in terrain.solids:
 		if float(one["top"]) > Terrain.STEP:
-			stamp(map, one, _half, HOUSE if one.has("ridge") else ROCK)
+			stamp(map, one, _half, HOUSE if one.has("ridge") else PATH if one["round"] and float(one["top"]) < 1.0 and (one["half"] as Vector2).x > 8.0 else ROCK)
 	return map
 
 

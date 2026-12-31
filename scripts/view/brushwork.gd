@@ -15,6 +15,11 @@ const STONE_TOP: Color = Color("c4c3b2")
 const REED: Color = Color("c9ad6e")
 const REED_GREEN: Color = Color("93a05f")
 const REED_EAR: Color = Color("8a6348")
+const RUSH: Color = Color("e6d9b8")
+const RUSH_FOOT: Color = Color("a8916a")
+const RUSH_TIP: Color = Color("fbf7ec")
+const RUSH_PLUME: Color = Color("e9dec6")
+const DRY_GRASS: Color = Color("e6dcc0")
 const DRIFT: Color = Color("a8967c")
 const MOSS: Color = Color("8d9871")
 const GREEN_TILE: Color = Color("5e8a76")  ## the eaves of 青檐
@@ -566,6 +571,101 @@ func reeds() -> void:
 		if i % 2 == 0:
 			var ear: Vector3 = Vector3(at.x + lean.x, tall, at.y + lean.y)
 			box(ear + Vector3(-0.045, -0.02, -0.045), ear + Vector3(0.045, 0.26, 0.045), REED_EAR, 0.5)
+
+
+## Last year's reeds, higher than a person: broad dry blades from both sides, dark at the foot and white at the top. See shaders/reeds.gdshader.
+func rushes() -> void:
+	for i: int in 11:
+		var at: Vector2 = Vector2.RIGHT.rotated(TAU * i * 0.382) * 0.72 * sqrt(i / 11.0)
+		var tall: float = _rng.randf_range(1.75, 2.45)
+		var lean: Vector2 = Vector2(_rng.randf_range(-0.22, 0.22), _rng.randf_range(-0.22, 0.22))
+		var side: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, _rng.randf_range(-0.7, 0.7)) * _rng.randf_range(0.035, 0.055)
+		var foot: Vector3 = Vector3(at.x, 0, at.y)
+		var middle: Vector3 = foot + Vector3(lean.x * 0.35, tall * 0.55, lean.y * 0.35)
+		var tip: Vector3 = foot + Vector3(lean.x, tall, lean.y)
+		var pale: float = _rng.randf_range(0.0, 0.10)
+		_blade([foot - side, foot + side, middle + side * 0.9, middle - side * 0.9], RUSH_FOOT, RUSH.darkened(pale))
+		_blade([middle - side * 0.9, middle + side * 0.9, tip + side * 0.35, tip - side * 0.35], RUSH.darkened(pale), RUSH_TIP)
+		if i % 3 != 2:  # the plume
+			_blade([tip - side * 1.6, tip + side * 1.6, tip + side * 0.4 + Vector3(lean.x * 0.7, 0.42, lean.y * 0.7), tip - side * 0.4 + Vector3(lean.x * 0.7, 0.42, lean.y * 0.7)], RUSH_PLUME, RUSH_TIP)
+
+
+## A flat piece whose colour changes from its foot to its top.
+func _blade(points: PackedVector3Array, low: Color, high: Color) -> void:
+	for i: int in [0, 1, 2, 0, 2, 3]:
+		_tool.set_color(low if i < 2 else high)
+		_tool.set_uv(Vector2(0, 0))
+		_tool.set_normal(_frame.basis * Vector3(0, 0.55, 0.83))
+		_tool.add_vertex(_frame * points[i])
+
+
+## A low rise with grass on it. Several on top of each other make a hill that one simply walks up.
+func knoll(half: float, top: float) -> void:
+	var rings: Array[PackedVector3Array] = []
+	for level: Vector2 in [Vector2(-0.2, 1.04), Vector2(top * 0.6, 1.0), Vector2(top, 0.95)]:
+		var ring: PackedVector3Array = []
+		for i: int in 26:
+			var out: Vector2 = Vector2.RIGHT.rotated(TAU * i / 26.0) * half * level.y
+			ring.append(Vector3(out.x, level.x, out.y))
+		rings.append(ring)
+	for level: int in 2:
+		for i: int in 26:
+			var j: int = (i + 1) % 26
+			_face([rings[level][i], rings[level][j], rings[level + 1][j], rings[level + 1][i]], EARTH.lerp(DRY_GRASS, 0.35 + level * 0.3).darkened(_rng.randf() * 0.06), 0.3)
+	_face(rings[2], DRY_GRASS, 0.2)
+
+
+## Straw on two sticks, in somebody's old coat.
+func scarecrow(coat: Color, hat: Color) -> void:
+	box(Vector3(-0.04, 0, -0.04), Vector3(0.04, 1.5, 0.04), WOOD, 0.7)
+	box(Vector3(-0.72, 1.18, -0.035), Vector3(0.72, 1.26, 0.035), WOOD, 0.7)
+	_cone(Vector3(0, 0.62, 0), 0.36, Vector3(0, 1.34, 0), 0.17, coat, 7)
+	for side: float in [-1.0, 1.0]:
+		_cone(Vector3(side * 0.16, 1.22, 0), 0.13, Vector3(side * 0.62, 1.18, 0), 0.10, coat.darkened(0.08), 6)
+		_cone(Vector3(side * 0.62, 1.18, 0), 0.05, Vector3(side * 0.86, 1.10, 0), 0.10, RUSH, 5)
+	_cone(Vector3(0, 0.34, 0), 0.30, Vector3(0, 0.70, 0), 0.16, RUSH, 7)
+	_cone(Vector3(0, 1.34, 0), 0.13, Vector3(0, 1.62, 0), 0.15, RUSH.lightened(0.15), 7)
+	if hat == RUSH:
+		_cone(Vector3(0, 1.58, 0), 0.40, Vector3(0, 1.84, 0), 0.02, RUSH.darkened(0.12), 9)
+	else:
+		_cone(Vector3(0, 1.56, 0), 0.19, Vector3(0, 1.80, 0), 0.15, hat, 8)
+
+
+## A mule, who has all the time in the world.
+func mule() -> void:
+	var hide: Color = Color("7a675a")
+	_cone(Vector3(0, 0.98, -0.52), 0.27, Vector3(0, 1.0, 0.0), 0.33, hide, 8)
+	_cone(Vector3(0, 1.0, 0.0), 0.33, Vector3(0, 1.03, 0.5), 0.26, hide, 8)
+	_cone(Vector3(0, 1.10, 0.42), 0.21, Vector3(0, 1.52, 0.86), 0.12, hide, 7)
+	_cone(Vector3(0, 1.56, 0.80), 0.135, Vector3(0, 1.28, 1.20), 0.085, hide.lightened(0.08), 7)
+	_cone(Vector3(0, 1.30, 1.17), 0.09, Vector3(0, 1.22, 1.28), 0.08, Color("cdbfae"), 7)
+	for side: float in [-1.0, 1.0]:
+		_cone(Vector3(side * 0.06, 1.60, 0.80), 0.045, Vector3(side * 0.15, 1.92, 0.76), 0.012, hide, 5)
+		for along: float in [-0.44, 0.40]:
+			_cone(Vector3(side * 0.16, 0.86, along), 0.10, Vector3(side * 0.16, 0.42, along - 0.03), 0.055, hide, 6)
+			_cone(Vector3(side * 0.16, 0.42, along - 0.03), 0.05, Vector3(side * 0.16, 0.0, along), 0.06, INK, 6)
+	box(Vector3(-0.03, 1.14, 0.38), Vector3(0.03, 1.70, 0.62), INK, 0.4)
+	_cone(Vector3(0, 1.08, -0.74), 0.04, Vector3(0, 0.52, -0.86), 0.07, INK, 5)
+	box(Vector3(-0.36, 0.98, -0.24), Vector3(0.36, 1.36, 0.22), RED, 0.5)
+
+
+## A round piece from one middle to another.
+func _cone(from: Vector3, wide: float, to: Vector3, thin: float, paint: Color, sides: int) -> void:
+	var up: Vector3 = (to - from).normalized()
+	var a: Vector3 = up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
+	var b: Vector3 = up.cross(a)
+	var last: PackedVector3Array = []
+	var low: PackedVector3Array = []
+	for i: int in sides:
+		var out: Vector3 = a * cos(TAU * i / sides) + b * sin(TAU * i / sides)
+		low.append(from + out * wide)
+		last.append(to + out * thin)
+	for i: int in sides:
+		var j: int = (i + 1) % sides
+		_face([low[j], low[i], last[i], last[j]], paint.darkened(0.05 * (i % 2)), 0.6)
+	_face(low, paint, 0.6)
+	last.reverse()
+	_face(last, paint, 0.6)
 
 
 ## A trunk that the river has left.

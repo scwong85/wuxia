@@ -27,6 +27,22 @@ func test_the_old_road_too() -> void:
 	_look_over("oldroad", 88, 118, 3)
 
 
+func test_the_white_reeds() -> void:
+	_look_over("reeds", 118, 150, 4)
+	for zone_seed: int in 4:
+		var layout: Dictionary = Zone.new().make("reeds", zone_seed)
+		var kinds: Array = layout["spots"].map(func(spot: Dictionary) -> String: return spot["piece"])
+		for one: String in StyleData.zones()["zones"]["reeds"]["always"]:
+			assert_true(kinds.has(one), "%s, seed %d" % [one, zone_seed])
+		var grown: PackedVector2Array = layout["plants"][-1]["spots"]
+		assert_between(grown.size(), 9000, 16000)
+		for road: Dictionary in StyleData.zones()["zones"]["reeds"]["roads"]:
+			for i: int in range(0, grown.size(), 23):
+				for j: int in road["points"].size() - 1:
+					if Geometry2D.get_closest_point_to_segment(grown[i], Terrain.pair(road["points"][j]), Terrain.pair(road["points"][j + 1])).distance_to(grown[i]) < 1.0:
+						fail_test("reeds on a road at %s, seed %d" % [grown[i], zone_seed])
+
+
 func test_only_the_bridge_leads_across_the_river() -> void:
 	for zone_seed: int in SEEDS:
 		var layout: Dictionary = Zone.new().make("oldroad", zone_seed)

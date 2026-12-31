@@ -41,6 +41,7 @@ var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
 var sung: bool = false  ## the voice goes on whoever falls, see JumpingLead
 var dull: float = 1.0  ## the share of a blow that it feels, because it is not the one who matters, see JumpingLead
 var hushed: bool = false  ## it looks on and strikes at nobody, so that a trick can be seen for the first time
+var unseen: bool = false  ## the reeds hide it, see Reeds
 var scratches: int = 0  ## how many blows have only scratched it
 var _spent: float = 0.0  ## seconds that one who "opens" has its guard down after a blow
 static var _faces: int = 0
@@ -183,6 +184,12 @@ func advance(delta: float, now: float, view: Vector3) -> void:
 	elif state_ms > GONE_AFTER_MS:
 		visible = false
 		show_art("gone", position, facing(), 0.8)
+
+
+func hide_in_reeds(on: bool) -> void:
+	if on != unseen:
+		unseen = on
+		(get_child(0) as Node3D).visible = not on
 
 
 ## While it winds up, an attack still turns towards its target.
