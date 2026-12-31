@@ -105,8 +105,8 @@ func _show() -> void:
 	var all: Array[Foe] = thieves()
 	while _heaps.size() < all.size():
 		var paint: Brushwork = Brushwork.new()
-		paint._cone(Vector3.ZERO, 0.95, Vector3(0, 0.34, 0), 0.62, RICE, 9)
-		paint._cone(Vector3(0, 0.34, 0), 0.62, Vector3(0, 0.56, 0), 0.12, RICE.lightened(0.25), 9)
+		paint._cone(Vector3.ZERO, 1.15, Vector3(0, 0.6, 0), 0.72, RICE.darkened(0.2), 9)
+		paint._cone(Vector3(0, 0.6, 0), 0.72, Vector3(0, 1.0, 0), 0.14, RICE.lightened(0.45), 9)
 		var node: MeshInstance3D = made_of(paint)
 		_game.scenery.add_child(node)
 		_heaps.append(node)
@@ -139,7 +139,7 @@ func signs() -> Array[Dictionary]:
 	for foe: Foe in thieves():
 		if is_under(foe) and (found == null or foe.position.distance_to(_game.hero.position) < found.position.distance_to(_game.hero.position)):
 			found = foe
-	return [LeadMark.sign_over(found.position + Vector3(0, 1.5, 0), "打", "Strike the heap")] if found != null else []
+	return [LeadMark.sign_over(found.position + Vector3(0, 1.9, 0), "打", "Strike the heap")] if found != null else []
 
 
 func _lay_the_rice() -> void:
@@ -151,7 +151,7 @@ func _lay_the_rice() -> void:
 	for i: int in 26:
 		var turn: float = i * 2.4
 		var at: Vector3 = Vector3(cos(turn) * half * 0.92, 0.0, sin(turn) * 4.6) * (0.35 + 0.65 * fposmod(i * 0.37, 1.0))
-		paint._cone(at, 0.9 + 0.5 * fposmod(i * 0.61, 1.0), at + Vector3(0, 0.12, 0), 0.2, RICE.darkened(0.05 * (i % 3)), 8)
+		paint._cone(at, 0.9 + 0.5 * fposmod(i * 0.61, 1.0), at + Vector3(0, 0.05, 0), 0.4, RICE.darkened(0.03 * (i % 3)), 8)
 	_bed = made_of(paint)
 	_game.scenery.add_child(_bed)
 	_bed.position = place([0, 0])
