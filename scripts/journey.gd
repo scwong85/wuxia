@@ -665,7 +665,7 @@ func _call_followers(before: Dictionary[String, Vector3]) -> void:
 	for id: String in led:
 		if followers.any(func(one: Follower) -> bool: return one.id == id):
 			continue
-		var one: Follower = Follower.new(id, 120.0 + 6.0 * record.level())
+		var one: Follower = Follower.new(id, 120.0 + 6.0 * record.level(), 0.2 if id == "shu" and record.story.flags.has("shoes_given") else 0.0)
 		add_child(one)
 		one.position = before.get(id, Fighter.land.footing(Fighter.flat(hero.position) + Vector2(1.2, 0.8), hero.position.y))
 		followers.append(one)

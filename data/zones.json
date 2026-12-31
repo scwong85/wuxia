@@ -3633,7 +3633,7 @@
 				{ "points": [[47, -36], [47, 36]], "wide": 6, "high": 2.6, "bank": true }
 			],
 			"roads": [{ "points": [[-52, 1], [-28, 1], [0, 0], [34, 0]], "wide": 4 }],
-			"fixed": [{ "piece": "hamletstreet", "at": [0, 0] }],
+			"fixed": [{ "piece": "hamletstreet", "at": [0, 0] }, { "piece": "grave_lu", "at": [33, 15] }],
 			"paint": [],
 			"marks": [{ "name": "村口", "english": "Edge of the Hamlet", "at": [-40, 1] }],
 			"goal": 0,
@@ -5027,7 +5027,8 @@
 				{ "piece": "cleanpeddler", "at": [-66, 16] },
 				{ "piece": "takers", "at": [66, 74] },
 				{ "piece": "reedcarts", "at": [0, 0] },
-				{ "piece": "drywell", "at": [-34, 62] }
+				{ "piece": "drywell", "at": [-34, 62] },
+				{ "piece": "grave_shao", "at": [126, 24] }
 			],
 			"paint": [],
 			"marks": [
@@ -5056,7 +5057,7 @@
 			"quiet": [
 				{ "at": [2, -6], "size": [44, 40] },
 				{ "at": [20, 40], "size": [104, 72] },
-				{ "at": [136, 12], "size": [34, 44] },
+				{ "at": [132, 13], "size": [58, 56] },
 				{ "at": [66, 74], "size": [40, 40] }
 			],
 			"reeds": {
@@ -5646,7 +5647,11 @@
 				{ "piece": "sicktent", "at": [-52, -24] },
 				{ "piece": "bouts", "at": [62, 76] },
 				{ "piece": "crookedpine", "at": [-36, 78] },
-				{ "piece": "cookhole", "at": [70, -20] }
+				{ "piece": "cookhole", "at": [70, -20] },
+				{ "piece": "cellarhatch", "at": [-8, 83] },
+				{ "piece": "grave_he", "at": [-26, 87] },
+				{ "piece": "grave_bai", "at": [74, 87] },
+				{ "piece": "grave_seven", "at": [20, -85] }
 			],
 			"paint": [
 				{
@@ -5678,7 +5683,7 @@
 				{ "name": "伙房后头", "english": "Behind the Kitchen", "at": [58, -31] }
 			],
 			"goal": 2,
-			"open": [[-104, 83], [16, 86], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76], [44, 86]],
+			"open": [[-104, 83], [24, 86], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76]],
 			"filled": 6,
 			"always": [],
 			"pool": ["merchant", "shrine", "boars", "snakes", "den", "wager"],
@@ -5686,7 +5691,7 @@
 				{ "at": [0, -24], "size": [142, 136] },
 				{ "at": [-89.5, -36], "size": [49, 104] },
 				{ "at": [-23, 79], "size": [58, 46] },
-				{ "at": [62, 76], "size": [36, 38] },
+				{ "at": [64, 78], "size": [58, 48] },
 				{ "at": [-76, 80], "size": [22, 30] },
 				{ "at": [-76, 88.6], "size": [42, 42] }
 			],
@@ -6172,7 +6177,8 @@
 				{ "piece": "stuckboat", "at": [-30, 14] },
 				{ "piece": "swimchest", "at": [0, 0] },
 				{ "piece": "mudbell", "at": [37, 52] },
-				{ "piece": "pool", "at": [108, -24] }
+				{ "piece": "pool", "at": [108, -24] },
+				{ "piece": "grave_tian", "at": [-88, -64] }
 			],
 			"marks": [
 				{ "name": "渡头", "english": "The Landing", "at": [-70, -22] },
@@ -6188,7 +6194,7 @@
 				{ "at": [0, -18], "size": [218, 56] },
 				{ "at": [0, 49], "size": [165, 14] },
 				{ "at": [0, 28], "size": [34, 42] },
-				{ "at": [-100, -60], "size": [34, 40] }
+				{ "at": [-94, -62], "size": [62, 54] }
 			],
 			"groups": {
 				"foes": 96,
@@ -6349,6 +6355,129 @@
 			"roads": [],
 			"fixed": [{ "piece": "crossers", "at": [0, 0] }],
 			"marks": [{ "name": "那年夏天", "english": "That Summer", "at": [0, -52] }],
+			"goal": 0,
+			"open": [],
+			"filled": 0,
+			"pool": [],
+			"quiet": [],
+			"groups": { "foes": 0, "great": 0, "apart": 17, "calm": 20, "usual": [], "strong": [] },
+			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] },
+			"scatter": []
+		},
+		"cellar": {
+			"half": [34, 8],
+			"start": [-31, 1.6],
+			"harder": 999,
+			"water": [],
+			"tier": 2,
+			"sterner": 4,
+			"solids": [
+				{ "kind": "terrace", "at": [-1.5, 0], "size": [63, 11.8], "top": 0.1 },
+				{
+					"kind": "panel",
+					"at": [-1.5, -5.9],
+					"size": [63, 0.36],
+					"top": 8,
+					"seen": 2.6,
+					"turn": 0
+				},
+				{
+					"kind": "panel",
+					"at": [-1.5, 5.9],
+					"size": [63, 0.36],
+					"top": 8,
+					"seen": 0.7,
+					"turn": 0
+				},
+				{
+					"kind": "panel",
+					"at": [-33, 0],
+					"size": [11.8, 0.36],
+					"top": 8,
+					"seen": 2.6,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [30, 0],
+					"size": [11.8, 0.36],
+					"top": 8,
+					"seen": 2.6,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-19, -3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 2.5,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-19, 3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 0.9,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-4, -3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 2.5,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-4, 3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 0.9,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [10, -3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 2.5,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [10, 3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 0.9,
+					"turn": 90
+				},
+				{ "kind": "sacks", "at": [-29.6, -5.1], "size": [5.4, 1.2], "top": 2.2 },
+				{ "kind": "sacks", "at": [-22.2, -5.1], "size": [3.6, 1.2], "top": 1.76 },
+				{ "kind": "sacks", "at": [-16.2, -5.1], "size": [3.6, 1.2], "top": 2.2 },
+				{ "kind": "sacks", "at": [-6.6, -5.1], "size": [3.2, 1.2], "top": 1.32 },
+				{ "kind": "sacks", "at": [8, -5.2], "size": [2.4, 1], "top": 1.76 },
+				{ "kind": "sacks", "at": [27.6, -5.1], "size": [3.4, 1.2], "top": 2.2 },
+				{ "kind": "sacks", "at": [12.4, -5.1], "size": [3.2, 1.2], "top": 1.76 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [-32, 5], "size": 1, "turn": 0 },
+				{ "kind": "Jar", "at": [-31, 5.2], "size": 0.8, "turn": 0 },
+				{ "kind": "Crate", "at": [28.6, 4.7], "size": 1, "turn": 12 },
+				{ "kind": "Crate", "at": [11.6, 4.9], "size": 0.9, "turn": -8 }
+			],
+			"plants": [],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [90, 40] }],
+			"ridges": [],
+			"roads": [],
+			"fixed": [
+				{ "piece": "cellar_scale", "at": [-26, 0] },
+				{ "piece": "cellar_heaps", "at": [-11.5, 0] },
+				{ "piece": "cellar_mill", "at": [3, 0] },
+				{ "piece": "cellar_chutes", "at": [20, 0] }
+			],
+			"marks": [{ "name": "军粮洞", "english": "The Army's Cellar", "at": [-31, 1.6] }],
 			"goal": 0,
 			"open": [],
 			"filled": 0,
@@ -9820,6 +9949,230 @@
 				},
 				"gives": ["silver:60", "xp:160", "stone:echo", "flag:well_quiet"],
 				"gear": 1
+			}
+		},
+		"cellar_scale": {
+			"name": "大秤",
+			"english": "The Great Scale",
+			"reach": 0,
+			"play": {
+				"kind": "rations",
+				"half": 6.8,
+				"door": [7, 0],
+				"scale": [1.6, -1.9],
+				"wanted": 19,
+				"days": [
+					[-3.6, 2.6, 3],
+					[-1.4, 3.6, 5],
+					[0.8, 2.6, 6],
+					[3, 3.6, 8],
+					[5, 2.2, 9],
+					[-4.6, -0.6, 12]
+				],
+				"once": "cellar_weighed",
+				"gives": ["flag:cellar_weighed", "xp:60", "silver:40"],
+				"again": ["xp:30", "silver:15"]
+			}
+		},
+		"cellar_heaps": {
+			"name": "米堆",
+			"english": "Knee-Deep",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "ricethief": 5 },
+					"at": [1.4, 0],
+					"roam": 2,
+					"ring": 2.4,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"gives": ["silver:20", "xp:40"]
+				}
+			],
+			"play": {
+				"kind": "heaps",
+				"half": 7.3,
+				"door": [7.5, 0],
+				"once": "cellar_heaps",
+				"gives": ["flag:cellar_heaps", "xp:60"],
+				"gear": 1,
+				"again": ["silver:20"]
+			}
+		},
+		"cellar_mill": {
+			"name": "磨房",
+			"english": "The Mill",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "shieldman": 4, "ricethief": 3 },
+					"tough": 1.8,
+					"at": [4.6, 1.5],
+					"roam": 1,
+					"ring": 1.4,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"gives": ["silver:30", "xp:60"]
+				}
+			],
+			"play": {
+				"kind": "mill",
+				"half": 6.8,
+				"door": [7, 0],
+				"once": "cellar_mill",
+				"gives": ["flag:cellar_mill", "xp:60"],
+				"gear": 1,
+				"again": ["silver:20"]
+			}
+		},
+		"cellar_chutes": {
+			"name": "守仓人",
+			"english": "Who Guards the Rice",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "storekeeper": 1 },
+					"at": [5, 0.6],
+					"roam": 1,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"if": ["!flag:cellar_kept"],
+					"gives": ["xp:120"]
+				},
+				{
+					"foes": { "hammerer": 1, "ricethief": 2 },
+					"at": [5, 0.6],
+					"roam": 1,
+					"ring": 1.8,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 6,
+					"called": true,
+					"tough": 1.6,
+					"if": ["flag:keeper_relieved"],
+					"gives": ["xp:90", "silver:60"]
+				}
+			],
+			"play": {
+				"kind": "chutes",
+				"half": 9.8,
+				"ropes": [-5, 0.6, 6],
+				"rope_z": -4.2,
+				"pours_z": -0.8,
+				"once": "cellar_kept",
+				"gives": ["flag:cellar_kept", "xp:160", "silver:120", "page:own:2"],
+				"gear": 2,
+				"again": ["silver:60", "stuff:jade:1"],
+				"more": 2
+			}
+		},
+		"cellarhatch": {
+			"name": "石板",
+			"english": "The Flat Stone",
+			"reach": 3,
+			"solids": [{ "kind": "terrace", "at": [0, 1.6], "size": [2.6, 2], "top": 0.24 }],
+			"props": [
+				{ "kind": "Rock", "at": [2.4, 2.2], "size": 0.8 },
+				{ "kind": "Rock", "at": [-2.3, 2.6], "size": 0.9 }
+			],
+			"paint": [{ "what": "path", "at": [0, -0.6], "size": [2.6, 4.6] }]
+		},
+		"grave_he": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"name": "he",
+				"thing": "shoes",
+				"flag": "named_he",
+				"looks": "Somebody had put a pair of shoes on the grave. They'd been polished, not lately. They were both for the left foot.",
+				"right": "“He Shun,” you said. It was very still behind the pine. You told him that you'd met four friends of his, and that they'd laughed about the shoes until one of them had to go outside. Then you wrote it on the board.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_bai": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"name": "bai",
+				"thing": "flute",
+				"flag": "named_bai",
+				"looks": "There was a flute on this one, cut from a bamboo cane. It had been there for so long that it had started to split. If the wind stood right, it still made a sound.",
+				"right": "“Bai Henian,” you said, and the wind came up over the hill, and the flute gave you one note. It was a little flat. You thought: he'd have hated that. You wrote it on the board.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_shao": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"name": "shao",
+				"thing": "ladle",
+				"flag": "named_shao",
+				"looks": "There was a ladle stuck in the earth, handle up. It was a big one, the kind you'd cook with for thirty. The rim was dented all the way around.",
+				"right": "“Shao Mancang,” you said. You felt that you ought to be holding out a bowl. You told him that somebody still had the bump. Then you wrote it on the board.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_tian": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"name": "tian",
+				"thing": "dice",
+				"flag": "named_tian",
+				"looks": "Three dice lay on the grave, side by side. Somebody must have come by to turn them over, after every storm. They showed three sixes.",
+				"right": "“Tian Youcai,” you said. “Gao says you still owe him.” You turned one of the dice over with your finger, and it came up six. You tried it again. They were all loaded. You wrote his name on the board, and you laughed, and it wasn't disrespectful.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_lu": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"name": "lu",
+				"thing": "float",
+				"flag": "named_lu",
+				"looks": "It was a small grave. There was a fishing float on it, whittled out of cork and painted red, and somebody had tied a new string to it not long ago.",
+				"right": "“Lu Ping'an,” you said. He'd been fourteen. You sat with him for a bit. You told him that the river was very low this year, and that anybody could have walked across. You wrote it on the board, as well as you could.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_seven": {
+			"name": "七座坟",
+			"english": "Seven Graves",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [12.8, 3] }],
+			"play": {
+				"kind": "grave",
+				"name": "seven",
+				"thing": "",
+				"flag": "seven_named",
+				"looks": "Seven boards in a row, behind the last tent, all cut from the same plank. There was nothing written on any of them. Somebody had meant to come back and do it.",
+				"right": "You stood at the end of the row, and you read them out of the storekeeper's book, loud, the way you'd call a roll. Sun Fu. Sun Lu. Sun Shou. Ding Yi. Ma Ben. Guo Shouxin. Han Dong. You waited a little after each one. It's a stupid thing to do, to wait. And then you noticed that your back was straight, and your heels were together, and that you were breathing very slowly, from a long way down.",
+				"gives": ["xp:80"],
+				"row": 7,
+				"known": "seven_known"
 			}
 		}
 	},

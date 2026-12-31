@@ -120,10 +120,7 @@ func _strike(i: int) -> void:
 
 
 func _hurt(way: Vector3) -> void:
-	var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
-	move["damage"] = _game.hero.most_health * HURTS
-	move["unparryable"] = true
-	HitResolver.settle(_game.hero, _game.hero, move, way, true)
+	strike_hero(way, HURTS)
 
 
 func did(what: String) -> void:

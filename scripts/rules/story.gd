@@ -12,9 +12,10 @@ class_name Story
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat", "gift"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
+const GIFT: String = "gift/"  ## the flag that remembers one of the "gifts" of data/world.json
 const MOST: int = 500  ## of each kind in a save
 
 var flags: PackedStringArray = []
@@ -93,6 +94,11 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				else:
 					Craft.give(hero, what)
 					news.append(Words.say("A stone: %s") % Craft.about(what)["name"])
+			"gift":  # makes the hero stronger for good, and only once
+				if not flags.has(GIFT + what):
+					flags.append(GIFT + what)
+					for key: String in StyleData.world()["gifts"][what]:
+						news.append(Words.say("真气 +%d, for good") % int(StyleData.world()["gifts"][what][key]))
 			"eat":
 				hero.meal = what
 				news.append(Words.say("Eaten: %s") % Craft.about(what)["name"])

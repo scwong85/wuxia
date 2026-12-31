@@ -115,10 +115,7 @@ func _push(delta: float) -> void:
 			_pushes = 0.0
 	elif _pushes > PUSH_IN:
 		if _game.hero.position.distance_to(_push_at) < PUSH_WIDE and _game.hero.leap == null:
-			var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
-			move["damage"] = _game.hero.most_health * 0.06
-			move["unparryable"] = true
-			HitResolver.settle(_game.hero, _game.hero, move, (_game.hero.position - _men[1 - _taker].position).normalized(), true)
+			strike_hero((_game.hero.position - _men[1 - _taker].position).normalized(), 0.06)
 		_push_at = Vector3.INF
 		_pushes = 0.0
 	var shown: Array[Dictionary] = []

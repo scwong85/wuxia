@@ -149,6 +149,22 @@ func wall(half: Vector2, top: float, tiles: Color = TILE) -> void:
 	box(Vector3(-half.x, top - 0.12, -half.y * 0.6), Vector3(half.x, top, half.y * 0.6), tiles, 1.0)
 
 
+## Sacks of rice in rows, one on the other, each with a stamp on it.
+func sacks(half: Vector2, top: float) -> void:
+	var rows: int = maxi(roundi(top / 0.44), 1)
+	var across: int = maxi(roundi(half.x * 2.0 / 0.9), 1)
+	for row: int in rows:
+		var by: float = 0.22 * (row % 2) - 0.11
+		for i: int in across:
+			var x: float = lerpf(-half.x, half.x, (i + 0.5) / across) + by
+			var wide: float = half.x / across - 0.03
+			var y: float = top * row / rows
+			var front: float = half.y - 0.05 * _rng.randf() - 0.03 * row
+			box(Vector3(x - wide, y, -half.y), Vector3(x + wide, y + top / rows - 0.02, front), RUSH.darkened(_rng.randf() * 0.14), 0.9)
+			if (i + row) % 2 == 0:
+				box(Vector3(x - 0.13, y + 0.13, front), Vector3(x + 0.13, y + 0.31, front + 0.012), RED, 0.0)
+
+
 ## A platform of dressed stone, laid with large flags.
 func terrace(half: Vector2, top: float) -> void:
 	box(Vector3(-half.x, -0.4, -half.y), Vector3(half.x, top - 0.03, half.y), STONE, 1.0)

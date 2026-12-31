@@ -1,6 +1,6 @@
 # Chapter 2 guide · what is in the game now
 
-**The whole main story of chapter 2** (version 0.42.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
+**The whole main story of chapter 2** and all its side quests (version 0.43.0). Counted from the game's own data, as an average of 25 layouts, because a new start lays the wide lands out anew. Contains spoilers. The plan for the whole chapter is [chapter 2 as a game](arc-1-chapter2-play.md).
 
 **Where it ends:** at night in the stacks, with the verse and the end-of-chapter card.
 
@@ -31,7 +31,7 @@ The most important first. The bots and tests can't judge these things.
 
 **When something goes wrong,** a screenshot helps most, with the name of the land and what you did just before.
 
-**Known gaps, no need to report them:** no kennel in the valley, no buffalo in the reeds and no net wives at the Landing. The scrap at the crooked pine hints at the army's cellar, which can't be entered yet.
+**Known gaps, no need to report them:** no kennel in the valley, no buffalo in the reeds and no net wives at the Landing.
 
 ## 2. Main quests
 
@@ -81,8 +81,27 @@ A stuck wheel has to be lifted three times. If all forty walkers got home, peopl
 | --- | --- | --- | --- |
 | **Two Men Named Luo** 两个姓罗的 | The pay slip, after quest 3 | Take it to Steward Luo in the library, or bring him Big Luo | 160 experience, 40 silver, choose one of three |
 | **Three Points** 三点 | Su He, after the night at Old Pole's | Close three points on a big man without hurting him: step back while he throws himself about, step in when he is out of breath. Then six raiders | 260 experience, 40 silver, and the style **问脉手** |
-| **The Shoes** 那双鞋 | Ah Shu's question in quest 1 | Get them from your aunt at the tea stand, bring them to Shu | 140 experience, 20 silver, 1 page |
+| **The Shoes** 那双鞋 | Ah Shu's question in quest 1 | Get them from your aunt at the tea stand, bring them to Shu | 140 experience, 20 silver, 1 page. When Shu next fights beside you, he hits harder |
 | **The Dry Well** 枯井 | The reed cutter in the White Reeds, after quest 1 | Echoes, see the Landing | 160 experience, 60 silver, the stone **回音石**, 1 find |
+| **That Summer** 那年夏天 | Yan, from the start of the chapter | Ask nine people what they did that summer: Granny Forge and Doctor Su in the library, Feng and the potter in the reeds, Widow Wei in the Eastern Hamlet, the muleteer, and the net mender, the boatman and the old boatwright at the Landing. Then back to Yan | A page for each three, 25 experience for each, 320 experience, and Yan's trust, which counts in chapter 3 |
+| **Thirty-One Names** 三十一个名字 | Steward Luo, once Two Men Named Luo is done | See below | 300 experience, 60 silver, and **10 真气 for good** |
+
+**Thirty-One Names.** There is no fight in it. Four of Luo's men who are alive tell you about five who are dead. On each grave lies something that belongs to one of them, and the name has to be the right one. A wrong name costs nothing.
+
+| Alive | Where | Tells you about |
+| --- | --- | --- |
+| Gao, who cuts hair | Old Camp Valley, by the ring | Tian Youcai |
+| Four husbands | Eastern Hamlet | He Shun and Shao Mancang |
+| The keeper of the last post | White Reeds, at the road to the valley | Bai Henian |
+| The man who learned to swim | The Landing, on the street | Lu Ping'an |
+
+<details><summary>Which grave is whose</summary>
+
+Left shoes behind the crooked pine: He Shun. Flute east of the ring: Bai Henian. Ladle in the reeds: Shao Mancang. Dice west of the Landing: Tian Youcai. Fishing float behind the hamlet: Lu Ping'an.
+
+</details>
+
+The last seven are in the storekeeper's book, so you need the army's cellar for them. Their graves are behind the last tent.
 
 **Side quest: The Ones Who Were Taken** 被掳的人. Feng offers it if you lost any of the forty. The missing sit tied to a post in a hideout in the southeast. Come from the south and cut them loose before the raiders notice you: each of them then knocks raiders over with a shovel. You gain 100 experience, 50 silver, 1 page and 2 jade dust, which is what the better ending pays on top, and all forty count as saved.
 
@@ -131,6 +150,17 @@ At the end a flag lies in the grass. Pick it up.
 | **The Sick Tent** 伤兵棚 | Give a wound salve, west side of the second terrace | The password, 70 experience, 30 silver, 1 find |
 
 After Luo is beaten, his soldiers no longer fight.
+
+**The Army's Cellar** 军粮洞. A flat stone behind the crooked pine. The key is in the box of *Thirty Paces*, or, once Luo is beaten, in the lock: follow the grains of rice. Four rooms, and each door opens when its room is done.
+
+| Room | The trick |
+| --- | --- |
+| **The Great Scale** 大秤 | Put sacks on the scale until they make nineteen days, exactly |
+| **Knee-Deep** 米堆 | The thieves move under the rice. Strike the heap that moves, and whoever is under it comes up coughing. If you wait, they all burst out at once |
+| **The Mill** 磨房 | The roller goes over shields. Keep it between you and them, and jump when it comes to you |
+| **Who Guards the Rice** 守仓人 | Stand at a rope, let him walk under the chute, and pull. Buried in rice he feels every blow three times as much |
+
+The first time: about 560 experience, 210 silver, 2 pages, 4 finds. Then talk to the old man on his sack. **It can be repeated** after the game has been started again: somebody else sits there then, and there are finds but no page.
 
 ## 5. The Landing
 

@@ -73,7 +73,7 @@ func _dig() -> void:
 	_game.hero.show_art("quake", _game.hero.position, _game.hero.facing(), 0.9)
 	if stage == 2 and Fighter.flat(_game.hero.position - goal()).length() < NEAR_ENOUGH:
 		_game.impact.sound.play("burst")
-		_say("found", "", "The shovel hit wood. Somebody had buried it properly, with a flat stone on top, like a person who means to come back.")
+		_say("found", "", "The shovel hit wood. Somebody had buried it properly, with a flat stone on top, like a person who means to come back. There was a key in it as long as your hand, and a drawing: a pine tree, and behind it a stone with a ring.")
 		finish(_about)
 		return
 	_dug += 1

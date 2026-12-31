@@ -1,6 +1,6 @@
 # Chapter 2 as a game · 过路人 People on the Road
 
-**Steps 1 to 5 and the main story of step 6 are built (versions 0.38.0 to 0.42.0). The rest of the side quests is a plan.** What is in the game now, and what to look at when testing, is in the [chapter 2 guide](arc-1-chapter2-guide.md). The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
+**The whole chapter is built (versions 0.38.0 to 0.43.0), except for the kennel, the buffalo and the net wives, who need new bodies.** What is in the game now, and what to look at when testing, is in the [chapter 2 guide](arc-1-chapter2-guide.md). The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
 
 | You said | What this plan does |
 | --- | --- |
@@ -185,7 +185,7 @@ So the player pays for telling, but **what they do in the fight still counts.**
 | **S6** | **三十一个名字** Thirty-One Names | The pay slip | Find the men of Luo's troop: some alive, some a grave. Say the name | What's left of an army that never was | 真气 for good, a little |
 | **S7** | **军粮洞** The Army's Cellar | A path in the valley, or thirty paces from the pine | **A dungeon of four rooms** full of twenty-year-old rice, stamped *for nineteen days* | The first proof that you can touch | Equipment, a page. Can be repeated |
 
-The script has the main quests, S2 to S4 and the well. **S1, S6 and S7 are only outlined so far;** their lines come with the step that builds them.
+The script has the main quests, S2 to S4 and the well. S1, S6 and S7 stand at its end, as they are in the game.
 
 **Bean** and the notice boards at the tea stand and the Landing come on top. Bean's three endings are in the script. If he comes to the library, there is a new dish on the table each time you return.
 
@@ -230,7 +230,7 @@ Each step is playable, goes to the branch `test`, and waits for your word.
 3. **The Old Camp Valley** with M3, Bean and the finds by region. **Built in 0.40.0**, with five events: the password, the logs, one at a time, thirty paces and the sick tent. The kennel waits, because dogs need a new body
 4. **Three Carts** (M4) and the two men named Luo. **Built in 0.42.0**
 5. **The Landing** with M5, the crossing and Three Points. **Built in 0.42.0**, without the net wives, who need a new body
-6. **M6, M7,** the shoes and the dry well: **built in 0.42.0.** Still open: the rest of the side quests, the cellar, and the chapter in the chapter selection
+6. **M6, M7,** the shoes and the dry well: **built in 0.42.0.** **That Summer, Thirty-One Names and the Army's Cellar: built in 0.43.0**
 
 **If something has to go,** I'd drop the dogs, the buffalo and the net wives first. Each needs a new body, and the chapter stands without them.
 

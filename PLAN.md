@@ -856,6 +856,15 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The Army's Cellar, That Summer and Thirty-One Names** (version 0.43.0, asked for by the user; S7, S1 and S6 of `docs/arc-1-chapter2-play.md`):
+
+- **The cellar** (`cellar`, an inside zone) has four rooms in a row. `CellarRoom` is what they share: a door that is a solid until the room is over, a tide code per room, rewards of the first time (`gives`) and of every later one (`again`). `RationScale` (sacks that must add up to nineteen), `RiceHeaps` (foes under the rice; a blow brings one out broken), `Millstone` (a roller that goes over heroes and foes alike), `GrainChutes` (a guard who feels 40% of a blow until a chute buries him). Rooms are set up again when the game is started again, like bands.
+- **That Summer** counts flags that begin with `summer_`. The Lowest Water counts `low_asked_` now: its old prefix `asked_` also matched a flag of chapter 1, so its first step could pass by itself, and choosing chapter 2 again forgot that flag.
+- **Thirty-One Names** is a riddle without a fight: `NamelessGrave` offers only the names that somebody has told the hero (`remembers_`).
+- **Gifts:** the effect `gift:x` gives what `gifts` in `data/world.json` says, for good and once. The first is 10 真气.
+- **The Shoes** make Ah Shu hit harder whenever he comes along as a companion. No quest of chapter 2 takes him along, so it is first felt in chapter 3.
+- **Not built:** the net wives, the kennel and the buffalo.
+
 **The second half of chapter 2** (version 0.42.0, asked for by the user; steps 4 to 6 of `docs/arc-1-chapter2-play.md`):
 
 - **Three Carts** (`Carts`): an escort on either of two roads, the reeds or the new land `ridge`, whose sides fall away (`abyss`). Who helps depends on earlier choices: Luo's wall of shields, his men at their gates, the people with the shovels. The whole state is one tide code, so it can be shared. Only enemies within 24 m of the carts stop them.
@@ -865,7 +874,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - **Two endings:** what the hero tells the mender (`told_mender`) leads to `Visitors` (each finished sentence takes one of three memories, `saved_boots`, `saved_rope`, `saved_snow`) or to `GirlGuard` (the oar with 103 strokes).
 - A step of a task can have `if`: it is passed over by whoever chose otherwise.
 - Clothes with a dye of -1 are gray, and nobody can choose them: they belong to the men in gray.
-- **Not built:** the net wives, the kennel, the buffalo and the army's cellar.
+- **Not built then:** the net wives, the kennel, the buffalo and the army's cellar.
 
 **The Ones Who Were Taken** (version 0.41.0, asked for by the user): whoever loses some of the forty walkers can win them back. Feng asks for it, also when the quest was finished in an older version. In a hideout southeast of the ring (`takers`, fixed, there only as long as the quest runs) as many people as were lost, six at most, sit tied to a post (`Captives`). One cuts them loose one by one, before the fight or in the middle of it, and each freed walker knocks a raider over with a shovel now and then. It pays what the better ending of Next Town Over would have paid on top, and sets `column_all` for the three carts.
 

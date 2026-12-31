@@ -1837,5 +1837,64 @@
 		"xp": 200,
 		"yields": true,
 		"gentle": 0.15
+	},
+	"ricethief": {
+		"name": "米堆里的贼",
+		"english": "Rice Thief",
+		"body": "Raider",
+		"style": "foe_hooks",
+		"rank": "fodder",
+		"health": 64,
+		"posture": 46,
+		"speed": 0.78,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_hooks.drag", "foe_hooks.rake"],
+				"reach": [0, 3.4],
+				"weight": 3,
+				"rest": [1.8, 2.8]
+			},
+			{ "moves": ["foe_hooks.rake"], "reach": [0, 3], "weight": 2, "rest": [1.6, 2.6] },
+			{ "moves": ["foe_hooks.low"], "reach": [0, 2.4], "weight": 1, "rest": [1.8, 2.8] }
+		],
+		"leaps": true,
+		"xp": 9
+	},
+	"storekeeper": {
+		"name": "守仓的老兵",
+		"english": "The Storekeeper",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "elite",
+		"health": 2100,
+		"posture": 420,
+		"speed": 0.48,
+		"keep": [3.2, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.2, 1.76]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"ward": "armour",
+		"size": 1.22,
+		"poise": "heavy",
+		"resist": 0.55,
+		"weight": 0.7,
+		"xp": 140,
+		"yields": true,
+		"gentle": 0.1
 	}
 }

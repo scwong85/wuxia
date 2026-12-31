@@ -2866,6 +2866,12 @@
 					"at": [-76, 88.6],
 					"needs": ["flag:road_long"],
 					"closed": "A road climbs out of the valley here, along the ridge. You've got no reason to be shot at up there yet."
+				},
+				{
+					"to": "cellar",
+					"at": [-8, 83],
+					"needs": ["flag:cellar_hint"],
+					"closed": "There was a flat stone here behind the pine, with an iron ring in it. You pulled at it till you saw stars. It was locked from above, and somebody had the key."
 				}
 			],
 			"music": "road",
@@ -3001,6 +3007,18 @@
 					"say": [],
 					"if": ["done:unpaid", "!task:carts", "!done:carts"],
 					"then": ["start:carts", "start:twoluo"]
+				},
+				{
+					"id": "grains",
+					"say": [
+						[
+							"",
+							"There was rice on the ground. A grain here, and three there, and then a whole line of them, going up behind the crooked pine. That was where the old boys had been carrying the sacks out from. It ended at a flat stone, and they'd left the key in it."
+						]
+					],
+					"if": ["flag:luo_down", "!flag:cellar_hint"],
+					"near": [-12, 76, 20],
+					"then": ["flag:cellar_hint"]
 				}
 			]
 		},
@@ -3176,6 +3194,64 @@
 							"You could see them. You never told anybody about that. They were coming down between the houses, and the moon was on their faces, and you were standing in the water, in the middle of them, and it was cold."
 						]
 					]
+				}
+			]
+		},
+		"cellar": {
+			"name": "军粮洞",
+			"english": "The Army's Cellar",
+			"zone": "cellar",
+			"inside": true,
+			"map": [0.54, 0.54],
+			"exits": [{ "to": "oldcamp", "at": [-32, 1.6] }],
+			"music": "road",
+			"air": "wind",
+			"light": "#cdbfa2",
+			"back": 1,
+			"company": [],
+			"known": [],
+			"beats": [
+				{
+					"id": "stairs",
+					"say": [
+						[
+							"",
+							"Thirty steps down. It smelled like the inside of an old hat. And then your eyes got used to it, and there were sacks up to the ceiling on both sides, more rice than you'd ever seen in one place."
+						],
+						[
+							"",
+							"Every one of them had the same thing stamped on it in red. FOR NINETEEN DAYS."
+						],
+						[
+							"",
+							"You put your hand on it. You kept doing that, all the way through. Everything else that anybody had told you about that summer, you'd had to take their word for."
+						]
+					],
+					"then": ["flag:cellar_seen"]
+				},
+				{
+					"id": "scale",
+					"say": [
+						[
+							"",
+							"There was a door, and it had no handle. It hung from a scale. On the wall it said: ONE MAN, WHOLE RATION. NO MORE. NO LESS."
+						]
+					],
+					"if": ["!flag:cellar_weighed"],
+					"near": [-25, 0, 6]
+				},
+				{
+					"id": "keeper",
+					"say": [
+						["keeper", "Password!"],
+						[
+							"",
+							"He was as big as a door. He'd been sitting on the last of the sacks with an axe across his knees, and he got up in sections. “The nineteenth,” you said."
+						],
+						["keeper", "That was yesterday's."]
+					],
+					"if": ["flag:cellar_mill", "!flag:cellar_kept"],
+					"near": [15, 0, 6]
 				}
 			]
 		}
@@ -4204,14 +4280,26 @@
 			"look": 61,
 			"clip": "arms_folded",
 			"talk": [
-				{ "if": ["flag:asked_boat"], "text": "Green's a good color. You can see it." },
+				{
+					"if": ["task:summer", "!flag:summer_boat", "!task:lowwater"],
+					"text": [
+						"~“Painted my boat. They paid for the paint and all.” He pointed with his chin. It was lying on its side in the mud. You could still see it in the cracks, under the green. It was black.",
+						"I never cared for the color. You couldn't see her at night."
+					],
+					"then": ["flag:summer_boat", "xp:25"]
+				},
+				{
+					"if": ["flag:asked_boat"],
+					"text": "Green's a good color. You can see it.",
+					"then": ["flag:low_asked_boat"]
+				},
 				{
 					"if": ["task:lowwater"],
 					"text": "Terrible. Terrible! No, I didn't see it. Everybody who saw it drowned, I guess.",
 					"answers": [
 						{
 							"text": "What did you do that summer?",
-							"then": ["flag:asked_boat", "xp:25"],
+							"then": ["flag:asked_boat", "xp:25", "flag:summer_boat", "flag:low_asked_boat"],
 							"reply": [
 								"~“Painted my boat. They paid for the paint and all.” He pointed with his chin. It was lying on its side in the mud. You could still see it in the cracks, under the green. It was black.",
 								"I never cared for the color. You couldn't see her at night."
@@ -6241,6 +6329,50 @@
 					"then": ["flag:pack_yan", "xp:10"]
 				},
 				{
+					"if": ["task:summer=3", "!task:tell"],
+					"text": [
+						"~You gave her the last one. Yan wrote it into the last square, and then she got up and shut the door. She'd never shut it before. It didn't fit the frame any more.",
+						"~Shirts, four hundred. Boats, painted black. A ditch on top of a hill. Boathooks, sharpened on both sides. Jars with rags in their necks. Mules, with sacking on their hooves. A bridge, sawed through, and from our side. A doctor who sewed for nineteen days. A cellar full of children, in a village that's never been wet.",
+						"~“If I read you that,” said Yan, “and you'd never heard about any flood. What would you say it was?”",
+						"~You knew. You'd known for a while, the way you know in a dream that somebody's standing behind you. But your mouth wouldn't do it. It had never had to.",
+						"~So she said it. She said it very quietly, and she looked surprised at the taste. “War,” said Yan.",
+						"~It was a word out of old books. It belonged with dragons, and emperors with nine sons. Nobody you'd ever met had used it for anything that happened to them. You both sat there and listened, as if somebody might come up the stairs because of it.",
+						"~Nobody came. She folded the sheet up small, and she gave it to you, not to the shelf. “Not in the blue book,” she said. “Too many people are nice about that book. In your shoe.”"
+					],
+					"then": ["flag:said_war"]
+				},
+				{
+					"if": ["task:summer", "!task:tell"],
+					"text": "How many squares is it now? Don't tell me what it means. Just tell me what they said, the way that they said it."
+				},
+				{
+					"if": ["flag:pack_yan", "!task:tell", "!task:summer", "!done:summer"],
+					"text": [
+						"You've been asking them where the flood was. So have I! And they've got that one ready before I've finished the question.",
+						"But nobody ever says what they did that summer. They, themselves, with their hands. Nobody's ever asked them, so nobody's ever given them the answer.",
+						"~She'd ruled a sheet of paper into nine squares. All nine of them were empty. “Nine,” said Yan. “One could be lying, and three could be a coincidence. I don't know what nine would be.”"
+					],
+					"then": ["start:summer"]
+				},
+				{
+					"if": ["done:rice", "!task:tell", "!task:summer", "!done:summer"],
+					"text": [
+						"You've been asking them where the flood was. So have I! And they've got that one ready before I've finished the question.",
+						"But nobody ever says what they did that summer. They, themselves, with their hands. Nobody's ever asked them, so nobody's ever given them the answer.",
+						"~She'd ruled a sheet of paper into nine squares. All nine of them were empty. “Nine,” said Yan. “One could be lying, and three could be a coincidence. I don't know what nine would be.”"
+					],
+					"then": ["start:summer"]
+				},
+				{
+					"if": ["flag:pack_yan", "!task:rice", "!task:tell", "!task:summer", "!done:summer"],
+					"text": [
+						"You've been asking them where the flood was. So have I! And they've got that one ready before I've finished the question.",
+						"But nobody ever says what they did that summer. They, themselves, with their hands. Nobody's ever asked them, so nobody's ever given them the answer.",
+						"~She'd ruled a sheet of paper into nine squares. All nine of them were empty. “Nine,” said Yan. “One could be lying, and three could be a coincidence. I don't know what nine would be.”"
+					],
+					"then": ["start:summer"]
+				},
+				{
 					"if": ["flag:gray_book", "done:watch", "!flag:yan_tenth"],
 					"text": [
 						"~You gave her the book. She read the title, and then she read it again. “There are nine,” said Yan. “I dusted them. There are nine.” She opened it, and ran her finger down the place where the page was gone. She could tell how sharp the knife had been.",
@@ -6356,18 +6488,14 @@
 			"carries": "book",
 			"talk": [
 				{
-					"if": ["flag:carts_home", "!flag:rice_signed", "!flag:luo_sent"],
+					"if": ["task:rice=1", "!flag:pack_steward"],
 					"text": [
-						"~Steward Luo was waiting on the shore with his table. He'd carried a table down there. “Sign here for the first cart,” he said, without looking up. “And here for the second. Name?”",
-						"~“Luo,” said Big Luo.",
-						"~“That's my name. I need—” said Steward Luo, and then he looked up.",
-						"~It was quiet for so long that the mule turned around to see what was the matter.",
-						"You drowned. I've got the receipt.",
-						"~“I carried sandbags,” Big Luo said. He was turning his helmet around in his hands, and around. “That's what they told me. You've gotten fat.”",
-						"~The steward took the paper out of his coat. He looked at it, and at his brother, and he looked at it again. You could see what it cost him. He'd never in his life thrown out a receipt.",
-						"~Then he laid it down on the table, very straight, and he wrote across it, in his beautiful small hand: Goods found. Returned to owner."
+						"Sign here for the list. And here, that you've been told that the road is dangerous. And this one's for me.",
+						"~He turned that one over before you could read it, and then he turned it back. “It's a receipt,” said Steward Luo.",
+						"I had a brother. He was hired to carry sandbags in the flood, and the water took him. They gave me this. It doesn't say where, you see. Twenty years I've been keeping it, and I can't file it, because it doesn't say where.",
+						"~He squared the edges of the paper. “If you should happen to hear,” he said."
 					],
-					"then": ["flag:rice_signed", "flag:two_luo"]
+					"then": ["flag:pack_steward", "xp:10", "stuff:salve:2"]
 				},
 				{
 					"if": ["flag:carts_home", "!flag:rice_signed", "flag:luo_sent"],
@@ -6382,14 +6510,41 @@
 					"then": ["flag:rice_signed", "flag:two_luo"]
 				},
 				{
-					"if": ["task:rice=1", "!flag:pack_steward"],
+					"if": ["flag:carts_home", "!flag:rice_signed", "!flag:luo_sent"],
 					"text": [
-						"Sign here for the list. And here, that you've been told that the road is dangerous. And this one's for me.",
-						"~He turned that one over before you could read it, and then he turned it back. “It's a receipt,” said Steward Luo.",
-						"I had a brother. He was hired to carry sandbags in the flood, and the water took him. They gave me this. It doesn't say where, you see. Twenty years I've been keeping it, and I can't file it, because it doesn't say where.",
-						"~He squared the edges of the paper. “If you should happen to hear,” he said."
+						"~Steward Luo was waiting on the shore with his table. He'd carried a table down there. “Sign here for the first cart,” he said, without looking up. “And here for the second. Name?”",
+						"~“Luo,” said Big Luo.",
+						"~“That's my name. I need—” said Steward Luo, and then he looked up.",
+						"~It was quiet for so long that the mule turned around to see what was the matter.",
+						"You drowned. I've got the receipt.",
+						"~“I carried sandbags,” Big Luo said. He was turning his helmet around in his hands, and around. “That's what they told me. You've gotten fat.”",
+						"~The steward took the paper out of his coat. He looked at it, and at his brother, and he looked at it again. You could see what it cost him. He'd never in his life thrown out a receipt.",
+						"~Then he laid it down on the table, very straight, and he wrote across it, in his beautiful small hand: Goods found. Returned to owner."
 					],
-					"then": ["flag:pack_steward", "xp:10", "stuff:salve:2"]
+					"then": ["flag:rice_signed", "flag:two_luo"]
+				},
+				{
+					"if": ["task:names=4"],
+					"text": [
+						"~He read it from the first line to the thirty-first with his lips moving. He got out the good ink. He copied it, every one of them, and he didn't blot once, and it took him until it was dark.",
+						"~At the top of the page there was a place for what it was. Killed by. Lost at. He held the brush over that for a long time. In the end he wrote: Present.",
+						"~Big Luo had come in behind you. He'd taken his hat off. Somebody ought to call it out, he said, the once. So you did. Thirty-one names, in the steward's office, with the ink still wet. And every time, out of the dark at the back of the room, a voice like a millstone said: “Here.”"
+					],
+					"then": ["flag:names_filed"]
+				},
+				{
+					"if": ["task:names"],
+					"text": "One to a line. And no nicknames. If a man was called Shorty, I need to know what his mother called him."
+				},
+				{
+					"if": ["has:payslip", "done:carts", "flag:two_luo", "!task:names", "!done:names"],
+					"text": [
+						"~He had the pay slip on his table, flattened out under two stones. He'd been looking at it, and he didn't pretend that he hadn't.",
+						"“Sergeant Luo, and thirty.” I can file Luo. I've got a Luo. But I can't file a thirty! There's no box for a thirty. What were they called?",
+						"My brother knows nine. The nine who sat in the dirt with him all these years. That makes ten, and I need thirty-one.",
+						"~He pushed a clean sheet across the table. He'd numbered it already. “I'm not sentimental,” said Steward Luo. “It's the form.”"
+					],
+					"then": ["start:names", "flag:alive_luo"]
 				},
 				{
 					"text": "Sign here. And here. No, that one says that you've read the first one. We had a pupil who claimed she'd never been issued a hat, and another who swore he'd seen her wearing it, and I had to file both."
@@ -6422,6 +6577,14 @@
 			"look": 43,
 			"dye": 5,
 			"talk": [
+				{
+					"if": ["task:summer", "!flag:summer_forge"],
+					"text": [
+						"That summer? Boathooks! Six hundred, and Elder Shi stood right there and told me how he wanted them. Long as two men. And the point ground on both sides.",
+						"~“You don't need an edge on a boathook,” said Granny Forge. She'd started to hammer again, but there wasn't anything on the anvil. “I told him so. I said, what do you want to do with it, cut the water?”"
+					],
+					"then": ["flag:summer_forge", "xp:25"]
+				},
 				{
 					"text": "They think that a sword's for pointing at things while you talk. Three hundred pupils, and in thirty years I've had to fix eleven edges. Bent ones, though! They use them to get books down."
 				}
@@ -6459,6 +6622,14 @@
 			"look": 27,
 			"dye": 5,
 			"talk": [
+				{
+					"if": ["task:summer", "!flag:summer_doctor"],
+					"text": [
+						"I sewed. I was twenty-six. Nineteen days, and I never got my shoes off.",
+						"~She was rolling a bandage, and she got to the end of it, and she unrolled it and started over. “You don't sew the drowned,” said Doctor Su. “There isn't anything to sew. Now why did I say that I sewed?”"
+					],
+					"then": ["flag:summer_doctor", "xp:25"]
+				},
 				{
 					"text": "Paper cuts, mostly. And necks. Ever since the roads went bad they've been bringing me people with nothing wrong with them at all, and those are the ones who don't get up."
 				}
@@ -6633,6 +6804,14 @@
 			"carries": "bowl",
 			"talk": [
 				{
+					"if": ["task:summer", "!flag:summer_cellar", "!task:hamlet"],
+					"text": [
+						"Me? I sat in the cellar. With all the children, thirty of them, and a pot. Nineteen days, and I told them every story I knew, and then I told them backwards.",
+						"~She heard it then. You saw her hear it. “We're on a hill,” said Widow Wei slowly. “Who hides from a flood in a cellar?”"
+					],
+					"then": ["flag:summer_cellar", "xp:25"]
+				},
+				{
 					"if": ["task:hamlet=3", "flag:hamlet_all"],
 					"text": [
 						"~She went down the street from one end to the other and touched every one of them on the head, like somebody counting melons. She came out right. She did it again anyhow.",
@@ -6729,6 +6908,21 @@
 			"clip": "idle",
 			"talk": [
 				{
+					"if": ["task:summer", "!flag:summer_ditch", "!flag:feng_ditch", "flag:column_awake"],
+					"text": [
+						"~“I dug,” he said straight off. Then he thought about it, and you could see him walk all the way around it, as if it were a hole in his yard. “I dug a ditch. Me and two hundred others. A long one, with the dirt thrown up on the one side.”",
+						"~He wiped his mouth. “It was at the top of a hill,” said Feng. “What do you want with a ditch at the top of a hill? In a flood?”"
+					],
+					"then": ["flag:summer_ditch", "xp:25"]
+				},
+				{
+					"if": ["task:summer", "!flag:summer_ditch", "flag:feng_ditch"],
+					"text": [
+						"You want that again? A ditch. On top of a hill, with the dirt thrown up on one side. I dreamed about it. In the dream I'm lying down in it, and I've got my hat pulled over my ears."
+					],
+					"then": ["flag:summer_ditch", "xp:25"]
+				},
+				{
 					"if": ["task:nexttown=4", "!flag:feng_told"],
 					"text": [
 						"~He'd got one shoe off and was looking at the sky through it. “The morning after your Trial,” he said. “There was still frost. That's how long. I only wanted to help.”",
@@ -6780,6 +6974,14 @@
 			"look": 52,
 			"clip": "sit",
 			"talk": [
+				{
+					"if": ["task:summer", "!flag:summer_jars"],
+					"text": [
+						"Little jars, about so. With a neck you could put a rag in. They came for them with carts, and they said, don't bother with the glaze.",
+						"I said, they won't hold water, not without a glaze. And the man said: Who said anything about water?"
+					],
+					"then": ["flag:summer_jars", "xp:25"]
+				},
 				{
 					"text": [
 						"…at the back of the kiln, because that's where the draft is.",
@@ -7124,6 +7326,14 @@
 			],
 			"talk": [
 				{
+					"if": ["task:summer", "!flag:summer_mules", "!task:carts"],
+					"text": [
+						"Drove mules. Forty in a string, nights only. We tied sacking around their hooves, all hundred and sixty of them. You ever tried to put a shoe on a mule? Now try four.",
+						"What for? So nobody'd hear us, what else? …Who'd have been listening?"
+					],
+					"then": ["flag:summer_mules", "xp:25"]
+				},
+				{
 					"if": ["done:unpaid", "!task:carts", "!done:carts"],
 					"text": "There was more rice than anyone had thought. The old boys carried it down to the road for me, three carts of it, and one of the carts has got a square wheel.",
 					"then": ["start:carts"]
@@ -7195,8 +7405,17 @@
 			"clip": "sit",
 			"talk": [
 				{
+					"if": ["task:summer", "!flag:summer_net", "!task:lowwater"],
+					"text": [
+						"~“I sewed.” She bit off a thread. “Shirts. We all did, all along the row here, day and night. Four hundred shirts.” The needle slowed down.",
+						"They were all the one size. Now, isn't that funny? Who's got four hundred people that are all the one size?"
+					],
+					"then": ["flag:summer_net", "xp:25"]
+				},
+				{
 					"if": ["flag:asked_net"],
-					"text": "~She was holding a shirt up against the light. It was one of her husband's. She held it by the shoulders and moved it, a little to the left and a little to the right, as if there were somebody in it."
+					"text": "~She was holding a shirt up against the light. It was one of her husband's. She held it by the shoulders and moved it, a little to the left and a little to the right, as if there were somebody in it.",
+					"then": ["flag:low_asked_net"]
 				},
 				{
 					"if": ["task:lowwater"],
@@ -7204,7 +7423,7 @@
 					"answers": [
 						{
 							"text": "What did you do that summer?",
-							"then": ["flag:asked_net", "xp:25"],
+							"then": ["flag:asked_net", "xp:25", "flag:summer_net", "flag:low_asked_net"],
 							"reply": [
 								"~“I sewed.” She bit off a thread. “Shirts. We all did, all along the row here, day and night. Four hundred shirts.” The needle slowed down.",
 								"They were all the one size. Now, isn't that funny? Who's got four hundred people that are all the one size?"
@@ -7365,6 +7584,14 @@
 			"clip": "hand_on_hip",
 			"talk": [
 				{
+					"if": ["task:summer", "!flag:summer_bridge"],
+					"text": [
+						"I sawed a bridge through. Good bridge. My father built it. Took me the whole night, and two boys holding up a blanket so the noise wouldn't carry.",
+						"~He ran his thumb along the plank he was working on. “I was on our side,” said the old boatwright. “I was standing on our side, sawing. Now who does that? How's anybody supposed to get away from the water?”"
+					],
+					"then": ["flag:summer_bridge", "xp:25"]
+				},
+				{
 					"if": ["flag:swap_net"],
 					"text": "That's a good net. That net and I are going to be very happy."
 				},
@@ -7433,6 +7660,170 @@
 					],
 					"then": ["item:swaplock", "flag:swap_begun"]
 				}
+			]
+		},
+		"keeper": {
+			"name": "守仓的老秦",
+			"english": "Old Qin the Storekeeper",
+			"body": "Giant",
+			"area": "cellar",
+			"at": [25.4, -2.6],
+			"turn": -20,
+			"clip": "sit",
+			"seat": "sack",
+			"size": 1.14,
+			"here": ["flag:cellar_kept"],
+			"moves": [
+				{
+					"if": ["flag:keeper_relieved"],
+					"area": "library",
+					"at": [-38.6, 20.6],
+					"turn": 20,
+					"clip": "idle",
+					"stays": true,
+					"carries": "book"
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:names", "flag:keeper_relieved", "!flag:seven_known"],
+					"text": [
+						"Luo's thirty-one. I've got them. They always came all together, and they always wanted to know if there was any more.",
+						"~He went down the column with a thumb like a tent peg. Twenty-four of the names had a tick on every line, right up to the end. And seven of them stopped at the eighteenth.",
+						"They drew their rice in the morning. I'd kept it warm for the evening. You're not supposed to, but I did.",
+						"~He tore the page out for you. It was the first page he'd ever torn out of a book, and he said sorry to it."
+					],
+					"then": ["flag:seven_known"]
+				},
+				{
+					"if": ["!flag:keeper_relieved"],
+					"text": [
+						"~He sat down again on his sack, with rice running out of his sleeves. He didn't look angry. He looked like a man who's put down something heavy and can't work out where his arms go.",
+						"My orders were to hold the store for nineteen days. I held it. I gave out every ration, and I wrote it down. A thousand men, twice a day.",
+						"~He had the book there with him. He opened it at a place that had been opened so often that it had come loose. There were nineteen lines, all ticked. And under those it said: The twentieth. Cooked for a thousand. Nobody came.",
+						"So I thought, well, they're late. You don't walk off just because people are late."
+					],
+					"answers": [
+						{
+							"text": "You're relieved. You can go home.",
+							"then": ["flag:keeper_relieved", "lean:decide", "silver:60"],
+							"reply": [
+								"~“By who?” said the old man. You told him your name. He wrote it down. He wrote the date, too, and he had to ask you for it, and when you told him, he sat there with the brush in the air.",
+								"That's a lot of days to be late.",
+								"~He came up the thirty steps behind you, one at a time, and at the top he put his hand over his eyes. You told him that there was a kitchen where they'd be glad of somebody who could count."
+							]
+						},
+						{
+							"text": "What did a thousand men want with it? In a flood?",
+							"then": ["flag:keeper_relieved", "lean:ask", "xp:60"],
+							"reply": [
+								"~He opened his mouth to tell you. He really did. You saw it come all the way up, and you saw it get to his teeth. “It was a…” said the old man. “They were going to… there was the river, and they had to be over it by…”",
+								"~He shut the book and held it against his chest with both arms. “I only did the rice,” he said.",
+								"~You told him that they weren't coming, and that it was all right now. He thought about that. Then he came up the thirty steps behind you, one at a time. There was a kitchen, you told him, where they'd be glad of somebody who could count."
+							]
+						}
+					]
+				},
+				{
+					"text": "I've counted the bowls. There's one too many, every evening. Your aunt says it's meant to be like that."
+				}
+			]
+		},
+		"gao": {
+			"name": "剃头的老高",
+			"english": "Gao Who Cuts Hair",
+			"body": "Hero",
+			"area": "oldcamp",
+			"at": [53.4, 80.6],
+			"turn": 30,
+			"look": 71,
+			"clip": "idle",
+			"here": ["flag:luo_down"],
+			"talk": [
+				{
+					"if": ["task:names", "!flag:alive_gao"],
+					"text": [
+						"Names? Well, there's me, I'm Gao. There's Pan, with the knee. There's Old Wei, who taught us which end to hold. That's three. We stayed. I had three heads left to cut, and it didn't seem right to go.",
+						"And there's Tian. Tian Youcai, he had it in his name, plenty of money, and he did, too, because it was ours. He'd play anybody. He'd play you for your buttons. I never saw him throw less than sixteen.",
+						"~He snipped at the air a couple of times. “He's down by the river somewhere,” said Gao. “He owes me four coppers. No. I owe him. That's right. I never paid him.”"
+					],
+					"then": ["flag:alive_gao", "flag:remembers_tian", "xp:30"]
+				},
+				{
+					"text": "Hold still. I haven't started yet, I know. I'm only telling you for later."
+				}
+			]
+		},
+		"four_husbands": {
+			"name": "四个女婿里的老大",
+			"english": "One of the Four Husbands",
+			"body": "Hero",
+			"area": "hamlet",
+			"at": [17.4, 3],
+			"turn": -160,
+			"look": 74,
+			"clip": "idle",
+			"here": ["flag:hamlet_safe"],
+			"talk": [
+				{
+					"if": ["task:names", "!flag:alive_hamlet"],
+					"text": [
+						"There's four of us. Zhang, Li, Zhao, and the fat one's Qian. We came through here one autumn and asked for some water, and the well was so low that we stayed to dig, and by the time we'd got it dug we were all married.",
+						"You want the dead ones? He Shun! He bought a pair of shoes one night, in the dark, off a man who was in a hurry. In the morning he had two left ones. He marched in them! He said he'd paid for them.",
+						"~They laughed so hard that one of them had to go outside. “And Shao Mancang,” said the fat one, wiping his eyes, and he bent his head down to show you. “Our cook. Feel that! That's his ladle. I'd asked if there was any more.”"
+					],
+					"then": ["flag:alive_hamlet", "flag:remembers_he", "flag:remembers_shao", "xp:30"]
+				},
+				{
+					"text": "There isn't a day that I don't fetch water. I fetch it even when we've got enough."
+				}
+			],
+			"carries": "bowl"
+		},
+		"postkeeper": {
+			"name": "看路的老白",
+			"english": "The Keeper of the Last Post",
+			"body": "Hero",
+			"area": "reeds",
+			"at": [128, 5.6],
+			"turn": 10,
+			"look": 66,
+			"clip": "idle",
+			"here": ["done:nexttown"],
+			"talk": [
+				{
+					"if": ["task:names", "!flag:alive_reeds"],
+					"text": [
+						"I'm Bai. Bai Songnian. I look after this post. No, I don't know what it's for, either. But it's straight.",
+						"There were two of us. My brother Henian could play anything that had a hole in it. He cut himself a flute out of a tent pole, and we had to sleep three nights without that side of the tent, and nobody said a word, because of how he played.",
+						"~He looked down the road toward the valley. “I hear it sometimes,” he said, “when the wind's in the east. I know what you'll say. It's the reeds.” He gave the post a little tap to straighten it."
+					],
+					"then": ["flag:alive_reeds", "flag:remembers_bai", "xp:30"]
+				},
+				{ "text": "Straight, isn't it?" }
+			]
+		},
+		"oldswimmer": {
+			"name": "学会凫水的人",
+			"english": "The Man Who Learned to Swim",
+			"body": "Hero",
+			"area": "landing",
+			"at": [14.6, -3.4],
+			"turn": 20,
+			"look": 68,
+			"clip": "idle",
+			"here": [],
+			"talk": [
+				{
+					"if": ["task:names", "!flag:alive_landing"],
+					"text": [
+						"Meng Dahai. Yes, I know: Big Sea. I couldn't swim a stroke. None of us could, the whole troop, except for my mule.",
+						"There was a boy, Lu Ping'an. He told them he was sixteen, and he was fourteen. He was scared to death of the river. So he whittled himself a float, a little red one, and he said if the float could do it then he could.",
+						"~“So I learned,” he said after a while. “Afterwards. I was forty-one. I go in every morning, winter too. My wife thinks that it's for my health.”"
+					],
+					"then": ["flag:alive_landing", "flag:remembers_lu", "xp:30"]
+				},
+				{ "text": "Come in, the water's fine! No? No. Nobody ever does." }
 			]
 		}
 	},
@@ -8339,7 +8730,7 @@
 			"steps": [
 				{
 					"text": "Go down to the Landing, and ask somebody there what they did that summer",
-					"goal": "flags:asked_:1",
+					"goal": "flags:low_asked_:1",
 					"area": "landing",
 					"at": [24.6, -3]
 				},
@@ -8491,6 +8882,71 @@
 					"gives": ["xp:700", "silver:80", "page:own:2", "choose:gear"]
 				}
 			]
+		},
+		"summer": {
+			"name": "那年夏天",
+			"english": "That Summer",
+			"about": "They've all got the flood ready, and it comes out like a cough. So Yan wants to know something they haven't got ready: what did they do that summer? She needs nine. In the library: Granny Forge and Doctor Su. In the reeds: Feng and the potter. In the Eastern Hamlet: Widow Wei. At the Landing: the net mender, the boatman and the old boatwright. And the muleteer, wherever he is.",
+			"area": "library",
+			"steps": [
+				{
+					"text": "Ask people what they did that summer: the forge, the doctor, Feng, the potter",
+					"goal": "flags:summer_:3",
+					"then": ["page:own:1"]
+				},
+				{
+					"text": "Ask people what they did that summer: Widow Wei, the muleteer, people at the Landing",
+					"goal": "flags:summer_:6",
+					"then": ["page:own:1"]
+				},
+				{
+					"text": "Ask people what they did that summer: library, reeds, hamlet, Landing, muleteer",
+					"goal": "flags:summer_:9",
+					"then": ["page:own:1"]
+				},
+				{
+					"text": "Bring all nine answers to Yan",
+					"goal": "talk:yan",
+					"area": "library",
+					"at": [-7.3, -13.6],
+					"who": "yan"
+				}
+			],
+			"gives": ["flag:yan_trusts", "xp:320"]
+		},
+		"names": {
+			"name": "三十一个名字",
+			"english": "Thirty-One Names",
+			"about": "Sergeant Luo, and thirty. The steward can't file a thirty. He wants to know what they were called. One cuts hair by the ring in the valley. One keeps the last post on the road out of the reeds. Four are in the Eastern Hamlet, and one is on the street at the Landing. Two of the graves are in the valley, and there's one each in the reeds, behind the hamlet and west of the Landing.",
+			"area": "library",
+			"steps": [
+				{
+					"text": "Find Luo's men who are alive: the valley, the reeds, the Eastern Hamlet, the Landing",
+					"goal": "flags:alive_:5"
+				},
+				{
+					"text": "Five graves without names. Look what lies on each, and say whose it is",
+					"goal": "flags:named_:5"
+				},
+				{
+					"text": "Seven are missing. Ask whoever kept the book in the army's cellar",
+					"goal": "flag:seven_known"
+				},
+				{
+					"text": "Read the seven names, behind the last tent in the Old Camp Valley",
+					"goal": "flag:seven_named",
+					"area": "oldcamp",
+					"at": [20, -83]
+				},
+				{
+					"text": "Bring the steward his thirty-one",
+					"goal": "talk:lib_steward",
+					"area": "library",
+					"at": [13.6, 22.9],
+					"who": "lib_steward"
+				}
+			],
+			"gives": ["gift:thirty_one", "xp:300", "silver:60"]
 		}
 	},
 	"things": {
@@ -10833,7 +11289,9 @@
 				"points",
 				"shoes",
 				"tell",
-				"visit"
+				"visit",
+				"summer",
+				"names"
 			],
 			"things": ["payslip", "shoes", "swaplock", "swapnet", "swappot", "oar"],
 			"forgets": [
@@ -10867,7 +11325,6 @@
 				"found/ridge/",
 				"open_lib_table",
 				"told/library/carts",
-				"asked_",
 				"pole_",
 				"points_",
 				"crossed",
@@ -10889,9 +11346,24 @@
 				"told/library/shoes",
 				"told/library/whostale",
 				"told/library/stacks",
-				"told/library/cabbage"
+				"told/library/cabbage",
+				"cellar_",
+				"keeper_relieved",
+				"told/cellar/",
+				"yan_trusts",
+				"said_war",
+				"alive_",
+				"remembers_",
+				"named_",
+				"seven_known",
+				"names_filed",
+				"seven_named",
+				"asked_net",
+				"asked_boat",
+				"summer_",
+				"low_asked_"
 			],
-			"places": ["reeds", "oldcamp", "ridge", "landing", "bluedoor", "crossing"],
+			"places": ["reeds", "oldcamp", "ridge", "landing", "bluedoor", "crossing", "cellar"],
 			"motto": "Two nights on the dry river, a thousand people crossing. One sickbed, the third watch, and somebody who only came to listen.",
 			"painting": ["a_far", "a_near"],
 			"before": {
@@ -11319,6 +11791,87 @@
 			"head": "Bare feet in the stacks",
 			"fact": "Somebody is taking the library away, one book at a time. They know which boards creak.",
 			"doubt": "Then it's somebody who lives here."
+		},
+		{
+			"id": "cellar_rice",
+			"chapter": "two",
+			"if": ["flag:cellar_seen"],
+			"head": "The army's rice",
+			"fact": "There's a cellar in the valley full of rice, twenty years old. Every sack is stamped: for nineteen days.",
+			"doubt": "You can forget a thing. You can't forget a hundred tons of rice into the ground."
+		},
+		{
+			"id": "twentieth",
+			"chapter": "two",
+			"if": ["flag:cellar_kept"],
+			"head": "The twentieth day",
+			"fact": "The storekeeper fed a thousand men, twice a day, for nineteen days. On the twentieth he cooked for a thousand, and nobody came.",
+			"doubt": "Where were a thousand people on the twentieth day?"
+		},
+		{
+			"id": "hooks",
+			"chapter": "two",
+			"if": ["flag:summer_forge"],
+			"head": "Six hundred boathooks",
+			"fact": "Granny Forge made six hundred boathooks that summer, as long as two men, sharpened on both sides.",
+			"doubt": "She says there's no use in an edge on a boathook."
+		},
+		{
+			"id": "sewing",
+			"chapter": "two",
+			"if": ["flag:summer_doctor"],
+			"head": "What the doctor did",
+			"fact": "Doctor Su sewed for nineteen days and never got her shoes off.",
+			"doubt": "You don't sew the drowned."
+		},
+		{
+			"id": "jars",
+			"chapter": "two",
+			"if": ["flag:summer_jars"],
+			"head": "Jars without a glaze",
+			"fact": "Qiu made little jars with a neck you could put a rag in. They were to be ready fast, and it didn't matter if they leaked.",
+			"doubt": "Then what did they put in them?"
+		},
+		{
+			"id": "cellar_children",
+			"chapter": "two",
+			"if": ["flag:summer_cellar"],
+			"head": "Thirty children and a pot",
+			"fact": "Widow Wei sat in a cellar for nineteen days with all the children of the hamlet.",
+			"doubt": "It's a dry place, and it's on a hill. Nobody hides from water in a cellar."
+		},
+		{
+			"id": "mules",
+			"chapter": "two",
+			"if": ["flag:summer_mules"],
+			"head": "Shoes for mules",
+			"fact": "The muleteer drove forty mules in a string, by night, with sacking tied around their hooves.",
+			"doubt": "So that nobody would hear. Who was listening?"
+		},
+		{
+			"id": "sawn_bridge",
+			"chapter": "two",
+			"if": ["flag:summer_bridge"],
+			"head": "The bridge",
+			"fact": "The old boatwright sawed his own father's bridge through, in one night, standing on our side.",
+			"doubt": "Somebody was meant to stay on the other side."
+		},
+		{
+			"id": "the_word",
+			"chapter": "two",
+			"if": ["flag:said_war"],
+			"head": "A word that nobody uses",
+			"fact": "Yan put nine answers side by side, and then she shut the door and said a word. It's an old word, from old books.",
+			"doubt": "If it was a war, somebody won it. Who? And why don't they say so?"
+		},
+		{
+			"id": "thirty_one",
+			"chapter": "two",
+			"if": ["flag:names_filed"],
+			"head": "Thirty-one",
+			"fact": "Sergeant Luo and thirty. Nineteen are alive, and twelve are not, and now they've all got names.",
+			"doubt": "Where it says what they died of, the steward didn't know what to write."
 		}
-	]
+	],
+	"gifts": { "thirty_one": { "mostQi": 10 } }
 }

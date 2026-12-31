@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -63,6 +63,16 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return GirlGuard.new(game, index, about)
 		"captives":
 			return Captives.new(game, index, about)
+		"rations":
+			return RationScale.new(game, index, about)
+		"heaps":
+			return RiceHeaps.new(game, index, about)
+		"mill":
+			return Millstone.new(game, index, about)
+		"chutes":
+			return GrainChutes.new(game, index, about)
+		"grave":
+			return NamelessGrave.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -217,6 +227,14 @@ func companion(id: String) -> Follower:
 		if one.id == id:
 			return one
 	return null
+
+
+## A blow that nobody strikes, on this game's own hero: `share` is how much of all their health it takes, whatever their level.
+func strike_hero(way: Vector3, share: float) -> void:
+	var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
+	move["damage"] = _game.hero.most_health * share / (Damage.BASE * _game.hero.vigour())
+	move["unparryable"] = true
+	HitResolver.settle(_game.hero, _game.hero, move, way, true)
 
 
 ## Tells the others, and does it.
