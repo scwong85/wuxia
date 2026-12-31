@@ -115,6 +115,11 @@ func _draw_marks() -> void:
 	var side: Vector2 = way.orthogonal()
 	var here: Vector2 = size * 0.5
 	_marks.draw_colored_polygon([here + way * 9.0, here - way * 6.0 + side * 6.0, here - way * 2.5, here - way * 6.0 - side * 6.0] as PackedVector2Array, PaperTheme.INK)
+	if not Settings.on_touch:  # what opens the map of the world
+		var press: String = Settings.label("map")
+		var wide: float = PaperTheme.font().get_string_size(press, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 10.0
+		_marks.draw_rect(Rect2(size - Vector2(wide, 19), Vector2(wide, 19)), Color(PaperTheme.PAPER, 0.92))
+		_marks.draw_string(PaperTheme.font(), size - Vector2(wide - 5.0, 5), press, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, PaperTheme.INK)
 	_marks.draw_rect(Rect2(Vector2.ZERO, size).grow(-1.0), PaperTheme.INK, false, 2.0)
 
 

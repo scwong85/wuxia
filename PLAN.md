@@ -856,6 +856,8 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The map has a button** (version 0.40.1, asked for by the user): `map` is an action like the others, M and D-pad up, and both can be changed in the settings. Whoever had given that button away keeps it, and the map takes a free one. The small map shows which button it is.
+
 **The Old Camp Valley** (version 0.40.0, asked for by the user; step 3 of `docs/arc-1-chapter2-play.md`):
 
 - Land has heights now: solids of the kind `level` are terraces that carry everything on them (`Terrain.relief`), `stakes` are palisades that nobody leaps over. There are three ways to the last tent: the gate, the ledges of the western cliff, and the cook's hole in the fence.

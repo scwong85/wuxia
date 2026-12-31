@@ -12,6 +12,7 @@ var school: SchoolPage
 var game: Journey
 var world: bool = false  ## in a zone, the map of the world is open instead of that of the zone
 var _map: bool = false  ## the page of the world is open
+var _straight: bool = false  ## the map was opened by its own button, so going back closes it
 var _looks: LookPage  ## the page where the hero's look is changed
 var _spends: bool = false  ## the page of the points is open
 var _draft: Dictionary[String, int] = {}  ## the points on the page, before they are confirmed
@@ -36,6 +37,7 @@ func open(which: String = tab) -> void:
 	_looks = null
 	_spends = which == "points"
 	_map = which == "map"
+	_straight = _map and not visible
 	world = false
 	tab = "self" if _spends else "way" if _map else which
 	arts.leave()
@@ -43,6 +45,11 @@ func open(which: String = tab) -> void:
 		_draft = game.record.points.duplicate()
 	visible = true
 	refresh()
+
+
+## Whether it is open at the map of the world.
+func shows_map() -> bool:
+	return visible and _map
 
 
 func close() -> void:
@@ -57,7 +64,7 @@ func cancel() -> void:
 		refresh()
 	elif _spends:
 		open("self")
-	elif _map:
+	elif _map and not _straight:
 		open("way")
 	else:
 		close()

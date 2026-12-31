@@ -532,7 +532,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func act(action: String) -> void:
-	if ready_to_play and not auto_play and action == "remedy":
+	if action == "map":
+		if ready_to_play and shows_map():
+			open_map()
+	elif ready_to_play and not auto_play and action == "remedy":
 		use_remedy()
 	elif ready_to_play and not auto_play:
 		hero.press(action, now)

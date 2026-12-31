@@ -22,6 +22,7 @@ The browser version can be installed: press **Install** on the title screen (on 
 | 轻功: hold, aim, let go. Against a wall: run up it | Shift | A, when nobody and nothing to pick up is near |
 | Next to somebody or something: speak, pick up, read, enter | C | A |
 | The hero's book: journeys, attributes, arts, equipment, schools, save (in the training ground Start opens the menu) | C | Start |
+| Map of the world (M again closes it, B on a controller) | M | D-pad up |
 | Tuning panel (training ground) | T | – |
 | Play together | P | – |
 | Settings: main menu, display, sound, controls, credits | O | Back |
