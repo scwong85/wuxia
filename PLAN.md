@@ -856,6 +856,15 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The Old Camp Valley** (version 0.40.0, asked for by the user; step 3 of `docs/arc-1-chapter2-play.md`):
+
+- Land has heights now: solids of the kind `level` are terraces that carry everything on them (`Terrain.relief`), `stakes` are palisades that nobody leaps over. There are three ways to the last tent: the gate, the ledges of the western cliff, and the cook's hole in the fence.
+- `Watch` is the rule of this land: bands with `eyes` see exactly what the wash of ink before them shows (`shaders/sight.gdshader`), up to the next wall or terrace edge. In it a hero is noticed little by little. After that there are 8 seconds until the gong, which calls the two nearest bands. The first blow on somebody who has noticed nobody does 2.4 times the damage. Who knows the password can say it.
+- Bands can walk a `round`, stand at `places` and turn their heads. While they have noticed nobody they stand like people on a long watch, not like fighters.
+- `LuoFight` (Unpaid): before each order a flag goes up. Whoever strikes the flag bearer in time turns the order round, and Luo stands open. Otherwise shields, arrows or a closing ring follow. The last flag lies in the grass for the hero to pick up. A bot of skill 0.7 at level 9 wins in 37 s with the flags, and falls when it only hits Luo.
+- Events with rules of their own: `Overheard`, `LogRoll`, `Bouts`, `Paces`. All set pieces share one number for the party (`tide`), so each has its own range.
+- A land has `known` kinds in `data/world.json`: half of what drops there is one of them, and kinds marked `local` drop nowhere else.
+
 **Chapter 2 begins: the White Reeds** (version 0.39.0, asked for by the user; the plan is `docs/arc-1-chapter2-play.md`, this is its step 2):
 
 - A land can have a rule of its own. Here it is `reeds` in `data/zones.json`: {apart, share, wide, trails}. `Zone` lays about 13,000 clumps on a grid and keeps roads, trails and pieces free. They are `Rushes`: one MultiMesh for each 20 m, drawn by `shaders/reeds.gdshader` (wind, and up to 12 places where they shake), without an outline.

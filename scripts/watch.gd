@@ -137,7 +137,7 @@ func _wonder(foe: Foe, delta: float) -> void:
 	_sight[foe]["seen"] = seen
 	if seen > 0.05 and not _told:
 		_told = true
-		_game.hud.toast("The ink on the ground is what a sentry sees. When it's full, they've seen you. Step out of it, or get behind them: the first blow counts double.", PaperTheme.INK, 10.0)
+		_game.hud.toast("The ink on the ground is what a sentry sees. Stay out of it, or strike from behind: the first blow counts double.", PaperTheme.INK, 10.0)
 	if seen >= 1.0:
 		band.notice()
 		_game.impact.sound.play("contact_iron", -2.0)
