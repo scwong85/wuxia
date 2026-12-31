@@ -85,7 +85,6 @@ func test_the_map_has_a_button() -> void:
 	assert_eq(_pad(JOY_BUTTON_RIGHT_STICK), "map")
 	assert_eq(_pad(JOY_BUTTON_DPAD_UP), "")
 	Settings.reset_controls()
-	Settings.keep("x", 0)
 	Settings._kept.erase_section_key("keys", "map")
 	Settings._kept.erase_section_key("pad_six", "map")
 	Settings._kept.set_value("keys", "dodge", KEY_M)

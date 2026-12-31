@@ -211,12 +211,18 @@ func test_plans_from_other_games() -> void:
 
 func test_the_map_and_the_book() -> void:
 	game.record.story.start("road", game.record)
+	game.ledger.open("way")
 	game.ledger.open("map")
 	var names: Array = game.ledger.find_children("*", "Button", true, false).map(func(one: Button) -> String: return one.text)
 	assert_true(names.has("?"), str(names))
 	game.ledger.cancel()
 	assert_true(game.ledger.visible, "back to the travel page")
+	assert_false(game.ledger.shows_map())
 	game.ledger.close()
+	game.open_map()
+	assert_true(game.ledger.shows_map())
+	game.ledger.cancel()
+	assert_false(game.ledger.visible, "who came with the button of the map goes straight back")
 	_walk("tea")
 	game.walk_to("village")
 	assert_eq(game.area(), "village")

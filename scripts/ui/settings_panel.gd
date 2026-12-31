@@ -152,7 +152,7 @@ func _controls() -> void:
 		if Settings.pad.has(action):
 			_binding(grid, action, true)
 		else:
-			words(grid, "left stick", 17, 0.6)
+			words(grid, Settings.pad_name(action) if action == "ultimate" else "left stick", 17, 0.6)
 	button(rows, "Back to the usual controls", func() -> void:
 		Settings.reset_controls()
 		refresh())
