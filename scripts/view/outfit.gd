@@ -3,6 +3,8 @@ class_name Outfit
 ## mesh, so a hero costs one draw call like everybody else. art/blender/heroes.py makes the parts; there every vertex has the
 ## colour of its role.
 
+## The men in gray wear what nobody can choose: a dye of -1.
+const GRAY: Dictionary = {"cloth": "#8d8e90", "second": "#6d6f74", "trim": "#a9aaa9", "legs": "#5c5e63"}
 const ROLES: PackedStringArray = ["skin", "hair", "cloth", "second", "trim", "sash", "legs", "boot", "sole", "lip", "white", "iris", "ink", "brow", "gold", "thing", "cord"]
 const KEPT: int = 16  ## finished meshes that are remembered
 
@@ -42,7 +44,7 @@ static func paint(look: Dictionary, shown: Dictionary, sash: Color) -> Dictionar
 	var of_hair: Color = Color(str(all["hair_colours"][look["hair_colour"]]["ink"]))
 	var made: Dictionary[String, Color] = {"skin": of_skin, "hair": of_hair, "brow": of_hair.lerp(Color("#38353a"), 0.5), "sash": sash.lerp(Color("#e8e1d2"), 0.12), "white": Color("#f7f2e8"), "iris": Color(str(all["eye_colours"][look["eye_colour"]]["ink"])), "ink": Color("#2b2729"),
 		"lip": of_skin.lerp(Color("#b04a42"), 0.62 if look["gender"] == 1 else 0.26), "gold": Color("#d9b04a"), "boot": Color("#45414a"), "sole": Color("#38353a"), "thing": Color("#38353a"), "cord": Color("#96523c")}
-	var dye: Dictionary = all["dyes"][look["dye"]]
+	var dye: Dictionary = all["dyes"][look["dye"]] if int(look["dye"]) >= 0 else GRAY
 	for role: String in ["cloth", "second", "trim", "legs"]:
 		made[role] = Color(str(dye[role]))
 	for slot: String in shown:

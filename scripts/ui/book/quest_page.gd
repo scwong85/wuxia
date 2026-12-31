@@ -19,7 +19,7 @@ func show_in(hero: HeroRecord) -> void:
 	var sides: Array[VBoxContainer] = [Screen.column(both, 1.0, 8), Screen.column(both, 1.0, 8)]
 	var views: HBoxContainer = Screen.row(sides[0], 10)
 	for one: Array in [["Quests", false], ["Notes", true]]:
-		var tab: Button = Screen.option(views, one[0], _turn.bind(one[1]), on_notes == one[1])
+		var tab: Button = Screen.option(views, one[0], turn_to.bind(one[1]), on_notes == one[1])
 		tab.name = one[0]
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if on_notes:
@@ -28,7 +28,7 @@ func show_in(hero: HeroRecord) -> void:
 		_quests(hero, sides[0], sides[1])
 
 
-func _turn(to_notes: bool) -> void:
+func turn_to(to_notes: bool) -> void:
 	on_notes = to_notes
 	_book.refresh()
 

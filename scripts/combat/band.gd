@@ -55,6 +55,7 @@ static func make(data: Dictionary, players: int, sleeps: bool = false, number: i
 	made._players = players
 	made._fight.players = players
 	made._fight.tier = made.tier
+	made._fight.bolder = int(data.get("sterner", 0)) / 4
 	for kind: String in data["foes"]:
 		var count: int = int(data["foes"][kind])
 		if StyleData.enemies()[kind]["rank"] == "fodder":
@@ -74,7 +75,7 @@ func gather() -> Foe:
 	here = _next >= kinds.size()
 	if fallen.has(i):
 		return null
-	var foe: Foe = Foe.make(kinds[i], _players, Encounter.LEVELS[tier - 1])
+	var foe: Foe = Foe.make(kinds[i], _players, Encounter.LEVELS[tier - 1] + int(about.get("sterner", 0)))
 	if i == 0 and about.has("trait"):
 		foe.stand_out(about["trait"])
 	if about.get("yields", false):

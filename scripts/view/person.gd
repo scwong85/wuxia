@@ -12,7 +12,7 @@ const SEAT: float = 0.44  ## height of a stool, as in art/blender/build_poses.py
 const GUARDS: String = "Guards"  ## 铁护手 and 铁护腿: a weapon that is worn on the arms and legs and not held
 const ARM: Vector2 = Vector2(1.441, -0.066)  ## height and depth of the arms in the pose in which people.glb is made
 const KEPT: int = 16  ## bodies with tied sleeves that are remembered
-const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "wind_idle", "kick_idle", "staff_idle", "fan_idle", "needle_idle", "lamp_idle", "bow_idle", "run"]
+const LOOPS: PackedStringArray = ["idle", "sword_idle", "fist_idle", "cloud_idle", "sabre_idle", "spear_idle", "dagger_idle", "knife_idle", "wind_idle", "kick_idle", "staff_idle", "fan_idle", "needle_idle", "lamp_idle", "bow_idle", "run", "walk", "graze", "tug"]
 
 static var _weapons: Dictionary[String, Mesh] = {}
 static var _clips: PackedStringArray = []

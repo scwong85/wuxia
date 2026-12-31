@@ -16,6 +16,7 @@ var _made: Dictionary
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _taken: Array[Vector3] = []  ## x, z and radius of what stands there
 var _foes: int = 0
+var _ground: Array[Dictionary] = []  ## with an abyss around it: what there is to stand on
 
 
 static func about(id: String) -> Dictionary:
@@ -48,6 +49,11 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
 		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
+	if _about.get("abyss", false):
+		_made["abyss"] = true
+		_made["floors"] = _about["floors"]
+		for one: Dictionary in _made["floors"]:
+			_ground.append(Terrain._shape(one))
 	for one: Dictionary in _made["solids"]:
 		if not one["kind"] in ["level", "stakes"]:  # the land itself, and what runs all around a part of it
 			_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
@@ -68,6 +74,7 @@ func make(id: String, zone_seed: int) -> Dictionary:
 		_put_piece(pool[i], Terrain.pair(open[i]), _rng.randf() < 0.5)
 	for mark: Dictionary in _made["marks"]:
 		_take(mark["at"], 5.0)
+	_leave_room_for_people(id)
 	_scatter()
 	_hide_the_stone()
 	_groups()
@@ -77,6 +84,18 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	return _made
 
 
+## No rock where somebody stands, nor in a way out.
+func _leave_room_for_people(id: String) -> void:
+	for area: String in StyleData.world()["areas"]:
+		if StyleData.world()["areas"][area].get("zone", "") != id:
+			continue
+		for way: Dictionary in StyleData.world()["areas"][area].get("exits", []):
+			_take(way["at"], 3.0)
+		for one: Dictionary in StyleData.world()["people"].values():
+			if one["area"] == area:
+				_take(one["at"], 2.0)
+
+
 func _take(at: Array, radius: float) -> void:
 	_taken.append(Vector3(at[0], at[1], radius))
 
@@ -84,6 +103,8 @@ func _take(at: Array, radius: float) -> void:
 ## Metres from here to the nearest thing that stands somewhere already.
 func _room(at: Vector2) -> float:
 	var least: float = INF
+	if not _ground.is_empty() and not _ground.any(func(one: Dictionary) -> bool: return Terrain.covers(one, at, -1.6)):
+		return -1.0
 	for one: Vector3 in _taken:
 		least = minf(least, Vector2(one.x, one.y).distance_to(at) - one.z)
 	for water: Dictionary in _about.get("water", []):
@@ -220,6 +241,8 @@ func _band(one: Dictionary) -> void:
 		one["tier"] = _tier(Terrain.pair(one["at"]))
 	for kind: String in one["foes"]:
 		_foes += int(one["foes"][kind]) * int(not World.is_extra(one))
+	if _about.has("sterner") and not one.has("sterner"):  # as many levels stronger, see Foe; from 4 on one more of them strikes at once
+		one["sterner"] = int(_about["sterner"])
 	_made["bands"].append(one)
 
 

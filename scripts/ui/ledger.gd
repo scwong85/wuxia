@@ -9,6 +9,7 @@ var tab: String = "self"
 var arts: ArtsPage
 var bag: BagPage
 var school: SchoolPage
+var quests: QuestPage  ## kept, because its buttons call it
 var game: Journey
 var world: bool = false  ## in a zone, the map of the world is open instead of that of the zone
 var _map: bool = false  ## the page of the world is open
@@ -25,6 +26,7 @@ func _init(journey: Journey) -> void:
 	arts = ArtsPage.new(self)
 	bag = BagPage.new(self)
 	school = SchoolPage.new(self)
+	quests = QuestPage.new(self)
 	# Nothing of the world is seen behind the book, so it need not be drawn.
 	visibility_changed.connect(func() -> void:
 		if is_inside_tree():
@@ -86,6 +88,8 @@ func press_x() -> void:
 		open("points")
 	elif tab == "gear":
 		bag.sell()
+	elif tab == "quests":
+		quests.turn_to(not QuestPage.on_notes)
 
 
 func press_y() -> void:
@@ -105,6 +109,8 @@ func hints() -> PackedStringArray:
 		return ["X attribute points"]
 	if tab == "gear" and bag.kind == BagPage.POUCH:
 		return ["LT RT kind"]
+	if tab == "quests":
+		return ["X quests" if QuestPage.on_notes else "X notes"]
 	return ["X sell", "Y sort", "LT RT kind"] if tab == "gear" else PackedStringArray()
 
 
@@ -132,7 +138,7 @@ func refresh() -> void:
 		"schools":
 			school.show_in(hero)
 		"quests":
-			QuestPage.new(self).show_in(hero)
+			quests.show_in(hero)
 		"way":
 			if _map:
 				MapPage.new(self).show_in(hero)

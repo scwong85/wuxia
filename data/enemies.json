@@ -1837,5 +1837,147 @@
 		"xp": 200,
 		"yields": true,
 		"gentle": 0.15
+	},
+	"ricethief": {
+		"name": "米堆里的贼",
+		"english": "Rice Thief",
+		"body": "Raider",
+		"style": "foe_hooks",
+		"rank": "fodder",
+		"health": 64,
+		"posture": 46,
+		"speed": 0.78,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_hooks.drag", "foe_hooks.rake"],
+				"reach": [0, 3.4],
+				"weight": 3,
+				"rest": [1.8, 2.8]
+			},
+			{ "moves": ["foe_hooks.rake"], "reach": [0, 3], "weight": 2, "rest": [1.6, 2.6] },
+			{ "moves": ["foe_hooks.low"], "reach": [0, 2.4], "weight": 1, "rest": [1.8, 2.8] }
+		],
+		"leaps": true,
+		"xp": 9
+	},
+	"storekeeper": {
+		"name": "守仓的老兵",
+		"english": "The Storekeeper",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "elite",
+		"health": 2100,
+		"posture": 420,
+		"speed": 0.48,
+		"keep": [3.2, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.2, 1.76]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"ward": "armour",
+		"size": 1.22,
+		"poise": "heavy",
+		"resist": 0.55,
+		"weight": 0.7,
+		"xp": 140,
+		"yields": true,
+		"gentle": 0.1
+	},
+	"mastiff": {
+		"name": "獒犬",
+		"english": "Camp Mastiff",
+		"body": "Mastiff",
+		"style": "foe_mastiff",
+		"rank": "fodder",
+		"health": 110,
+		"posture": 60,
+		"speed": 0.86,
+		"keep": [3.6, 5.2],
+		"attacks": [
+			{ "moves": ["foe_mastiff.hold"], "reach": [0, 2.7], "weight": 4, "rest": [2.2, 3.4] },
+			{ "moves": ["foe_mastiff.leap"], "reach": [2.7, 5.6], "weight": 3, "rest": [2.4, 3.6] },
+			{
+				"moves": ["foe_mastiff.bark"],
+				"reach": [3, 12],
+				"weight": 1,
+				"rest": [2.6, 3.8],
+				"when": "friends"
+			}
+		],
+		"pack": true,
+		"prowls": true,
+		"flanks": true,
+		"leaps": true,
+		"rally": { "move": "foe_wolf.howl", "atMs": 700, "reach": 11, "seconds": 6, "damage": 1.15 },
+		"xp": 10,
+		"yields": true,
+		"weight": 0.3
+	},
+	"kennelman": {
+		"name": "獒官",
+		"english": "Master of the Dogs",
+		"body": "Raider",
+		"style": "foe_hooks",
+		"rank": "elite",
+		"health": 400,
+		"posture": 130,
+		"speed": 0.78,
+		"keep": [2.8, 4.4],
+		"attacks": [
+			{
+				"moves": ["foe_hooks.drag", "foe_hooks.rake"],
+				"reach": [0, 3.4],
+				"weight": 3,
+				"rest": [1.8, 2.8]
+			},
+			{ "moves": ["foe_hooks.rake"], "reach": [0, 3], "weight": 2, "rest": [1.6, 2.6] },
+			{ "moves": ["foe_hooks.low"], "reach": [0, 2.4], "weight": 1, "rest": [1.8, 2.8] }
+		],
+		"leaps": true,
+		"xp": 60,
+		"size": 1.14,
+		"weight": 0.4,
+		"resist": 0.3,
+		"yields": true
+	},
+	"netwife": {
+		"name": "渔网婆",
+		"english": "Net Wife",
+		"body": "Hero",
+		"style": "foe_spear",
+		"rank": "elite",
+		"health": 300,
+		"posture": 340,
+		"speed": 0.72,
+		"keep": [1.5, 2.6],
+		"attacks": [
+			{ "moves": ["foe_spear.thrust"], "reach": [1.4, 4.6], "weight": 3, "rest": [1.8, 3] },
+			{ "moves": ["foe_spear.sweep"], "reach": [0, 2.6], "weight": 2, "rest": [2, 3.2] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"xp": 60,
+		"looks": [43, 3],
+		"weight": 0.3,
+		"yields": true
 	}
 }

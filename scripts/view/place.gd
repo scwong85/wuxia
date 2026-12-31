@@ -128,6 +128,8 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 			paint.brush_mound(half.x, solid["top"])
 		"panel":
 			paint.panel(half, solid["top"], plain.get("hull", false), plain.get("eaves", false))
+		"sacks":
+			paint.sacks(half, solid["top"])
 		"tallies":
 			paint.tallies(half, solid["top"])
 		"column":

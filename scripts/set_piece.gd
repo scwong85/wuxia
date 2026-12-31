@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -41,6 +41,44 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return Bouts.new(game, index, about)
 		"paces":
 			return Paces.new(game, index, about)
+		"carts":
+			return Carts.new(game, index, about)
+		"stuckboat":
+			return StuckBoat.new(game, index, about)
+		"swimchest":
+			return SwimChest.new(game, index, about)
+		"mudbell":
+			return MudBell.new(game, index, about)
+		"echoes":
+			return Echoes.new(game, index, about)
+		"breath":
+			return RiverBreath.new(game, index, about)
+		"crossing":
+			return Crossing.new(game, index, about)
+		"points":
+			return ThreePoints.new(game, index, about)
+		"visitors":
+			return Visitors.new(game, index, about)
+		"girlguard":
+			return GirlGuard.new(game, index, about)
+		"captives":
+			return Captives.new(game, index, about)
+		"rations":
+			return RationScale.new(game, index, about)
+		"heaps":
+			return RiceHeaps.new(game, index, about)
+		"mill":
+			return Millstone.new(game, index, about)
+		"chutes":
+			return GrainChutes.new(game, index, about)
+		"grave":
+			return NamelessGrave.new(game, index, about)
+		"herd":
+			return Herd.new(game, index, about)
+		"kennel":
+			return Kennel.new(game, index, about)
+		"nets":
+			return NetWives.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -114,6 +152,11 @@ func at_hand() -> Dictionary:
 	return {}
 
 
+## The hero sits or stands here and does nothing else.
+func keeps_still() -> bool:
+	return false
+
+
 ## More to see on the map.
 func map_points() -> Array[Dictionary]:
 	return []
@@ -185,11 +228,27 @@ func bands() -> int:
 	return _game.zone.layout["spots"][_index]["bands"].size()
 
 
+## Those of a band stay between these two spots, so that no blow carries the fight away from what belongs to it.
+func _keep_here(those: Array[Foe], from: Vector2, to: Vector2) -> void:
+	var area: Rect2 = Rect2(middle() + from, to - from)
+	for foe: Foe in those:
+		if foe.ground != area:
+			foe.ground = area
+
+
 func companion(id: String) -> Follower:
 	for one: Follower in _game.followers:
 		if one.id == id:
 			return one
 	return null
+
+
+## A blow that nobody strikes, on this game's own hero: `share` is how much of all their health it takes, whatever their level.
+func strike_hero(way: Vector3, share: float) -> void:
+	var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
+	move["damage"] = _game.hero.most_health * share / (Damage.BASE * _game.hero.vigour())
+	move["unparryable"] = true
+	HitResolver.settle(_game.hero, _game.hero, move, way, true)
 
 
 ## Tells the others, and does it.

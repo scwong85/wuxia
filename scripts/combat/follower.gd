@@ -33,7 +33,8 @@ var _stuck: float = 0.0
 var _gap: float = INF
 
 
-func _init(person: String, life: float) -> void:
+## `better`: by how much this one has become stronger through what the hero did for them.
+func _init(person: String, life: float, better: float = 0.0) -> void:
 	id = person
 	var about: Dictionary = World.person(person)
 	fights = about.has("fights")
@@ -43,7 +44,7 @@ func _init(person: String, life: float) -> void:
 	if fights:
 		faint = 0.45
 		var weaker: Build = Build.new()
-		weaker.extra["damage"] = -float(about.get("gentle", GENTLE))
+		weaker.extra["damage"] = -maxf(float(about.get("gentle", GENTLE)) - better, 0.0)
 		learn(weaker, life)
 		if about.has("look"):
 			dress_up(Appearance.stranger(int(about["look"])), {})

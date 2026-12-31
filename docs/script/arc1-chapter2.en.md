@@ -599,3 +599,267 @@ Someone was stealing the library.
 [Get up quietly, and follow the sound]
 
 *(End of Chapter 2)*
+
+## 10. The Army's Cellar *(side quest)*
+
+There was rice on the ground. A grain here, and three there, and then a whole line of them, going up behind the crooked pine. That was where the old boys had been carrying the sacks out from. It ended at a flat stone, and they'd left the key in it.
+
+Thirty steps down. It smelled like the inside of an old hat. And then your eyes got used to it, and there were sacks up to the ceiling on both sides, more rice than you'd ever seen in one place.
+
+Every one of them had the same thing stamped on it in red. FOR NINETEEN DAYS.
+
+You put your hand on it. You kept doing that, all the way through. Everything else that anybody had told you about that summer, you'd had to take their word for.
+
+There was a door, and it had no handle. It hung from a scale. On the wall it said: ONE MAN, WHOLE RATION. NO MORE. NO LESS.
+
+The rice had burst its sacks in here and lay from wall to wall. You'd gone three steps into it when you saw that it was moving. It was moving the way a blanket does, when there's somebody under it.
+
+He came out of there like a carrot, with rice in his ears, and he couldn't do a thing except cough.
+
+In the third room there was a mill, and a mule was walking around it. There was nothing under the stone. It looked at you with one eye as it went by, and it kept walking, like somebody who's been told to and never been told to stop.
+
+The roller went over his foot, and then over the rest of him. The mule didn't look around.
+
+You put your hand on the mule's neck and said “Whoa.” It stopped. It stood there with its ears going, listening for the mill. You had the idea that nobody had said that to it for twenty years.
+
+**Old Qin the Storekeeper**: Password!
+
+He was as big as a door. He'd been sitting on the last of the sacks with an axe across his knees, and he got up in sections. “The nineteenth,” you said.
+
+**Old Qin the Storekeeper**: That was yesterday's.
+
+He sat down again on his sack, with rice running out of his sleeves. He didn't look angry. He looked like a man who's put down something heavy and can't work out where his arms go.
+
+**Old Qin the Storekeeper**: My orders were to hold the store for nineteen days. I held it. I gave out every ration, and I wrote it down. A thousand men, twice a day.
+
+He had the book there with him. He opened it at a place that had been opened so often that it had come loose. There were nineteen lines, all ticked. And under those it said: The twentieth. Cooked for a thousand. Nobody came.
+
+**Old Qin the Storekeeper**: So I thought, well, they're late. You don't walk off just because people are late.
+
+> ▸ **You're relieved. You can go home.**
+> “By who?” said the old man. You told him your name. He wrote it down. He wrote the date, too, and he had to ask you for it, and when you told him, he sat there with the brush in the air.
+>
+> That's a lot of days to be late.
+>
+> He came up the thirty steps behind you, one at a time, and at the top he put his hand over his eyes. You told him that there was a kitchen where they'd be glad of somebody who could count.
+>
+
+> ▸ **What did a thousand men want with it? In a flood?**
+> He opened his mouth to tell you. He really did. You saw it come all the way up, and you saw it get to his teeth. “It was a…” said the old man. “They were going to… there was the river, and they had to be over it by…”
+>
+> He shut the book and held it against his chest with both arms. “I only did the rice,” he said.
+>
+> You told him that they weren't coming, and that it was all right now. He thought about that. Then he came up the thirty steps behind you, one at a time. There was a kitchen, you told him, where they'd be glad of somebody who could count.
+>
+
+**Old Qin the Storekeeper**: I've counted the bowls. There's one too many, every evening. Your aunt says it's meant to be like that.
+
+## 11. That Summer *(side quest)*
+
+**Yan**: You've been asking them where the flood was. So have I! And they've got that one ready before I've finished the question.
+
+**Yan**: But nobody ever says what they did that summer. They, themselves, with their hands. Nobody's ever asked them, so nobody's ever given them the answer.
+
+She'd ruled a sheet of paper into nine squares. All nine of them were empty. “Nine,” said Yan. “One could be lying, and three could be a coincidence. I don't know what nine would be.”
+
+**Granny Forge**: That summer? Boathooks! Six hundred, and Elder Shi stood right there and told me how he wanted them. Long as two men. And the point ground on both sides.
+
+“You don't need an edge on a boathook,” said Granny Forge. She'd started to hammer again, but there wasn't anything on the anvil. “I told him so. I said, what do you want to do with it, cut the water?”
+
+**Doctor Su**: I sewed. I was twenty-six. Nineteen days, and I never got my shoes off.
+
+She was rolling a bandage, and she got to the end of it, and she unrolled it and started over. “You don't sew the drowned,” said Doctor Su. “There isn't anything to sew. Now why did I say that I sewed?”
+
+**Qiu the Potter**: Little jars, about so. With a neck you could put a rag in. They came for them with carts, and they said, don't bother with the glaze.
+
+**Qiu the Potter**: I said, they won't hold water, not without a glaze. And the man said: Who said anything about water?
+
+**Feng the Well Digger**: You want that again? A ditch. On top of a hill, with the dirt thrown up on one side. I dreamed about it. In the dream I'm lying down in it, and I've got my hat pulled over my ears.
+
+“I dug,” he said straight off. Then he thought about it, and you could see him walk all the way around it, as if it were a hole in his yard. “I dug a ditch. Me and two hundred others. A long one, with the dirt thrown up on the one side.”
+
+He wiped his mouth. “It was at the top of a hill,” said Feng. “What do you want with a ditch at the top of a hill? In a flood?”
+
+**Widow Wei**: Me? I sat in the cellar. With all the children, thirty of them, and a pot. Nineteen days, and I told them every story I knew, and then I told them backwards.
+
+She heard it then. You saw her hear it. “We're on a hill,” said Widow Wei slowly. “Who hides from a flood in a cellar?”
+
+**The Muleteer**: Drove mules. Forty in a string, nights only. We tied sacking around their hooves, all hundred and sixty of them. You ever tried to put a shoe on a mule? Now try four.
+
+**The Muleteer**: What for? So nobody'd hear us, what else? …Who'd have been listening?
+
+**The Old Boatwright**: I sawed a bridge through. Good bridge. My father built it. Took me the whole night, and two boys holding up a blanket so the noise wouldn't carry.
+
+He ran his thumb along the plank he was working on. “I was on our side,” said the old boatwright. “I was standing on our side, sawing. Now who does that? How's anybody supposed to get away from the water?”
+
+You gave her the last one. Yan wrote it into the last square, and then she got up and shut the door. She'd never shut it before. It didn't fit the frame any more.
+
+Shirts, four hundred. Boats, painted black. A ditch on top of a hill. Boathooks, sharpened on both sides. Jars with rags in their necks. Mules, with sacking on their hooves. A bridge, sawed through, and from our side. A doctor who sewed for nineteen days. A cellar full of children, in a village that's never been wet.
+
+“If I read you that,” said Yan, “and you'd never heard about any flood. What would you say it was?”
+
+You knew. You'd known for a while, the way you know in a dream that somebody's standing behind you. But your mouth wouldn't do it. It had never had to.
+
+So she said it. She said it very quietly, and she looked surprised at the taste. “War,” said Yan.
+
+It was a word out of old books. It belonged with dragons, and emperors with nine sons. Nobody you'd ever met had used it for anything that happened to them. You both sat there and listened, as if somebody might come up the stairs because of it.
+
+Nobody came. She folded the sheet up small, and she gave it to you, not to the shelf. “Not in the blue book,” she said. “Too many people are nice about that book. In your shoe.”
+
+## 12. Thirty-One Names *(side quest)*
+
+He had the pay slip on his table, flattened out under two stones. He'd been looking at it, and he didn't pretend that he hadn't.
+
+**Steward Luo**: “Sergeant Luo, and thirty.” I can file Luo. I've got a Luo. But I can't file a thirty! There's no box for a thirty. What were they called?
+
+**Steward Luo**: My brother knows nine. The nine who sat in the dirt with him all these years. That makes ten, and I need thirty-one.
+
+He pushed a clean sheet across the table. He'd numbered it already. “I'm not sentimental,” said Steward Luo. “It's the form.”
+
+**Gao Who Cuts Hair**: Names? Well, there's me, I'm Gao. There's Pan, with the knee. There's Old Wei, who taught us which end to hold. That's three. We stayed. I had three heads left to cut, and it didn't seem right to go.
+
+**Gao Who Cuts Hair**: And there's Tian. Tian Youcai, he had it in his name, plenty of money, and he did, too, because it was ours. He'd play anybody. He'd play you for your buttons. I never saw him throw less than sixteen.
+
+He snipped at the air a couple of times. “He's down by the river somewhere,” said Gao. “He owes me four coppers. No. I owe him. That's right. I never paid him.”
+
+**Gao Who Cuts Hair**: Hold still. I haven't started yet, I know. I'm only telling you for later.
+
+**One of the Four Husbands**: There's four of us. Zhang, Li, Zhao, and the fat one's Qian. We came through here one autumn and asked for some water, and the well was so low that we stayed to dig, and by the time we'd got it dug we were all married.
+
+**One of the Four Husbands**: You want the dead ones? He Shun! He bought a pair of shoes one night, in the dark, off a man who was in a hurry. In the morning he had two left ones. He marched in them! He said he'd paid for them.
+
+They laughed so hard that one of them had to go outside. “And Shao Mancang,” said the fat one, wiping his eyes, and he bent his head down to show you. “Our cook. Feel that! That's his ladle. I'd asked if there was any more.”
+
+**One of the Four Husbands**: There isn't a day that I don't fetch water. I fetch it even when we've got enough.
+
+**The Keeper of the Last Post**: I'm Bai. Bai Songnian. I look after this post. No, I don't know what it's for, either. But it's straight.
+
+**The Keeper of the Last Post**: There were two of us. My brother Henian could play anything that had a hole in it. He cut himself a flute out of a tent pole, and we had to sleep three nights without that side of the tent, and nobody said a word, because of how he played.
+
+He looked down the road toward the valley. “I hear it sometimes,” he said, “when the wind's in the east. I know what you'll say. It's the reeds.” He gave the post a little tap to straighten it.
+
+**The Keeper of the Last Post**: Straight, isn't it?
+
+**The Man Who Learned to Swim**: Meng Dahai. Yes, I know: Big Sea. I couldn't swim a stroke. None of us could, the whole troop, except for my mule.
+
+**The Man Who Learned to Swim**: There was a boy, Lu Ping'an. He told them he was sixteen, and he was fourteen. He was scared to death of the river. So he whittled himself a float, a little red one, and he said if the float could do it then he could.
+
+“So I learned,” he said after a while. “Afterwards. I was forty-one. I go in every morning, winter too. My wife thinks that it's for my health.”
+
+**The Man Who Learned to Swim**: Come in, the water's fine! No? No. Nobody ever does.
+
+Somebody had put a pair of shoes on the grave. They'd been polished, not lately. They were both for the left foot.
+
+“He Shun,” you said. It was very still behind the pine. You told him that you'd met four friends of his, and that they'd laughed about the shoes until one of them had to go outside. Then you wrote it on the board.
+
+There was a flute on this one, cut from a bamboo cane. It had been there for so long that it had started to split. If the wind stood right, it still made a sound.
+
+“Bai Henian,” you said, and the wind came up over the hill, and the flute gave you one note. It was a little flat. You thought: he'd have hated that. You wrote it on the board.
+
+There was a ladle stuck in the earth, handle up. It was a big one, the kind you'd cook with for thirty. The rim was dented all the way around.
+
+“Shao Mancang,” you said. You felt that you ought to be holding out a bowl. You told him that somebody still had the bump. Then you wrote it on the board.
+
+Three dice lay on the grave, side by side. Somebody must have come by to turn them over, after every storm. They showed three sixes.
+
+“Tian Youcai,” you said. “Gao says you still owe him.” You turned one of the dice over with your finger, and it came up six. You tried it again. They were all loaded. You wrote his name on the board, and you laughed, and it wasn't disrespectful.
+
+It was a small grave. There was a fishing float on it, whittled out of cork and painted red, and somebody had tied a new string to it not long ago.
+
+“Lu Ping'an,” you said. He'd been fourteen. You sat with him for a bit. You told him that the river was very low this year, and that anybody could have walked across. You wrote it on the board, as well as you could.
+
+**Old Qin the Storekeeper**: Luo's thirty-one. I've got them. They always came all together, and they always wanted to know if there was any more.
+
+He went down the column with a thumb like a tent peg. Twenty-four of the names had a tick on every line, right up to the end. And seven of them stopped at the eighteenth.
+
+**Old Qin the Storekeeper**: They drew their rice in the morning. I'd kept it warm for the evening. You're not supposed to, but I did.
+
+He tore the page out for you. It was the first page he'd ever torn out of a book, and he said sorry to it.
+
+Seven boards in a row, behind the last tent, all cut from the same plank. There was nothing written on any of them. Somebody had meant to come back and do it.
+
+You stood at the end of the row, and you read them out of the storekeeper's book, loud, the way you'd call a roll. Sun Fu. Sun Lu. Sun Shou. Ding Yi. Ma Ben. Guo Shouxin. Han Dong. You waited a little after each one. It's a stupid thing to do, to wait. And then you noticed that your back was straight, and your heels were together, and that you were breathing very slowly, from a long way down.
+
+He read it from the first line to the thirty-first with his lips moving. He got out the good ink. He copied it, every one of them, and he didn't blot once, and it took him until it was dark.
+
+At the top of the page there was a place for what it was. Killed by. Lost at. He held the brush over that for a long time. In the end he wrote: Present.
+
+Big Luo had come in behind you. He'd taken his hat off. Somebody ought to call it out, he said, the once. So you did. Thirty-one names, in the steward's office, with the ink still wet. And every time, out of the dark at the back of the room, a voice like a millstone said: “Here.”
+
+## 13. The Herd *(on the way)*
+
+There were seven water buffalo in the clearing, tearing up grass. On the last one, cross-legged and with his mouth open, sat a boy, asleep. The raiders had their camp just beyond. One of them dropped a pot, and all seven heads came up at once.
+
+They stopped as suddenly as they'd started, and put their heads down, and went on eating. The boy hadn't woken up.
+
+He turned around to see what the noise was. He had a spoon in his hand. Then the buffalo went over him, and the spoon was still going up.
+
+The oldest of them let you come right up to her. She was grey around the eyes, and she smelled of mud and grass, and she went on chewing.
+
+There were burns on her horns. One on each side, near the tip, black, and as deep as your thumb. They were old. Somebody had tied something there once, something soaked in oil, and lit it.
+
+“She doesn't like people behind her,” said the boy. He was awake after all. “Grandpa says she's the last one. He says there were forty. They only went the once.” You asked him where. He thought about it. “Straight on,” he said.
+
+The boy opened his eyes. He looked at what was left of the camp, and at the pots, and at you. “Are we there?” he said.
+
+It was quiet. The buffalo had watched the whole thing, chewing. They looked as if they could have told you an easier way.
+
+## 14. The Kennel *(on the way)*
+
+You heard them before you saw them, and what you heard was breathing. There were three of them, each as big as a calf, with red cords around their necks. They weren't barking. They were waiting to be told.
+
+The biggest one stopped and put its nose up. Somewhere, somebody was cooking. It looked at you, not without regret, and then all three of them were gone.
+
+You pulled the pin out. The first one came and stood in front of you and smelled your hand, all of it, back and front, taking its time. Then it leaned on you. It nearly knocked you down.
+
+He put two fingers in his mouth and whistled, and the cage door flew open all by itself.
+
+It took hold of his sleeve and sat down. It didn't growl. It just looked at you, over the arm, as if to say: well, go on.
+
+He'd been their master for nine years, and they lay there and watched him lose. One of them yawned.
+
+There was a straw man in the cage. It was what they'd been taught on. It hung from the bars by its arms, and it had been bitten so often that it was mostly string.
+
+They'd dressed it, so the dogs would know what to look for. A white shirt. It had been a good one once, with small, even stitches, and it was exactly the same size as all the others.
+
+It had walked all the way here on its own, forty miles, with the red cord still around its neck. Nobody had told it to. That may have been the point.
+
+It put its head on your foot and shut its eyes. Its head weighed about as much as a sack of rice.
+
+## 15. The Net Wives *(on the way)*
+
+“Is it him?” said the one on the left. “It's never him,” said the one on the right. “Throw it anyway.”
+
+They sat down where they were, on the nets, one on each side, and began at once to look for the holes.
+
+“You did that on purpose,” said the net. “I did not,” said her sister. “Last week you did.”
+
+It came down over you like cold wet hair, and it had weights in it. The more you pulled, the more of it there was.
+
+**Elder Sister Net**: Pull up a net. It's all right, we've finished being angry. It goes off as the day goes on.
+
+You held a piece of it up, and you could put your whole arm through the mesh. There wasn't a fish in this river that wouldn't have swum out again.
+
+**Elder Sister Net**: Our mother taught us the knot, that summer. She said, make them wide, girls, make them for something about your size.
+
+**Elder Sister Net**: We never did ask her what it was for. We've thrown it at everybody who comes by since. You keep hoping you'll see somebody, and it'll come to you.
+
+**Elder Sister Net**: It isn't you. We've had a good look now.
+
+**Younger Sister Net**: She threw it at me first. I want that understood.
+
+“I'll throw it at you again,” said her sister, without looking up from her needle.
+
+## 16. Bean's kitchen
+
+**Bean**: Fish soup. There's no fish in it. The fish got away. But I'd already put the ginger in.
+
+**Bean**: These are dumplings. They're supposed to be shut. Sister Lu says that a dumpling that won't stay shut has got something on its mind.
+
+**Bean**: I did the egg the way she used to. I don't know who “she” is. My hands just went and did it.
+
+**Bean**: It's cabbage. It was cabbage yesterday too, but yesterday I was sad.
+
+**Bean**: Elder Shi ate three bowls and said it was adequate. Then he came back with the bowl and stood there.
+
+**Bean**: I always lay one bowl too many. I've stopped taking it away again. It looks better with it there.

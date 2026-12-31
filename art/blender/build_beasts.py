@@ -1072,7 +1072,101 @@ def heron_clips(beast):
     beast.clip("death", [(0, "SNAP", ready), (120, "EASE", reel), (420, "SNAP", {**sunk(1), "roll": 24}), (640, "EASE", lying), (1000, "EASE", lying), (1400, "EASE", lying)])
 
 
-BEASTS = [tiger, leopard, bear, wolf, boar, snake, heron]
+# --- The mastiff: a wolf's build, twice as heavy, with a lion's collar and a tail that lies on its back
+
+def mastiff(ink):
+    coat, tan, dark = c.rgb("#6a5a58"), c.rgb("#c99660"), c.rgb("#3c353a")
+    trunk = [(0, -0.70, 0.73, 0.04, 0.04, 0.05), (0, -0.64, 0.74, 0.130, 0.105, 0.14), (0, -0.48, 0.76, 0.172, 0.13, 0.185), (0, -0.25, 0.76, 0.165, 0.13, 0.175), (0, 0.0, 0.76, 0.182, 0.14, 0.205),
+             (0, 0.20, 0.78, 0.200, 0.165, 0.235), (0, 0.37, 0.82, 0.205, 0.18, 0.24), (0, 0.50, 0.88, 0.200, 0.17, 0.22), (0, 0.61, 0.94, 0.185, 0.155, 0.185), (0, 0.70, 0.985, 0.172, 0.140, 0.150),
+             (0, 0.79, 0.995, 0.158, 0.122, 0.125), (0, 0.87, 0.975, 0.128, 0.094, 0.105), (0, 0.935, 0.945, 0.096, 0.066, 0.086), (0, 0.995, 0.928, 0.086, 0.058, 0.078), (0, 1.045, 0.920, 0.074, 0.050, 0.064), (0, 1.06, 0.918, 0.03, 0.022, 0.026)]
+    front = [(0.145, 0.34, 0.76), (0.155, 0.26, 0.46), (0.145, 0.33, 0.14), (0.145, 0.365, 0.0)]
+    hind = [(0.125, -0.51, 0.77), (0.15, -0.36, 0.46), (0.14, -0.64, 0.25), (0.14, -0.57, 0.0)]
+    tail = [(0, -0.66, 0.82), (0, -0.80, 0.98), (0, -0.66, 1.13), (0, -0.44, 1.08)]
+    beast = Quadruped("mastiff", trunk, (1.6, 3.6, 5.4, 7.4, 9.0), front, hind, tail)
+    s = c.Shape()
+    t = beast.trunk
+    t.build(s, 12, 25, lambda u, a: (tan if abs(a) > 58 else dark) if u > 11.6 else tan if u > 5 and abs(a) > 150 else dark if abs(a) < 50 else coat)
+    for side in (".R", ".L"):
+        beast.leg(True, side, [(0.065, 0.11), (0.100, 0.150), (0.072, 0.085), (0.056, 0.062), (0.050, 0.052), (0.056, 0.058)]).build(s, 7, 7, lambda u, a: tan if u > 2.4 else coat)
+        beast.leg(False, side, [(0.070, 0.12), (0.105, 0.170), (0.074, 0.100), (0.052, 0.062), (0.044, 0.048), (0.052, 0.056)]).build(s, 7, 7, lambda u, a: tan if u > 2.8 else coat)
+    paws(s, beast, 0.078, tan, dark, 0.028)
+    Tube([(*tail[0], 0.05, 0.05, 0.05), (*tail[1], 0.095, 0.095, 0.095), (*tail[2], 0.10, 0.10, 0.10), (*tail[3], 0.015, 0.015, 0.015)], [(0, "tail1"), (1, "tail2"), (2, "tail3")], 0.4).build(s, 7, 8, lambda u, a: tan if u > 2.3 else coat)
+    for row, u in enumerate((6.4, 7.2, 8.0, 8.7)):  # the collar of long hair
+        for i in range(9):
+            a = -160 + 40 * i + (20 if row % 2 else 0)
+            if u > 8.5 and abs(a) > 140:
+                continue
+            root, end = t.at(u, a, -0.05), t.at(u - 1.0, a, 0.075)
+            cone(s, (-root.x, -root.y, root.z), (-end.x, -end.y, end.z), 0.085, "DEF-spine.003" if u < 7 else "DEF-neck" if u < 8.4 else "DEF-head", dark if row % 2 else coat, 0.6, 5, 0.6)
+    for sign in (-1, 1):
+        base = t.at(9.9, sign * 50)
+        ear = (-base.x, -base.y, base.z)
+        cone(s, (ear[0] - sign * 0.02, ear[1], ear[2] + 0.02), (ear[0] + sign * 0.060, ear[1] + 0.01, ear[2] - 0.140), 0.058, "DEF-head", dark, 1.0, 6, 0.45, (sign * 0.03, 0, 0.02))
+        t.spot(s, 11.0, sign * 28, 0.017, tan, 0.007, 6)  # the two dots over the eyes
+        t.spot(s, 11.35, sign * 46, 0.0175, dark, 0.006, 7, 1.4)
+        t.spot(s, 11.38, sign * 46, 0.011, c.rgb("#b5762f"), 0.009, 6, 1.2)
+        t.spot(s, 11.41, sign * 44, 0.0055, dark, 0.012, 5)
+        t.mark(s, [(14.3, sign * 110, 0.003), (13.4, sign * 128, 0.008), (12.3, sign * 120, 0.007)], dark, 0.006)
+        cone(s, (sign * 0.050, 1.005, 0.885), (sign * 0.050, 1.008, 0.835), 0.011, "DEF-head", c.rgb("#f4eee0"), 0.5, 4)
+    ball(s, (0, 1.052, 0.945), (0.030, 0.022, 0.022), "DEF-head", dark, 0.6, 6)
+    band = c.rgb("#a8453a")
+    for i in range(8):  # a red cord around the neck: somebody owns it
+        t.mark(s, [(9.05, -180 + 45 * i, 0.10), (9.05, -135 + 45 * i, 0.10)], band, 0.030)
+    jaw(s, beast, tan, 0.080, 0.19)
+    cat_clips(beast, 0.8, quick=0.85, only=("run", "bite", "pounce"))
+    # It has something between its teeth and does not let go.
+    tug = lambda k: dict(down=0.10, ahead=-0.10 - 0.03 * k, up=6, yaw=5 * k, bend=8 * k, neck=(12 * k, -4), head=(12 * k, -4, 16 * k), jaw=10, tail=(10 * k, 6), fr=(0.05, 0.22, 0), fl=(-0.05, 0.20, 0), hr=(0.03, 0.10, 0), hl=(-0.03, 0.12, 0))
+    beast.clip("tug", [(0, "EASE", tug(-1)), (170, "EASE", tug(1)), (340, "EASE", tug(-1)), (520, "EASE", tug(0.4)), (700, "EASE", tug(-1))])
+    call = lambda k: dict(down=0.03, ahead=0.03 * k, up=5 * k, neck=(0, 8 + 8 * k), head=(0, 4 + 10 * k, 0), jaw=6 + 30 * k, tail=(8 * k, 4))
+    beast.clip("bark", [(0, "EASE", {}), (180, "SNAP", call(0)), (250, "EASE", call(1)), (420, "SNAP", call(0)), (490, "EASE", call(1)), (660, "SNAP", call(0)), (730, "EASE", call(1)), (1000, "EASE", {})])
+    common(beast, low=0.11, wide=0.18)
+    beast.finish(s, ink)
+
+
+# --- The water buffalo
+
+def buffalo(ink):
+    hide, dark, pale = c.rgb("#95878a"), c.rgb("#6f6469"), c.rgb("#cdbcae")
+    trunk = [(0, -1.12, 1.06, 0.05, 0.05, 0.06), (0, -1.05, 1.07, 0.22, 0.17, 0.24), (0, -0.82, 1.08, 0.33, 0.20, 0.36), (0, -0.45, 1.05, 0.37, 0.21, 0.42), (0, -0.05, 1.04, 0.40, 0.23, 0.45),
+             (0, 0.30, 1.06, 0.38, 0.27, 0.44), (0, 0.58, 1.08, 0.33, 0.27, 0.40), (0, 0.80, 1.07, 0.25, 0.21, 0.30), (0, 0.98, 1.08, 0.195, 0.165, 0.23), (0, 1.12, 1.10, 0.180, 0.150, 0.19),
+             (0, 1.24, 1.09, 0.172, 0.140, 0.165), (0, 1.36, 1.03, 0.145, 0.115, 0.140), (0, 1.47, 0.95, 0.118, 0.090, 0.112), (0, 1.57, 0.875, 0.106, 0.080, 0.095), (0, 1.65, 0.815, 0.104, 0.074, 0.082), (0, 1.68, 0.80, 0.060, 0.045, 0.050)]
+    front = [(0.24, 0.55, 0.98), (0.25, 0.45, 0.56), (0.24, 0.52, 0.17), (0.24, 0.555, 0.0)]
+    hind = [(0.22, -0.82, 1.0), (0.25, -0.62, 0.58), (0.24, -0.92, 0.27), (0.24, -0.86, 0.0)]
+    tail = [(0, -1.10, 1.16), (0, -1.19, 0.93), (0, -1.21, 0.68), (0, -1.21, 0.46)]
+    beast = Quadruped("buffalo", trunk, (1.6, 3.6, 5.4, 7.2, 9.0), front, hind, tail)
+    s = c.Shape()
+    t = beast.trunk
+    t.build(s, 14, 25, lambda u, a: dark if u > 13.9 else dark if abs(a) < 36 else pale if abs(a) > 140 and u < 12 else hide)
+    for side, sign in ((".R", 1), (".L", -1)):
+        beast.leg(True, side, [(0.11, 0.18), (0.150, 0.230), (0.100, 0.118), (0.068, 0.076), (0.056, 0.062), (0.070, 0.074)]).build(s, 8, 7, lambda u, a: pale if 2.6 < u < 4.4 else dark if u > 4.4 else hide)
+        beast.leg(False, side, [(0.12, 0.20), (0.165, 0.270), (0.108, 0.140), (0.066, 0.080), (0.054, 0.060), (0.068, 0.072)]).build(s, 8, 7, lambda u, a: pale if 2.8 < u < 4.4 else dark if u > 4.4 else hide)
+        for names, leg in ((FRONT, front), (HIND, hind)):
+            for i in (-1, 1):  # broad split hooves
+                x, f = sign * leg[3][0] + i * 0.042, leg[3][1]
+                Tube([(x, f - 0.08, 0.05, 0.036, 0.075, 0.05), (x, f + 0.03, 0.05, 0.042, 0.060, 0.05), (x, f + 0.12, 0.018, 0.020, 0.018, 0.018)], [(0, names[side][2])]).build(s, 6, 3, c.rgb("#3a3334"))
+        # Horns that go out, back and in again.
+        horn = [(sign * 0.09, 1.17, 1.20), (sign * 0.33, 1.13, 1.23), (sign * 0.53, 0.96, 1.27), (sign * 0.55, 0.72, 1.35), (sign * 0.42, 0.54, 1.44)]
+        Tube([(*p, k * 1.25, k, k) for p, k in zip(horn, (0.060, 0.058, 0.046, 0.030, 0.004))], [(0, "DEF-head")], 0.4, (0, 0, 1)).build(s, 7, 10, lambda u, a: c.rgb("#4c4448") if u < 2.6 else c.rgb("#8d8079"), 0.9)
+        base = t.at(9.6, sign * 82)
+        cone(s, (-base.x - sign * 0.03, -base.y, base.z), (-base.x + sign * 0.22, -base.y - 0.05, base.z - 0.07), 0.062, "DEF-head", hide, 1.0, 6, 0.45, (0, 0, 0.02))
+        t.spot(s, 11.2, sign * 62, 0.028, c.rgb("#1d1a1e"), 0.006, 7, 1.4)
+        t.spot(s, 11.24, sign * 56, 0.008, c.rgb("#efe7d4"), 0.010, 5)
+        t.mark(s, [(10.8, sign * 40, 0.003), (11.2, sign * 44, 0.010), (11.6, sign * 52, 0.003)], dark, 0.008)
+        ball(s, (sign * 0.052, 1.672, 0.835), (0.018, 0.012, 0.018), "DEF-head", c.rgb("#241f22"), 0.0, 5, 3)
+        t.mark(s, [(7.2, sign * 172, 0.05), (7.3, sign * 145, 0.045), (7.2, sign * 118, 0.010)], pale, 0.012)  # the bright line at its throat
+    Tube([(*tail[i], k, k, k) for i, k in enumerate((0.040, 0.026, 0.024, 0.055))], [(0, "tail1"), (1, "tail2"), (2, "tail3")], 0.4).build(s, 6, 7, dark)
+    jaw(s, beast, pale, 0.088, 0.32, False)
+    beast.clip("run", gait((0.0, 0.14, 0.52, 0.66), 0.38, 0.17, 0.035, ms=520, down=0.05, neck=(0, -10), tail=(0, 50)))
+    beast.clip("walk", gait((0.0, 0.5, 0.75, 0.25), 0.22, 0.09, 0.010, 3, ms=1300, neck=(0, -8)))
+    eat = lambda k, m: dict(down=0.03, up=-3, neck=(5 * k, -40), head=(4 * k, -22 + 3 * m, 0), jaw=4 + 7 * m, tail=(14 * k, 0), fr=(0, 0.12, 0), fl=(0, -0.06, 0))
+    beast.clip("graze", [(0, "EASE", eat(-1, 0)), (400, "EASE", eat(-0.6, 1)), (800, "EASE", eat(-0.2, 0)), (1200, "EASE", eat(0.2, 1)), (1600, "EASE", eat(0.6, 0)), (2000, "EASE", eat(1, 1)), (2600, "EASE", eat(0, 0)), (3200, "EASE", eat(-1, 0))])
+    look = dict(neck=(0, 12), head=(0, 10, 0), tail=(0, 30))
+    beast.clip("alarm", [(0, "EASE", eat(0, 0)), (140, "EASE", look), (520, "EASE", {**look, "neck": (3, 14)})])
+    common(beast, breath=0.016, low=0.15, wide=0.36)
+    beast.finish(s, ink)
+
+
+BEASTS = [tiger, leopard, bear, wolf, boar, snake, heron, mastiff, buffalo]
 
 
 def main():

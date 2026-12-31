@@ -67,6 +67,21 @@ func test_a_note_comes_only_with_what_happened() -> void:
 	assert_eq(Notes.of(game.record).size(), 0, "a chapter that starts over takes its notes back")
 
 
+func test_the_buttons_open_the_notes_and_the_quests() -> void:
+	game._go_ahead()
+	game.record.story.act(["flag:read_inn_wall"], game.record)
+	QuestPage.on_notes = false
+	game.ledger.open("quests")
+	var doubt: String = Notes.of(game.record)[0]["doubt"]
+	for notes: bool in [true, false]:
+		(game.ledger.find_child("Notes" if notes else "Quests", true, false) as Button).pressed.emit()
+		await wait_process_frames(2)
+		assert_eq(_texts(game.ledger).contains(doubt), notes)
+	game.ledger.press_x()
+	assert_true(_texts(game.ledger).contains(doubt))
+	QuestPage.on_notes = false
+
+
 func test_a_chapter_begins_with_its_page() -> void:
 	Chapters.begin("one", game.record)
 	assert_eq(Array(game.record.story.ahead), ["card:one"])

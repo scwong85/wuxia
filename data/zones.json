@@ -100,7 +100,8 @@
 			"quiet": [
 				{ "at": [96, 20], "size": [28, 16] },
 				{ "at": [-40, -14], "size": [24, 22] },
-				{ "at": [88, -24], "size": [34, 34] }
+				{ "at": [88, -24], "size": [34, 34] },
+				{ "at": [-9.6, -4.6], "size": [42, 42] }
 			],
 			"groups": {
 				"foes": 130,
@@ -1362,7 +1363,9 @@
 				{ "what": "meadow", "at": [40, 66], "size": [40, 10] },
 				{ "what": "meadow", "at": [20, -64], "size": [70, 14] },
 				{ "what": "meadow", "at": [-48, -64], "size": [40, 14] },
-				{ "what": "meadow", "at": [45, -30], "size": [20, 20] }
+				{ "what": "meadow", "at": [45, -30], "size": [20, 20] },
+				{ "what": "path", "points": [[-46, 61], [-46, 70]], "wide": 2.4 },
+				{ "what": "path", "points": [[58, 60.4], [58, 70]], "wide": 2.8 }
 			],
 			"ridges": [],
 			"roads": [],
@@ -1378,7 +1381,9 @@
 				{ "piece": "lib_ropes", "at": [-38.4, -10.6] },
 				{ "piece": "bout", "at": [0, 21] },
 				{ "piece": "lib_signpost2", "at": [8, 61.6] },
-				{ "piece": "lib_closed", "at": [31.6, 66.4] }
+				{ "piece": "lib_closed", "at": [31.6, 66.4] },
+				{ "piece": "lib_table", "at": [17, 61.9] },
+				{ "piece": "girloar", "at": [0, 58.6] }
 			],
 			"marks": [
 				{ "name": "池边", "english": "Pond Shore", "at": [-8, 60] },
@@ -3628,7 +3633,7 @@
 				{ "points": [[47, -36], [47, 36]], "wide": 6, "high": 2.6, "bank": true }
 			],
 			"roads": [{ "points": [[-52, 1], [-28, 1], [0, 0], [34, 0]], "wide": 4 }],
-			"fixed": [{ "piece": "hamletstreet", "at": [0, 0] }],
+			"fixed": [{ "piece": "hamletstreet", "at": [0, 0] }, { "piece": "grave_lu", "at": [33, 15] }],
 			"paint": [],
 			"marks": [{ "name": "村口", "english": "Edge of the Hamlet", "at": [-40, 1] }],
 			"goal": 0,
@@ -3881,7 +3886,11 @@
 				"wounded",
 				"shrine"
 			],
-			"quiet": [{ "at": [-4, 72], "size": [36, 34] }, { "at": [8, -66], "size": [24, 18] }],
+			"quiet": [
+				{ "at": [-4, 72], "size": [36, 34] },
+				{ "at": [8, -66], "size": [24, 18] },
+				{ "at": [8, -77.4], "size": [42, 42] }
+			],
 			"groups": {
 				"foes": 95,
 				"great": 4,
@@ -5015,7 +5024,12 @@
 				{ "piece": "teahill", "at": [2, -6] },
 				{ "piece": "reedmarch", "at": [20, 40] },
 				{ "piece": "matyard", "at": [20, 40] },
-				{ "piece": "cleanpeddler", "at": [-66, 16] }
+				{ "piece": "cleanpeddler", "at": [-66, 16] },
+				{ "piece": "takers", "at": [66, 74] },
+				{ "piece": "reedcarts", "at": [0, 0] },
+				{ "piece": "drywell", "at": [-34, 62] },
+				{ "piece": "grave_shao", "at": [126, 24] },
+				{ "piece": "buffalo", "at": [-58, -42] }
 			],
 			"paint": [],
 			"marks": [
@@ -5026,25 +5040,27 @@
 			"goal": 2,
 			"open": [
 				[-104, -26],
-				[-82, -66],
-				[-22, -60],
 				[24, -64],
 				[96, -60],
 				[84, -26],
-				[104, 46],
-				[66, 74],
+				[90, 56],
 				[-18, 76],
 				[-92, 40],
 				[-112, 76],
-				[-60, -22]
+				[128, -70],
+				[46, -4],
+				[-16, -66]
 			],
-			"filled": 11,
+			"filled": 10,
 			"always": ["strawmen", "hidenseek", "reedfire", "reedbones"],
 			"pool": ["merchant", "wounded", "shrine", "boars", "snakes", "den", "camp", "wager"],
 			"quiet": [
 				{ "at": [2, -6], "size": [44, 40] },
 				{ "at": [20, 40], "size": [104, 72] },
-				{ "at": [136, 12], "size": [34, 44] }
+				{ "at": [130, 16], "size": [64, 66] },
+				{ "at": [66, 74], "size": [40, 40] },
+				{ "at": [-58, -42], "size": [54, 50] },
+				{ "at": [-33, 63], "size": [34, 32] }
 			],
 			"reeds": {
 				"apart": 1.35,
@@ -5143,7 +5159,8 @@
 				{ "piece": "high", "count": 3, "road": 4 },
 				{ "piece": "stele", "count": 5, "road": 2 },
 				{ "piece": "stray", "count": 7, "road": 6 }
-			]
+			],
+			"sterner": 4
 		},
 		"oldcamp": {
 			"half": [120, 100],
@@ -5632,7 +5649,12 @@
 				{ "piece": "sicktent", "at": [-52, -24] },
 				{ "piece": "bouts", "at": [62, 76] },
 				{ "piece": "crookedpine", "at": [-36, 78] },
-				{ "piece": "cookhole", "at": [70, -20] }
+				{ "piece": "cookhole", "at": [70, -20] },
+				{ "piece": "cellarhatch", "at": [-8, 83] },
+				{ "piece": "grave_he", "at": [-26, 87] },
+				{ "piece": "grave_bai", "at": [74, 87] },
+				{ "piece": "grave_seven", "at": [20, -85] },
+				{ "piece": "kennel", "at": [94, -14] }
 			],
 			"paint": [
 				{
@@ -5655,7 +5677,8 @@
 				{ "what": "mud", "points": [[67.6, 38], [67.6, -16]], "wide": 3 },
 				{ "what": "path", "at": [0, -64], "size": [24, 22] },
 				{ "what": "path", "points": [[-56, 8], [56, 8]], "wide": 3 },
-				{ "what": "path", "points": [[-56, 22], [56, 22]], "wide": 2.4 }
+				{ "what": "path", "points": [[-56, 22], [56, 22]], "wide": 2.4 },
+				{ "what": "path", "points": [[-70, 61.6], [-76, 90]], "wide": 2.6 }
 			],
 			"marks": [
 				{ "name": "谷口", "english": "Valley Mouth", "at": [-100, 63] },
@@ -5663,7 +5686,7 @@
 				{ "name": "伙房后头", "english": "Behind the Kitchen", "at": [58, -31] }
 			],
 			"goal": 2,
-			"open": [[-86, 84], [16, 86], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76], [44, 86]],
+			"open": [[-104, 83], [13, 82], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76]],
 			"filled": 6,
 			"always": [],
 			"pool": ["merchant", "shrine", "boars", "snakes", "den", "wager"],
@@ -5671,7 +5694,10 @@
 				{ "at": [0, -24], "size": [142, 136] },
 				{ "at": [-89.5, -36], "size": [49, 104] },
 				{ "at": [-23, 79], "size": [58, 46] },
-				{ "at": [62, 76], "size": [36, 38] }
+				{ "at": [64, 78], "size": [58, 48] },
+				{ "at": [-76, 80], "size": [22, 30] },
+				{ "at": [-76, 88.6], "size": [42, 42] },
+				{ "at": [95, -7], "size": [46, 46] }
 			],
 			"groups": {
 				"foes": 112,
@@ -5741,7 +5767,731 @@
 				{ "piece": "high", "count": 3, "road": 4 },
 				{ "piece": "stele", "count": 3, "road": 2 },
 				{ "piece": "stray", "count": 6, "road": 5 }
+			],
+			"sterner": 5
+		},
+		"ridge": {
+			"half": [130, 44],
+			"start": [124, 8],
+			"harder": 400,
+			"tier": 2,
+			"sterner": 4,
+			"green": true,
+			"abyss": true,
+			"floors": [
+				{ "at": [121.5, 8], "size": [19, 20], "turn": -180 },
+				{ "at": [98, 11], "size": [28.64, 22], "turn": -167.91 },
+				{ "at": [68, 8], "size": [34.18, 19], "turn": 159.44 },
+				{ "at": [41, -3.5], "size": [24.6, 20], "turn": 153.43 },
+				{ "at": [19.25, -9.5], "size": [21.52, 17], "turn": 177.34 },
+				{ "at": [-15.25, -9.5], "size": [17.53, 17], "turn": -176.73 },
+				{ "at": [-40, -1.5], "size": [35.34, 21], "turn": -154.89 },
+				{ "at": [-73, 9], "size": [34.53, 19], "turn": -169.99 },
+				{ "at": [-103, 7.5], "size": [27.51, 22], "turn": 160.91 },
+				{ "at": [-123.5, 2.5], "size": [15.03, 20], "turn": 176.19 },
+				{ "at": [112, 8], "size": [26, 26], "round": true },
+				{ "at": [84, 14], "size": [25, 25], "round": true },
+				{ "at": [52, 2], "size": [24, 24], "round": true },
+				{ "at": [30, -9], "size": [20, 20], "round": true },
+				{ "at": [-24, -9], "size": [21, 21], "round": true },
+				{ "at": [-56, 6], "size": [26, 26], "round": true },
+				{ "at": [-90, 12], "size": [25, 25], "round": true },
+				{ "at": [-116, 3], "size": [25, 25], "round": true },
+				{ "at": [62, -14], "size": [17, 17], "round": true },
+				{ "at": [70, 30], "size": [15, 15], "round": true },
+				{ "at": [-40, -20], "size": [17, 17], "round": true },
+				{ "at": [-74, 26], "size": [17, 17], "round": true },
+				{ "at": [-100, -14], "size": [15, 15], "round": true },
+				{ "at": [98, -8], "size": [15, 15], "round": true },
+				{ "at": [58, -7], "size": [16.12, 8], "turn": -119.74 },
+				{ "at": [75, 23], "size": [17.2, 8], "turn": 54.46 },
+				{ "at": [-38, -13], "size": [14.56, 9], "turn": -74.05 },
+				{ "at": [-73, 18], "size": [16.12, 8], "turn": 82.87 },
+				{ "at": [-101, -6], "size": [16.12, 7], "turn": -97.13 },
+				{ "at": [98, 0], "size": [16, 7], "turn": -90 }
+			],
+			"water": [],
+			"solids": [
+				{ "kind": "hill", "at": [92, 4.4], "size": [4.6, 4.6], "top": 2.6 },
+				{ "kind": "hill", "at": [44, -7.4], "size": [4.6, 4.6], "top": 2.4 },
+				{ "kind": "hill", "at": [-46, -6], "size": [4.6, 4.6], "top": 2.6 },
+				{ "kind": "hill", "at": [-66, 17], "size": [4.6, 4.6], "top": 2.8 },
+				{ "kind": "hill", "at": [-103, 12.6], "size": [4.6, 4.6], "top": 2.4 },
+				{ "kind": "deck", "at": [7.4, -10], "size": [3.2, 4.6], "top": 0.12, "base": -0.1 },
+				{ "kind": "deck", "at": [-5.4, -10], "size": [3.2, 4.6], "top": 0.12, "base": -0.1 }
+			],
+			"props": [
+				{ "kind": "Post", "at": [9.4, -7.2] },
+				{ "kind": "Post", "at": [-7.4, -7.2] },
+				{ "kind": "Post", "at": [9.4, -12.8] },
+				{ "kind": "Post", "at": [-7.4, -12.8] },
+				{ "kind": "Pine", "at": [104, -1.6], "size": 1.1, "turn": 20 },
+				{ "kind": "Pine", "at": [74, -0.6], "size": 1, "turn": 80 },
+				{ "kind": "Pine", "at": [62, -19], "size": 1.3, "turn": 120 },
+				{ "kind": "Pine", "at": [39, -15], "size": 1, "turn": 10 },
+				{ "kind": "Pine", "at": [-15, -15.4], "size": 1.1, "turn": 40 },
+				{ "kind": "Pine", "at": [-44, -25], "size": 1.4, "turn": 70 },
+				{ "kind": "Pine", "at": [-80, 20.4], "size": 1.2, "turn": 160 },
+				{ "kind": "Pine", "at": [-96, 1.6], "size": 1, "turn": 200 },
+				{ "kind": "Pine", "at": [-120, 10.4], "size": 1.2, "turn": 30 },
+				{ "kind": "Pine", "at": [70, 34], "size": 1.3, "turn": 55 },
+				{ "kind": "Pine", "at": [-76, 31], "size": 1.2, "turn": 95 }
+			],
+			"ridges": [],
+			"roads": [
+				{
+					"points": [[130, 8], [112, 8], [84, 14], [52, 2], [30, -9], [9, -10]],
+					"wide": 3.4
+				},
+				{
+					"points": [[-7, -10], [-24, -9], [-56, 6], [-90, 12], [-116, 3], [-130, 2]],
+					"wide": 3.4
+				}
+			],
+			"paint": [
+				{ "what": "path", "points": [[84, 14], [72, 26]], "wide": 1.6 },
+				{ "what": "path", "points": [[52, 2], [61, -12]], "wide": 1.6 },
+				{ "what": "path", "points": [[-36, -6], [-40, -18]], "wide": 1.6 },
+				{ "what": "path", "points": [[-72, 10], [-74, 24]], "wide": 1.6 }
+			],
+			"fixed": [{ "piece": "ridgecarts", "at": [0, 0] }],
+			"marks": [
+				{ "name": "上山口", "english": "Where the Road Climbs", "at": [119, 11.6] },
+				{ "name": "断桥", "english": "The Broken Bridge", "at": [25, -12] },
+				{ "name": "下山口", "english": "Where the Road Goes Down", "at": [-112, 7] }
+			],
+			"goal": 2,
+			"open": [[70, 30], [62, -14], [-40, -20], [-74, 26]],
+			"filled": 3,
+			"always": [],
+			"pool": ["shrine", "merchant", "wounded"],
+			"quiet": [
+				{ "at": [1, -10], "size": [30, 24] },
+				{ "at": [70, 30], "size": [20, 18] },
+				{ "at": [-40, -20], "size": [20, 18] }
+			],
+			"groups": {
+				"foes": 44,
+				"great": 1,
+				"apart": 14,
+				"calm": 18,
+				"usual": [
+					{ "weight": 3, "foes": { "raider": 4, "archer": 1 }, "roam": 4, "sight": 9 },
+					{
+						"weight": 3,
+						"foes": { "wolf": 4 },
+						"roam": 4,
+						"sight": 10,
+						"gives": ["stuff:hide:2"]
+					},
+					{ "weight": 2, "foes": { "cutter": 3, "archer": 2 }, "roam": 4, "sight": 9 }
+				],
+				"strong": [
+					{ "foes": { "leopard": 1 }, "roam": 4, "sight": 11 },
+					{ "foes": { "hammerer": 1, "raider": 3 }, "roam": 4, "sight": 9 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 26, "size": [1.2, 2.6], "top": [0.7, 1.6] }],
+				"wrecks": 0,
+				"heaps": 3,
+				"ground": [
+					{ "what": "meadow", "count": 40, "size": [10, 22] },
+					{ "what": "mud", "count": 12, "size": [6, 14] }
+				],
+				"plants": [
+					{ "kind": "Pine", "patches": 20, "size": [3, 3], "count": 1, "room": 2.4 },
+					{ "kind": "Grass", "patches": 190, "size": [6, 5], "count": 7, "clump": true },
+					{ "kind": "Rock", "patches": 90, "size": [6, 5], "count": 2 }
+				]
+			},
+			"scatter": [
+				{ "piece": "high", "count": 1, "road": 3 },
+				{ "piece": "stray", "count": 3, "road": 3 }
 			]
+		},
+		"landing": {
+			"half": [130, 82],
+			"start": [-100, -58],
+			"harder": -10,
+			"green": true,
+			"tier": 2,
+			"sterner": 4,
+			"water": [{ "at": [0, 79], "size": [340, 20], "swift": true }],
+			"tides": {
+				"from": 69.5,
+				"to": 3.6,
+				"refuges": [
+					[-74, 20],
+					[-74, 40],
+					[0, 20],
+					[0, 40],
+					[74, 20],
+					[74, 40],
+					[-40, 46],
+					[40, 46],
+					[-20, 46],
+					[20, 46],
+					[-56, 46],
+					[56, 46],
+					[-110, -2],
+					[110, -2],
+					[-92, -1],
+					[94, -1]
+				],
+				"boats": [
+					{ "low": [-60, 12, 20], "high": [-66, 58, 80] },
+					{ "low": [-44, 22, 100], "high": [-52, 30, 10] },
+					{ "low": [-14, 14, 60], "high": [-12, 26, 90] },
+					{ "low": [14, 20, 130], "high": [10, 18, 80] },
+					{ "low": [40, 12, 40], "high": [36, 36, 0] },
+					{ "low": [58, 28, 80], "high": [60, 14, 100] },
+					{ "low": [90, 10, 10], "high": [84, 54, 70] },
+					{ "low": [-90, 16, 70], "high": [-86, 34, 20] },
+					{ "low": [32, 60, 30], "high": [24, 56, 90] }
+				]
+			},
+			"solids": [
+				{ "kind": "deck", "at": [-74, 1], "size": [5, 1.1], "top": 0.4 },
+				{ "kind": "deck", "at": [-74, 2.1], "size": [5, 1.1], "top": 0.8 },
+				{ "kind": "deck", "at": [-74, 3.2], "size": [5, 1.1], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 7.97], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 16.42], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 24.88], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 33.32], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 41.77], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 1], "size": [5, 1.1], "top": 0.4 },
+				{ "kind": "deck", "at": [0, 2.1], "size": [5, 1.1], "top": 0.8 },
+				{ "kind": "deck", "at": [0, 3.2], "size": [5, 1.1], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 7.97], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 16.42], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 24.88], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 33.32], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 41.77], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 1], "size": [5, 1.1], "top": 0.4 },
+				{ "kind": "deck", "at": [74, 2.1], "size": [5, 1.1], "top": 0.8 },
+				{ "kind": "deck", "at": [74, 3.2], "size": [5, 1.1], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 7.97], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 16.42], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 24.88], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 33.32], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 41.77], "size": [5, 8.45], "top": 1.2 },
+				{ "kind": "deck", "at": [-66.57, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-56.71, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-46.86, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-37, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-27.14, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-17.29, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-7.43, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [7.43, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [17.29, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [27.14, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [37, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [46.86, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [56.71, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [66.57, 46], "size": [9.86, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 46], "size": [5, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 46], "size": [5, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 46], "size": [5, 4.6], "top": 1.2 },
+				{ "kind": "deck", "at": [-74, 51.8], "size": [12, 7], "top": 1.2 },
+				{ "kind": "deck", "at": [0, 51.8], "size": [12, 7], "top": 1.2 },
+				{ "kind": "deck", "at": [74, 51.8], "size": [12, 7], "top": 1.2 },
+				{ "kind": "tent", "at": [-77, 52.6], "size": [4.6, 3.6], "top": 2, "lift": 1.2 },
+				{ "kind": "rack", "at": [3.6, 53.6], "size": [3.6, 0.7], "top": 1.7, "lift": 1.2 },
+				{
+					"kind": "rock",
+					"at": [-26, 30],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [26, 30],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [-48, 34],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [48, 20],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [98, 30],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [-102, 26],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [112, 50],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [-116, 52],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [-40, 58],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [38, 60],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{ "kind": "house", "at": [-58, -16], "size": [12, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [-40, -17], "size": [11, 7], "top": 3, "ridge": 4.6 },
+				{ "kind": "house", "at": [-22, -16], "size": [10, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [18, -17], "size": [12, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [36, -16], "size": [10, 7], "top": 3, "ridge": 4.6 },
+				{ "kind": "house", "at": [56, -17], "size": [12, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [-50, -36], "size": [11, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [-30, -38], "size": [12, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [-8, -36], "size": [10, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [14, -38], "size": [11, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [32, -36], "size": [10, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [52, -39], "size": [12, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "rack", "at": [-66, -8], "size": [4.6, 0.8], "top": 1.8 },
+				{ "kind": "rack", "at": [46, -8.6], "size": [4.6, 0.8], "top": 1.8 },
+				{ "kind": "rack", "at": [28, -8.6], "size": [4.6, 0.8], "top": 1.8 },
+				{ "kind": "well", "at": [4, -26], "size": [1.9, 1.9], "top": 0.8, "round": true },
+				{
+					"kind": "table",
+					"at": [-9, -9.6],
+					"size": [2.4, 1.2],
+					"top": 0.8,
+					"laid": "supper"
+				},
+				{ "kind": "stump", "at": [-10.8, -9.4], "size": [0.6, 0.6], "top": 0.45 },
+				{ "kind": "stump", "at": [-7.2, -9.8], "size": [0.6, 0.6], "top": 0.45 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [-52, -10.8], "size": 1.1, "turn": 0 },
+				{ "kind": "Jar", "at": [-51, -11.2], "size": 0.8, "turn": 0 },
+				{ "kind": "Jar", "at": [24.6, -11.8], "size": 1.1, "turn": 0 },
+				{ "kind": "Jar", "at": [60.4, -12.2], "size": 1, "turn": 0 },
+				{ "kind": "Jar", "at": [9.4, -24], "size": 0.9, "turn": 0 },
+				{ "kind": "Crate", "at": [-15, -11.4], "size": 1, "turn": 10 },
+				{ "kind": "Crate", "at": [-14, -10.6], "size": 1, "turn": 40 },
+				{ "kind": "Crate", "at": [40.6, -11], "size": 1, "turn": 5 },
+				{ "kind": "Crate", "at": [10.6, -12.6], "size": 1, "turn": 20 },
+				{ "kind": "Crate", "at": [-70, -9.6], "size": 1, "turn": 30 },
+				{ "kind": "Post", "at": [-76.8, 4] },
+				{ "kind": "Post", "at": [-76.8, 24] },
+				{ "kind": "Post", "at": [-76.8, 44] },
+				{ "kind": "Post", "at": [-71.2, 4] },
+				{ "kind": "Post", "at": [-71.2, 24] },
+				{ "kind": "Post", "at": [-71.2, 44] },
+				{ "kind": "Post", "at": [-2.8, 4] },
+				{ "kind": "Post", "at": [-2.8, 24] },
+				{ "kind": "Post", "at": [-2.8, 44] },
+				{ "kind": "Post", "at": [2.8, 4] },
+				{ "kind": "Post", "at": [2.8, 24] },
+				{ "kind": "Post", "at": [2.8, 44] },
+				{ "kind": "Post", "at": [71.2, 4] },
+				{ "kind": "Post", "at": [71.2, 24] },
+				{ "kind": "Post", "at": [71.2, 44] },
+				{ "kind": "Post", "at": [76.8, 4] },
+				{ "kind": "Post", "at": [76.8, 24] },
+				{ "kind": "Post", "at": [76.8, 44] },
+				{ "kind": "Willow", "at": [-88, -6], "size": 1.2, "turn": 0 },
+				{ "kind": "Willow", "at": [88, -7], "size": 1.1, "turn": 90 },
+				{ "kind": "Willow", "at": [-126, -24], "size": 1.2, "turn": 40 },
+				{ "kind": "Willow", "at": [112, -10], "size": 1.2, "turn": 10 },
+				{ "kind": "Driftwood", "at": [-56, 14], "size": 1, "turn": 20 },
+				{ "kind": "Driftwood", "at": [33, 40], "size": 1, "turn": 80 },
+				{ "kind": "Driftwood", "at": [92, 16], "size": 1, "turn": 50 },
+				{ "kind": "Driftwood", "at": [-92, 42], "size": 1, "turn": 120 },
+				{ "kind": "Driftwood", "at": [16, 62], "size": 1, "turn": 10 },
+				{ "kind": "Driftwood", "at": [-18, 60], "size": 1, "turn": 70 }
+			],
+			"ridges": [],
+			"roads": [
+				{
+					"points": [
+						[-103, -80],
+						[-100, -58],
+						[-92, -40],
+						[-70, -27],
+						[-40, -27],
+						[0, -27],
+						[40, -27],
+						[70, -28],
+						[104, -34]
+					],
+					"wide": 4
+				},
+				{
+					"points": [[-96, -5], [-74, -4], [-40, -5], [0, -5], [40, -5], [74, -4], [100, -6]],
+					"wide": 4.4
+				},
+				{ "points": [[-68, -27], [-68, -5]], "wide": 3 },
+				{ "points": [[0, -27], [-1, -5]], "wide": 3.4 },
+				{ "points": [[66, -27], [66, -5]], "wide": 3 }
+			],
+			"paint": [
+				{ "what": "mud", "at": [0, 37], "size": [330, 66] },
+				{ "what": "mud", "at": [-80, 20], "size": [60, 26] },
+				{ "what": "mud", "at": [-20, 30], "size": [70, 30] },
+				{ "what": "mud", "at": [50, 24], "size": [60, 30] },
+				{ "what": "mud", "at": [20, 56], "size": [80, 20] },
+				{ "what": "mud", "at": [-70, 58], "size": [70, 16] },
+				{ "what": "mud", "at": [100, 40], "size": [50, 40] }
+			],
+			"fixed": [
+				{ "piece": "stuckboat", "at": [-30, 14] },
+				{ "piece": "swimchest", "at": [0, 0] },
+				{ "piece": "mudbell", "at": [37, 52] },
+				{ "piece": "pool", "at": [108, -24] },
+				{ "piece": "grave_tian", "at": [-88, -64] },
+				{ "piece": "netwives", "at": [-112, -15] }
+			],
+			"marks": [
+				{ "name": "渡头", "english": "The Landing", "at": [-70, -22] },
+				{ "name": "长栈桥", "english": "The Long Pier", "at": [0, 48] },
+				{ "name": "船坞", "english": "The Boatyard", "at": [92, -20] }
+			],
+			"goal": 2,
+			"open": [[108, -58], [-20, -66], [56, -66], [-54, -68]],
+			"filled": 3,
+			"always": [],
+			"pool": ["shrine", "merchant", "snakes", "thief"],
+			"quiet": [
+				{ "at": [0, -18], "size": [218, 56] },
+				{ "at": [0, 49], "size": [165, 14] },
+				{ "at": [0, 28], "size": [34, 42] },
+				{ "at": [-94, -62], "size": [62, 54] },
+				{ "at": [-112, -15], "size": [36, 34] }
+			],
+			"groups": {
+				"foes": 96,
+				"great": 3,
+				"apart": 15,
+				"calm": 14,
+				"usual": [
+					{ "weight": 5, "foes": { "raider": 4, "cutter": 1 }, "roam": 4, "sight": 9 },
+					{ "weight": 3, "foes": { "cutter": 3, "spearman": 2 }, "roam": 4, "sight": 9 },
+					{ "weight": 2, "foes": { "raider": 3, "archer": 2 }, "roam": 4, "sight": 10 },
+					{
+						"weight": 2,
+						"foes": { "snake": 4 },
+						"roam": 4,
+						"sight": 7,
+						"gives": ["stuff:leaf:2"]
+					}
+				],
+				"strong": [
+					{ "foes": { "hammerer": 1, "raider": 4 }, "roam": 4, "sight": 9 },
+					{ "foes": { "giant": 1, "cutter": 3 }, "roam": 4, "sight": 9 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 22, "size": [1.2, 2.4], "top": [0.6, 1.3] }],
+				"wrecks": 5,
+				"heaps": 6,
+				"ground": [
+					{ "what": "meadow", "count": 18, "size": [10, 24] },
+					{ "what": "mud", "count": 20, "size": [8, 18] }
+				],
+				"plants": [
+					{ "kind": "Reed", "patches": 70, "size": [6, 3], "count": 7 },
+					{ "kind": "Grass", "patches": 90, "size": [7, 5], "count": 6, "clump": true },
+					{ "kind": "Rock", "patches": 60, "size": [7, 6], "count": 2 }
+				]
+			},
+			"scatter": [
+				{ "piece": "high", "count": 2, "road": 4 },
+				{ "piece": "stray", "count": 4, "road": 4 },
+				{ "piece": "stele", "count": 2, "road": 3 }
+			]
+		},
+		"bluedoor": {
+			"half": [11.4, 8],
+			"start": [8.4, 3.6],
+			"harder": 999,
+			"water": [],
+			"tier": 2,
+			"sterner": 4,
+			"solids": [
+				{ "kind": "deck", "at": [0, 0], "size": [22, 14], "top": 0.1 },
+				{ "kind": "panel", "at": [0, -6.9], "size": [22, 0.3], "top": 2.8 },
+				{ "kind": "panel", "at": [-10.9, 0], "size": [14, 0.3], "top": 2.8, "turn": 90 },
+				{ "kind": "panel", "at": [10.9, -2.2], "size": [9.4, 0.3], "top": 2.8, "turn": 90 },
+				{ "kind": "panel", "at": [0, 6.9], "size": [22, 0.3], "top": 0.7 },
+				{ "kind": "panel", "at": [1.6, -4.6], "size": [4.6, 0.3], "top": 2.6, "turn": 90 },
+				{ "kind": "panel", "at": [1.6, 4.6], "size": [4.4, 0.3], "top": 0.9, "turn": 90 },
+				{ "kind": "terrace", "at": [-6.4, -3.2], "size": [1.8, 3.4], "top": 0.55 },
+				{ "kind": "shelf", "at": [5.4, -6.2], "size": [5.4, 0.8], "top": 2.2 },
+				{
+					"kind": "table",
+					"at": [7.6, -2.8],
+					"size": [2.4, 1.2],
+					"top": 0.85,
+					"laid": "herbs"
+				},
+				{
+					"kind": "table",
+					"at": [-9.6, 3.6],
+					"size": [1.2, 2.2],
+					"top": 0.8,
+					"laid": "cups"
+				}
+			],
+			"props": [
+				{ "kind": "Jar", "at": [9.6, -5.8], "size": 1, "turn": 0 },
+				{ "kind": "Jar", "at": [8.7, -6.1], "size": 0.8, "turn": 0 },
+				{ "kind": "Jar", "at": [-9.8, -6], "size": 1.1, "turn": 0 },
+				{ "kind": "Crate", "at": [9.6, 5.6], "size": 0.9, "turn": 10 }
+			],
+			"plants": [],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [60, 40] }],
+			"ridges": [],
+			"roads": [],
+			"fixed": [
+				{ "piece": "polebed", "at": [-6.4, -3.2] },
+				{ "piece": "threepoints", "at": [6.2, 1.6] },
+				{ "piece": "visit", "at": [-6.4, -3.2] }
+			],
+			"marks": [{ "name": "蓝门", "english": "The Blue Door", "at": [8.4, 3.6] }],
+			"goal": 0,
+			"open": [],
+			"filled": 0,
+			"pool": [],
+			"quiet": [],
+			"groups": { "foes": 0, "great": 0, "apart": 17, "calm": 20, "usual": [], "strong": [] },
+			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] },
+			"scatter": []
+		},
+		"crossing": {
+			"half": [26, 66],
+			"start": [0, -52],
+			"harder": 999,
+			"water": [],
+			"tier": 1,
+			"solids": [
+				{ "kind": "house", "at": [-15, -60], "size": [10, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [13, -60], "size": [11, 7], "top": 3.2, "ridge": 4.8 },
+				{ "kind": "house", "at": [0, -64.5], "size": [9, 3.4], "top": 3, "ridge": 4.6 },
+				{
+					"kind": "rock",
+					"at": [-18, -20],
+					"size": [2.4, 2.4],
+					"top": 0.7,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [19, -4],
+					"size": [2.8, 2.8],
+					"top": 0.7,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [-20, 18],
+					"size": [2.6, 2.6],
+					"top": 0.7,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [17, 30],
+					"size": [2.2, 2.2],
+					"top": 0.7,
+					"round": true,
+					"bank": true
+				}
+			],
+			"props": [
+				{ "kind": "Post", "at": [-12, -46] },
+				{ "kind": "Post", "at": [-4, -46] },
+				{ "kind": "Post", "at": [4, -46] },
+				{ "kind": "Post", "at": [12, -46] },
+				{ "kind": "Willow", "at": [-21, 58], "size": 1.1, "turn": 0 },
+				{ "kind": "Willow", "at": [20, 60], "size": 1.2, "turn": 60 }
+			],
+			"plants": [
+				{ "kind": "Reed", "at": [0, 48], "size": [50, 2.4], "count": 46 },
+				{ "kind": "Reed", "at": [0, -44.6], "size": [50, 1.6], "count": 20 }
+			],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [80, 96] }],
+			"ridges": [],
+			"roads": [],
+			"fixed": [{ "piece": "crossers", "at": [0, 0] }],
+			"marks": [{ "name": "那年夏天", "english": "That Summer", "at": [0, -52] }],
+			"goal": 0,
+			"open": [],
+			"filled": 0,
+			"pool": [],
+			"quiet": [],
+			"groups": { "foes": 0, "great": 0, "apart": 17, "calm": 20, "usual": [], "strong": [] },
+			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] },
+			"scatter": []
+		},
+		"cellar": {
+			"half": [34, 8],
+			"start": [-31, 1.6],
+			"harder": 999,
+			"water": [],
+			"tier": 2,
+			"sterner": 4,
+			"solids": [
+				{ "kind": "terrace", "at": [-1.5, 0], "size": [63, 11.8], "top": 0.1 },
+				{
+					"kind": "panel",
+					"at": [-1.5, -5.9],
+					"size": [63, 0.36],
+					"top": 8,
+					"seen": 2.6,
+					"turn": 0
+				},
+				{
+					"kind": "panel",
+					"at": [-1.5, 5.9],
+					"size": [63, 0.36],
+					"top": 8,
+					"seen": 0.7,
+					"turn": 0
+				},
+				{
+					"kind": "panel",
+					"at": [-33, 0],
+					"size": [11.8, 0.36],
+					"top": 8,
+					"seen": 2.6,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [30, 0],
+					"size": [11.8, 0.36],
+					"top": 8,
+					"seen": 2.6,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-19, -3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 2.5,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-19, 3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 0.9,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-4, -3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 2.5,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [-4, 3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 0.9,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [10, -3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 2.5,
+					"turn": 90
+				},
+				{
+					"kind": "panel",
+					"at": [10, 3.8],
+					"size": [4.2, 0.36],
+					"top": 8,
+					"seen": 0.9,
+					"turn": 90
+				},
+				{ "kind": "sacks", "at": [-29.6, -5.1], "size": [5.4, 1.2], "top": 2.2 },
+				{ "kind": "sacks", "at": [-22.2, -5.1], "size": [3.6, 1.2], "top": 1.76 },
+				{ "kind": "sacks", "at": [-16.2, -5.1], "size": [3.6, 1.2], "top": 2.2 },
+				{ "kind": "sacks", "at": [-6.6, -5.1], "size": [3.2, 1.2], "top": 1.32 },
+				{ "kind": "sacks", "at": [8, -5.2], "size": [2.4, 1], "top": 1.76 },
+				{ "kind": "sacks", "at": [27.6, -5.1], "size": [3.4, 1.2], "top": 2.2 },
+				{ "kind": "sacks", "at": [12.4, -5.1], "size": [3.2, 1.2], "top": 1.76 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [-32, 5], "size": 1, "turn": 0 },
+				{ "kind": "Jar", "at": [-31, 5.2], "size": 0.8, "turn": 0 },
+				{ "kind": "Crate", "at": [28.6, 4.7], "size": 1, "turn": 12 },
+				{ "kind": "Crate", "at": [11.6, 4.9], "size": 0.9, "turn": -8 }
+			],
+			"plants": [],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [90, 40] }],
+			"ridges": [],
+			"roads": [],
+			"fixed": [
+				{ "piece": "cellar_scale", "at": [-26, 0] },
+				{ "piece": "cellar_heaps", "at": [-11.5, 0] },
+				{ "piece": "cellar_mill", "at": [3, 0] },
+				{ "piece": "cellar_chutes", "at": [20, 0] }
+			],
+			"marks": [{ "name": "军粮洞", "english": "The Army's Cellar", "at": [-31, 1.6] }],
+			"goal": 0,
+			"open": [],
+			"filled": 0,
+			"pool": [],
+			"quiet": [],
+			"groups": { "foes": 0, "great": 0, "apart": 17, "calm": 20, "usual": [], "strong": [] },
+			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] },
+			"scatter": []
 		}
 	},
 	"traits": {
@@ -7819,7 +8569,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 16,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 4 },
@@ -7831,7 +8582,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 62,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 3 },
@@ -7843,7 +8595,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 104,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 3, "archer": 1 },
@@ -7855,7 +8608,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 146,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 4 },
@@ -7867,7 +8621,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 186,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 3 },
@@ -7879,7 +8634,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 226,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 4 },
@@ -7891,7 +8647,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 262,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				}
 			],
 			"play": {
@@ -8309,7 +9066,8 @@
 					"if": ["!flag:luo_down"],
 					"waits": ["!flag:luo_met"],
 					"gives": ["flag:luo_down", "xp:160", "silver:80"],
-					"gear": 1
+					"gear": 1,
+					"sterner": 3
 				}
 			],
 			"play": {
@@ -8509,6 +9267,1041 @@
 				{ "kind": "Grass", "at": [1.4, 1.8] },
 				{ "kind": "Jar", "at": [-7.6, 2.6], "size": 0.7 }
 			]
+		},
+		"takers": {
+			"name": "水寇窝子",
+			"english": "The Hideout",
+			"reach": 10,
+			"solids": [
+				{ "kind": "tent", "at": [-5.4, -6.4], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [4.8, -7], "size": [4.2, 3.8], "top": 2.5 }
+			],
+			"props": [
+				{ "kind": "Crate", "at": [-1.6, -7.4], "turn": 15 },
+				{ "kind": "Crate", "at": [-0.4, -7.8] },
+				{ "kind": "Jar", "at": [1.2, -7.2] },
+				{ "kind": "Banner", "at": [8, -3.6], "size": 1.2 }
+			],
+			"paint": [{ "what": "path", "at": [0, -1], "size": [17, 15] }],
+			"bands": [
+				{
+					"foes": { "hammerer": 1, "raider": 6, "cutter": 2 },
+					"at": [0, -3.4],
+					"roam": 2.4,
+					"sight": 6.5,
+					"tier": 2,
+					"if": ["task:taken"],
+					"gives": ["silver:40", "xp:30"],
+					"gear": 1,
+					"called": true
+				}
+			],
+			"play": {
+				"kind": "captives",
+				"if": ["task:taken"],
+				"post": [0, 5.2],
+				"home": [-30, -16],
+				"gives": ["flag:column_brought"]
+			}
+		},
+		"ridgecarts": {
+			"name": "三车米",
+			"english": "Three Carts",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "archer": 2 },
+					"at": [92, 4.4],
+					"roam": 1,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 28,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_long", "!flag:carts_home"],
+					"high": true,
+					"places": [[-0.8, 0], [0.9, 0.3]]
+				},
+				{
+					"foes": { "raider": 4 },
+					"at": [70, 24],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 44,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_long", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 3, "cutter": 1 },
+					"at": [60, -12],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 62,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"told": true,
+					"if": ["flag:road_long", "!flag:carts_home"]
+				},
+				{
+					"foes": { "archer": 3 },
+					"at": [44, -7.4],
+					"roam": 1,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 72,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_long", "!flag:carts_home"],
+					"high": true,
+					"places": [[-0.9, 0], [0.9, 0.3], [0, -1]]
+				},
+				{
+					"foes": { "raider": 4 },
+					"at": [28, 2],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 100,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_long", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 4, "archer": 1 },
+					"at": [-38, -16],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 138,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"told": true,
+					"if": ["flag:road_long", "!flag:carts_home"]
+				},
+				{
+					"foes": { "archer": 2 },
+					"at": [-46, -6],
+					"roam": 1,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 150,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_long", "!flag:carts_home"],
+					"high": true,
+					"places": [[-0.8, 0], [0.9, 0.3]]
+				},
+				{
+					"foes": { "hammerer": 1, "raider": 3 },
+					"at": [-73, 22],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 176,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_long", "!flag:carts_home"]
+				},
+				{
+					"foes": { "cutter": 4 },
+					"at": [-100, -10],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 206,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"told": true,
+					"if": ["flag:road_long", "!flag:carts_home"]
+				}
+			],
+			"play": {
+				"kind": "carts",
+				"if": ["flag:road_long"],
+				"path": [
+					[112, 8],
+					[84, 14],
+					[52, 2],
+					[30, -9],
+					[1, -10],
+					[-24, -9],
+					[-56, 6],
+					[-90, 12],
+					[-116, 3],
+					[-126, 2]
+				],
+				"stuck": [56, 190],
+				"gates": [
+					{ "at": [104, 1.4], "turn": 10 },
+					{ "at": [36, -2.6], "turn": 0 },
+					{ "at": [-28, -15.4], "turn": 10 }
+				],
+				"gap": {
+					"after": 97,
+					"edge": [10.5, -10],
+					"planks": [[66, -17], [68, 31]],
+					"solid": { "kind": "bridge", "at": [1, -10], "size": [12, 4], "top": 0.12, "base": -0.2 }
+				},
+				"ends": ["flag:carts_home", "xp:200"]
+			}
+		},
+		"reedcarts": {
+			"name": "三车米",
+			"english": "Three Carts",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "raider": 4 },
+					"at": [112, 24],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 24,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 3 },
+					"at": [98, 2],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 42,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"told": true,
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 4, "cutter": 1 },
+					"at": [60, 18],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 72,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 3, "cutter": 2 },
+					"at": [40, 0],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 96,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "cutter": 4 },
+					"at": [-30, 14],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 168,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"told": true,
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 5 },
+					"at": [-52, 2],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 188,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "raider": 2, "archer": 2 },
+					"at": [-62, 28],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 206,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"told": true,
+					"if": ["flag:road_short", "!flag:carts_home"]
+				},
+				{
+					"foes": { "hammerer": 1, "raider": 4 },
+					"at": [-92, 20],
+					"roam": 2,
+					"ring": 1.8,
+					"sight": 70,
+					"tier": 2,
+					"called": true,
+					"wave": 1,
+					"after": 232,
+					"sterner": 2,
+					"gives": ["silver:14"],
+					"if": ["flag:road_short", "!flag:carts_home"]
+				}
+			],
+			"play": {
+				"kind": "carts",
+				"if": ["flag:road_short"],
+				"path": [
+					[140, 12.4],
+					[120, 13],
+					[92, 12],
+					[70, 8],
+					[48, 10],
+					[30, 14],
+					[22, 14.4],
+					[14, 8],
+					[2, 2],
+					[-10, -1],
+					[-22, 2],
+					[-44, 10],
+					[-66, 17],
+					[-88, 10],
+					[-106, 4],
+					[-120, 1],
+					[-136, 4],
+					[-145, 4]
+				],
+				"stuck": [60, 200],
+				"gates": [
+					{ "at": [106, 8.6], "turn": 0 },
+					{ "at": [-28, -2.4], "turn": 0 },
+					{ "at": [-58, 8.4], "turn": 10 }
+				],
+				"ends": ["flag:carts_home", "xp:200"]
+			}
+		},
+		"lib_table": {
+			"name": "罗管事的桌子",
+			"english": "The Steward's Table",
+			"reach": 0,
+			"opens": {
+				"kind": "table",
+				"at": [0, 0],
+				"size": [2.4, 1.2],
+				"top": 0.9,
+				"laid": "paper",
+				"if": ["flag:carts_home"],
+				"text": ""
+			}
+		},
+		"polebed": {
+			"name": "老篙",
+			"english": "Old Pole",
+			"reach": 0,
+			"play": {
+				"kind": "breath",
+				"if": ["task:lowwater=3"],
+				"seat": [2.3, 0.4],
+				"to": "crossing",
+				"lines": [
+					[
+						"",
+						"You breathed in when she came up, and out when she went down, and after a while you heard the old man come in behind you, ragged at first, like somebody getting into step."
+					],
+					[
+						"pole",
+						"It was the summer that they talk about. The flood summer. I'll tell you about the flood summer."
+					],
+					[
+						"pole",
+						"I didn't take one single fare. My boat was sitting on the mud, the way she's sitting now. You could walk across. You wouldn't have got your knees wet."
+					],
+					[
+						"pole",
+						"And they did walk. That's what I'm telling you. I was sitting up on deck, on account of the heat, and I saw them come down to the water. It was the middle of the night."
+					],
+					[
+						"pole",
+						"They were men, mostly. Some of them weren't any older than you. They had their boots tied around their necks, so as not to spoil them."
+					],
+					[
+						"pole",
+						"I never saw so many people, and I never heard so many people be so quiet. I asked one boy where they were all going, and he said they'd been told not to say."
+					]
+				],
+				"after": [
+					[
+						"pole",
+						"So I got the boat ready. I scraped her, and I tarred her, and I put a new rope on. Because the rains were coming, see, and there'd be water, and all those boys would be wanting to get home. And I can take forty at a time. So I waited for them."
+					],
+					["", "In. Out. The river turned over in the dark."],
+					["pole", "I waited till the snow."]
+				],
+				"ends": ["scene:pole_morning"]
+			}
+		},
+		"crossers": {
+			"name": "过河的人",
+			"english": "The Crossing",
+			"reach": 0,
+			"play": {
+				"kind": "crossing",
+				"near": -44,
+				"far": 46,
+				"lines": [
+					[
+						-46,
+						"They went by on the left, and they went by on the right. Nobody splashed. You could hear the boots knocking against each other, very softly, all the way back to the shore."
+					],
+					[
+						-22,
+						"There was a boy beside you who was singing something under his breath, just the shape of it, without any sound. When he saw you looking he went red."
+					],
+					[
+						20,
+						"You noticed it only when you were nearly across. They were nodding to you. As each of them went past, he nodded, not very much, the way you'd nod to somebody you knew."
+					],
+					[
+						40,
+						"On the far bank they sat down in rows, and dried their feet, and put their boots on. Then they went up over the edge. There wasn't one who looked back."
+					]
+				],
+				"asked": [
+					"“Sh,” said the boy.",
+					"And then, because he was a nice kid, “We're not supposed to say.”"
+				],
+				"ends": ["flag:crossed", "go:bluedoor"]
+			}
+		},
+		"stuckboat": {
+			"name": "陷船",
+			"english": "Stuck",
+			"reach": 0,
+			"play": {
+				"kind": "stuckboat",
+				"ropes": [[-4.4, -2.2], [-4.4, 2.4]],
+				"ballast": [1.2, -3.2],
+				"push": [-4.8, 0],
+				"people": [31, 44, 72],
+				"who": "boatwife",
+				"gives": ["silver:60", "xp:120", "stuff:jade:1"],
+				"gear": 2
+			}
+		},
+		"swimchest": {
+			"name": "漂箱",
+			"english": "The Chest That Swims",
+			"reach": 0,
+			"play": {
+				"kind": "swimchest",
+				"path": [
+					[-98, 40],
+					[-76.5, 49.6],
+					[-50, 49.8],
+					[-20, 42.4],
+					[4, 42.6],
+					[34, 49.8],
+					[60, 42.4],
+					[80, 44],
+					[112, 62]
+				],
+				"gives": ["silver:70", "xp:90", "stone:frost"],
+				"gear": 2
+			}
+		},
+		"mudbell": {
+			"name": "沉钟",
+			"english": "The Bell in the Mud",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "raider": 6 },
+					"at": [-14, -6],
+					"roam": 3,
+					"ring": 2.2,
+					"sight": 70,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"wave": 1,
+					"gives": ["silver:24", "xp:40"]
+				},
+				{
+					"foes": { "cutter": 4, "archer": 2 },
+					"at": [15, -7],
+					"roam": 3,
+					"ring": 2.2,
+					"sight": 70,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"wave": 1,
+					"gives": ["silver:24", "xp:40"]
+				},
+				{
+					"foes": { "hammerer": 1, "giant": 1, "raider": 4 },
+					"at": [-15, 2],
+					"roam": 3,
+					"ring": 2.2,
+					"sight": 70,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"wave": 1,
+					"gives": ["silver:24", "xp:40"],
+					"gear": 1
+				}
+			],
+			"solids": [
+				{
+					"kind": "rock",
+					"at": [7.4, 1.6],
+					"size": [3.6, 3.6],
+					"top": 1.1,
+					"round": true,
+					"bank": true
+				},
+				{
+					"kind": "rock",
+					"at": [-6.8, 3.4],
+					"size": [3.2, 3.2],
+					"top": 1,
+					"round": true,
+					"bank": true
+				}
+			],
+			"play": {
+				"kind": "mudbell",
+				"size": 3.2,
+				"gives": ["silver:160", "xp:220", "stuff:jade:2", "page:own:1"],
+				"gear": 4
+			}
+		},
+		"pool": {
+			"name": "水里的人",
+			"english": "The One in the Water",
+			"reach": 7,
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [16, 14] }],
+			"play": {
+				"kind": "echoes",
+				"count": 4,
+				"wide": 15,
+				"again": 2.3,
+				"needs": [],
+				"hand": "Look into the water",
+				"mark": "影",
+				"sign": "There isn't a breath of wind on it",
+				"title": "The one in the water",
+				"rule": "They strike where you were. Keep moving, and they'll hit each other.",
+				"lines": {
+					"near": "There wasn't a breath of wind on it. You looked down, and there you were, upside down, with your feet against your feet. You lifted your hand. It took a moment before the other one did.",
+					"hint": "Your blows went through them like a stick through a puddle. But where one of them had struck another, there was only water left.",
+					"first": "One of them had hit another. It looked just as surprised as you were.",
+					"end": "The water lay still. You lifted your hand, and the other one lifted it at the same time, and you stood there and tried it again a few times, to be sure."
+				},
+				"gives": ["silver:80", "xp:160", "stuff:clear:2"],
+				"gear": 2
+			}
+		},
+		"threepoints": {
+			"name": "三点",
+			"english": "Three Points",
+			"reach": 0,
+			"play": {
+				"kind": "points",
+				"if": ["flag:points_shown", "!flag:points_closed"],
+				"points": [
+					"Close the point under the collarbone",
+					"Close the point inside the elbow",
+					"Close the point below the ribs"
+				],
+				"ends": ["scene:points_wedding"]
+			},
+			"bands": [
+				{
+					"foes": { "raider": 6 },
+					"at": [1.6, 2],
+					"roam": 1,
+					"ring": 2.2,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"gives": ["silver:40", "xp:80"],
+					"if": ["flag:points_closed", "!flag:points_done"]
+				}
+			]
+		},
+		"visit": {
+			"name": "客人",
+			"english": "Visitors",
+			"reach": 0,
+			"play": {
+				"kind": "visitors",
+				"if": ["task:visit=1", "flag:told_mender"],
+				"bed": [0, 0],
+				"seats": [[2.1, -1.4], [2.5, 1.2], [0.4, 3.1]],
+				"says": [
+					"“You're tired. You've been carrying that around for so long.”",
+					"“There weren't any boys. There was only the water.”",
+					"“Say it with us. It's much lighter. It was a…”"
+				],
+				"lines": ["Boots around their necks.", "A new rope.", "I waited till the snow."],
+				"short": ["The boots", "The rope", "The snow"],
+				"flags": ["saved_boots", "saved_rope", "saved_snow"],
+				"ends": ["scene:visit_after"]
+			}
+		},
+		"girloar": {
+			"name": "客人",
+			"english": "Visitors",
+			"reach": 0,
+			"play": {
+				"kind": "girlguard",
+				"if": ["task:visit=2", "!flag:told_mender"],
+				"girl": [0, 0],
+				"before": [
+					[
+						"",
+						"You heard it from the hall, a scraping noise, coming closer. The girl from the pier was walking down the hill in the last of the light, and she was dragging something behind her that was twice as long as she was."
+					],
+					[
+						"",
+						"“We've offered,” the first of them said to you, over her head. “It's much too heavy for her.”"
+					],
+					[
+						"",
+						"“We could take it off her,” said the other one, “and she'd never have to think about it again.”"
+					],
+					["piergirl", "They've been saying that since the mill!"]
+				],
+				"says": [
+					["", "“It's only a piece of wood.”"],
+					["", "“Then why is she holding on to it?”"],
+					["piergirl", "I'm right behind you!"],
+					["", "She was. You could feel the oar in your back."]
+				],
+				"ends": ["scene:oar_after"]
+			}
+		},
+		"drywell": {
+			"name": "枯井",
+			"english": "The Dry Well",
+			"reach": 7,
+			"solids": [{ "kind": "well", "at": [0, -2.4], "size": [1.9, 1.9], "top": 0.8, "round": true }],
+			"play": {
+				"kind": "echoes",
+				"count": 3,
+				"wide": 14,
+				"again": 2.4,
+				"needs": ["flag:well_told"],
+				"hand": "Bend down over the well",
+				"mark": "井",
+				"sign": "It's been talking since last week",
+				"title": "The dry well",
+				"rule": "Nobody's in it. What comes out does what you did. Cross your own path.",
+				"lines": {
+					"near": "It was black in there, and it smelled of stones. It was a flood, said the well. There was nobody in it. That was the worst of it. All those other places, there'd been somebody that you could wake up.",
+					"hint": "You hit it, and it was like hitting your own voice. It came right back. But they never looked where they were going, and there were three of them.",
+					"first": "One of them had hit another. There was a sound like a pebble going down, and then no sound at all.",
+					"end": "You said something down into it, to see. You said your name. It took its time. Then it gave you back your name, and nothing else, and you and the farmer both let out your breath."
+				},
+				"gives": ["silver:60", "xp:160", "stone:echo", "flag:well_quiet"],
+				"gear": 1
+			}
+		},
+		"cellar_scale": {
+			"name": "大秤",
+			"english": "The Great Scale",
+			"reach": 0,
+			"play": {
+				"kind": "rations",
+				"half": 6.8,
+				"door": [7, 0],
+				"scale": [1.6, -1.9],
+				"wanted": 19,
+				"days": [
+					[-3.6, 2.6, 3],
+					[-1.4, 3.6, 5],
+					[0.8, 2.6, 6],
+					[3, 3.6, 8],
+					[5, 2.2, 9],
+					[-4.6, -0.6, 12]
+				],
+				"once": "cellar_weighed",
+				"gives": ["flag:cellar_weighed", "xp:60", "silver:40"],
+				"again": ["xp:30", "silver:15"]
+			}
+		},
+		"cellar_heaps": {
+			"name": "米堆",
+			"english": "Knee-Deep",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "ricethief": 5 },
+					"at": [1.4, 0],
+					"roam": 2,
+					"ring": 2.4,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"gives": ["silver:20", "xp:40"]
+				}
+			],
+			"play": {
+				"kind": "heaps",
+				"half": 7.3,
+				"door": [7.5, 0],
+				"once": "cellar_heaps",
+				"gives": ["flag:cellar_heaps", "xp:60"],
+				"gear": 1,
+				"again": ["silver:20"]
+			}
+		},
+		"cellar_mill": {
+			"name": "磨房",
+			"english": "The Mill",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "shieldman": 4, "ricethief": 3 },
+					"tough": 1.8,
+					"at": [4.6, 1.5],
+					"roam": 1,
+					"ring": 1.4,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"gives": ["silver:30", "xp:60"]
+				}
+			],
+			"play": {
+				"kind": "mill",
+				"half": 6.8,
+				"door": [7, 0],
+				"once": "cellar_mill",
+				"gives": ["flag:cellar_mill", "xp:60"],
+				"gear": 1,
+				"again": ["silver:20"]
+			}
+		},
+		"cellar_chutes": {
+			"name": "守仓人",
+			"english": "Who Guards the Rice",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "storekeeper": 1 },
+					"at": [5, 0.6],
+					"roam": 1,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 4,
+					"called": true,
+					"if": ["!flag:cellar_kept"],
+					"gives": ["xp:120"]
+				},
+				{
+					"foes": { "hammerer": 1, "ricethief": 2 },
+					"at": [5, 0.6],
+					"roam": 1,
+					"ring": 1.8,
+					"sight": 40,
+					"tier": 2,
+					"sterner": 6,
+					"called": true,
+					"tough": 1.6,
+					"if": ["flag:keeper_relieved"],
+					"gives": ["xp:90", "silver:60"]
+				}
+			],
+			"play": {
+				"kind": "chutes",
+				"half": 9.8,
+				"ropes": [-5, 0.6, 6],
+				"rope_z": -4.2,
+				"pours_z": -0.8,
+				"once": "cellar_kept",
+				"gives": ["flag:cellar_kept", "xp:160", "silver:120", "page:own:2"],
+				"gear": 2,
+				"again": ["silver:60", "stuff:jade:1"],
+				"more": 2
+			}
+		},
+		"cellarhatch": {
+			"name": "石板",
+			"english": "The Flat Stone",
+			"reach": 3,
+			"solids": [{ "kind": "terrace", "at": [0, 1.6], "size": [2.6, 2], "top": 0.24 }],
+			"props": [
+				{ "kind": "Rock", "at": [2.4, 2.2], "size": 0.8 },
+				{ "kind": "Rock", "at": [-2.3, 2.6], "size": 0.9 }
+			],
+			"paint": [{ "what": "path", "at": [0, -0.6], "size": [2.6, 4.6] }]
+		},
+		"grave_he": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"who": "he",
+				"thing": "shoes",
+				"flag": "named_he",
+				"looks": "Somebody had put a pair of shoes on the grave. They'd been polished, not lately. They were both for the left foot.",
+				"right": "“He Shun,” you said. It was very still behind the pine. You told him that you'd met four friends of his, and that they'd laughed about the shoes until one of them had to go outside. Then you wrote it on the board.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_bai": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"who": "bai",
+				"thing": "flute",
+				"flag": "named_bai",
+				"looks": "There was a flute on this one, cut from a bamboo cane. It had been there for so long that it had started to split. If the wind stood right, it still made a sound.",
+				"right": "“Bai Henian,” you said, and the wind came up over the hill, and the flute gave you one note. It was a little flat. You thought: he'd have hated that. You wrote it on the board.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_shao": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"who": "shao",
+				"thing": "ladle",
+				"flag": "named_shao",
+				"looks": "There was a ladle stuck in the earth, handle up. It was a big one, the kind you'd cook with for thirty. The rim was dented all the way around.",
+				"right": "“Shao Mancang,” you said. You felt that you ought to be holding out a bowl. You told him that somebody still had the bump. Then you wrote it on the board.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_tian": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"who": "tian",
+				"thing": "dice",
+				"flag": "named_tian",
+				"looks": "Three dice lay on the grave, side by side. Somebody must have come by to turn them over, after every storm. They showed three sixes.",
+				"right": "“Tian Youcai,” you said. “Gao says you still owe him.” You turned one of the dice over with your finger, and it came up six. You tried it again. They were all loaded. You wrote his name on the board, and you laughed, and it wasn't disrespectful.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_lu": {
+			"name": "一座坟",
+			"english": "A Grave",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [2.6, 3] }],
+			"play": {
+				"kind": "grave",
+				"who": "lu",
+				"thing": "float",
+				"flag": "named_lu",
+				"looks": "It was a small grave. There was a fishing float on it, whittled out of cork and painted red, and somebody had tied a new string to it not long ago.",
+				"right": "“Lu Ping'an,” you said. He'd been fourteen. You sat with him for a bit. You told him that the river was very low this year, and that anybody could have walked across. You wrote it on the board, as well as you could.",
+				"gives": ["xp:40"]
+			}
+		},
+		"grave_seven": {
+			"name": "七座坟",
+			"english": "Seven Graves",
+			"reach": 2,
+			"paint": [{ "what": "path", "at": [0, 0.8], "size": [12.8, 3] }],
+			"play": {
+				"kind": "grave",
+				"who": "seven",
+				"thing": "",
+				"flag": "seven_named",
+				"looks": "Seven boards in a row, behind the last tent, all cut from the same plank. There was nothing written on any of them. Somebody had meant to come back and do it.",
+				"right": "You stood at the end of the row, and you read them out of the storekeeper's book, loud, the way you'd call a roll. Sun Fu. Sun Lu. Sun Shou. Ding Yi. Ma Ben. Guo Shouxin. Han Dong. You waited a little after each one. It's a stupid thing to do, to wait. And then you noticed that your back was straight, and your heels were together, and that you were breathing very slowly, from a long way down.",
+				"gives": ["xp:80"],
+				"row": 7,
+				"known": "seven_known"
+			}
+		},
+		"buffalo": {
+			"name": "惊牛",
+			"english": "The Herd",
+			"reach": 24,
+			"solids": [
+				{ "kind": "tent", "at": [22.4, -6], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [22.4, 5.4], "size": [4.2, 3.8], "top": 2.5 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [15.6, -5], "size": 0.9 },
+				{ "kind": "Crate", "at": [19, -4.6], "size": 1, "turn": 20 }
+			],
+			"paint": [{ "what": "path", "at": [14, -1], "size": [11, 9] }],
+			"bands": [
+				{
+					"foes": { "raider": 7, "spearman": 3 },
+					"places": [
+						[0, 0],
+						[-2, 2.6],
+						[2.4, -1.4],
+						[-1.6, -3],
+						[3.4, 2.4],
+						[0.6, -8.4],
+						[1.4, 9],
+						[-3.6, 0.4],
+						[4, -9.6],
+						[5.4, 10]
+					],
+					"at": [14, -1],
+					"roam": 2,
+					"sight": 8,
+					"tier": 2,
+					"tough": 1.5,
+					"gives": ["silver:40", "xp:60"]
+				}
+			],
+			"play": {
+				"kind": "herd",
+				"home": [-10, 1],
+				"camp": [14, -1],
+				"count": 7,
+				"boy": 19,
+				"enough": 5,
+				"gives": ["xp:120", "silver:60", "stuff:hide:3"],
+				"gear": 2,
+				"less": ["xp:50"]
+			}
+		},
+		"kennel": {
+			"name": "獒栏",
+			"english": "The Kennel",
+			"reach": 7,
+			"solids": [{ "kind": "cage", "at": [0, -5], "size": [4.9, 3.1], "top": 2 }],
+			"props": [
+				{ "kind": "Jar", "at": [3.6, -4.4], "size": 0.8 },
+				{ "kind": "Jar", "at": [4.3, -3.8], "size": 0.6 }
+			],
+			"paint": [
+				{ "what": "mud", "at": [0, -3], "size": [9, 7] },
+				{ "what": "path", "at": [1, 7], "size": [3, 17] }
+			],
+			"bands": [
+				{
+					"foes": { "kennelman": 1, "vet_spear": 2 },
+					"at": [1, 1],
+					"roam": 2,
+					"ring": 1.6,
+					"sight": 9,
+					"tier": 2,
+					"round": [[1, 1], [2, 16]],
+					"eyes": { "far": 9, "wide": 60 },
+					"gives": ["silver:30", "xp:50"]
+				},
+				{
+					"foes": { "mastiff": 3 },
+					"at": [0, -1],
+					"roam": 1,
+					"ring": 1.2,
+					"sight": 40,
+					"tier": 2,
+					"called": true,
+					"gives": ["xp:40"]
+				}
+			],
+			"play": {
+				"kind": "kennel",
+				"cage": [0, -5],
+				"gate": [0, -3],
+				"whistle": 8.5,
+				"for": 90,
+				"gives": ["xp:90", "silver:40", "stuff:hide:2"],
+				"gear": 1
+			}
+		},
+		"netwives": {
+			"name": "渔网婆",
+			"english": "The Net Wives",
+			"reach": 9,
+			"props": [
+				{ "kind": "Jar", "at": [-7.6, 3.4], "size": 0.9 },
+				{ "kind": "Crate", "at": [7.8, -1], "size": 0.9, "turn": 14 }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [13, 12] }],
+			"bands": [
+				{
+					"foes": { "netwife": 2 },
+					"at": [0, 0],
+					"roam": 5,
+					"ring": 1.6,
+					"sight": 8,
+					"tier": 2,
+					"if": ["!flag:nets_done"],
+					"gives": ["xp:60", "silver:40"]
+				}
+			],
+			"play": {
+				"kind": "nets",
+				"racks": [[-6.4, -4.2], [0, -6.4], [6.4, -4.2]],
+				"gives": ["flag:nets_done", "xp:150", "silver:50", "stuff:cloth:3"],
+				"gear": 2
+			}
 		}
 	},
 	"blessings": {

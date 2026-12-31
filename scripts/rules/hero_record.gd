@@ -183,6 +183,10 @@ func build(place: int = 0) -> Build:
 	var more: Dictionary[String, float] = _from_worn(place)
 	for key: String in more:
 		made.extra[key] = made.extra.get(key, 0.0) + more[key]
+	for id: String in StyleData.world()["gifts"]:
+		if story.flags.has(Story.GIFT + id):
+			for key: String in StyleData.world()["gifts"][id]:
+				made.extra[key] = made.extra.get(key, 0.0) + float(StyleData.world()["gifts"][id][key])
 	return made
 
 

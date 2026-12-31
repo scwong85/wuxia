@@ -60,7 +60,7 @@ func tick(delta: float) -> void:
 		_game.scenery.add_child(_gray)
 		var look: Dictionary = Appearance.stranger(23)
 		look["outfit"] = 0
-		look["dye"] = 6
+		look["dye"] = -1
 		_gray.dress(look, {}, Color("#77787c"))
 		_gray.carry("book")
 		_gray.position = _spot(0)

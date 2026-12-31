@@ -856,6 +856,45 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The herd, the kennel and the net wives** (version 0.44.0, asked for by the user; the last events of `docs/arc-1-chapter2-play.md`):
+
+- **New bodies:** Mastiff and Buffalo, built by `art/blender/build_beasts.py` like the other animals.
+- **`Herd`** (White Reeds): seven buffalo that nobody can hurt. Noise makes them run in one of 32 directions, away from the hero; the direction is part of the tide code, so every game of a party sees the same run. Ordinary raiders fall at once, somebody big loses half.
+- **`Kennel`** (Old Camp Valley): opened by a hero, the dogs are friends for 90 seconds and hold enemies (`be_held` with a thread); opened by their master's whistle, they are his second band.
+- **`NetWives`** (The Landing): a net falls where it was thrown and catches whoever is there, thrower's sister included; three racks can be cut. Two sisters feel 45% of a blow while free, 220% in a net, and a net takes 40% of their posture.
+- **Held heroes** (net, dog, web, chain) tear free: every press takes 230 ms from what holds them.
+- `_keep_here()` of a set piece keeps a band on its ground, so that knockback never carries a fight away from what belongs to it.
+- **Bean** cooks something else at every visit: `Story.visits` counts visits to the library, and the condition `guest:2/7` asks for the remainder.
+- **Measured** with a bot of middling skill, at the level of each land: herd 13 s with the shout, 18 to over 60 s without; nets 12 to 24 s with them, 46 to over 60 s without; kennel about as long either way, but no health lost with the dogs, and 0.5 to 1.5 times all health without.
+
+**The Army's Cellar, That Summer and Thirty-One Names** (version 0.43.0, asked for by the user; S7, S1 and S6 of `docs/arc-1-chapter2-play.md`):
+
+- **The cellar** (`cellar`, an inside zone) has four rooms in a row. `CellarRoom` is what they share: a door that is a solid until the room is over, a tide code per room, rewards of the first time (`gives`) and of every later one (`again`). `RationScale` (sacks that must add up to nineteen), `RiceHeaps` (foes under the rice; a blow brings one out broken), `Millstone` (a roller that goes over heroes and foes alike), `GrainChutes` (a guard who feels 40% of a blow until a chute buries him). Rooms are set up again when the game is started again, like bands.
+- **That Summer** counts flags that begin with `summer_`. The Lowest Water counts `low_asked_` now: its old prefix `asked_` also matched a flag of chapter 1, so its first step could pass by itself, and choosing chapter 2 again forgot that flag.
+- **Thirty-One Names** is a riddle without a fight: `NamelessGrave` offers only the names that somebody has told the hero (`remembers_`).
+- **Gifts:** the effect `gift:x` gives what `gifts` in `data/world.json` says, for good and once. The first is 10 真气.
+- **The Shoes** make Ah Shu hit harder whenever he comes along as a companion. No quest of chapter 2 takes him along, so it is first felt in chapter 3.
+- **Not built then:** the net wives, the kennel and the buffalo.
+
+**The second half of chapter 2** (version 0.42.0, asked for by the user; steps 4 to 6 of `docs/arc-1-chapter2-play.md`):
+
+- **Three Carts** (`Carts`): an escort on either of two roads, the reeds or the new land `ridge`, whose sides fall away (`abyss`). Who helps depends on earlier choices: Luo's wall of shields, his men at their gates, the people with the shovels. The whole state is one tide code, so it can be shared. Only enemies within 24 m of the carts stop them.
+- **The Landing** (`landing`) has a river that comes and goes: `Tides`, switched on by `tides` in a zone (edges, refuges, boats with a low and a high place). A growing shape in `Terrain` has `within`, the cells that it may ever touch. At high water the bed is swift water, boats are floors, heroes are carried to a refuge for 6% of their health, and foes who fight there are swept away and count as beaten.
+- **Events:** `StuckBoat`, `SwimChest`, `MudBell`, and `Echoes` for both the pool and the dry well: copies that do what the hero did some breaths ago and can only be hit by each other.
+- **Quiet scenes that are played:** `RiverBreath` (hold and let go of attack with the river), `Crossing` (thirty-four men walk past, nothing can be fought), `ThreePoints` (close three points on a man who must not be hurt; teaches 问脉手). `keeps_still()` of a set piece keeps the hero in place.
+- **Two endings:** what the hero tells the mender (`told_mender`) leads to `Visitors` (each finished sentence takes one of three memories, `saved_boots`, `saved_rope`, `saved_snow`) or to `GirlGuard` (the oar with 103 strokes).
+- A step of a task can have `if`: it is passed over by whoever chose otherwise.
+- Clothes with a dye of -1 are gray, and nobody can choose them: they belong to the men in gray.
+- **Not built then:** the net wives, the kennel, the buffalo and the army's cellar.
+
+**The Ones Who Were Taken** (version 0.41.0, asked for by the user): whoever loses some of the forty walkers can win them back. Feng asks for it, also when the quest was finished in an older version. In a hideout southeast of the ring (`takers`, fixed, there only as long as the quest runs) as many people as were lost, six at most, sit tied to a post (`Captives`). One cuts them loose one by one, before the fight or in the middle of it, and each freed walker knocks a raider over with a shovel now and then. It pays what the better ending of Next Town Over would have paid on top, and sets `column_all` for the three carts.
+
+**After the first play of chapter 2** (version 0.40.2):
+
+- The button "Notes" on the quest page never worked: a `Callable` of a page that nobody kept. The book keeps the page now, X switches between the two, and a test presses the buttons.
+- Next Town Over explains itself: the aunt and the meeting say why a ring helps, the steps say what to do, and the sign stands over the raider to strike (打) and no longer over his victim (救). Whoever lost some of the forty hears it from Feng.
+- `sterner` in a zone or a band makes its enemies as many levels stronger, and from 4 on one more strikes at once. White Reeds 4, Old Camp Valley 5, Big Luo 3, the raiders around the walkers 2. Measured with a bot of level 10 with grown arts: a group used to cost it about 10% of its health, now 20 to 30%.
+
 **The map has a button** (version 0.40.1, asked for by the user): `map` is an action like the others, M and D-pad up, and both can be changed in the settings. Whoever had given that button away keeps it, and the map takes a free one. The small map shows which button it is.
 
 **The Old Camp Valley** (version 0.40.0, asked for by the user; step 3 of `docs/arc-1-chapter2-play.md`):
