@@ -448,7 +448,7 @@ func _draw_bars() -> void:
 	_draw_news()
 	_draw_signs()
 	for dummy: Foe in _arena.foes:
-		if not dummy.alive():
+		if not dummy.alive() or dummy.unseen:
 			continue
 		var great: bool = dummy.rank() == "boss"
 		if great:

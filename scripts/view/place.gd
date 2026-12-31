@@ -4,8 +4,8 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Driftwood", "Willow", "Lotus"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Driftwood", "Willow", "Lotus"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
@@ -116,6 +116,8 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 			paint.rack(half, solid["top"])
 		"tent":
 			paint.tent(half, solid["top"])
+		"knoll":
+			paint.knoll(half.x, solid["top"])
 		"mound":
 			paint.brush_mound(half.x, solid["top"])
 		"panel":
@@ -194,9 +196,21 @@ func _put(kind: String, at: Vector3, turn: float, size: float) -> void:
 		_spots.get_or_add(kind, []).append(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * size), at))
 
 
-## {"kind", "at", "size", "count"}: loose plants within a rectangle, never on something else.
+## {"kind", "at", "size", "count"}: loose plants within a rectangle, never on something else. "spots" names each place instead, see Zone._grow_reeds().
 func _scatter(one: Dictionary) -> void:
+	if one.has("spots"):
+		for at: Vector2 in one["spots"]:
+			_put(str(one["kind"]), Vector3(at.x, 0, at.y), _rng.randf() * TAU, _rng.randf_range(0.84, 1.12))
+		return
 	var size: Vector2 = Terrain.pair(one["size"])
+	if one.has("apart"):  # side by side, so that nothing is left bare
+		var apart: float = one["apart"]
+		for x: int in int(size.x / apart):
+			for z: int in int(size.y / apart):
+				var p: Vector2 = Terrain.pair(one["at"]) - size * 0.5 + (Vector2(x, z) + Vector2(_rng.randf_range(0.25, 0.75), _rng.randf_range(0.25, 0.75))) * apart
+				if terrain.surface(p) == 0.0 and not terrain.wet(p, 0.0):
+					_put(str(one["kind"]), Vector3(p.x, 0, p.y), _rng.randf() * TAU, _rng.randf_range(0.84, 1.12))
+		return
 	var tight: bool = one.get("clump", false)
 	for i: int in int(one["count"]):
 		var p: Vector2 = Terrain.pair(one["at"]) + Vector2(_rng.randf_range(-0.5, 0.5), _rng.randf_range(-0.5, 0.5)) * size
@@ -224,7 +238,7 @@ func _plant() -> void:
 				many.set_instance_transform(i, tiles[tile][i])
 			var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
 			node.multimesh = many
-			node.material_override = Ink.material("scenery")
+			node.material_override = Ink.material("reeds" if kind == "Rushes" else "scenery")
 			add_child(node)
 			if StyleData.breakables().has(kind):
 				# Or it would be measured again after every cut.
@@ -241,6 +255,18 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Reed":
 		paint.reeds()
+		return paint.mesh()
+	if kind == "Scarecrow":
+		paint.scarecrow(Color("86776a"), Brushwork.RUSH)
+		return paint.mesh()
+	if kind == "BlueHat":
+		paint.scarecrow(Color("9c5a48"), Color("3f6f9a"))
+		return paint.mesh()
+	if kind == "Mule":
+		paint.mule()
+		return paint.mesh()
+	if kind == "Rushes":
+		paint.rushes()
 		return paint.mesh()
 	if kind == "Willow":
 		paint.willow()

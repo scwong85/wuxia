@@ -81,7 +81,7 @@ static func _learn_poses(all: AnimationPlayer) -> void:
 	var model: Node = POSES.instantiate()
 	var bones: String = str(library.get_animation("idle").track_get_path(0)).get_slice(":", 0)
 	var from: AnimationPlayer = model.find_children("*", "AnimationPlayer")[0]
-	for clip: String in EASY:
+	for clip: String in EASY + PackedStringArray(["walk"]):
 		var pose: Animation = from.get_animation(clip).duplicate()
 		for i: int in pose.get_track_count():
 			pose.track_set_path(i, bones + ":" + str(pose.track_get_path(i)).get_slice(":", 1))
@@ -120,7 +120,10 @@ func live(clip: String, blend: float = 0.0, speed: float = 1.0, seat: String = "
 
 
 ## Where a body with this clip belongs: a stool stands on the ground, and not on the bench or the table next to it.
-static func place_for(clip: String, at: Vector2, high: bool = false) -> Vector3:
+## "high": on top of what stands there, or a number: not higher than that, so that a roof over the place does not count.
+static func place_for(clip: String, at: Vector2, high: Variant = false) -> Vector3:
+	if high is float or high is int:
+		return Vector3(at.x, maxf(Fighter.land.surface(at, float(high)), 0.0), at.y)
 	if SEATED.has(clip) and not high:
 		return Vector3(at.x, maxf(Fighter.land.surface(at, SEAT - 0.04), 0.0), at.y)
 	return Fighter.land.footing(at, 9.0 if high else 0.6)

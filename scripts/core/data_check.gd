@@ -263,7 +263,7 @@ static func foes(file: String, data: Dictionary) -> PackedStringArray:
 	return found
 
 
-const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well", "willow", "terrace", "arch", "stele", "shelf", "table", "rack", "tent", "mound", "panel", "column", "canopy", "ice", "tallies", "hill", "hedge", "bricks", "kiln"]
+const SOLIDS: PackedStringArray = ["house", "wall", "deck", "bridge", "tower", "rock", "pine", "boat", "stump", "well", "willow", "terrace", "arch", "stele", "shelf", "table", "rack", "tent", "mound", "panel", "column", "canopy", "ice", "tallies", "hill", "hedge", "bricks", "kiln", "knoll"]
 
 
 static func read_zones() -> Dictionary:
@@ -296,12 +296,12 @@ static func zones(file: String, data: Dictionary) -> PackedStringArray:
 		for field: String in ["half", "start"]:
 			if not _is_spot(one.get(field)):
 				say.call("zones.%s.%s" % [id, field], "must be two numbers")
-		for kind: Variant in one.get("pool", []) + (one.get("fixed", []) + one.get("scatter", [])).map(func(there: Variant) -> Variant: return _object(there).get("piece")):
+		for kind: Variant in one.get("pool", []) + one.get("always", []) + (one.get("fixed", []) + one.get("scatter", [])).map(func(there: Variant) -> Variant: return _object(there).get("piece")):
 			if not pieces.has(kind):
 				say.call("zones.%s" % id, "does not know the piece %s" % kind)
 		if one.has("stone") and not _is_supply(one["stone"]):
 			say.call("zones.%s.stone" % id, "names a stone that does not exist")
-		if int(one.get("filled", 0)) > mini(one.get("pool", []).size(), one.get("open", []).size()):
+		if int(one.get("filled", 0)) > mini(one.get("pool", []).size() + one.get("always", []).size(), one.get("open", []).size()):
 			say.call("zones.%s.filled" % id, "is more than there are spots or pieces")
 		for list: String in ["usual", "strong"]:
 			_roaming("zones.%s.groups.%s" % [id, list], _object(one.get("groups")).get(list, []), false, say)
@@ -325,6 +325,8 @@ static func place(file: String, data: Dictionary) -> PackedStringArray:
 		for i: int in list.size():
 			var one: Dictionary = _object(list[i])
 			var here: String = "%s[%d]." % [kind, i]
+			if one.has("spots"):
+				continue
 			for pair: String in (["at"] if kind == "props" else ["at", "size"]):
 				if not one.get(pair) is Array or one[pair].size() != 2 or not one[pair].all(func(part: Variant) -> bool: return part is float):
 					say.call(here + pair, "must be two numbers")

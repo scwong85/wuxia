@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -23,6 +23,16 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return VillageWatch.new(game, index, about)
 		"kiln":
 			return KilnFight.new(game, index, about)
+		"march":
+			return March.new(game, index, about)
+		"scarecrows":
+			return Scarecrows.new(game, index, about)
+		"seek":
+			return HideAndSeek.new(game, index, about)
+		"mats":
+			return MatBeat.new(game, index, about)
+		"fire":
+			return ReedFire.new(game, index, about)
 	return RoofChase.new(game, index, about)
 
 
@@ -89,6 +99,21 @@ func did(_what: String) -> void:
 	pass
 
 
+## What the hero can do with their hands here, also in the middle of a fight: {text, call}, or {}.
+func at_hand() -> Dictionary:
+	return {}
+
+
+## More to see on the map.
+func map_points() -> Array[Dictionary]:
+	return []
+
+
+## What the camera looks at while this scene is told, unless a line says so itself, or INF.
+func looks_at(_scene: String) -> Vector3:
+	return Vector3.INF
+
+
 ## Whom an enemy goes for instead of the nearest hero, or null.
 func wanted(_foe: Foe) -> Fighter:
 	return null
@@ -105,6 +130,32 @@ func leave() -> void:
 
 
 # --- What all of them need
+
+## Where the piece lies, and a spot of it given as {"at": [x, z]} of the piece.
+func middle() -> Vector2:
+	return Terrain.pair(_game.zone.layout["spots"][_index]["at"])
+
+
+func place(at: Array) -> Vector3:
+	return Fighter.land.footing(middle() + Vector2(float(at[0]) * _side(), float(at[1])), 0.6)
+
+
+func _side() -> float:
+	return float(_game.zone.layout["spots"][_index].get("side", 1.0))
+
+
+## Remembered by the zone like a chest that is open, so nobody gets it twice.
+func spent() -> bool:
+	return _game.zone.my["used"].has(_index)
+
+
+## Over for good: {"gives": effects, "gear": count} of "ends", or nothing at all.
+func finish(gives: Dictionary = {}) -> void:
+	_game.zone.my["used"][_index] = true
+	if not gives.is_empty():
+		_game._after_talk(_game.record.story.act(gives.get("gives", []), _game.record))
+		_game.zone._find_gear(int(gives.get("gear", 0)), 2)
+
 
 func band(number: int = 0) -> Band:
 	return _game.bands[_game.zone.layout["spots"][_index]["bands"][number]]

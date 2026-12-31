@@ -856,6 +856,16 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**Chapter 2 begins: the White Reeds** (version 0.39.0, asked for by the user; the plan is `docs/arc-1-chapter2-play.md`, this is its step 2):
+
+- A land can have a rule of its own. Here it is `reeds` in `data/zones.json`: {apart, share, wide, trails}. `Zone` lays about 13,000 clumps on a grid and keeps roads, trails and pieces free. They are `Rushes`: one MultiMesh for each 20 m, drawn by `shaders/reeds.gdshader` (wind, and up to 12 places where they shake), without an outline.
+- `Reeds` keeps the rule: whoever stands in cover (`Breakables.covers`, two clumps in a cell of 2 m), further than 4.6 m away and not about to strike, is not drawn and has no bar, sign or dot on the map, but the stalks shake. It works both ways: `Band` sees a covered hero from 55% of its sight. What is cut stays cut; only the last 700 stubs are kept.
+- `March` (Next Town Over): forty people of whom only those near are drawn (26, or 14 with low detail). They follow a line that grows from post to post. Raiders go for four invisible companions in the line, and each that is worn down is one person dragged off. Striking the people does not help. Nobody can fail: at least 16 stay, and all forty give more. In a party the tide carries posts, losses and the end, and a friend turns a post by standing at it.
+- Events with rules of their own, one class each: `Scarecrows`, `HideAndSeek`, `MatBeat`, `ReedFire`. What the hero can do with their hands there comes from `SetPiece.at_hand()` and is on the same button as talking, also in a fight. A zone's `always` are pieces that it is never without.
+- A chapter can say what it takes for granted (`before`: tasks done, flags), so that one can begin with it. A zone has a `tier` to begin from (2 here).
+- Bots of skill 0.3 to 0.6 at level 7 and 8 bring 36 to 38 of the forty home in two and a half minutes and never fall.
+- The page of a chapter counted at most 0.05 s for each picture and stood for a minute on slow machines. That also stopped the website build of 0.38.0. It counts up to 0.25 s now.
+
 **Fights with a trick show it, arts explain themselves, the story keeps notes** (version 0.38.0, asked for by the user):
 
 - `LeadMark` is the one mark for whoever begins in a fight with One Voice: a gold band, a ring on the ground, a gold outline, everybody else pale. Off the screen a gold sign points there. Gold is used for nothing else in a fight, red stays "a blow is coming".

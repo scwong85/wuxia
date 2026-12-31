@@ -9,6 +9,7 @@ const LIE: float = 9.0  ## seconds until pieces are gone
 const CUT: Color = Color("e9dfb4")
 const TOPS: int = 40  ## poles that lie about at once, of each kind
 const AT_ONCE: int = 4  ## things that break in one frame; the others follow in the next ones, like a wave
+const HIDES: int = 2  ## things in one cell from which on they hide a person
 const SETS: int = 12  ## broken things of each kind whose pieces are there at once
 
 static var _shapes: Dictionary[String, Array] = {}  ## kind -> what it breaks into, cut once
@@ -19,6 +20,8 @@ var cost: int = 0  ## microseconds of work, for scripts/breaking.gd
 var _falling: Array[Array] = []  ## [thing, way, heavy, from] that are struck through and wait for their frame
 var _things: Array[Dictionary] = []  ## {kind, at, reach, left, batch, place in it, form}
 var _cells: Dictionary[Vector2i, PackedInt32Array] = {}
+var _cover: Dictionary[Vector2i, int] = {}  ## how much stands in each cell that hides a person ("hides"), see cover()
+var _cut: Dictionary[String, int] = {}  ## how many of a kind have been cut
 var _meshes: Dictionary[String, Mesh] = {}
 var _stumps: Dictionary[String, MultiMesh] = {}
 var _pools: Dictionary[String, Array] = {}
@@ -46,6 +49,8 @@ func add(kind: String, batch: MultiMesh, spots: Array, most: int = 0) -> void:
 		var reach: float = float(data["reach"])
 		var index: int = _things.size()
 		_things.append({"kind": kind, "at": form.origin, "reach": reach, "left": int(data.get("hits", 1)), "batch": batch, "place": i, "form": form})
+		if data.get("hides", false):
+			_cover[_cell(form.origin)] = _cover.get(_cell(form.origin), 0) + 1
 		var from: Vector2i = _cell(form.origin - Vector3(reach, 0, reach))
 		var to: Vector2i = _cell(form.origin + Vector3(reach, 0, reach))
 		for x: int in range(from.x, to.x + 1):
@@ -60,13 +65,43 @@ func _prepare(kind: String, data: Dictionary, most: int) -> void:
 	var few: bool = Settings.low_detail()
 	_pools[kind] = []
 	if data["how"] == "cut":
-		_stumps[kind] = _stand(pieces[0], most)
+		_stumps[kind] = _stand(pieces[0], mini(most, int(data.get("stumps", most))))
 		_pools[kind].append(debris.pool(pieces[1], TOPS / 2 if few else TOPS))
 		if float(data.get("leaves", 0)) > 0.0:
 			_leaves[kind] = debris.pool(_leaf(Color(str(data["leaf"]))), 60 if few else 140)
 	else:
 		for one: Array in pieces:
 			_pools[kind].append(debris.pool(one[0], SETS / 2 if few else SETS))
+
+
+## Whether somebody who stands here is hidden by what grows there.
+func covers(at: Vector3) -> bool:
+	return at.y < 0.8 and _cover.get(_cell(at), 0) >= HIDES
+
+
+## The things of a kind that still stand within `reach` of a spot, by number.
+func near(kind: String, at: Vector3, reach: float) -> PackedInt32Array:
+	var made: PackedInt32Array = []
+	var a: Vector2i = _cell(at - Vector3(reach, 0, reach))
+	var b: Vector2i = _cell(at + Vector3(reach, 0, reach))
+	for x: int in range(a.x, b.x + 1):
+		for z: int in range(a.y, b.y + 1):
+			for i: int in _cells.get(Vector2i(x, z), PackedInt32Array()):
+				if _things[i]["kind"] == kind and int(_things[i]["left"]) > 0 and not made.has(i) and Fighter.flat(_things[i]["at"]).distance_to(Fighter.flat(at)) < reach:
+					made.append(i)
+	return made
+
+
+func spot(index: int) -> Vector3:
+	return _things[index]["at"]
+
+
+## Stretches one thing a little, so that it seems to breathe.
+func swell(index: int, share: float) -> void:
+	var one: Dictionary = _things[index]
+	if int(one["left"]) > 0:
+		var form: Transform3D = one["form"]
+		(one["batch"] as MultiMesh).set_instance_transform(one["place"], Transform3D(form.basis * Basis.from_scale(Vector3(1.0 + share * 0.7, 1.0 + share, 1.0 + share * 0.7)), form.origin))
 
 
 func whole() -> int:
@@ -139,12 +174,15 @@ func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
 	var kind: String = one["kind"]
 	var data: Dictionary = about(kind)
 	var form: Transform3D = one["form"]
+	if data.get("hides", false):
+		_cover[_cell(form.origin)] -= 1
 	var size: float = form.basis.x.length()
 	(one["batch"] as MultiMesh).set_instance_transform(one["place"], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), form.origin - Vector3(0, 20, 0)))
 	if data["how"] == "cut":
 		var stumps: MultiMesh = _stumps[kind]
-		stumps.set_instance_transform(stumps.visible_instance_count, form)
-		stumps.visible_instance_count += 1
+		stumps.set_instance_transform(_cut.get(kind, 0) % stumps.instance_count, form)  # where there are very many, the oldest go
+		_cut[kind] = _cut.get(kind, 0) + 1
+		stumps.visible_instance_count = mini(_cut[kind], stumps.instance_count)
 		way = way.rotated(Vector3.UP, _rng.randf_range(-0.5, 0.5))
 		var top: Debris.Piece = Debris.Piece.new()
 		top.at = form.origin + Vector3(0, float(data["at"]) * size, 0)

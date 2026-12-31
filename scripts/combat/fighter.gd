@@ -42,6 +42,7 @@ var climbs: bool = false  ## runs up the wall in its way
 var climbing: bool = false
 var swims: bool = false  ## a hero: a leap may touch water, and an edge may be stepped over
 var slot: int = 0
+var covered: bool = false  ## stands where the reeds hide them, see Reeds
 var bare: bool = false  ## nothing in the hands: walks, leaps and dashes, but cannot strike
 var state: Kind = Kind.FREE
 var state_ms: float = 0.0

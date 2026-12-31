@@ -942,6 +942,9 @@ func _next_line() -> void:
 		_glance = _people[line["who"]].position
 	elif line["who"] == "":
 		_glance = Vector3.INF
+		for one: SetPiece in (zone.plays if zone != null else [] as Array[SetPiece]):
+			if one.looks_at(_playing) != Vector3.INF:
+				_glance = one.looks_at(_playing)
 	var who: String = World.person(line["who"])["name"] if line["who"] != "" else ""
 	var answers: Dictionary[String, Callable] = {}
 	for one: Dictionary in line.get("answers", []):
@@ -1027,7 +1030,7 @@ func person_near() -> String:
 	for id: String in _people:
 		var there: Dictionary = World.place_of(id, record)
 		var gap: Vector3 = _people[id].position - hero.position
-		if (gap.length() < 2.4 or there.get("high", false) and Fighter.flat(gap).length() < 2.6) and not there.get("mute", false):
+		if (gap.length() < 2.4 or there.has("high") and Fighter.flat(gap).length() < 2.6) and not there.get("mute", false):
 			return id
 	return ""
 
@@ -1812,7 +1815,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## On a controller A is for whoever or whatever is near, and for 轻功 everywhere else. In a fight and in the air it only leaps.
 func _a_turns_to() -> bool:
-	return record != null and ready_to_play and _quiet > AFTER_TALK and not Settings.in_menu and not hud.busy() and not hud.covered and not in_fight() \
+	return record != null and ready_to_play and _quiet > AFTER_TALK and not Settings.in_menu and not hud.busy() and not hud.covered and (not in_fight() or zone != null and not zone.at_hand().is_empty()) \
 			and hero.alive() and hero.leap == null and not hero.climbing and not nearby().is_empty()
 
 
@@ -1842,6 +1845,8 @@ func back() -> bool:
 func nearby() -> Dictionary:
 	if record == null or in_run():
 		return {}
+	if zone != null and not zone.at_hand().is_empty():
+		return zone.at_hand()
 	var who: String = person_near()
 	if who != "" and not in_fight():
 		return {"text": Words.say("Speak to %s") % World.person(who)["name"], "call": speak_to.bind(who)}
@@ -1886,7 +1891,7 @@ func _process(delta: float) -> void:
 		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
 		hud.covered = busy
 		_quiet = 0.0 if busy or hud.busy() else _quiet + delta
-		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) and zone == null or not nearby().is_empty()) and not in_fight() and not hud.busy()
+		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) and zone == null or not nearby().is_empty()) and (not in_fight() or zone != null and not zone.at_hand().is_empty()) and not hud.busy()
 		_set_out.text = _next_step() + ("" if Settings.on_touch else " (%s)" % ("C" if not Settings.on_pad else "Start" if nearby().is_empty() else "A"))
 		_set_out.reset_size()
 		_set_out.position = Vector2((get_viewport().get_visible_rect().size.x - _set_out.size.x) * 0.5, 52)
@@ -1973,7 +1978,7 @@ func _signs_of_the_world() -> Array[Dictionary]:
 	for band: Band in bands:
 		if band.mood == Band.Mood.FIGHT and band.since < 1.3:
 			for foe: Foe in band.foes:
-				if foe.alive():
+				if foe.alive() and not foe.unseen:
 					made.append({"at": foe.position + Vector3(0, 2.3, 0), "seal": "!", "ink": PaperTheme.SEAL, "text": ""})
 		for foe: Foe in band.foes:
 			if foe.alive() and foe.rank() == "boss" and (band.mood != Band.Mood.FIGHT or band.since >= 1.3):

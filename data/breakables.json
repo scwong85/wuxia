@@ -50,5 +50,16 @@
 		"leaves": 3,
 		"leaf": "#c9ad6e",
 		"sound": "contact_pole"
-	}
+	},
+	"Rushes": {
+		"how": "cut",
+		"at": 0.42,
+		"reach": 0.7,
+		"leaves": 1,
+		"leaf": "#e4d7b2",
+		"sound": "dodge",
+		"hides": true,
+		"stumps": 700
+	},
+	"Scarecrow": { "how": "shatter", "reach": 0.4, "dust": "#d9c79a", "sound": "dodge" }
 }

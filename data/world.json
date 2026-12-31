@@ -1089,6 +1089,12 @@
 					"at": [-20.4, 26.6],
 					"needs": ["task:watch"],
 					"closed": "The ladder to the roofs. It's for whoever has the watch."
+				},
+				{
+					"to": "reeds",
+					"at": [36, 69.6],
+					"needs": ["flag:roof_heard", "!task:rice=0", "!task:rice=1"],
+					"closed": "That way lie the White Reeds. You've nothing to do there yet."
 				}
 			],
 			"music": "calm",
@@ -1336,6 +1342,17 @@
 							"You'd drawn the first watch of the night. Walk the roofs, they'd told you, until the moon's over the gate."
 						]
 					]
+				},
+				{
+					"id": "rice",
+					"if": ["flag:roof_heard", "!task:rice", "!done:rice"],
+					"then": ["start:rice"]
+				},
+				{
+					"id": "rice_hall",
+					"if": ["task:rice=0"],
+					"near": [0, 8, 7],
+					"then": ["scene:rice_start"]
 				}
 			],
 			"back": 4.5,
@@ -2644,6 +2661,75 @@
 			"light": "#93a3c4",
 			"back": 4.5,
 			"beats": [{ "id": "up", "if": ["task:watch=0"], "then": ["scene:gray_man"] }]
+		},
+		"reeds": {
+			"name": "白苇荡",
+			"english": "White Reeds",
+			"zone": "reeds",
+			"map": [0.36, 0.62],
+			"exits": [{ "to": "library", "at": [-147.5, 4] }],
+			"music": "road",
+			"air": "wind",
+			"light": "#f7f1e2",
+			"board": { "at": [8.6, -12.4], "turn": -20 },
+			"company": [],
+			"beats": [
+				{
+					"id": "rise",
+					"if": ["task:rice"],
+					"say": [
+						[
+							"",
+							"You'd forgotten about the reeds. They started at the bottom of the hill and went on until there was sky. They were last year's, dead and dry and higher than your head, and as white as an old man's hair."
+						]
+					]
+				},
+				{
+					"id": "dry",
+					"if": ["task:rice"],
+					"after": ["rise", 13],
+					"say": [
+						[
+							"",
+							"Any other spring they'd have been standing in water. You put your foot down, and it crunched."
+						]
+					]
+				},
+				{
+					"id": "cloth",
+					"if": ["task:rice"],
+					"after": ["dry", 11],
+					"say": [
+						[
+							"",
+							"Somewhere out in the middle there was a hill with a cloth on a pole. That would be your aunt."
+						]
+					]
+				},
+				{
+					"id": "noroad",
+					"if": ["task:rice"],
+					"near": [-104, 4, 7],
+					"say": [
+						[
+							"",
+							"There was a road. It went about forty steps in, and then you couldn't see it any more, or anything else."
+						]
+					]
+				},
+				{
+					"id": "again",
+					"if": ["task:nexttown=0", "flag:aunt_fed"],
+					"near": [2, -6, 16],
+					"say": [
+						["peddler", "Here they come again."],
+						[
+							"",
+							"It was a cloud of dust first. Then it was people, forty or so of them, two by two, with shovels on their shoulders. They walked like people who are late for something, and who've been late for it for a long time."
+						]
+					]
+				}
+			]
 		}
 	},
 	"people": {
@@ -2813,14 +2899,34 @@
 			"area": "tea",
 			"at": [6.4, 4.6],
 			"turn": -60,
-			"talk": [{ "text": "Everything here has a story, and I sell the story for nothing." }],
+			"talk": [
+				{
+					"if": ["flag:roof_heard"],
+					"text": [
+						"Two weeks I've been stuck here! My mule's gained forty pounds! It's that bunch in the valley. They've got every sack of rice that was headed your way, and they've got a big fellow with an axe sitting on top of it.",
+						"~The peddler's mule was eating your aunt's sign."
+					]
+				},
+				{ "text": "Everything here has a story, and I sell the story for nothing." }
+			],
 			"shop": {
 				"gear": 4,
 				"pages": 2,
 				"goods": { "herb": 25 },
 				"buys": true,
 				"supplies": ["salve", "clear", "cloth", "jade"]
-			}
+			},
+			"moves": [
+				{
+					"if": ["flag:roof_heard"],
+					"area": "reeds",
+					"at": [7.4, -5.6],
+					"turn": -50,
+					"stays": true,
+					"high": 1,
+					"clip": "arms_folded"
+				}
+			]
 		},
 		"smith": {
 			"name": "铁匠",
@@ -2928,6 +3034,14 @@
 			"turn": -40,
 			"here": ["task:spring"],
 			"moves": [
+				{
+					"if": ["flag:roof_heard"],
+					"area": "reeds",
+					"at": [1.2, -8.7],
+					"turn": 0,
+					"stays": true,
+					"high": 1
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [10.2, 5.6], "turn": 150 },
 				{
 					"if": ["flag:chorus"],
@@ -2940,6 +3054,88 @@
 				{ "if": ["flag:trial"], "area": "fair", "at": [6.4, 8.6], "turn": 60 }
 			],
 			"talk": [
+				{
+					"if": ["flag:roof_heard", "task:rice=3", "!flag:aunt_sat"],
+					"text": [
+						"Look at you! You're thin! It's been three weeks! What do they feed you over there, books?",
+						"~She already had a bowl in her hand. It was full, and it was hot. “Sit. No, that one wobbles. Sit here.”",
+						"~“How'd you know I was coming?” “I didn't,” she said. “I've been making one extra. Every day.”",
+						"~You ate. She sat across from you with her chin on her fist and watched every bite go down, and for the length of one bowl of noodles there was nothing wrong anywhere in the world."
+					],
+					"then": ["eat:supper"],
+					"answers": [
+						{
+							"text": "Shu wants to know if you've still got his shoes.",
+							"then": ["flag:aunt_sat", "flag:aunt_shoes"],
+							"back": true,
+							"reply": [
+								"~She laughed. Then she saw your face, and the laugh got smaller and went away. “He's asking about those now?” she said. She wiped the table, which was clean.",
+								"You be patient with that boy. If he asks you something twice, you just tell him twice. Will you do that for me?"
+							]
+						},
+						{
+							"text": "Was there ever a flood around here?",
+							"then": ["flag:aunt_sat", "flag:aunt_flood", "lean:ask"],
+							"back": true,
+							"reply": [
+								"~“Here? No, honey. That was over at the Landing, down by the river.” It came out quick and smooth, like a thing you've said a lot of times. Then a little line showed up between her eyebrows.",
+								"~“At least, I always… Now who was it told me that?” she said. She sat there and looked for it. She didn't find it."
+							]
+						}
+					]
+				},
+				{
+					"if": ["flag:roof_heard", "task:rice=3", "!flag:aunt_fed"],
+					"text": [
+						"~“Have you been dreaming?” your aunt asked. She was folding her rag when she said it, and folding it very small. “I only ask because you used to. When you were little.”"
+					],
+					"answers": [
+						{
+							"text": "Every night. They're all waiting for me to say something.",
+							"then": ["flag:aunt_fed", "flag:aunt_dream"],
+							"reply": [
+								"~“And do you?” said your aunt. “No. I wake up.” “Good,” she said. And then, much too fast, “Good that you wake up, I mean. You'd miss your breakfast.”"
+							]
+						},
+						{
+							"text": "No. I sleep fine.",
+							"then": ["flag:aunt_fed", "flag:aunt_lied"],
+							"reply": [
+								"~“Well, that's good,” said your aunt, and patted your hand. She'd raised you. She knew what you looked like when you lied. She let you have it anyhow, and you let her let you."
+							]
+						}
+					]
+				},
+				{
+					"if": ["flag:roof_heard", "task:nexttown=0"],
+					"text": [
+						"~Your aunt had started taking in the bowls. She was doing it fast, and she wasn't looking at the road. “They came by four days ago,” she said. “And four days before that. They don't hurt anybody. They only say it, going past, and they're so nice about it.”",
+						"Last time the potter was sitting right where you're sitting. He was telling me about his kiln. And he got up in the middle of a word and went along.",
+						"~“What do they say?” “Honey,” said your aunt, “I put my fingers in my ears.”"
+					]
+				},
+				{
+					"if": ["flag:roof_heard", "!flag:aunt_summer"],
+					"text": "There's always one bowl too many in the pot. That one's yours.",
+					"answers": [
+						{
+							"text": "What did you do that summer? The flood summer?",
+							"then": ["flag:aunt_summer", "lean:ask", "xp:20"],
+							"reply": [
+								"~“I had you to look after,” said your aunt. Then she stood there with the pot in her hand. “It was so hot,” she said slowly, “and we had to learn all those… There was such a lot to learn by heart.”",
+								"~She put the pot down. “Recipes, I guess it must have been.”"
+							]
+						},
+						{
+							"text": "Just the noodles, thanks.",
+							"reply": "Then sit down and eat them slowly."
+						}
+					]
+				},
+				{
+					"if": ["flag:roof_heard"],
+					"text": "There's always one bowl too many in the pot. That one's yours."
+				},
 				{
 					"if": ["flag:calm"],
 					"text": "I heard what they said. I don't want you to go, honey, but I want you to get hurt even less. You go and ask all five. And don't pick the one that sounds the grandest. Pick the one where you'd feel at home."
@@ -2996,6 +3192,13 @@
 			"clip": "hold_tall",
 			"look": 21,
 			"moves": [
+				{
+					"if": ["flag:roof_heard", "task:rice=1"],
+					"area": "library",
+					"at": [26.4, 61.2],
+					"turn": -60,
+					"stays": true
+				},
 				{
 					"if": ["flag:in_house", "task:one_table"],
 					"area": "library",
@@ -3071,6 +3274,14 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [-8.6, 4.6], "turn": 130 }
 			],
 			"talk": [
+				{
+					"if": ["task:rice=1", "!flag:pack_shu"],
+					"text": [
+						"This is as far as I'm allowed. Captain's orders. Say hi to your aunt. Ask her if she's still got my shoes.",
+						"~You had no idea what he meant, and then you did. You were six, and he was seven, and he'd left his shoes at the mill one night because they were wet. That was eleven years ago. He'd asked as if it had been last week."
+					],
+					"then": ["flag:pack_shu", "xp:10"]
+				},
 				{
 					"if": ["flag:in_house", "!flag:met_shu"],
 					"text": [
@@ -3524,6 +3735,14 @@
 			"carries": "book",
 			"moves": [
 				{
+					"if": ["flag:roof_heard", "task:rice=0"],
+					"area": "library",
+					"at": [0, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit"
+				},
+				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
 					"area": "roofs",
 					"at": [0, -1],
@@ -3779,6 +3998,14 @@
 			"weapon": "Dagger",
 			"clip": "hold_low",
 			"moves": [
+				{
+					"if": ["flag:roof_heard", "task:rice=0"],
+					"area": "library",
+					"at": [-1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit"
+				},
 				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
 					"area": "roofs",
@@ -4069,6 +4296,14 @@
 			"weapon": "Spear",
 			"clip": "hold_tall",
 			"moves": [
+				{
+					"if": ["flag:roof_heard", "task:rice=0"],
+					"area": "library",
+					"at": [1.7, -1.1],
+					"turn": 0,
+					"stays": true,
+					"clip": "idle"
+				},
 				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
 					"area": "roofs",
@@ -4381,6 +4616,14 @@
 			"clip": "hold_low",
 			"moves": [
 				{
+					"if": ["flag:roof_heard", "task:rice=0"],
+					"area": "library",
+					"at": [2.95, 0.9],
+					"turn": -90,
+					"stays": true,
+					"clip": "sit"
+				},
+				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
 					"area": "roofs",
 					"at": [3.4, 0.9],
@@ -4671,6 +4914,14 @@
 			"clip": "hand_on_hip",
 			"carries": "bowl",
 			"moves": [
+				{
+					"if": ["flag:roof_heard", "task:rice=0"],
+					"area": "library",
+					"at": [-2.95, 0.9],
+					"turn": 90,
+					"stays": true,
+					"clip": "sit"
+				},
 				{
 					"if": ["flag:in_house", "task:watch", "flag:gray_gone"],
 					"area": "roofs",
@@ -5455,6 +5706,15 @@
 			"size": 0.93,
 			"talk": [
 				{
+					"if": ["task:rice=1", "!flag:pack_yan"],
+					"text": [
+						"~Yan came down the ladder for you, which she didn't do for many people. She had a clean sheet under her arm.",
+						"I've been asking it wrong. Where was the flood, where was the flood! They've got the answer to that one all ready. It comes out like a cough.",
+						"So ask them something they haven't got ready. Ask them what they did that summer."
+					],
+					"then": ["flag:pack_yan", "xp:10"]
+				},
+				{
 					"if": ["flag:gray_book", "done:watch", "!flag:yan_tenth"],
 					"text": [
 						"~You gave her the book. She read the title, and then she read it again. “There are nine,” said Yan. “I dusted them. There are nine.” She opened it, and ran her finger down the place where the page was gone. She could tell how sharp the knife had been.",
@@ -5569,6 +5829,16 @@
 			"clip": "idle",
 			"carries": "book",
 			"talk": [
+				{
+					"if": ["task:rice=1", "!flag:pack_steward"],
+					"text": [
+						"Sign here for the list. And here, that you've been told that the road is dangerous. And this one's for me.",
+						"~He turned that one over before you could read it, and then he turned it back. “It's a receipt,” said Steward Luo.",
+						"I had a brother. He was hired to carry sandbags in the flood, and the water took him. They gave me this. It doesn't say where, you see. Twenty years I've been keeping it, and I can't file it, because it doesn't say where.",
+						"~He squared the edges of the paper. “If you should happen to hear,” he said."
+					],
+					"then": ["flag:pack_steward", "xp:10", "stuff:salve:2"]
+				},
 				{
 					"text": "Sign here. And here. No, that one says that you've read the first one. We had a pupil who claimed she'd never been issued a hat, and another who swore he'd seen her wearing it, and I had to file both."
 				}
@@ -5884,6 +6154,146 @@
 					]
 				}
 			]
+		},
+		"feng": {
+			"name": "打井的老冯",
+			"english": "Feng the Well Digger",
+			"body": "Hero",
+			"area": "reeds",
+			"at": [15.8, 54.8],
+			"turn": 0,
+			"here": ["flag:column_awake"],
+			"look": 61,
+			"clip": "idle",
+			"talk": [
+				{
+					"if": ["task:nexttown=4", "!flag:feng_told"],
+					"text": [
+						"~He'd got one shoe off and was looking at the sky through it. “The morning after your Trial,” he said. “There was still frost. That's how long. I only wanted to help.”",
+						"And they weren't even… we'd get there, and they'd say, no, no, not here, next town over. So we'd go on. You would, wouldn't you? If somebody needed help?"
+					],
+					"answers": [
+						{
+							"text": "What did you do that summer? The flood summer? ",
+							"then": ["flag:feng_told", "flag:feng_ditch", "lean:ask", "xp:40"],
+							"reply": [
+								"~“I dug,” he said straight off. Then he thought about it, and you could see him walk all the way around it, as if it were a hole in his yard. “I dug a ditch. Me and two hundred others. A long one, with the dirt thrown up on the one side.”",
+								"~He wiped his mouth. “It was at the top of a hill,” said Feng. “What do you want with a ditch at the top of a hill? In a flood?”"
+							]
+						},
+						{
+							"text": "Go home. Your wife's waiting.",
+							"then": ["flag:feng_told", "lean:decide", "xp:40"],
+							"reply": "~“She'll kill me,” said Feng, and his whole face lit up. He took the hat off the scarecrow, and put it on."
+						}
+					]
+				},
+				{
+					"text": "Two blisters and a hat. I've had worse days. I just can't remember any of them."
+				}
+			]
+		},
+		"potter": {
+			"name": "做陶的老邱",
+			"english": "Qiu the Potter",
+			"body": "Hero",
+			"area": "reeds",
+			"at": [3.7, -9],
+			"turn": -110,
+			"high": true,
+			"here": ["done:nexttown"],
+			"look": 52,
+			"clip": "sit",
+			"talk": [
+				{
+					"text": [
+						"…at the back of the kiln, because that's where the draft is.",
+						"~He was finishing his sentence. Your aunt nodded in all the right places."
+					]
+				}
+			]
+		},
+		"clean_man": {
+			"name": "货郎",
+			"english": "The Other Peddler",
+			"body": "Bandit",
+			"area": "reeds",
+			"at": [-66, 16.4],
+			"turn": 0,
+			"here": ["flag:roof_heard", "!flag:clean_robbed", "!flag:clean_gone"],
+			"clip": "hands_back",
+			"talk": [
+				{
+					"text": [
+						"Nine days on foot, all the way from the coast! I'm sick of carrying it. Take what you like. Half price, friend, and half of that for a friendly face.",
+						"~It was a good story, and he had a good face for it. The mule was looking the other way."
+					],
+					"answers": [
+						{
+							"text": "What do you call your mule?",
+							"then": ["flag:clean_mule"],
+							"back": true,
+							"reply": "~“Mule,” he said, after a while. The mule didn't look round."
+						},
+						{
+							"text": "Nine days on that road? And not a speck of dust on your shoes?",
+							"then": [
+								"flag:clean_gone",
+								"lean:ask",
+								"xp:70",
+								"silver:60",
+								"gear:any",
+								"stuff:salve:1"
+							],
+							"reply": [
+								"~He looked down. You looked down. They were very nice shoes. Out in the reeds somebody said a bad word.",
+								"~Then he ran, and what had been lying in the reeds behind him ran, too. He left the pack. He left the mule. The mule looked at you, and seemed to think that things were getting better."
+							]
+						},
+						{
+							"text": "Half of half? I'll take the salve.",
+							"then": ["flag:clean_robbed", "stuff:salve:2"],
+							"reply": "~“You won't regret it,” said the peddler, and he put two fingers in his mouth and whistled."
+						}
+					]
+				}
+			]
+		},
+		"scarecrow": {
+			"name": "草人",
+			"english": "Scarecrow",
+			"body": "Bandit",
+			"area": "reeds",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"reed_child": {
+			"name": "苇丛里的孩子",
+			"english": "Child in the Reeds",
+			"body": "Hero",
+			"area": "reeds",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"weaver": {
+			"name": "编席的",
+			"english": "Mat Weaver",
+			"body": "Hero",
+			"area": "reeds",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"hut_owner": {
+			"name": "看荡的",
+			"english": "Reed Warden",
+			"body": "Hero",
+			"area": "reeds",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
 		}
 	},
 	"tasks": {
@@ -6581,6 +6991,76 @@
 					"if": ["flag:gray_book"],
 					"text": "He'd dropped his book. It was a history of the salt tax, the tenth one. The library has nine. One page has been cut out of it, with a ruler.",
 					"gives": ["xp:400", "silver:140", "page:own:3", "choose:gear", "stuff:jade:2"]
+				}
+			]
+		},
+		"rice": {
+			"name": "四天的米",
+			"english": "Four Days of Rice",
+			"about": "Captain Huo turned the sack upside down, and a mouse fell out. Somebody has to go for the rice.",
+			"area": "library",
+			"story": true,
+			"steps": [
+				{
+					"text": "Go to the great hall. They're all looking at a rice sack",
+					"goal": "flag:rice_list",
+					"at": [0, 8]
+				},
+				{
+					"text": "Three people in the house want something from you before you go",
+					"goal": "flags:pack_:3",
+					"then": []
+				},
+				{
+					"text": "Take the road south of the pond to the White Reeds",
+					"goal": "visit:reeds",
+					"at": [36, 68.6]
+				},
+				{
+					"text": "Find your way through the reeds to your aunt's tea stand",
+					"goal": "flag:aunt_fed",
+					"who": "aunt",
+					"area": "reeds",
+					"at": [1.2, -7.6]
+				}
+			],
+			"gives": ["xp:200", "silver:60", "start:nexttown"]
+		},
+		"nexttown": {
+			"name": "下一处",
+			"english": "Next Town Over",
+			"about": "Forty people with shovels, on their way to a flood. They've been on their way since the morning after the Spring Trial.",
+			"area": "reeds",
+			"story": true,
+			"steps": [
+				{
+					"text": "Go down to the road and step in front of them",
+					"goal": "flag:column_met",
+					"at": [20, 22]
+				},
+				{
+					"text": "They go where the posts point. Turn the first one",
+					"goal": "flag:post_one",
+					"at": [20, 22.4]
+				},
+				{ "text": "Turn the other two, and the road is a ring", "goal": "flag:ring_closed" },
+				{
+					"text": "Keep the raiders off the people until they've come by the scarecrow three times",
+					"goal": "flag:column_awake"
+				},
+				{
+					"text": "Talk to the man in front",
+					"goal": "flag:feng_told",
+					"who": "feng",
+					"at": [15.8, 56.3]
+				}
+			],
+			"gives": ["xp:420", "silver:110", "page:own:2", "choose:gear"],
+			"endings": [
+				{
+					"if": ["flag:column_all"],
+					"text": "All forty walked home. They left their shovels with you, in a row against the tea stand, very straight. “In case somebody does need help,” said Feng.",
+					"gives": ["xp:520", "silver:160", "page:own:3", "choose:gear", "stuff:jade:2"]
 				}
 			]
 		}
@@ -8353,7 +8833,110 @@
 					"text": "They laid six bowls, and one was put away. Who in that hall will ask about the day? · End of Chapter 1"
 				}
 			],
-			"then": ["flag:roof_heard", "go:library"]
+			"then": ["flag:roof_heard", "go:library", "card:two"]
+		},
+		"rice_start": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You didn't tell anybody what you'd heard under the roof tiles. You meant to. You carried it around with you all the next day like a stone in your shoe, and every time you got ready to open your mouth, your master would do something decent, such as ask you whether you'd slept.",
+					"at": [0, 8]
+				},
+				{
+					"who": "",
+					"text": "On the fifth morning Captain Huo turned a rice sack upside down in front of the whole company, and shook it, and one mouse fell out. “Four days!” he said. His voice had come back, most of it. “If the mouse is on short rations!”",
+					"at": [0, 1.4]
+				},
+				{
+					"who": "",
+					"text": "“So who goes for the rice?” said Elder Shi. He'd asked that once before, down at the shore, and nobody had answered him then either. The five of them studied the ceiling. It was a good ceiling. It had cranes on it."
+				},
+				{
+					"who": "",
+					"text": "“Oh, for heaven's sake,” said Aunt Jiu. “Look at the kid or don't look at the kid, but quit looking at the cranes.” So they looked at you."
+				},
+				{
+					"who": "m_shen",
+					"text": "It can't get into you. It got into Huo in an hour, and the road takes three. There are perhaps four people alive who could stop one of us, and they're sitting at this table. I don't like it. I've added it up twice."
+				},
+				{
+					"who": "",
+					"text": "“I don't like it either,” said your master. “Nobody asked anybody to like it.” Aunt Jiu was already pushing a list into your hand.",
+					"if": ["!member:wudeng"]
+				},
+				{
+					"who": "",
+					"text": "“I don't like it either,” said your master. “And nobody asked me to.” She was already pushing a list into your hand.",
+					"if": ["member:wudeng"]
+				},
+				{
+					"who": "m_jiu",
+					"text": "Rice, salt, medicine. Your aunt's opened a stand at the crossroads. Start there. And keep your ears open, kid. People will tell you things that they'd never tell one of us."
+				},
+				{
+					"who": "",
+					"text": "It was an odd way to put it. But you were getting used to odd."
+				}
+			],
+			"then": ["flag:rice_list"]
+		},
+		"column_meet": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The man in front had a wide, sunburned, helpful sort of face. He didn't stop when you stepped in front of him. He walked up until his chest was against your hand, and then he went on walking, there on the spot, like a toy that's come up against a wall."
+				},
+				{
+					"who": "",
+					"text": "“There's been a flood,” he said. “Next town over. They'll be needing hands.” “There's been a flood,” said thirty-nine people behind him. “Next town over.”"
+				},
+				{
+					"who": "",
+					"text": "It was a warm day. He was wearing a winter coat. You looked down, and there weren't any soles left on his shoes. He'd worn them right off, and then he'd gone on."
+				},
+				{
+					"who": "",
+					"text": "“How long have you been walking?” you asked him. “Since this morning,” said the man, and smiled at you, and pushed."
+				},
+				{
+					"who": "",
+					"text": "There was a post where the road split, with a board on it, and the board said NEXT TOWN and had a hand painted on it, pointing. Nobody in the line looked at you, and nobody looked at anybody else. But every one of them looked up at the hand.",
+					"at": [20, 24]
+				}
+			],
+			"then": ["flag:column_met"]
+		},
+		"column_wakes": {
+			"lines": [
+				{
+					"who": "",
+					"text": "“There's been a flood,” said the man in front. “Next town… next…” He stopped. The whole line walked into his back, one after another, like carts.",
+					"at": [15.8, 54.8]
+				},
+				{
+					"who": "",
+					"text": "“We've been by here,” he said. Nobody spoke. You could hear the reeds.",
+					"at": [15.8, 54.8]
+				},
+				{
+					"who": "",
+					"text": "The man lifted his arm slowly, as though it might not be his, and he pointed at the scarecrow. “I know that hat,” he said. “That's my hat! My wife made that scarecrow!”",
+					"at": [15.2, 57.7]
+				},
+				{
+					"who": "",
+					"text": "And somewhere near the back a woman began to laugh. It wasn't a very good laugh, it was cracked and it hadn't been used for a while. But it was hers, and nobody else was laughing it. Then the man beside her started.",
+					"at": [20.8, 54.8],
+					"back": 4
+				},
+				{
+					"who": "",
+					"text": "Then you couldn't have told any longer who'd started, because they were all sitting in the road, holding their feet and howling.",
+					"at": [20.8, 54.8],
+					"back": 6
+				}
+			],
+			"then": ["flag:column_laughed"]
 		}
 	},
 	"chapters": [
@@ -8455,6 +9038,92 @@
 			"stones": 0,
 			"motto": "Five sects moved in under one roof, and everybody they met told the same story in the same words.",
 			"painting": ["a_far", "a_mid", "a_near"]
+		},
+		{
+			"id": "two",
+			"seal": "Chapter 2",
+			"name": "过路人",
+			"english": "People on the Road",
+			"about": "Four days of rice left, and a sea of dead reeds between you and the next sack.",
+			"area": "library",
+			"level": 7,
+			"finest": 2,
+			"goods": 2,
+			"stones": 0,
+			"tasks": ["rice", "nexttown"],
+			"things": [],
+			"forgets": [
+				"rice_",
+				"pack_",
+				"aunt_",
+				"column_",
+				"post_one",
+				"ring_closed",
+				"feng_",
+				"clean_",
+				"read_road_closed",
+				"found/reeds/",
+				"told/library/rice",
+				"told/reeds/"
+			],
+			"places": ["reeds"],
+			"motto": "Two nights on the dry river, a thousand people crossing. One sickbed, the third watch, and somebody who only came to listen.",
+			"painting": ["a_far", "a_near"],
+			"before": {
+				"done": [
+					"first_lesson",
+					"roadhome",
+					"fivedoors",
+					"ferry",
+					"second_lesson",
+					"bout",
+					"inn",
+					"hamlet",
+					"brickyard",
+					"one_table",
+					"watch"
+				],
+				"flags": [
+					"ready",
+					"in_house",
+					"own_breath",
+					"doors",
+					"who_goes",
+					"masters_in",
+					"two_roads",
+					"roads_mended",
+					"open_tollbridge",
+					"bridge_paved",
+					"met_m_wenren",
+					"met_m_jiu",
+					"met_m_huo",
+					"met_m_shen",
+					"met_m_shi",
+					"met_shu",
+					"yan_asked",
+					"yan_dots",
+					"ferry_quiet",
+					"ferry_home",
+					"shen_spoke",
+					"second_done",
+					"inn_seen",
+					"inn_quiet",
+					"jiu_spoke",
+					"hamlet_seen",
+					"hamlet_safe",
+					"girl_woke",
+					"shi_spoke",
+					"yard_seen",
+					"kiln_seen",
+					"kiln_quiet",
+					"huo_home",
+					"huo_cold",
+					"supper_two",
+					"gray_seen",
+					"gray_gone",
+					"roof_heard"
+				]
+			}
 		}
 	],
 	"notes": [
@@ -8689,6 +9358,54 @@
 			"head": "Under the roof",
 			"fact": "The five masters know the sentence word for word. “Not one word to any of them,” said Master Wenren.",
 			"doubt": "My master knew it before we ever got to Willow Bend. Then where does the voice have it from?"
+		},
+		{
+			"id": "receipt",
+			"chapter": "two",
+			"if": ["flag:pack_steward"],
+			"head": "The receipt",
+			"fact": "Steward Luo's brother was hired to carry sandbags in the flood, and drowned. There's a receipt for him. It doesn't say where.",
+			"doubt": "Who hands out receipts for the drowned? And why leave out the one thing you'd need to go and look?"
+		},
+		{
+			"id": "question",
+			"chapter": "two",
+			"if": ["flag:pack_yan"],
+			"head": "The other question",
+			"fact": "Yan says to stop asking where the flood was. Everybody has that answer ready. Ask what they did that summer.",
+			"doubt": "If a memory's real, it ought to have a Tuesday in it."
+		},
+		{
+			"id": "shoes",
+			"chapter": "two",
+			"if": ["flag:pack_shu"],
+			"head": "Shu's shoes",
+			"fact": "Shu asked after a pair of shoes that he left at the mill eleven years ago, as though it had been last week.",
+			"doubt": "He's asked me about the dog, too. What else has come loose?"
+		},
+		{
+			"id": "recipes",
+			"chapter": "two",
+			"if": ["flag:aunt_summer"],
+			"head": "My aunt's summer",
+			"fact": "My aunt says that it was hot that summer, and that there was a lot to learn by heart. Recipes, she guesses.",
+			"doubt": "She's never written down a recipe in her life, and never forgotten one either. What was she learning?"
+		},
+		{
+			"id": "ditch",
+			"chapter": "two",
+			"if": ["flag:feng_ditch"],
+			"head": "A ditch on a hill",
+			"fact": "Feng dug that summer, with two hundred others. A long ditch at the top of a hill, with the dirt thrown up on one side.",
+			"doubt": "Water doesn't go up hills. Who does?"
+		},
+		{
+			"id": "walkers",
+			"chapter": "two",
+			"if": ["flag:column_awake"],
+			"head": "Next town over",
+			"fact": "Forty people walked for weeks to a flood that was always in the next town. A hat stopped them. It was his own.",
+			"doubt": "Wherever they came, somebody told them it was the next town. Did those people know that they were saying it?"
 		}
 	]
 }

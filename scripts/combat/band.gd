@@ -233,7 +233,7 @@ func _notices(heroes: Array[Fighter]) -> bool:
 			continue
 		for hero: Fighter in heroes:
 			var way: Vector3 = hero.position - foe.position
-			var far: float = sight * (1.0 if way.dot(foe.facing()) > 0.0 else BEHIND)
+			var far: float = sight * (1.0 if way.dot(foe.facing()) > 0.0 else BEHIND) * (Reeds.SIGHT if hero.covered else 1.0)
 			if hero.alive() and way.length() < far and Fighter.land.clear(Fighter.flat(foe.position), Fighter.flat(hero.position), foe.position.y):
 				return true
 	return false

@@ -61,10 +61,26 @@ static func begin(id: String, hero: HeroRecord, sect: String = "") -> void:
 	var from: int = all().find(about(id))
 	for one: Dictionary in all().slice(from):
 		_undo(one, hero)
+	_look_back(about(id).get("before", {}), hero)
 	hero.area = about(id)["area"]
 	hero.story.ahead.append("card:" + id)
 	hero.xp = maxf(hero.xp, HeroRecord.xp_for(int(about(id).get("level", 1))))
 	World.forget(hero.name)
+
+
+## Whoever begins here without having played what came before has lived through it all the same: "before" names its tasks and flags.
+static func _look_back(before: Dictionary, hero: HeroRecord) -> void:
+	if before.is_empty():
+		return
+	for task: String in before["done"]:
+		hero.story.tasks.erase(task)
+		if not hero.story.done.has(task):
+			hero.story.done.append(task)
+	for flag: String in before["flags"]:
+		if not hero.story.flags.has(flag):
+			hero.story.flags.append(flag)
+	hero.story.act(["learn:own", "learn:second"], hero)
+	hero.story.ahead.clear()
 
 
 static func _undo(one: Dictionary, hero: HeroRecord) -> void:

@@ -193,7 +193,7 @@ func quests() -> Array[Dictionary]:
 func map_points() -> Array[Dictionary]:
 	var made: Array[Dictionary] = []
 	for foe: Foe in foes:
-		if foe.alive() and not foe.waiting and foe.visible:
+		if foe.alive() and not foe.waiting and foe.visible and not foe.unseen:
 			made.append({"at": foe.position, "kind": "foe"})
 	for ally: Ally in shared.allies.values():
 		made.append({"at": ally.position, "kind": "friend"})

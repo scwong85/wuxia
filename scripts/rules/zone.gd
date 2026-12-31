@@ -62,6 +62,7 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_shuffle(open)
 	var pool: Array = _about["pool"].duplicate()
 	_shuffle(pool)
+	pool = _about.get("always", []) + pool  # what this land is never without
 	for i: int in int(_about["filled"]):
 		_put_piece(pool[i], Terrain.pair(open[i]), _rng.randf() < 0.5)
 	for mark: Dictionary in _made["marks"]:
@@ -70,6 +71,8 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_hide_the_stone()
 	_groups()
 	_fill()
+	if _about.has("reeds"):
+		_grow_reeds(_about["reeds"])
 	return _made
 
 
@@ -185,7 +188,7 @@ func _put_piece(id: String, at: Vector2, mirrored: bool) -> void:
 	for kind: String in ["solids", "props", "plants", "paint"]:
 		for one: Dictionary in it.get(kind, []):
 			_made[kind].append(_moved(one, at, side))
-	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": []}
+	var spot: Dictionary = {"piece": id, "at": [at.x, at.y], "act": _moved(it["act"], at, side) if it.has("act") else {}, "bands": [], "side": side}
 	if it.has("opens"):
 		spot["opens"] = _moved(it["opens"], at, side)
 	for kind: String in ["ice", "play"]:  # a fight with rules of its own, see FerryFight and SetPiece
@@ -208,7 +211,7 @@ static func _moved(one: Dictionary, at: Vector2, side: float) -> Dictionary:
 
 ## The land is harder the further one goes from its start.
 func _tier(at: Vector2) -> int:
-	return 1 + int(at.distance_to(Terrain.pair(_about["start"])) > float(_about["harder"]))
+	return int(_about.get("tier", 1)) + int(at.distance_to(Terrain.pair(_about["start"])) > float(_about["harder"]))
 
 
 func _band(one: Dictionary) -> void:
@@ -318,6 +321,49 @@ func _fill() -> void:
 			var at: Vector2 = _anywhere(4.0)
 			if _room(at) > float(one.get("room", 0.0)) and _from_road(at) > 1.0:
 				_made["plants"].append({"kind": one["kind"], "at": [at.x, at.y], "size": one["size"], "count": one["count"], "clump": one.get("clump", false)})
+
+
+## {apart, share, wide}: reeds all over the land, `apart` metres from each other, thick in some parts and open in others. `share` is how
+## much of it they cover, and `wide` how large those parts are. Nothing grows on a road ("trails" are narrow ones that no map shows) or where something stands.
+func _grow_reeds(rule: Dictionary) -> void:
+	var apart: float = rule["apart"]
+	var half: Vector2 = Terrain.pair(_about["half"])
+	var size: Vector2i = Vector2i((half * 2.0 / apart).floor())
+	var free: PackedByteArray = []
+	free.resize(size.x * size.y)
+	free.fill(1)
+	for one: Vector3 in _taken:
+		_mow(free, size, Vector2(one.x, one.y), Vector2(one.x, one.y), one.z + 0.5, apart)
+	for road: Dictionary in _about["roads"] + rule.get("trails", []):
+		for i: int in road["points"].size() - 1:
+			_mow(free, size, Terrain.pair(road["points"][i]), Terrain.pair(road["points"][i + 1]), float(road["wide"]) * 0.5 + 0.5, apart)
+	var noise: FastNoiseLite = FastNoiseLite.new()
+	noise.seed = _rng.randi() % 100000
+	noise.frequency = 1.0 / float(rule["wide"])
+	var levels: PackedFloat32Array = []
+	levels.resize(free.size())
+	for i: int in free.size():
+		levels[i] = noise.get_noise_2d(i % size.x, i / size.x)
+	var sorted: PackedFloat32Array = levels.duplicate()
+	sorted.sort()
+	var least: float = sorted[int((1.0 - float(rule["share"])) * (sorted.size() - 1))]
+	var spots: PackedVector2Array = []
+	for i: int in free.size():
+		if free[i] == 1 and levels[i] >= least:
+			spots.append(Vector2((i % size.x + 0.5) * apart, (i / size.x + 0.5) * apart) - half + Vector2(_rng.randf_range(-0.3, 0.3), _rng.randf_range(-0.3, 0.3)) * apart)
+	_made["plants"].append({"kind": "Rushes", "spots": spots})
+
+
+## Nothing grows this near to a line.
+func _mow(free: PackedByteArray, size: Vector2i, from: Vector2, to: Vector2, wide: float, apart: float) -> void:
+	var half: Vector2 = Terrain.pair(_about["half"])
+	var a: Vector2i = Vector2i(((from.min(to) - Vector2(wide, wide) + half) / apart).floor()).clamp(Vector2i.ZERO, size - Vector2i.ONE)
+	var b: Vector2i = Vector2i(((from.max(to) + Vector2(wide, wide) + half) / apart).ceil()).clamp(Vector2i.ZERO, size - Vector2i.ONE)
+	for y: int in range(a.y, b.y + 1):
+		for x: int in range(a.x, b.x + 1):
+			var p: Vector2 = Vector2(x + 0.5, y + 0.5) * apart - half
+			if p.distance_to(Geometry2D.get_closest_point_to_segment(p, from, to)) < wide:
+				free[y * size.x + x] = 0
 
 
 func _heap(at: Vector2) -> void:

@@ -1,6 +1,6 @@
 # Chapter 2 as a game · 过路人 People on the Road
 
-**Plan to review. Nothing here is built.** The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
+**Steps 1 and 2 are built (versions 0.38.0 and 0.39.0), the rest is a plan.** The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
 
 | You said | What this plan does |
 | --- | --- |
@@ -226,7 +226,7 @@ His health and damage I'd leave as they are at first, and measure again with bot
 Each step is playable, goes to the branch `test`, and waits for your word.
 
 1. **The repairs in chapter 1.** They build the mark and the hints that chapter 2 needs anyway
-2. **The White Reeds** with M1, M2 and four of its events. *You play it, and we know whether the lands feel different*
+2. **The White Reeds** with M1, M2 and four of its events. *You play it, and we know whether the lands feel different.* **Built in 0.39.0**, with five events: the scarecrow, the fire, hide and seek, the mat yard and the peddler with clean shoes. The buffalo wait until the end, because they need a new body
 3. **The Old Camp Valley** with M3, Bean and the finds by region
 4. **Three Carts** (M4) and the two men named Luo
 5. **The Landing** with M5, the crossing and Three Points

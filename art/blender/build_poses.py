@@ -99,7 +99,8 @@ def main():
     clip = bpy.data.actions
     r.close_hands(rig, body, clip["Sword_Idle"])
     r.finish_skeleton(rig)
-    r.keep_actions({"Idle_Loop": "idle"})
+    r.keep_actions({"Idle_Loop": "idle", "Walk_Loop": "walk"})  # walking is as the library has it
+    clip["Walk_Loop"].name = "walk"
     build(rig, clip["Idle_Loop"])
     clip.remove(clip["Idle_Loop"])
     bpy.data.objects.remove(body)
