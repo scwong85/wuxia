@@ -1,13 +1,15 @@
 class_name PracticePanel
 extends PanelContainer
-## For the training ground: choose 内功, both styles and the mastery of each freely, and read what every attack does and how to do it.
+## For the training ground: choose 内功, both styles and the mastery of each freely, and read what each does and how it is used, see ArtGuide.
+
+const INNER: int = 2
 
 var _arena: Stage
 var _scroll: ScrollContainer = ScrollContainer.new()
 var _both: HBoxContainer = HBoxContainer.new()
 var _pages: VBoxContainer
 var _list: VBoxContainer
-var _shown: int = 0  ## the weapon whose forms are listed
+var _shown: int = 0  ## the weapon whose style is explained; 2 is the 内功
 var _about: Label
 var _level: int = 1
 var _points: Dictionary[String, int] = {}
@@ -138,23 +140,10 @@ func _refresh() -> void:
 	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_about.custom_minimum_size.x = 340
 	var lines: PackedStringArray = []
-	if hero.build.inner != "":
-		lines.append(hero.build.about()["about"])
-		for i: int in hero.build.inner_tier + 1:
-			lines.append("%s: %s" % [Words.say(Build.TIERS[i]), hero.build.about()["milestones"][i]])
-		lines.append(Words.say("Mastered: %s") % hero.build.about()["passiveText"])
-		if hero.build.inner_tier >= Ways.INNER_TIER and hero.build.inner_way >= 0:
-			lines.append("%s: %s" % [hero.build.about()["ways"][hero.build.inner_way]["name"], hero.build.about()["ways"][hero.build.inner_way]["about"]])
 	for id: String in _points:
 		for i: int in Attributes.reached(_points[id]):
 			var feat: Dictionary = StyleData.attributes()[id]["feats"][i]
 			lines.append("%s: %s" % [feat["name"], feat["about"]])
-	for style: Dictionary in hero.styles:
-		lines.append("%s: %s" % [style["name"], style["about"]])
-		lines.append("%s: %s" % [style["sign"]["name"], style["sign"]["about"]])
-		lines.append("%s   %s: %s" % [Words.say("相合 with %s") % StyleData.inner(style["accord"]["inner"])["name"], style["accord"]["name"], style["accord"]["about"]])
-		for way: Dictionary in Ways.chosen(style, hero.build.ways.get(style["id"], []), hero.build.tier_of(style["id"])):
-			lines.append("%s: %s" % [way["name"], way["about"]])
 	_about.text = "\n".join(lines)
 	_pages.add_child(_about)
 	_list_forms()
@@ -230,59 +219,44 @@ func _list_forms() -> void:
 		old.queue_free()
 	var tabs: HBoxContainer = HBoxContainer.new()
 	_list.add_child(tabs)
-	_shown = mini(_shown, _arena.hero.styles.size() - 1)
-	for place: int in _arena.hero.styles.size():
+	var build: Build = _arena.hero.build
+	var names: Array = _arena.hero.styles.map(func(style: Dictionary) -> String: return style["name"])
+	if _shown == INNER and build.inner == "" or _shown != INNER and _shown >= names.size():
+		_shown = 0
+	if build.inner != "":
+		names.resize(INNER)
+		names.append(build.about()["name"])
+	for place: int in names.size():
+		if names[place] == null:
+			continue
 		var tab: Button = Button.new()
-		tab.text = _arena.hero.styles[place]["name"]
-		tab.focus_mode = Control.FOCUS_NONE
+		tab.name = "Tab%d" % place
+		tab.text = names[place]
 		tab.modulate.a = 1.0 if place == _shown else 0.55
 		tab.pressed.connect(func() -> void:
 			_shown = place
-			_list_forms(), CONNECT_DEFERRED)
+			_list_forms()
+			_scroll.scroll_vertical = 0, CONNECT_DEFERRED)
 		tabs.add_child(tab)
-	var style: Dictionary = _arena.hero.styles[_shown]
-	_list_arts(style)
+	var id: String = build.inner if _shown == INNER else str(_arena.hero.styles[_shown]["id"])
+	var opts: Dictionary = {"tier": build.inner_tier if _shown == INNER else build.tier_of(id), "ways": build.ways.get(id, []), "way": build.inner_way, "inner": build.inner,
+		"known": null, "styles": Array(StyleData.player_styles())}
+	if _shown != INNER:
+		opts["show"] = func(move: String) -> void: perform(_shown, move)
+	ArtGuide.show_art(_list, id, opts)
+	if _shown != INNER:
+		Screen.words(_list, "With every style", 21, 1.0, PaperTheme.SEAL)
+		_entry("Perfect dash", Settings.label("dodge"), "Dash as the ring closes. The enemy stumbles, and 强 is ready at once.")
+		_entry("Swap weapon", Settings.label("swap"), "The other weapon has its own 强 and 绝. Your first hit after a swap is 30% stronger.")
+	for one: Node in _list.find_children("*", "Button", true, false):
+		(one as Button).focus_mode = Control.FOCUS_NONE
 
 
-func _list_arts(style: Dictionary) -> void:
-	var tier: int = _arena.hero.tier()
-	_entry("Attack", Settings.label("light"), Words.say("%d blows. Hold it, and they follow each other. Hits bring 强 and 绝 back sooner.") % Kit.chain(style, tier).size(), Kit.chain(style, tier)[0])
-	for one: Array in [["plain", "Strong attack.", 0], ["dash", "Strong attack right after a dash.", 1], ["counter", "Strong attack after a perfect dash. It leaps at whoever struck.", 0]]:
-		var ids: Array = Kit.strong(style, tier, one[0])
-		if ids.is_empty():
-			_entry("·", "", Words.say("%s From %s on.") % [Words.say(one[1]), Words.say(Build.TIERS[one[2]])])
-			continue
-		var names: Array = ids.map(func(id: String) -> String: return style["moves"][id]["name"])
-		var hint: String = style["moves"][ids[0]].get("hint", "") if ids.size() == 1 else Words.say("One press: %s.") % " → ".join(PackedStringArray(names))
-		_entry(names[0], Settings.label("strong"), "%s %s" % [Words.say(one[1]), hint], ids[0])
-	var last: String = Kit.ultimate(style, tier)
-	_entry(style["moves"][last]["name"], Settings.label("ultimate"), Words.say("The ultimate, every %d seconds. %s") % [roundi(_arena.hero.kit.whole(style, "ultimate")), style["moves"][last].get("hint", "")], last)
-	_entry("Perfect dash", Settings.label("dodge"), "Dash as the ring closes. The enemy stumbles, and 强 is ready at once.")
-	_entry("Swap weapon", Settings.label("swap"), "The other weapon has its own 强 and 绝. Your first hit after a swap is 30% stronger.")
-	_entry("Finisher", Settings.label("light"), "When an enemy shows 破, strike it from close by.", style.get("finisher", ""))
-
-
-func _entry(name_of_it: String, button: String, hint: String, move: String = "") -> void:
-	var row: HBoxContainer = HBoxContainer.new()
-	var narrow: bool = Settings.on_touch and get_viewport_rect().size.x < 1150.0
-	for part: Array in [[name_of_it, 112 if narrow else 170, 1.0], [button, 28 if narrow else 84, 0.65]]:
-		var words: Label = Label.new()
-		words.text = part[0]
-		words.custom_minimum_size.x = part[1]
-		words.modulate.a = part[2]
-		row.add_child(words)
-	var about: Label = Label.new()
-	about.text = hint
-	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(about)
-	if move != "":
-		var show_it: Button = Button.new()
-		show_it.text = "Show"
-		show_it.focus_mode = Control.FOCUS_NONE
-		show_it.pressed.connect(func() -> void: perform(_shown, move))
-		row.add_child(show_it)
-	_list.add_child(row)
+func _entry(name_of_it: String, button: String, hint: String) -> void:
+	var row: HBoxContainer = Screen.row(_list, 10)
+	Screen.plain(row, name_of_it, 18)
+	Screen.plain(row, button, 17, 0.65)
+	Screen.words(row, hint, 17, 0.9)
 
 
 ## Lets the hero demonstrate a move, free of charge.

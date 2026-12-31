@@ -516,9 +516,18 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 		say.call("opening", "needs an area, a task and a style")
 	for one: Variant in data.get("chapters", []):
 		var chapter: Dictionary = _object(one)
-		_texts("chapters.%s" % chapter.get("id"), chapter, ["id", "seal", "name", "english", "about"], say)
+		_texts("chapters.%s" % chapter.get("id"), chapter, ["id", "seal", "name", "english", "about", "motto"], say)
+		for art: Variant in chapter.get("painting", []):
+			if not ResourceLoader.exists("res://assets/film/%s.webp" % str(art).get_slice(":", 0)):
+				say.call("chapters.%s.painting" % chapter.get("id"), "there is no picture %s" % art)
 		if not areas.has(chapter.get("area")) or chapter.get("tasks", []).is_empty() or not tasks.has_all(chapter["tasks"]) or not things.has_all(chapter.get("things", [])):
 			say.call("chapters.%s" % chapter.get("id"), "needs an area and tasks and things that exist")
+	for one: Variant in data.get("notes", []):
+		var note: Dictionary = _object(one)
+		_texts("notes.%s" % note.get("id"), note, ["id", "head", "fact", "doubt"], say)
+		_story_words("notes.%s.if" % note.get("id"), note.get("if", []), Story.CONDITIONS, tasks, say, things)
+		if note.get("if", []).is_empty() or not data.get("chapters", []).any(func(chapter: Variant) -> bool: return _object(chapter).get("id") == note.get("chapter")):
+			say.call("notes.%s" % note.get("id"), "needs a chapter and what has to happen first")
 	for id: String in _object(data.get("scenes")):
 		var one: Dictionary = _object(data["scenes"][id])
 		if one.get("lines", []).is_empty():
@@ -691,6 +700,20 @@ static func _crowd(here: String, all: Array, tasks: Dictionary, say: Callable, t
 				say.call(here, "do not know how to do %s" % clip)
 
 
+## data/usage.json: advice for every art that a player can learn, see ArtGuide.
+static func usage(file: String, data: Dictionary) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var say: Callable = func(field: String, what: String) -> void: found.append("%s: %s: %s" % [file, field, what])
+	for id: String in Array(StyleData.player_styles()) + StyleData.inners().keys():
+		if not data.has(id):
+			say.call(id, "is missing")
+	for id: String in data:
+		_texts(id, _object(data[id]), ["play", "good", "mind"], say)
+		if not _is_art(id):
+			say.call(id, "is no art")
+	return found
+
+
 static func _texts(here: String, one: Dictionary, fields: Array, say: Callable) -> void:
 	for field: String in fields:
 		var pages: Variant = one.get(field)
@@ -716,6 +739,8 @@ static func _story_words(here: String, all: Variant, known: PackedStringArray, t
 			say.call(here, "names a scene that does not exist: %s" % one)
 		elif kind == "film" and not StyleData.films().has(one.get_slice(":", 1)):
 			say.call(here, "names a film that does not exist: %s" % one)
+		elif kind == "card" and not _object(all_of_it).get("chapters", []).any(func(one_of_them: Dictionary) -> bool: return one_of_them.get("id") == one.get_slice(":", 1)):
+			say.call(here, "names a chapter that does not exist: %s" % one)
 		elif kind == "go" and not _object(all_of_it.get("areas")).has(one.get_slice(":", 1)):
 			say.call(here, "names an area that does not exist: %s" % one)
 		elif kind == "join" and not StyleData.schools().has(one.get_slice(":", 1)):

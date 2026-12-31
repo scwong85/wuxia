@@ -21,6 +21,11 @@ func before_each() -> void:
 	assert_true(game.rests() and game.hud.busy(), "the game waits for it")
 	assert_eq(game.record.story.ahead[0], "film:opening", "and it comes again if it is broken off")
 	game.film.cancel()
+	assert_eq(Array(game.record.story.ahead), ["card:prologue", "scene:wake"])
+	_run(0.2)
+	assert_true(game.card.open(), "then the name of the chapter")
+	assert_true(game.rests() and game.hud.busy())
+	game.card.skip()
 	assert_eq(Array(game.record.story.ahead), ["scene:wake"])
 
 
@@ -54,6 +59,7 @@ func _listen(answer: int = 0) -> void:
 		if not game.talk.open():
 			if game.record.story.ahead.is_empty():
 				return
+			game.card.skip()
 			_run(1.6)
 			if not game.talk.open():
 				return
@@ -335,7 +341,7 @@ func test_a_long_speech_comes_page_by_page() -> void:
 
 func test_a_scene_that_was_not_seen_comes_again() -> void:
 	var fresh: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(HeroRecord.begin("Fresh", 0, "").to_data())))
-	assert_eq(Array(fresh.story.ahead), ["film:opening", "scene:wake"])
+	assert_eq(Array(fresh.story.ahead), ["film:opening", "card:prologue", "scene:wake"])
 	var again: HeroRecord = HeroRecord.from_data(JSON.parse_string(JSON.stringify(game.record.to_data())))
 	assert_eq(Array(again.story.ahead), ["scene:wake"])
 	assert_eq(again.area, "yard")

@@ -12,7 +12,7 @@ class_name Story
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const MOST: int = 500  ## of each kind in a save
@@ -22,7 +22,7 @@ var seen: PackedStringArray = []
 var done: PackedStringArray = []
 var items: Dictionary[String, int] = {}  ## what the hero carries for the story, see "things"
 var leans: Dictionary[String, int] = {}  ## 问 and 断, counted and never shown
-var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "scene:x", "go:area"
+var ahead: PackedStringArray = []  ## what still has to be shown: "film:x", "card:chapter", "scene:x", "go:area"
 var follows: String = ""  ## the task that the player has picked to be shown first
 static var _chance: RandomNumberGenerator = RandomNumberGenerator.new()
 static var names: Callable  ## says what to press for "{strong}" in the text of a step
@@ -122,7 +122,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				news.append_array(happened("talk", what, hero))
 			"do":
 				news.append_array(happened("do", what, hero))
-			"film", "scene", "go", "choose":
+			"film", "card", "scene", "go", "choose":
 				ahead.append(effect)
 			"lend":
 				if what == "":
@@ -347,7 +347,7 @@ static func from_data(raw: Variant) -> Story:
 	made.seen = _list(raw.get("seen"), World.has_area)
 	made.done = _list(raw.get("done"), func(id: String) -> bool: return not World.task(id).is_empty())
 	made.ahead = _list(raw.get("ahead"), func(one: String) -> bool:
-		return one == "choose:gear" or one.begins_with("film:") and StyleData.films().has(one.get_slice(":", 1)) or one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
+		return one == "choose:gear" or one.begins_with("card:") and not Chapters.about(one.get_slice(":", 1)).is_empty() or one.begins_with("film:") and StyleData.films().has(one.get_slice(":", 1)) or one.begins_with("scene:") and not World.scene(one.get_slice(":", 1)).is_empty() or one.begins_with("go:") and World.has_area(one.get_slice(":", 1)))
 	for one: String in LEANS:
 		if raw.get("leans") is Dictionary and raw["leans"].has(one):
 			made.leans[one] = clampi(int(Loot._number(raw["leans"][one])), 0, 999)

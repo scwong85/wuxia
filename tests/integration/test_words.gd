@@ -77,6 +77,29 @@ func test_no_page_mixes_the_languages() -> void:
 				game.ledger.arts._point = point
 				game.ledger.refresh()
 				_look_at(game.ledger, "%s %d" % [id, point])
+		game.record.learn("huijing")
+		game.record.learn("beishuo")
+		for id: String in game.record.styles.keys() + game.record.inners.keys():
+			game.ledger.arts._open_guide(id)
+			_look_at(game.ledger, "guide, " + id)
+		game.ledger.arts.leave()
+		var flags: PackedStringArray = game.record.story.flags.duplicate()
+		QuestPage.on_notes = true
+		game.ledger.open("quests")
+		_look_at(game.ledger, "no notes")
+		for note: Dictionary in Notes.all():
+			for what: String in note["if"]:
+				if what.begins_with("flag:"):
+					game.record.story.flags.append(what.get_slice(":", 1))
+		game.ledger.refresh()
+		_look_at(game.ledger, "notes")
+		assert_gt(Notes.of(game.record).size(), 20)
+		QuestPage.on_notes = false
+		game.record.story.flags = flags
+		for one: Dictionary in Chapters.all():
+			game.card.show_chapter(one["id"])
+			_look_at(game.card, "card " + one["id"])
+			game.card.visible = false
 		game.ledger.open("gear")
 		for item: Dictionary in game.record.gear.duplicate():
 			game.ledger.bag._choose(item)

@@ -856,6 +856,14 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**Fights with a trick show it, arts explain themselves, the story keeps notes** (version 0.38.0, asked for by the user):
+
+- `LeadMark` is the one mark for whoever begins in a fight with One Voice: a gold band, a ring on the ground, a gold outline, everybody else pale. Off the screen a gold sign points there. Gold is used for nothing else in a fight, red stays "a blow is coming".
+- The first time a trick comes, nobody else strikes. After two falls the right way is said in plain words (`SetPiece.trick`), before all other captions. Whoever hits the wrong one hears so.
+- `ArtGuide` shows everything about one style or 内功: advice from `data/usage.json` (written by hand in both languages), its rule, each move with power, reach and waiting time from the data, the 变招 and the 相合. The page of the arts ("How to use") and the practice panel use the same. A new style needs an entry in `usage.json`; the data check says so.
+- `Notes` (札记) stand in the quest page: what the hero met on the main story that does not fit together, and the doubt it left. They are `notes` in `data/world.json` and follow from the flags of the story, so nothing more is saved.
+- `ChapterCard` is the page between two chapters. A chapter has a `motto` (its epithet) and a `painting`; the effect `card:<chapter>` shows it, and a `go:` right after it happens behind the page. The next chapter needs only its entry and `card:two` in the scene that ends chapter 1.
+
 **Scenes show whom they tell about, and calm people look calm** (version 0.37.1, asked for by the user):
 
 - `art/blender/build_poses.py` makes `poses.glb`: twelve clips without a model for what people do when nobody fights (sit, eat, drink, write, sit on the floor, stand with folded arms, lower a weapon and so on). `Person.live(clip)` takes one up with all that belongs to it: a stool, chopsticks, a cup, and the weapon put away. "broken" is only for the beaten.

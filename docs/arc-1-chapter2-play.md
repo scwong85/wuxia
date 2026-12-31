@@ -207,6 +207,8 @@ The script has the main quests, S2 to S4 and the well. **S1, S6 and S7 are only 
 
 ## 8. Repairs in chapter 1
 
+**Built in version 0.38.0.** A bot that plays the trick now beats the Kiln Master in one to two minutes without remedies and without falling. One that strikes whatever is near still can, but it takes longer and usually falls on the way.
+
 You were right about Aunt Jiu, and I looked at why.
 
 | What is wrong | What I'd do |

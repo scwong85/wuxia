@@ -1,8 +1,11 @@
 class_name QuestPage
 ## All quests: the main story with its chapter on the left, side quests and bounties on the right, and what is done.
 ## One of them can be followed: it then stands first on the screen.
+## A second view holds the notes on the main story: what does not add up, and what the hero makes of it. See Notes.
 
 const BEHIND: int = 3  ## so many steps that are done are still shown
+
+static var on_notes: bool = false  ## the second view is open
 
 var _book: Ledger
 
@@ -13,8 +16,46 @@ func _init(book: Ledger) -> void:
 
 func show_in(hero: HeroRecord) -> void:
 	var both: HBoxContainer = _book.columns()
-	var left: VBoxContainer = Screen.column(both, 1.0, 8)
-	var right: VBoxContainer = Screen.column(both, 1.0, 8)
+	var sides: Array[VBoxContainer] = [Screen.column(both, 1.0, 8), Screen.column(both, 1.0, 8)]
+	var views: HBoxContainer = Screen.row(sides[0], 10)
+	for one: Array in [["Quests", false], ["Notes", true]]:
+		var tab: Button = Screen.option(views, one[0], _turn.bind(one[1]), on_notes == one[1])
+		tab.name = one[0]
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if on_notes:
+		_notes(hero, sides)
+	else:
+		_quests(hero, sides[0], sides[1])
+
+
+func _turn(to_notes: bool) -> void:
+	on_notes = to_notes
+	_book.refresh()
+
+
+## The newest chapter first, and in it everything in the order of the story.
+func _notes(hero: HeroRecord, sides: Array[VBoxContainer]) -> void:
+	Screen.words(sides[1], "What doesn't add up", 24, 1.0, PaperTheme.SEAL)
+	var chapters: Array = Chapters.all().duplicate()
+	chapters.reverse()
+	var any: bool = false
+	for chapter: Dictionary in chapters:
+		var mine: Array[Dictionary] = Notes.of(hero).filter(func(note: Dictionary) -> bool: return note["chapter"] == chapter["id"])
+		if mine.is_empty():
+			continue
+		Screen.words(sides[0], Chapters.title(chapter["id"]), 19, 0.9)
+		Screen.words(sides[1], "", 19)
+		any = true
+		for i: int in mine.size():
+			var card: VBoxContainer = Screen.slip(sides[0 if i < ceili(mine.size() / 2.0) else 1], 0.8)
+			Screen.words(card, mine[i]["head"], 21, 1.0, PaperTheme.SEAL)
+			Screen.words(card, mine[i]["fact"], 18)
+			Screen.words(card, mine[i]["doubt"], 18, 1.0, Color("#33506f"))
+	if not any:
+		Screen.words(sides[0], "Nothing yet. What you hear and find for yourself is written down here.", 19, 0.8)
+
+
+func _quests(hero: HeroRecord, left: VBoxContainer, right: VBoxContainer) -> void:
 	var now: Array[String] = hero.story.in_order()
 	Screen.words(left, "主线 Main story", 24, 1.0, PaperTheme.SEAL)
 	if Chapters.of(hero) != "":

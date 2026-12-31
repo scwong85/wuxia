@@ -22,6 +22,10 @@ var title: TitlePanel
 var choice: ChoicePanel
 var talk: TalkPanel
 var film: FilmPanel
+var card: ChapterCard
+var _noted: PackedStringArray = []  ## notes that the player has been told of
+var _noted_for: HeroRecord
+var _story_size: int = -1
 var shop: ShopPanel
 var board: BoardPanel  ## the notices with the bounties
 var followers: Array[Follower] = []  ## who walks with this hero
@@ -105,7 +109,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		for id: String in StyleData.world()["areas"]:
 			if World.is_zone(id):
 				World.grounds[id] = int(options["ground"])
-	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new(), FilmPanel.new()]:
+	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new(), FilmPanel.new(), ChapterCard.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
 			_banner = panel
@@ -113,6 +117,8 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 			choice = panel
 		elif panel is FilmPanel:
 			film = panel
+		elif panel is ChapterCard:
+			card = panel
 		elif panel is TalkPanel:
 			talk = panel
 		elif panel is ShopPanel:
@@ -138,6 +144,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 	film.ended.connect(func() -> void:
 		if record != null and not title.visible and not record.story.ahead.is_empty() and record.story.ahead[0].begins_with("film:"):
 			record.story.ahead.remove_at(0))
+	card.covered.connect(_on_covered)
 	title.wants_settings.connect(func(tab: String) -> void: hud.settings.open(tab))
 	camera.jump_to(start_at)
 	if auto_play:
@@ -797,7 +804,9 @@ func lesson() -> String:
 		return ""
 	if record.opening():
 		return record.story.step_text(World.opening()["task"])
-	return record.story.step_text(_lesson_now()) if _lesson_now() != "" else ""
+	if _lesson_now() != "":
+		return record.story.step_text(_lesson_now())
+	return zone.lesson() if zone != null else ""
 
 
 ## A task that teaches ("lesson") tells its steps like the prologue, and no enemy comes near before it is over.
@@ -836,6 +845,7 @@ func _let_the_move_end(delta: float) -> void:
 
 ## What the story still wants to show comes when nothing else is open.
 func _go_ahead() -> void:
+	_look_at_notes()
 	if record == null or in_run() or record.story.ahead.is_empty() or _playing != "" or _breath > 0.0 or not _later.is_empty() or title.visible or choice.open() or hud.busy() or not hero.alive():
 		return
 	if record.opening() and not World.in_opening(area()):
@@ -843,6 +853,12 @@ func _go_ahead() -> void:
 	var next: String = record.story.ahead[0]
 	if next.begins_with("film:"):
 		film.start(next.get_slice(":", 1))
+		return
+	if next.begins_with("card:"):
+		if auto_play:
+			record.story.ahead.remove_at(0)
+		else:
+			card.show_chapter(next.get_slice(":", 1))
 		return
 	if next == "choose:gear":
 		_offer_gear(_good_pieces(), next)
@@ -861,6 +877,29 @@ func _go_ahead() -> void:
 	record.story.ahead.remove_at(0)
 	if shared.keeps():
 		walk_to(next.get_slice(":", 1))
+
+
+## Something new that does not add up is written down, see Notes.
+func _look_at_notes() -> void:
+	if record == null or _story_size == record.story.flags.size() + record.story.done.size():
+		return
+	_story_size = record.story.flags.size() + record.story.done.size()
+	var now_known: PackedStringArray = Notes.ids(record)
+	for note: Dictionary in Notes.of(record):
+		if not _noted.has(note["id"]) and _noted_for == record:
+			hud.toast(Words.say("Noted: %s") % note["head"], PaperTheme.INK, 5.0)
+	_noted = now_known
+	_noted_for = record
+
+
+## Behind the page of a new chapter the hero is brought to where it begins.
+func _on_covered() -> void:
+	if record == null or record.story.ahead.is_empty() or not record.story.ahead[0].begins_with("card:"):
+		return
+	record.story.ahead.remove_at(0)
+	if not record.story.ahead.is_empty() and record.story.ahead[0].begins_with("go:") and shared.keeps():
+		walk_to(record.story.ahead[0].get_slice(":", 1))
+		record.story.ahead.remove_at(0)
 
 
 ## A scene that looks at a place waits until those who belong there have come, but not for long.
@@ -1824,7 +1863,7 @@ func nearby() -> Dictionary:
 
 ## Alone, the world waits while its hero reads or talks.
 func rests() -> bool:
-	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible or film.visible)
+	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible or film.visible or card.visible)
 
 
 ## A phone may never come back to a game it has put aside.

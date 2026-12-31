@@ -1,6 +1,7 @@
 class_name ArtsPage
 extends RefCounted
-## The page of the book with the arts: three large cards for what is in use, the choice of another, and the 经脉图 of each.
+## The page of the book with the arts: three large cards for what is in use, the choice of another, the 经脉图 of each,
+## and the guide, which tells of everything that was learned how it is used.
 
 const ROLES: PackedStringArray = ["Set 1", "Set 2", "内功"]
 
@@ -8,6 +9,7 @@ var _book: Ledger
 var _chart: String = ""  ## the art whose 经脉图 is open
 var _place: int = -1  ## the hand (0, 1) or 内功 (2) for which another art is being chosen
 var _point: int = 1
+var _guide: String = ""  ## the art whose guide is open
 
 
 func _init(book: Ledger) -> void:
@@ -17,12 +19,15 @@ func _init(book: Ledger) -> void:
 func leave() -> void:
 	_chart = ""
 	_place = -1
+	_guide = ""
 
 
 ## One step back. False when there is none.
 func back() -> bool:
-	var was: bool = _chart != "" or _place >= 0
-	if _chart != "":
+	var was: bool = _chart != "" or _place >= 0 or _guide != ""
+	if _guide != "":
+		_guide = ""
+	elif _chart != "":
 		_chart = ""
 	else:
 		_place = -1
@@ -33,7 +38,9 @@ func show_in(hero: HeroRecord) -> void:
 	if hero.opening():
 		Screen.words(_book.rows, "At the Spring Trial you fight with borrowed weapons, and without 内功. Once you have a master, their arts stand here.", 22)
 		return
-	if not hero.art(_chart).is_empty():
+	if not hero.art(_guide).is_empty():
+		_guide_page(hero)
+	elif not hero.art(_chart).is_empty():
 		_chart_page(hero, _chart)
 	elif _place >= 0:
 		_change_page(hero)
@@ -96,7 +103,10 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 		if not HeroRecord.ways_at(id, gate).is_empty():
 			_way_line(text, hero, id, gate)
 	var foot: HBoxContainer = Screen.row(box, 8)
-	var chart: Button = Screen.main_button(foot, "经脉图", _open_chart.bind(id))
+	var guide: Button = Screen.main_button(foot, "How to use", _open_guide.bind(id))
+	guide.name = "Guide%d" % place
+	guide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var chart: Button = Screen.button(foot, "经脉图", _open_chart.bind(id))
 	chart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if hero.calls(id):
 		PaperTheme.stand_out(chart)
@@ -216,6 +226,7 @@ func _change_page(hero: HeroRecord) -> void:
 			Screen.words(card, "With all pages you can piece it together. No sect teaches it, so it grows at full speed." if hero.wanders(id) else "With all pages you can piece it together (偷学). What belongs to another sect then grows at half speed.", 17, 0.8)
 			continue
 		Screen.plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.8)
+		Screen.button(line, "How to use", _open_guide.bind(id))
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))
 		if hero.calls(id):
 			PaperTheme.stand_out(chart)
@@ -242,6 +253,36 @@ func _take(hero: HeroRecord, id: String) -> void:
 		hero.hold(_place, id)
 	_place = -1
 	_book.changed()
+
+
+# --- How to use it
+
+func _open_guide(id: String) -> void:
+	_guide = id
+	_book.refresh()
+
+
+## On the left everything that the hero has learned, on the right all about one of them.
+func _guide_page(hero: HeroRecord) -> void:
+	var both: HBoxContainer = _book.columns()
+	var list: VBoxContainer = Screen.column(both, 0.34, 6)
+	Screen.button(list, "Back", _book.cancel).size_flags_horizontal = Control.SIZE_FILL
+	for part: Array in [["Styles", hero.styles.keys()], ["内功", hero.inners.keys()]]:
+		Screen.words(list, part[0], 17, 0.7)
+		for id: String in part[1]:
+			var one: Button = Screen.option(list, Screen.art_name(id), _open_guide.bind(id), id == _guide)
+			one.name = "Guide_" + id
+			one.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if id in [hero.inner, hero.hand(0), hero.hand(1)]:
+				Screen.words(list, "in use", 14, 0.6)
+	var side: VBoxContainer = Screen.column(both, 1.0, 10)
+	side.name = "Guide"
+	var place: int = hero.in_hands().find(_guide)
+	var opts: Dictionary = {"tier": hero.tier(_guide), "ways": range(3).map(func(i: int) -> int: return hero.way(_guide, i)), "way": hero.way(_guide, Ways.INNER_TIER - 1),
+		"inner": hero.inner, "known": hero.inners.keys(), "styles": hero.styles.keys()}
+	if place >= 0 and not _book.game.in_run() and _book.game.may_change():
+		opts["show"] = _show_move.bind(place)
+	ArtGuide.show_art(side, _guide, opts)
 
 
 # --- 经脉图
@@ -293,7 +334,7 @@ func _about_point(side: VBoxContainer, hero: HeroRecord, id: String, level: int)
 	var place: int = hero.in_hands().find(id)
 	if gate >= 0 and place >= 0 and not _book.game.in_run():
 		var move: String = _new_move(id, gate + 1)
-		Screen.button(top_line, Words.say("Show %s") % StyleData.find_move(move)["name"], _show_move.bind(place, move))
+		Screen.button(top_line, Words.say("Show %s") % StyleData.find_move(move)["name"], _show_move.bind(move, place))
 	if _point <= level:
 		Screen.words(side, "Reached.", 18, 0.7)
 	elif float(one["points"]) < Mastery.NEEDS[_point]:
@@ -334,7 +375,7 @@ static func _new_move(id: String, tier: int) -> String:
 
 
 ## Closes the book, and the hero performs it.
-func _show_move(place: int, move: String) -> void:
+func _show_move(move: String, place: int) -> void:
 	_book.close()
 	if _book.game.hero.state == Fighter.Kind.FREE and _book.game.hero.leap == null:
 		_book.game.hero.slot = place

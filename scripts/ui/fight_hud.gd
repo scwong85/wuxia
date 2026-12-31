@@ -226,12 +226,21 @@ func gain(line: String, ink: Color = PaperTheme.INK) -> void:
 
 
 ## Somebody says something while the game goes on, as under a film. One after the other; nothing waits for it.
-func caption(who: String, text: String) -> void:
+## What helps in a fight is said `now`, before all that can wait.
+func caption(who: String, text: String, now: bool = false) -> void:
 	var told: String = Words.say(text)
 	var chinese: bool = told.length() > 0 and told.unicode_at(mini(1, told.length() - 1)) > 0x2E00
-	_captions.append({"who": Words.say(who) if who != "" else "", "text": told, "left": 1.8 + told.length() * (0.17 if chinese else 0.06), "age": 0.0})
+	var long: float = 1.8 + told.length() * (0.17 if chinese else 0.06)
+	var line: Dictionary = {"who": Words.say(who) if who != "" else "", "text": told, "left": long, "long": long, "age": 0.0, "now": now}
+	var place: int = _captions.size()
+	if now:
+		place = _captions.filter(func(one: Dictionary) -> bool: return one["now"]).size()
+		if place == 0 and not _captions.is_empty():  # the other one starts again afterwards
+			_captions[0]["left"] = _captions[0]["long"]
+			_captions[0]["age"] = 0.0
+	_captions.insert(place, line)
 	if _captions.size() > 6:
-		_captions.remove_at(1)
+		_captions.remove_at(_captions.size() - 2)
 
 
 func _pass_time(delta: float) -> void:
@@ -448,11 +457,11 @@ func _draw_bars() -> void:
 		if _arena.camera.is_position_behind(head):
 			continue
 		var at: Vector2 = _arena.camera.unproject_position(head)
-		if dummy.health < dummy.most_health and not great:
+		if dummy.health < dummy.most_health and not great and dummy.dull == 1.0:  # only what matters now
 			_bar(at - Vector2(32, 0), Vector2(64, 5), dummy.health / dummy.most_health, PaperTheme.INK)
 		if dummy.ward != Damage.Ward.NONE and not great:
 			_draw_ward(at + Vector2(-48, 3), dummy, 14.0)
-		if dummy.posture.value > 0.0 and not great:
+		if dummy.posture.value > 0.0 and not great and dummy.dull == 1.0:
 			_bar(at - Vector2(32, -8), Vector2(64, 4), dummy.posture.value / dummy.posture.most, Color(0.80, 0.56, 0.20))
 		for layer: int in roundi(dummy.chill):
 			_bars.draw_circle(at + Vector2(-28 + layer * 11, 18), 4.0, Color(0.20, 0.42, 0.62))

@@ -11,6 +11,8 @@ var _index: int  ## the spot
 var _about: Dictionary
 var _tide: int = 0
 var _said: Dictionary[String, bool] = {}
+var _stood: bool = true
+static var falls: Dictionary[String, int] = {}  ## how often the hero has fallen in which of these fights since the game was started
 
 
 static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
@@ -28,6 +30,29 @@ func _init(game: Journey, index: int, about: Dictionary) -> void:
 	_game = game
 	_index = index
 	_about = about
+
+
+## Falling teaches: after the first time the trick is said plainly, after the second it stays on the screen.
+func fallen() -> int:
+	return falls.get(_about["kind"], 0)
+
+
+func count_falls() -> void:
+	var stands: bool = _game.hero.alive()
+	if _stood and not stands and busy():
+		falls[_about["kind"]] = fallen() + 1
+		_said.erase("plain")
+	_stood = stands
+
+
+## The trick in one plain line, or "".
+func trick() -> String:
+	return ""
+
+
+## What stays on the screen.
+func lesson() -> String:
+	return trick() if fallen() >= 2 and busy() else ""
 
 
 ## Everybody makes the band move; a piece only says how.
@@ -85,6 +110,11 @@ func band(number: int = 0) -> Band:
 	return _game.bands[_game.zone.layout["spots"][_index]["bands"][number]]
 
 
+## Whether this one belongs to the fight.
+func has(one: Band) -> bool:
+	return range(bands()).any(func(i: int) -> bool: return band(i) == one)
+
+
 func bands() -> int:
 	return _game.zone.layout["spots"][_index]["bands"].size()
 
@@ -110,7 +140,7 @@ func _follow(tide: int) -> void:
 func _say(key: String, who: String, text: String) -> void:
 	if not _said.has(key):
 		_said[key] = true
-		_game.hud.caption(World.person(who)["name"] if who != "" else "", text)
+		_game.hud.caption(World.person(who)["name"] if who != "" else "", text, true)
 
 
 func _heroes() -> Array[Fighter]:

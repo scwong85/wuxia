@@ -6281,7 +6281,7 @@
 					"gives": ["flag:inn_quiet", "xp:110", "scene:inn_after"]
 				}
 			],
-			"play": { "kind": "leads", "times": 6, "who": "m_jiu", "holds": 13 },
+			"play": { "kind": "leads", "times": 6, "who": "m_jiu", "holds": 14 },
 			"act": {
 				"kind": "read",
 				"at": [-6, -6.6],
@@ -6883,7 +6883,7 @@
 					"waits": ["!flag:kiln_seen"]
 				}
 			],
-			"play": { "kind": "kiln", "who": "m_huo", "kneels": [-34, -11], "holds": 13 }
+			"play": { "kind": "kiln", "who": "m_huo", "kneels": [-34, -11], "holds": 16 }
 		},
 		"smallkiln": {
 			"name": "冷窑",

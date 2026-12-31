@@ -94,7 +94,7 @@ func think(delta: float, nearest: Callable) -> void:
 			continue
 		if foe.mind.granted or foe.mind.busy():
 			left -= foe.mind.cost()
-		elif foe.mind.wants_turn():
+		elif foe.mind.wants_turn() and not foe.hushed:
 			asking.append(foe)
 	# Whoever has waited longest goes first. Someone important never waits for fodder.
 	asking.sort_custom(func(a: Foe, b: Foe) -> bool: return a.mind.rest - a.mind.cost() < b.mind.rest - b.mind.cost())
@@ -129,7 +129,7 @@ func _sing(delta: float, nearest: Callable) -> void:
 		return
 	_beat = BEAT
 	for foe: Foe in voices:
-		if foe.state == Fighter.Kind.FREE:
+		if foe.state == Fighter.Kind.FREE and not foe.hushed:
 			var own: Dictionary = next if foe.rank() == "fodder" else foe.mind.fitting(nearest.call(foe))
 			if not own.is_empty():
 				foe.mind.join_in(own, nearest.call(foe))
