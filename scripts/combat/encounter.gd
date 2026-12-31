@@ -12,6 +12,7 @@ const TURNS: int = 2  ## how many fodder attack at once against one hero
 var foes: Array[Foe] = []
 var waves: int = 0
 var players: int = 1
+var bolder: int = 0  ## so many more than usual strike at once
 var tier: int = 1  ## harder dungeons let more strike at once, and sooner
 var _breath: float = 0.0
 var _beat: float = 1.6  ## seconds until the chorus strikes, see "chorus" in data/enemies.json
@@ -87,7 +88,7 @@ func let_in(tide: int) -> void:
 
 ## `nearest` finds the hero that an enemy goes for.
 func think(delta: float, nearest: Callable) -> void:
-	var left: int = TURNS + players - 1 + int(tier >= 2) + int(tier >= 4)
+	var left: int = TURNS + players - 1 + int(tier >= 2) + int(tier >= 4) + bolder
 	var asking: Array[Foe] = []
 	for foe: Foe in foes:
 		if not foe.alive():

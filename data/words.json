@@ -2842,7 +2842,6 @@
 		"Turn the signpost": "转动路牌",
 		"Something came out of the reeds with a hook in its hand. Of course it did. You don't often get forty people who'll walk past you with their purses on, and never look up.": "苇子一分，钻出人来，手里提着铁钩。这也难怪。四十个人排着队打你门前过，身上带着钱袋，头也不回一下，这样的买卖上哪里找去？",
 		"One of the shovels was lying in the road. The line closed up over the place as if there'd never been anybody in it.": "路上丢着一把铁锹。前后的人往当中一靠，那空处便没有了，好像从来就没有过这么一个人。",
-		"Dragged off into the reeds. %d are still walking.": "有人给掳进苇丛去了，还剩 %d 人在走。",
 		"He sat down in the road, quite softly. And the woman behind him stepped over his legs, and she took the shovel off his shoulder as she did it. “There's been a flood,” she said. “Next town over.” He got up and went to the back of the line.": "他软软坐倒在路上。身后那人从他腿上跨了过来，顺手接过他肩上的铁锹。「发大水了。」那人道，「就在下一处。」他爬起身来，自去排在末尾。",
 		"Turn this post": "转这块牌",
 		"They're being dragged off": "有人要给掳走了",
@@ -3014,7 +3013,19 @@
 		"A very old onion.": "一棵陈年老葱。",
 		"Dirt, and under it, dirt.": "土。土底下，还是土。",
 		"Silver found": "所得银两",
-		"The ink on the ground is what a sentry sees. Stay out of it, or strike from behind: the first blow counts double.": "地上墨痕所及，便是哨兵看得见的地方。避开它，或绕到背后下手，头一击力道加倍。"
+		"The ink on the ground is what a sentry sees. Stay out of it, or strike from behind: the first blow counts double.": "地上墨痕所及，便是哨兵看得见的地方。避开它，或绕到背后下手，头一击力道加倍。",
+		"They go wherever a signpost points. Turn the post in front of them": "他们只认路牌，牌子指哪儿便走哪儿。先把他们跟前这块转过去",
+		"Turn the other two posts as well. Then the road is a ring, and they'll keep coming past the same scarecrow": "把另外两块路牌也转过来。路成了圈，他们便总要打同一个草人跟前过",
+		"Let them come past the scarecrow three times, until they notice. Strike down the raiders who grab at them": "让他们走过草人三回，自己醒悟过来。有水寇来掳人，便将他打倒",
+		"Feng counted them. Then he counted them again, and it still didn't come out to forty. “They got the rest of us out there,” he said, and nodded at the reeds. “We'll go and look for them. This time we'll know where we're going.”": "老冯把人点了一遍，又点了一遍，怎么也凑不足四十。「那几个叫水寇掳进苇荡里去了。」他道，「我们自己找去。这一回，总算晓得要往哪里走了。」",
+		"So if the hand pointed somewhere else, they'd go somewhere else. And if every hand along here pointed around in a ring, they'd have to come past the same things again and again. Sooner or later somebody was going to notice.": "你心中一动：手指向哪边，他们便往哪边去。倘若这一带的路牌，块块都往圈里指，他们便只好在原地兜圈子，同一样东西看上一回、两回、三回，总有人会觉出不对来。",
+		"One time the wind had blown the signpost around, and they came by here twice in one afternoon. The second time, the one in front stopped and scratched his head at my teapot. I thought he had it. Then some helpful soul went and put the post straight.": "有一回大风把路牌吹转了向，他们半天里打这儿过了两趟。第二趟上，领头那人瞧着我这把茶壶，站住了直挠头，眼看就要想起什么来了。偏有个热心肠的，跑去把牌子扶正了。",
+		"He's after the walkers. Strike him down": "他要掳人，打倒他",
+		"Raiders are dragging the walkers off! Strike them down": "水寇来掳人了！快将他们打倒",
+		"Dragged off into the reeds. %d are still walking. Bring all forty through for the best reward.": "有人给掳进苇丛去了，还剩 %d 人在走。四十人都保住，谢礼最厚。",
+		"They go wherever the posts point. Turn all three into a ring. Let them pass the scarecrow three times, and strike down the raiders who grab at them.": "路牌指哪里，他们便走哪里。把三块都转过来，让路成个圈。等他们走过草人三回，其间有水寇掳人，便打倒他。",
+		"X quests": "X 任务",
+		"X notes": "X 札记"
 	},
 	"en": {
 		"刀手": "Bladesman",

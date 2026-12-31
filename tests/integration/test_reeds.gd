@@ -171,14 +171,18 @@ func test_raiders_drag_some_of_them_off_when_nobody_helps() -> void:
 	_in_the_reeds(["column_met", "post_one", "ring_closed"], 3)
 	_clear_the_land()
 	var march: March = _play(March)
+	var seals: Dictionary = {}
 	for i: int in 800:
 		if march.awake:
 			break
 		game.hero.health = game.hero.most_health
 		game.hero.position = march.place([0, 0])
 		_run(0.25)
+		for one: Dictionary in march.signs():
+			seals[one["seal"]] = one["text"]
 	assert_true(march.awake, "it goes on all the same")
 	assert_lt(march.count(), 40)
+	assert_true(seals.has("打"), "a sign over the raider says what to do")
 	assert_gte(march.count(), March.FEWEST)
 	assert_false(_flag("column_all"))
 

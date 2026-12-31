@@ -3268,7 +3268,8 @@
 					"text": [
 						"~Your aunt had started taking in the bowls. She was doing it fast, and she wasn't looking at the road. “They came by four days ago,” she said. “And four days before that. They don't hurt anybody. They only say it, going past, and they're so nice about it.”",
 						"Last time the potter was sitting right where you're sitting. He was telling me about his kiln. And he got up in the middle of a word and went along.",
-						"~“What do they say?” “Honey,” said your aunt, “I put my fingers in my ears.”"
+						"~“What do they say?” “Honey,” said your aunt, “I put my fingers in my ears.”",
+						"One time the wind had blown the signpost around, and they came by here twice in one afternoon. The second time, the one in front stopped and scratched his head at my teapot. I thought he had it. Then some helpful soul went and put the post straight."
 					]
 				},
 				{
@@ -7401,13 +7402,16 @@
 					"at": [20, 22]
 				},
 				{
-					"text": "They go where the posts point. Turn the first one",
+					"text": "They go wherever a signpost points. Turn the post in front of them",
 					"goal": "flag:post_one",
 					"at": [20, 22.4]
 				},
-				{ "text": "Turn the other two, and the road is a ring", "goal": "flag:ring_closed" },
 				{
-					"text": "Keep the raiders off the people until they've come by the scarecrow three times",
+					"text": "Turn the other two posts as well. Then the road is a ring, and they'll keep coming past the same scarecrow",
+					"goal": "flag:ring_closed"
+				},
+				{
+					"text": "Let them come past the scarecrow three times, until they notice. Strike down the raiders who grab at them",
 					"goal": "flag:column_awake"
 				},
 				{
@@ -7423,6 +7427,11 @@
 					"if": ["flag:column_all"],
 					"text": "All forty walked home. They left their shovels with you, in a row against the tea stand, very straight. “In case somebody does need help,” said Feng.",
 					"gives": ["xp:520", "silver:160", "page:own:3", "choose:gear", "stuff:jade:2"]
+				},
+				{
+					"if": ["!flag:column_all"],
+					"text": "Feng counted them. Then he counted them again, and it still didn't come out to forty. “They got the rest of us out there,” he said, and nodded at the reeds. “We'll go and look for them. This time we'll know where we're going.”",
+					"gives": ["xp:420", "silver:110", "page:own:2", "choose:gear"]
 				}
 			]
 		},
@@ -9302,6 +9311,11 @@
 				{
 					"who": "",
 					"text": "There was a post where the road split, with a board on it, and the board said NEXT TOWN and had a hand painted on it, pointing. Nobody in the line looked at you, and nobody looked at anybody else. But every one of them looked up at the hand.",
+					"at": [20, 24]
+				},
+				{
+					"who": "",
+					"text": "So if the hand pointed somewhere else, they'd go somewhere else. And if every hand along here pointed around in a ring, they'd have to come past the same things again and again. Sooner or later somebody was going to notice.",
 					"at": [20, 24]
 				}
 			],

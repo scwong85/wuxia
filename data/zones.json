@@ -5143,7 +5143,8 @@
 				{ "piece": "high", "count": 3, "road": 4 },
 				{ "piece": "stele", "count": 5, "road": 2 },
 				{ "piece": "stray", "count": 7, "road": 6 }
-			]
+			],
+			"sterner": 4
 		},
 		"oldcamp": {
 			"half": [120, 100],
@@ -5741,7 +5742,8 @@
 				{ "piece": "high", "count": 3, "road": 4 },
 				{ "piece": "stele", "count": 3, "road": 2 },
 				{ "piece": "stray", "count": 6, "road": 5 }
-			]
+			],
+			"sterner": 5
 		}
 	},
 	"traits": {
@@ -7819,7 +7821,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 16,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 4 },
@@ -7831,7 +7834,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 62,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 3 },
@@ -7843,7 +7847,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 104,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 3, "archer": 1 },
@@ -7855,7 +7860,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 146,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 4 },
@@ -7867,7 +7873,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 186,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 3 },
@@ -7879,7 +7886,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 226,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				},
 				{
 					"foes": { "raider": 4 },
@@ -7891,7 +7899,8 @@
 					"called": true,
 					"wave": 1,
 					"after": 262,
-					"if": ["task:nexttown"]
+					"if": ["task:nexttown"],
+					"sterner": 2
 				}
 			],
 			"play": {
@@ -8309,7 +8318,8 @@
 					"if": ["!flag:luo_down"],
 					"waits": ["!flag:luo_met"],
 					"gives": ["flag:luo_down", "xp:160", "silver:80"],
-					"gear": 1
+					"gear": 1,
+					"sterner": 3
 				}
 			],
 			"play": {

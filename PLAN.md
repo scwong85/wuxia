@@ -856,6 +856,12 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**After the first play of chapter 2** (version 0.40.2):
+
+- The button "Notes" on the quest page never worked: a `Callable` of a page that nobody kept. The book keeps the page now, X switches between the two, and a test presses the buttons.
+- Next Town Over explains itself: the aunt and the meeting say why a ring helps, the steps say what to do, and the sign stands over the raider to strike (打) and no longer over his victim (救). Whoever lost some of the forty hears it from Feng.
+- `sterner` in a zone or a band makes its enemies as many levels stronger, and from 4 on one more strikes at once. White Reeds 4, Old Camp Valley 5, Big Luo 3, the raiders around the walkers 2. Measured with a bot of level 10 with grown arts: a group used to cost it about 10% of its health, now 20 to 30%.
+
 **The map has a button** (version 0.40.1, asked for by the user): `map` is an action like the others, M and D-pad up, and both can be changed in the settings. Whoever had given that button away keeps it, and the map takes a free one. The small map shows which button it is.
 
 **The Old Camp Valley** (version 0.40.0, asked for by the user; step 3 of `docs/arc-1-chapter2-play.md`):

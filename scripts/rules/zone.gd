@@ -220,6 +220,8 @@ func _band(one: Dictionary) -> void:
 		one["tier"] = _tier(Terrain.pair(one["at"]))
 	for kind: String in one["foes"]:
 		_foes += int(one["foes"][kind]) * int(not World.is_extra(one))
+	if _about.has("sterner") and not one.has("sterner"):  # as many levels stronger, see Foe; from 4 on one more of them strikes at once
+		one["sterner"] = int(_about["sterner"])
 	_made["bands"].append(one)
 
 

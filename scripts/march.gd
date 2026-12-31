@@ -40,6 +40,7 @@ var _baits: Array[Follower] = []
 var _posts: Array[Node3D] = []
 var _stands: Dictionary[int, float] = {}
 var _met: bool = false
+var _warned: Dictionary[int, bool] = {}  ## bands that the player has been told of
 
 
 func _init(game: Journey, index: int, about: Dictionary) -> void:
@@ -88,7 +89,7 @@ func status() -> String:
 
 
 func trick() -> String:
-	return "They go wherever the posts point. Turn all three, and keep the raiders off the people."
+	return "They go wherever the posts point. Turn all three into a ring. Let them pass the scarecrow three times, and strike down the raiders who grab at them."
 
 
 func back() -> float:
@@ -393,7 +394,26 @@ func _lead_baits(delta: float) -> void:
 		for foe: Foe in band(i).foes:
 			if not foe.foes.has(_baits[0]):
 				foe.foes.append_array(_baits)
+				if not _warned.has(i):
+					_warned[i] = true
+					_game.hud.toast("Raiders are dragging the walkers off! Strike them down", PaperTheme.SEAL, 5.0)
 				_say("raiders", "", "Something came out of the reeds with a hook in its hand. Of course it did. You don't often get forty people who'll walk past you with their purses on, and never look up.")
+
+
+## The raider nearest to each part of the column that has been hurt.
+func _grabbing() -> Array[Foe]:
+	var made: Array[Foe] = []
+	for one: Follower in _baits:
+		if one.health >= one.most_health - 0.5:
+			continue
+		var found: Foe = null
+		for i: int in bands():
+			for foe: Foe in band(i).foes:
+				if foe.alive() and (found == null or foe.position.distance_to(one.position) < found.position.distance_to(one.position)):
+					found = foe
+		if found != null and not made.has(found):
+			made.append(found)
+	return made
 
 
 func in_the_way() -> Array[Fighter]:
@@ -433,7 +453,7 @@ func _lose_one() -> void:
 		_bodies[who].queue_free()
 		_bodies.erase(who)
 	_say("dragged", "", "One of the shovels was lying in the road. The line closed up over the place as if there'd never been anybody in it.")
-	_game.hud.toast(Words.say("Dragged off into the reeds. %d are still walking.") % count(), PaperTheme.SEAL, 4.0)
+	_game.hud.toast(Words.say("Dragged off into the reeds. %d are still walking. Bring all forty through for the best reward.") % count(), PaperTheme.SEAL, 4.0)
 
 
 ## Whoever is struck down sits, and the next one takes over. It does not stop them.
@@ -547,9 +567,8 @@ func signs() -> Array[Dictionary]:
 	for i: int in _posts.size():
 		if turned & (1 << i) == 0 and (i == 0 or turned & 1 != 0):
 			made.append(LeadMark.sign_over(_posts[i].position + Vector3(0, 3.0, 0), "转", "Turn this post"))
-	for one: Follower in _baits:
-		if one.health < one.most_health - 0.5:
-			made.append({"at": one.position + Vector3(0, 2.6, 0), "seal": "救", "ink": PaperTheme.SEAL, "text": "They're being dragged off", "always": true})
+	for foe: Foe in _grabbing():
+		made.append({"at": foe.position + Vector3(0, 2.8, 0), "seal": "打", "ink": PaperTheme.SEAL, "text": "He's after the walkers. Strike him down", "always": true})
 	if front().distance_to(_game.hero.position) > 16.0:
 		made.append({"at": front() + Vector3(0, 2.5, 0), "seal": "众", "ink": PaperTheme.INK, "text": "The people with the shovels", "always": true})
 	return made
