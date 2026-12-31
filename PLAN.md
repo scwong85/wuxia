@@ -856,6 +856,14 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**Fights with a trick show it, arts explain themselves, the story keeps notes** (version 0.38.0, asked for by the user):
+
+- `LeadMark` is the one mark for whoever begins in a fight with One Voice: a gold band, a ring on the ground, a gold outline, everybody else pale. Off the screen a gold sign points there. Gold is used for nothing else in a fight, red stays "a blow is coming".
+- The first time a trick comes, nobody else strikes. After two falls the right way is said in plain words (`SetPiece.trick`), before all other captions. Whoever hits the wrong one hears so.
+- `ArtGuide` shows everything about one style or 内功: advice from `data/usage.json` (written by hand in both languages), its rule, each move with power, reach and waiting time from the data, the 变招 and the 相合. The page of the arts ("How to use") and the practice panel use the same. A new style needs an entry in `usage.json`; the data check says so.
+- `Notes` (札记) stand in the quest page: what the hero met on the main story that does not fit together, and the doubt it left. They are `notes` in `data/world.json` and follow from the flags of the story, so nothing more is saved.
+- `ChapterCard` is the page between two chapters. A chapter has a `motto` (its epithet) and a `painting`; the effect `card:<chapter>` shows it, and a `go:` right after it happens behind the page. The next chapter needs only its entry and `card:two` in the scene that ends chapter 1.
+
 **Scenes show whom they tell about, and calm people look calm** (version 0.37.1, asked for by the user):
 
 - `art/blender/build_poses.py` makes `poses.glb`: twelve clips without a model for what people do when nobody fights (sit, eat, drink, write, sit on the floor, stand with folded arms, lower a weapon and so on). `Person.live(clip)` takes one up with all that belongs to it: a stool, chopsticks, a cup, and the weapon put away. "broken" is only for the beaten.
@@ -875,6 +883,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.
 - A chapter in `data/world.json` names the best grade that can be found in it (`finest`) and the highest difficulty that shops and smiths work for (`goods`), whatever the level of the hero. Chapter 1: 珍品 and 2. **Every new chapter needs both.**
 - What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
+- Chapter 2, planned and not built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
 
 Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.
 

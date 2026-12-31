@@ -6680,7 +6680,7 @@
 		"style": "saoye",
 		"area": "yard",
 		"edition": 2,
-		"then": ["film:opening", "scene:wake"]
+		"then": ["film:opening", "card:prologue", "scene:wake"]
 	},
 	"scenes": {
 		"wake": {
@@ -7186,7 +7186,7 @@
 			]
 		},
 		"leave": {
-			"then": ["go:oldroad"],
+			"then": ["card:one", "go:oldroad"],
 			"lines": [
 				{
 					"who": "",
@@ -8367,7 +8367,9 @@
 			"finest": 1,
 			"goods": 1,
 			"tasks": ["spring"],
-			"stones": 0
+			"stones": 0,
+			"motto": "Five weapons, one empty place in the front row, and a pair of hands that already knew.",
+			"painting": ["a_far", "e_village:0.28"]
 		},
 		{
 			"id": "one",
@@ -8450,7 +8452,243 @@
 				"yaya_dog"
 			],
 			"places": ["library", "shallows", "ship", "terraces", "hamlet", "claypits", "brickyard", "roofs"],
-			"stones": 0
+			"stones": 0,
+			"motto": "Five sects moved in under one roof, and everybody they met told the same story in the same words.",
+			"painting": ["a_far", "a_mid", "a_near"]
+		}
+	],
+	"notes": [
+		{
+			"id": "tag",
+			"chapter": "prologue",
+			"if": ["flag:warm"],
+			"head": "The name tag",
+			"fact": "I've carried it all my life, and the edges still give you splinters.",
+			"doubt": "Wood goes smooth when you carry it. So how long have I really had this one?"
+		},
+		{
+			"id": "pages",
+			"chapter": "prologue",
+			"if": ["flag:flood"],
+			"head": "Nine pages",
+			"fact": "The mender says somebody has cut nine pages out of the history of the valley. Eleven copies, eleven towns, and always the same nine.",
+			"doubt": "The village elder says there has never been a flood here. I remember a flood. Neither of us was lying."
+		},
+		{
+			"id": "vagrant",
+			"chapter": "prologue",
+			"if": ["flag:met_vagrant"],
+			"head": "The man at the trial",
+			"fact": "He talks about a war, and forty thousand men who heard one voice from three miles off. Nobody in the village believes a word of it.",
+			"doubt": "Nobody makes up a number like that and then cries about it. Who were they, and whose voice was it?"
+		},
+		{
+			"id": "bench",
+			"chapter": "prologue",
+			"if": ["flag:dusk"],
+			"head": "The front row",
+			"fact": "The carpenter put up a row of benches, and an hour later he asked Shu, “What bench?”",
+			"doubt": "Everybody stood behind them, packed in like herring, and nobody sat down. Did they see those benches at all?"
+		},
+		{
+			"id": "voice",
+			"chapter": "prologue",
+			"if": ["flag:third"],
+			"head": "Who speaks for the river?",
+			"fact": "The whole square said it with one mouth. And then the voice said to me, “Who'd know the words better than you?”",
+			"doubt": "Why me? I'd never heard that play before in my life. I'm almost sure I hadn't."
+		},
+		{
+			"id": "captain",
+			"chapter": "prologue",
+			"if": ["flag:calm", "done:spring"],
+			"head": "Captain Huo's sentence",
+			"fact": "“You got any idea how many people can do that? I only ever heard of—” And the others stopped him.",
+			"doubt": "He knows of somebody else who could keep quiet when everybody spoke. Why am I not supposed to hear about it?"
+		},
+		{
+			"id": "same",
+			"chapter": "prologue",
+			"if": ["flag:told"],
+			"head": "By morning",
+			"fact": "The mender said, “Come morning, they'll all tell it the same.”",
+			"doubt": "I was there. It took five masters and me, and it wasn't pretty. Who will remember it that way tomorrow?"
+		},
+		{
+			"id": "breath",
+			"chapter": "one",
+			"if": ["flag:own_breath"],
+			"head": "The first breath",
+			"fact": "It should have taken winters. It took me three breaths, and it felt like coming home in the dark.",
+			"doubt": "My master went quiet, and then smiled a little too late. What did I do wrong by doing it right?"
+		},
+		{
+			"id": "stones",
+			"chapter": "one",
+			"if": ["done:missing_line"],
+			"head": "The five milestones",
+			"fact": "Put the five old stones together, and the end of it says: …ARMY RESTED HERE.",
+			"doubt": "There's no war in anybody's story about this road. Then what was an army doing on it?"
+		},
+		{
+			"id": "willow",
+			"chapter": "one",
+			"if": ["flag:supper"],
+			"head": "Willow Bend",
+			"fact": "“It was a flood.” Forty-four people, one voice, and the pot burning behind them.",
+			"doubt": "In the square it was a play. Here it's a flood. Why does the voice care so much about some water twenty years ago?"
+		},
+		{
+			"id": "well",
+			"chapter": "one",
+			"if": ["flag:asked_well"],
+			"head": "At the well",
+			"fact": "I asked my master why it isn't hard for me. “I don't know,” my master said, and didn't look at me.",
+			"doubt": "My master doesn't lie to me. I'd just never before had to think about whether that's true."
+		},
+		{
+			"id": "landing",
+			"chapter": "one",
+			"if": ["flag:morning"],
+			"head": "Next morning in Willow Bend",
+			"fact": "“Here? No, no. We never had a drop. That was over at the Landing.”",
+			"doubt": "Last night they'd have sworn to it. Awake, not one of them was there."
+		},
+		{
+			"id": "gray",
+			"chapter": "one",
+			"if": ["flag:camp_met"],
+			"head": "The slips of paper",
+			"fact": "Two very polite people in gray had the same slip in their sleeves: “Creekside. No such person.”",
+			"doubt": "Creekside is my village. Who is the person that isn't there?"
+		},
+		{
+			"id": "forty",
+			"chapter": "one",
+			"if": ["flag:doors"],
+			"head": "Forty days",
+			"fact": "Five masters who can't agree on where to put a teapot all said “Forty days” in one minute.",
+			"doubt": "Nobody asked where the number came from. Shouldn't I be glad that they agree?"
+		},
+		{
+			"id": "dots",
+			"chapter": "one",
+			"if": ["flag:yan_asked"],
+			"head": "Yan's map",
+			"fact": "Every village says that the water was in the next one over. She has crossed out one after another.",
+			"doubt": "If it's always the next one over, where was it?"
+		},
+		{
+			"id": "doorpost",
+			"chapter": "one",
+			"if": ["flag:read_doorpost"],
+			"head": "The ferry house",
+			"fact": "Sixty-one years of high water are cut into the doorpost. One notch has been planed off, and it was the lowest of them all.",
+			"doubt": "Lowest. You don't hide a flood by planing off a dry year. So what are they hiding?"
+		},
+		{
+			"id": "log",
+			"chapter": "one",
+			"if": ["flag:read_ship_log"],
+			"head": "The ship's log",
+			"fact": "The first page was cut out with a ruler, after two polite gentlemen in gray had borrowed the book.",
+			"doubt": "Nine pages in the mender's books, one page here. Somebody goes from town to town with a ruler."
+		},
+		{
+			"id": "ship",
+			"chapter": "one",
+			"if": ["flag:yan_ship"],
+			"head": "7,305 days",
+			"fact": "The ship went aground in the week of the flood. “How does a ship run aground in a flood?” said Yan.",
+			"doubt": "It doesn't."
+		},
+		{
+			"id": "inn",
+			"chapter": "one",
+			"if": ["flag:read_inn_wall"],
+			"head": "The line at the inn",
+			"fact": "THE WATER CAME UP TO HERE. The inn is on top of a hill, and the paint was still tacky.",
+			"doubt": "Twenty years ago, and I got it on my thumb. Who's going around painting proof?"
+		},
+		{
+			"id": "boats",
+			"chapter": "one",
+			"if": ["flag:jiu_spoke"],
+			"head": "Aunt Jiu's boats",
+			"fact": "Once somebody paid her to have her boats come late. Only the one night. “I didn't count them,” she said about those who waited.",
+			"doubt": "She counts everything. She counts my breaths. What could make her leave off?"
+		},
+		{
+			"id": "steps",
+			"chapter": "one",
+			"if": ["flag:jiu_steps"],
+			"head": "Feet at midnight",
+			"fact": "Four people go to the great hall on tiptoe, every night since we came.",
+			"doubt": "Four, she says. She forgot to count herself."
+		},
+		{
+			"id": "shrine",
+			"chapter": "one",
+			"if": ["flag:read_hamlet_shrine"],
+			"head": "The rain shrine",
+			"fact": "WITH THANKS, AFTER ELEVEN DRY MONTHS. On the back is the year: the summer of the flood.",
+			"doubt": "A flood in a year when it didn't rain. Somebody had scraped out the date, but only on the front."
+		},
+		{
+			"id": "gate",
+			"chapter": "one",
+			"if": ["flag:shi_spoke"],
+			"head": "Elder Shi's gate",
+			"fact": "He opened a gate once for people who were running. It was much bigger than the one in the hamlet.",
+			"doubt": "You don't run from a flood through a gate. You climb. What were they running from?"
+		},
+		{
+			"id": "brick",
+			"chapter": "one",
+			"if": ["flag:read_thumbs"],
+			"head": "The brick",
+			"fact": "FOR THE GATE. 300 MORE. HURRY. It was fired in the summer of the flood.",
+			"doubt": "Nobody builds a gate against water. You build it against people."
+		},
+		{
+			"id": "order",
+			"chapter": "one",
+			"if": ["flag:huo_cold"],
+			"head": "Captain Huo's order",
+			"fact": "He passed on an order once. It was good, and it was clear. “It was a day old,” he said.",
+			"doubt": "An army, a gate, an order that came too late. None of that is a flood."
+		},
+		{
+			"id": "hands",
+			"chapter": "one",
+			"if": ["flag:second_done"],
+			"head": "The second half",
+			"fact": "Twice now I've been shown the first half of a move, and my hands have known the rest.",
+			"doubt": "If nobody showed me, where did I learn it? And why does it frighten the one person who should be proud?"
+		},
+		{
+			"id": "bowl",
+			"chapter": "one",
+			"if": ["flag:supper_two"],
+			"head": "Six bowls",
+			"fact": "“Everybody knows about it, and nobody was there,” said Yan. My master's friends set six bowls for five, and said it was habit.",
+			"doubt": "Who used to sit there? And why did everybody look somewhere else?"
+		},
+		{
+			"id": "tenth",
+			"chapter": "one",
+			"if": ["done:watch"],
+			"head": "The tenth volume",
+			"fact": "The man on the roofs dropped a book, the tenth of the salt tax. The library has nine, and in this one a page is missing.",
+			"doubt": "The rule on the stone says to keep both accounts. Somebody has decided that one is enough."
+		},
+		{
+			"id": "roof",
+			"chapter": "one",
+			"if": ["flag:roof_heard"],
+			"head": "Under the roof",
+			"fact": "The five masters know the sentence word for word. “Not one word to any of them,” said Master Wenren.",
+			"doubt": "My master knew it before we ever got to Willow Bend. Then where does the voice have it from?"
 		}
 	]
 }

@@ -107,6 +107,7 @@ They give a little experience and fill in the story.
 | **内功** | One: that of your sect |
 | **Styles** | Two: the first since the prologue, the second in the library |
 | **Pages** | For arts you know. Up to 16 from quests and people. More from Xiaoman the Copyist, the peddler, trials and the brickyard dungeon |
+| **Notes on the main story** | 22 in this chapter and 7 in the prologue, in the quest page under "Notes". Each comes only once you have heard or found the thing itself (since 0.38.0) |
 | **Arts of other sects** | None. Since 0.36.0 only pages of arts that you already know are sold or found. Pages you own already stay yours |
 | **Stones** | All six lie in the chapter, one of each, see below. Once you have found a kind, Granny Forge and the village smith can make more of it for 3 to 5 jade dust, another material and 60 to 80 silver |
 | **Materials** | Raw iron, bamboo, herbs, cloth, hides, jade dust |

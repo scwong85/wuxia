@@ -48,6 +48,7 @@ func _listen(answer: int = 0) -> void:
 		if not game.talk.open():
 			if game.record.story.ahead.is_empty():
 				return
+			game.card.skip()
 			_run(1.6)
 			if not game.talk.open() and not game.choice.open():
 				return

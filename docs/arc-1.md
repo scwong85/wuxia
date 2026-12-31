@@ -1,6 +1,6 @@
 # Arc 1 · 那年大水 The Year of the Flood
 
-**Draft. Nothing here is built.** Chapters 1 and 2 are written as a script and wait for review: chapter 1 in [Chinese](script/arc1-chapter1.zh.md) and [English](script/arc1-chapter1.en.md), chapter 2 in [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows the [story bible](story-bible.md) and begins on the morning after the prologue. Names marked ✚ are new and have not been checked against existing works. Section 2 lists what I would change in the bible.
+**Draft.** Chapter 1 is built, chapter 2 waits for review: chapter 1 in [Chinese](script/arc1-chapter1.zh.md) and [English](script/arc1-chapter1.en.md), chapter 2 in [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows the [story bible](story-bible.md) and begins on the morning after the prologue. Names marked ✚ are new and have not been checked against existing works. Section 2 lists what I would change in the bible.
 
 ## 1. The story in one page
 
@@ -101,6 +101,8 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 ### Chapter 2 · 过路人 People on the Road · level 7 – 10
 
 **In short:** you open the road again, and everybody on it remembers something that doesn't fit.
+
+**The newer version is the [play plan of chapter 2](arc-1-chapter2-play.md)** with its script (December 30, waiting for review). Where the two differ, the play plan holds.
 
 | Beat | What happens |
 | --- | --- |

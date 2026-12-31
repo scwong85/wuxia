@@ -62,6 +62,7 @@ static func begin(id: String, hero: HeroRecord, sect: String = "") -> void:
 	for one: Dictionary in all().slice(from):
 		_undo(one, hero)
 	hero.area = about(id)["area"]
+	hero.story.ahead.append("card:" + id)
 	hero.xp = maxf(hero.xp, HeroRecord.xp_for(int(about(id).get("level", 1))))
 	World.forget(hero.name)
 

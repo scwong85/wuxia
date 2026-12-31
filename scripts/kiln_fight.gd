@@ -5,6 +5,7 @@ extends JumpingLead
 ##   SONG  The drum is broken. One of his men sings instead, and it jumps on as at the inn; whoever strikes that one down opens him.
 ##   HUO   Captain Huo falls silent and begins the sentence. A strong blow on his shield, in time, brings him back.
 ##   LAST  He has nobody left who tells him when.
+## A ring closes around him as his blow comes down, and Huo says so when blows only scratch him.
 ##   "who": the companion   "kneels": [x, z] where it takes hold of him   "holds": as at the inn
 
 enum Part { DRUM, SONG, HUO, LAST }
@@ -14,12 +15,23 @@ const IN_TIME: float = 16.0  ## seconds to reach Huo
 const REACH: float = 3.6
 const HEALS: float = 0.12
 const STEPS: int = 8
+const ALONE: float = 9.0  ## the first time, only he strikes for so long
+const SCRATCHES: PackedInt32Array = [8, 30, 60]
+const PLAIN: Dictionary[int, String] = {
+	0: "Watch the ring on the ground around the Kiln Master. Dash just as it closes, and he stands open.",
+	1: "Leave the Kiln Master alone. Strike down the one under the gold, and he stands open.",
+	2: "Go to Captain Huo and use your strong attack right beside him.",
+	3: "Nobody helps him any more. Strike him with all you have."}
 
 var part: Part = Part.DRUM
 var step: int = 0
 var _left: float = IN_TIME
 var _kneels: Vector3
 var _hit_him: bool = false
+var _beat_ring: LeadMark = null  ## his own
+var _in_part: float = 0.0
+var _opened: int = 0
+var _was_open: bool = false
 
 
 func _init(game: Journey, index: int, about: Dictionary) -> void:
@@ -69,8 +81,12 @@ func status() -> String:
 
 func signs() -> Array[Dictionary]:
 	if part == Part.HUO and busy():
-		return [{"at": _kneels + Vector3(0, 2.8, 0), "seal": "霍", "ink": PaperTheme.SEAL, "text": "Strike his shield", "always": true}]
+		return [LeadMark.sign_over(_kneels + Vector3(0, 2.8, 0), "霍", "Strike his shield")]
 	return super() if part == Part.SONG else [] as Array[Dictionary]
+
+
+func trick() -> String:
+	return PLAIN[int(part)]
 
 
 func tick(delta: float) -> void:
@@ -95,6 +111,11 @@ func tick(delta: float) -> void:
 			foe.far_off = true
 	he.keeps = _floor()
 	held += delta
+	_in_part += delta
+	for foe: Foe in band().foes:
+		foe.dull = JumpingLead.DULL if part == Part.SONG and lead >= 0 and foe != leader() and foe != he else 1.0
+		foe.hushed = part == Part.DRUM and step == 0 and _opened == 0 and _in_part < ALONE and foe != he
+	_guide(he)
 	var huo: Follower = companion(_about["who"])
 	if huo != null:
 		huo.kneels = _kneels if part == Part.HUO else Vector3.INF
@@ -110,6 +131,49 @@ func tick(delta: float) -> void:
 		_lead(he, delta)
 
 
+## The ring around him, and what Huo sees.
+func _guide(he: Foe) -> void:
+	if _beat_ring == null or _beat_ring.who != he:
+		_drop_ring()
+		_beat_ring = LeadMark.over(_game, he)
+		_beat_ring.beats = true
+	_beat_ring.show_marks(part == Part.DRUM)
+	var open: bool = he.state == Fighter.Kind.BROKEN
+	if open and not _was_open:
+		_opened += 1
+		he.scratches = 0
+		_game.impact.sound.play("finisher")
+		if part == Part.DRUM:
+			_reel()
+			_say("open%d" % mini(_opened, 2), _about["who"], ["THAT'S IT! Right on the beat! Now give it to him!", "Again! He's wide open!"][mini(_opened, 2) - 1])
+	_was_open = open
+	if fallen() > 0:
+		_say("plain%d" % part, _about["who"] if part != Part.HUO else "", trick())
+	if part not in [Part.DRUM, Part.SONG]:
+		return
+	for i: int in SCRATCHES.size():
+		if he.scratches >= SCRATCHES[i]:
+			_say("scratch%d%d" % [part, i], _about["who"], "You're only scratching him! Wait for the drum! Dash when the ring shuts!" if part == Part.DRUM else "Not him! The one who's calling it! Under the gold!")
+
+
+func _drop_ring() -> void:
+	if _beat_ring != null:
+		_beat_ring.away()
+		_beat_ring = null
+
+
+## He has no chopsticks. He points with his spear, and shouts.
+func _point_at(foe: Foe, delta: float) -> void:
+	if held - delta >= MARKED_AFTER:
+		return
+	_say("first", _about["who"], "THERE! That one! That's who's calling it!")
+	_game.impact.sound.play("contact_iron")
+	var huo: Follower = companion(_about["who"])
+	if huo != null:
+		huo.face(foe.position - huo.position)
+		huo.show_art("shove", huo.position + Vector3(0, 0.4, 0), (foe.position - huo.position).normalized(), 0.8)
+
+
 func _floor() -> float:
 	var steps: Array = FLOORS.get(int(part), [])
 	if steps.is_empty():
@@ -118,7 +182,7 @@ func _floor() -> float:
 
 
 func did(what: String) -> void:
-	if part == Part.HUO and what == "strong" and _game.hero.position.distance_to(_kneels) < REACH:
+	if part == Part.HUO and what in ["strong", "ultimate"] and _game.hero.position.distance_to(_kneels) < REACH:
 		_hit_him = true
 
 
@@ -187,6 +251,8 @@ func _follow(tide: int) -> void:
 	if old != null:
 		var down: bool = not old.alive()
 		old.lead_on(false, down)
+		if down and part == Part.SONG:
+			_reel()
 		if down and he != null and he.alive() and part == Part.SONG and next == Part.SONG:
 			if _game.shared.keeps():
 				he.break_open()
@@ -209,10 +275,12 @@ func _begin(he: Foe) -> void:
 	he.about["chorus"] = part in [Part.DRUM, Part.SONG]
 	he.about["opened"] = part in [Part.DRUM, Part.LAST]
 	he.about["hard"] = [0.3, 0.12, 0.12, 1.0][int(part)]
+	he.scratches = 0
+	_in_part = 0.0
 	_hit_him = false
 	match part:
 		Part.DRUM:
-			_game.hud.announce("Sixty men and one drum", "They strike when it does. Dash on the beat, and he stands open.")
+			_game.hud.announce("Sixty men and one drum", "He strikes when it does. Dash as the ring around him closes, and he stands open.")
 		Part.SONG:
 			_silence("drumman")
 			_game.impact.sound.play("burst")
@@ -222,6 +290,7 @@ func _begin(he: Foe) -> void:
 		Part.HUO:
 			_left = IN_TIME
 			_silence("brickman")
+			_game.hero.kit.ready(_game.hero.style())
 			if step == 0:
 				_game.hud.announce("Captain Huo has gone quiet", "Bring him back! A strong blow, right on his shield.")
 			else:
@@ -247,6 +316,10 @@ func _begin_anew() -> void:
 	step = 0
 	_left = IN_TIME
 	_hit_him = false
+	_in_part = 0.0
+	_opened = 0
+	_was_open = false
+	_drop_ring()
 	super()
 	var he: Foe = master()
 	if he != null:
@@ -260,7 +333,13 @@ func _begin_anew() -> void:
 		huo.kneels = Vector3.INF
 
 
+func leave() -> void:
+	_drop_ring()
+	super()
+
+
 func _wake(all: Band) -> void:
+	_drop_ring()
 	var huo: Follower = companion(_about["who"])
 	if huo != null:
 		huo.kneels = Vector3.INF

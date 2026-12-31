@@ -50,6 +50,7 @@ func _listen(answer: int = 0) -> void:
 		if not game.talk.open():
 			if game.record.story.ahead.is_empty():
 				return
+			game.card.skip()
 			_run(1.6)
 			if not game.talk.open() and not game.choice.open():
 				return
@@ -202,11 +203,15 @@ func test_the_first_evening() -> void:
 	var level: int = kept.level()
 	var gear: int = kept.gear.size()
 	Chapters.begin("one", kept)
-	assert_eq(kept.story.tasks.size() + kept.story.done.size() + kept.story.items.size() + kept.story.ahead.size(), 0)
+	assert_eq(kept.story.tasks.size() + kept.story.done.size() + kept.story.items.size(), 0)
+	assert_eq(Array(kept.story.ahead), ["card:one"])
 	assert_eq(Array(kept.story.flags).filter(func(one: String) -> bool: return not before.has(one)), [], "nothing of it is left")
 	assert_eq([kept.level(), kept.gear.size(), kept.area, kept.school()], [level, gear, "oldroad", "beishuo"])
 	game._on_chosen(0, kept)
 	game.title.visible = false
+	_run(1.6)
+	assert_true(game.card.open(), "the page of the chapter comes first")
+	game.card.skip()
 	_run(1.6)
 	assert_false(_band("pang_four").gone, "they stand on the bridge again")
 	assert_eq(game._playing, "lesson")
@@ -223,6 +228,8 @@ func test_the_first_lesson() -> void:
 		game._on_chosen(0, hero)
 		game.title.visible = false
 		assert_false(game.ledger.visible, "the road is under their feet")
+		_run(1.6)
+		game.card.skip()
 		_run(1.6)
 		assert_eq(game.area(), "oldroad")
 		assert_eq(game._playing, "lesson")

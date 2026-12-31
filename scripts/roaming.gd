@@ -13,6 +13,7 @@ const SEES: float = 13.0
 const REACH: float = 2.3
 const MARK: float = 4.5
 const LAST: int = 12  ## so few enemies are shown on the map
+const POINTS_AFTER: float = 10.0  ## seconds of a fight until the one who begins is marked, see _point_out()
 const HEAL: float = 0.1  ## of all health, for a beaten band
 
 
@@ -33,6 +34,8 @@ var _chests: Dictionary[int, Node3D] = {}
 var ferry: FerryFight = null
 var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
 var _drummed: Dictionary[Foe, bool] = {}
+var _marks: Dictionary[Band, LeadMark] = {}
+static var _pointed: bool = false  ## that has been explained since the game was started
 var _look_in: float = 0.0
 var _total: int = 0
 var _stats: FrameStats = FrameStats.new(20000)
@@ -101,6 +104,8 @@ func tick(delta: float) -> void:
 		my["spent"] += delta
 	for one: SetPiece in plays:
 		one.tick(delta)
+		one.count_falls()
+	_point_out()
 	_hear_the_drum()
 	_wake_and_rest()
 	if ferry != null:
@@ -125,6 +130,34 @@ func tick(delta: float) -> void:
 		_watch_the_marks()
 		_listen()
 		_tell_beats()
+
+
+## What a fight with a trick keeps on the screen for a hero who has fallen there more than once.
+func lesson() -> String:
+	for one: SetPiece in plays:
+		if one.lesson() != "":
+			return one.lesson()
+	return ""
+
+
+## Where a voice has one who begins and no rules of its own, that one gets the golden mark when the fight has gone on for a while.
+func _point_out() -> void:
+	for band: Band in _marks.keys():
+		if band.mood != Band.Mood.FIGHT or not is_instance_valid(_marks[band]) or not is_instance_valid(_marks[band].who) or not _marks[band].who.alive():
+			if is_instance_valid(_marks[band]):
+				_marks[band].away()
+			_marks.erase(band)
+	for band: Band in _game.bands:
+		if band.mood != Band.Mood.FIGHT or band.since < POINTS_AFTER or _marks.has(band) or plays.any(func(one: SetPiece) -> bool: return one.has(band)):
+			continue
+		for foe: Foe in band.foes:
+			if foe.alive() and foe.about.get("leads", false) and not foe.about.get("passes", false):
+				_marks[band] = LeadMark.over(_game, foe)
+				_game.impact.sound.play("parry")
+				if not _pointed:
+					_pointed = true
+					_game.hud.toast("Under the gold stands the one who begins. Strike that one down, and the others wake.", SignGauge.GOLD, 9.0)
+				break
 
 
 ## The drum of a chorus is loud: it says when the next blow comes.
@@ -160,6 +193,10 @@ func steps_back() -> float:
 
 ## The place is left behind.
 func leave() -> void:
+	for band: Band in _marks:
+		if is_instance_valid(_marks[band]):
+			_marks[band].away()
+	_marks.clear()
 	for one: SetPiece in plays:
 		one.leave()
 
@@ -551,6 +588,9 @@ func signs() -> Array[Dictionary]:
 			var leader: Foe = band.foes[0]
 			if not leader.trait_of.is_empty() and leader.alive() and leader.position.distance_to(hero) < 15.0:
 				made.append({"at": leader.position + Vector3(0, leader.crown * leader.scale.y + 0.7, 0), "seal": leader.trait_of["seal"], "ink": PaperTheme.SEAL, "text": leader.title()})
+	for band: Band in _marks:
+		if is_instance_valid(_marks[band]) and is_instance_valid(_marks[band].who) and _marks[band].who.alive():
+			made.append(LeadMark.sign_over(_marks[band].who.position + Vector3(0, 2.7, 0)))
 	for one: SetPiece in plays:
 		made.append_array(one.signs())
 	return made

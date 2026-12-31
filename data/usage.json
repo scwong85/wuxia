@@ -1,0 +1,202 @@
+{
+	"baobing": {
+		"play": "Hit with the plain attack until six pieces of ice sit on the blade. Then use the strong attack: all of it breaks at once over everybody in front of you.",
+		"good": "Groups that come in close, and fights that go on for a while.",
+		"mind": "The strong attack without ice is weak. Don't press it as soon as it is ready; count to six first."
+	},
+	"baoshi": {
+		"play": "The strong attack grabs the nearest enemy and hurls them. Turn towards the crowd first, then let go: whoever they hit goes down with them.",
+		"good": "Crowds of small enemies. One of them is all the weapon you need.",
+		"mind": "The great ones are too heavy to lift. Against them, live on the plain attack and the strong attack after a perfect dash."
+	},
+	"beishuo": {
+		"play": "Go forward and don't stop. As long as your blows land one after another, small hits can't interrupt you, and yours keep getting stronger. The strong attack carries you to the next enemy.",
+		"good": "Many weak enemies who stand a little apart.",
+		"mind": "A pause loses it all. Red warnings still have to be dodged; the wind doesn't protect you from those."
+	},
+	"bingdi": {
+		"play": "Don't hold the button. Press it again exactly as the last blow ends, and the pace climbs in six steps. Every blow counts twice, so whatever your inner art adds to a hit comes twice as well.",
+		"good": "One strong enemy, and inner arts that work with every hit.",
+		"mind": "Hammering the button is as slow as holding it. The reach is short."
+	},
+	"caiyun": {
+		"play": "Stand so that several enemies are inside the arc. Each one it touches makes the next arcs wider and stronger. With two and more moves in the strong attack, it first cuts and then draws them all together.",
+		"good": "Crowds. The more, the better.",
+		"mind": "Against a single enemy there is hardly any cloud to gather. Take your other set for that."
+	},
+	"cangfeng": {
+		"play": "Get behind them. The strong attack right after a dash takes you through the enemy to their back; from there every blow is stronger and leaves a wound that bleeds.",
+		"good": "Single dangerous enemies and archers. The helpless count as well: whoever is frozen, held or broken.",
+		"mind": "From the front it is only a short knife. You have to stand close, so dash often."
+	},
+	"duanjiang": {
+		"play": "Wait. When an enemy raises the weapon, cut straight into the blow: that cut is far stronger and breaks more posture. Few cuts, all of them at the right moment.",
+		"good": "Bosses and slow, heavy enemies whose blows you can see coming.",
+		"mind": "Swinging into empty air leaves you open for a long time. With fast little enemies all around, use the other set."
+	},
+	"fuzui": {
+		"play": "Dash first, then strike. Each dash is a cup, up to three. Every cup makes you stronger and lets one small blow slip past you.",
+		"good": "Being surrounded. You can stay in the middle of it while others have to leave.",
+		"mind": "The cups are used up as they help you, so dash again before they run out. Heavy blows still hit."
+	},
+	"gudeng": {
+		"play": "Stand still for a second, and the next blow is far stronger. The strong attack first waits: if somebody strikes you then, you answer by yourself.",
+		"good": "Duels, and enemies who come to you.",
+		"mind": "Don't chain blows without thinking. Strike, step out, stand, strike."
+	},
+	"guiyan": {
+		"play": "The arrow gets stronger with every metre, up to eleven. Shoot from as far as you can see, and so that several stand in one line. The strong attack after a dash also carries you backwards.",
+		"good": "Archers, enemies on the far side, and anything slow.",
+		"mind": "Close by, an arrow does little. When somebody gets to you, dash away or change weapons."
+	},
+	"guzhu": {
+		"play": "The strong attack costs 8% of your health and grows stronger the less you have left. A kill or a broken posture gives 6% back, so use it on those who are about to fall.",
+		"good": "Finishing things quickly, once you know what the enemy does.",
+		"mind": "Nothing stops you from losing it all. Below a third of your health, look for the red warnings before you press the button."
+	},
+	"hanyue": {
+		"play": "Stay on one enemy. Every fourth blow at the same one shakes their stance and the ground around. When their guard is broken, finish them.",
+		"good": "Bosses, shields and iron armour: nothing breaks posture faster.",
+		"mind": "Changing targets starts the count again. You have to stand very close."
+	},
+	"liqi": {
+		"play": "The strong attack plants a banner for eight seconds. Fight inside its circle: every hero there does 15% more and loses 20% less. Plant it where the enemies are going to be.",
+		"good": "Playing together, holding a place, long fights with a boss.",
+		"mind": "Outside the circle it is an ordinary spear. If you have to keep running, the banner is wasted."
+	},
+	"lishou": {
+		"play": "The strong attack throws the sword, and it stays where it lands. Use the strong attack again to call it back through everybody in between, or dash and strike to follow it.",
+		"good": "Enemies between you and the sword: throw it past them, not at them.",
+		"mind": "Without the sword you strike with your hands, and those reach less far."
+	},
+	"liuying": {
+		"play": "Stay at a distance. The knives fly out and come back, and hit again on the way. Stand so that the enemies are on that way. Each knife caught makes the next ones stronger.",
+		"good": "Enemies that are dangerous up close.",
+		"mind": "Run away from the knives and you catch none. Move sideways, not backwards."
+	},
+	"liuyingbi": {
+		"play": "Dash through the enemies, and your shadow stays where you were; they go for it. Then use the strong attack: you return to the shadow and cut everybody in between.",
+		"good": "Crowds that surround you, and getting away again after a daring blow.",
+		"mind": "The shadow only stands for a short while. No dash first, no way back."
+	},
+	"luozi": {
+		"play": "Every hit and every dash leaves a stone, up to nine. Walk around the enemies while you throw, then use the strong attack: it takes everybody inside the line, harder for each stone.",
+		"good": "Groups that stand together, and slow enemies.",
+		"mind": "You need at least three stones, and not all in one row, or nothing is inside."
+	},
+	"pozhen": {
+		"play": "Get them into one line. A thrust goes through all of them, and each further one is hit harder. The strong attack runs you through the row; the wide sweep makes room.",
+		"good": "Enemies who come at you down a road, over a bridge or through a gate.",
+		"mind": "Too close is as bad as too far. When they stand all around you, dash out and turn round."
+	},
+	"qiansi": {
+		"play": "Touch as many as you can with the needles: they all hang on one thread, and what one of them feels, the others feel in part. Then put everything into one of them. The strong attack pulls the threads together.",
+		"good": "Groups, and a weak enemy next to a strong one.",
+		"mind": "The needles themselves do little. Tie first, then change to a heavy weapon."
+	},
+	"saoye": {
+		"play": "Sweep them into each other, or against a wall. Whoever flies knocks down whoever they hit. The strong attack clears everything around you.",
+		"good": "Being surrounded, and protecting somebody.",
+		"mind": "It scatters the enemies. If your other style wants them together, use that one first."
+	},
+	"talang": {
+		"play": "The strong attack kicks them into the air. Go on hitting at once: whoever is in the air can't defend themselves, and each hit is stronger than the last, up to six.",
+		"good": "One enemy, or two or three small ones close together.",
+		"mind": "The heavy ones hardly leave the ground. Break their posture first."
+	},
+	"tieshuan": {
+		"play": "Turn towards the enemies and use the strong attack: for three seconds the way in front of you is barred. Whoever runs or strikes into it is thrown back, and you lose less. Then strike.",
+		"good": "Narrow places, charging animals, and protecting somebody behind you.",
+		"mind": "Only the front is barred. Keep your back to a wall."
+	},
+	"tingsong": {
+		"play": "The strong attack opens and shuts the fan. Open for a crowd: longer reach, and it turns a small blow away every six seconds. Shut for one strong enemy: harder, and it breaks stances.",
+		"good": "Fights in which first many come and then a big one.",
+		"mind": "Look at your fan before you fight. With the wrong one open, half of the style is missing."
+	},
+	"tingyu": {
+		"play": "Keep the blows coming without a pause. Each one is a drop, and with five drops you strike fastest. Dash through an attack instead of away from it, so that the rain doesn't stop.",
+		"good": "One enemy at a time, and inner arts that work with every hit.",
+		"mind": "Each blow is light. Armoured enemies want a heavier style."
+	},
+	"tuichao": {
+		"play": "The plain attack takes you backwards with every cut; each one is a tide, up to four. When you have gone out far enough, use the strong attack: the flood comes in as far and as hard as you went out.",
+		"good": "Enemies who follow you, and big ones with slow weapons.",
+		"mind": "You need room behind you. With your back to the wall there is no tide."
+	},
+	"wenmai": {
+		"play": "Close three points on the same enemy: one with the plain attack, one with a blow right after a dash, one by striking into their own blow. With all three closed, use the strong attack.",
+		"good": "Bosses and other single strong enemies.",
+		"mind": "Against crowds it is slow work. Don't spend the strong attack before all three are closed."
+	},
+	"xingcao": {
+		"play": "Mix the buttons. The plain attack writes a dot, the strong attack a stroke, a dash a hook. Every three make a sign. One of each makes the greatest: attack, strong attack, dash.",
+		"good": "Everything a little. It suits players who like to keep moving.",
+		"mind": "Three dots in a row are a sign as well, but a poor one."
+	},
+	"xizhou": {
+		"play": "The strong attack throws the hook. A light enemy comes to you, and you fly to a heavy one. The next four blows at whoever hangs on the rope are stronger, so strike at once.",
+		"good": "Archers, and anybody who hides behind others.",
+		"mind": "It also takes you into the middle of the enemies. Look where the big one stands before you throw."
+	},
+	"yewu": {
+		"play": "The strong attack leaves a cloud in the air. Enemies in it strike weakly and lose health, so keep them there and stay inside with them. What the cloud does besides depends on your inner art.",
+		"good": "Holding a place, and fights with many.",
+		"mind": "Your own hands do little damage. Let the cloud work, or change weapons inside it."
+	},
+	"zhuixing": {
+		"play": "The strong attack is a leap that ends on the enemies. If the landing hits, the next one comes sooner and harder, up to three in a row. Aim for the middle of the crowd.",
+		"good": "Crowds, and getting out of a corner.",
+		"mind": "A landing that hits nobody starts the count again. Don't use the strong attack only to run away."
+	},
+	"chiyao": {
+		"play": "Every third hit bursts behind the target, so stand such that somebody else is there. Many quick hits bring more bursts.",
+		"good": "Styles with many hits, and crowds that stand close together.",
+		"mind": "Against one enemy alone the burst often hits nothing."
+	},
+	"hantan": {
+		"play": "Hit the same enemy until five layers of frost freeze them. Then change to your heaviest blow: it shatters the ice.",
+		"good": "One quick style to freeze with and one heavy style to break with.",
+		"mind": "Bosses thaw quickly. A light blow on a frozen enemy wastes the ice."
+	},
+	"panyue": {
+		"play": "Finish your chain: the last blow is heavy and sends out a shockwave. Small hits can't interrupt you, so you may stay where others have to dodge.",
+		"good": "Heavy styles, and players who don't like to run.",
+		"mind": "You are a little slower. The red warnings still hurt as much as ever."
+	},
+	"liulan": {
+		"play": "Keep hitting: an image of you repeats a part of each hit. You can also move on sooner after a blow, so weave dashes between them.",
+		"good": "Fast styles, and players who dash a lot.",
+		"mind": "The image follows your hits. If you miss, it misses as well."
+	},
+	"guixu": {
+		"play": "Every hit drags the enemies closer together, and the harm you take is stored for your next strong attack. When the circle around it is full, let go.",
+		"good": "Styles with wide blows. It gathers the crowd for them.",
+		"mind": "They also gather around you. Don't let yourself be hit on purpose; it stores what happens anyway."
+	},
+	"yangxi": {
+		"play": "Every five seconds of a fight you draw a breath, and health and qi come back. Nobody struck you since the last one? Then it is much deeper. So step back for a moment before the breath.",
+		"good": "Long fights, and learning a boss.",
+		"mind": "It adds no damage. Take it when you die, not when you're too slow."
+	},
+	"jianxi": {
+		"play": "Some of your blows find the gap in a guard and do much more. After a perfect dash the next one always does, so follow it with your heaviest move.",
+		"good": "Few, heavy blows after a perfect dash, or a great many quick ones.",
+		"mind": "It rewards not being hit. Whoever stands in the middle of everything gets little from it."
+	},
+	"huijing": {
+		"play": "Every ten seconds a perfect dash raises a mirror. The next blow is then turned away by itself, and you may go on striking.",
+		"good": "Enemies who strike often, and the middle of a crowd.",
+		"mind": "Without the perfect dash there is no mirror. Practise the ring first."
+	},
+	"chenke": {
+		"play": "Blows leave poison in layers. Put layers on many enemies, then keep out of the way while it works. Later your strong attack calls out all of it at once.",
+		"good": "Quick styles, many hits, and enemies with a lot of health.",
+		"mind": "Poison takes time. Against those who fall in two blows it is wasted."
+	},
+	"yinfeng": {
+		"play": "Kill the weakest first. Every enemy that falls makes you stronger for twelve seconds, and a broken posture counts twice. Go on to the big one while your edge is sharp.",
+		"good": "Many small enemies, one after another.",
+		"mind": "Alone with a boss there is nobody to whet it on. Break the boss's posture instead."
+	}
+}

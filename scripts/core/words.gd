@@ -5,7 +5,7 @@ class_name Words
 ## No language may show a word of the other one: tests/integration/test_words.gd looks at every page.
 
 const LANGUAGES: Dictionary[String, String] = {"zh": "中文", "en": "English"}
-const FIELDS: PackedStringArray = ["about", "hint", "parryText", "passiveText", "says", "text", "character", "nature", "closed", "reply"]
+const FIELDS: PackedStringArray = ["about", "hint", "parryText", "passiveText", "says", "text", "character", "nature", "closed", "reply", "play", "good", "mind", "head", "fact", "doubt", "motto"]
 
 static var language: String = "zh"
 static var _ready: bool = false

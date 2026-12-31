@@ -39,6 +39,9 @@ var keeps: float = 0.0  ## the share of its health that nobody can take from it 
 var worn: bool = false  ## it has lost all the rest
 var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
 var sung: bool = false  ## the voice goes on whoever falls, see JumpingLead
+var dull: float = 1.0  ## the share of a blow that it feels, because it is not the one who matters, see JumpingLead
+var hushed: bool = false  ## it looks on and strikes at nobody, so that a trick can be seen for the first time
+var scratches: int = 0  ## how many blows have only scratched it
 var _spent: float = 0.0  ## seconds that one who "opens" has its guard down after a blow
 static var _faces: int = 0
 var _last: String = ""  ## its last move, for what is still flying
@@ -291,8 +294,10 @@ func meets(attacker: Fighter, move: Dictionary, power_of_it: Power) -> void:
 	_covered = false
 	if about.has("hard") and state != Kind.BROKEN:  # it takes more than that, unless a perfect dash has opened it
 		power_of_it.damage *= float(about["hard"])
+		scratches += 1
 	elif _spent > 0.0 and state != Kind.ATTACK:
 		power_of_it.damage *= float(about["opens"]["more"])
+	power_of_it.damage *= dull
 	var guard: Dictionary = about.get("shield", {})
 	if guard.is_empty() or state != Kind.FREE or _bare > 0.0 or move.get("finisher", false):
 		return
@@ -450,7 +455,19 @@ func was_parried(by: Fighter, amount: float) -> bool:
 		mind.forget()
 	if breaks:
 		break_open()
+	elif about.get("chorus", false):  # one who strikes on the same beat loses it as well
+		for friend: Foe in friends:
+			if friend != self and friend.alive() and friend.about.get("opened", false) and friend.about.get("chorus", false) and friend.state != Kind.BROKEN and friend.position.distance_to(by.position) < 8.0:
+				friend.break_open()
 	return breaks
+
+
+## Out of step for a moment, and an easy prey.
+func reel(ms: float) -> void:
+	stagger(true, facing())
+	_hurt_ms = ms
+	if mind != null:
+		mind.forget()
 
 
 func fall() -> void:

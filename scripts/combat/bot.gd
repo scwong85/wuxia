@@ -8,6 +8,7 @@ const PLAN: PackedStringArray = ["light", "light", "light", "light", "strong", "
 
 var skill: float = 1.0
 var errand: Vector3 = Vector3.INF  ## where to go when nobody is left to fight
+var prey: Foe = null  ## whom it goes for before all others
 var _stage: Stage
 var _next: float = 0.0
 var _count: int = 0
@@ -49,7 +50,7 @@ func play(_delta: float) -> void:
 					hero.wish = (hero.position - foe.position).normalized()
 				return
 		# A broken enemy is worth a walk. A raised lamp is better left alone.
-		var cost: float = far - (6.0 if foe.state == Fighter.Kind.BROKEN else 0.0) + (4.0 if foe._answers({}) else 0.0)
+		var cost: float = far - (6.0 if foe.state == Fighter.Kind.BROKEN else 0.0) + (4.0 if foe._answers({}) else 0.0) - (20.0 if foe == prey else 0.0)
 		if cost < least:
 			near = foe
 			least = cost
