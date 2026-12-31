@@ -282,6 +282,8 @@ func _place_people() -> void:
 		body.live(clip, 0.0, 1.0, there.get("seat", "stool"))
 		if there.has("carries"):
 			body.carry(there["carries"])
+		if who.has("wears"):
+			body.put_on(who["wears"])
 		_people[id] = body
 	if not in_run() and World.area(area()).has("board"):
 		var about: Dictionary = World.area(area())["board"]
@@ -1812,8 +1814,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_turn_to()
 		get_viewport().set_input_as_handled()
 		return
-	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_M and Settings.keys.find_key(KEY_M) == null and record != null and not hud.busy():
-		open_map()
+	if key != null and ledger.shows_map() and Settings.action_of(event) == "map":  # the same key closes it again
+		ledger.close()
 		return
 	if ledger != null and (ledger.visible or shop.visible or board.visible or title.visible or choice.open() or talk.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return

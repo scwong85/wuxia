@@ -1,6 +1,6 @@
 # Chapter 2 as a game · 过路人 People on the Road
 
-**Steps 1 and 2 are built (versions 0.38.0 and 0.39.0), the rest is a plan.** The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
+**Steps 1 to 3 are built (versions 0.38.0 to 0.40.0), the rest is a plan.** What is in the game now, and what to look at when testing, is in the [chapter 2 guide](arc-1-chapter2-guide.md). The script to it: [Chinese](script/arc1-chapter2.zh.md) and [English](script/arc1-chapter2.en.md). It follows [chapter 1 as a game](arc-1-chapter1-play.md) and answers what you wrote after finishing it:
 
 | You said | What this plan does |
 | --- | --- |
@@ -44,7 +44,7 @@ These hold for all special fights from now on.
 | Its way through | No road leads to everything. You make your own paths | Three ways up: the gate, the cliff, the cook's path | A ring of piers, and a middle that is open only at low water |
 | Fights | Out of nowhere, at arm's length | One squad at a time, or all at once | On narrow planks. A strong blow sends people into the mud |
 | Size | 300 × 200 m | 240 × 200 m | 260 × 160 m |
-| Enemies | about 140 | about 110 | about 110 |
+| Enemies | about 155 (built) | about 127 (built) | about 110 |
 
 - **The three together** are 150,000 m², about as much as the outdoor lands of chapter 1. The village, the tea stand and the valley mouth of the first test version make way for them.
 - **Fewer roaming bands, and they do something.** Raiders lie in the reeds. Patrols walk their round. Net casters work in pairs. In chapter 1 they only stand about.
@@ -82,7 +82,7 @@ Forty people with shovels and sandbags walk along the road, day and night. They 
 | --- | --- | --- |
 | **The gate** | Openly, against everybody. Or with the password, which you can overhear or be told | Nothing, but the most enemies and finds |
 | **The cliff** | 轻功 over three ledges, past the archers' nests | You come down behind the shields |
-| **The cook's path** | Low under the palisade, past the dogs | You find Bean first, and he stops cooking: no healing for the camp |
+| **The cook's path** | Low under the palisade, past the dogs | You find Bean first, and he stops cooking: no healing for the camp. *(The dogs are not built yet)* |
 
 **The duel with 罗大山 Big Luo.** His men stand around in a ring and don't interfere, unless he gives an order. Before each order a flag goes up, and the man with the flag carries the mark:
 
@@ -227,7 +227,7 @@ Each step is playable, goes to the branch `test`, and waits for your word.
 
 1. **The repairs in chapter 1.** They build the mark and the hints that chapter 2 needs anyway
 2. **The White Reeds** with M1, M2 and four of its events. *You play it, and we know whether the lands feel different.* **Built in 0.39.0**, with five events: the scarecrow, the fire, hide and seek, the mat yard and the peddler with clean shoes. The buffalo wait until the end, because they need a new body
-3. **The Old Camp Valley** with M3, Bean and the finds by region
+3. **The Old Camp Valley** with M3, Bean and the finds by region. **Built in 0.40.0**, with five events: the password, the logs, one at a time, thirty paces and the sick tent. The kennel waits, because dogs need a new body
 4. **Three Carts** (M4) and the two men named Luo
 5. **The Landing** with M5, the crossing and Three Points
 6. **M6, M7,** the rest of the side quests, the cellar, and the chapter in the chapter selection

@@ -152,11 +152,11 @@ func _controls() -> void:
 		if Settings.pad.has(action):
 			_binding(grid, action, true)
 		else:
-			words(grid, "left stick", 17, 0.6)
+			words(grid, Settings.pad_name(action) if action == "ultimate" else "left stick", 17, 0.6)
 	button(rows, "Back to the usual controls", func() -> void:
 		Settings.reset_controls()
 		refresh())
-	words(rows, "Always the same: C the hero's book (Start), and next to somebody or something C speaks, picks up or enters (A). M the map, P play together, O settings and main menu (Back), Esc close. In panels A chooses, B goes back, LB and RB turn the pages.", 17, 0.75)
+	words(rows, "Always the same: C the hero's book (Start), and next to somebody or something C speaks, picks up or enters (A). P play together, O settings and main menu (Back), Esc close. In panels A chooses, B goes back, LB and RB turn the pages.", 17, 0.75)
 
 
 func _binding(parent: Node, action: String, with_pad: bool) -> void:

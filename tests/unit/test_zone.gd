@@ -43,6 +43,77 @@ func test_the_white_reeds() -> void:
 						fail_test("reeds on a road at %s, seed %d" % [grown[i], zone_seed])
 
 
+## Terraces, a palisade with one gate and one hole, and a cliff of three ledges beside it.
+func test_the_old_camp_valley() -> void:
+	for zone_seed: int in SEEDS:
+		var layout: Dictionary = Zone.new().make("oldcamp", zone_seed)
+		assert_eq(DataCheck.place("seed %d" % zone_seed, layout), PackedStringArray())
+		var foes: int = 0
+		for band: Dictionary in layout["bands"]:
+			for kind: String in band["foes"]:
+				foes += int(band["foes"][kind]) * int(not World.is_extra(band))
+		assert_between(foes, 100, 135, "seed %d" % zone_seed)
+		var land: Terrain = Terrain.from_layout(layout)
+		var reached: Dictionary[Vector2i, float] = _climb(land, Vector2i(Terrain.pair(layout["start"])))
+		for band: Dictionary in layout["bands"]:
+			if not band.get("high", false) and not band["foes"].has("vet_bow") or band.has("round"):
+				_is_reached(reached, Terrain.pair(band["at"]), "%d %s" % [zone_seed, band["foes"]])
+			for point: Array in band.get("round", []):
+				_is_reached(reached, Terrain.pair(point), "%d on a round" % zone_seed)
+		for spot: Dictionary in layout["spots"]:
+			_is_reached(reached, Terrain.pair(spot["act"].get("at", spot["at"])), "%d %s" % [zone_seed, spot["piece"]])
+		for mark: Dictionary in layout["marks"]:
+			_is_reached(reached, Terrain.pair(mark["at"]), mark["name"])
+		assert_almost_eq(land.relief(Vector2(0, -64)), 4.05, 0.01)
+
+
+func test_nobody_leaps_over_the_palisade_from_the_road() -> void:
+	var land: Terrain = Terrain.from_layout(Zone.new().make("oldcamp", 1))
+	var over: int = 0
+	for x: float in range(-62, 63, 2):
+		if absf(x) < 8.0:
+			continue
+		for turn: float in [-0.6, 0.0, 0.6]:
+			var from: Vector3 = Vector3(x, 0, 36.6)
+			var to: Vector3 = land.landing(from, from + Vector3(sin(turn), 0, -cos(turn)) * 9.0, true)
+			over += int(to != Vector3.INF and to.z < 33.0)
+	assert_eq(over, 0)
+	var ledge: Vector3 = Vector3(-67.0, 7.2, -58)
+	assert_eq(land.surface(Vector2(-67, -58), 9.0), 7.2)
+	var in_camp: Vector3 = land.landing(ledge, ledge + Vector3(8, 0, 0), true)
+	assert_almost_eq(in_camp.y, 4.05, 0.01, "from the highest ledge one gets in")
+
+
+func _is_reached(reached: Dictionary[Vector2i, float], there: Vector2, what: String) -> void:
+	var near: bool = false
+	for x: int in range(-3, 4):
+		for y: int in range(-3, 4):
+			near = near or reached.has(Vector2i(there.round()) + Vector2i(x, y))
+	assert_true(near, "no way to %s at %s" % [what, there])
+
+
+func _climb(land: Terrain, from: Vector2i) -> Dictionary[Vector2i, float]:
+	var reached: Dictionary[Vector2i, float] = {from: 0.0}
+	var next: Array[Vector2i] = [from]
+	while not next.is_empty():
+		var here: Vector2i = next.pop_back()
+		for way: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var there: Vector2i = here + way
+			if reached.has(there) or absf(there.x) >= land.half.x or absf(there.y) >= land.half.y:
+				continue
+			var y: float = reached[here]
+			for i: int in 5:  # step by step
+				var p: Vector2 = Vector2(here).lerp(Vector2(there), 0.2 * (i + 1))
+				if land.push_out(p, y, 0.35) != p:
+					y = INF
+					break
+				y = land.surface(p, y)
+			if y < INF:
+				reached[there] = y
+				next.append(there)
+	return reached
+
+
 func test_only_the_bridge_leads_across_the_river() -> void:
 	for zone_seed: int in SEEDS:
 		var layout: Dictionary = Zone.new().make("oldroad", zone_seed)

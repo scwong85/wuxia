@@ -186,6 +186,11 @@ func build(place: int = 0) -> Build:
 	return made
 
 
+## How much more silver this hero finds, as a share.
+func silver_share() -> float:
+	return _from_worn(0).get("silver", 0.0)
+
+
 func _from_worn(place: int) -> Dictionary[String, float]:
 	var sum: Dictionary[String, float] = {}
 	var all: Array = worn.keys().filter(func(slot: String) -> bool: return not slot in Loot.HANDS).map(func(slot: String) -> Dictionary: return worn[slot])

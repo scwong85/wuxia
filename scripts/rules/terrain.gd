@@ -18,9 +18,11 @@ const CELL: float = 5.0
 const MARGIN: float = 1.7  ## no question here reaches further beyond a spot than this
 const ALONG: PackedFloat32Array = [0.35, 0.7, 1.05, 1.4]  ## radians by which a step turns aside at the edge of water
 
-## Each: at (Vector2), half (Vector2), turn (radians), round, base, top, and ridge for a roof whose top is at the middle.
+## Each: at (Vector2), half (Vector2), turn (radians), round, base, top, and ridge for a roof whose top is at the middle. A "level" is
+## the lie of the land itself: whatever stands within it stands that much higher ("lift"), and there is nothing under it.
 var solids: Array[Dictionary] = []
 var waters: Array[Dictionary] = []
+var levels: Array[Dictionary] = []  ## those solids that are the land itself
 var floors: Array[Dictionary] = []  ## with an abyss: the only places that have ground
 var abyss: bool = false
 var half: Vector2 = Vector2(INF, INF)  ## nobody leaves this rectangle
@@ -35,14 +37,12 @@ static func from_layout(layout: Dictionary) -> Terrain:
 	made.half = pair(layout["half"]) if layout.has("half") else Vector2(INF, INF)
 	made.abyss = layout.get("abyss", false)
 	for one: Dictionary in layout.get("solids", []):
-		var solid: Dictionary = _shape(one)
-		solid["top"] = float(one["top"])
-		solid["base"] = float(one.get("base", NOTHING))
-		if one.has("ridge"):
-			solid["ridge"] = float(one["ridge"])
-		if one.has("climb"):
-			solid["climb"] = one["climb"]
-		made.solids.append(solid)
+		if one["kind"] == "level":
+			var level: Dictionary = _shape(one)
+			level["top"] = float(one["top"])
+			made.levels.append(level)
+	for one: Dictionary in layout.get("solids", []):
+		made.solids.append(made._solid(one))
 	for one: Dictionary in layout.get("water", []):
 		made.waters.append(_shape(one))
 		made.waters[-1]["swift"] = one.get("swift", false)
@@ -53,11 +53,35 @@ static func from_layout(layout: Dictionary) -> Terrain:
 
 ## Something more to stand on, after everything else is there: a bridge that is laid again.
 func add(one: Dictionary) -> Dictionary:
-	var solid: Dictionary = _shape(one)
-	solid["top"] = float(one["top"])
-	solid["base"] = float(one.get("base", NOTHING))
+	var solid: Dictionary = _solid(one)
 	solids.append(solid)
 	return solid
+
+
+func _solid(one: Dictionary) -> Dictionary:
+	var solid: Dictionary = _shape(one)
+	var level: bool = one.get("kind", "") == "level"
+	var lift: float = float(one.get("lift", 0.0 if level or levels.is_empty() else relief(solid["at"])))
+	solid["top"] = float(one["top"]) + lift
+	solid["base"] = float(one["base"]) + lift if one.has("base") else NOTHING
+	if level:
+		solid["level"] = true
+	if lift != 0.0:
+		solid["lift"] = lift
+	if one.has("ridge"):
+		solid["ridge"] = float(one["ridge"]) + lift
+	if one.has("climb"):
+		solid["climb"] = one["climb"]
+	return solid
+
+
+## How high the land lies here, without anything that stands on it.
+func relief(p: Vector2) -> float:
+	var best: float = 0.0
+	for one: Dictionary in levels:
+		if covers(one, p):
+			best = maxf(best, one["top"])
+	return best
 
 
 ## And something that is gone again, such as ice.
@@ -154,7 +178,7 @@ func surface(p: Vector2, y: float = INF) -> float:
 	for solid: Dictionary in near(p):
 		if covers(solid, p):
 			var top: float = top_of(solid, p)
-			if top > best and top <= y + STEP:
+			if top > best and (top <= y + STEP or solid.has("level")):
 				best = top
 	return best
 
@@ -398,7 +422,7 @@ func _goal(from: Vector3, wanted: Vector3, any_height: bool) -> Vector3:
 
 func _landing_at(p: Vector2, highest: float) -> Vector3:
 	var height: float = surface(p, highest - STEP)
-	return Vector3(p.x, height, p.y) if height > NOTHING and push_out(p, height, 0.3, false).distance_to(p) < 0.02 else Vector3.INF
+	return Vector3(p.x, height, p.y) if height > NOTHING and height <= highest and push_out(p, height, 0.3, false).distance_to(p) < 0.02 else Vector3.INF
 
 
 ## Whether something solid is at this point, so a missile stops there.

@@ -78,6 +78,25 @@ func test_keys_can_change_places() -> void:
 	assert_eq(Settings.keys, before)
 
 
+func test_the_map_has_a_button() -> void:
+	assert_eq(_pad(JOY_BUTTON_DPAD_UP), "map")
+	assert_eq(_key(KEY_M), "map")
+	assert_true(Settings.bind_pad("map", JOY_BUTTON_RIGHT_STICK))
+	assert_eq(_pad(JOY_BUTTON_RIGHT_STICK), "map")
+	assert_eq(_pad(JOY_BUTTON_DPAD_UP), "")
+	Settings.reset_controls()
+	Settings._kept.erase_section_key("keys", "map")
+	Settings._kept.erase_section_key("pad_six", "map")
+	Settings._kept.set_value("keys", "dodge", KEY_M)
+	Settings._kept.set_value("pad_six", "dodge", JOY_BUTTON_DPAD_UP)
+	Settings.load_controls()
+	assert_eq(_key(KEY_M), "dodge", "who had given that key away before keeps it")
+	assert_eq(_key(KEY_N), "map")
+	assert_eq(_pad(JOY_BUTTON_DPAD_UP), "dodge")
+	assert_eq(Settings.pad.values().count(Settings.pad["map"]), 1)
+	Settings.reset_controls()
+
+
 func test_a_finger_is_no_mouse() -> void:
 	var touch: InputEventScreenTouch = InputEventScreenTouch.new()
 	touch.pressed = true

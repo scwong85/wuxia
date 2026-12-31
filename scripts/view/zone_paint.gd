@@ -13,6 +13,7 @@ const FIELD: Color = Color(0.78, 0.70, 0.55)
 const MEADOW: Color = Color(0.80, 0.85, 0.66)
 const WATER: Color = Color(0.50, 0.65, 0.70)
 const ROCK: Color = Color(0.42, 0.42, 0.40)
+const EDGE: Color = Color(0.60, 0.55, 0.46)
 const HOUSE: Color = Color(0.50, 0.30, 0.24)
 
 var ground: Texture2D
@@ -80,10 +81,25 @@ func _map(terrain: Terrain) -> Image:
 	map.resize(_size.x * MAP, _size.y * MAP, Image.INTERPOLATE_BILINEAR)
 	for one: Dictionary in terrain.waters:
 		stamp(map, one, _half, WATER)
+	for one: Dictionary in terrain.levels:
+		_edge(map, one)
 	for one: Dictionary in terrain.solids:
-		if float(one["top"]) > Terrain.STEP:
+		if one.has("level"):
+			continue
+		if float(one["top"]) - float(one.get("lift", 0.0)) > Terrain.STEP:
 			stamp(map, one, _half, HOUSE if one.has("ridge") else PATH if one["round"] and float(one["top"]) < 1.0 and (one["half"] as Vector2).x > 8.0 else ROCK)
 	return map
+
+
+## A terrace is a line around lighter ground, and its steps are part of the path.
+func _edge(map: Image, one: Dictionary) -> void:
+	var half: Vector2 = one["half"]
+	if minf(half.x, half.y) < 6.0:
+		stamp(map, one, _half, PATH)
+		return
+	var from: Vector2 = (one["at"] as Vector2) - half
+	for side: Rect2 in [Rect2(from, Vector2(half.x * 2.0, 1)), Rect2(from + Vector2(0, half.y * 2.0 - 1.0), Vector2(half.x * 2.0, 1)), Rect2(from, Vector2(1, half.y * 2.0)), Rect2(from + Vector2(half.x * 2.0 - 1.0, 0), Vector2(1, half.y * 2.0))]:
+		map.fill_rect(Rect2i(Vector2i((side.position + _half) * MAP), Vector2i(side.size * MAP)), EDGE)
 
 
 static func stamp(map: Image, one: Dictionary, half_land: Vector2, ink: Color) -> void:

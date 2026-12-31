@@ -58,6 +58,17 @@ func test_from_the_title_to_a_fight() -> void:
 	assert_string_contains(" ".join(journey.title.find_children("*", "Button", true, false).map(func(one: Button) -> String: return one.text)), "Training ground")
 
 
+func test_the_map_and_back() -> void:
+	await _open("journey")
+	var journey: Journey = game as Journey
+	journey.title.visible = false
+	journey._on_chosen(0, HeroRecord.begin("Test", 0, "qingyan"))
+	await _press(JOY_BUTTON_DPAD_UP)
+	assert_true(journey.ledger.shows_map())
+	await _press(JOY_BUTTON_B)
+	assert_false(journey.ledger.visible)
+
+
 func test_the_book_and_the_settings() -> void:
 	await _open("journey")
 	var journey: Journey = game as Journey

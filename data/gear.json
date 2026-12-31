@@ -54,7 +54,35 @@
 		"bead": { "slot": "jade", "name": "佛珠", "english": "Prayer Beads", "stats": { "perfectMs": 12 } },
 		"soft_armour": { "slot": "robe", "name": "软甲", "english": "Soft Armour", "stats": { "outer.harm": -0.08 } },
 		"taoist": { "slot": "robe", "name": "道袍", "english": "Taoist Robe", "stats": { "inner.harm": -0.08 } },
-		"warm_jade": { "slot": "jade", "name": "暖玉", "english": "Warm Jade", "stats": { "at.breath": 2 } }
+		"warm_jade": { "slot": "jade", "name": "暖玉", "english": "Warm Jade", "stats": { "at.breath": 2 } },
+		"bamboo": {
+			"slot": "weapon",
+			"name": "竹节",
+			"english": "Bamboo-Jointed",
+			"local": true,
+			"stats": { "speed": 0.04 }
+		},
+		"raincoat": {
+			"slot": "robe",
+			"name": "蓑衣",
+			"english": "Straw Raincoat",
+			"local": true,
+			"stats": { "inner.harm": -0.06, "mostPosture": 0.05 }
+		},
+		"old_coin": {
+			"slot": "jade",
+			"name": "旧铜钱",
+			"english": "Worn Coin",
+			"local": true,
+			"stats": { "silver": 0.12 }
+		},
+		"cloth_sole": {
+			"slot": "shoes",
+			"name": "千层底",
+			"english": "Thick Cloth Soles",
+			"local": true,
+			"stats": { "life": 0.05 }
+		}
 	},
 	"traits": {
 		"keen": { "text": "Damage +%d%%", "low": 4, "high": 9, "key": "damage" },

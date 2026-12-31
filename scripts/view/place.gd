@@ -98,8 +98,14 @@ func _paint_at(at: Vector2) -> Brushwork:
 
 func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary) -> void:
 	var half: Vector2 = solid["half"]
-	paint.frame(solid["at"], solid["turn"])
+	paint.frame(solid["at"], solid["turn"], solid.get("lift", 0.0))
+	solid = _on_the_ground(solid, plain)
 	match kind:
+		"level":
+			_plane(solid["at"], half * 2.0, solid["turn"], "ground", solid["top"], solid["round"])
+			paint.level(half, solid["top"], plain.get("stone", false))
+		"stakes":
+			paint.stakes(half, solid["top"])
 		"house":
 			paint.house(half, solid["top"], solid["ridge"], int(plain.get("storeys", 1)), Brushwork.GREEN_TILE if plain.get("green", false) else Brushwork.TILE)
 		"terrace":
@@ -170,6 +176,19 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 				paint.supper(half.x, solid["top"])
 
 
+## The numbers of a solid as seen from the ground it stands on. "seen" is for one that nobody gets over although it looks lower.
+static func _on_the_ground(solid: Dictionary, plain: Dictionary) -> Dictionary:
+	var lift: float = solid.get("lift", 0.0)
+	if lift == 0.0 and not plain.has("seen"):
+		return solid
+	var made: Dictionary = solid.duplicate()
+	made["top"] = float(plain.get("seen", plain["top"]))
+	made["base"] = float(plain.get("base", Terrain.NOTHING))
+	if plain.has("ridge"):
+		made["ridge"] = float(plain["ridge"])
+	return made
+
+
 func _plane(at: Vector2, size: Vector2, turn: float, kind: String, height: float = 0.0, round_one: bool = false) -> void:
 	var node: MeshInstance3D = MeshInstance3D.new()
 	if round_one:
@@ -193,6 +212,8 @@ func _plane(at: Vector2, size: Vector2, turn: float, kind: String, height: float
 
 func _put(kind: String, at: Vector3, turn: float, size: float) -> void:
 	if PROPS.has(kind):
+		if not terrain.levels.is_empty():
+			at.y += terrain.relief(Vector2(at.x, at.z))
 		_spots.get_or_add(kind, []).append(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * size), at))
 
 
@@ -208,16 +229,20 @@ func _scatter(one: Dictionary) -> void:
 		for x: int in int(size.x / apart):
 			for z: int in int(size.y / apart):
 				var p: Vector2 = Terrain.pair(one["at"]) - size * 0.5 + (Vector2(x, z) + Vector2(_rng.randf_range(0.25, 0.75), _rng.randf_range(0.25, 0.75))) * apart
-				if terrain.surface(p) == 0.0 and not terrain.wet(p, 0.0):
+				if _is_bare(p):
 					_put(str(one["kind"]), Vector3(p.x, 0, p.y), _rng.randf() * TAU, _rng.randf_range(0.84, 1.12))
 		return
 	var tight: bool = one.get("clump", false)
 	for i: int in int(one["count"]):
 		var p: Vector2 = Terrain.pair(one["at"]) + Vector2(_rng.randf_range(-0.5, 0.5), _rng.randf_range(-0.5, 0.5)) * size
-		if terrain.surface(p) != 0.0 or terrain.wet(p, 0.0):
+		if not _is_bare(p):
 			continue
 		for j: int in (_rng.randi_range(2, 5) if tight else 1):
 			_put(str(one["kind"]), Vector3(p.x + _rng.randf_range(-1, 1) * j * 0.3, 0, p.y + _rng.randf_range(-1, 1) * j * 0.3), _rng.randf() * TAU, _rng.randf_range(0.7, 1.2))
+
+
+func _is_bare(p: Vector2) -> bool:
+	return terrain.surface(p) == (0.0 if terrain.levels.is_empty() else terrain.relief(p)) and not terrain.wet(p, 0.0)
 
 
 func _plant() -> void:

@@ -8,6 +8,9 @@ const PLACES: PackedStringArray = ["weapon", "weapon2", "robe", "shoes", "jade"]
 const OWN_KIND: float = 0.7  ## chance that a weapon is of a kind the hero can use
 const MOST: int = 40  ## items in the bag
 const BEST: int = 3  ## the highest grade
+const LOCAL: float = 0.5  ## chance that a find is one of those that this land is known for
+
+static var region: Array = []  ## what they are, "known" of an area
 
 
 ## The chance of each grade at a difficulty (1 to 5), from "chances" in data/gear.json. `luck` (0 to 1), as for a chest or a boss,
@@ -37,7 +40,10 @@ static func grade(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, fine
 
 static func roll(rng: RandomNumberGenerator, tier: int, luck: float = 0.0, slot: String = "", known: Array = [], finest: int = BEST) -> Dictionary:
 	var data: Dictionary = StyleData.gear()
-	var bases: Array = data["items"].keys().filter(func(id: String) -> bool: return not data["items"][id].get("given", false) and (slot == "" or data["items"][id]["slot"] == slot))
+	var fits: Callable = func(id: String) -> bool: return slot == "" or data["items"][id]["slot"] == slot
+	var bases: Array = region.filter(fits)
+	if bases.is_empty() or rng.randf() > LOCAL:
+		bases = data["items"].keys().filter(func(id: String) -> bool: return fits.call(id) and not data["items"][id].get("given", false) and not data["items"][id].get("local", false))
 	var level: int = grade(rng, tier, luck, finest)
 	var item: Dictionary = {"base": bases[rng.randi() % bases.size()], "grade": level, "tier": tier, "traits": []}
 	var left: Array = data["traits"].keys()
@@ -100,7 +106,7 @@ static func extra(item: Dictionary) -> Dictionary[String, float]:
 const WORDS: Dictionary[String, String] = {
 	"damage": "Damage", "posture": "Posture damage", "reach": "Reach", "life": "Health", "harm": "Damage taken", "qiGain": "真气 return", "leapCost": "轻功 cost",
 	"outer.harm": "Damage from 外功", "inner.harm": "Damage from 内劲",
-	"speed": "Attack speed", "mostPosture": "Posture", "wait": "Waiting time", "knockback": "Knockback", "perfectMs": "Perfect dash",
+	"speed": "Attack speed", "mostPosture": "Posture", "wait": "Waiting time", "knockback": "Knockback", "silver": "Silver found", "perfectMs": "Perfect dash",
 }
 
 

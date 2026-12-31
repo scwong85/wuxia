@@ -856,6 +856,17 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**The map has a button** (version 0.40.1, asked for by the user): `map` is an action like the others, M and D-pad up, and both can be changed in the settings. Whoever had given that button away keeps it, and the map takes a free one. The small map shows which button it is.
+
+**The Old Camp Valley** (version 0.40.0, asked for by the user; step 3 of `docs/arc-1-chapter2-play.md`):
+
+- Land has heights now: solids of the kind `level` are terraces that carry everything on them (`Terrain.relief`), `stakes` are palisades that nobody leaps over. There are three ways to the last tent: the gate, the ledges of the western cliff, and the cook's hole in the fence.
+- `Watch` is the rule of this land: bands with `eyes` see exactly what the wash of ink before them shows (`shaders/sight.gdshader`), up to the next wall or terrace edge. In it a hero is noticed little by little. After that there are 8 seconds until the gong, which calls the two nearest bands. The first blow on somebody who has noticed nobody does 2.4 times the damage. Who knows the password can say it.
+- Bands can walk a `round`, stand at `places` and turn their heads. While they have noticed nobody they stand like people on a long watch, not like fighters.
+- `LuoFight` (Unpaid): before each order a flag goes up. Whoever strikes the flag bearer in time turns the order round, and Luo stands open. Otherwise shields, arrows or a closing ring follow. The last flag lies in the grass for the hero to pick up. A bot of skill 0.7 at level 9 wins in 37 s with the flags, and falls when it only hits Luo.
+- Events with rules of their own: `Overheard`, `LogRoll`, `Bouts`, `Paces`. All set pieces share one number for the party (`tide`), so each has its own range.
+- A land has `known` kinds in `data/world.json`: half of what drops there is one of them, and kinds marked `local` drop nowhere else.
+
 **Chapter 2 begins: the White Reeds** (version 0.39.0, asked for by the user; the plan is `docs/arc-1-chapter2-play.md`, this is its step 2):
 
 - A land can have a rule of its own. Here it is `reeds` in `data/zones.json`: {apart, share, wide, trails}. `Zone` lays about 13,000 clumps on a grid and keeps roads, trails and pieces free. They are `Rushes`: one MultiMesh for each 20 m, drawn by `shaders/reeds.gdshader` (wind, and up to 12 places where they shake), without an outline.
@@ -892,7 +903,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.
 - A chapter in `data/world.json` names the best grade that can be found in it (`finest`) and the highest difficulty that shops and smiths work for (`goods`), whatever the level of the hero. Chapter 1: 珍品 and 2. **Every new chapter needs both.**
-- What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
+- What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). The same for chapter 2, with what to look at when testing: [chapter 2 guide](docs/arc-1-chapter2-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
 - Chapter 2, planned and not built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
 
 Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.

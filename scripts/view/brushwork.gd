@@ -734,3 +734,40 @@ func kiln(half: float, top: float) -> void:
 	box(Vector3(-half * 0.36, 0, half * 0.62), Vector3(half * 0.36, top * 0.52, half * 1.02), CLAY.darkened(0.3), 1.1)
 	box(Vector3(-half * 0.22, 0, half * 1.0), Vector3(half * 0.22, top * 0.38, half * 1.05), Color("d9622e"), 0.5)
 	box(Vector3(-half * 0.2, top * 0.9, -half * 0.2), Vector3(half * 0.2, top * 1.55, half * 0.2), CLAY.darkened(0.2), 1.0, INK)
+
+
+## The side of a terrace in the land. Its top is ground like any other, see Place. "stone": a cliff instead of a bank with grass over the edge.
+func level(half: Vector2, top: float, stone: bool = false) -> void:
+	var corners: PackedVector2Array = [Vector2(-half.x, half.y), Vector2(half.x, half.y), Vector2(half.x, -half.y), Vector2(-half.x, -half.y)]
+	for side: int in 4:
+		var from: Vector2 = corners[side]
+		var to: Vector2 = corners[(side + 1) % 4]
+		var out: Vector2 = Vector2(0, 1).rotated(-side * PI * 0.5)
+		var parts: int = maxi(roundi(from.distance_to(to) / (1.6 if stone else 2.6)), 1)
+		var lean: PackedFloat32Array = []
+		for i: int in parts + 1:
+			lean.append(_rng.randf_range(0.1, 0.55 if stone else 0.3) if i > 0 and i < parts else 0.12)
+		for i: int in parts:
+			var a: Vector2 = from.lerp(to, float(i) / parts)
+			var b: Vector2 = from.lerp(to, float(i + 1) / parts)
+			var low_a: Vector2 = a + out * lean[i]
+			var low_b: Vector2 = b + out * lean[i + 1]
+			var paint: Color = (STONE.darkened(0.12) if stone else EARTH.lerp(DRY_GRASS, 0.25)).darkened(_rng.randf() * 0.14)
+			_face([Vector3(a.x, top, a.y), Vector3(b.x, top, b.y), Vector3(low_b.x, -0.1, low_b.y), Vector3(low_a.x, -0.1, low_a.y)], paint, 0.8)
+			if top > 0.6:  # where the edge breaks off
+				var rim: float = _rng.randf_range(0.12, 0.3)
+				_face([Vector3(a.x, top + 0.01, a.y), Vector3(b.x, top + 0.01, b.y), Vector3(b.x + out.x * 0.1, top - rim, b.y + out.y * 0.1), Vector3(a.x + out.x * 0.1, top - rim, a.y + out.y * 0.1)],
+						MOSS.lerp(DRY_GRASS, _rng.randf() * 0.6) if not stone else STONE_TOP.darkened(0.1), 0.6)
+
+
+## Sharpened trunks side by side, tied together.
+func stakes(half: Vector2, top: float) -> void:
+	var count: int = maxi(roundi(half.x * 2.0 / 0.42), 1)
+	for i: int in count:
+		var x: float = lerpf(-half.x, half.x, (i + 0.5) / count)
+		var high: float = top * _rng.randf_range(0.92, 1.04)
+		var paint: Color = WOOD.lightened(_rng.randf() * 0.16)
+		box(Vector3(x - 0.18, -0.3, -0.18), Vector3(x + 0.18, high - 0.4, 0.18), paint, 0.9)
+		_cone(Vector3(x, high - 0.4, 0), 0.2, Vector3(x, high, 0), 0.02, PLANK, 5)
+	for y: float in [top * 0.3, top * 0.7]:
+		box(Vector3(-half.x, y - 0.06, 0.16), Vector3(half.x, y + 0.06, 0.26), WOOD.darkened(0.2), 0.7)

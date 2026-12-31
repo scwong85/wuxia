@@ -74,8 +74,9 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 			"start":
 				news.append_array(start(what, hero))
 			"silver":
-				hero.silver += int(what)
-				news.append(Words.say("+%d silver") % int(what))
+				var pay: int = roundi(int(what) * (1.0 + hero.silver_share())) if int(what) > 0 else int(what)
+				hero.silver += pay
+				news.append(Words.say("+%d silver") % pay)
 			"xp":
 				hero.xp += float(what)
 				news.append(Words.say("+%d experience") % int(what))

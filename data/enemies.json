@@ -1668,5 +1668,174 @@
 		"weight": 0.35,
 		"xp": 40,
 		"leaps": true
+	},
+	"vet_spear": {
+		"name": "老枪兵",
+		"english": "Old Spearman",
+		"body": "Soldier",
+		"style": "foe_spear",
+		"rank": "fodder",
+		"health": 96,
+		"posture": 60,
+		"speed": 0.55,
+		"keep": [3.4, 5],
+		"attacks": [
+			{ "moves": ["foe_spear.thrust"], "reach": [1.4, 4.6], "weight": 3, "rest": [1.8, 3] },
+			{ "moves": ["foe_spear.sweep"], "reach": [0, 2.6], "weight": 2, "rest": [2, 3.2] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"xp": 11
+	},
+	"vet_shield": {
+		"name": "老牌手",
+		"english": "Old Shield Bearer",
+		"body": "Shieldman",
+		"style": "foe_shield",
+		"rank": "fodder",
+		"health": 104,
+		"posture": 66,
+		"speed": 0.52,
+		"keep": [2.4, 3.8],
+		"attacks": [
+			{ "moves": ["foe_shield.cut"], "reach": [0, 2.8], "weight": 3, "rest": [1.8, 2.8] },
+			{ "moves": ["foe_shield.ram"], "reach": [1.2, 3.6], "weight": 2, "rest": [1.9, 3] },
+			{
+				"moves": ["foe_shield.roll", "foe_shield.cut"],
+				"reach": [3, 5.2],
+				"weight": 2,
+				"rest": [2.2, 3.4]
+			},
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"shield": { "degrees": 150, "leaves": 0.2, "bare": 2.6 },
+		"xp": 12
+	},
+	"vet_bow": {
+		"name": "老弓手",
+		"english": "Old Archer",
+		"body": "Archer",
+		"style": "foe_bow",
+		"rank": "fodder",
+		"health": 58,
+		"posture": 40,
+		"speed": 0.6,
+		"perches": true,
+		"keep": [6, 9.5],
+		"attacks": [
+			{
+				"moves": ["foe_bow.shoot"],
+				"reach": [3, 13],
+				"weight": 3,
+				"rest": [2, 3.4],
+				"far": "also"
+			},
+			{
+				"moves": ["foe_bow.volley"],
+				"reach": [3, 9],
+				"weight": 1,
+				"rest": [3, 4.2],
+				"far": "also"
+			}
+		],
+		"xp": 11
+	},
+	"vet_axe": {
+		"name": "老斧手",
+		"english": "Old Axeman",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "elite",
+		"health": 620,
+		"posture": 260,
+		"speed": 0.48,
+		"keep": [3.2, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.2, 1.76]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"ward": "armour",
+		"size": 1.16,
+		"poise": "heavy",
+		"resist": 0.55,
+		"weight": 0.7,
+		"xp": 40
+	},
+	"flagman": {
+		"name": "掌旗的",
+		"english": "Flag Bearer",
+		"body": "Soldier",
+		"style": "foe_spear",
+		"rank": "fodder",
+		"health": 260,
+		"posture": 400,
+		"speed": 0.42,
+		"keep": [4.6, 7.5],
+		"attacks": [
+			{ "moves": ["foe_spear.thrust"], "reach": [1.4, 4.6], "weight": 3, "rest": [1.8, 3] },
+			{ "moves": ["foe_spear.sweep"], "reach": [0, 2.6], "weight": 2, "rest": [2, 3.2] },
+			{
+				"moves": ["foe_stone.throw"],
+				"reach": [1.5, 14],
+				"weight": 2,
+				"rest": [1.8, 3],
+				"far": "only"
+			}
+		],
+		"xp": 10,
+		"yields": true
+	},
+	"luo": {
+		"name": "罗大山",
+		"english": "Big Luo",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "boss",
+		"health": 4300,
+		"posture": 520,
+		"speed": 0.5,
+		"keep": [3.2, 4.6],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.2, 1.76]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 3, "rest": [1.36, 1.84] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [1.92, 2.56] }
+		],
+		"ward": "armour",
+		"size": 1.42,
+		"poise": "heavy",
+		"resist": 0.8,
+		"weight": 0.95,
+		"xp": 200,
+		"yields": true,
+		"gentle": 0.15
 	}
 }

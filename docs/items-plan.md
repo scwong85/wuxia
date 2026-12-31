@@ -196,7 +196,7 @@ Today's 27 stay for Arc 1. From Arc 2 on, at least one trait of a 珍品 or 绝�
 
 1. **Levels** and the pages of other sects: *built in 0.36.0*
 2. **Grades with stones in clothing,** three qualities, the six stones of today in all four places: *built in 0.37.0*
-3. **New kinds and traits** for Arc 1 and 2, with drops by region
+3. **New kinds and traits** for Arc 1 and 2, with drops by region *(begun in 0.40.0: a land has `known` kinds that make up half of what drops there; 竹节, 蓑衣 and 旧铜钱 exist)*
 4. **Named pieces of Arc 1,** each together with its chapter
 5. **Six new stones, pairs in accord, sets,** together with Arc 2
 

@@ -4,14 +4,14 @@ extends Node
 
 ## A number above 0 is a key, one below 0 a mouse button.
 const KEYS: Dictionary[String, int] = {
-	"light": -MOUSE_BUTTON_LEFT, "strong": -MOUSE_BUTTON_RIGHT, "ultimate": KEY_Q, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT, "remedy": KEY_E,
+	"light": -MOUSE_BUTTON_LEFT, "strong": -MOUSE_BUTTON_RIGHT, "ultimate": KEY_Q, "dodge": KEY_SPACE, "swap": KEY_TAB, "leap": KEY_SHIFT, "remedy": KEY_E, "map": KEY_M,
 	"up": KEY_W, "left": KEY_A, "down": KEY_S, "right": KEY_D,
 }
 const PAD: Dictionary[String, int] = {
-	"light": JOY_BUTTON_X, "strong": JOY_BUTTON_Y, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_RIGHT_SHOULDER, "leap": JOY_BUTTON_A, "remedy": JOY_BUTTON_LEFT_SHOULDER,
+	"light": JOY_BUTTON_X, "strong": JOY_BUTTON_Y, "dodge": JOY_BUTTON_B, "swap": JOY_BUTTON_RIGHT_SHOULDER, "leap": JOY_BUTTON_A, "remedy": JOY_BUTTON_LEFT_SHOULDER, "map": JOY_BUTTON_DPAD_UP,
 }
 const NAMES: Dictionary[String, String] = {
-	"light": "Attack", "strong": "Strong attack", "ultimate": "Ultimate", "dodge": "Dash", "swap": "Swap weapon", "leap": "轻功 (hold)", "remedy": "Medicine",
+	"light": "Attack", "strong": "Strong attack", "ultimate": "Ultimate", "dodge": "Dash", "swap": "Swap weapon", "leap": "轻功 (hold)", "remedy": "Medicine", "map": "Map",
 	"up": "Run up", "left": "Run left", "down": "Run down", "right": "Run right",
 }
 ## These work as well, unless the player gave them another task.
@@ -20,8 +20,8 @@ const SECOND: Dictionary[int, String] = {KEY_J: "light", KEY_K: "strong", KEY_L:
 const TAKEN: PackedInt32Array = [KEY_ESCAPE, KEY_ENTER, KEY_C, KEY_P, KEY_G, KEY_T, KEY_O]
 const PAD_NAMES: Dictionary[int, String] = {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y", JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB",
-	JOY_BUTTON_LEFT_STICK: "left stick", JOY_BUTTON_RIGHT_STICK: "right stick", JOY_BUTTON_DPAD_UP: "up", JOY_BUTTON_DPAD_DOWN: "down",
-	JOY_BUTTON_DPAD_LEFT: "left", JOY_BUTTON_DPAD_RIGHT: "right",
+	JOY_BUTTON_LEFT_STICK: "left stick", JOY_BUTTON_RIGHT_STICK: "right stick", JOY_BUTTON_DPAD_UP: "D-pad up", JOY_BUTTON_DPAD_DOWN: "D-pad down",
+	JOY_BUTTON_DPAD_LEFT: "D-pad left", JOY_BUTTON_DPAD_RIGHT: "D-pad right",
 }
 const TOUCH_LABELS: Dictionary[String, String] = {
 	"light": "攻", "strong": "强", "ultimate": "绝", "dodge": "闪", "swap": "换", "leap": "hold 轻", "remedy": "药",
@@ -237,7 +237,18 @@ func load_controls() -> void:
 	for action: String in PAD:
 		var button: Variant = _kept.get_value("pad_six", action, PAD[action])
 		pad[action] = button if button is int else PAD[action]
+	# The map came later than the others: whoever had given its button away already keeps that.
+	keys["map"] = _free_for("map", keys, [KEY_M, KEY_N, KEY_B, KEY_V, KEY_X, KEY_Z, KEY_F, KEY_R, KEY_H, KEY_I, KEY_U, KEY_Y])
+	pad["map"] = _free_for("map", pad, PAD_NAMES.keys().slice(6) + PAD_NAMES.keys())
 	_tell_input_map()
+
+
+## The button of an action, or the first of `others` that nothing else uses when it has to share its own.
+static func _free_for(action: String, all: Dictionary[String, int], others: Array) -> int:
+	var used: Array = all.keys().filter(func(one: String) -> bool: return one != action).map(func(one: String) -> int: return all[one])
+	if not used.has(all[action]):
+		return all[action]
+	return others.filter(func(code: int) -> bool: return not used.has(code))[0]
 
 
 ## Gives an action another key. Whatever had that key gets the old one. False when the game needs that key itself.
