@@ -145,7 +145,9 @@ func test_only_animals_turn_slowly_to_the_eye() -> void:
 	var wolf: Foe = _meet({"wolf": 1.0})[0]
 	_calm(wolf)
 	wolf.face(Vector3(0, 0, 1))
-	_run(1.5, func() -> void: wolf.mind.rest = 1000.0)
+	for i: int in 120:  # without its mind, which turns it all the time
+		wolf.tick(STEP)
+	assert_almost_eq(wolf.skeleton.rotation.y, 0.0, 0.01)
 	var way: Vector3 = wolf.facing().rotated(Vector3.UP, 1.5)
 	wolf.face(way)
 	assert_almost_eq(wolf.facing().dot(way), 1.0, 0.01, "the rules see it at once")

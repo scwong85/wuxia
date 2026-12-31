@@ -114,6 +114,11 @@ func looks_at(_scene: String) -> Vector3:
 	return Vector3.INF
 
 
+## The game rests for a scene, but those who are part of it go on moving.
+func breathe(_delta: float) -> void:
+	pass
+
+
 ## Whom an enemy goes for instead of the nearest hero, or null.
 func wanted(_foe: Foe) -> Fighter:
 	return null

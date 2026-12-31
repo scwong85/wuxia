@@ -24,6 +24,7 @@ const WAIT: float = 0.7  ## seconds that a friend has to stand at a post
 var turned: int = 0  ## a bit for each post
 var lost: int = 0
 var gone_round: int = 0  ## how often they have passed the scarecrow
+var _seated: bool = false
 var awake: bool = false
 var _on: bool = false
 var _trail: PackedVector2Array = []
@@ -337,7 +338,7 @@ func _wake() -> void:
 			_bodies[_order[i]].position = Vector3(_spot_of(i).x, 0, _spot_of(i).y)
 			_bodies[_order[i]].rotation.y = i * 1.7
 	for who: int in _bodies:
-		_bodies[who].live("sit_floor" if who % 5 != 0 else "talk", 0.3)
+		_bodies[who].live("idle", 0.4)
 	for i: int in bands():  # forty people who look at them are too many
 		band(i).gone = true
 		_game.take_away(band(i).scatter())
@@ -569,7 +570,25 @@ func map_points() -> Array[Dictionary]:
 
 
 ## Awake again, they sit in the road for a while, and then they go home.
+## They tread on the spot when they are stopped. Awake, they stand there until the last line of the scene, and then they sit down.
+func breathe(delta: float) -> void:
+	for body: Person in _bodies.values():
+		body.tick(delta)
+	if awake and _game.scene_ends():
+		_sit_down()
+
+
+func _sit_down() -> void:
+	if _seated:
+		return
+	_seated = true
+	for who: int in _bodies:
+		_bodies[who].live("sit_floor" if who % 5 != 0 else "talk", 0.5)
+
+
 func _sit_there(delta: float) -> void:
+	if has_flag("column_laughed"):  # the scene is over
+		_sit_down()
 	for body: Person in _bodies.values():
 		if body.position.distance_to(_game.hero.position) < SEEN:
 			body.tick(delta)

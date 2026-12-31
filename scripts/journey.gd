@@ -925,6 +925,13 @@ func _stand_easy(delta: float) -> void:
 		for who: Fighter in everyone:
 			if who.leap == null:
 				who.tick(delta)
+		for one: SetPiece in (zone.plays if zone != null else [] as Array[SetPiece]):
+			one.breathe(delta)
+
+
+## The last line of a scene is being told.
+func scene_ends() -> bool:
+	return _playing != "" and _scene.is_empty()
 
 
 func _next_line() -> void:
