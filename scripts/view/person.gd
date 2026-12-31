@@ -138,6 +138,18 @@ func carry(what: String) -> void:
 	_left = skeleton.find_bone("DEF-hand.L")
 
 
+## Something on the head that does not belong there, such as a "pot".
+func put_on(what: String) -> void:
+	var there: BoneAttachment3D = BoneAttachment3D.new()
+	skeleton.add_child(there)
+	there.bone_idx = skeleton.find_bone("DEF-head")
+	var thing: MeshInstance3D = MeshInstance3D.new()
+	thing.mesh = _small_thing(what)
+	thing.position = Vector3(0, 0.13, 0.02)
+	_paint(thing)
+	there.add_child(thing)
+
+
 ## The arm bends, whatever the clip does with it.
 func _hold_up() -> void:
 	if not IN_HAND.has(player.assigned_animation):
@@ -168,6 +180,14 @@ static func _small_thing(what: String) -> Mesh:
 		for x: float in [-0.16, 0.16]:
 			for z: float in [-0.12, 0.12]:
 				_block(tool, Transform3D(Basis.IDENTITY, Vector3(x, SEAT * 0.5 - 0.03, z)), Vector3(0.055, SEAT - 0.06, 0.055), wood)
+	elif what == "sack":
+		for i: int in 3:
+			_block(tool, Transform3D(Basis(Vector3.UP, 0.12 * (i - 1)), Vector3(0, SEAT * (0.25 + 0.25 * i), 0)), Vector3(0.86 - 0.1 * absi(i - 1), SEAT * 0.5, 0.62 - 0.08 * absi(i - 1)), Color(0.80, 0.70, 0.50).darkened(0.05 * i))
+	elif what == "pot":  # upside down, for a head
+		for i: int in 8:
+			var turn: Basis = Basis(Vector3.UP, TAU * i / 8.0)
+			_block(tool, Transform3D(turn * Basis(Vector3.RIGHT, -0.16), turn * Vector3(0, 0.12, 0.155)), Vector3(0.15, 0.22, 0.03), Color(0.24, 0.23, 0.25).lightened(0.04 * (i % 2)))
+			_block(tool, Transform3D(turn, turn * Vector3(0, 0.235, 0.07)), Vector3(0.13, 0.03, 0.16), Color(0.30, 0.29, 0.31))
 	elif what == "bricks":
 		for i: int in 4:
 			_block(tool, Transform3D(Basis.IDENTITY, Vector3(0.03 * (i % 2), SEAT * (i + 0.5) / 4.0, 0)), Vector3(0.78, SEAT / 4.0 - 0.012, 0.5), Color(0.62, 0.27, 0.19).darkened(0.08 * (i % 2)))

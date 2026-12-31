@@ -282,6 +282,8 @@ func _place_people() -> void:
 		body.live(clip, 0.0, 1.0, there.get("seat", "stool"))
 		if there.has("carries"):
 			body.carry(there["carries"])
+		if who.has("wears"):
+			body.put_on(who["wears"])
 		_people[id] = body
 	if not in_run() and World.area(area()).has("board"):
 		var about: Dictionary = World.area(area())["board"]

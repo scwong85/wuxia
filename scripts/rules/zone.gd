@@ -49,7 +49,8 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
 		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
 	for one: Dictionary in _made["solids"]:
-		_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
+		if not one["kind"] in ["level", "stakes"]:  # the land itself, and what runs all around a part of it
+			_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
 	for one: Dictionary in _about["ridges"]:
 		_ridge(one)
 	for one: Dictionary in _about["roads"]:
@@ -153,7 +154,7 @@ func _scatter() -> void:
 				var gap: float = INF
 				for other: Vector2 in spots:
 					gap = minf(gap, other.distance_to(at))
-				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0 and not (fights and _is_quiet(at)):
+				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0 and not (fights and _is_quiet(at)) and not _is_neat(at):
 					best = at
 					far = gap
 			if best == Vector2.INF:
@@ -269,6 +270,11 @@ func _groups() -> void:
 		_band(band)
 
 
+## Where people keep order nothing lies about.
+func _is_neat(at: Vector2) -> bool:
+	return _about.get("neat", []).any(func(one: Dictionary) -> bool: return Rect2(Terrain.pair(one["at"]) - Terrain.pair(one["size"]) * 0.5, Terrain.pair(one["size"])).has_point(at))
+
+
 func _is_quiet(at: Vector2) -> bool:
 	return _about.get("quiet", []).any(func(one: Dictionary) -> bool: return Rect2(Terrain.pair(one["at"]) - Terrain.pair(one["size"]) * 0.5, Terrain.pair(one["size"])).has_point(at))
 
@@ -294,7 +300,7 @@ func _fill() -> void:
 		for i: int in int(one["count"]):
 			var at: Vector2 = _anywhere(6.0)
 			var size: float = _rng.randf_range(one["size"][0], one["size"][1])
-			if _room(at) > size * 0.5 + 2.6 and _from_road(at) > size * 0.5 + 1.0:
+			if not _is_neat(at) and _room(at) > size * 0.5 + 2.6 and _from_road(at) > size * 0.5 + 1.0:
 				_rock(at, size, _rng.randf_range(one["top"][0], one["top"][1]))
 				if one.get("sand", false):
 					_made["solids"][-1]["sand"] = true
@@ -310,7 +316,7 @@ func _fill() -> void:
 		_heap(at + Vector2(0, 2.6 * size))
 	for i: int in int(rule["heaps"]):
 		var at: Vector2 = _anywhere(9.0)
-		if _room(at) > 2.0 and _from_road(at) > 0.5:
+		if not _is_neat(at) and _room(at) > 2.0 and _from_road(at) > 0.5:
 			_heap(at)
 	for one: Dictionary in rule["ground"]:
 		for i: int in int(one["count"]):
@@ -319,7 +325,7 @@ func _fill() -> void:
 	for one: Dictionary in rule["plants"]:
 		for i: int in int(one["patches"]):
 			var at: Vector2 = _anywhere(4.0)
-			if _room(at) > float(one.get("room", 0.0)) and _from_road(at) > 1.0:
+			if not (one.has("room") and _is_neat(at)) and _room(at) > float(one.get("room", 0.0)) and _from_road(at) > 1.0:
 				_made["plants"].append({"kind": one["kind"], "at": [at.x, at.y], "size": one["size"], "count": one["count"], "clump": one.get("clump", false)})
 
 

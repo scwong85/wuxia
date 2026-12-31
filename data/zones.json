@@ -4944,7 +4944,8 @@
 				{ "points": [[-150, 96], [150, 96]], "wide": 7.5, "high": 2.6, "bank": true },
 				{ "points": [[-147, -92], [-147, -4]], "wide": 7.5, "high": 2.6, "bank": true },
 				{ "points": [[-147, 12], [-147, 92]], "wide": 7.5, "high": 2.6, "bank": true },
-				{ "points": [[147, -92], [147, 92]], "wide": 7.5, "high": 2.8, "bank": true },
+				{ "points": [[147, -92], [147, 4]], "wide": 7.5, "high": 2.8, "bank": true },
+				{ "points": [[147, 20], [147, 92]], "wide": 7.5, "high": 2.8, "bank": true },
 				{
 					"points": [[-100, -92], [-96, -70], [-104, -52]],
 					"wide": 7.5,
@@ -4975,7 +4976,10 @@
 			"roads": [
 				{ "points": [[-152, 4], [-136, 4], [-120, 1], [-106, 4]], "wide": 4.4 },
 				{ "points": [[-22, 2], [-10, -1], [2, 2], [14, 8], [22, 14], [20, 25]], "wide": 3 },
-				{ "points": [[22, 16], [30, 14], [48, 10], [70, 8], [92, 12]], "wide": 3.4 },
+				{
+					"points": [[22, 16], [30, 14], [48, 10], [70, 8], [92, 12], [120, 13], [152, 12]],
+					"wide": 3.4
+				},
 				{
 					"points": [
 						[20, 25],
@@ -5037,7 +5041,11 @@
 			"filled": 11,
 			"always": ["strawmen", "hidenseek", "reedfire", "reedbones"],
 			"pool": ["merchant", "wounded", "shrine", "boars", "snakes", "den", "camp", "wager"],
-			"quiet": [{ "at": [2, -6], "size": [44, 40] }, { "at": [20, 40], "size": [104, 72] }],
+			"quiet": [
+				{ "at": [2, -6], "size": [44, 40] },
+				{ "at": [20, 40], "size": [104, 72] },
+				{ "at": [136, 12], "size": [34, 44] }
+			],
 			"reeds": {
 				"apart": 1.35,
 				"share": 0.56,
@@ -5135,6 +5143,604 @@
 				{ "piece": "high", "count": 3, "road": 4 },
 				{ "piece": "stele", "count": 5, "road": 2 },
 				{ "piece": "stray", "count": 7, "road": 6 }
+			]
+		},
+		"oldcamp": {
+			"half": [120, 100],
+			"start": [-110, 60],
+			"harder": 400,
+			"tier": 2,
+			"green": true,
+			"watch": true,
+			"water": [],
+			"solids": [
+				{ "kind": "level", "at": [0, -28], "size": [128, 124], "top": 1.35 },
+				{ "kind": "level", "at": [0, -48], "size": [128, 84], "top": 2.7 },
+				{ "kind": "level", "at": [0, -67], "size": [128, 46], "top": 4.05 },
+				{ "kind": "level", "at": [0, 35], "size": [7, 2], "top": 0.45 },
+				{ "kind": "level", "at": [0, 34.5], "size": [7, 1], "top": 0.9 },
+				{ "kind": "level", "at": [-30, -5], "size": [7, 2], "top": 1.8 },
+				{ "kind": "level", "at": [-30, -5.5], "size": [7, 1], "top": 2.25 },
+				{ "kind": "level", "at": [26, -43], "size": [7, 2], "top": 3.15 },
+				{ "kind": "level", "at": [26, -43.5], "size": [7, 1], "top": 3.6 },
+				{ "kind": "level", "at": [66.25, -20], "size": [4.5, 3.2], "top": 0.45 },
+				{ "kind": "level", "at": [65.8, -20], "size": [3.6, 3.2], "top": 0.9 },
+				{ "kind": "level", "at": [65.35, -20], "size": [2.7, 3.2], "top": 1.35 },
+				{ "kind": "level", "at": [64.9, -20], "size": [1.8, 3.2], "top": 1.8 },
+				{ "kind": "level", "at": [64.45, -20], "size": [0.9, 3.2], "top": 2.25 },
+				{ "kind": "level", "at": [-91, 3], "size": [26, 22], "top": 2.4, "stone": true },
+				{ "kind": "level", "at": [-91, -24], "size": [26, 32], "top": 4.8, "stone": true },
+				{ "kind": "level", "at": [-85, -59], "size": [38, 38], "top": 7.2, "stone": true },
+				{
+					"kind": "stakes",
+					"at": [-59, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [-49, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [-39, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [-29, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [-19, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [-9, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [9, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [19, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [29, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [39, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [49, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [59, 33.6],
+					"size": [10, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, 28.65],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, 18.75],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, 8.85],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -1.05],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, 28.65],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, 18.75],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, 8.85],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -1.05],
+					"size": [9.9, 0.5],
+					"top": 4.3,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -10.75],
+					"size": [9.5, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -20.25],
+					"size": [9.5, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -29.75],
+					"size": [9.5, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -39.25],
+					"size": [9.5, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -12.4],
+					"size": [12.8, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -26.9],
+					"size": [11.4, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -38.3],
+					"size": [11.4, 0.5],
+					"top": 2.9,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -48.6],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -57.8],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -67],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -76.2],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [-63.6, -85.4],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -48.6],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -57.8],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -67],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -76.2],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{
+					"kind": "stakes",
+					"at": [63.6, -85.4],
+					"size": [9.2, 0.5],
+					"top": 2.6,
+					"seen": 2.5,
+					"climb": false,
+					"turn": 90
+				},
+				{ "kind": "tent", "at": [-54, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-54, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-45, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-45, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-36, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-36, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-27, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-27, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-18, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-18, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-9, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-9, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [10, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [19, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [28, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [28, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [37, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [37, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [46, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [46, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [55, 26], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [55, 18], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-54, -37], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-45, -37], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-36, -37], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-8, -37], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [1, -37], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-40, -79], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [-28, -79], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [28, -79], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [40, -79], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tent", "at": [52, -79], "size": [4.2, 3.8], "top": 2.5 },
+				{ "kind": "tower", "at": [-6, 31.4], "size": [3, 3], "top": 5.4, "base": 5.2 },
+				{ "kind": "tower", "at": [6, 31.4], "size": [3, 3], "top": 5.4, "base": 5.2 },
+				{
+					"kind": "canopy",
+					"at": [47, -24],
+					"size": [11, 5],
+					"top": 3,
+					"ridge": 4.2,
+					"base": 2.8
+				},
+				{
+					"kind": "table",
+					"at": [44.4, -23.4],
+					"size": [2.6, 1.1],
+					"top": 0.9,
+					"laid": "herbs"
+				},
+				{
+					"kind": "table",
+					"at": [49.8, -23.4],
+					"size": [2.6, 1.1],
+					"top": 0.9,
+					"laid": "supper"
+				},
+				{ "kind": "stump", "at": [47, -19.2], "size": [1.2, 1.2], "top": 0.5 },
+				{ "kind": "tent", "at": [0, -81.5], "size": [8, 6], "top": 3.8 },
+				{
+					"kind": "table",
+					"at": [7.4, -77.6],
+					"size": [2.2, 1.3],
+					"top": 1.3,
+					"laid": "cups"
+				},
+				{ "kind": "rack", "at": [-50, 13.4], "size": [3, 0.5], "top": 1.8 },
+				{ "kind": "rack", "at": [32, 13.4], "size": [3, 0.5], "top": 1.8 },
+				{ "kind": "rack", "at": [-20, -37.5], "size": [3, 0.5], "top": 1.8 },
+				{ "kind": "rack", "at": [14, -37.5], "size": [3, 0.5], "top": 1.8 },
+				{ "kind": "rack", "at": [-20, -78], "size": [3, 0.5], "top": 1.8 },
+				{ "kind": "rack", "at": [17, -78], "size": [3, 0.5], "top": 1.8 }
+			],
+			"props": [
+				{ "kind": "Banner", "at": [-4.4, 36.6], "size": 1.5 },
+				{ "kind": "Banner", "at": [4.4, 36.6], "size": 1.5 },
+				{ "kind": "Banner", "at": [-5.4, -77.4], "size": 1.5 },
+				{ "kind": "Banner", "at": [5, -78.4], "size": 1.5 },
+				{ "kind": "Banner", "at": [-34.4, -3.6], "size": 1.5 },
+				{ "kind": "Banner", "at": [21.6, -41.6], "size": 1.5 },
+				{ "kind": "Jar", "at": [41.6, -26] },
+				{ "kind": "Jar", "at": [42.6, -26.4] },
+				{ "kind": "Jar", "at": [53, -26] },
+				{ "kind": "Jar", "at": [52.2, -20] },
+				{ "kind": "Jar", "at": [9.2, -79] },
+				{ "kind": "Jar", "at": [-7.6, -79] },
+				{ "kind": "Crate", "at": [54.4, -22.6], "turn": 10 },
+				{ "kind": "Crate", "at": [55.4, -24], "turn": 40 },
+				{ "kind": "Crate", "at": [55, -21.2], "turn": 70 },
+				{ "kind": "Crate", "at": [8.6, -80.4], "turn": 15 },
+				{ "kind": "Crate", "at": [9.8, -81.2], "turn": 50 },
+				{ "kind": "Crate", "at": [-8.6, -80.6], "turn": 20 },
+				{ "kind": "Crate", "at": [60, 30], "turn": 15 },
+				{ "kind": "Crate", "at": [58.8, 29], "turn": 50 },
+				{ "kind": "Crate", "at": [-60, 30], "turn": 25 }
+			],
+			"neat": [{ "at": [0, -19], "size": [138, 150] }, { "at": [-88, -32], "size": [42, 96] }],
+			"ridges": [
+				{ "points": [[-120, -95], [120, -95]], "wide": 9, "high": 4.4, "bank": true },
+				{ "points": [[-120, 97], [120, 97]], "wide": 8, "high": 2.6, "bank": true },
+				{ "points": [[-117, -92], [-117, 52]], "wide": 8, "high": 3.4, "bank": true },
+				{ "points": [[-117, 69], [-117, 92]], "wide": 8, "high": 2.8, "bank": true },
+				{ "points": [[117, -92], [117, 92]], "wide": 8, "high": 3.2, "bank": true },
+				{ "points": [[-58, 92], [-52, 80]], "wide": 7, "high": 2.2, "bank": true },
+				{ "points": [[24, 92], [30, 78]], "wide": 7, "high": 2.2, "bank": true },
+				{ "points": [[84, -92], [80, -76]], "wide": 7, "high": 2.6, "bank": true },
+				{ "points": [[112, 14], [98, 8]], "wide": 7, "high": 2.2, "bank": true }
+			],
+			"roads": [
+				{
+					"points": [
+						[-122, 60],
+						[-104, 60],
+						[-60, 63],
+						[-24, 58],
+						[0, 50],
+						[0, 30],
+						[0, 12],
+						[-12, 8],
+						[-30, 6],
+						[-30, -12],
+						[-18, -18],
+						[14, -19],
+						[26, -28],
+						[26, -48],
+						[12, -56],
+						[0, -64],
+						[0, -76]
+					],
+					"wide": 4
+				},
+				{ "points": [[0, 50], [40, 56], [80, 58], [112, 60]], "wide": 3.6 }
+			],
+			"fixed": [
+				{ "piece": "campguard", "at": [0, 0] },
+				{ "piece": "luoyard", "at": [0, -64] },
+				{ "piece": "nineteenth", "at": [44, 8] },
+				{ "piece": "logs", "at": [14, -7.8] },
+				{ "piece": "sicktent", "at": [-52, -24] },
+				{ "piece": "bouts", "at": [62, 76] },
+				{ "piece": "crookedpine", "at": [-36, 78] },
+				{ "piece": "cookhole", "at": [70, -20] }
+			],
+			"paint": [
+				{
+					"what": "path",
+					"points": [
+						[80, 58],
+						[90, 36],
+						[92, 8],
+						[84, -14],
+						[68, -20],
+						[54, -20],
+						[40, -22],
+						[26, -28]
+					],
+					"wide": 1.8
+				},
+				{ "what": "mud", "points": [[-68, 38], [-5, 38.4]], "wide": 3 },
+				{ "what": "mud", "points": [[5, 38.4], [68, 38]], "wide": 3 },
+				{ "what": "mud", "points": [[-67.6, 38], [-67.6, -40]], "wide": 3 },
+				{ "what": "mud", "points": [[67.6, 38], [67.6, -16]], "wide": 3 },
+				{ "what": "path", "at": [0, -64], "size": [24, 22] },
+				{ "what": "path", "points": [[-56, 8], [56, 8]], "wide": 3 },
+				{ "what": "path", "points": [[-56, 22], [56, 22]], "wide": 2.4 }
+			],
+			"marks": [
+				{ "name": "谷口", "english": "Valley Mouth", "at": [-100, 63] },
+				{ "name": "壕外", "english": "Before the Ditch", "at": [8, 60] },
+				{ "name": "伙房后头", "english": "Behind the Kitchen", "at": [58, -31] }
+			],
+			"goal": 2,
+			"open": [[-86, 84], [-10, 84], [94, 82], [-94, 32], [96, 34], [92, -46], [100, -76], [44, 86]],
+			"filled": 6,
+			"always": [],
+			"pool": ["merchant", "shrine", "boars", "snakes", "den", "wager"],
+			"quiet": [
+				{ "at": [0, -24], "size": [142, 136] },
+				{ "at": [-89.5, -32], "size": [49, 96] },
+				{ "at": [-28, 78], "size": [32, 22] },
+				{ "at": [62, 76], "size": [22, 20] }
+			],
+			"groups": {
+				"foes": 112,
+				"great": 3,
+				"apart": 15,
+				"calm": 20,
+				"usual": [
+					{
+						"weight": 4,
+						"foes": { "vet_spear": 3, "vet_shield": 1, "vet_bow": 1 },
+						"roam": 4,
+						"sight": 9,
+						"if": ["!flag:luo_down"]
+					},
+					{ "weight": 3, "foes": { "raider": 4, "archer": 1 }, "roam": 5, "sight": 9 },
+					{
+						"weight": 3,
+						"foes": { "boar": 3 },
+						"roam": 6,
+						"sight": 8,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 3,
+						"foes": { "wolf": 5 },
+						"roam": 7,
+						"sight": 10,
+						"gives": ["stuff:hide:2"]
+					},
+					{
+						"weight": 2,
+						"foes": { "snake": 4 },
+						"roam": 4,
+						"sight": 7,
+						"gives": ["stuff:leaf:2"]
+					}
+				],
+				"strong": [
+					{ "foes": { "bear": 1 }, "roam": 6, "sight": 9 },
+					{
+						"foes": { "vet_axe": 1, "vet_spear": 3 },
+						"roam": 4,
+						"sight": 9,
+						"if": ["!flag:luo_down"]
+					},
+					{ "foes": { "hammerer": 1, "raider": 4 }, "roam": 4, "sight": 10 },
+					{ "foes": { "leopard": 1 }, "roam": 7, "sight": 11 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 34, "size": [1.6, 3.6], "top": [0.8, 2.2] }],
+				"wrecks": 0,
+				"heaps": 5,
+				"ground": [
+					{ "what": "meadow", "count": 46, "size": [12, 30] },
+					{ "what": "mud", "count": 8, "size": [8, 18] }
+				],
+				"plants": [
+					{ "kind": "Pine", "patches": 54, "size": [4, 4], "count": 1, "room": 2.8 },
+					{ "kind": "Grass", "patches": 230, "size": [7, 5], "count": 7, "clump": true },
+					{ "kind": "Rock", "patches": 60, "size": [7, 6], "count": 2 }
+				]
+			},
+			"scatter": [
+				{ "piece": "thief", "count": 1, "road": 3 },
+				{ "piece": "trap", "count": 2, "road": 4 },
+				{ "piece": "high", "count": 3, "road": 4 },
+				{ "piece": "stele", "count": 3, "road": 2 },
+				{ "piece": "stray", "count": 6, "road": 5 }
 			]
 		}
 	},
@@ -7522,6 +8128,387 @@
 				"gives": ["flag:read_road_closed", "xp:20"],
 				"text": "ROAD CLOSED ON ACCOUNT OF HIGH WATER. It was a new sign. The ditch beside it was so dry that it had cracked."
 			}
+		},
+		"campguard": {
+			"name": "营盘",
+			"english": "The Camp",
+			"reach": 0,
+			"bands": [
+				{
+					"foes": { "vet_spear": 2 },
+					"at": [0, 38],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-3.4, 0], [3.4, 0]],
+					"look": [-14, 14],
+					"sways": 34,
+					"eyes": { "far": 11, "wide": 64 },
+					"roam": 2,
+					"gives": ["silver:10"]
+				},
+				{
+					"foes": { "vet_spear": 2, "vet_shield": 2 },
+					"at": [0, 13],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-5, 0], [5, 0], [-7.5, 1], [7.5, 1]],
+					"look": [8, -8, 30, -30],
+					"sways": 20,
+					"eyes": { "far": 11, "wide": 64 },
+					"roam": 3,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_spear": 2, "vet_shield": 1 },
+					"at": [-50, 8],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"round": [[-54, 8], [30, 8]],
+					"eyes": { "far": 11, "wide": 64 },
+					"roam": 3,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_spear": 3, "vet_shield": 1 },
+					"at": [-44, -1],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"sight": 5,
+					"roam": 2.4,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_spear": 2, "vet_bow": 2 },
+					"at": [-14, 0],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"sight": 5,
+					"roam": 2.4,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_shield": 2, "vet_spear": 1 },
+					"at": [50, -10.6],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"round": [[54, -11], [-56, -13], [-56, -17], [34, -17]],
+					"eyes": { "far": 11, "wide": 64 },
+					"roam": 3,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_spear": 2, "vet_shield": 2 },
+					"at": [4, -28],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"sight": 5.5,
+					"roam": 3,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_spear": 2 },
+					"at": [26, -38],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-5, 0], [5, 0]],
+					"look": [10, -10],
+					"sways": 36,
+					"eyes": { "far": 11, "wide": 64 },
+					"roam": 2,
+					"gives": ["silver:10"]
+				},
+				{
+					"foes": { "vet_bow": 3 },
+					"at": [-90, 9],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-7, 1], [1, 3], [8, 0]],
+					"look": [20, 35, 50],
+					"sways": 22,
+					"eyes": { "far": 12, "wide": 46 },
+					"roam": 2,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_bow": 3 },
+					"at": [-88, -16],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-7, 1], [1, 3], [7, 0]],
+					"look": [30, 45, 60],
+					"sways": 22,
+					"eyes": { "far": 12, "wide": 46 },
+					"roam": 2,
+					"high": true,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_bow": 3 },
+					"at": [-84, -52],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-9, 2], [0, 5], [11, 1]],
+					"look": [20, 40, 70],
+					"sways": 22,
+					"eyes": { "far": 12, "wide": 46 },
+					"roam": 2,
+					"high": true,
+					"gives": ["silver:12"]
+				},
+				{
+					"foes": { "vet_axe": 1, "vet_spear": 2 },
+					"at": [-26, -60],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"sight": 7,
+					"roam": 4,
+					"ringmen": true,
+					"gives": ["silver:25"],
+					"gear": 1
+				},
+				{
+					"foes": { "vet_shield": 2, "vet_spear": 2 },
+					"at": [32, -62],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"round": [[40, -56], [-8, -52], [-40, -70], [-14, -72], [36, -72]],
+					"eyes": { "far": 11, "wide": 64 },
+					"roam": 3,
+					"ringmen": true,
+					"gives": ["silver:14"]
+				}
+			]
+		},
+		"luoyard": {
+			"name": "大帐",
+			"english": "The Last Tent",
+			"reach": 12,
+			"bands": [
+				{
+					"foes": { "luo": 1, "flagman": 1 },
+					"at": [0, 0],
+					"places": [[0, -2.5], [4, -6.5]],
+					"look": [0, -10],
+					"sways": 4,
+					"roam": 10,
+					"sight": 40,
+					"tier": 2,
+					"if": ["!flag:luo_down"],
+					"waits": ["!flag:luo_met"],
+					"gives": ["flag:luo_down", "xp:160", "silver:80"],
+					"gear": 1
+				}
+			],
+			"play": {
+				"kind": "luo",
+				"if": ["!flag:luo_down"],
+				"yard": 10,
+				"scene": "luo_meets",
+				"met": "luo_met",
+				"cliff": "by_cliff",
+				"soup": "bean_met"
+			}
+		},
+		"nineteenth": {
+			"name": "口令",
+			"english": "The Password",
+			"reach": 5,
+			"bands": [
+				{
+					"foes": { "vet_spear": 2 },
+					"at": [0, 0],
+					"tier": 2,
+					"camp": true,
+					"if": ["!flag:luo_down"],
+					"places": [[-1.5, 0], [1.5, 0]],
+					"look": [90, -90],
+					"sways": 10,
+					"eyes": { "far": 7, "wide": 70 },
+					"roam": 2,
+					"gives": ["silver:10"]
+				}
+			],
+			"play": { "kind": "overheard", "listen": 7.5, "gives": ["flag:valley_word", "xp:50"] }
+		},
+		"logs": {
+			"name": "滚木",
+			"english": "Logs on the Slope",
+			"reach": 3,
+			"play": {
+				"kind": "logs",
+				"lanes": [-1.75, 1.75],
+				"from": 0,
+				"to": 20,
+				"catch": 2,
+				"gives": ["xp:70", "silver:40", "stuff:iron:3"],
+				"gear": 1
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 7,
+					"text": "A pile of logs, right at the edge, and one rope that held it. It was meant for somebody coming up. It wasn't particular about who."
+				}
+			]
+		},
+		"sicktent": {
+			"name": "伤兵棚",
+			"english": "The Sick Tent",
+			"reach": 6,
+			"solids": [
+				{
+					"kind": "canopy",
+					"at": [0, -2.6],
+					"size": [9, 4.4],
+					"top": 2.7,
+					"ridge": 3.6,
+					"base": 2.5
+				}
+			],
+			"props": [
+				{ "kind": "Jar", "at": [4.4, -1.6] },
+				{ "kind": "Jar", "at": [5, -2.6], "size": 0.8 },
+				{ "kind": "Crate", "at": [-4.6, -3], "turn": 20 }
+			],
+			"paint": [{ "what": "path", "at": [0, -1], "size": [11, 7] }],
+			"act": {
+				"kind": "plead",
+				"at": [0, -1.4],
+				"who": "伤兵",
+				"look": 62,
+				"clip": "sit_floor",
+				"needs": "salve",
+				"gives": ["flag:valley_word", "flag:sick_helped", "xp:70", "silver:30"],
+				"gear": 1,
+				"text": "You wouldn't be the doctor? No. You're too young, and you came in the wrong way. Have you got anything for a leg?",
+				"thanks": "That's better. Listen: if they ask, it's the nineteenth. And the boy in the kitchen has got a hole in the fence over there on the sunrise side. The sergeant thinks nobody knows."
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 9,
+					"text": "None of these was going to get up and fight you. One of them raised his bowl. “You wouldn't be the doctor?” he said."
+				}
+			]
+		},
+		"bouts": {
+			"name": "单挑",
+			"english": "One at a Time",
+			"reach": 9,
+			"solids": [
+				{ "kind": "stump", "at": [-7.4, -4], "size": [1.1, 1.1], "top": 0.5 },
+				{ "kind": "tent", "at": [-8.4, -7.4], "size": [4.2, 3.8], "top": 2.5 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [-6, -7.4] },
+				{ "kind": "Banner", "at": [7.6, -5.6], "size": 1.3 }
+			],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [15, 13] }],
+			"bands": [
+				{
+					"foes": { "vet_spear": 1 },
+					"at": [0, -2.4],
+					"roam": 3,
+					"sight": 40,
+					"tier": 2,
+					"tough": 3.6,
+					"yields": true,
+					"called": true,
+					"gives": ["xp:25"]
+				},
+				{
+					"foes": { "vet_shield": 1 },
+					"at": [0, -2.4],
+					"roam": 3,
+					"sight": 40,
+					"tier": 2,
+					"tough": 4.6,
+					"yields": true,
+					"called": true,
+					"gives": ["xp:35"]
+				},
+				{
+					"foes": { "vet_axe": 1 },
+					"at": [0, -2.4],
+					"roam": 3,
+					"sight": 40,
+					"tier": 2,
+					"tough": 1.1,
+					"yields": true,
+					"called": true,
+					"gives": ["xp:60"]
+				}
+			],
+			"play": {
+				"kind": "bouts",
+				"men": 11,
+				"yard": 6.4,
+				"gives": ["xp:60", "silver:60", "page:own:1"],
+				"gear": 1
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "老哨长",
+					"reach": 12,
+					"text": "No officers here, and no tricks. One at a time. We've been out here for twenty years, and we've only got each other to fight, and we know how that ends."
+				}
+			]
+		},
+		"crookedpine": {
+			"name": "歪松",
+			"english": "The Crooked Pine",
+			"reach": 6,
+			"solids": [{ "kind": "stump", "at": [0, -0.6], "size": [0.9, 0.9], "top": 0.4 }],
+			"props": [
+				{ "kind": "Pine", "at": [0.3, -1.4], "size": 1.5, "turn": 25 },
+				{ "kind": "Driftwood", "at": [26.4, -8.8], "turn": 30 },
+				{ "kind": "Rock", "at": [27.8, -7.6] },
+				{ "kind": "Rock", "at": [26, -6.8] }
+			],
+			"play": {
+				"kind": "paces",
+				"read": [0, 1.2],
+				"east": 30,
+				"smoke": 10,
+				"fire": [27, -8],
+				"text": "It was a scrap of a ration ticket, pushed into a crack in the bark. Somebody had scratched on it with a nail: THIRTY PACES EAST OF THE CROOKED PINE. THEN TEN TOWARDS THE SMOKE. DIG. And under that: IF I DON'T COME BACK, IT'S YOURS, WHOEVER YOU ARE.",
+				"gives": ["silver:90", "xp:80", "flag:cellar_hint", "stuff:jade:1"],
+				"gear": 2
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 9,
+					"text": "The pine had grown crooked, as if it were trying to see around something. There was a bit of paper stuck in the bark."
+				}
+			]
+		},
+		"cookhole": {
+			"name": "伙夫的小道",
+			"english": "The Cook's Path",
+			"reach": 3,
+			"props": [
+				{ "kind": "Grass", "at": [1, -1.6] },
+				{ "kind": "Grass", "at": [1.4, 1.8] },
+				{ "kind": "Jar", "at": [-7.6, 2.6], "size": 0.7 }
+			]
 		}
 	},
 	"blessings": {

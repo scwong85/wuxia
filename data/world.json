@@ -2667,7 +2667,15 @@
 			"english": "White Reeds",
 			"zone": "reeds",
 			"map": [0.36, 0.62],
-			"exits": [{ "to": "library", "at": [-147.5, 4] }],
+			"exits": [
+				{ "to": "library", "at": [-147.5, 4] },
+				{
+					"to": "oldcamp",
+					"at": [147.5, 12],
+					"needs": ["flag:valley_open"],
+					"closed": "The road goes on to the valley from here. Your aunt would like a word first."
+				}
+			],
 			"music": "road",
 			"air": "wind",
 			"light": "#f7f1e2",
@@ -2728,6 +2736,155 @@
 							"It was a cloud of dust first. Then it was people, forty or so of them, two by two, with shovels on their shoulders. They walked like people who are late for something, and who've been late for it for a long time."
 						]
 					]
+				},
+				{
+					"id": "valley",
+					"if": ["done:nexttown", "!task:unpaid", "!done:unpaid"],
+					"near": [2, -6, 30],
+					"say": [
+						[
+							"peddler",
+							"If you're still going for that rice, the road out of the reeds is over there, to the east. Watch out for the big one. He asks questions."
+						]
+					],
+					"then": ["flag:valley_open", "start:unpaid"]
+				}
+			],
+			"known": ["bamboo", "raincoat"]
+		},
+		"oldcamp": {
+			"name": "老营谷",
+			"english": "Old Camp Valley",
+			"zone": "oldcamp",
+			"map": [0.56, 0.5],
+			"exits": [{ "to": "reeds", "at": [-117.5, 60] }],
+			"music": "road",
+			"air": "wind",
+			"light": "#f4efe0",
+			"company": [],
+			"known": ["cold_iron", "quilted", "old_coin"],
+			"crowd": [
+				{
+					"at": [-7, -60],
+					"turn": 110,
+					"clip": "sit_floor",
+					"body": "Soldier",
+					"if": ["flag:luo_down", "!flag:luo_sent"]
+				},
+				{
+					"at": [-8.4, -63],
+					"turn": 80,
+					"clip": "sit_floor",
+					"body": "Soldier",
+					"if": ["flag:luo_down", "!flag:luo_sent"]
+				},
+				{
+					"at": [-6.6, -67],
+					"turn": 50,
+					"clip": "arms_folded",
+					"body": "Shieldman",
+					"if": ["flag:luo_down", "!flag:luo_sent"]
+				},
+				{
+					"at": [7.4, -60],
+					"turn": -120,
+					"clip": "sit_floor",
+					"body": "Soldier",
+					"if": ["flag:luo_down", "!flag:luo_sent"]
+				},
+				{
+					"at": [8.6, -64],
+					"turn": -90,
+					"clip": "hands_back",
+					"body": "Soldier",
+					"if": ["flag:luo_down", "!flag:luo_sent"]
+				},
+				{
+					"at": [6.4, -55.6],
+					"turn": -160,
+					"clip": "sit_floor",
+					"body": "Shieldman",
+					"if": ["flag:luo_down", "!flag:luo_sent"]
+				}
+			],
+			"beats": [
+				{
+					"id": "fun",
+					"say": [
+						[
+							"",
+							"There are robbers who do it for fun, and you can usually hear them a mile away. These weren't like that."
+						]
+					],
+					"if": ["task:unpaid"]
+				},
+				{
+					"id": "neat",
+					"say": [
+						[
+							"",
+							"They'd posted sentries. They had a ditch dug, with the dirt thrown up on the proper side, and the tents stood in two straight rows. Half of the men had gray hair."
+						]
+					],
+					"if": ["task:unpaid"],
+					"near": [-14, 58, 24]
+				},
+				{
+					"id": "neatest",
+					"say": [["", "You remember thinking: These are the neatest bandits in the world."]],
+					"if": ["task:unpaid"],
+					"after": ["neat", 11]
+				},
+				{
+					"id": "gate",
+					"say": [
+						[
+							"",
+							"There was the gate. Two sentries, gray as badgers, one on each side. They changed the guard to the minute. There wasn't anybody to change it for."
+						]
+					],
+					"if": ["task:unpaid=1"],
+					"near": [0, 46, 13]
+				},
+				{
+					"id": "cliff",
+					"say": [
+						[
+							"",
+							"There was the cliff. Three ledges, and an archer's nest on each, and the archers all looking down the road, where an enemy ought to come from."
+						]
+					],
+					"if": ["task:unpaid=1"],
+					"near": [-88, 26, 17]
+				},
+				{
+					"id": "onions",
+					"say": [
+						[
+							"",
+							"And there was the cook's path. Somebody small had been crawling in and out under the palisade. There was a trail of onion skins."
+						]
+					],
+					"if": ["task:unpaid=1"],
+					"near": [91, 16, 15]
+				},
+				{
+					"id": "ledge",
+					"near": [-84, -58, 16],
+					"say": [],
+					"then": ["flag:by_cliff"],
+					"if": ["task:unpaid=1", "!flag:luo_met"]
+				},
+				{
+					"id": "gone",
+					"say": [
+						[
+							"",
+							"It was very quiet in the valley afterwards. Somebody had swept the street."
+						]
+					],
+					"if": ["flag:luo_sent"],
+					"near": [0, 8, 20]
 				}
 			]
 		}
@@ -6294,6 +6451,211 @@
 			"at": [0, 0],
 			"here": ["flag:nowhere"],
 			"talk": [{ "text": "…" }]
+		},
+		"old_guard": {
+			"name": "老兵",
+			"english": "Old Soldier",
+			"body": "Hero",
+			"area": "oldcamp",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"old_guard_two": {
+			"name": "另一个老兵",
+			"english": "The Other Old Soldier",
+			"body": "Hero",
+			"area": "oldcamp",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"bout_caller": {
+			"name": "老哨长",
+			"english": "The Old Corporal",
+			"body": "Hero",
+			"area": "oldcamp",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
+		},
+		"luo": {
+			"name": "罗大山",
+			"english": "Big Luo",
+			"body": "Giant",
+			"area": "oldcamp",
+			"at": [1.4, -66],
+			"turn": 0,
+			"clip": "sit",
+			"size": 1.12,
+			"seat": "sack",
+			"here": ["flag:luo_down", "!flag:luo_sent"],
+			"talk": [
+				{
+					"if": ["flag:luo_down", "!flag:luo_heard"],
+					"text": [
+						"~He sat down hard on a sack of rice. He looked at the axe, lying over there in the grass, and he didn't bother to go after it.",
+						"Well, go on and take it. It's not ours. I'd only like it known that we never touched the medicine.",
+						"~He was breathing like a bellows. “I was a sergeant. You wouldn't think it. I had thirty men, and I had them all paid up, every month, right up to the end. And then it was over, and we lined up for our last pay, and there's a fellow I never saw before sitting at the table. He says, what army?”",
+						"~He dug around in his shirt and came up with a piece of paper that had been folded so many times it was more like cloth.",
+						"He says there was a flood. He says we were hired to carry sandbags, and the money's been washed away. And everybody's nodding. My own men were nodding! And I thought, okay, Luo, you must have carried sandbags.",
+						"~He pulled his collar open. There was a scar there, from the shoulder nearly to the breastbone, as wide as your thumb. “You tell me,” said Big Luo. “You look like you can read. What kind of a sandbag does that?”",
+						"~You unfolded the paper. It was a pay slip. The ink had gone brown. It said, Sgt. Luo, and thirty: pay owing. And under that, For nineteen days.",
+						"~“Nineteen days of what?” you asked him.",
+						"~“That's just it,” he said. “I don't remember.” And this big, gray, ugly man looked up at you, and you saw that he was frightened, and that he'd been frightened for twenty years. “I remember being paid for all the rest.”"
+					],
+					"answers": [
+						{
+							"text": "What do you want?",
+							"then": [
+								"flag:luo_asked",
+								"lean:ask",
+								"item:payslip",
+								"xp:40",
+								"flag:luo_heard"
+							],
+							"reply": [
+								"~Nobody had asked him that in a while. You could tell, because he took it so seriously. “I'd like for somebody to say it,” he said at last. “That they owe us. I don't even need the money any more. Half of the boys are dead. I'd just like for somebody to look at that paper and say, yes, that's right, you were there.”",
+								"~You said it. You said: yes, that's right. You were there. He put his hand over his eyes. “Well,” he said after a time. “It's a start.”",
+								"~He let you keep the pay slip. He said he knew it by heart."
+							]
+						},
+						{
+							"text": "Go home, all of you. It's over.",
+							"then": [
+								"flag:luo_order",
+								"lean:decide",
+								"item:payslip",
+								"xp:40",
+								"flag:luo_heard",
+								"flag:luo_sent"
+							],
+							"reply": [
+								"~His back went straight before he knew it. All around the camp you could see it happen, twenty gray heads coming up. “Yes, sir,” said Big Luo. They had their tents down in less time than it takes to tell it.",
+								"~He was the last to go, and he turned around at the edge of the trees with a look on his face as if he'd smelled something from when he was a boy. “Funny,” he said. “I had an order just like that one time. I waited for it.” He thought about it. “It was the same voice,” he said.",
+								"~He let you keep the pay slip. He said he knew it by heart."
+							]
+						}
+					]
+				},
+				{
+					"text": "I've been over it again. Carts, I remember. Rain. Then I'm standing in the line for the pay. There's nothing in between, kid. It's like a tooth that's been pulled."
+				}
+			]
+		},
+		"bean": {
+			"name": "阿豆",
+			"english": "Bean",
+			"body": "Hero",
+			"area": "oldcamp",
+			"at": [49.8, -21.5],
+			"turn": 0,
+			"wears": "pot",
+			"look": 23,
+			"size": 0.76,
+			"clip": "sit_floor",
+			"moves": [
+				{
+					"if": ["flag:bean_kitchen"],
+					"area": "library",
+					"at": [-43.6, 21.4],
+					"turn": -10,
+					"clip": "idle"
+				},
+				{
+					"if": ["flag:bean_hamlet"],
+					"area": "hamlet",
+					"at": [8.6, 3.2],
+					"turn": -140,
+					"clip": "idle"
+				},
+				{
+					"if": ["flag:luo_heard"],
+					"area": "oldcamp",
+					"at": [7.4, -77],
+					"turn": 0,
+					"clip": "sit_floor"
+				}
+			],
+			"talk": [
+				{
+					"if": ["!flag:luo_down", "!flag:bean_met"],
+					"text": [
+						"~There was somebody under the table. He was sitting there with a cooking pot on his head, and he was maybe thirteen.",
+						"That's MY hole you came in by. Nobody's supposed to know about my hole. They call me Bean. I'm the cook."
+					],
+					"answers": [
+						{
+							"text": "Could the soup wait a while today?",
+							"then": ["flag:bean_met", "xp:40"],
+							"reply": "~He thought it over. “If I don't cook, the sergeant gets slow,” said Bean. “He says it's his knees, but it's the soup.” He took the ladle, and pulled it in with him under the table. “I haven't seen you,” he said."
+						},
+						{
+							"text": "I was never here.",
+							"reply": "~“That's what everybody says,” said Bean."
+						}
+					]
+				},
+				{
+					"if": ["!flag:luo_down"],
+					"text": "I'm not cooking. I'm sitting here. If anybody asks, I've got a stomach ache."
+				},
+				{
+					"if": ["flag:bean_kitchen"],
+					"text": "Elder Shi says I may use one egg. I've used four. Don't tell him. Try this, it's different from the last one.",
+					"then": ["eat:stew"]
+				},
+				{
+					"if": ["flag:bean_mother"],
+					"text": "It's all right here. There's a bed. The elder keeps asking me whether I've always lived with them, and I say I don't think so."
+				},
+				{
+					"if": ["flag:bean_thief"],
+					"text": "I sweep. He's not a bad man. He gave me the seven silver to hold, and then he forgot that he did. I put it back."
+				},
+				{
+					"if": ["flag:luo_heard"],
+					"text": [
+						"~When the fighting was over there was still somebody by the last tent. He was sitting under a table with a cooking pot on his head. He was maybe thirteen.",
+						"I'm not one of them. I mean, I am. I'm the cook. They call me Bean.",
+						"~He looked past you at the camp. “Are they leaving?” he said. “They said they'd say when they left.”"
+					],
+					"answers": [
+						{
+							"text": "Where do you want to go, Bean?",
+							"then": ["flag:bean_kitchen", "flag:bean_gone", "lean:ask", "xp:60"],
+							"reply": [
+								"~He pushed the pot up so he could see you better. He'd plainly never thought there might be a choice. “Is there someplace that's got a kitchen?” he said.",
+								"~You thought of Elder Shi. “There's a place,” you told him, “that needs one very badly.”"
+							]
+						},
+						{
+							"text": "I'm taking you home to your mother.",
+							"then": ["flag:bean_mother", "flag:bean_hamlet", "flag:bean_gone", "xp:60"],
+							"reply": [
+								"~He came along without any fuss. It was a long way, and he was good company, and he showed you the house himself. It had been empty for a couple of years at least. There was a bird's nest in the stove.",
+								"~“I was going to tell you,” said Bean, “but you seemed so sure.” You left him with the elder in the village, who had a spare bed and couldn't quite remember why."
+							]
+						},
+						{
+							"text": "You stole that rice. You'll answer to the village elder for it.",
+							"then": [
+								"flag:bean_thief",
+								"flag:bean_hamlet",
+								"flag:bean_gone",
+								"lean:decide",
+								"silver:7",
+								"xp:60"
+							],
+							"reply": [
+								"~“I know,” said Bean. He walked in front of you all the way, with the pot in his arms. The elder paid you for him, seven silver pieces, counted out on the table.",
+								"~Bean watched him count. “That's more than I thought,” he said. He seemed to be trying to cheer you up."
+							]
+						}
+					]
+				},
+				{ "text": "Is it over? I've still got the pot on." }
+			]
 		}
 	},
 	"tasks": {
@@ -7063,6 +7425,40 @@
 					"gives": ["xp:520", "silver:160", "page:own:3", "choose:gear", "stuff:jade:2"]
 				}
 			]
+		},
+		"unpaid": {
+			"name": "欠饷",
+			"english": "Unpaid",
+			"about": "The rice is in the valley, with the neatest bandits in the world. They've got a sergeant, and he's got a grievance.",
+			"area": "oldcamp",
+			"story": true,
+			"steps": [
+				{
+					"text": "Take the road east out of the reeds to the Old Camp Valley",
+					"goal": "visit:oldcamp",
+					"area": "reeds",
+					"at": [145.5, 12]
+				},
+				{
+					"text": "Get to the last tent: by the gate, over the cliff, or along the cook's path",
+					"goal": "flag:luo_met",
+					"at": [0, -64]
+				},
+				{ "text": "Beat Big Luo. Watch the flags", "goal": "flag:luo_down", "at": [0, -64] },
+				{
+					"text": "Hear what Big Luo has to say",
+					"goal": "flag:luo_heard",
+					"who": "luo",
+					"at": [1.4, -64.4]
+				},
+				{
+					"text": "There's still somebody by the last tent",
+					"goal": "flag:bean_gone",
+					"who": "bean",
+					"at": [7.4, -75.4]
+				}
+			],
+			"gives": ["xp:460", "silver:130", "page:own:2", "choose:gear"]
 		}
 	},
 	"things": {
@@ -7097,7 +7493,12 @@
 			"english": "Boxed Meal",
 			"about": "Rice, pressed down hard, and boiled greens. It's still hot."
 		},
-		"cress": { "name": "水芹", "english": "Water Cress", "about": "Green, wet and a little sharp." }
+		"cress": { "name": "水芹", "english": "Water Cress", "about": "Green, wet and a little sharp." },
+		"payslip": {
+			"name": "饷条",
+			"english": "Pay Slip",
+			"about": "Sgt. Luo, and thirty: pay owing. For nineteen days."
+		}
 	},
 	"bounties": {
 		"bandits": {
@@ -8937,6 +9338,27 @@
 				}
 			],
 			"then": ["flag:column_laughed"]
+		},
+		"luo_meets": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The big fellow with the axe came out of it buttoning his collar, as if there might be an inspection. Behind you they were coming up from all sides, but nobody lifted a weapon. They formed a ring. They dressed the line of it with their feet, without looking down.",
+					"at": [0, -66.5],
+					"back": 3
+				},
+				{
+					"who": "luo",
+					"text": "You're from the masters. I can see it by the way you stand. How are they? They eating all right?",
+					"at": [0, -66.5]
+				},
+				{
+					"who": "",
+					"text": "And he spat, and he put up his hand, and a flag went up behind him.",
+					"at": [2, -68.5]
+				}
+			],
+			"then": ["flag:luo_met"]
 		}
 	},
 	"chapters": [
@@ -9050,8 +9472,8 @@
 			"finest": 2,
 			"goods": 2,
 			"stones": 0,
-			"tasks": ["rice", "nexttown"],
-			"things": [],
+			"tasks": ["rice", "nexttown", "unpaid"],
+			"things": ["payslip"],
 			"forgets": [
 				"rice_",
 				"pack_",
@@ -9064,9 +9486,17 @@
 				"read_road_closed",
 				"found/reeds/",
 				"told/library/rice",
-				"told/reeds/"
+				"told/reeds/",
+				"luo_",
+				"bean_",
+				"valley_",
+				"by_cliff",
+				"sick_helped",
+				"cellar_hint",
+				"found/oldcamp/",
+				"told/oldcamp/"
 			],
-			"places": ["reeds"],
+			"places": ["reeds", "oldcamp"],
 			"motto": "Two nights on the dry river, a thousand people crossing. One sickbed, the third watch, and somebody who only came to listen.",
 			"painting": ["a_far", "a_near"],
 			"before": {
@@ -9406,6 +9836,38 @@
 			"head": "Next town over",
 			"fact": "Forty people walked for weeks to a flood that was always in the next town. A hat stopped them. It was his own.",
 			"doubt": "Wherever they came, somebody told them it was the next town. Did those people know that they were saying it?"
+		},
+		{
+			"id": "nineteenth",
+			"chapter": "two",
+			"if": ["flag:valley_word"],
+			"head": "The nineteenth",
+			"fact": "The password in the valley is “the nineteenth”. The old men say it as if it were good morning.",
+			"doubt": "Neither of them could have told me what it's the nineteenth of."
+		},
+		{
+			"id": "voice_stand",
+			"chapter": "two",
+			"if": ["flag:luo_down"],
+			"head": "Stand!",
+			"fact": "I picked up a flag, and a word came out of me. Twenty old soldiers and Big Luo stood as if I'd nailed them down.",
+			"doubt": "I've never commanded anybody. Whose voice was that?"
+		},
+		{
+			"id": "scar",
+			"chapter": "two",
+			"if": ["flag:luo_heard"],
+			"head": "What army?",
+			"fact": "Big Luo was a sergeant with thirty men. At the end somebody told him that they'd been hired to carry sandbags. He has a scar as wide as a thumb.",
+			"doubt": "A sandbag doesn't do that."
+		},
+		{
+			"id": "payslip",
+			"chapter": "two",
+			"if": ["flag:luo_heard"],
+			"head": "The pay slip",
+			"fact": "“Sgt. Luo, and thirty: pay owing. For nineteen days.” He remembers what he was paid for every time but that one.",
+			"doubt": "The steward in the library is called Luo, too, and his brother carried sandbags."
 		}
 	]
 }

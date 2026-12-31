@@ -13,6 +13,7 @@ const FOLLOWS: float = 9.0  ## metres that it goes beyond its own ground
 const DUEL: float = 30.0  ## a band with more sight than this was called by the story: it knows where you are and never gives up
 const STROLL: float = 0.4
 const APART: float = 1.7  ## metres between those who stand in rows
+const PATROL: float = 0.46
 const FLIGHT: float = 0.84  ## how fast a thief runs, as a share of a hero's pace
 
 var about: Dictionary
@@ -31,10 +32,13 @@ var gone: bool = false  ## beaten since the game was started, or kept away by th
 var sprung: bool = false  ## one that lies in wait ("hidden") has shown itself
 var escaped: bool = false  ## a thief ("flees") got away
 var holds: bool = false  ## it has something to say first: nobody attacks who is not attacked
+var alarm: float = 0.0  ## seconds in which it knows where the heroes are, because somebody has struck the gong, see Watch
+var absent: bool = false  ## it has left its place for something that the story needs, see LuoFight
 var paid: bool = false  ## its defeat has been counted in this game
 var _fight: Encounter = Encounter.new()
 var _next: int = 0  ## member to be made
 var _lost: float = 0.0
+var _at_point: int = 0  ## of its round
 var _goals: Dictionary[Foe, Vector3] = {}
 var _pause: Dictionary[Foe, float] = {}
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -94,6 +98,9 @@ func gather() -> Foe:
 
 ## Where its i-th member belongs, seen from the spot of the band.
 func place_of(i: int) -> Vector3:
+	if about.has("places"):  # each has their own
+		var own: Array = about["places"][i % about["places"].size()]
+		return Vector3(float(own[0]), 0, float(own[1])) + Vector3(floori(float(i) / about["places"].size()) * APART, 0, 0)
 	if about.has("head") and i == 0:  # one stands before the others
 		return Vector3(float(about["head"][0]), 0, float(about["head"][1]))
 	if about.has("rows"):  # they stand in line, that many side by side
@@ -142,6 +149,7 @@ func restore() -> void:
 ## `heroes` are all who may be noticed. Only with `leads` does it move anybody.
 func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) -> void:
 	since += delta
+	alarm = maxf(alarm - delta, 0.0)
 	if not up():
 		if mood != Mood.AWAY:
 			_be(Mood.AWAY)
@@ -156,6 +164,12 @@ func tick(delta: float, heroes: Array[Fighter], leads: bool, nearest: Callable) 
 		Mood.CALM:
 			if _notices(heroes):
 				_be(Mood.FIGHT)
+			elif leads and about.has("round"):
+				_go_round()
+			elif leads and about.has("look"):
+				_stand_guard()
+			elif about.has("round"):
+				spot = foes[0].position
 			elif leads and not about.has("rows"):
 				_stroll(delta)
 		Mood.FIGHT:
@@ -217,7 +231,7 @@ func _flee(delta: float, heroes: Array[Fighter]) -> void:
 
 
 func _reach() -> float:
-	return INF if float(about.get("sight", SIGHT)) > DUEL else roam + FOLLOWS
+	return INF if float(about.get("sight", SIGHT)) > DUEL or alarm > 0.0 else roam + FOLLOWS
 
 
 func _notices(heroes: Array[Fighter]) -> bool:
@@ -231,6 +245,10 @@ func _notices(heroes: Array[Fighter]) -> bool:
 			return true
 		if holds:
 			continue
+		if alarm > 0.0:
+			return true
+		if about.has("eyes"):  # Watch says whom it sees
+			continue
 		for hero: Fighter in heroes:
 			var way: Vector3 = hero.position - foe.position
 			var far: float = sight * (1.0 if way.dot(foe.facing()) > 0.0 else BEHIND) * (Reeds.SIGHT if hero.covered else 1.0)
@@ -241,6 +259,51 @@ func _notices(heroes: Array[Fighter]) -> bool:
 
 static func _near(heroes: Array[Fighter], there: Vector3, reach: float) -> bool:
 	return heroes.any(func(hero: Fighter) -> bool: return hero.alive() and hero.position.distance_to(there) < reach)
+
+
+## Everybody has their post and looks one way, a little to the left and a little to the right.
+func _stand_guard() -> void:
+	for i: int in foes.size():
+		var foe: Foe = foes[i]
+		if foe.alive() and foe.state == Fighter.Kind.FREE and _walk(foe, foe.home, STROLL):
+			var place: int = foe.number - first
+			var turn: float = deg_to_rad(float(about["look"][place % about["look"].size()]) + sin(since * 0.55 + place * 2.1) * float(about.get("sways", 26.0)))
+			foe.look = Vector3(sin(turn), 0, cos(turn))
+
+
+## A patrol walks its round, one after the other. Wherever it is, there it is at home.
+func _go_round() -> void:
+	var points: Array = about["round"]
+	var ahead: Foe = null
+	for foe: Foe in foes:
+		if not foe.alive() or foe.state != Fighter.Kind.FREE:
+			continue
+		foe.home = foe.position
+		if ahead != null:
+			var way: Vector3 = ahead.position - foe.position
+			way.y = 0.0
+			foe.look = Vector3.ZERO
+			foe.wish = foe.mind.around(way.normalized()) * (PATROL * 1.25 if way.length() > APART * 1.3 else PATROL * 0.8) if way.length() > APART else Vector3.ZERO
+			ahead = foe
+			continue
+		ahead = foe
+		spot = foe.position
+		var goal: Vector2 = Terrain.pair(points[_at_point % points.size()])
+		if _walk(foe, Vector3(goal.x, foe.position.y, goal.y), PATROL) or Fighter.flat(foe.position).distance_to(goal) < 1.0:
+			_at_point += 1
+
+
+## Somebody calls them off, and they go back.
+func call_off() -> void:
+	alarm = 0.0
+	if mood == Mood.FIGHT:
+		_be(Mood.BACK)
+
+
+## They have seen a hero.
+func notice() -> void:
+	if up() and mood in [Mood.CALM, Mood.BACK]:
+		_be(Mood.FIGHT)
 
 
 ## Each walks to some place on its ground, stands there for a while, and goes on.

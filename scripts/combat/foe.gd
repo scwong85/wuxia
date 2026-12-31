@@ -41,6 +41,7 @@ var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
 var sung: bool = false  ## the voice goes on whoever falls, see JumpingLead
 var dull: float = 1.0  ## the share of a blow that it feels, because it is not the one who matters, see JumpingLead
 var hushed: bool = false  ## it looks on and strikes at nobody, so that a trick can be seen for the first time
+var unaware: bool = false  ## it has noticed nobody yet, and feels the first blow twice, see Watch
 var unseen: bool = false  ## the reeds hide it, see Reeds
 var scratches: int = 0  ## how many blows have only scratched it
 var _spent: float = 0.0  ## seconds that one who "opens" has its guard down after a blow
@@ -304,7 +305,7 @@ func meets(attacker: Fighter, move: Dictionary, power_of_it: Power) -> void:
 		scratches += 1
 	elif _spent > 0.0 and state != Kind.ATTACK:
 		power_of_it.damage *= float(about["opens"]["more"])
-	power_of_it.damage *= dull
+	power_of_it.damage *= dull * (Watch.SURPRISE if unaware else 1.0)
 	var guard: Dictionary = about.get("shield", {})
 	if guard.is_empty() or state != Kind.FREE or _bare > 0.0 or move.get("finisher", false):
 		return
@@ -475,6 +476,13 @@ func reel(ms: float) -> void:
 	_hurt_ms = ms
 	if mind != null:
 		mind.forget()
+
+
+## Whoever has noticed nobody stands as one stands on a long watch.
+func stance() -> String:
+	if not unaware or beast:
+		return super()
+	return "hold_tall" if style()["stance"] == "spear_idle" else "hold_low"
 
 
 func fall() -> void:

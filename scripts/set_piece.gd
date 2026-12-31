@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -33,6 +33,16 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return MatBeat.new(game, index, about)
 		"fire":
 			return ReedFire.new(game, index, about)
+		"luo":
+			return LuoFight.new(game, index, about)
+		"overheard":
+			return Overheard.new(game, index, about)
+		"bouts":
+			return Bouts.new(game, index, about)
+		"paces":
+			return Paces.new(game, index, about)
+		"logs":
+			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
 
 

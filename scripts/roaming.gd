@@ -33,6 +33,7 @@ var _people: Dictionary[int, Person] = {}
 var _chests: Dictionary[int, Node3D] = {}
 var ferry: FerryFight = null
 var reeds: Reeds = null
+var watch: Watch = null
 var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
 var _drummed: Dictionary[Foe, bool] = {}
 var _marks: Dictionary[Band, LeadMark] = {}
@@ -61,9 +62,12 @@ func _init(game: Journey, id: String) -> void:
 	for i: int in layout["spots"].size():
 		if game.record.story.flags.has(layout["spots"][i]["act"].get("once", "-")):
 			my["used"][i] = true
+	Loot.region = World.area(game.area()).get("known", [])
 	_furnish()
 	if about.has("reeds"):
 		reeds = Reeds.new(game)
+	if about.has("watch"):
+		watch = Watch.new(game)
 	_open_ways(false)
 
 
@@ -110,6 +114,8 @@ func tick(delta: float) -> void:
 		one.count_falls()
 	if reeds != null:
 		reeds.tick(delta)
+	if watch != null:
+		watch.tick(delta)
 	_point_out()
 	_hear_the_drum()
 	_wake_and_rest()
@@ -142,7 +148,7 @@ func at_hand() -> Dictionary:
 	for one: SetPiece in plays:
 		if not one.at_hand().is_empty():
 			return one.at_hand()
-	return {}
+	return watch.at_hand() if watch != null else {}
 
 
 ## What a fight with a trick keeps on the screen for a hero who has fallen there more than once.
@@ -206,12 +212,15 @@ func steps_back() -> float:
 
 ## The place is left behind.
 func leave() -> void:
+	Loot.region = []
 	for band: Band in _marks:
 		if is_instance_valid(_marks[band]):
 			_marks[band].away()
 	_marks.clear()
 	for one: SetPiece in plays:
 		one.leave()
+	if watch != null:
+		watch.leave()
 
 
 ## One enemy for each frame, so that nobody notices. The keeper makes them near everybody, the others near their own hero.
@@ -234,7 +243,7 @@ func _wake_and_rest() -> void:
 				_let_go(band)
 		elif band.about.has("hidden") and not band.sprung:
 			band.sprung = far < float(band.about["hidden"]) and not band.gone
-		elif far < NEAR + band.roam - behind_walls and far < least and not band.gone:
+		elif far < NEAR + band.roam - behind_walls and far < least and not band.gone and not band.absent:
 			next = band
 			least = far
 	if next != null:
@@ -569,6 +578,8 @@ func status() -> String:
 	for one: SetPiece in plays:
 		if one.busy() and one.status() != "":
 			return one.status()
+	if watch != null and watch.status() != "":
+		return watch.status()
 	if wager >= 0:
 		return Words.say("The bet: %d more in %d seconds") % [maxi(_due, 0), ceili(left)]
 	if not blessed.is_empty():
@@ -606,6 +617,8 @@ func signs() -> Array[Dictionary]:
 			made.append(LeadMark.sign_over(_marks[band].who.position + Vector3(0, 2.7, 0)))
 	for one: SetPiece in plays:
 		made.append_array(one.signs())
+	if watch != null:
+		made.append_array(watch.signs())
 	return made
 
 
