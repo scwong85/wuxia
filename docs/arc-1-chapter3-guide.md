@@ -23,7 +23,7 @@ The most important first. The bots and tests can't judge these things.
 | **9** | **Difficulty** | Your level at the start and the end, how often you fell, and where brute force was still the easy way |
 | **10** | **The story** | Any line that sounds wrong or doesn't follow, in either language |
 
-**Not checked by me:** a real phone, and the lands of this chapter played by several people.
+**Not checked by me:** a real phone, and the big fights of this chapter played by several people. Four test heroes at Paper Creek and on the cliff agreed on every enemy, but they got stuck on the ledges, so most of them hardly fought.
 
 ## 2. Main quests
 
