@@ -176,6 +176,7 @@ func _paste(slot: int) -> void:
 	var field: LineEdit = LineEdit.new()
 	field.placeholder_text = Saves.MARK + "…"
 	field.max_length = 100000
+	WebApp.lets_type(field, "Paste the hero's text here")
 	rows.add_child(field)
 	var both: HBoxContainer = row(rows)
 	button(both, "Back", show_heroes)

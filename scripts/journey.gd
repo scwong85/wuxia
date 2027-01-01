@@ -53,6 +53,7 @@ var _people: Dictionary[String, Person] = {}  ## who stands in this area, see Wo
 var _finds: Dictionary[int, Node3D] = {}  ## what lies here to be picked up, see World
 var _standing: String = ""  ## who and what is here, to notice when the story changes it
 var _shelter: String = World.home()  ## the last peaceful area, where somebody brings a hero who was struck down
+var _joins_next: bool = false  ## the hero is being changed on the way to a room of friends
 var _may_leave: bool = false  ## everybody has stepped away from the exits since the party came here
 var _board: Node3D
 var _remedy_in: float = 0.0  ## until the next medicine
@@ -130,6 +131,14 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		else:
 			title = panel
 	title.chosen.connect(_on_chosen)
+	title.chosen.connect(func(_slot: int, _hero: HeroRecord) -> void:
+		hud.party.visible = hud.party.visible or _joins_next
+		_joins_next = false)
+	hud.party.hero_now = func() -> String: return Words.say("%s, level %d") % [record.name, record.level()] if record != null and slot > 0 and not in_run() else ""
+	Party.ended.connect(func(_why: String) -> void: _on_party_over.call_deferred())
+	hud.party.wants_hero.connect(func() -> void:
+		_joins_next = true
+		leave_hero())
 	title.chosen.connect(func(_slot: int, _hero: HeroRecord) -> void: _show_the_way())
 	_set_out = Button.new()
 	_set_out.theme = PaperTheme.make(24)
@@ -636,7 +645,7 @@ func _forget() -> void:
 func _arrived() -> void:
 	if in_run() or record == null:
 		return
-	if World.in_opening(area()) == record.opening():
+	if World.in_opening(area()) == record.opening() and shared.keeps():  # guests keep their own place, which may be chapters away
 		record.area = area()
 	_tell_news(record.story.happened("visit", area(), record))
 	_place_people_anew()
@@ -877,8 +886,21 @@ func _go_ahead() -> void:
 		_next_line()
 		return
 	record.story.ahead.remove_at(0)
+	_story_leads_to(next.get_slice(":", 1))
+
+
+## The keeper takes everybody along. A guest's own story only remembers the place for later.
+func _story_leads_to(id: String) -> void:
 	if shared.keeps():
-		walk_to(next.get_slice(":", 1))
+		walk_to(id)
+	elif record.opening() == World.in_opening(id):
+		record.area = id
+
+
+## Alone again, whoever was a guest goes back to where their own story is.
+func _on_party_over() -> void:
+	if record != null and not in_run() and area() != record.area and not Party.together():
+		walk_to(record.area)
 
 
 ## Something new that does not add up is written down, see Notes.
@@ -899,8 +921,8 @@ func _on_covered() -> void:
 	if record == null or record.story.ahead.is_empty() or not record.story.ahead[0].begins_with("card:"):
 		return
 	record.story.ahead.remove_at(0)
-	if not record.story.ahead.is_empty() and record.story.ahead[0].begins_with("go:") and shared.keeps():
-		walk_to(record.story.ahead[0].get_slice(":", 1))
+	if not record.story.ahead.is_empty() and record.story.ahead[0].begins_with("go:"):
+		_story_leads_to(record.story.ahead[0].get_slice(":", 1))
 		record.story.ahead.remove_at(0)
 
 

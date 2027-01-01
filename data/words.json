@@ -3665,7 +3665,19 @@
 		"Elder Shi ate three bowls and said it was adequate. Then he came back with the bowl and stood there.": "石长老吃了三碗，说尚可。说完了又端着碗转回来，站着不走。",
 		"I always lay one bowl too many. I've stopped taking it away again. It looks better with it there.": "我每回摆碗，总多摆一只。先前还收回去，如今不收了。摆着倒顺眼些。",
 		"There were seven water buffalo in the clearing, tearing up grass. On the last one, cross-legged and with his mouth open, sat a boy, asleep. The raiders had their camp just beyond. One of them dropped a pot, and all seven heads came up at once.": "苇荡里空出一片草地，七头水牛正低头吃草。末一头牛背上盘腿坐着个牧童，张着嘴，早已睡熟了。再过去便是贼人的营帐。有人失手摔了一口锅，七颗牛头霎时一齐抬了起来。",
-		"The boy opened his eyes. He looked at what was left of the camp, and at the pots, and at you. “Are we there?” he said.": "牧童睁开眼来，看看踏平的营帐，看看满地的锅，又看看你，问道：「到了么？」"
+		"The boy opened his eyes. He looked at what was left of the camp, and at the pots, and at you. “Are we there?” he said.": "牧童睁开眼来，看看踏平的营帐，看看满地的锅，又看看你，问道：「到了么？」",
+		"Join a room": "加入房间",
+		"Erase": "删一位",
+		"Choose another hero": "换一个人物",
+		"You play %s": "出场人物：%s",
+		"%s, level %d": "%s　%d 级",
+		"Whoever opened the room leads the way. Quests, finds and levels are each player's own.": "去哪里由开房间的人带路。任务、所得、等级，各人是各人的。",
+		"The server is full. Try again later": "服务器已满，请稍后再试",
+		"Too many wrong codes. Wait ten minutes": "房号错得太多，请等十分钟",
+		"There is no party with this code": "没有这个房号的房间",
+		"The party is full": "房间已满",
+		"Too much at once": "消息太多，连接断了",
+		"The room runs another version of the game. Everybody should load the newest one.": "房间里的游戏版本不同，请各人都更新到最新版。"
 	},
 	"en": {
 		"刀手": "Bladesman",
