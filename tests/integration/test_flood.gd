@@ -156,8 +156,13 @@ func test_the_watch_can_be_taken_again() -> void:
 		assert_true(Story.all_hold(always["if"], game.record))
 		game.board.open()
 		game.board._set_out(always["then"])
-		_run(0.5)
-		assert_eq(game.area(), "rain")
+		for i: int in 80:  # the notice of the last night may still be up
+			_run(0.1)
+			if game.area() == "rain":
+				break
+		assert_eq(game.area(), "rain", "round %d, ahead %s, talk %s, fight %s" % [turn, game.record.story.ahead, game.talk.open(), game.in_fight()])
+		if game.area() != "rain":
+			return
 		var watch: FourRoofs = game.zone.plays.filter(func(one: SetPiece) -> bool: return one is FourRoofs and (one as FourRoofs).again())[0]
 		_run(0.3)
 		assert_eq(watch.part, 1)
