@@ -160,6 +160,7 @@
 		"bamboo": { "blade": "#b9c98a" },
 		"raincoat": { "part": "Hemp", "cloth": "#b39a5c", "second": "#6f5c34", "legs": "#5d5648" },
 		"old_coin": { "part": "Ring", "thing": "#b98d4a", "cord": "#7a2f26" },
+		"aunt_shoes": { "boot": "#3c4a66", "sole": "#f1ede0" },
 		"cloth_sole": { "boot": "#34343c", "sole": "#f1ede0" }
 	},
 	"grades": ["#a89f8c", "#5c9a75", "#4f80b8", "#c04c36"],

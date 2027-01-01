@@ -1119,6 +1119,12 @@
 					"at": [18, 69.4],
 					"needs": ["flag:mill_told"],
 					"closed": "That's the road the cart took. It goes up into the hills, to the paper mill."
+				},
+				{
+					"to": "cliff",
+					"at": [-46, -68],
+					"needs": ["flag:mender_asked"],
+					"closed": "An old path goes up behind the bamboo. Nobody has walked on it for a long time."
 				}
 			],
 			"music": "calm",
@@ -1517,6 +1523,27 @@
 					"if": ["task:blank=7"],
 					"near": [0, 8, 7],
 					"then": ["scene:no_paper"]
+				},
+				{
+					"id": "rained",
+					"say": [],
+					"if": ["task:accused=0"],
+					"near": [0, 8, 40],
+					"then": ["scene:rained"]
+				},
+				{
+					"id": "yell",
+					"say": [],
+					"if": ["task:accused=0"],
+					"near": [0, -14, 8],
+					"then": ["scene:shu_book"]
+				},
+				{
+					"id": "foot",
+					"say": [],
+					"if": ["task:accused=7"],
+					"near": [0, 8, 7],
+					"then": ["scene:one_foot"]
 				}
 			],
 			"back": 4.5,
@@ -3910,6 +3937,86 @@
 					"near": [-60, 22, 26]
 				}
 			]
+		},
+		"cliff": {
+			"name": "晒书崖",
+			"english": "Book-Airing Cliff",
+			"zone": "cliff",
+			"map": [0.52, 0.05],
+			"exits": [{ "to": "library", "at": [-96, 95] }],
+			"music": "road",
+			"air": "wind",
+			"light": "#f4f2ea",
+			"company": [{ "who": "yan", "if": ["task:accused=6"] }],
+			"known": ["cloth_sole"],
+			"crowd": [],
+			"beats": [
+				{
+					"id": "up1",
+					"say": [
+						[
+							"",
+							"The higher you got, the thinner it came down. By the foot of the cliff it was only mist."
+						]
+					],
+					"near": [-88, 88, 14]
+				},
+				{
+					"id": "up2",
+					"say": [
+						[
+							"",
+							"The rock went straight up into the cloud. There'd been a walkway once, and half of it had dropped off. All along it they'd cut shelves into the stone, row on row, hundreds of them, and all of them were empty."
+						]
+					],
+					"after": ["up1", 9]
+				},
+				{ "id": "up3", "say": [["", "Then you heard the wind."]], "near": [-70, 69, 13] },
+				{
+					"id": "up4",
+					"say": [
+						[
+							"",
+							"There were some scraps of paper whirling up beside you. Where they went, that's where the wind was."
+						]
+					],
+					"near": [-70, 69, 13],
+					"after": ["up3", 5]
+				},
+				{
+					"id": "cave",
+					"say": [],
+					"if": ["task:accused=5"],
+					"near": [0, -86, 6.5],
+					"then": ["scene:cave"]
+				},
+				{
+					"id": "word",
+					"say": [],
+					"if": ["flag:cave_seen", "flag:said_war"],
+					"then": ["scene:cave_war"]
+				},
+				{
+					"id": "noword",
+					"say": [],
+					"if": ["flag:cave_seen", "!flag:said_war"],
+					"then": ["scene:cave_no"]
+				},
+				{
+					"id": "windlass",
+					"say": [],
+					"if": ["task:accused=6", "!flag:cliff_told"],
+					"near": [0, -66, 6],
+					"then": ["scene:windlass"]
+				},
+				{
+					"id": "windlass2",
+					"say": [],
+					"if": ["task:accused=6", "flag:cliff_told"],
+					"near": [0, -66, 9],
+					"then": ["scene:windlass_told"]
+				}
+			]
 		}
 	},
 	"people": {
@@ -4215,6 +4322,14 @@
 			"here": ["task:spring"],
 			"moves": [
 				{
+					"if": ["task:accused=2"],
+					"area": "library",
+					"at": [4.6, 12.4],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true
+				},
+				{
 					"if": ["flag:roof_heard"],
 					"area": "reeds",
 					"at": [1.2, -8.7],
@@ -4234,6 +4349,14 @@
 				{ "if": ["flag:trial"], "area": "fair", "at": [6.4, 8.6], "turn": 60 }
 			],
 			"talk": [
+				{
+					"if": ["task:accused=2"],
+					"text": [
+						"~(She's come through the rain with a basket of pancakes, and she pushes a pair of new shoes at you.) “Put them on! I did five layers in the sole, and they don't weigh a thing. You'll hardly come down, once the wind's got hold of you.",
+						"~It's slippery on those rocks. And don't go left, the left side's fallen in.” Auntie, you said, have you been up there? “Me? When would I have been up there?” said your aunt. Then she stood there and seemed a little confused herself. “I sell tea,” she said."
+					],
+					"then": ["flag:aunt_cliff", "named:aunt_shoes"]
+				},
 				{
 					"if": ["flag:roof_heard", "task:shoes=0", "flag:aunt_sat"],
 					"text": [
@@ -4381,6 +4504,22 @@
 			"clip": "hold_tall",
 			"look": 21,
 			"moves": [
+				{
+					"if": ["task:accused=7"],
+					"area": "library",
+					"at": [0, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:accused=0"],
+					"area": "library",
+					"at": [0, -15.4],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true
+				},
 				{
 					"if": ["flag:roof_heard", "task:rice=1"],
 					"area": "library",
@@ -4662,6 +4801,14 @@
 			"here": ["task:spring"],
 			"moves": [
 				{
+					"if": ["task:accused=3"],
+					"area": "library",
+					"at": [-12, 9.6],
+					"turn": 20,
+					"clip": "hands_sleeves",
+					"stays": true
+				},
+				{
 					"if": ["task:blank=7"],
 					"area": "library",
 					"at": [-4.6, 3.2],
@@ -4681,6 +4828,36 @@
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [7, 1], "turn": 160 }
 			],
 			"talk": [
+				{
+					"if": ["task:accused=3"],
+					"text": [
+						"~He was under the eaves, watching it come down. There was paste on his sleeves. “That boy isn't any thief,” the mender said. “You know that, and so do I. He's just willing to be.",
+						"~When you can't trust yourself any more, then you're whatever they say you are.” He really did sound sorry. “If somebody wanted to put a few books where they'd be safe,” he said, “where do you think she'd go?”"
+					],
+					"answers": [
+						{
+							"text": "Up the cliff, where they used to air them.",
+							"then": ["flag:cliff_told", "flag:mender_asked"],
+							"reply": [
+								"~“Ah,” said the mender. “Up there.” He nodded, and put out his hand, and let the eaves drip into it. “Yes, that's good. It's dry.”"
+							]
+						},
+						{
+							"text": "I don't know.",
+							"then": ["flag:mender_asked"],
+							"reply": [
+								"~“That's all right, too,” he said. A little pool had gathered in his palm. He looked at it for some time, and then he turned his hand over and let it go."
+							]
+						},
+						{
+							"text": "Why did you say she?",
+							"then": ["flag:mender_asked", "flag:mender_she", "lean:ask"],
+							"reply": [
+								"~He turned around. He looked at you for a long moment, and he was surprised, and he was glad, like a teacher who's asked the hard one and seen a hand go up. “Did I say she?” said the mender. “You do listen. You want to keep that up.”"
+							]
+						}
+					]
+				},
 				{
 					"if": ["task:suspects=2"],
 					"text": [
@@ -5031,6 +5208,22 @@
 					"turn": 0,
 					"stays": true,
 					"clip": "sit",
+					"if": ["task:accused=7"]
+				},
+				{
+					"if": ["task:accused=0"],
+					"area": "library",
+					"at": [3.2, -16.6],
+					"turn": -90,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"area": "library",
+					"at": [0, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
 					"if": ["task:blank=7"]
 				},
 				{
@@ -5313,6 +5506,14 @@
 			"weapon": "Dagger",
 			"clip": "hold_low",
 			"moves": [
+				{
+					"area": "library",
+					"at": [-1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:accused=7"]
+				},
 				{
 					"area": "library",
 					"at": [-1.55, -0.52],
@@ -5635,6 +5836,22 @@
 			"weapon": "Spear",
 			"clip": "hold_tall",
 			"moves": [
+				{
+					"area": "library",
+					"at": [1.7, -1.1],
+					"turn": 0,
+					"stays": true,
+					"clip": "idle",
+					"if": ["task:accused=7"]
+				},
+				{
+					"if": ["task:accused=0"],
+					"area": "library",
+					"at": [-2.2, -14.2],
+					"turn": 50,
+					"clip": "idle",
+					"stays": true
+				},
 				{
 					"area": "library",
 					"at": [1.7, -1.1],
@@ -5984,6 +6201,14 @@
 					"turn": -90,
 					"stays": true,
 					"clip": "sit",
+					"if": ["task:accused=7"]
+				},
+				{
+					"area": "library",
+					"at": [2.95, 0.9],
+					"turn": -90,
+					"stays": true,
+					"clip": "sit",
 					"if": ["task:blank=7"]
 				},
 				{
@@ -6301,6 +6526,14 @@
 			"clip": "hand_on_hip",
 			"carries": "bowl",
 			"moves": [
+				{
+					"area": "library",
+					"at": [-2.95, 0.9],
+					"turn": 90,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:accused=7"]
+				},
 				{
 					"area": "library",
 					"at": [-2.95, 0.9],
@@ -7278,6 +7511,22 @@
 			],
 			"moves": [
 				{
+					"if": ["task:accused", "!flag:cave_seen"],
+					"area": "cliff",
+					"at": [1.6, -90.6],
+					"turn": 0,
+					"clip": "sit",
+					"stays": true
+				},
+				{
+					"if": ["task:accused=7"],
+					"area": "library",
+					"at": [16, 12],
+					"turn": -90,
+					"clip": "sit",
+					"stays": true
+				},
+				{
 					"if": ["task:blank=7"],
 					"area": "library",
 					"at": [2.6, 3.4],
@@ -7335,6 +7584,14 @@
 			"clip": "idle",
 			"carries": "book",
 			"talk": [
+				{
+					"if": ["task:accused=1"],
+					"text": [
+						"~“Where would anything be dry?” he said. He thought about it, and then he went to the last cupboard, and blew the dust off a ledger. It said AIRING on the cover. “We used to take them up the cliff every June,” he said. “There's a place up there where the wind never quits.",
+						"~Even the rain can't get in. One day of that, and you'd have no worms for ten years.” He turned the pages, and came to one that was the last. After that they were all blank. “We haven't been up there in twenty years,” said the steward. “Isn't that odd? I never once wondered why we stopped.”"
+					],
+					"then": ["flag:airing_known", "xp:20"]
+				},
 				{
 					"if": ["task:words=3"],
 					"text": [
@@ -7422,6 +7679,22 @@
 				"supplies": ["cloth", "bamboo", "tea"]
 			},
 			"moves": [
+				{
+					"if": ["task:accused=7"],
+					"area": "library",
+					"at": [0.6, 3.2],
+					"turn": 180,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:accused=0"],
+					"area": "library",
+					"at": [1.8, -14.6],
+					"turn": -60,
+					"clip": "idle",
+					"stays": true
+				},
 				{
 					"if": ["task:blank=7"],
 					"area": "library",
@@ -9169,6 +9442,48 @@
 					"text": "~“He started four minutes early,” said the farmer. But he said it almost fondly."
 				}
 			]
+		},
+		"kitemaker": {
+			"name": "扎风筝的老人",
+			"english": "The kite maker",
+			"body": "Hero",
+			"area": "cliff",
+			"at": [-40, 84],
+			"turn": 0,
+			"look": 44,
+			"clip": "sit_floor",
+			"talk": [
+				{
+					"if": ["!task:kites", "!done:kites"],
+					"text": [
+						"~“It doesn't matter,” he said. “It's only that those were the ones with names on.”",
+						"~He sent them up every spring. He'd write a name on each one and let it out as far as it would go, and then he'd cut the string. They'd been friends of his. None of them had a grave, and he thought that somebody who hasn't got a grave ought to have something high up."
+					],
+					"answers": [
+						{ "text": "I'll bring them down.", "then": ["start:kites"] },
+						{ "text": "Maybe later.", "back": false }
+					]
+				},
+				{
+					"if": ["task:kites=0"],
+					"text": "The wind's good on the side where the sun comes up. That's where I lost the first one."
+				},
+				{
+					"if": ["task:kites=1", "done:names"],
+					"text": [
+						"~The third one said HAN DONG. You told him that Han Dong had a board now, behind the last tent in the Old Camp Valley. You'd written it yourself. The old man didn't speak for a long time. He had the kite on his knees, and he was smoothing it. “Then I guess I needn't cut this one,” he said."
+					],
+					"then": ["flag:kites_home", "flag:kite_kept"]
+				},
+				{
+					"if": ["task:kites=1"],
+					"text": "~He read the names, one after the other, and he nodded to each of them, the way you nod to people across a street. Then he got out a new ball of string. “Tomorrow,” he said, “if there's wind.”",
+					"then": ["flag:kites_home"]
+				},
+				{
+					"text": "You hold the string, and it pulls a little. That's all I ever wanted from it."
+				}
+			]
 		}
 	},
 	"tasks": {
@@ -10441,15 +10756,82 @@
 		"accused": {
 			"name": "我不记得没有偷过",
 			"english": "I Don't Remember Not Doing It",
-			"about": "It's been raining for three days, and the books are still going.",
+			"about": "The steward's rule is that whoever steals a book has to leave. Shu has a day.",
 			"area": "library",
 			"steps": [
 				{
 					"text": "Somebody's yelling in the stacks",
 					"goal": "flag:shu_taken",
-					"at": [0, -16]
+					"at": [0, -14]
+				},
+				{
+					"text": "This book is dry. Ask Steward Luo where a book could stay dry",
+					"goal": "flag:airing_known",
+					"who": "lib_steward"
+				},
+				{
+					"text": "Your aunt has come through the rain. She's in the great hall",
+					"goal": "flag:aunt_cliff",
+					"at": [4.6, 13],
+					"who": "aunt"
+				},
+				{
+					"text": "The mender calls to you, under the eaves",
+					"goal": "flag:mender_asked",
+					"at": [-12, 10.6],
+					"who": "mender"
+				},
+				{
+					"text": "Out by the north gate, and up to the Book-Airing Cliff",
+					"goal": "visit:cliff",
+					"at": [-46, -68],
+					"area": "library"
+				},
+				{
+					"text": "Ride the wind from ledge to ledge, up to the top",
+					"goal": "flag:cave_seen",
+					"at": [0, -85],
+					"area": "cliff"
+				},
+				{
+					"text": "Lower the nine chests down the cliff",
+					"goal": "flag:chests_down",
+					"at": [0, -65],
+					"area": "cliff"
+				},
+				{
+					"text": "Supper time. Take the windowsill to the great hall",
+					"goal": "flag:foot_shown",
+					"at": [0, 9]
 				}
 			],
+			"gives": ["xp:900", "silver:150", "page:own:2", "choose:gear", "start:fourroofs"],
+			"story": true
+		},
+		"kites": {
+			"name": "风筝",
+			"english": "Kites",
+			"about": "An old man makes kites at the foot of the cliff. Three of them have got caught, high up.",
+			"area": "cliff",
+			"steps": [
+				{
+					"text": "Ride the wind up, and bring down the three kites",
+					"goal": "flags:kite_:3"
+				},
+				{
+					"text": "Take them to the old man",
+					"goal": "flag:kites_home",
+					"who": "kitemaker"
+				}
+			],
+			"gives": ["xp:420", "gift:kites", "silver:40"]
+		},
+		"fourroofs": {
+			"name": "四面屋檐",
+			"english": "Four Roofs",
+			"about": "They're coming tonight, in the rain, and nobody can see them.",
+			"area": "library",
+			"steps": [{ "text": "They're coming tonight", "goal": "flag:dogs_quiet", "at": [0, 8] }],
 			"gives": ["xp:10"],
 			"story": true
 		}
@@ -13046,6 +13428,237 @@
 				}
 			],
 			"then": ["flag:paper_told"]
+		},
+		"rained": {
+			"lines": [
+				{ "who": "", "text": "It rained for three days." },
+				{
+					"who": "",
+					"text": "Everything was damp. The beds were damp, and the bread was damp, and the books had gone so limp that they didn't make a sound when you turned a page. The eaves dripped from morning till night, and all night, too. And they were still going. Six more, by the second evening."
+				}
+			]
+		},
+		"shu_book": {
+			"lines": [
+				{
+					"who": "",
+					"text": "There was a crowd in the stacks when you got there. In the middle of it stood Shu. He was barefoot, in his nightshirt, with his hair sticking up, and he had a book in his arms. He looked from one face to the next as though one of them might tell him what it was doing there.",
+					"at": [0, -15]
+				},
+				{ "who": "shu", "text": "I was looking for the dog." },
+				{ "who": "", "text": "Nobody laughed." },
+				{ "who": "lib_steward", "text": "Did you take this?" },
+				{ "who": "", "text": "He asked it very gently. You could tell he was hoping." },
+				{
+					"who": "",
+					"text": "Shu looked at the book. He turned it over, and he turned it back. He was trying so hard that the veins stood out on his forehead. You knew what he'd been losing, these last weeks. He didn't know it, but you did: the name of the dog, and the size of his feet, and what there'd been for supper.",
+					"at": [0, -15],
+					"back": -2
+				},
+				{
+					"who": "shu",
+					"text": "I don't remember doing it. But I don't remember not doing it."
+				},
+				{
+					"who": "",
+					"text": "Captain Huo opened his mouth, and for once in his life nothing came out."
+				},
+				{
+					"who": "lib_steward",
+					"text": "The rule is… whoever steals a book has to leave the house."
+				},
+				{
+					"who": "",
+					"text": "It's out there! you said. “I know what's out there,” said the steward."
+				},
+				{ "who": "m_wenren", "text": "We'll talk about it tomorrow, at supper." },
+				{
+					"who": "",
+					"text": "He looked at Shu, and he looked at you. Then he looked up, just for a second, at the top of the bookcase. There wasn't anybody on it."
+				},
+				{
+					"who": "",
+					"text": "You took the book out of his arms. It was called Rain and Shine, Year by Year. You let the pages run past your thumb, and they went off like a deck of cards."
+				},
+				{ "who": "", "text": "You stood quite still." },
+				{
+					"who": "",
+					"text": "Every book in that house was as limp as a dishrag. This one was dry."
+				}
+			],
+			"then": ["flag:shu_taken"]
+		},
+		"cave": {
+			"lines": [
+				{
+					"who": "",
+					"text": "There was a cave at the very top. Somebody had hung a curtain in front of it, and it was snapping like a flag.",
+					"at": [0, -88]
+				},
+				{
+					"who": "",
+					"text": "It was as dry as toast in there. There were nine big chests along the wall with labels on the lids, and you knew that handwriting. FIELDS, it said. CURES. GEESE. Beside them lay a straw mat, and a bun with one bite out of it, and a pair of shoes with the socks balled up inside.",
+					"at": [0, -91]
+				},
+				{
+					"who": "",
+					"text": "Yan was sitting on a chest. Her feet were bare.",
+					"at": [1.6, -90.6],
+					"back": -3
+				},
+				{
+					"who": "",
+					"text": "“What kept you?” she said. “I've been waiting for two days.” And she put her face down on her knees, and her shoulders started to go. You'd never seen her cry before. You couldn't think where to put your hands.",
+					"at": [1.6, -90.6],
+					"back": -3
+				},
+				{
+					"who": "",
+					"text": "“He's got a list,” she said into her knees, after a while. “The one with the knife. He did the histories first. And when he'd finished with the histories he started on the rest, and if I hadn't gotten these out, there wouldn't be any rest.”",
+					"at": [1.6, -90.6]
+				},
+				{
+					"who": "",
+					"text": "She came up, and wiped her face, and made it a good deal dirtier. “Do you know what's on that list? Geese! I had to read it three times before I got it. That summer the ponds dried up entirely, and of every ten geese seven or eight died of thirst.”",
+					"at": [1.6, -90.6]
+				},
+				{ "who": "", "text": "She jumped down and began to throw open the lids." },
+				{
+					"who": "",
+					"text": "“The cookbook says there wasn't any lotus that year. The doctor says it was all sunstroke. The field books, they go village by village, and every single one of them puts down drought. You can fix a history."
+				},
+				{
+					"who": "",
+					"text": "But who'd ever think of fixing a book about geese?” said Yan. “He did. There wasn't a drop. It wasn't here, and it wasn't at the Landing, and it wasn't in the next town over. There wasn't any flood anywhere.”"
+				}
+			],
+			"then": ["flag:cave_seen"]
+		},
+		"cave_war": {
+			"lines": [
+				{
+					"who": "",
+					"text": "“I've been thinking about that word,” she said, very low. She didn't say it again. She put one foot out, and wrote it in the dust with her toe, WAR, and rubbed it away."
+				},
+				{ "who": "", "text": "You told her about Shu." },
+				{
+					"who": "",
+					"text": "She didn't seem to take it in. After a time she reached for one of her shoes, and tried to get a foot into it, and missed, and tried again. “That was mine,” she said. “I left it on the ladder. I had my arms full, and I forgot it. He said he did it? How can he say he did it? He never…”"
+				},
+				{ "who": "", "text": "She got up and rolled up the mat." },
+				{ "who": "yan", "text": "They're going back. All of them. Today." }
+			]
+		},
+		"cave_no": {
+			"lines": [
+				{
+					"who": "",
+					"text": "“So what did they die of?” said Yan. “All those thousands of people?” Then she heard what she'd said, and she looked at the mouth of the cave."
+				},
+				{ "who": "", "text": "You told her about Shu." },
+				{
+					"who": "",
+					"text": "She didn't seem to take it in. After a time she reached for one of her shoes, and tried to get a foot into it, and missed, and tried again. “That was mine,” she said. “I left it on the ladder. I had my arms full, and I forgot it. He said he did it? How can he say he did it? He never…”"
+				},
+				{ "who": "", "text": "She got up and rolled up the mat." },
+				{ "who": "yan", "text": "They're going back. All of them. Today." }
+			]
+		},
+		"windlass": {
+			"lines": [
+				{
+					"who": "",
+					"text": "There was an old windlass at the edge, with three ropes on it. It was how the books used to come up, and how they used to go down.",
+					"at": [0, -63]
+				}
+			],
+			"then": ["flag:ropes_begun"]
+		},
+		"windlass_told": {
+			"lines": [
+				{
+					"who": "",
+					"text": "When you came out of the cave, somebody was already turning the windlass. There were three of them, in gray, and they stepped aside for you very politely. Three chests stood open on the rock. They were empty.",
+					"at": [0, -64]
+				},
+				{
+					"who": "",
+					"text": "“We've taken care of those for the young lady,” said the first one. “We wouldn't want you to trouble yourselves with the others.”"
+				},
+				{
+					"who": "",
+					"text": "Yan didn't yell, and she didn't call him anything. She just drew that sword. You hadn't known she could use it. She could use it beautifully."
+				}
+			],
+			"then": ["flag:ropes_begun"]
+		},
+		"chests_counted": {
+			"lines": [
+				{
+					"who": "",
+					"text": "For every chest that got down in one piece Yan drew a line on the back of her hand. When they were all down, she counted the lines. Then she counted them again."
+				}
+			]
+		},
+		"one_foot": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Shu stood in the middle of the hall. He'd put on everything clean, and he'd packed. It wasn't much of a bundle.",
+					"at": [0, 4.2]
+				},
+				{
+					"who": "",
+					"if": ["flag:shoes_given"],
+					"text": "There was a pair of child's shoes tied to the top of it."
+				},
+				{ "who": "m_huo", "text": "If he goes, I go with him!" },
+				{ "who": "m_shen", "text": "You wouldn't get past the gate." },
+				{ "who": "m_huo", "text": "Then I'll crawl!" },
+				{
+					"who": "",
+					"text": "Steward Luo opened his book and picked up the brush. That was when you walked up, and laid a board down on top of it."
+				},
+				{
+					"who": "",
+					"text": "It was the windowsill. You'd pried it off, dust and all. The foot was still there, as plain as a stamp."
+				},
+				{ "who": "", "text": "“Shu,” you said. “Stick out your foot.”" },
+				{
+					"who": "",
+					"text": "He didn't see why, but he pulled off a boot, and he put his foot down next to the other one. It was quiet for about as long as it takes to breathe in. Then somebody snorted. You could have fitted that footprint into Shu's twice."
+				},
+				{
+					"who": "",
+					"text": "“That's not me,” said Shu. He stared at it. He didn't dare to believe it, and then he did, and the grin came up like the sun coming over a barn. “That's not me! I didn't do it! Captain! Look! I didn't do it!”"
+				},
+				{
+					"who": "",
+					"text": "Captain Huo picked him up off the floor and squeezed. He'd turned his face the other way, and he was coughing."
+				},
+				{
+					"who": "",
+					"text": "“So,” said Aunt Jiu, taking her time about it. “Whose foot is it?”"
+				},
+				{
+					"who": "",
+					"text": "And everybody in that hall looked down at everybody else's feet."
+				},
+				{
+					"who": "",
+					"text": "Yan was at the last table. She was sitting up as straight as a broom. At some point her own two feet had gone away under the bench."
+				},
+				{
+					"who": "",
+					"text": "You looked at Master Wenren. He was looking at that table. It was only a glance, and then he'd looked away again, and picked up his cup, and drunk from it. There wasn't anything in the cup."
+				},
+				{
+					"who": "",
+					"text": "He was just about to speak when all the dogs on the shore started barking. They barked twice. Then they quit, all of them, at the same time."
+				},
+				{ "who": "", "text": "The rain came down harder." }
+			],
+			"then": ["flag:foot_shown"]
 		}
 	},
 	"chapters": [
@@ -13318,7 +13931,7 @@
 			"finest": 2,
 			"goods": 3,
 			"stones": 0,
-			"tasks": ["barefeet", "suspects", "friendly", "blank", "accused", "words"],
+			"tasks": ["barefeet", "suspects", "friendly", "blank", "accused", "words", "kites", "fourroofs"],
 			"things": [],
 			"forgets": [
 				"bare_",
@@ -13352,9 +13965,29 @@
 				"words_",
 				"told/papercreek/",
 				"told/library/paper",
-				"told/library/wax"
+				"told/library/wax",
+				"shu_taken",
+				"airing_",
+				"aunt_cliff",
+				"mender_",
+				"cliff_told",
+				"cave_seen",
+				"chests_down",
+				"saved_",
+				"ropes_",
+				"foot_shown",
+				"kite",
+				"race_seen",
+				"years_read",
+				"dogs_quiet",
+				"named/aunt_shoes",
+				"gift/kites",
+				"told/cliff/",
+				"told/library/rained",
+				"told/library/yell",
+				"told/library/foot"
 			],
-			"places": ["night", "papercreek"],
+			"places": ["night", "papercreek", "cliff"],
 			"motto": "The roofs drip all night. Listen for the one that has stopped.",
 			"painting": ["a_far", "a_near"],
 			"before": {
@@ -13951,7 +14584,23 @@
 			"head": "Six hundred mended books",
 			"fact": "The mended books have paper from the creek in their spines. Nobody can hold a book up to the light.",
 			"doubt": "Six hundred of them are standing on the shelves, and they look very nice."
+		},
+		{
+			"id": "geese",
+			"chapter": "three",
+			"if": ["flag:cave_seen"],
+			"head": "Seven geese of ten",
+			"fact": "The cookbook, the cures and the field books all say there was no water that summer. There was a drought.",
+			"doubt": "Nobody has to fix a book about geese. So what did forty thousand people drown in?"
+		},
+		{
+			"id": "one_foot",
+			"chapter": "three",
+			"if": ["flag:foot_shown"],
+			"head": "One foot",
+			"fact": "Shu's foot is twice as large as the one on the windowsill. The real one went under a bench.",
+			"doubt": "Master Wenren saw it. He drank from an empty cup."
 		}
 	],
-	"gifts": { "thirty_one": { "mostQi": 10 } }
+	"gifts": { "thirty_one": { "mostQi": 10 }, "kites": { "mostQi": 8 } }
 }

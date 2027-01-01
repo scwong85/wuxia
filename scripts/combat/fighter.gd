@@ -70,6 +70,7 @@ var passives: Passives  ## what lasts whichever 内功 is active
 var feat_art: FeatArt  ## and what the hero's attributes have brought
 var stone_art: StoneArt  ## and the stones in what the hero wears
 var since_leap: float = INF
+var given_leap: bool = false  ## a fight has begun and nobody has leapt yet, see "freeLeap"
 var slowed: float = 0.0  ## seconds in which its own time runs slowly
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
@@ -494,7 +495,9 @@ func _spring() -> void:
 		return
 	if land.swift(flat(position), position.y):
 		return
-	if not _pay((Leap.COST + Leap.MORE * _leaps) * build.factor("leapCost")):
+	var free: bool = given_leap and build.extra.get("freeLeap", 0.0) > 0.0
+	given_leap = given_leap and not free
+	if not free and not _pay((Leap.COST + Leap.MORE * _leaps) * build.factor("leapCost")):
 		return
 	_leaps += 1
 	_leave()

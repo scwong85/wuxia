@@ -115,6 +115,13 @@ func _room(at: Vector2) -> float:
 		for i: int in bed["points"].size() - 1:
 			var there: Vector2 = Geometry2D.get_closest_point_to_segment(at, Terrain.pair(bed["points"][i]), Terrain.pair(bed["points"][i + 1]))
 			least = minf(least, there.distance_to(at) - float(_about["sluices"]["wide"]) * 0.5 - 1.5)
+	if _about.has("winds"):  # not on the edge of a ledge, nor under the rock behind it
+		for one: Dictionary in _about["solids"]:
+			if one["kind"] == "level":
+				var out: Vector2 = (at - Terrain.pair(one["at"])).abs() - Terrain.pair(one["size"]) * 0.5
+				least = minf(least, maxf(out.x, out.y) - 1.6 if maxf(out.x, out.y) > 0.0 else -maxf(out.x, out.y) - 2.2)
+		for one: Dictionary in _about["winds"]:
+			least = minf(least, minf(Terrain.pair(one["at"]).distance_to(at), Terrain.pair(one["to"]).distance_to(at)) - 2.0)
 	return least
 
 

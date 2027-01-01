@@ -14,6 +14,7 @@ const DOOR_REACH: float = 1.5
 ## What an epiphany changes, on its card.
 const PARTS: Dictionary[String, String] = {"basic": "攻", "strong": "强", "answer": "Perfect dash", "ultimate": "绝", "any": "Every attack", "dash": "闪", "swap": "换", "land": "轻功"}
 
+var _was_in_fight: bool = false
 var record: HeroRecord
 var slot: int = 0  ## of the save; 0 is not saved
 var fight: Encounter
@@ -584,6 +585,9 @@ func _move_bands(delta: float) -> void:
 	var heroes: Array[Fighter] = everyone.filter(func(who: Fighter) -> bool: return not who is Foe)
 	if zone != null:
 		zone.tick(delta)
+	if in_fight() != _was_in_fight:
+		_was_in_fight = not _was_in_fight
+		hero.given_leap = _was_in_fight
 	for band: Band in bands:
 		if not band.here:
 			continue

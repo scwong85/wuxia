@@ -2029,5 +2029,37 @@
 		"yields": true,
 		"hard": 0.5,
 		"opens": { "seconds": 1.5, "more": 2.8 }
+	},
+	"umbrella": {
+		"name": "打伞的人",
+		"english": "Umbrella Man",
+		"body": "Assassin",
+		"style": "foe_night",
+		"rank": "fodder",
+		"health": 150,
+		"posture": 100,
+		"speed": 0.85,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_night.stab", "foe_night.slash", "foe_night.cross"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_night.shadow"], "reach": [2.6, 7], "weight": 3, "rest": [1.5, 2.2] },
+			{
+				"moves": ["foe_night.knives"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [1.4, 2],
+				"far": "also"
+			}
+		],
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.35,
+		"xp": 14,
+		"leaps": true
 	}
 }

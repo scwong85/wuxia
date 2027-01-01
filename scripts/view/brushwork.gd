@@ -331,6 +331,27 @@ func panel(half: Vector2, top: float, hull: bool = false, eaves: bool = false) -
 		roof(Vector2(half.x + 0.5, 0.85), top - 0.05, top + 0.55, GREEN_TILE)
 
 
+## Three rows of empty shelves cut into the rock, for the foot of a wall ten metres high.
+func niches() -> void:
+	for row: int in 3:
+		for i: int in 3:
+			var x: float = -1.95 + i * 1.95 + _rng.randf_range(-0.08, 0.08)
+			var y: float = 1.3 + row * 2.9
+			box(Vector3(x - 0.82, y, -0.1), Vector3(x + 0.82, y + 1.9, 0.03), Color("4a4640").lightened(_rng.randf() * 0.08), 0.2)
+			box(Vector3(x - 0.92, y - 0.16, -0.1), Vector3(x + 0.92, y, 0.24), STONE_TOP.darkened(0.06), 0.6)
+			box(Vector3(x - 0.25, y + 1.98, -0.1), Vector3(x + 0.25, y + 2.2, 0.08), STONE_TOP, 0.3)
+
+
+## A kite that got stuck: paper on two sticks, and its tail.
+func kite(paint: Color = Color("c7523a")) -> void:
+	box(Vector3(-0.03, 0.0, -0.03), Vector3(0.03, 1.9, 0.03), WOOD, 0.3)
+	_face([Vector3(0, 1.95, 0.05), Vector3(0.72, 1.3, 0.05), Vector3(0, 0.35, 0.05), Vector3(-0.72, 1.3, 0.05)], paint, 0.5)
+	_face([Vector3(-0.72, 1.3, 0.04), Vector3(0, 0.35, 0.04), Vector3(0.72, 1.3, 0.04), Vector3(0, 1.95, 0.04)], paint.darkened(0.15), 0.5)
+	box(Vector3(-0.22, 0.95, 0.05), Vector3(0.22, 1.5, 0.07), Color("f7f1e0"), 0.2)
+	for i: int in 4:
+		box(Vector3(0.1 + i * 0.16, 0.34 - i * 0.07, 0.03), Vector3(0.22 + i * 0.16, 0.42 - i * 0.07, 0.06), paint if i % 2 == 0 else Color("f7f1e0"), 0.2)
+
+
 ## A cat that sits and looks at whoever comes.
 func cat(fur: Color = Color("4a4640")) -> void:
 	_cone(Vector3(0, 0, -0.04), 0.15, Vector3(0, 0.3, 0.02), 0.085, fur, 8)

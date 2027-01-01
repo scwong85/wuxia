@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket", "ropes", "holdrope", "swing", "eagle", "race", "crack", "umbrella"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -93,6 +93,20 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return BambooRaft.new(game, index, about)
 		"bucket":
 			return BucketDoor.new(game, index, about)
+		"ropes":
+			return RopeGuard.new(game, index, about)
+		"holdrope":
+			return HeldRope.new(game, index, about)
+		"swing":
+			return SwingBridge.new(game, index, about)
+		"eagle":
+			return EagleNest.new(game, index, about)
+		"race":
+			return CliffRace.new(game, index, about)
+		"crack":
+			return StoneCrack.new(game, index, about)
+		"umbrella":
+			return UmbrellaFlight.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
