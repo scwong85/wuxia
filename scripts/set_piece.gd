@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -79,6 +79,10 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return Kennel.new(game, index, about)
 		"nets":
 			return NetWives.new(game, index, about)
+		"keepstep":
+			return KeepStep.new(game, index, about)
+		"stroll":
+			return GrayStroll.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -140,6 +144,11 @@ func signs() -> Array[Dictionary]:
 ## How many metres the camera goes back for it.
 func back() -> float:
 	return 2.5
+
+
+## It lies over the light of the place.
+func shade() -> Color:
+	return Color.WHITE
 
 
 ## The hero has done something, see Journey.did().

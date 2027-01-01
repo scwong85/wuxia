@@ -1107,6 +1107,12 @@
 					"at": [58, 69.4],
 					"needs": ["done:carts"],
 					"closed": "This is the way down to the Landing. The rice comes first."
+				},
+				{
+					"to": "night",
+					"at": [10, -10.8],
+					"needs": ["flag:nights_open"],
+					"closed": "Everybody's in bed at this hour. Or they say they are."
 				}
 			],
 			"music": "calm",
@@ -1415,6 +1421,82 @@
 					],
 					"if": ["task:tell=0"],
 					"near": [0, 40, 16]
+				},
+				{
+					"id": "three_card",
+					"say": [],
+					"if": ["flag:stacks_heard", "!flag:three_begun", "done:visit"],
+					"then": ["flag:three_begun", "card:three"]
+				},
+				{
+					"id": "three",
+					"say": [],
+					"if": ["flag:stacks_heard", "flag:three_begun", "!task:barefeet", "!done:barefeet"],
+					"then": ["start:barefeet", "go:night"]
+				},
+				{
+					"id": "list",
+					"say": [],
+					"if": ["task:suspects=0"],
+					"near": [0, 8, 7],
+					"then": ["scene:hall_list"]
+				},
+				{
+					"id": "two",
+					"say": [
+						[
+							"",
+							"You held those two things side by side in your mind, and the back of your neck went cold. That was two people."
+						]
+					],
+					"if": ["flag:trace_sill", "flag:trace_cut"]
+				},
+				{
+					"id": "sheet",
+					"say": [],
+					"if": ["task:suspects=5"],
+					"near": [0, 8, 9],
+					"then": ["scene:mill"]
+				},
+				{
+					"id": "won_mo",
+					"say": [
+						[
+							"",
+							"“You kept your eye on my left hand,” he said. “The knife's in the right. Guard a roof? Sure. The darker the better.”"
+						]
+					],
+					"if": ["flag:bested_mo"]
+				},
+				{
+					"id": "won_zhu",
+					"say": [["", "“Captain says, long spear, narrow place!”"]],
+					"if": ["flag:bested_zhu"]
+				},
+				{
+					"id": "won_shuang",
+					"say": [
+						[
+							"",
+							"She'd fought the whole bout standing in the pond, and her shoes were dry. “It isn't that the water holds me up,” she said. “I just don't bother it.”"
+						]
+					],
+					"if": ["flag:bested_shuang"]
+				},
+				{
+					"id": "won_pebble",
+					"say": [
+						[
+							"",
+							"You hit him seven times. He hadn't moved. “Is that all of it?” he said."
+						]
+					],
+					"if": ["flag:bested_pebble"]
+				},
+				{
+					"id": "won_lu",
+					"say": [["", "“Could you hear me draw?” she asked you. “Then I need to practice.”"]],
+					"if": ["flag:bested_lu"]
 				}
 			],
 			"back": 4.5,
@@ -3254,6 +3336,242 @@
 					"near": [15, 0, 6]
 				}
 			]
+		},
+		"night": {
+			"name": "夜里的书楼",
+			"english": "The Library at Night",
+			"zone": "night",
+			"inside": true,
+			"map": [0.47, 0.84],
+			"exits": [
+				{
+					"to": "library",
+					"at": [10, -10.8],
+					"needs": ["!task:barefeet", "!task:suspects"],
+					"closed": "Not yet. Somebody's up."
+				}
+			],
+			"music": "calm",
+			"air": "wind",
+			"light": "#7f8fb4",
+			"back": 1.5,
+			"beats": [
+				{
+					"id": "dark",
+					"say": [],
+					"if": ["task:barefeet=0"],
+					"near": [0, -12, 7],
+					"then": ["scene:bare_start"]
+				},
+				{
+					"id": "see_shi2",
+					"say": [],
+					"if": ["flag:tonight_shi", "!flag:watched_shi"],
+					"near": [-46.6, 21.8, 6.5],
+					"then": ["scene:watch_shi"]
+				},
+				{
+					"id": "see_shi3",
+					"say": [],
+					"if": ["flag:nights_open", "!flag:tonight_shi", "!flag:watched_shi"],
+					"near": [-46.6, 21.8, 6.5],
+					"then": ["scene:watch_shi"]
+				},
+				{
+					"id": "see_jiu2",
+					"say": [],
+					"if": ["flag:tonight_jiu", "!flag:watched_jiu"],
+					"near": [39.4, -40.3, 6.5],
+					"then": ["scene:watch_jiu"]
+				},
+				{
+					"id": "see_jiu3",
+					"say": [],
+					"if": ["flag:nights_open", "!flag:tonight_jiu", "!flag:watched_jiu"],
+					"near": [39.4, -40.3, 6.5],
+					"then": ["scene:watch_jiu"]
+				},
+				{
+					"id": "see_huo2",
+					"say": [],
+					"if": ["flag:tonight_huo", "!flag:watched_huo"],
+					"near": [50.4, 19.4, 6.5],
+					"then": ["scene:watch_huo"]
+				},
+				{
+					"id": "see_huo3",
+					"say": [],
+					"if": ["flag:nights_open", "!flag:tonight_huo", "!flag:watched_huo"],
+					"near": [50.4, 19.4, 6.5],
+					"then": ["scene:watch_huo"]
+				},
+				{
+					"id": "see_shen2",
+					"say": [],
+					"if": ["flag:tonight_shen", "!flag:watched_shen"],
+					"near": [41.4, 8, 6.5],
+					"then": ["scene:watch_shen"]
+				},
+				{
+					"id": "see_shen3",
+					"say": [],
+					"if": ["flag:nights_open", "!flag:tonight_shen", "!flag:watched_shen"],
+					"near": [41.4, 8, 6.5],
+					"then": ["scene:watch_shen"]
+				},
+				{
+					"id": "see_shu2",
+					"say": [],
+					"if": ["flag:tonight_shu", "!flag:watched_shu"],
+					"near": [-36, -3, 6.5],
+					"then": ["scene:watch_shu"]
+				},
+				{
+					"id": "see_shu3",
+					"say": [],
+					"if": ["flag:nights_open", "!flag:tonight_shu", "!flag:watched_shu"],
+					"near": [-36, -3, 6.5],
+					"then": ["scene:watch_shu"]
+				},
+				{
+					"id": "see_mender2",
+					"say": [],
+					"if": ["flag:tonight_mender", "!flag:watched_mender"],
+					"near": [18.4, -27.6, 6.5],
+					"then": ["scene:watch_mender"]
+				},
+				{
+					"id": "see_mender3",
+					"say": [],
+					"if": ["flag:nights_open", "!flag:tonight_mender", "!flag:watched_mender"],
+					"near": [18.4, -27.6, 6.5],
+					"then": ["scene:watch_mender"]
+				},
+				{
+					"id": "after_shi",
+					"say": [],
+					"if": ["task:suspects=3", "flag:watched_shi"],
+					"then": ["scene:shoes_on"]
+				},
+				{
+					"id": "after_jiu",
+					"say": [],
+					"if": ["task:suspects=3", "flag:watched_jiu"],
+					"then": ["scene:shoes_on"]
+				},
+				{
+					"id": "after_huo",
+					"say": [],
+					"if": ["task:suspects=3", "flag:watched_huo"],
+					"then": ["scene:shoes_on"]
+				},
+				{
+					"id": "after_shen",
+					"say": [],
+					"if": ["task:suspects=3", "flag:watched_shen"],
+					"then": ["scene:shoes_on"]
+				},
+				{
+					"id": "after_shu",
+					"say": [],
+					"if": ["task:suspects=3", "flag:watched_shu"],
+					"then": ["scene:shoes_on"]
+				},
+				{
+					"id": "after_mender",
+					"say": [],
+					"if": ["task:suspects=3", "flag:watched_mender"],
+					"then": ["scene:shoes_on"]
+				}
+			],
+			"crowd": [
+				{
+					"at": [-46.6, 21.8],
+					"if": ["flag:tonight_shi", "!flag:watched_shi"],
+					"body": "Monk",
+					"clip": "eat",
+					"turn": 0
+				},
+				{
+					"at": [-46.6, 21.8],
+					"if": ["flag:nights_open", "!flag:tonight_shi", "!flag:watched_shi"],
+					"body": "Monk",
+					"clip": "eat",
+					"turn": 0
+				},
+				{
+					"at": [39.4, -40.3],
+					"if": ["flag:tonight_jiu", "!flag:watched_jiu"],
+					"body": "Assassin",
+					"clip": "sit_floor",
+					"turn": 0,
+					"size": 0.92
+				},
+				{
+					"at": [39.4, -40.3],
+					"if": ["flag:nights_open", "!flag:tonight_jiu", "!flag:watched_jiu"],
+					"body": "Assassin",
+					"clip": "sit_floor",
+					"turn": 0,
+					"size": 0.92
+				},
+				{
+					"at": [50.4, 19.4],
+					"if": ["flag:tonight_huo", "!flag:watched_huo"],
+					"body": "Soldier",
+					"clip": "sit_floor",
+					"turn": -40,
+					"carries": "book"
+				},
+				{
+					"at": [50.4, 19.4],
+					"if": ["flag:nights_open", "!flag:tonight_huo", "!flag:watched_huo"],
+					"body": "Soldier",
+					"clip": "sit_floor",
+					"turn": -40,
+					"carries": "book"
+				},
+				{
+					"at": [41.4, 8],
+					"if": ["flag:tonight_shen", "!flag:watched_shen"],
+					"body": "Lady",
+					"clip": "hands_sleeves",
+					"turn": 110
+				},
+				{
+					"at": [41.4, 8],
+					"if": ["flag:nights_open", "!flag:tonight_shen", "!flag:watched_shen"],
+					"body": "Lady",
+					"clip": "hands_sleeves",
+					"turn": 110
+				},
+				{
+					"at": [-36, -3],
+					"if": ["flag:tonight_shu", "!flag:watched_shu"],
+					"look": 21,
+					"walk": [[-36, -3], [-41, -1], [-40, -7], [-35, -7]]
+				},
+				{
+					"at": [-36, -3],
+					"if": ["flag:nights_open", "!flag:tonight_shu", "!flag:watched_shu"],
+					"look": 21,
+					"walk": [[-36, -3], [-41, -1], [-40, -7], [-35, -7]]
+				},
+				{
+					"at": [18.4, -27.6],
+					"if": ["flag:tonight_mender", "!flag:watched_mender"],
+					"body": "Healer",
+					"clip": "drink",
+					"turn": 0
+				},
+				{
+					"at": [18.4, -27.6],
+					"if": ["flag:nights_open", "!flag:tonight_mender", "!flag:watched_mender"],
+					"body": "Healer",
+					"clip": "drink",
+					"turn": 0
+				}
+			]
 		}
 	},
 	"people": {
@@ -4018,6 +4336,27 @@
 			],
 			"talk": [
 				{
+					"if": ["task:suspects=2"],
+					"text": [
+						"~The mender had a page in front of him that had been torn into pieces about the size of snowflakes. He was putting it back together with tweezers. Every time he set one down he gave it a little breath.",
+						"~“Have you come about me?” he said, and smiled. “You ought to. I'd be the first one I'd ask.”"
+					],
+					"answers": [
+						{
+							"text": "Did you take them?",
+							"then": ["lean:decide", "flag:suspect_mender", "scene:whom"],
+							"reply": ["~“No,” he said. “I've never taken one. I only take them apart.”"]
+						},
+						{
+							"text": "Do you know who it is?",
+							"then": ["lean:ask", "flag:suspect_mender", "scene:whom"],
+							"reply": [
+								"~“I've got an idea,” said the mender. “I'd rather not say it, if you don't mind. People think the trouble is getting somebody to tell the truth. That's no trouble. The trouble is that you say a thing, and they believe you, and after that you can't ever get it back.” He looked up, and he had the kindest eyes. “Haven't you found that?”"
+							]
+						}
+					]
+				},
+				{
 					"if": ["task:tell=2"],
 					"text": [
 						"~“You've got mud on you up to the knees,” said the man who mended books. He'd gotten through about a third of the eleven hundred, and the mended ones stood behind him in a row with their new spines, as neat as teeth. “You've been to the Landing!”",
@@ -4341,6 +4680,22 @@
 			"carries": "book",
 			"moves": [
 				{
+					"area": "library",
+					"at": [0, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=5"]
+				},
+				{
+					"area": "library",
+					"at": [0, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=0"]
+				},
+				{
 					"if": ["flag:roof_heard", "task:rice=0"],
 					"area": "library",
 					"at": [0, -0.52],
@@ -4604,6 +4959,22 @@
 			"weapon": "Dagger",
 			"clip": "hold_low",
 			"moves": [
+				{
+					"area": "library",
+					"at": [-1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=5"]
+				},
+				{
+					"area": "library",
+					"at": [-1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=0"]
+				},
 				{
 					"if": ["flag:roof_heard", "task:rice=0"],
 					"area": "library",
@@ -4902,6 +5273,22 @@
 			"weapon": "Spear",
 			"clip": "hold_tall",
 			"moves": [
+				{
+					"area": "library",
+					"at": [1.7, -1.1],
+					"turn": 0,
+					"stays": true,
+					"clip": "idle",
+					"if": ["task:suspects=5"]
+				},
+				{
+					"area": "library",
+					"at": [1.7, -1.1],
+					"turn": 0,
+					"stays": true,
+					"clip": "idle",
+					"if": ["task:suspects=0"]
+				},
 				{
 					"if": ["flag:roof_heard", "task:rice=0"],
 					"area": "library",
@@ -5222,6 +5609,22 @@
 			"clip": "hold_low",
 			"moves": [
 				{
+					"area": "library",
+					"at": [2.95, 0.9],
+					"turn": -90,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=5"]
+				},
+				{
+					"area": "library",
+					"at": [2.95, 0.9],
+					"turn": -90,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=0"]
+				},
+				{
 					"if": ["flag:roof_heard", "task:rice=0"],
 					"area": "library",
 					"at": [2.95, 0.9],
@@ -5520,6 +5923,22 @@
 			"clip": "hand_on_hip",
 			"carries": "bowl",
 			"moves": [
+				{
+					"area": "library",
+					"at": [-2.95, 0.9],
+					"turn": 90,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=5"]
+				},
+				{
+					"area": "library",
+					"at": [-2.95, 0.9],
+					"turn": 90,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:suspects=0"]
+				},
 				{
 					"if": ["flag:roof_heard", "task:rice=0"],
 					"area": "library",
@@ -6312,6 +6731,14 @@
 			"size": 0.93,
 			"talk": [
 				{
+					"if": ["task:suspects=1", "!flag:trace_yan"],
+					"text": [
+						"~“Go ahead and look,” she said. She was up on her bookcase, and she didn't raise her head. “If you find the one with the knife, tell me. I've got something to say to him.” And the one who's taking them?",
+						"~“What about him?” She turned a page. “He isn't hurting them.” You were halfway to the door before it came to you that she always climbed down when you talked. She hadn't climbed down."
+					],
+					"then": ["flag:trace_yan", "xp:15"]
+				},
+				{
 					"if": ["task:tell=1"],
 					"text": [
 						"~Yan had pinned the clean sheet to the end of a shelf. Shirts, 400, one size. Boats, black. A ditch on a hill. She stood in front of it for a long time with the brush in her mouth. “I know what this looks like,” she said.",
@@ -6465,6 +6892,15 @@
 			],
 			"moves": [
 				{
+					"if": ["task:suspects=5"],
+					"area": "library",
+					"at": [2.6, 3.4],
+					"turn": 200,
+					"clip": "idle",
+					"stays": true,
+					"weapon": "Sword"
+				},
+				{
 					"if": ["task:one_table"],
 					"area": "library",
 					"at": [-7.7, 4.4],
@@ -6557,6 +6993,22 @@
 				"supplies": ["cloth", "bamboo", "tea"]
 			},
 			"moves": [
+				{
+					"if": ["task:suspects=5"],
+					"area": "library",
+					"at": [0.6, 3.2],
+					"turn": 180,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:suspects=0"],
+					"area": "library",
+					"at": [0, 3.4],
+					"turn": 180,
+					"clip": "idle",
+					"stays": true
+				},
 				{
 					"if": ["flag:carts_home", "task:carts"],
 					"area": "library",
@@ -6668,7 +7120,26 @@
 			"clip": "hold_low",
 			"talk": [
 				{
+					"if": ["task:friendly", "!flag:bested_lu"],
+					"text": [
+						"~“They've all asked me what you're like,” said Senior Sister Lu. She stuck her practice sword in the rack and took down a real one. “I told them I'd let them know.”"
+					],
+					"answers": [
+						{ "text": "Let's go.", "then": ["flag:spar_lu"] },
+						{ "text": "Another time.", "back": false }
+					]
+				},
+				{
 					"text": "Eight of them. There used to be sixty in this yard at dusk, and you could hear it from the road, like rain starting. If you want to try yourself against your own master, there's sand on the floor behind the split stone. Go easy on the racks."
+				}
+			],
+			"moves": [
+				{
+					"if": ["flag:spar_lu", "!flag:bested_lu"],
+					"area": "library",
+					"at": [-38.4, 1.4],
+					"turn": 180,
+					"away": true
 				}
 			]
 		},
@@ -7917,6 +8388,146 @@
 					]
 				}
 			]
+		},
+		"mo": {
+			"name": "阿默",
+			"english": "Mo",
+			"body": "Hero",
+			"area": "library",
+			"at": [29, 25],
+			"turn": 0,
+			"look": 26,
+			"dye": 3,
+			"clip": "arms_folded",
+			"here": ["done:suspects"],
+			"moves": [
+				{
+					"if": ["flag:spar_mo", "!flag:bested_mo"],
+					"area": "library",
+					"at": [29, 25],
+					"turn": 0,
+					"away": true
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:friendly", "!flag:bested_mo"],
+					"text": [
+						"~He'd been standing in the corner all the time. You'd looked straight at him twice. “You're the one who found the sheet,” said Mo. “Show me how you do it.”"
+					],
+					"answers": [
+						{ "text": "Let's go.", "then": ["flag:spar_mo"] },
+						{ "text": "Another time.", "back": false }
+					]
+				},
+				{ "text": ["~He wasn't in the corner anymore. “Up here,” said Mo."] }
+			]
+		},
+		"zhu": {
+			"name": "大柱",
+			"english": "Big Zhu",
+			"body": "Hero",
+			"area": "library",
+			"at": [43.4, 27],
+			"turn": 0,
+			"look": 14,
+			"dye": 2,
+			"clip": "arms_folded",
+			"here": ["done:suspects"],
+			"moves": [
+				{
+					"if": ["flag:spar_zhu", "!flag:bested_zhu"],
+					"area": "library",
+					"at": [43.4, 27],
+					"turn": 0,
+					"away": true
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:friendly", "!flag:bested_zhu"],
+					"text": [
+						"~He was as long as his own spear. “You! Captain says you hit hard!” yelled Big Zhu, from about two feet away. “I hit hard, too! Want to see?”"
+					],
+					"answers": [
+						{ "text": "Let's go.", "then": ["flag:spar_zhu"] },
+						{ "text": "Another time.", "back": false }
+					]
+				},
+				{ "text": ["~“Again?” yelled Big Zhu hopefully."] }
+			]
+		},
+		"shuang": {
+			"name": "小霜",
+			"english": "Little Shuang",
+			"body": "Hero",
+			"area": "library",
+			"at": [41.4, 3.4],
+			"turn": 0,
+			"look": 9,
+			"dye": 1,
+			"clip": "arms_folded",
+			"here": ["done:suspects"],
+			"moves": [
+				{
+					"if": ["flag:spar_shuang", "!flag:bested_shuang"],
+					"area": "library",
+					"at": [41.4, 3.4],
+					"turn": 0,
+					"away": true
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:friendly", "!flag:bested_shuang"],
+					"text": [
+						"~“My mistress says you're patient,” said Little Shuang. She said it as if it were a word in a foreign language. “I'd like to see how long it lasts.”"
+					],
+					"answers": [
+						{ "text": "Let's go.", "then": ["flag:spar_shuang"] },
+						{ "text": "Another time.", "back": false }
+					]
+				},
+				{
+					"text": ["~“You were patient,” said Little Shuang. “For about as long as I was.”"]
+				}
+			]
+		},
+		"pebble": {
+			"name": "圆石",
+			"english": "Pebble",
+			"body": "Hero",
+			"area": "library",
+			"at": [29, 4],
+			"turn": 0,
+			"look": 17,
+			"dye": 0,
+			"clip": "arms_folded",
+			"here": ["done:suspects"],
+			"moves": [
+				{
+					"if": ["flag:spar_pebble", "!flag:bested_pebble"],
+					"area": "library",
+					"at": [29, 4],
+					"turn": 0,
+					"away": true
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:friendly", "!flag:bested_pebble"],
+					"text": [
+						"~He'd been looking at the same rock since breakfast. “You can hit me, if you like,” said Pebble. “I'd like to know if it's still me that's standing here afterward.”"
+					],
+					"answers": [
+						{ "text": "Let's go.", "then": ["flag:spar_pebble"] },
+						{ "text": "Another time.", "back": false }
+					]
+				},
+				{
+					"text": ["~“It was still me,” said Pebble. He seemed pleased, and a little let down."]
+				}
+			]
 		}
 	},
 	"tasks": {
@@ -9039,6 +9650,93 @@
 				}
 			],
 			"gives": ["gift:thirty_one", "xp:300", "silver:60"]
+		},
+		"barefeet": {
+			"name": "光脚的贼",
+			"english": "Bare Feet",
+			"about": "Somebody is taking books out of the stacks, in the dark, in bare feet.",
+			"area": "night",
+			"steps": [
+				{
+					"text": "It's pitch dark. Go in and listen",
+					"goal": "flag:bare_begun",
+					"at": [0, -12]
+				},
+				{
+					"text": "Follow the sound. Walk while they walk, and stand still while they stand still",
+					"goal": "flag:bare_foot",
+					"at": [0, -15]
+				}
+			],
+			"gives": ["xp:260", "start:suspects"],
+			"story": true
+		},
+		"suspects": {
+			"name": "人人都有嫌疑",
+			"english": "Everybody Had Been Up",
+			"about": "Forty-one books are gone, and five masters are looking at each other.",
+			"area": "library",
+			"steps": [
+				{ "text": "Morning. Go to the great hall", "goal": "flag:hall_list", "at": [0, 8] },
+				{
+					"text": "Look around the library. Find five traces",
+					"goal": "flags:trace_:5",
+					"at": [0, -16]
+				},
+				{
+					"text": "Look in at the workshop",
+					"goal": "flag:suspect_mender",
+					"at": [18.4, -27.6],
+					"who": "mender"
+				},
+				{
+					"text": "Night. Go and watch whom you chose",
+					"goal": "flag:watched_one",
+					"area": "night"
+				},
+				{
+					"text": "Somebody's in the stacks again, and this one has shoes on. After him!",
+					"goal": "flag:gray_sheet",
+					"area": "night"
+				},
+				{
+					"text": "Show the sheet to Steward Luo, in the great hall",
+					"goal": "flag:mill_told",
+					"at": [0, 8]
+				}
+			],
+			"gives": [
+				"xp:720",
+				"silver:90",
+				"page:own:2",
+				"flag:nights_open",
+				"start:blank",
+				"start:friendly"
+			],
+			"story": true
+		},
+		"friendly": {
+			"name": "较量",
+			"english": "Friendly Bouts",
+			"about": "There is a pupil in each of the five houses who'd like to try you.",
+			"area": "library",
+			"steps": [
+				{
+					"text": "Win a bout against a pupil of each house: Mo, Big Zhu, Little Shuang, Pebble and Senior Sister Lu",
+					"goal": "flags:bested_:5",
+					"at": [-38.4, 1.4]
+				}
+			],
+			"gives": ["xp:260", "page:own:3", "choose:gear"]
+		},
+		"blank": {
+			"name": "白纸",
+			"english": "Blank",
+			"about": "Old books go in at one end of the mill, and come out as new paper at the other.",
+			"area": "library",
+			"steps": [{ "text": "Go to Paper Creek", "goal": "flag:creek_seen" }],
+			"gives": ["xp:10"],
+			"story": true
 		}
 	},
 	"things": {
@@ -11256,7 +11954,247 @@
 					"text": "They asked about the river, and were told: next town. At night, one after another, books slide from their shelves. · End of Chapter 2"
 				}
 			],
-			"then": ["flag:stacks_heard"]
+			"then": ["flag:stacks_heard", "flag:three_begun", "card:three"]
+		},
+		"bare_start": {
+			"lines": [
+				{
+					"who": "",
+					"text": "It was so dark in the stacks that you couldn't tell if your eyes were open. You stood inside the door with your hand on the frame, and you listened.",
+					"at": [0, -16]
+				},
+				{
+					"who": "",
+					"text": "Three steps, and a stop. Three steps, and a stop. At every stop a book came out of its row, with a small sound like somebody turning over in bed.",
+					"at": [0, -19]
+				},
+				{
+					"who": "",
+					"text": "You had your shoes on. You thought about that. Then you took them off."
+				}
+			],
+			"then": ["flag:bare_begun"]
+		},
+		"bare_foot": {
+			"lines": [
+				{
+					"who": "",
+					"text": "After that there was a rush of cloth, and then there was nothing. When you got to the window, it was still swinging. There was the moon, and the pond lying under it as flat as a plate, and nobody anywhere.",
+					"at": [-12, -20]
+				},
+				{
+					"who": "",
+					"text": "You were about to turn around when you saw the windowsill. There was twenty years of dust on it, and in the dust, as neat as a stamp on a letter, was one bare foot.",
+					"at": [-12.4, -20]
+				},
+				{
+					"who": "",
+					"text": "It was a small one. You held your hand against it. It was longer than your hand by about two knuckles.",
+					"at": [-12.4, -20]
+				}
+			],
+			"then": ["flag:bare_foot", "go:library"]
+		},
+		"hall_list": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Steward Luo looked as if somebody had died. He stood in the middle of the hall with the catalogue in his arms and read it out loud from the front, and for every title a pupil ran into the stacks and ran back, and nodded, or didn't.",
+					"at": [0, 3.4]
+				},
+				{
+					"who": "",
+					"text": "“Forty-one,” he said, when he'd gotten to the end. “Forty-one gone. And nine that are still here, with a page cut out. Do you know how many books this house has lost in a hundred and sixty years? Three. And I know who's got them!”",
+					"at": [0, 3.4]
+				},
+				{
+					"who": "",
+					"text": "None of the five masters looked at Master Wenren. They looked at each other.",
+					"at": [0, 0.6]
+				},
+				{
+					"who": "",
+					"text": "“I'm only going to mention,” said Aunt Jiu, “that somebody was in the kitchen at midnight, and he walks like a cow.”",
+					"at": [-1.55, -0.5]
+				},
+				{
+					"who": "",
+					"text": "“I was hungry!” said Elder Shi. “When did I ever steal a book? I know mine by heart! But I could tell you about somebody who stands by that pond for two hours every night—“",
+					"at": [-2.95, 0.9]
+				},
+				{ "who": "", "text": "“I was thinking,” said Mistress Shen.", "at": [2.95, 0.9] },
+				{ "who": "", "text": "“At the fish?” “They don't interrupt.”", "at": [2.95, 0.9] },
+				{
+					"who": "",
+					"text": "“Search my boys first!” said Captain Huo, and hit the table. “Go on, search 'em! And if I ever took one single sheet of paper out of this—“ He stopped. A slow, deep red came up out of his collar. “That one doesn't count,” he said. “That one I borrowed.”",
+					"at": [1.7, -1.1]
+				},
+				{
+					"who": "",
+					"text": "Then they were all at it. You'd always thought they were funny when they fought, and that morning you found you weren't laughing. They were yelling about books, all right. But it wasn't books they were scared of.",
+					"at": [0, 0.6],
+					"back": 3
+				},
+				{
+					"who": "",
+					"text": "Your host had let them yell. When they ran down, he came over and stood beside you, and he kept his voice low, as if there were somebody asleep in the room.",
+					"at": [0, -0.5]
+				},
+				{
+					"who": "",
+					"text": "“I'd like you to look into this,” said Master Wenren. “If one of them does it, the other four will never forgive it. They'll talk to you.” He thought for a moment. “And when you've found somebody, there's no need to tell the whole house. Come to me first. I wouldn't want them to be frightened.”",
+					"at": [0, -0.5]
+				},
+				{
+					"who": "",
+					"text": "He'd lost forty-one books. And he was worried about scaring the thief."
+				}
+			],
+			"then": ["flag:hall_list"]
+		},
+		"watch_shi": {
+			"lines": [
+				{
+					"who": "",
+					"text": "He came down to the kitchen in his bare feet and got a cold bun out from behind the rice, and sat down by the stove with it. When he was halfway through, he broke off a piece and set it on the empty stool across from him. He said something over it, in a low voice, for quite a while. Then he sighed, and ate that, too.",
+					"at": [-46.6, 21.8],
+					"back": -1
+				}
+			],
+			"then": ["flag:watched_shi", "xp:40"]
+		},
+		"watch_jiu": {
+			"lines": [
+				{
+					"who": "",
+					"text": "She was sitting on the gallery with her back against a post and her eyes shut. You lay in the flower bed and breathed through your mouth. It must have been a quarter of an hour. “One thousand two hundred and six,” she said, without opening her eyes. “That's your door to my flower bed. Two of them were in a puddle. Go to bed, kid.”",
+					"at": [39.4, -40.3],
+					"back": -1
+				}
+			],
+			"then": ["flag:watched_jiu", "xp:40"]
+		},
+		"watch_huo": {
+			"lines": [
+				{
+					"who": "",
+					"text": "He was hiding in the stable with a book called Marching Songs of the North, holding it up to the moon and following the words with his finger.",
+					"at": [50.4, 19.4],
+					"back": -1
+				},
+				{
+					"who": "",
+					"text": "He sang one of them over and over, as quietly as he could, which was not very. He always got to the end of the third verse, and stopped, and went back. There was a fourth verse. Somebody had gone over it with ink.",
+					"at": [50.4, 19.4],
+					"back": -1
+				}
+			],
+			"then": ["flag:watched_huo", "xp:40"]
+		},
+		"watch_shen": {
+			"lines": [
+				{
+					"who": "",
+					"text": "She was feeding the fish. Three crumbs to a fish, and she counted. There was a little one that never got there in time. She waited until the others had gone. She looked left, and she looked right. She gave it seven.",
+					"at": [41.4, 8],
+					"back": -1
+				}
+			],
+			"then": ["flag:watched_shen", "xp:40"]
+		},
+		"watch_shu": {
+			"lines": [
+				{
+					"who": "",
+					"text": "He was walking around the yard in his nightshirt with half a pancake, saying “Here, boy. Here, boy.” You asked him who he was calling. “The dog,” said Shu. After a while he turned around, and you'd have given a good deal not to have to see his face. “We did have a dog,” he said. “Didn't we?”",
+					"at": [-36, -3],
+					"back": -1
+				}
+			],
+			"then": ["flag:watched_shu", "xp:40"]
+		},
+		"watch_mender": {
+			"lines": [
+				{
+					"who": "",
+					"text": "He was sitting in the dark. There were five cups on the table in front of him, and there was tea in all of them, and he was only drinking his own.",
+					"at": [18.4, -27.6],
+					"back": -1
+				},
+				{
+					"who": "",
+					"text": "He'd take a sip, and tip his head a little to the side, the way you do when somebody next to you is telling a story. Once, he laughed. You stood at that window for a long time. You watched four cups of tea get cold.",
+					"at": [18.4, -27.6],
+					"back": -1
+				}
+			],
+			"then": ["flag:watched_mender", "xp:40"]
+		},
+		"whom": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You could watch only one of them tonight. Whom?",
+					"answers": [
+						{ "text": "Elder Shi", "then": ["flag:tonight_shi"] },
+						{ "text": "Aunt Jiu", "then": ["flag:tonight_jiu"] },
+						{ "text": "Captain Huo", "then": ["flag:tonight_huo"] },
+						{ "text": "Mistress Shen", "then": ["flag:tonight_shen"] },
+						{ "text": "Ah Shu", "then": ["flag:tonight_shu"] },
+						{ "text": "The book mender", "then": ["flag:tonight_mender"] }
+					]
+				}
+			],
+			"then": ["go:night"]
+		},
+		"shoes_on": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You were on your way to bed when you heard it, from the stacks. Somebody was in there again."
+				},
+				{ "who": "", "text": "This one had his shoes on." }
+			],
+			"then": ["flag:watched_one", "flag:gray_out"]
+		},
+		"white_sheet": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You didn't get the man, and you didn't get the cart. You got the sheet."
+				},
+				{
+					"who": "",
+					"text": "It was paper. It was beautiful paper, new and white and perfectly even, without so much as a speck in it. There was a stamp down in the corner, very pale: PAPER CREEK."
+				}
+			],
+			"then": ["flag:gray_sheet", "go:library"]
+		},
+		"mill": {
+			"lines": [
+				{
+					"who": "",
+					"text": "Steward Luo took one look. “They've been customers of ours for forty years,” he said. Then he heard himself. “No. We've been customers of theirs.” He'd never gotten a thing like that wrong before. “All our paper comes from there. Every sheet in the house.”",
+					"at": [0.6, 3.2]
+				},
+				{
+					"who": "",
+					"text": "Yan had come down off her bookcase. She had her shoes on, and a sword on her back.",
+					"at": [2.6, 3.4]
+				},
+				{
+					"who": "",
+					"text": "“They're taking them to the mill,” she said. Her face was about the color of that paper. “You know what a paper mill wants with old books?”",
+					"at": [2.6, 3.4]
+				},
+				{ "who": "", "text": "You didn't." },
+				{
+					"who": "",
+					"text": "“They beat them to mush,” said Yan, “and make them blank.”",
+					"at": [2.6, 3.4]
+				}
+			],
+			"then": ["flag:mill_told"]
 		}
 	},
 	"chapters": [
@@ -11456,7 +12394,8 @@
 				"low_asked_",
 				"herd_",
 				"kennel_",
-				"nets_"
+				"nets_",
+				"three_begun"
 			],
 			"places": ["reeds", "oldcamp", "ridge", "landing", "bluedoor", "crossing", "cellar"],
 			"motto": "Two nights on the dry river, a thousand people crossing. One sickbed, the third watch, and somebody who only came to listen.",
@@ -11514,6 +12453,116 @@
 					"gray_seen",
 					"gray_gone",
 					"roof_heard"
+				]
+			}
+		},
+		{
+			"id": "three",
+			"seal": "Chapter 3",
+			"name": "缺页",
+			"english": "The Missing Pages",
+			"about": "Somebody is stealing the library at night, a book at a time. Then it begins to rain.",
+			"area": "library",
+			"level": 9,
+			"finest": 2,
+			"goods": 3,
+			"stones": 0,
+			"tasks": ["barefeet", "suspects", "friendly", "blank"],
+			"things": [],
+			"forgets": [
+				"bare_",
+				"hall_list",
+				"trace_",
+				"suspect_",
+				"tonight_",
+				"watched_",
+				"gray_out",
+				"gray_sheet",
+				"mill_told",
+				"nights_open",
+				"spar_",
+				"bested_",
+				"creek_",
+				"told/night/",
+				"told/library/three",
+				"told/library/list",
+				"told/library/two",
+				"told/library/sheet",
+				"told/library/won_"
+			],
+			"places": ["night"],
+			"motto": "The roofs drip all night. Listen for the one that has stopped.",
+			"painting": ["a_far", "a_near"],
+			"before": {
+				"done": [
+					"bout",
+					"brickyard",
+					"carts",
+					"ferry",
+					"first_lesson",
+					"fivedoors",
+					"hamlet",
+					"inn",
+					"lowwater",
+					"nexttown",
+					"one_table",
+					"rice",
+					"roadhome",
+					"second_lesson",
+					"taken",
+					"tell",
+					"unpaid",
+					"visit",
+					"watch"
+				],
+				"flags": [
+					"ready",
+					"in_house",
+					"own_breath",
+					"doors",
+					"who_goes",
+					"masters_in",
+					"two_roads",
+					"roads_mended",
+					"open_tollbridge",
+					"bridge_paved",
+					"met_m_wenren",
+					"met_m_jiu",
+					"met_m_huo",
+					"met_m_shen",
+					"met_m_shi",
+					"met_shu",
+					"yan_asked",
+					"yan_dots",
+					"ferry_quiet",
+					"ferry_home",
+					"shen_spoke",
+					"second_done",
+					"inn_seen",
+					"inn_quiet",
+					"jiu_spoke",
+					"hamlet_seen",
+					"hamlet_safe",
+					"girl_woke",
+					"shi_spoke",
+					"yard_seen",
+					"kiln_seen",
+					"kiln_quiet",
+					"huo_home",
+					"huo_cold",
+					"supper_two",
+					"gray_seen",
+					"gray_gone",
+					"roof_heard",
+					"rice_signed",
+					"carts_home",
+					"valley_open",
+					"luo_down",
+					"luo_heard",
+					"column_done",
+					"crossed",
+					"stacks_heard",
+					"three_begun"
 				]
 			}
 		}
@@ -11990,6 +13039,38 @@
 			"head": "Nets for no fish",
 			"fact": "Two sisters at the Landing knot nets with a mesh as wide as an arm. Their mother taught them, that summer.",
 			"doubt": "“Something about your size.”"
+		},
+		{
+			"id": "two_thieves",
+			"chapter": "three",
+			"if": ["flag:trace_sill", "flag:trace_cut"],
+			"head": "Two thieves",
+			"fact": "Whole books are gone, and nobody hurt a corner of them. From nine others one page is missing, cut along a ruler, and the rest was put back in its place.",
+			"doubt": "One of them wants the books safe. What does the other one want?"
+		},
+		{
+			"id": "five_cups",
+			"chapter": "three",
+			"if": ["flag:watched_mender"],
+			"head": "Five cups of tea",
+			"fact": "The book mender sits in the dark with five cups of tea in front of him and drinks only his own.",
+			"doubt": "Who are the other four for? He laughed, as if one of them had said something."
+		},
+		{
+			"id": "fourth_verse",
+			"chapter": "three",
+			"if": ["flag:watched_huo"],
+			"head": "The fourth verse",
+			"fact": "In a book of soldiers' songs, somebody has gone over one verse with ink.",
+			"doubt": "What can there be in a song that nobody is supposed to sing?"
+		},
+		{
+			"id": "mill_sheet",
+			"chapter": "three",
+			"if": ["flag:gray_sheet"],
+			"head": "Old books, new paper",
+			"fact": "The books go to Paper Creek by the cartload. There they are beaten to pulp, and come back as blank paper.",
+			"doubt": "All the paper in the library comes from there."
 		}
 	],
 	"gifts": { "thirty_one": { "mostQi": 10 } }

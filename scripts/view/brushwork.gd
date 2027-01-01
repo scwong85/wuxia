@@ -331,6 +331,26 @@ func panel(half: Vector2, top: float, hull: bool = false, eaves: bool = false) -
 		roof(Vector2(half.x + 0.5, 0.85), top - 0.05, top + 0.55, GREEN_TILE)
 
 
+## A window with both shutters open, to be set against a wall, and its sill.
+func window() -> void:
+	box(Vector3(-0.72, 0.95, -0.03), Vector3(0.72, 2.35, 0.05), Color("2f3a4d"), 0.9)
+	for side: float in [-1.0, 1.0]:
+		box(Vector3(side * 0.78 - 0.07, 0.9, -0.04), Vector3(side * 0.78 + 0.07, 2.45, 0.12), RED)
+		box(Vector3(side * 1.2 - 0.36, 1.0, 0.1), Vector3(side * 1.2 + 0.36, 2.35, 0.16), WOOD.lightened(0.15))
+		box(Vector3(side * 1.2 - 0.03, 1.0, 0.16), Vector3(side * 1.2 + 0.03, 2.35, 0.19), WOOD)
+	box(Vector3(-0.9, 2.35, -0.04), Vector3(0.9, 2.5, 0.14), RED)
+	box(Vector3(-0.95, 0.82, -0.04), Vector3(0.95, 0.95, 0.42), PLANK)
+
+
+## Leaning against a shelf. The third rung is a little lighter than the others.
+func ladder() -> void:
+	for side: float in [-0.3, 0.3]:
+		_cone(Vector3(side, 0.0, 0.7), 0.055, Vector3(side, 2.9, 0.0), 0.045, WOOD, 5)
+	for i: int in 8:
+		var share: float = (i + 1) / 9.0
+		box(Vector3(-0.3, 2.9 * share - 0.03, 0.7 * (1.0 - share) - 0.05), Vector3(0.3, 2.9 * share + 0.03, 0.7 * (1.0 - share) + 0.05), PLANK.lightened(0.35) if i == 2 else PLANK)
+
+
 ## A wall on which somebody has counted the days: 正, five strokes at a time.
 func tallies(half: Vector2, top: float) -> void:
 	panel(half, top, true)

@@ -1009,7 +1009,8 @@ func steps_back() -> float:
 
 
 func light() -> Color:
-	return Color(str(World.area(area())["light"])) if not in_run() and World.area(area()).has("light") else Color.WHITE
+	var shade: Color = zone.shade() if zone != null else Color.WHITE
+	return Color(str(World.area(area())["light"])) * shade if not in_run() and World.area(area()).has("light") else Color.WHITE
 
 
 ## For a short while the hands know everything they ever knew.

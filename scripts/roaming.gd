@@ -220,6 +220,13 @@ func steps_back() -> float:
 	return 0.0
 
 
+func shade() -> Color:
+	for one: SetPiece in plays:
+		if one.shade() != Color.WHITE:
+			return one.shade()
+	return Color.WHITE
+
+
 ## The place is left behind.
 func leave() -> void:
 	Loot.region = []
