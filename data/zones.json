@@ -5571,6 +5571,433 @@
 				{ "piece": "five_cups", "at": [18.4, -25.95] }
 			],
 			"marks": [{ "name": "书库门口", "english": "Door of the Stacks", "at": [10, -9] }]
+		},
+		"papercreek": {
+			"half": [130, 90],
+			"start": [-118, 66],
+			"harder": -10,
+			"green": true,
+			"tier": 3,
+			"sterner": 4,
+			"water": [
+				{ "at": [-75, -73], "size": [78, 13], "turn": -40.8, "swift": true },
+				{ "at": [-46, -48], "size": [17, 17], "turn": -40.8, "swift": true },
+				{ "at": [109, 44], "size": [46, 30], "swift": true }
+			],
+			"sluices": {
+				"first": "c",
+				"wide": 11,
+				"channels": [
+					{
+						"id": "a",
+						"name": "the north ditch",
+						"points": [[-46, -48], [-20, -50], [134, -50]],
+						"gates": [
+							[-4, -41.8, 0],
+							[-4, -58.2, 0],
+							[58, -41.8, 0],
+							[58, -58.2, 0],
+							[114, -41.8, 0],
+							[114, -58.2, 0]
+						],
+						"hammers": [[4, -37.4, -90], [8.5, -37.4, -90], [13, -37.4, -90], [17.5, -37.4, -90]],
+						"wheels": [[11, -48.6, 0]]
+					},
+					{
+						"id": "b",
+						"name": "the middle ditch",
+						"points": [[-46, -48], [-18, -16], [30, 0], [86, 2], [134, 4]],
+						"gates": [
+							[1.6, -0.8, -18.4],
+							[6.8, -16.4, -18.4],
+							[61.7, 9.3, -2],
+							[62.3, -7.1, -2],
+							[115.6, 11.4, -2.4],
+							[116.3, -4.9, -2.4]
+						],
+						"hammers": [[40, 12.2, -90], [44.5, 12.2, -90], [49, 12.2, -90]],
+						"wheels": [[44.5, 1, -2]]
+					},
+					{
+						"id": "c",
+						"name": "the south ditch",
+						"points": [[-46, -48], [-54, 0], [-34, 30], [20, 48], [70, 50], [90, 46]],
+						"gates": [
+							[-58.8, -21.3, -99.5],
+							[-42.6, -18.6, -99.5],
+							[-50.8, 19.5, -56.3],
+							[-37.2, 10.5, -56.3],
+							[-9.6, 46.8, -18.4],
+							[-4.4, 31.2, -18.4],
+							[45.7, 57.2, -2.3],
+							[46.3, 40.8, -2.3]
+						],
+						"wheels": [[-44.6, 15, -56]]
+					}
+				],
+				"hammer": "The raider looked up at the hammer. The hammer came down and looked at him."
+			},
+			"solids": [
+				{ "kind": "rock", "at": [110, 44], "size": [8, 8], "top": 0.7, "round": true },
+				{ "kind": "house", "at": [56, -31], "size": [11, 6.4], "top": 2.9, "ridge": 4.6 },
+				{ "kind": "house", "at": [72, -30], "size": [8, 6], "top": 2.7, "ridge": 4.2 },
+				{ "kind": "house", "at": [30, -27], "size": [10, 6], "top": 2.7, "ridge": 4.2 },
+				{
+					"kind": "house",
+					"at": [121, -32],
+					"size": [8, 7],
+					"top": 2.7,
+					"ridge": 4.3,
+					"turn": 90
+				},
+				{ "kind": "wall", "at": [81.5, -33], "size": [0.6, 10], "top": 2.2 },
+				{ "kind": "wall", "at": [98, -38], "size": [33.6, 0.6], "top": 2.2 },
+				{ "kind": "wall", "at": [114.8, -32], "size": [0.6, 12], "top": 2.2 },
+				{ "kind": "wall", "at": [81.5, -15.5], "size": [0.6, 8], "top": 2.2 },
+				{ "kind": "table", "at": [52, -24.4], "size": [2.4, 1], "top": 0.8 },
+				{ "kind": "house", "at": [-104, -22], "size": [6, 5], "top": 2.3, "ridge": 3.6 },
+				{ "kind": "house", "at": [-86, 8], "size": [6, 5], "top": 2.3, "ridge": 3.6 }
+			],
+			"props": [
+				{ "kind": "Jar", "at": [49, -26.2], "size": 1.1 },
+				{ "kind": "Jar", "at": [50.2, -26.6], "size": 0.8 },
+				{ "kind": "Crate", "at": [62.6, -26.4], "turn": 20 },
+				{ "kind": "Crate", "at": [63.6, -27.4] },
+				{ "kind": "Cat", "at": [57.5, -25.4], "turn": -30, "size": 1.1 },
+				{ "kind": "Rock", "at": [-37.12, -55.1], "turn": 187, "size": 0.92 },
+				{ "kind": "Rushes", "at": [-30.78, -43.15], "turn": 35, "size": 0.73 },
+				{ "kind": "Rock", "at": [-31.76, -55.45], "turn": 114, "size": 0.95 },
+				{ "kind": "Rock", "at": [-25.5, -43.61], "turn": 113, "size": 0.63 },
+				{ "kind": "Rock", "at": [-26.87, -56.01], "turn": 276, "size": 0.66 },
+				{ "kind": "Rock", "at": [-22.1, -43.38], "turn": 190, "size": 0.65 },
+				{ "kind": "Rock", "at": [-22.55, -56.21], "turn": 254, "size": 0.97 },
+				{ "kind": "Rushes", "at": [-17.88, -43.88], "turn": 185, "size": 0.76 },
+				{ "kind": "Rock", "at": [-17.72, -56.46], "turn": 41, "size": 0.92 },
+				{ "kind": "Reed", "at": [-13.22, -43.49], "turn": 311, "size": 1.14 },
+				{ "kind": "Reed", "at": [-13.65, -55.98], "turn": 77, "size": 1.11 },
+				{ "kind": "Reed", "at": [-9.92, -43.43], "turn": 174, "size": 0.98 },
+				{ "kind": "Rushes", "at": [-9.22, -56.32], "turn": 35, "size": 1.06 },
+				{ "kind": "Reed", "at": [1.34, -43.4], "turn": 197, "size": 1.09 },
+				{ "kind": "Reed", "at": [1.51, -56.14], "turn": 86, "size": 0.94 },
+				{ "kind": "Rock", "at": [4.98, -43.95], "turn": 203, "size": 0.82 },
+				{ "kind": "Rushes", "at": [4.69, -56.51], "turn": 205, "size": 0.9 },
+				{ "kind": "Reed", "at": [11.11, -43.53], "turn": 212, "size": 1.14 },
+				{ "kind": "Rock", "at": [10.43, -56.38], "turn": 77, "size": 0.65 },
+				{ "kind": "Rock", "at": [13.48, -43.64], "turn": 134, "size": 0.76 },
+				{ "kind": "Reed", "at": [14.21, -56], "turn": 64, "size": 0.98 },
+				{ "kind": "Rock", "at": [18.84, -43.67], "turn": 233, "size": 1.09 },
+				{ "kind": "Rushes", "at": [19.12, -56.45], "turn": 203, "size": 0.82 },
+				{ "kind": "Rock", "at": [21.43, -43.66], "turn": 106, "size": 0.84 },
+				{ "kind": "Rock", "at": [22.19, -55.98], "turn": 0, "size": 0.91 },
+				{ "kind": "Rock", "at": [26.69, -43.44], "turn": 106, "size": 0.94 },
+				{ "kind": "Reed", "at": [26.19, -56], "turn": 308, "size": 0.8 },
+				{ "kind": "Rushes", "at": [30.72, -43.51], "turn": 245, "size": 0.87 },
+				{ "kind": "Reed", "at": [29.47, -55.96], "turn": 135, "size": 0.86 },
+				{ "kind": "Reed", "at": [34.48, -43.74], "turn": 75, "size": 0.98 },
+				{ "kind": "Reed", "at": [35.25, -56.54], "turn": 329, "size": 1.07 },
+				{ "kind": "Rock", "at": [39.57, -43.92], "turn": 182, "size": 1.02 },
+				{ "kind": "Reed", "at": [40.15, -56.27], "turn": 325, "size": 0.72 },
+				{ "kind": "Rock", "at": [45.4, -43.41], "turn": 205, "size": 1.01 },
+				{ "kind": "Reed", "at": [44.93, -56.06], "turn": 14, "size": 1.14 },
+				{ "kind": "Reed", "at": [49.58, -43.77], "turn": 228, "size": 1.04 },
+				{ "kind": "Reed", "at": [49.79, -56.41], "turn": 41, "size": 0.72 },
+				{ "kind": "Rock", "at": [53.34, -43.96], "turn": 245, "size": 1.1 },
+				{ "kind": "Rock", "at": [53.95, -56.14], "turn": 198, "size": 1.03 },
+				{ "kind": "Rushes", "at": [63.73, -43.42], "turn": 43, "size": 1 },
+				{ "kind": "Rock", "at": [63.35, -56.02], "turn": 302, "size": 1.1 },
+				{ "kind": "Rushes", "at": [69.46, -44], "turn": 336, "size": 1.12 },
+				{ "kind": "Rock", "at": [69.08, -56.01], "turn": 7, "size": 1.04 },
+				{ "kind": "Rock", "at": [74.3, -44.03], "turn": 222, "size": 1.14 },
+				{ "kind": "Rock", "at": [74.47, -56.04], "turn": 128, "size": 0.72 },
+				{ "kind": "Rushes", "at": [78.11, -43.57], "turn": 67, "size": 0.63 },
+				{ "kind": "Rushes", "at": [78.91, -56.42], "turn": 256, "size": 0.67 },
+				{ "kind": "Rock", "at": [82.44, -43.74], "turn": 311, "size": 0.6 },
+				{ "kind": "Rushes", "at": [81.46, -56.46], "turn": 316, "size": 1 },
+				{ "kind": "Rushes", "at": [86.48, -43.87], "turn": 54, "size": 1.09 },
+				{ "kind": "Rock", "at": [86.02, -55.94], "turn": 50, "size": 0.88 },
+				{ "kind": "Rushes", "at": [91.58, -43.57], "turn": 166, "size": 0.94 },
+				{ "kind": "Reed", "at": [91.02, -56.25], "turn": 231, "size": 0.88 },
+				{ "kind": "Reed", "at": [95.79, -43.74], "turn": 286, "size": 1.09 },
+				{ "kind": "Rushes", "at": [96.07, -56.04], "turn": 62, "size": 0.82 },
+				{ "kind": "Rock", "at": [100, -43.63], "turn": 342, "size": 0.77 },
+				{ "kind": "Reed", "at": [100.49, -55.99], "turn": 73, "size": 0.74 },
+				{ "kind": "Rock", "at": [103.97, -43.77], "turn": 203, "size": 1.09 },
+				{ "kind": "Rock", "at": [103.86, -56.01], "turn": 82, "size": 0.99 },
+				{ "kind": "Reed", "at": [109.1, -43.82], "turn": 163, "size": 0.65 },
+				{ "kind": "Rushes", "at": [108.99, -56.16], "turn": 225, "size": 0.99 },
+				{ "kind": "Rock", "at": [119.27, -43.94], "turn": 135, "size": 0.75 },
+				{ "kind": "Rock", "at": [118.29, -56.53], "turn": 216, "size": 1.07 },
+				{ "kind": "Rushes", "at": [123.43, -43.44], "turn": 358, "size": 0.78 },
+				{ "kind": "Rock", "at": [123.98, -56.1], "turn": 217, "size": 1.09 },
+				{ "kind": "Reed", "at": [126.83, -44.09], "turn": 42, "size": 0.93 },
+				{ "kind": "Rock", "at": [127.08, -56.06], "turn": 232, "size": 0.61 },
+				{ "kind": "Reed", "at": [-40.46, -32.47], "turn": 25, "size": 0.7 },
+				{ "kind": "Rock", "at": [-31.07, -41.1], "turn": 148, "size": 0.85 },
+				{ "kind": "Reed", "at": [-37.17, -29.15], "turn": 18, "size": 0.61 },
+				{ "kind": "Rock", "at": [-28.12, -37.39], "turn": 263, "size": 0.86 },
+				{ "kind": "Rushes", "at": [-33.48, -25.13], "turn": 336, "size": 0.87 },
+				{ "kind": "Reed", "at": [-24.7, -33.34], "turn": 352, "size": 0.72 },
+				{ "kind": "Rock", "at": [-30.97, -22.27], "turn": 207, "size": 1.14 },
+				{ "kind": "Rock", "at": [-21.53, -30.58], "turn": 36, "size": 0.94 },
+				{ "kind": "Rushes", "at": [-28.75, -18.16], "turn": 259, "size": 0.97 },
+				{ "kind": "Reed", "at": [-19.24, -26.26], "turn": 23, "size": 0.85 },
+				{ "kind": "Reed", "at": [-26.12, -15.46], "turn": 280, "size": 0.78 },
+				{ "kind": "Rock", "at": [-16.11, -23.45], "turn": 182, "size": 0.7 },
+				{ "kind": "Rock", "at": [-18.3, -9.71], "turn": 127, "size": 0.88 },
+				{ "kind": "Rock", "at": [-14.57, -20.97], "turn": 73, "size": 0.82 },
+				{ "kind": "Rock", "at": [-15.12, -8.71], "turn": 43, "size": 0.92 },
+				{ "kind": "Rushes", "at": [-10.64, -20.27], "turn": 166, "size": 1 },
+				{ "kind": "Rock", "at": [-10.57, -7.15], "turn": 22, "size": 1.05 },
+				{ "kind": "Rushes", "at": [-6.77, -19.01], "turn": 358, "size": 1.05 },
+				{ "kind": "Rock", "at": [-7.43, -5.87], "turn": 351, "size": 0.92 },
+				{ "kind": "Rock", "at": [-3.14, -18.01], "turn": 43, "size": 0.62 },
+				{ "kind": "Rushes", "at": [-4.62, -4.87], "turn": 285, "size": 0.63 },
+				{ "kind": "Rock", "at": [-0.21, -16.32], "turn": 250, "size": 0.75 },
+				{ "kind": "Rock", "at": [3.45, -15.54], "turn": 242, "size": 0.74 },
+				{ "kind": "Rushes", "at": [8.28, -0.6], "turn": 350, "size": 0.76 },
+				{ "kind": "Rock", "at": [12.48, -12.16], "turn": 39, "size": 0.93 },
+				{ "kind": "Rock", "at": [12.47, 0.77], "turn": 6, "size": 0.87 },
+				{ "kind": "Rock", "at": [16.85, -11.18], "turn": 354, "size": 0.72 },
+				{ "kind": "Rushes", "at": [16.04, 2.19], "turn": 238, "size": 1.02 },
+				{ "kind": "Reed", "at": [20.52, -10.14], "turn": 43, "size": 1.11 },
+				{ "kind": "Rushes", "at": [19.92, 3.05], "turn": 137, "size": 0.81 },
+				{ "kind": "Rock", "at": [24.11, -9.06], "turn": 297, "size": 0.65 },
+				{ "kind": "Reed", "at": [24.05, 4.5], "turn": 57, "size": 0.99 },
+				{ "kind": "Rushes", "at": [28.65, -7.03], "turn": 201, "size": 0.61 },
+				{ "kind": "Reed", "at": [31.71, 6.31], "turn": 72, "size": 0.83 },
+				{ "kind": "Reed", "at": [31.69, -6.09], "turn": 0, "size": 0.78 },
+				{ "kind": "Rock", "at": [36.4, 6.39], "turn": 6, "size": 1.1 },
+				{ "kind": "Rushes", "at": [36.05, -5.88], "turn": 199, "size": 1.15 },
+				{ "kind": "Reed", "at": [40.3, 6.53], "turn": 24, "size": 0.75 },
+				{ "kind": "Rock", "at": [41.06, -5.55], "turn": 127, "size": 1.13 },
+				{ "kind": "Rushes", "at": [45.03, 6.65], "turn": 14, "size": 1.05 },
+				{ "kind": "Rock", "at": [45.67, -5.81], "turn": 41, "size": 0.63 },
+				{ "kind": "Reed", "at": [49.95, 6.92], "turn": 248, "size": 0.63 },
+				{ "kind": "Rushes", "at": [49.53, -5.84], "turn": 212, "size": 0.79 },
+				{ "kind": "Reed", "at": [54.17, 7.26], "turn": 207, "size": 0.96 },
+				{ "kind": "Rushes", "at": [54.03, -5.26], "turn": 61, "size": 0.69 },
+				{ "kind": "Rushes", "at": [57.67, 7.02], "turn": 281, "size": 0.72 },
+				{ "kind": "Rushes", "at": [58.24, -5.55], "turn": 218, "size": 0.68 },
+				{ "kind": "Rushes", "at": [65.11, 7.54], "turn": 196, "size": 0.83 },
+				{ "kind": "Reed", "at": [68.28, 7.33], "turn": 64, "size": 0.98 },
+				{ "kind": "Rock", "at": [69.43, -4.88], "turn": 47, "size": 0.75 },
+				{ "kind": "Reed", "at": [72.3, 7.7], "turn": 11, "size": 0.67 },
+				{ "kind": "Rushes", "at": [73.19, -4.67], "turn": 300, "size": 0.87 },
+				{ "kind": "Rushes", "at": [76.33, 8.19], "turn": 229, "size": 0.74 },
+				{ "kind": "Rock", "at": [75.7, -4.33], "turn": 358, "size": 0.96 },
+				{ "kind": "Rock", "at": [80.85, 8.04], "turn": 0, "size": 1.03 },
+				{ "kind": "Reed", "at": [81.81, -4.24], "turn": 65, "size": 0.94 },
+				{ "kind": "Rock", "at": [88.11, 8.28], "turn": 36, "size": 0.77 },
+				{ "kind": "Reed", "at": [87.84, -4.47], "turn": 114, "size": 1.03 },
+				{ "kind": "Reed", "at": [91.63, 8.49], "turn": 161, "size": 0.95 },
+				{ "kind": "Rock", "at": [91.44, -4.3], "turn": 280, "size": 0.74 },
+				{ "kind": "Rock", "at": [96.16, 8.83], "turn": 99, "size": 0.87 },
+				{ "kind": "Reed", "at": [96.85, -3.92], "turn": 116, "size": 0.97 },
+				{ "kind": "Reed", "at": [101.21, 8.72], "turn": 215, "size": 0.8 },
+				{ "kind": "Reed", "at": [101.68, -3.5], "turn": 258, "size": 0.64 },
+				{ "kind": "Rock", "at": [106.62, 8.89], "turn": 118, "size": 0.86 },
+				{ "kind": "Rock", "at": [107.3, -3.23], "turn": 319, "size": 0.87 },
+				{ "kind": "Rock", "at": [109.78, 9.06], "turn": 304, "size": 0.68 },
+				{ "kind": "Rock", "at": [110, -3.16], "turn": 212, "size": 0.63 },
+				{ "kind": "Rushes", "at": [119.94, -2.65], "turn": 16, "size": 0.77 },
+				{ "kind": "Rushes", "at": [124.42, 10.07], "turn": 86, "size": 0.66 },
+				{ "kind": "Rushes", "at": [123.68, -2.37], "turn": 63, "size": 0.91 },
+				{ "kind": "Rushes", "at": [-54.38, -39.19], "turn": 98, "size": 0.78 },
+				{ "kind": "Rushes", "at": [-54.23, -34.48], "turn": 20, "size": 0.81 },
+				{ "kind": "Rock", "at": [-41.85, -32.46], "turn": 131, "size": 0.71 },
+				{ "kind": "Reed", "at": [-55.4, -31.22], "turn": 315, "size": 0.62 },
+				{ "kind": "Reed", "at": [-42.37, -29.12], "turn": 152, "size": 0.6 },
+				{ "kind": "Rock", "at": [-56.06, -26.31], "turn": 12, "size": 1.05 },
+				{ "kind": "Rushes", "at": [-43.6, -24.25], "turn": 197, "size": 1.03 },
+				{ "kind": "Rock", "at": [-57.33, -15.56], "turn": 310, "size": 0.73 },
+				{ "kind": "Rock", "at": [-45.21, -13.48], "turn": 262, "size": 0.71 },
+				{ "kind": "Rock", "at": [-59, -10.61], "turn": 246, "size": 0.9 },
+				{ "kind": "Rock", "at": [-45.68, -8.61], "turn": 36, "size": 0.75 },
+				{ "kind": "Rushes", "at": [-58.85, -7.24], "turn": 88, "size": 0.73 },
+				{ "kind": "Rock", "at": [-46.68, -5.24], "turn": 275, "size": 1.07 },
+				{ "kind": "Reed", "at": [-57.39, 4.98], "turn": 143, "size": 0.91 },
+				{ "kind": "Rock", "at": [-47.43, -1.75], "turn": 224, "size": 0.74 },
+				{ "kind": "Rock", "at": [-55.25, 8.15], "turn": 167, "size": 0.64 },
+				{ "kind": "Rock", "at": [-46.09, 1.45], "turn": 332, "size": 1.04 },
+				{ "kind": "Rushes", "at": [-54.19, 12.44], "turn": 118, "size": 1.06 },
+				{ "kind": "Reed", "at": [-43.35, 5.16], "turn": 119, "size": 0.67 },
+				{ "kind": "Rock", "at": [-51.48, 15.48], "turn": 190, "size": 0.88 },
+				{ "kind": "Rock", "at": [-40.96, 8.48], "turn": 54, "size": 0.95 },
+				{ "kind": "Rock", "at": [-44.9, 23.85], "turn": 5, "size": 1.05 },
+				{ "kind": "Reed", "at": [-35.32, 17.13], "turn": 39, "size": 0.71 },
+				{ "kind": "Rock", "at": [-43.3, 28.3], "turn": 202, "size": 0.97 },
+				{ "kind": "Rock", "at": [-32.41, 21.48], "turn": 203, "size": 0.98 },
+				{ "kind": "Rock", "at": [-40.48, 31.68], "turn": 159, "size": 1.01 },
+				{ "kind": "Rock", "at": [-29.83, 24.68], "turn": 186, "size": 0.95 },
+				{ "kind": "Rushes", "at": [-33.44, 36.5], "turn": 80, "size": 0.83 },
+				{ "kind": "Reed", "at": [-30.19, 24.49], "turn": 235, "size": 1.03 },
+				{ "kind": "Rushes", "at": [-31.15, 37.37], "turn": 45, "size": 0.92 },
+				{ "kind": "Rock", "at": [-26.37, 25.53], "turn": 74, "size": 0.79 },
+				{ "kind": "Rushes", "at": [-27.88, 38.59], "turn": 251, "size": 1.01 },
+				{ "kind": "Reed", "at": [-22.9, 26.75], "turn": 64, "size": 1.06 },
+				{ "kind": "Rushes", "at": [-24.56, 40.13], "turn": 44, "size": 1.1 },
+				{ "kind": "Rock", "at": [-19.77, 27.91], "turn": 327, "size": 1.03 },
+				{ "kind": "Rushes", "at": [-20.16, 40.97], "turn": 93, "size": 0.91 },
+				{ "kind": "Rock", "at": [-16.2, 29.48], "turn": 196, "size": 0.8 },
+				{ "kind": "Rock", "at": [-16.95, 42.47], "turn": 21, "size": 1.09 },
+				{ "kind": "Reed", "at": [-13.02, 30.07], "turn": 60, "size": 0.81 },
+				{ "kind": "Rushes", "at": [-12.91, 43.75], "turn": 157, "size": 0.92 },
+				{ "kind": "Rushes", "at": [-9.06, 31.71], "turn": 257, "size": 0.84 },
+				{ "kind": "Rushes", "at": [-5.76, 46.12], "turn": 204, "size": 0.66 },
+				{ "kind": "Rock", "at": [-1.54, 34.54], "turn": 226, "size": 0.88 },
+				{ "kind": "Reed", "at": [-1.2, 47.35], "turn": 261, "size": 0.64 },
+				{ "kind": "Rock", "at": [3.78, 35.63], "turn": 13, "size": 1.07 },
+				{ "kind": "Rock", "at": [4.91, 49.58], "turn": 67, "size": 1.14 },
+				{ "kind": "Rock", "at": [9.11, 37.57], "turn": 351, "size": 1.03 },
+				{ "kind": "Reed", "at": [9.56, 50.86], "turn": 81, "size": 0.78 },
+				{ "kind": "Rushes", "at": [14.22, 39.21], "turn": 73, "size": 0.74 },
+				{ "kind": "Rock", "at": [15.04, 52.88], "turn": 163, "size": 0.8 },
+				{ "kind": "Reed", "at": [18.66, 41.23], "turn": 347, "size": 0.78 },
+				{ "kind": "Rock", "at": [21.41, 54.53], "turn": 325, "size": 1.07 },
+				{ "kind": "Rock", "at": [22.2, 41.51], "turn": 129, "size": 1.15 },
+				{ "kind": "Reed", "at": [26.88, 54.44], "turn": 192, "size": 1.14 },
+				{ "kind": "Rock", "at": [26.76, 41.97], "turn": 226, "size": 0.73 },
+				{ "kind": "Reed", "at": [30.83, 55.02], "turn": 158, "size": 0.95 },
+				{ "kind": "Reed", "at": [31.76, 41.87], "turn": 0, "size": 1.01 },
+				{ "kind": "Rushes", "at": [35.04, 54.7], "turn": 262, "size": 0.8 },
+				{ "kind": "Rock", "at": [35.33, 42.68], "turn": 11, "size": 0.63 },
+				{ "kind": "Rock", "at": [39.45, 54.89], "turn": 211, "size": 0.92 },
+				{ "kind": "Rushes", "at": [39.5, 42.48], "turn": 81, "size": 0.67 },
+				{ "kind": "Reed", "at": [50, 55.66], "turn": 5, "size": 0.63 },
+				{ "kind": "Rushes", "at": [51.2, 42.75], "turn": 308, "size": 1.12 },
+				{ "kind": "Rock", "at": [55.67, 55.48], "turn": 31, "size": 0.89 },
+				{ "kind": "Rock", "at": [55.23, 43.23], "turn": 53, "size": 0.61 },
+				{ "kind": "Rock", "at": [59.11, 56.15], "turn": 265, "size": 0.93 },
+				{ "kind": "Rock", "at": [60.32, 43.34], "turn": 260, "size": 0.77 },
+				{ "kind": "Rushes", "at": [64.1, 55.68], "turn": 275, "size": 0.6 },
+				{ "kind": "Rushes", "at": [64.39, 43.27], "turn": 41, "size": 1.01 },
+				{ "kind": "Rock", "at": [72.6, 55.55], "turn": 329, "size": 0.62 },
+				{ "kind": "Reed", "at": [71.11, 43.59], "turn": 26, "size": 0.75 },
+				{ "kind": "Reed", "at": [78.02, 54.8], "turn": 151, "size": 0.95 },
+				{ "kind": "Rock", "at": [74.72, 42.27], "turn": 86, "size": 0.74 },
+				{ "kind": "Reed", "at": [81.98, 54.28], "turn": 98, "size": 1.08 },
+				{ "kind": "Rushes", "at": [78.53, 41.97], "turn": 241, "size": 1.06 },
+				{ "kind": "Rock", "at": [86.06, 53.4], "turn": 292, "size": 1.09 },
+				{ "kind": "Rock", "at": [83.46, 40.7], "turn": 289, "size": 1.1 }
+			],
+			"plants": [
+				{ "kind": "Bamboo", "at": [-96, 40], "size": [40, 22], "count": 46 },
+				{ "kind": "Bamboo", "at": [-16, 12], "size": [22, 16], "count": 30 },
+				{ "kind": "Bamboo", "at": [108, 76], "size": [36, 14], "count": 34 },
+				{ "kind": "Bamboo", "at": [24, -74], "size": [44, 16], "count": 40 },
+				{ "kind": "Bamboo", "at": [-20, -76], "size": [40, 16], "count": 36 }
+			],
+			"ridges": [
+				{ "points": [[-130, -60], [-112, -78], [-118, -90]], "wide": 8, "high": 5 },
+				{ "points": [[-60, -88], [-30, -88], [0, -89]], "wide": 7, "high": 4.6 }
+			],
+			"roads": [
+				{ "points": [[-130, 66], [-112, 64], [-84, 48], [-66, 26], [-53, 20]], "wide": 4 },
+				{ "points": [[-36, 9], [-14, 0], [4, 2], [22, 10], [28, 18]], "wide": 3.2 },
+				{ "points": [[62, -8], [60, -18], [74, -20], [88, -18]], "wide": 3.6 },
+				{ "points": [[28, 18], [46, 18], [62, 10]], "wide": 3 }
+			],
+			"paint": [
+				{ "what": "path", "points": [[-46, -48], [-20, -50], [134, -50]], "wide": 9.5 },
+				{
+					"what": "path",
+					"points": [[-46, -48], [-18, -16], [30, 0], [86, 2], [134, 4]],
+					"wide": 9.5
+				},
+				{
+					"what": "path",
+					"points": [[-46, -48], [-54, 0], [-34, 30], [20, 48], [70, 50], [90, 46]],
+					"wide": 9.5
+				},
+				{ "what": "path", "at": [98, -24], "size": [36, 28] },
+				{ "what": "path", "at": [56, -23], "size": [24, 12] },
+				{ "what": "path", "at": [28, 27], "size": [32, 22] },
+				{ "what": "path", "at": [26, 74], "size": [22, 16] },
+				{ "what": "path", "at": [84, -71], "size": [24, 16] },
+				{ "what": "path", "at": [11, -36], "size": [26, 8] },
+				{ "what": "path", "at": [44, 13], "size": [20, 8] },
+				{ "what": "field", "at": [-100, -4], "size": [36, 26] },
+				{ "what": "field", "at": [-84, -34], "size": [30, 22] }
+			],
+			"fixed": [
+				{ "piece": "farmers", "at": [-94, -8] },
+				{ "piece": "creek_rest", "at": [11, -36.6] },
+				{ "piece": "creek_rest2", "at": [44.5, 13] },
+				{ "piece": "dryyard", "at": [28, 27] },
+				{ "piece": "limepit", "at": [26, 74] },
+				{ "piece": "bamboo_raft", "at": [0, 0] },
+				{ "piece": "islandchest", "at": [110, 44] },
+				{ "piece": "counting", "at": [84, -74] },
+				{ "piece": "vatyard", "at": [98, -25] },
+				{ "piece": "bookcart", "at": [112, -17] },
+				{ "piece": "bedcamp", "at": [90, 2.4] },
+				{ "piece": "bedcamp", "at": [24, -50] },
+				{ "piece": "scrap0", "at": [-12, -50] },
+				{ "piece": "scrap1", "at": [36, -49] },
+				{ "piece": "scrap2", "at": [76, -51] },
+				{ "piece": "scrap3", "at": [104, -50] },
+				{ "piece": "scrap4", "at": [-8, -12.6] },
+				{ "piece": "scrap5", "at": [20, -3.4] },
+				{ "piece": "scrap6", "at": [74, 1] },
+				{ "piece": "scrap7", "at": [122, 3.4] },
+				{ "piece": "scrap8", "at": [-51, -16] },
+				{ "piece": "scrap9", "at": [-42, 18] },
+				{ "piece": "scrap10", "at": [4, 42] },
+				{ "piece": "scrap11", "at": [58, 49] }
+			],
+			"marks": [
+				{ "name": "溪口", "english": "Mouth of the Creek", "at": [-114, 62] },
+				{ "name": "灶房", "english": "The Kitchen", "at": [60, -18] },
+				{ "name": "晾纸场", "english": "The Drying Yard", "at": [46, 24] },
+				{ "name": "账房", "english": "The Counting House", "at": [66, -62] }
+			],
+			"goal": 1,
+			"open": [[-92, 74], [-20, 68], [70, 74], [112, -76], [10, -20]],
+			"filled": 3,
+			"always": ["merchant"],
+			"pool": ["shrine", "thief", "snakes"],
+			"quiet": [
+				{ "at": [-116, 64], "size": [30, 30] },
+				{ "at": [56, -22], "size": [34, 22] },
+				{ "at": [98, -24], "size": [38, 36] },
+				{ "at": [28, 27], "size": [34, 26] },
+				{ "at": [26, 74], "size": [26, 22] },
+				{ "at": [-94, -8], "size": [36, 34] },
+				{ "at": [84, -74], "size": [26, 22] }
+			],
+			"groups": {
+				"foes": 92,
+				"great": 3,
+				"apart": 13,
+				"calm": 18,
+				"usual": [
+					{ "weight": 5, "foes": { "raider": 4, "cutter": 2 }, "roam": 4, "sight": 9 },
+					{ "weight": 3, "foes": { "raider": 3, "archer": 2 }, "roam": 4, "sight": 10 },
+					{ "weight": 2, "foes": { "cutter": 4, "spearman": 2 }, "roam": 4, "sight": 9 },
+					{ "weight": 2, "foes": { "roofwalker": 1, "cutter": 3 }, "roam": 3, "sight": 9 }
+				],
+				"strong": [
+					{ "foes": { "hammerer": 1, "raider": 4 }, "roam": 4, "sight": 9 },
+					{ "foes": { "giant": 1, "cutter": 3 }, "roam": 4, "sight": 9 },
+					{ "foes": { "roofwalker": 2, "raider": 3 }, "roam": 4, "sight": 9 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 16, "size": [1.2, 2.4], "top": [0.6, 1.3] }],
+				"wrecks": 0,
+				"heaps": 5,
+				"ground": [{ "what": "meadow", "count": 26, "size": [10, 24] }],
+				"plants": [
+					{ "kind": "Grass", "patches": 110, "size": [7, 5], "count": 6, "clump": true },
+					{ "kind": "Rock", "patches": 40, "size": [7, 6], "count": 2 },
+					{ "kind": "Bamboo", "patches": 14, "size": [8, 6], "count": 7 }
+				]
+			},
+			"scatter": [
+				{ "piece": "high", "count": 2, "road": 4 },
+				{ "piece": "stray", "count": 4, "road": 4 },
+				{ "piece": "stele", "count": 2, "road": 3 }
+			]
 		}
 	},
 	"traits": {
@@ -9599,6 +10026,446 @@
 					"if": ["flag:spar_lu", "!flag:bested_lu"]
 				}
 			]
+		},
+		"bedcamp": {
+			"name": "渠底的贼窝",
+			"english": "Camp in the Ditch",
+			"reach": 3,
+			"props": [],
+			"bands": [{ "foes": { "raider": 4, "cutter": 1 }, "at": [0, 0], "roam": 2.4, "sight": 7 }]
+		},
+		"creek_rest": {
+			"name": "水碓",
+			"english": "The Hammers",
+			"reach": 7,
+			"bands": [
+				{
+					"foes": { "raider": 4 },
+					"at": [0, 0],
+					"places": [[-7, -0.8], [-2.5, -0.8], [2, -0.8], [6.5, -0.8]],
+					"roam": 0.3,
+					"sight": 5,
+					"look": [0],
+					"sways": 40
+				}
+			],
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 16,
+					"text": "There were four of them, lying in the shade under the big hammers. It was dry there, and out of the wind. Nobody had told them what the gate behind you was for."
+				}
+			]
+		},
+		"creek_rest2": {
+			"name": "水碓",
+			"english": "The Hammers",
+			"reach": 6,
+			"bands": [
+				{
+					"foes": { "cutter": 3 },
+					"at": [0, 0],
+					"places": [[-4.5, -0.8], [0, -0.8], [4.5, -0.8]],
+					"roam": 0.3,
+					"sight": 5,
+					"look": [0],
+					"sways": 40
+				}
+			]
+		},
+		"dryyard": {
+			"name": "晾纸场",
+			"english": "The Drying Yard",
+			"reach": 12,
+			"bands": [
+				{
+					"foes": { "cutter": 1 },
+					"at": [0, 0],
+					"roam": 1,
+					"sight": 20,
+					"called": true,
+					"tough": 1.6
+				},
+				{
+					"foes": { "cutter": 1 },
+					"at": [0, 0],
+					"roam": 1,
+					"sight": 20,
+					"called": true,
+					"tough": 1.6
+				},
+				{
+					"foes": { "cutter": 1 },
+					"at": [0, 0],
+					"roam": 1,
+					"sight": 20,
+					"called": true,
+					"tough": 1.6
+				},
+				{
+					"foes": { "cutter": 1 },
+					"at": [0, 0],
+					"roam": 1,
+					"sight": 20,
+					"called": true,
+					"tough": 1.6
+				},
+				{
+					"foes": { "cutter": 1 },
+					"at": [0, 0],
+					"roam": 1,
+					"sight": 20,
+					"called": true,
+					"tough": 1.6
+				}
+			],
+			"play": {
+				"kind": "drying",
+				"sheets": [
+					[-9, -6],
+					[-5.4, -6.4],
+					[-1.8, -6],
+					[1.8, -6.4],
+					[5.4, -6],
+					[9, -6.4],
+					[-7.2, -1],
+					[-3.6, -0.6],
+					[0, -1],
+					[3.6, -0.6],
+					[7.2, -1],
+					[-9, 4.4],
+					[-5.4, 4],
+					[-1.8, 4.4],
+					[1.8, 4],
+					[5.4, 4.4],
+					[9, 4]
+				],
+				"men": [2, 6, 9, 12, 16],
+				"near": "White sheets everywhere, and shadows on all of them. One of the shadows was holding a knife.",
+				"gives": ["silver:60", "stuff:jade:1", "xp:80"],
+				"gear": 1
+			}
+		},
+		"limepit": {
+			"name": "石灰池",
+			"english": "The Lime Pit",
+			"reach": 7,
+			"bands": [{ "foes": { "raider": 6, "cutter": 2 }, "at": [0, 4.2], "roam": 3, "sight": 10 }],
+			"play": {
+				"kind": "lime",
+				"wide": 3.1,
+				"say": "He fell in a raider, and he climbed out a snowman. The snowman swung his hook, and he got another raider.",
+				"gives": ["silver:50", "xp:70", "stuff:salve:1"],
+				"gear": 1
+			}
+		},
+		"bamboo_raft": {
+			"name": "竹排",
+			"english": "The Bamboo Raft",
+			"reach": 1,
+			"play": {
+				"kind": "raft",
+				"channel": "c",
+				"path": [[-31, 31], [20, 48], [70, 50], [90, 46], [102.4, 44]],
+				"dangers": [
+					[16, "hook"],
+					[27, "hook"],
+					[39, "beam"],
+					[52, "hook"],
+					[64, "beam"],
+					[76, "hook"],
+					[88, "hook"],
+					[100, "beam"]
+				],
+				"back": [108, 56.6],
+				"say": "It was a bundle of bamboo, in a trough, going downhill. You were standing on it. It was a little late to think it over."
+			}
+		},
+		"islandchest": {
+			"name": "塘心的箱子",
+			"english": "Chest on the Island",
+			"reach": 3,
+			"act": {
+				"kind": "chest",
+				"at": [0, 0],
+				"high": true,
+				"gives": ["silver:90", "stuff:jade:2", "page:own:1", "xp:60"],
+				"gear": 1
+			}
+		},
+		"counting": {
+			"name": "账房",
+			"english": "The Counting House",
+			"reach": 11,
+			"solids": [
+				{ "kind": "wall", "at": [-6, -3.4], "size": [0.6, 7], "top": 8, "seen": 2.5 },
+				{ "kind": "wall", "at": [6, -3.4], "size": [0.6, 7], "top": 8, "seen": 2.5 },
+				{ "kind": "wall", "at": [0, -6.8], "size": [12.6, 0.6], "top": 8, "seen": 2.5 },
+				{ "kind": "wall", "at": [-3.9, 0], "size": [4.6, 0.6], "top": 8, "seen": 2.5 },
+				{ "kind": "wall", "at": [3.9, 0], "size": [4.6, 0.6], "top": 8, "seen": 2.5 },
+				{
+					"kind": "table",
+					"at": [-3, -4.6],
+					"size": [2.4, 1.1],
+					"top": 0.8,
+					"laid": "paper"
+				}
+			],
+			"act": {
+				"kind": "chest",
+				"at": [2.4, -4.4],
+				"gives": ["silver:140", "stuff:jade:1", "xp:80"],
+				"gear": 1
+			},
+			"play": {
+				"kind": "bucket",
+				"channel": "a",
+				"gates": [[-6, 8], [-3, 9], [0.4, 9.4], [3.4, 9], [6.2, 8]],
+				"good": [0, 2, 3],
+				"bucket": [1.9, 2],
+				"door": [0, 0, 3.2],
+				"gives": ["xp:60"],
+				"near": "There was a bucket on a chain where the lock should have been. You let the water run into it. When it was heavy enough, the door went up.",
+				"open": "It turned out that the man who did the money had been keeping it under the table, next to his lunch."
+			}
+		},
+		"vatyard": {
+			"name": "后院",
+			"english": "The Back Yard",
+			"reach": 16,
+			"bands": [
+				{
+					"foes": { "vatman": 1, "millhand": 9 },
+					"at": [0, 2],
+					"roam": 2,
+					"sight": 40,
+					"tier": 3,
+					"sterner": 3,
+					"called": true,
+					"rows": 6,
+					"head": [0, -7],
+					"waits": ["!flag:vat_begun"],
+					"gives": ["flag:vat_clean", "xp:220", "silver:70", "scene:vat_after"],
+					"gear": 1,
+					"if": ["flag:sheet_cut", "!flag:vat_clean"]
+				}
+			],
+			"play": {
+				"kind": "vat",
+				"who": "yan",
+				"sheet": [0, -1.6],
+				"vats": [[-8, -8], [0, -8.6], [8, -8]],
+				"lines": [[-6.4, -2.6], [0, -3.2], [6.4, -2.6]],
+				"gates": [
+					[-11.6, -6.6, "Muddy water"],
+					[-4, -10.2, "Shut off the clean water"],
+					[4, -10.2, "Muddy water"],
+					[11.6, -6.6, "Shut off the clean water"],
+					[11.4, 4.6, "The ditch behind the wall"],
+					[-11.4, 4.6, "Muddy water"]
+				],
+				"ways": [[0], [5], [1, 2], [3, 4], [0, 4, 3]],
+				"seen": "sheet_seen",
+				"cut": "sheet_cut",
+				"say": {
+					"first": "He didn't even look at you. He had his work to do. There was a gate with gold on it, just by your left hand.",
+					"eyes": "I'm not looking! I've got my eyes shut! Just tell me where to hit!",
+					"screen": "You'd hit him, all right. He held up the screen between you, and went on making paper behind it.",
+					"mud": "It came down off the hill the color of gravy, and it went into the vat, glub, glub, glub. He dipped. He lifted. What he had there was a big brown rag. The sun shone on it for all it was worth, and there was nothing in it at all.",
+					"anew": "He let out the mud, and he let in the clean. It had to come through a gate, too, and you could reach that one.",
+					"amazed": "That's…"
+				}
+			}
+		},
+		"bookcart": {
+			"name": "灰衣人的车",
+			"english": "The Gray Men's Cart",
+			"reach": 3,
+			"props": [{ "kind": "Mule", "at": [2.6, 0.4], "turn": 90 }],
+			"solids": [{ "kind": "stump", "at": [-0.4, 0], "size": [2.6, 1.5], "top": 1 }],
+			"act": {
+				"kind": "read",
+				"at": [-0.4, 1.2],
+				"once": "books_seen",
+				"if": ["task:blank=6"],
+				"text": "You'd saved twenty-six books off that cart. They had stamps in the front, and the two of you read them: a village school, an inn, a temple. Just one was from the library. That cart had been to a lot of places. The rest were in the vats already. Yan knelt down and lifted out a handful, and it ran away between her fingers. There was half a word in it. It said DROU. She watched until it didn't.",
+				"gives": ["flag:books_seen", "xp:30", "silver:20"]
+			}
+		},
+		"farmers": {
+			"name": "两家争水",
+			"english": "Two Farmers, One Creek",
+			"reach": 3,
+			"props": [{ "kind": "Post", "at": [0.4, -1.6] }]
+		},
+		"scrap0": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_0",
+				"if": ["task:words"],
+				"text": "“…of every ten geese, seven or eight…”",
+				"gives": ["flag:scrap_0", "xp:12"]
+			}
+		},
+		"scrap1": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_1",
+				"if": ["task:words"],
+				"text": "“…in the village not one man between…”",
+				"gives": ["flag:scrap_1", "xp:12"]
+			}
+		},
+		"scrap2": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_2",
+				"if": ["task:words"],
+				"text": "“…the price of coffins has doubled…”",
+				"gives": ["flag:scrap_2", "xp:12"]
+			}
+		},
+		"scrap3": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_3",
+				"if": ["task:words"],
+				"text": "“…no rain from May until…”",
+				"gives": ["flag:scrap_3", "xp:12"]
+			}
+		},
+		"scrap4": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_4",
+				"if": ["task:words"],
+				"text": "“…boil it three times, as the well is low…”",
+				"gives": ["flag:scrap_4", "xp:12"]
+			}
+		},
+		"scrap5": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_5",
+				"if": ["task:words"],
+				"text": "“…the fourth letter this month, and no answer…”",
+				"gives": ["flag:scrap_5", "xp:12"]
+			}
+		},
+		"scrap6": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_6",
+				"if": ["task:words"],
+				"text": "“…shoes, four hundred pairs, paid…”",
+				"gives": ["flag:scrap_6", "xp:12"]
+			}
+		},
+		"scrap7": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_7",
+				"if": ["task:words"],
+				"text": "“…walked across to the other side without getting her feet…”",
+				"gives": ["flag:scrap_7", "xp:12"]
+			}
+		},
+		"scrap8": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_8",
+				"if": ["task:words"],
+				"text": "“…said he'd be back before the persimmons…”",
+				"gives": ["flag:scrap_8", "xp:12"]
+			}
+		},
+		"scrap9": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_9",
+				"if": ["task:words"],
+				"text": "“…eleven days' march from…”",
+				"gives": ["flag:scrap_9", "xp:12"]
+			}
+		},
+		"scrap10": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_10",
+				"if": ["task:words"],
+				"text": "“…the ferryman sold his boat for…”",
+				"gives": ["flag:scrap_10", "xp:12"]
+			}
+		},
+		"scrap11": {
+			"name": "残片",
+			"english": "A Scrap of Paper",
+			"reach": 1,
+			"props": [{ "kind": "Driftwood", "at": [0.7, -0.6], "size": 0.8 }],
+			"act": {
+				"kind": "read",
+				"at": [0, 0],
+				"once": "scrap_11",
+				"if": ["task:words"],
+				"text": "“…sang it all night long, so that nobody would…”",
+				"gives": ["flag:scrap_11", "xp:12"]
+			}
 		}
 	},
 	"blessings": {

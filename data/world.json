@@ -1113,6 +1113,12 @@
 					"at": [10, -10.8],
 					"needs": ["flag:nights_open"],
 					"closed": "Everybody's in bed at this hour. Or they say they are."
+				},
+				{
+					"to": "papercreek",
+					"at": [18, 69.4],
+					"needs": ["flag:mill_told"],
+					"closed": "That's the road the cart took. It goes up into the hills, to the paper mill."
 				}
 			],
 			"music": "calm",
@@ -1497,6 +1503,20 @@
 					"id": "won_lu",
 					"say": [["", "“Could you hear me draw?” she asked you. “Then I need to practice.”"]],
 					"if": ["flag:bested_lu"]
+				},
+				{
+					"id": "wax",
+					"say": [],
+					"if": ["task:blank=0"],
+					"near": [18, 66, 9],
+					"then": ["scene:wax"]
+				},
+				{
+					"id": "paper",
+					"say": [],
+					"if": ["task:blank=7"],
+					"near": [0, 8, 7],
+					"then": ["scene:no_paper"]
 				}
 			],
 			"back": 4.5,
@@ -3572,6 +3592,324 @@
 					"turn": 0
 				}
 			]
+		},
+		"papercreek": {
+			"name": "纸溪",
+			"english": "Paper Creek",
+			"zone": "papercreek",
+			"map": [0.3, 0.93],
+			"exits": [{ "to": "library", "at": [-126, 67] }],
+			"music": "road",
+			"air": "water",
+			"light": "#f6f2e4",
+			"company": [{ "who": "yan", "if": ["task:blank", "!flag:paper_told"] }],
+			"known": [],
+			"crowd": [
+				{
+					"at": [91.5, -21.5],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 7
+				},
+				{
+					"at": [94.1, -21.5],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 14
+				},
+				{
+					"at": [96.7, -21.5],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 21
+				},
+				{
+					"at": [99.3, -21.5],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 28
+				},
+				{
+					"at": [101.9, -21.5],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 35
+				},
+				{
+					"at": [104.5, -21.5],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 42
+				},
+				{
+					"at": [92.3, -19.8],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 49
+				},
+				{
+					"at": [94.9, -19.8],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 56
+				},
+				{
+					"at": [97.5, -19.8],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 3
+				},
+				{
+					"at": [100.1, -19.8],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 10
+				},
+				{
+					"at": [102.7, -19.8],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 17
+				},
+				{
+					"at": [105.3, -19.8],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 24
+				},
+				{
+					"at": [91.5, -18.1],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 31
+				},
+				{
+					"at": [94.1, -18.1],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 38
+				},
+				{
+					"at": [96.7, -18.1],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 45
+				},
+				{
+					"at": [99.3, -18.1],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 52
+				},
+				{
+					"at": [101.9, -18.1],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 59
+				},
+				{
+					"at": [104.5, -18.1],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 6
+				},
+				{
+					"at": [92.3, -16.4],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 13
+				},
+				{
+					"at": [94.9, -16.4],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 20
+				},
+				{
+					"at": [97.5, -16.4],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 27
+				},
+				{
+					"at": [100.1, -16.4],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 34
+				},
+				{
+					"at": [102.7, -16.4],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 41
+				},
+				{
+					"at": [105.3, -16.4],
+					"turn": 180,
+					"clip": "idle",
+					"if": ["!flag:sheet_cut"],
+					"look": 48
+				},
+				{
+					"at": [90, -16],
+					"turn": 30,
+					"clip": "sit_floor",
+					"if": ["flag:vat_clean"],
+					"look": 7
+				},
+				{
+					"at": [92.4, -15],
+					"turn": -40,
+					"clip": "talk",
+					"if": ["flag:vat_clean"],
+					"look": 14
+				},
+				{
+					"at": [104, -15.4],
+					"turn": 10,
+					"clip": "sit_floor",
+					"if": ["flag:vat_clean"],
+					"look": 21
+				},
+				{
+					"at": [106.4, -17],
+					"turn": -70,
+					"clip": "hands_sleeves",
+					"if": ["flag:vat_clean"],
+					"look": 28
+				},
+				{
+					"at": [89, -30],
+					"turn": 90,
+					"clip": "sit_floor",
+					"if": ["flag:vat_clean"],
+					"look": 35
+				},
+				{
+					"at": [107.4, -29],
+					"turn": -90,
+					"clip": "talk",
+					"if": ["flag:vat_clean"],
+					"look": 42
+				},
+				{
+					"at": [101, -13.4],
+					"turn": 180,
+					"clip": "arms_folded",
+					"if": ["flag:vat_clean"],
+					"look": 49
+				},
+				{
+					"at": [95.4, -13],
+					"turn": 170,
+					"clip": "sit_floor",
+					"if": ["flag:vat_clean"],
+					"look": 56
+				}
+			],
+			"beats": [
+				{
+					"id": "creek1",
+					"say": [
+						[
+							"",
+							"It was one creek when it came down off the mountain. Then people had gotten at it. They'd split it into a dozen ditches and troughs, and every one of them had its own little wooden gate."
+						]
+					],
+					"if": ["task:blank=1"]
+				},
+				{
+					"id": "creek2",
+					"say": [
+						[
+							"",
+							"Where you let the water go, a wheel turned. And where a wheel turned, there was a row of hammers as big as hogs, going up and down, whump, whump, whump, beating bamboo into porridge."
+						]
+					],
+					"if": ["task:blank=1"],
+					"after": ["creek1", 12]
+				},
+				{
+					"id": "gatesmove",
+					"say": [["yan", "THE GATES MOVE!"]],
+					"if": ["task:blank=1"],
+					"near": [-53, 20, 9]
+				},
+				{
+					"id": "howto",
+					"say": [
+						[
+							"",
+							"The south ditch was full, and it was too wide to jump. But it was only one creek. If you shut this gate, the water would have to go down one of the others, and then you could walk across right here."
+						]
+					],
+					"if": ["task:blank=1"],
+					"near": [-53, 20, 12],
+					"after": ["creek2", 4]
+				},
+				{
+					"id": "bed",
+					"say": [
+						[
+							"",
+							"If there were raiders sitting in a dry ditch, though, you could also do it the other way around."
+						]
+					],
+					"near": [-44, 15, 5]
+				},
+				{
+					"id": "kitchen_near",
+					"say": [
+						[
+							"",
+							"There was smoke coming out of one chimney. It was the only thing at that mill that moved."
+						]
+					],
+					"if": ["task:blank=1"],
+					"near": [58, -16, 13]
+				},
+				{
+					"id": "great",
+					"say": [],
+					"if": ["task:blank=2"],
+					"near": [98, -18, 8.5],
+					"then": ["scene:great_sheet"]
+				},
+				{
+					"id": "rain",
+					"say": [
+						[
+							"",
+							"She never opened her mouth the whole way out. Down by the ditch the sky had turned gray, and something hit you on the back of the hand. It was the first rain of the year."
+						]
+					],
+					"if": ["task:blank=7"],
+					"near": [-60, 22, 26]
+				}
+			]
 		}
 	},
 	"people": {
@@ -4324,6 +4662,14 @@
 			"here": ["task:spring"],
 			"moves": [
 				{
+					"if": ["task:blank=7"],
+					"area": "library",
+					"at": [-4.6, 3.2],
+					"turn": 140,
+					"clip": "idle",
+					"stays": true
+				},
+				{
 					"if": ["flag:in_house"],
 					"area": "library",
 					"at": [18.4, -27.6],
@@ -4685,6 +5031,14 @@
 					"turn": 0,
 					"stays": true,
 					"clip": "sit",
+					"if": ["task:blank=7"]
+				},
+				{
+					"area": "library",
+					"at": [0, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
 					"if": ["task:suspects=5"]
 				},
 				{
@@ -4959,6 +5313,14 @@
 			"weapon": "Dagger",
 			"clip": "hold_low",
 			"moves": [
+				{
+					"area": "library",
+					"at": [-1.55, -0.52],
+					"turn": 0,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:blank=7"]
+				},
 				{
 					"area": "library",
 					"at": [-1.55, -0.52],
@@ -5273,6 +5635,14 @@
 			"weapon": "Spear",
 			"clip": "hold_tall",
 			"moves": [
+				{
+					"area": "library",
+					"at": [1.7, -1.1],
+					"turn": 0,
+					"stays": true,
+					"clip": "idle",
+					"if": ["task:blank=7"]
+				},
 				{
 					"area": "library",
 					"at": [1.7, -1.1],
@@ -5614,6 +5984,14 @@
 					"turn": -90,
 					"stays": true,
 					"clip": "sit",
+					"if": ["task:blank=7"]
+				},
+				{
+					"area": "library",
+					"at": [2.95, 0.9],
+					"turn": -90,
+					"stays": true,
+					"clip": "sit",
 					"if": ["task:suspects=5"]
 				},
 				{
@@ -5923,6 +6301,14 @@
 			"clip": "hand_on_hip",
 			"carries": "bowl",
 			"moves": [
+				{
+					"area": "library",
+					"at": [-2.95, 0.9],
+					"turn": 90,
+					"stays": true,
+					"clip": "sit",
+					"if": ["task:blank=7"]
+				},
 				{
 					"area": "library",
 					"at": [-2.95, 0.9],
@@ -6892,6 +7278,30 @@
 			],
 			"moves": [
 				{
+					"if": ["task:blank=7"],
+					"area": "library",
+					"at": [2.6, 3.4],
+					"turn": 200,
+					"clip": "idle",
+					"stays": true,
+					"weapon": "Sword"
+				},
+				{
+					"if": ["task:blank", "!task:blank=7", "flag:wax_seen"],
+					"area": "library",
+					"at": [19.6, 64.6],
+					"turn": 200,
+					"away": true
+				},
+				{
+					"if": ["task:blank=0", "!flag:wax_seen"],
+					"area": "library",
+					"at": [19.6, 64.6],
+					"turn": 200,
+					"clip": "idle",
+					"stays": true
+				},
+				{
 					"if": ["task:suspects=5"],
 					"area": "library",
 					"at": [2.6, 3.4],
@@ -6909,7 +7319,9 @@
 					"clip": "eat"
 				}
 			],
-			"ease": "sit_floor"
+			"ease": "sit_floor",
+			"fights": "tingyu",
+			"gentle": 0.55
 		},
 		"lib_steward": {
 			"name": "罗管事",
@@ -6923,6 +7335,23 @@
 			"clip": "idle",
 			"carries": "book",
 			"talk": [
+				{
+					"if": ["task:words=3"],
+					"text": [
+						"~“The price of coffins,” Steward Luo read out. He held his brush over the box, and it stayed there. “You don't find the drowned,” he said. “Mostly you don't. You wouldn't need the coffins.” He nodded to himself, and then he wrote, quickly, in that beautiful hand. “I'd always left that one blank,” he said."
+					],
+					"then": ["flag:words_read"]
+				},
+				{
+					"if": ["done:blank", "!task:words", "!done:words", "!task:accused=0"],
+					"text": [
+						"~Steward Luo had drawn forty-seven empty boxes on a sheet, very neatly. “There must be scraps left up there, in the ditches,” he said. “If you can read one word of it, I can put it somewhere.”"
+					],
+					"answers": [
+						{ "text": "I'll look for them.", "then": ["start:words"] },
+						{ "text": "Not now.", "back": false }
+					]
+				},
 				{
 					"if": ["flag:carts_home", "!flag:rice_signed", "!flag:luo_sent"],
 					"text": [
@@ -6993,6 +7422,14 @@
 				"supplies": ["cloth", "bamboo", "tea"]
 			},
 			"moves": [
+				{
+					"if": ["task:blank=7"],
+					"area": "library",
+					"at": [0.6, 3.2],
+					"turn": 180,
+					"clip": "idle",
+					"stays": true
+				},
 				{
 					"if": ["task:suspects=5"],
 					"area": "library",
@@ -8528,6 +8965,210 @@
 					"text": ["~“It was still me,” said Pebble. He seemed pleased, and a little let down."]
 				}
 			]
+		},
+		"vatman": {
+			"name": "抄纸师傅",
+			"english": "The vatman",
+			"body": "Giant",
+			"area": "papercreek",
+			"at": [98, -28.4],
+			"turn": 0,
+			"size": 1.18,
+			"here": ["flag:vat_clean"],
+			"clip": "sit",
+			"talk": [
+				{
+					"if": ["task:blank=5"],
+					"text": [
+						"~“Two customers gave it to me,” he said. “In gray. Nicest people you ever met. They said my old one was about done, and this was a finer weave, and I'd get a whiter sheet.",
+						"~They didn't want a penny for it.” He held it up against the sky and squinted. Between the slivers of bamboo somebody had worked in a pattern, in horsehair. You'd never have noticed that it was letters.",
+						"~Then you asked him Yan's question. What did you do that summer?",
+						"~“Summer? Nothing. There wasn't any water. The creek was dry and the wheels stood still,” the vatman said. “But in the fall, now! That was the biggest order I ever had. Receipts. About so long, and so wide, and printed already, with a space for the name.”",
+						"~You knew how it went. Steward Luo had one just like it in his coat. Received, the effects of, and then the space, lost to the water.",
+						"~“That's it!” said the vatman. “You've seen one?”",
+						"~“How many did they want?” said Yan.",
+						"~“Forty thousand.”",
+						"~And you thought of somebody. There'd been a man at the Trial, a crazy man from the north, and he'd told anybody who'd stand still about forty thousand men who heard one voice from three miles away. The whole village had laughed.",
+						"~Yan's brush had stopped. “When they paid you,” she said, one word at a time, “did you ask them how come they knew the number?”",
+						"~“No,” said the vatman. You saw it reach him. He put the screen down on the ground, slowly, the way you'd put down a snake. “No,” he said. “Twenty years. And I ought to have asked that.”"
+					],
+					"then": ["flag:mill_asked", "xp:40"]
+				},
+				{
+					"text": [
+						"~He'd washed the screen and hung it up, and then he'd turned it to the wall. “I've got the old one out again,” said the vatman. “It makes a coarse sheet. You can see right away that there's nothing in it.”"
+					]
+				}
+			]
+		},
+		"millgirl": {
+			"name": "纸坊的小姑娘",
+			"english": "The girl with the cat",
+			"body": "Hero",
+			"area": "papercreek",
+			"at": [57.4, -26],
+			"turn": 0,
+			"look": 3,
+			"size": 0.66,
+			"clip": "sit_floor",
+			"moves": [
+				{
+					"if": ["flag:vat_clean"],
+					"area": "papercreek",
+					"at": [99.9, -27.4],
+					"turn": -20,
+					"clip": "sit_floor"
+				}
+			],
+			"talk": [
+				{
+					"if": ["task:blank=1"],
+					"text": [
+						"~There was somebody in the kitchen. She was eight or nine, and she was sitting on the floor behind the stove, feeding cold porridge to a cat.",
+						"~“Did you come to look at the paper, too?” she said.",
+						"~“What paper?”",
+						"~“Everybody's looking at the paper. Mama and Papa, and the hammer men, and the man who does the money. It's been six days. I told them dinner was ready.” She put the bowl down. “I looked at it,” said the girl. “It's just white.”",
+						"~There was an old woman on the other side of the stove, minding the fire. “I looked, too,” she said. “White as an egg.”",
+						"~It was the way she said it. “Grandma,” you said, “can you read?”",
+						"~“Me?” She laughed. She had one tooth. “I couldn't tell you my own name if you wrote it on the cat!”",
+						"~“I can't either,” said the girl. “Papa says next year.”",
+						"~There were seventy-three people at that mill. There were two of them left, and a cat.",
+						"~Yan hadn't heard any of this. But she'd seen your face, and she was holding her brush out to you, and you grabbed her hand and wrote on the palm of it. DON'T LOOK AT THE PAPER.",
+						"~You might as well have told a dog not to look at the rabbit. Yan had never in her life been able to walk past a word without reading it. She'd already turned around."
+					],
+					"then": ["flag:kitchen_told", "xp:30"]
+				},
+				{
+					"if": ["task:blank", "!task:blank=0", "!flag:vat_clean"],
+					"text": "It's just white. I looked."
+				},
+				{
+					"if": ["flag:mill_asked", "!flag:girl_word"],
+					"text": [
+						"~When you were leaving, the girl got hold of your coat. “What did it say?” she wanted to know. “On the paper? Will you teach me to read?”"
+					],
+					"answers": [
+						{
+							"text": "Which word do you want first?",
+							"then": ["lean:ask", "flag:girl_word", "flag:girl_cat", "xp:40"],
+							"reply": [
+								"~She thought about it hard. “Cat,” she said. You took a stick and wrote it for her in the mud. She copied it three times. The third time, she gave it a tail."
+							]
+						},
+						{
+							"text": "Wait a while. Wait till they've burned all this.",
+							"then": ["lean:decide", "flag:girl_word", "flag:girl_waits", "xp:40"],
+							"reply": [
+								"~“Oh,” said the girl. When you looked back from the top of the road, she was still squatting there. She'd found a torn piece, and she was holding it up to the sun, first one side, and then the other."
+							]
+						}
+					]
+				},
+				{
+					"if": ["flag:girl_cat"],
+					"text": "~There were cats all over the yard now. Some of them even had the right number of strokes."
+				},
+				{ "text": "Her name's Puddle. She can't read, either." }
+			]
+		},
+		"milloldwoman": {
+			"name": "烧火的老婆婆",
+			"english": "The old woman at the stove",
+			"body": "Hero",
+			"area": "papercreek",
+			"at": [53.6, -26.2],
+			"turn": 20,
+			"look": 43,
+			"clip": "sit",
+			"talk": [
+				{
+					"if": ["flag:vat_clean"],
+					"text": "Seventy-three for dinner, and all of them at once. Six days I've been cooking for a cat!"
+				},
+				{ "text": "White as an egg, I'm telling you." }
+			]
+		},
+		"farmer_a": {
+			"name": "上首的庄稼人",
+			"english": "The farmer on the left",
+			"body": "Hero",
+			"area": "papercreek",
+			"at": [-95.6, -8],
+			"turn": 90,
+			"look": 20,
+			"clip": "hand_on_hip",
+			"talk": [
+				{
+					"if": ["!flag:creek_shared", "!flag:creek_ruled"],
+					"text": [
+						"~“That's my water!” “Like hell! It went by my house yesterday!” Then they both turned and looked at you. You had your hand on the gate."
+					],
+					"answers": [
+						{
+							"text": "How did your fathers do it?",
+							"then": ["lean:ask", "flag:creek_shared", "xp:60", "silver:30"],
+							"reply": [
+								"~Nobody had asked them that in a long time. “Well,” said the one on the left. “Odd days him, even days us.” “Odd days us,” said the other one. They looked at each other. “So what's today?” said the first one."
+							]
+						},
+						{
+							"text": "Half a day each. Starting now.",
+							"then": ["lean:decide", "flag:creek_ruled", "xp:60", "silver:30"],
+							"reply": [
+								"~They thought it over. “Which half?” they said, both together. But they'd put down their shovels to say it."
+							]
+						}
+					]
+				},
+				{
+					"if": ["flag:creek_shared"],
+					"text": "~He had a stick, and he was cutting a notch in it. “So that we know what day it is,” he said."
+				},
+				{
+					"text": "~“He started four minutes early,” said the farmer. But he said it almost fondly."
+				}
+			]
+		},
+		"farmer_b": {
+			"name": "下首的庄稼人",
+			"english": "The farmer on the right",
+			"body": "Hero",
+			"area": "papercreek",
+			"at": [-92.6, -7.4],
+			"turn": -90,
+			"look": 27,
+			"clip": "hand_on_hip",
+			"talk": [
+				{
+					"if": ["!flag:creek_shared", "!flag:creek_ruled"],
+					"text": [
+						"~“That's my water!” “Like hell! It went by my house yesterday!” Then they both turned and looked at you. You had your hand on the gate."
+					],
+					"answers": [
+						{
+							"text": "How did your fathers do it?",
+							"then": ["lean:ask", "flag:creek_shared", "xp:60", "silver:30"],
+							"reply": [
+								"~Nobody had asked them that in a long time. “Well,” said the one on the left. “Odd days him, even days us.” “Odd days us,” said the other one. They looked at each other. “So what's today?” said the first one."
+							]
+						},
+						{
+							"text": "Half a day each. Starting now.",
+							"then": ["lean:decide", "flag:creek_ruled", "xp:60", "silver:30"],
+							"reply": [
+								"~They thought it over. “Which half?” they said, both together. But they'd put down their shovels to say it."
+							]
+						}
+					]
+				},
+				{
+					"if": ["flag:creek_shared"],
+					"text": "~He had a stick, and he was cutting a notch in it. “So that we know what day it is,” he said."
+				},
+				{
+					"text": "~“He started four minutes early,” said the farmer. But he said it almost fondly."
+				}
+			]
 		}
 	},
 	"tasks": {
@@ -9733,8 +10374,82 @@
 			"name": "白纸",
 			"english": "Blank",
 			"about": "Old books go in at one end of the mill, and come out as new paper at the other.",
+			"area": "papercreek",
+			"steps": [
+				{
+					"text": "Go to Paper Creek. Yan comes with you",
+					"goal": "visit:papercreek",
+					"at": [18, 69.4],
+					"area": "library"
+				},
+				{
+					"text": "There's smoke over the kitchen. Ask there",
+					"goal": "flag:kitchen_told",
+					"at": [57.4, -26],
+					"who": "millgirl"
+				},
+				{ "text": "Look into the back yard", "goal": "flag:sheet_seen", "at": [98, -18] },
+				{
+					"text": "Cut the great sheet in two, and wake Yan",
+					"goal": "flag:sheet_cut",
+					"at": [98, -24]
+				},
+				{
+					"text": "Beat the vatman. Let the muddy water into his vat",
+					"goal": "flag:vat_clean",
+					"at": [98, -26]
+				},
+				{
+					"text": "Ask the vatman where he got that screen",
+					"goal": "flag:mill_asked",
+					"at": [98, -28.4],
+					"who": "vatman"
+				},
+				{
+					"text": "Look at the gray men's cart",
+					"goal": "flag:books_seen",
+					"at": [111.6, -15.8]
+				},
+				{
+					"text": "Back to the library. Tell the masters",
+					"goal": "flag:paper_told",
+					"at": [0, 8],
+					"area": "library"
+				}
+			],
+			"gives": ["xp:900", "silver:140", "page:own:2", "choose:gear", "start:accused"],
+			"story": true
+		},
+		"words": {
+			"name": "捞字",
+			"english": "Fishing for Words",
+			"about": "Twelve scraps of paper are still lying in the ditches of Paper Creek. Where there's water now there's a bed when you send it somewhere else.",
+			"area": "papercreek",
+			"steps": [
+				{ "text": "Find four scraps in the beds of the ditches", "goal": "flags:scrap_:4" },
+				{ "text": "Find eight", "goal": "flags:scrap_:8" },
+				{ "text": "Find all twelve", "goal": "flags:scrap_:12" },
+				{
+					"text": "Take them to Steward Luo",
+					"goal": "flag:words_read",
+					"who": "lib_steward",
+					"area": "library"
+				}
+			],
+			"gives": ["xp:380", "page:own:3", "silver:60"]
+		},
+		"accused": {
+			"name": "我不记得没有偷过",
+			"english": "I Don't Remember Not Doing It",
+			"about": "It's been raining for three days, and the books are still going.",
 			"area": "library",
-			"steps": [{ "text": "Go to Paper Creek", "goal": "flag:creek_seen" }],
+			"steps": [
+				{
+					"text": "Somebody's yelling in the stacks",
+					"goal": "flag:shu_taken",
+					"at": [0, -16]
+				}
+			],
 			"gives": ["xp:10"],
 			"story": true
 		}
@@ -12195,6 +12910,142 @@
 				}
 			],
 			"then": ["flag:mill_told"]
+		},
+		"wax": {
+			"lines": [
+				{ "who": "", "text": "" },
+				{
+					"who": "yan",
+					"text": "There! Now I can't hear it, whatever it says! I can't hear you, either! If you want something, write it down!"
+				}
+			],
+			"then": ["flag:wax_seen"]
+		},
+		"great_sheet": {
+			"lines": [
+				{
+					"who": "",
+					"text": "It was in the back yard, and it was higher than the roof. It was one single sheet, twenty feet across, and it hung there in the sun like a sail. All the people of the mill were standing in front of it in rows with their heads back and their mouths a little open. The light came through the paper. It made every one of their faces white.",
+					"at": [98, -25]
+				},
+				{ "who": "", "text": "You looked up, too.", "at": [98, -27], "back": -2 },
+				{
+					"who": "",
+					"text": "There wasn't a drop of ink on it. But with the sun behind it you could see that there was something in the paper, pale, like stones on the bottom of a stream. It was writing. It was lovely writing, and it went clear across.",
+					"at": [98, -27],
+					"back": -3
+				},
+				{ "who": "", "text": "IT WAS A FLOOD", "at": [98, -27], "back": -3 },
+				{
+					"who": "",
+					"text": "“It was a…” somebody said, beside you, softly.",
+					"at": [99.6, -21]
+				},
+				{
+					"who": "",
+					"text": "You turned your head. Yan had wax in both her ears. Her hands were hanging down. She was looking up at those four words, and she'd begun to smile.",
+					"at": [99.6, -21],
+					"back": -2
+				}
+			],
+			"then": ["flag:sheet_seen"]
+		},
+		"sheet_cut": {
+			"lines": [
+				{
+					"who": "",
+					"text": "You cut that sheet from top to bottom. (The words change with the weapon you carry.)",
+					"at": [98, -26]
+				},
+				{
+					"who": "",
+					"text": "Yan staggered, like somebody who's reached for a stair that wasn't there. She dug the wax out of her ears and threw it on the ground. “I stopped up the wrong holes!” she shouted. Then she got red, and then she got scared, and she said something so low that you almost missed it. You've never forgotten it.",
+					"at": [99.6, -21]
+				},
+				{ "who": "", "text": "“It was so well written,” said Yan.", "at": [99.6, -21] },
+				{
+					"who": "",
+					"text": "When the paper hit the ground, seventy people shivered all at once. Some of them were starting to rub their eyes. And then you heard water run. There was a man at the vat behind you.",
+					"at": [90, -32]
+				},
+				{
+					"who": "",
+					"text": "He was stripped to the waist, and he was huge, and his arms had been in the water so long that they looked like dough. He had a big bamboo screen in his hands. He dipped it, and he lifted it, and there was a new sheet on it, streaming, and he hung it on the line.",
+					"at": [90, -32]
+				},
+				{
+					"who": "",
+					"text": "The sun came through. Seventy faces went up.",
+					"at": [98, -24]
+				}
+			],
+			"then": ["flag:vat_begun"]
+		},
+		"vat_after": {
+			"lines": [
+				{
+					"who": "",
+					"text": "He sat down in the wet with the empty screen in his lap.",
+					"at": [98, -28.4]
+				},
+				{
+					"who": "",
+					"text": "“Six days!” he said. He looked at the sun, and then he looked at his hands. They were white, and wrinkled like an old man's, and split at the ends of the fingers. “I've been at it for six days? Why didn't… didn't anybody call me for dinner?”",
+					"at": [98, -28.4]
+				},
+				{
+					"who": "",
+					"text": "“I did,” said the little girl. She came across the yard with the cat under her arm, and she climbed up on him, and then she finally began to bawl.",
+					"at": [98, -28.4]
+				}
+			]
+		},
+		"no_paper": {
+			"lines": [
+				{
+					"who": "",
+					"text": "They listened to the end, and for a while after that nobody spoke. Mistress Shen got up and shut all the windows. Then it struck her that paper doesn't come in by the window, and she opened them again, one by one.",
+					"at": [2.95, 0.9]
+				},
+				{
+					"who": "m_jiu",
+					"text": "Get it all out here! All the new paper! We'll hold up every sheet!"
+				},
+				{
+					"who": "",
+					"text": "Steward Luo was gone a long time. When he came back, his hands were empty.",
+					"at": [0.6, 3.2]
+				},
+				{
+					"who": "lib_steward",
+					"text": "There isn't any. We had a load in March. It's used up."
+				},
+				{ "who": "m_jiu", "text": "On what?" },
+				{
+					"who": "",
+					"text": "“On…” He swallowed. “On the mending,” said Steward Luo.",
+					"at": [0.6, 3.2]
+				},
+				{
+					"who": "",
+					"text": "Everybody in the hall turned around and looked at the shelves. There'd been eleven hundred broken books in that house. Six hundred were mended now. They stood there side by side with their clean white spines, and they looked very nice.",
+					"at": [0, -14]
+				},
+				{
+					"who": "",
+					"text": "Master Wenren took all his pupils, and they went through them the whole night long. The mender helped. Nobody worked harder than he did, lifting them down and lifting them back. “The steward gives me paper, and I use it,” he said. “I ought to have asked.”",
+					"at": [-4.6, 3.2]
+				},
+				{
+					"who": "",
+					"text": "They didn't find a thing. He'd pasted the new sheets to the backs of the old ones, and the two had dried into one."
+				},
+				{
+					"who": "",
+					"text": "You can hold a sheet of paper up to the light. Nobody's ever found a way to do that with a book."
+				}
+			],
+			"then": ["flag:paper_told"]
 		}
 	},
 	"chapters": [
@@ -12467,7 +13318,7 @@
 			"finest": 2,
 			"goods": 3,
 			"stones": 0,
-			"tasks": ["barefeet", "suspects", "friendly", "blank"],
+			"tasks": ["barefeet", "suspects", "friendly", "blank", "accused", "words"],
 			"things": [],
 			"forgets": [
 				"bare_",
@@ -12488,9 +13339,22 @@
 				"told/library/list",
 				"told/library/two",
 				"told/library/sheet",
-				"told/library/won_"
+				"told/library/won_",
+				"kitchen_told",
+				"sheet_",
+				"vat_",
+				"mill_asked",
+				"books_seen",
+				"paper_told",
+				"wax_seen",
+				"girl_",
+				"scrap",
+				"words_",
+				"told/papercreek/",
+				"told/library/paper",
+				"told/library/wax"
 			],
-			"places": ["night"],
+			"places": ["night", "papercreek"],
 			"motto": "The roofs drip all night. Listen for the one that has stopped.",
 			"painting": ["a_far", "a_near"],
 			"before": {
@@ -12671,14 +13535,6 @@
 			"head": "The slips of paper",
 			"fact": "Two very polite people in gray had the same slip in their sleeves: “Creekside. No such person.”",
 			"doubt": "Creekside is my village. Who is the person that isn't there?"
-		},
-		{
-			"id": "forty",
-			"chapter": "one",
-			"if": ["flag:doors"],
-			"head": "Forty days",
-			"fact": "Five masters who can't agree on where to put a teapot all said “Forty days” in one minute.",
-			"doubt": "Nobody asked where the number came from. Shouldn't I be glad that they agree?"
 		},
 		{
 			"id": "dots",
@@ -13071,6 +13927,30 @@
 			"head": "Old books, new paper",
 			"fact": "The books go to Paper Creek by the cartload. There they are beaten to pulp, and come back as blank paper.",
 			"doubt": "All the paper in the library comes from there."
+		},
+		{
+			"id": "white_words",
+			"chapter": "three",
+			"if": ["flag:sheet_seen"],
+			"head": "Words without ink",
+			"fact": "The sentence can be woven into a sheet of paper. It works on everybody who can read, also with wax in their ears.",
+			"doubt": "Whoever had that screen made knew exactly how well people read."
+		},
+		{
+			"id": "forty",
+			"chapter": "three",
+			"if": ["flag:mill_asked"],
+			"head": "Forty thousand receipts",
+			"fact": "The mill printed forty thousand receipts for the drowned. There was no water in the creek that summer, and somebody had already counted.",
+			"doubt": "At the Trial a man talked about forty thousand who heard one voice. What if he wasn't crazy?"
+		},
+		{
+			"id": "six_hundred",
+			"chapter": "three",
+			"if": ["flag:paper_told"],
+			"head": "Six hundred mended books",
+			"fact": "The mended books have paper from the creek in their spines. Nobody can hold a book up to the light.",
+			"doubt": "Six hundred of them are standing on the shelves, and they look very nice."
 		}
 	],
 	"gifts": { "thirty_one": { "mostQi": 10 } }

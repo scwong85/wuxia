@@ -331,6 +331,16 @@ func panel(half: Vector2, top: float, hull: bool = false, eaves: bool = false) -
 		roof(Vector2(half.x + 0.5, 0.85), top - 0.05, top + 0.55, GREEN_TILE)
 
 
+## A cat that sits and looks at whoever comes.
+func cat(fur: Color = Color("4a4640")) -> void:
+	_cone(Vector3(0, 0, -0.04), 0.15, Vector3(0, 0.3, 0.02), 0.085, fur, 8)
+	_cone(Vector3(0, 0.27, 0.05), 0.095, Vector3(0, 0.42, 0.06), 0.07, fur, 8)
+	_cone(Vector3(0, 0.02, 0.1), 0.05, Vector3(0, 0.26, 0.09), 0.04, Color("e9e4d6"), 5)
+	for side: float in [-1.0, 1.0]:
+		_cone(Vector3(side * 0.05, 0.4, 0.05), 0.032, Vector3(side * 0.06, 0.5, 0.05), 0.004, fur, 4)
+	_cone(Vector3(0.1, 0.03, -0.12), 0.03, Vector3(0.24, 0.05, 0.06), 0.022, fur, 5)
+
+
 ## A window with both shutters open, to be set against a wall, and its sill.
 func window() -> void:
 	box(Vector3(-0.72, 0.95, -0.03), Vector3(0.72, 2.35, 0.05), Color("2f3a4d"), 0.9)

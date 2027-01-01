@@ -111,6 +111,10 @@ func _room(at: Vector2) -> float:
 		if water.get("swift", false):
 			var off: Vector2 = (at - Terrain.pair(water["at"])).abs() - Terrain.pair(water["size"]) * 0.5
 			least = minf(least, off.max(Vector2.ZERO).length() - 1.5 if maxf(off.x, off.y) > 0.0 else -1.0)
+	for bed: Dictionary in _about.get("sluices", {}).get("channels", []):  # now dry and now not, so nothing stands there
+		for i: int in bed["points"].size() - 1:
+			var there: Vector2 = Geometry2D.get_closest_point_to_segment(at, Terrain.pair(bed["points"][i]), Terrain.pair(bed["points"][i + 1]))
+			least = minf(least, there.distance_to(at) - float(_about["sluices"]["wide"]) * 0.5 - 1.5)
 	return least
 
 

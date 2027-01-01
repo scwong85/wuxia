@@ -4,8 +4,8 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
@@ -303,6 +303,9 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Window":
 		paint.window()
+		return paint.mesh()
+	if kind == "Cat":
+		paint.cat()
 		return paint.mesh()
 	if kind == "FiveCups":  # on a table; all of them are full
 		for i: int in 5:

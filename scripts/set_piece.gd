@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -83,6 +83,16 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return KeepStep.new(game, index, about)
 		"stroll":
 			return GrayStroll.new(game, index, about)
+		"vat":
+			return VatFight.new(game, index, about)
+		"drying":
+			return DryingYard.new(game, index, about)
+		"lime":
+			return LimePit.new(game, index, about)
+		"raft":
+			return BambooRaft.new(game, index, about)
+		"bucket":
+			return BucketDoor.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
