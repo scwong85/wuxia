@@ -14,7 +14,7 @@ The most important first. The bots and tests can't judge these things.
 | --- | --- | --- |
 | **1** | **Four Roofs** | Can you hear which eave is quiet, or do you only look for the gold ring? Is there time to cross two roofs? Does leaping between roofs feel good on the phone? |
 | **2** | **The man with the ruler** | Is the red line easy to see on the tiles? Did you understand the blank buttons at once, and the gold in his sleeve? |
-| **3** | **The vatman and his screen** at Paper Creek | Did you find out by yourself what the water is for? |
+| **3** | **The vatman and his screen** at Paper Creek | Did you find out by yourself which gates to turn? Is brute force still possible, and clearly the worse way? |
 | **4** | **The nine chests** on the cliff | Can you keep an eye on three ropes? Did you use the gusts? |
 | **5** | **The wind** | Do you see where it carries you? Was any ledge hard to find? |
 | **6** | **The flood** | Nobody attacks for a few minutes. Is it a rest, or too long? |
@@ -40,8 +40,8 @@ The most important first. The bots and tests can't judge these things.
 
 | Fight | The way | What brute force costs |
 | --- | --- | --- |
-| **The vatman** | Send the water away, and his screen dries | About twice the time |
-| **The nine chests** | Gold streamer: a gust is coming, strike whoever stands at that rope | Chests fall |
+| **The vatman** | Turn the gates marked in gold, so that muddy water runs into his vat. It spoils his sheet, everybody wakes, and he stands open | Nearly three times as long, and more wounds |
+| **The nine chests** | When the streamer stands out straight and turns to gold, strike the umbrellas, and the wind takes them | Chests fall. You can't fail |
 | **Four Roofs** | An eave that stops dripping has somebody on it. Strike there | Books are lost. You can't fail, but all 74 caught is remembered |
 | **The man with the ruler** | Keep off the red line. After two misses there is gold in his sleeve: strike, and he stands open | He cuts your strong attack, your ultimate and your swap out of you, each for 25 seconds. About twice the wounds |
 

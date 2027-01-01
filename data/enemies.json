@@ -1986,7 +1986,7 @@
 		"body": "Giant",
 		"style": "foe_axe",
 		"rank": "boss",
-		"health": 2600,
+		"health": 1800,
 		"posture": 600,
 		"speed": 0.45,
 		"keep": [2.6, 4],
@@ -2001,7 +2001,7 @@
 			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [2, 2.6] }
 		],
 		"size": 1.3,
-		"gentle": 0.25,
+		"gentle": 0.4,
 		"poise": "heavy",
 		"resist": 0.8,
 		"weight": 0.95,
