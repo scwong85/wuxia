@@ -198,3 +198,10 @@ func test_the_language_changes_at_once_and_back() -> void:
 	_speak("zh")
 	assert_eq(StyleData.load_style("tingyu")["name"], "听雨剑法")
 	assert_eq(Words.plain("真气 returns"), "Qi returns")
+
+
+## The engine warns of it, and the website is not built while anything warns.
+func test_no_entry_is_empty() -> void:
+	var all: Dictionary = StyleData.read("res://data/words.json")
+	for part: String in ["zh", "en", "glossary"]:
+		assert_false(all[part].has(""), "%s has an entry for no text" % part)
