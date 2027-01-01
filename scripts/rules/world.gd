@@ -148,6 +148,11 @@ static func beat(id: String, index: int, hero: HeroRecord) -> void:
 	_beaten[_key(id, index, hero)] = true
 
 
+## These come back the next time, because it is their trade, see FourRoofs.again().
+static func unbeat(id: String, index: int, hero: HeroRecord) -> void:
+	_beaten.erase(_key(id, index, hero))
+
+
 static func _key(id: String, index: int, hero: HeroRecord) -> String:
 	return "%s%s:%d:%s" % [id, "#%d" % grounds.get(id, 0) if is_zone(id) else "", index, hero.name]
 

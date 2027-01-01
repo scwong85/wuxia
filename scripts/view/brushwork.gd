@@ -213,7 +213,8 @@ func stele(half: Vector2, top: float) -> void:
 
 
 ## A bookcase, full on both sides. One can stand on it.
-func shelf(half: Vector2, top: float) -> void:
+## Drowned: what stood twenty years in the water is all one colour, and has run together.
+func shelf(half: Vector2, top: float, drowned: bool = false) -> void:
 	for x: float in [-half.x, half.x]:
 		box(Vector3(x - 0.06, 0, -half.y), Vector3(x + 0.06, top, half.y), WOOD, 1.0)
 	box(Vector3(-half.x, 0.02, -0.03), Vector3(half.x, top, 0.03), WOOD.darkened(0.3), 0.4)
@@ -227,8 +228,10 @@ func shelf(half: Vector2, top: float) -> void:
 			var x: float = -half.x + 0.1
 			while x < half.x - 0.2:
 				var wide: float = _rng.randf_range(0.14, 0.42)
-				var high: float = _rng.randf_range(0.2, 0.36)
-				if _rng.randf() > 0.12:
+				var high: float = _rng.randf_range(0.08, 0.27) if drowned else _rng.randf_range(0.2, 0.36)
+				if drowned:
+					box(Vector3(x, y, minf(side * 0.05, side * (half.y - 0.02))), Vector3(minf(x + wide + 0.1, half.x - 0.08), y + high, maxf(side * 0.05, side * (half.y - 0.02))), Color("3d3b36").lightened(_rng.randf() * 0.12), 0.9)
+				elif _rng.randf() > 0.12:
 					box(Vector3(x, y, minf(side * 0.05, side * (half.y - 0.06))), Vector3(minf(x + wide, half.x - 0.08), y + high, maxf(side * 0.05, side * (half.y - 0.06))), SPINES[_rng.randi() % SPINES.size()], 0.5)
 				x += wide + 0.03
 
@@ -350,6 +353,22 @@ func kite(paint: Color = Color("c7523a")) -> void:
 	box(Vector3(-0.22, 0.95, 0.05), Vector3(0.22, 1.5, 0.07), Color("f7f1e0"), 0.2)
 	for i: int in 4:
 		box(Vector3(0.1 + i * 0.16, 0.34 - i * 0.07, 0.03), Vector3(0.22 + i * 0.16, 0.42 - i * 0.07, 0.06), paint if i % 2 == 0 else Color("f7f1e0"), 0.2)
+
+
+## Plaster, and on it somebody has painted a lotus. There is a door behind it, and it does not say so.
+func painted_lotus() -> void:
+	box(Vector3(-1.1, 0.0, -0.05), Vector3(1.1, 2.7, 0.02), Color("efe9da"), 0.2)
+	for side: float in [-1.0, 1.0]:
+		_face([Vector3(side * 0.1 - 0.45, 0.75, 0.05), Vector3(side * 0.75 - 0.1, 0.5, 0.05), Vector3(side * 0.9, 0.85, 0.05), Vector3(side * 0.5, 1.1, 0.05)], Color("5d8b72"), 0.4)
+	box(Vector3(-0.03, 0.4, 0.03), Vector3(0.03, 1.5, 0.05), Color("4f7a62"), 0.3)
+	for i: int in 7:
+		var way: Vector2 = Vector2.UP.rotated((i - 3) * 0.42)
+		var out: Vector2 = way.orthogonal() * 0.15
+		var from: Vector2 = Vector2(0, 1.42)
+		var tip: Vector2 = from + Vector2(way.x, -way.y) * (0.78 if i % 2 == 1 else 0.66)
+		var mid: Vector2 = from.lerp(tip, 0.5)
+		var z: float = 0.06 + 0.006 * (3 - absi(i - 3))
+		_face([Vector3(from.x, from.y, z), Vector3(mid.x + out.x, mid.y - out.y, z), Vector3(tip.x, tip.y, z), Vector3(mid.x - out.x, mid.y + out.y, z)], Color("d98b94") if i % 2 == 1 else Color("e8adb0"), 0.3)
 
 
 ## A cat that sits and looks at whoever comes.

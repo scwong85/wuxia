@@ -235,6 +235,15 @@
 			"price": 24,
 			"extra": { "life": 0.15 }
 		},
+		"coldnoodles": {
+			"kind": "meal",
+			"name": "糖拌凉面",
+			"english": "Cold Noodles with Sugar",
+			"about": "More health and more damage until your third journey from now ends.",
+			"price": 40,
+			"extra": { "life": 0.18, "damage": 0.05 },
+			"lasts": 3
+		},
 		"feast": {
 			"kind": "meal",
 			"name": "整猪宴",

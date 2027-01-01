@@ -4,8 +4,8 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
@@ -115,7 +115,7 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 		"stele":
 			paint.stele(half, solid["top"])
 		"shelf":
-			paint.shelf(half, solid["top"])
+			paint.shelf(half, solid["top"], plain.get("drowned", false))
 		"table":
 			paint.table(half, solid["top"], str(plain.get("laid", "")))
 		"rack":
@@ -309,6 +309,9 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Kite":
 		paint.kite()
+		return paint.mesh()
+	if kind == "PaintedLotus":
+		paint.painted_lotus()
 		return paint.mesh()
 	if kind == "Cat":
 		paint.cat()

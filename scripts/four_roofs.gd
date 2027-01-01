@@ -17,6 +17,7 @@ const STAYS: float = 10.5  ## seconds that one stands there
 const RING_AFTER: float = 1.0  ## whoever listens is that much quicker than whoever looks
 const REACH: float = 3.4
 const ALL: int = 74
+const NIGHTS: int = 4  ## different ones, for whoever takes the watch again
 const LULL: float = 4.0
 const DROPS: int = 5  ## to an eave
 const FALLS: float = 3.2
@@ -25,6 +26,7 @@ const AROUND: float = 13.0
 const WATER: Color = Color("dfe9f2")
 const NIGHT: Color = Color("aab4cc")
 
+var night: int = 0
 var part: int = -1  ## 0 the lesson, 1 to 3 the watches, 4 no drop falls any more
 var struck: int = 0
 var lost: int = 0
@@ -38,6 +40,15 @@ var _hen: Node3D = null
 var _clock: float = 0.0
 var _beat: Dictionary[int, int] = {}
 var _rolling: Array[Person] = []
+
+
+## The watch from the notice board, and not the night of the story.
+func again() -> bool:
+	return _about.get("again", false)
+
+
+func _first() -> int:
+	return FIRST + night * 5 * PARTS
 
 
 func on() -> bool:
@@ -81,10 +92,10 @@ func _long() -> float:
 
 # --- Who stands where
 
-static func plan_for(which: int) -> Array[Dictionary]:
+static func plan_for(which: int, night_of: int = 0) -> Array[Dictionary]:
 	var made: Array[Dictionary] = []
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 7100 + which
+	rng.seed = 7100 + which + 10 * night_of
 	var roof: int = rng.randi() % 4
 	var used: Array[int] = []
 	for i: int in MEN[which]:
@@ -148,11 +159,12 @@ func tick(delta: float) -> void:
 	_game.hero.light_feet = true
 	if not on():
 		return
-	if _game.tide != _tide and _game.tide >= FIRST and _game.tide < FIRST + 5 * PARTS:
+	if _game.tide != _tide and _game.tide >= FIRST and _game.tide < FIRST + NIGHTS * 5 * PARTS:
 		_follow(_game.tide)
 	if part < 0:
 		if _game.shared.keeps():
-			_go_to(FIRST + (PARTS if _game.record.story.flags.has(str(_about["learnt"])) else 0))
+			night = randi() % NIGHTS if again() else 0
+			_go_to(_first() + (PARTS if _game.record.story.flags.has(str(_about["learnt"])) else 0))
 		return
 	time += delta
 	_game.hero.given_leap = false
@@ -170,11 +182,11 @@ func tick(delta: float) -> void:
 func _keep() -> void:
 	if part == 0:
 		if _plans[0]["done"] and time > 3.5:
-			_go_to(FIRST + PARTS)
+			_go_to(_first() + PARTS)
 	elif part <= WATCHES:
 		var over: bool = time > _long() and (not _open_fight() or time > _long() + 25.0)
 		if over or _plans.all(func(one: Dictionary) -> bool: return one["done"]) and not _open_fight():
-			_go_to(FIRST + (part + 1) * PARTS)
+			_go_to(_first() + (part + 1) * PARTS)
 	elif time > LULL:
 		_end()
 
@@ -233,12 +245,13 @@ func did(what: String) -> void:
 		return
 	for i: int in _there():
 		if eave(_plans[i]["eave"]).distance_to(_game.hero.position) < REACH:
-			_go_to(FIRST + part * PARTS + (struck | (1 << i)))
+			_go_to(_first() + part * PARTS + (struck | (1 << i)))
 
 
 func _follow(tide: int) -> void:
 	super(tide)
-	var next: int = (tide - FIRST) / PARTS
+	night = (tide - FIRST) / (5 * PARTS)
+	var next: int = (tide - FIRST) / PARTS % 5
 	var mask: int = (tide - FIRST) % PARTS
 	if next != part:
 		part = next
@@ -248,7 +261,7 @@ func _follow(tide: int) -> void:
 		if part == 0:
 			_plans.append({"at": 2.5, "eave": int(_about["hen"]), "done": false})
 		elif part <= WATCHES:
-			_plans = plan_for(part)
+			_plans = plan_for(part, night)
 		_announce()
 	for i: int in _plans.size():
 		if mask & (1 << i) != 0 and struck & (1 << i) == 0:
@@ -287,12 +300,17 @@ func _announce() -> void:
 			_hen.position = eave(int(_about["hen"])) + Vector3(0.2, 0, 0.3)
 		1, 2, 3:
 			_game.hud.announce(Words.say("Watch %d of %d") % [part, WATCHES], ["You can't see them. Strike where it's quiet.", "More of them. Mind all four roofs.", "The last watch. They're in a hurry now."][part - 1])
-			_say("gray", "", _about["say"]["gray"])
+			if not again():
+				_say("gray", "", _about["say"]["gray"])
 		_:
 			_say("silence", "", _about["say"]["silence"])
 
 
 func _end() -> void:
+	if again():
+		finish({"gives": _about["ends"] + ["silver:%d" % maxi(90 - lost * 10, 20)], "gear": 2 if lost == 0 else 1 if lost <= 4 else 0})
+		_game.hud.announce("Nothing but rain", Words.say("Got away with books: %d") % lost)
+		return
 	var flags: Array = []
 	if lost <= 4:
 		flags.append("flag:roofs_whole" if lost == 0 else "flag:roofs_most")
@@ -397,6 +415,10 @@ static func _hen_paint() -> Brushwork:
 
 
 func leave() -> void:
+	if again():
+		_game.zone.my["used"].erase(_index)
+		for i: int in _game.zone.layout["spots"][_index]["bands"]:
+			World.unbeat("rain", i, _game.record)
 	_game.hero.light_feet = false
 	_rings.clear()
 	_rolling.clear()

@@ -501,7 +501,9 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 		if record != null:
 			record.set_off()
 			if was_out and record.meal != "":
-				record.meal = ""
+				record.meals_over += 1
+				if record.meals_over >= int(Craft.about(record.meal).get("lasts", 1)):
+					record.meal = ""
 				wear_record()
 	var step: int = plan["past"].size() - 1
 	var tier: int = clampi(plan["tier"], 1, 5)

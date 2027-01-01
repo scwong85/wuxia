@@ -104,6 +104,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 						news.append(Words.say("真气 +%d, for good") % int(StyleData.world()["gifts"][what][key]))
 			"eat":
 				hero.meal = what
+				hero.meals_over = 0
 				news.append(Words.say("Eaten: %s") % Craft.about(what)["name"])
 			"lose":
 				_lose(what, _amount(effect))

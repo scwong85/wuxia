@@ -1287,7 +1287,8 @@
 				{ "kind": "Lotus", "at": [-46.2, -55.7], "size": 1.55, "turn": 265 },
 				{ "kind": "Lotus", "at": [-70.2, -22.5], "size": 1.52, "turn": 47 },
 				{ "kind": "Window", "at": [-13.02, -20], "turn": 90, "height": 0.3 },
-				{ "kind": "Ladder", "at": [5, -24.2], "turn": 0, "height": 0.3 }
+				{ "kind": "Ladder", "at": [5, -24.2], "turn": 0, "height": 0.3 },
+				{ "kind": "PaintedLotus", "at": [9.4, -29.2], "size": 1, "turn": 0, "height": 0.3 }
 			],
 			"plants": [
 				{ "kind": "Bamboo", "at": [35, 28.4], "size": [2.4, 2.4], "count": 7 },
@@ -6384,8 +6385,187 @@
 				}
 			],
 			"paint": [],
-			"fixed": [{ "piece": "fourroofs", "at": [0, 0] }, { "piece": "ruler", "at": [0, 0] }],
+			"fixed": [
+				{ "piece": "fourroofs", "at": [0, 0] },
+				{ "piece": "ruler", "at": [0, 0] },
+				{ "piece": "nightwatch", "at": [0, 0] }
+			],
 			"marks": [{ "name": "大堂屋顶", "english": "The Roof of the Great Hall", "at": [-2, 1.5] }],
+			"goal": 0,
+			"ridges": [],
+			"roads": [],
+			"plants": [],
+			"props": [],
+			"open": [],
+			"filled": 0,
+			"always": [],
+			"pool": [],
+			"quiet": [],
+			"scatter": [],
+			"groups": { "foes": 0, "great": 0, "apart": 10, "calm": 5, "usual": [], "strong": [] },
+			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] }
+		},
+		"lowerstacks": {
+			"half": [39.4, 6.4],
+			"start": [-33.6, 1.4],
+			"water": [],
+			"solids": [
+				{ "kind": "level", "at": [-35.5, 0], "size": [9, 16], "top": 7.9, "stone": true },
+				{ "kind": "level", "at": [-30.6, 0], "size": [0.8, 16], "top": 7.57, "stone": true },
+				{ "kind": "level", "at": [-29.8, 0], "size": [0.8, 16], "top": 7.24, "stone": true },
+				{ "kind": "level", "at": [-29, 0], "size": [0.8, 16], "top": 6.91, "stone": true },
+				{ "kind": "level", "at": [-28.2, 0], "size": [0.8, 16], "top": 6.58, "stone": true },
+				{ "kind": "level", "at": [-27.4, 0], "size": [0.8, 16], "top": 6.25, "stone": true },
+				{ "kind": "level", "at": [-26.6, 0], "size": [0.8, 16], "top": 5.92, "stone": true },
+				{ "kind": "level", "at": [-25.8, 0], "size": [0.8, 16], "top": 5.59, "stone": true },
+				{ "kind": "level", "at": [-25, 0], "size": [0.8, 16], "top": 5.26, "stone": true },
+				{ "kind": "level", "at": [-24.2, 0], "size": [0.8, 16], "top": 4.93, "stone": true },
+				{ "kind": "level", "at": [-23.4, 0], "size": [0.8, 16], "top": 4.6, "stone": true },
+				{ "kind": "level", "at": [-22.6, 0], "size": [0.8, 16], "top": 4.27, "stone": true },
+				{ "kind": "level", "at": [-21.8, 0], "size": [0.8, 16], "top": 3.94, "stone": true },
+				{ "kind": "level", "at": [-21, 0], "size": [0.8, 16], "top": 3.61, "stone": true },
+				{ "kind": "level", "at": [-12.1, 0], "size": [17, 16], "top": 3.6, "stone": true },
+				{ "kind": "level", "at": [-3.2, 0], "size": [0.8, 16], "top": 3.3, "stone": true },
+				{ "kind": "level", "at": [-2.4, 0], "size": [0.8, 16], "top": 3, "stone": true },
+				{ "kind": "level", "at": [-1.6, 0], "size": [0.8, 16], "top": 2.7, "stone": true },
+				{ "kind": "level", "at": [-0.8, 0], "size": [0.8, 16], "top": 2.4, "stone": true },
+				{ "kind": "level", "at": [0, 0], "size": [0.8, 16], "top": 2.1, "stone": true },
+				{ "kind": "level", "at": [7.9, 0], "size": [15, 16], "top": 1.8, "stone": true },
+				{ "kind": "level", "at": [15.8, 0], "size": [0.8, 16], "top": 1.5, "stone": true },
+				{ "kind": "level", "at": [16.6, 0], "size": [0.8, 16], "top": 1.2, "stone": true },
+				{ "kind": "level", "at": [17.4, 0], "size": [0.8, 16], "top": 0.9, "stone": true },
+				{ "kind": "level", "at": [18.2, 0], "size": [0.8, 16], "top": 0.6, "stone": true },
+				{ "kind": "level", "at": [19, 0], "size": [0.8, 16], "top": 0.3, "stone": true },
+				{
+					"kind": "shelf",
+					"at": [-18.2, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [-14.1, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [-10, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [-5.9, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [2.8, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [6.9, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [11, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [21.8, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [25.9, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [30, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [34.1, -5.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [-14.6, -1.2],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [-9.6, 1.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [5.4, 1.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [10.4, -1.2],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [24.4, -1.4],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [29.4, 1.6],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				},
+				{
+					"kind": "shelf",
+					"at": [34.4, -1.4],
+					"size": [3.6, 0.9],
+					"top": 2.3,
+					"drowned": true
+				}
+			],
+			"paint": [{ "what": "mud", "at": [0, 0], "size": [120, 30] }],
+			"fixed": [{ "piece": "lowerstacks", "at": [0, 0] }],
+			"marks": [{ "name": "下层书库", "english": "The Lower Stacks", "at": [-33.6, 1.4] }],
 			"goal": 0,
 			"ridges": [],
 			"roads": [],
@@ -11302,6 +11482,102 @@
 					"stage2": "Well, go ahead and write it! You've had twenty years! What have you written?"
 				},
 				"ends": ["flag:ruler_down", "scene:ruler_talks"]
+			}
+		},
+		"lowerstacks": {
+			"name": "下层书库",
+			"english": "The Lower Stacks",
+			"reach": 90,
+			"play": {
+				"kind": "flood",
+				"gates": [[-34.4, -4.6, 0], [-5, -3.4, -90], [14, -3.4, -90]],
+				"levels": [5.4, 3.3, 1.5, -0.3],
+				"size": [150, 15],
+				"shelves": [[24.4, -0.2], [29.4, 2.9], [34.4, -0.2], [25.9, -4.6]],
+				"flag": "flood_",
+				"block": "block_found",
+				"mud": [
+					"Mud. It had been a book about bees. You could tell by the one bee.",
+					"Mud again. It ran out between your fingers."
+				],
+				"ends": ["flag:block_found", "scene:block"]
+			}
+		},
+		"nightwatch": {
+			"name": "夜巡",
+			"english": "The Watch",
+			"reach": 42,
+			"bands": [
+				{
+					"foes": { "umbrella": 2 },
+					"at": [0, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 3,
+					"wave": 1
+				},
+				{
+					"foes": { "cutter": 2 },
+					"at": [-2, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 3,
+					"wave": 2
+				},
+				{
+					"foes": { "roofwalker": 1, "umbrella": 1 },
+					"at": [2, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 3,
+					"wave": 3
+				}
+			],
+			"play": {
+				"kind": "roofs",
+				"if": ["done:fourroofs"],
+				"eaves": [
+					[-34, 9.6],
+					[-27, 9.6],
+					[-20, 9.6],
+					[-6.5, -12.9],
+					[0, -12.9],
+					[6.5, -12.9],
+					[20, 9.6],
+					[27, 9.6],
+					[34, 9.6],
+					[-16, 17.1],
+					[0, 17.1],
+					[16, 17.1]
+				],
+				"edge": 1.15,
+				"hen": 10,
+				"right": ["at0_pebble", "at1_mo", "at2_shuang", "at3_zhu"],
+				"learnt": "rain_learned",
+				"art": "tingyu",
+				"learns": ["learn:tingyu"],
+				"knows": ["page:tingyu:2"],
+				"say": {
+					"kept": [
+						"I'm holding it! It was me that held it! You've got to remember that for me!",
+						"Two on the tower! I didn't see them! I heard them!",
+						"He came up out of the pond. So I put him back in the pond.",
+						"They came in single file. I've always liked that in people."
+					],
+					"lost": "Somebody climbed out of the window with his arms full of books. He closed it behind him, so it wouldn't rain in.",
+					"hit": "There was a man on the end of it, all of a sudden. He looked amazed. He put his hands together, and bowed, and rolled off the roof.",
+					"hen": "Drip. Drop. Drip. Drop. Drip. … There was one missing. Elder Shi's hen was sitting on it.",
+					"gray": "The rain had made everything the same color. They were gray, and they were walking in gray, and you could look until your eyes fell out.",
+					"silence": "And then, all around you, on all the roofs at the same time, there wasn't one single drop."
+				},
+				"ends": ["xp:90"],
+				"again": true
 			}
 		}
 	},

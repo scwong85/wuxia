@@ -37,6 +37,7 @@ var points: Dictionary[String, int] = {}  ## attribute -> points spent
 var pouch: Dictionary[String, int] = {}  ## materials, medicine, meals and stones, see Craft
 var remedy: String = ""  ## the medicine under the button
 var used: int = 0  ## medicine taken on this journey
+var meals_over: int = 0  ## journeys since it was eaten; some last longer than one
 var meal: String = ""  ## eaten, and still felt
 var bounties: Array[Dictionary] = []  ## under way, see Bounties
 var paid: int = 0  ## bounties so far
@@ -752,7 +753,7 @@ func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
 		"hands": Array(hands), "inner": inner, "lent": Array(lent), "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
 		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data(), "bought": bought.duplicate(true),
-		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "bounties": bounties.duplicate(true), "paid": paid, "bundle": bundle.duplicate(true)}
+		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "meals_over": meals_over, "bounties": bounties.duplicate(true), "paid": paid, "bundle": bundle.duplicate(true)}
 
 
 ## Reads a save of this or an older version. Whatever is broken or unknown is left out. Null when nothing usable is left,
@@ -814,6 +815,7 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	Craft.remember(made)
 	made.remedy = raw["remedy"] if raw.get("remedy") is String and Craft.kind_of(raw["remedy"]) == "remedy" else ""
 	made.used = clampi(int(Loot._number(raw.get("used"))), 0, 99)
+	made.meals_over = maxi(int(raw.get("meals_over", 0)), 0)
 	made.meal = raw["meal"] if raw.get("meal") is String and Craft.kind_of(raw["meal"]) == "meal" else ""
 	made.bounties = Bounties.tidy(raw.get("bounties"))
 	made.paid = maxi(int(Loot._number(raw.get("paid"))), 0)
