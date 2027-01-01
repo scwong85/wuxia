@@ -217,7 +217,6 @@
 		"Hair colour": "发色",
 		"Beard": "胡须",
 		"Clothes": "衣服",
-		"Gender proposes a face, hair and clothes. You can still pick anything.": "性别只推荐脸型、发式与衣服，你仍可任意挑选。",
 		"Over a robe that you wear": "穿上衣袍时",
 		"Show my own clothes": "显示自己的衣服",
 		"Show the robe I wear": "显示所穿衣袍",
@@ -4346,7 +4345,13 @@
 		"Search the shelf": "搜这一架",
 		"Sluice": "闸",
 		"Nothing but rain": "只剩下雨声",
-		"Got away with books: %d": "盗书而去：%d 人"
+		"Got away with books: %d": "盗书而去：%d 人",
+		"Who are you?": "你是谁？",
+		"Take the face of the portrait": "换成画像上的面容",
+		"This is the face that the story shows. Clothes and colour are up to you.": "故事里就是这张脸。衣裳和颜色随你挑。",
+		"Keep the face I have": "还用我原来的脸",
+		"In the story you have the portrait of the man or the woman. Your own face can stay as it is.": "故事里说话时，用的是男侠或女侠的画像。你自己的脸可以不变。",
+		"Faces beside captions": "字幕旁显示头像"
 	},
 	"en": {
 		"刀手": "Bladesman",

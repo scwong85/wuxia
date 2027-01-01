@@ -63,6 +63,9 @@ static func make(kind: String, players: int = 1, level: int = 0) -> Foe:
 	if data.has("looks"):  # an ordinary person, each with a face of their own
 		_faces += 1
 		made.appearance = Appearance.stranger(int(data["looks"][_faces % data["looks"].size()]))
+	if data.has("person"):  # somebody of the story, as they look there
+		made.appearance = Appearance.of_person(World.person(data["person"]))
+		made.shown = Appearance.worn_by(World.person(data["person"]))
 	made.pale = float(data.get("pale", PALE if data.get("chorus", false) or data.get("leads", false) else 0.0))
 	var next: Build = Build.new()
 	next.extra["pushed"] = -float(data.get("weight", 0.0))

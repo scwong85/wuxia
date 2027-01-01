@@ -5,7 +5,14 @@ extends Screen
 const LEAST: float = 130.0
 const EDGES: float = 56.0  ## room above and below the words, with the line for a controller
 
+const WIDE: float = 760.0  ## the box, when there is room
+const OVER: float = 46.0  ## so much of a face lies over the edge of the box
+const SHORE: float = 24.0  ## nothing of a face is nearer to the edge of the screen
+
+var hero: Callable  ## tells the portrait of whoever answers
 var _closing: Callable
+var _speaker: Portrait
+var _listener: Portrait
 
 
 func _init() -> void:
@@ -16,6 +23,13 @@ func _init() -> void:
 func say(who: String, text: String, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable()) -> void:
 	_closing = closing
 	clear()
+	_speaker = _portrait()
+	_listener = _portrait()
+	var seen: PackedStringArray = Portrait.of(who, text)
+	if not seen.is_empty():
+		_speaker.face(seen[0], seen[1])
+		if not answers.is_empty() and hero.is_valid():
+			_listener.face(hero.call())
 	if who != "":
 		words(rows, who, 26, 1.0, PaperTheme.SEAL)
 	words(rows, text, 22)
@@ -30,6 +44,14 @@ func say(who: String, text: String, answers: Dictionary[String, Callable] = {}, 
 	visible = true
 
 
+func _portrait() -> Portrait:
+	var made: Portrait = Portrait.new()
+	made.top_level = true  # beside the box and a little over it, where no container moves it
+	made.visible = false
+	add_child(made)
+	return made
+
+
 ## Closes without what would have come after it.
 func hush() -> void:
 	_closing = Callable()
@@ -40,10 +62,39 @@ func hush() -> void:
 func _process(delta: float) -> void:
 	super(delta)
 	if visible:
+		var view: Vector2 = get_viewport_rect().size
+		var left: float = 0.0
+		var right: float = 0.0
+		if _speaker.who != "":
+			left = minf(230.0 if Settings.on_touch else 280.0, view.y * 0.42)
+			right = minf(170.0, view.y * 0.3) if _listener.who != "" else 0.0
+			if _room(view.x, left, right) < 560.0:  # the words come first
+				right = 0.0
+			if _room(view.x, left, right) < 500.0:
+				left = 150.0
+			if _room(view.x, left, right) < 400.0:
+				left = 0.0
+		var margins: MarginContainer = _scroll.get_parent()
+		margins.add_theme_constant_override("margin_left", 14 + int(OVER if left > 0.0 else 0.0))
+		margins.add_theme_constant_override("margin_right", 14 + int(OVER if right > 0.0 else 0.0))
+		_scroll.custom_minimum_size.x = minf(WIDE, _room(view.x, left, right)) - 28.0 - (OVER if left > 0.0 else 0.0) - (OVER if right > 0.0 else 0.0) if left > 0.0 else WIDE - 28.0
 		var room: float = get_viewport_rect().size.y / scale.y - 28.0 - EDGES
 		_scroll.custom_minimum_size.y = minf(maxf(rows.get_combined_minimum_size().y, LEAST), room)
 		reset_size()
-		position.y = maxf(get_viewport_rect().size.y - size.y * scale.y - 14.0, 0.0)
+		position.y = maxf(view.y - size.y * scale.y - 14.0, 0.0)
+		position.x = floorf((view.x - size.x * scale.x + maxf(left - OVER, 0.0) - maxf(right - OVER, 0.0)) * 0.5)
+		_place(_speaker, left, position.x + OVER - left)
+		_place(_listener, right, position.x + size.x * scale.x - OVER)
+
+
+static func _room(wide: float, left: float, right: float) -> float:
+	return wide - SHORE * 2.0 - maxf(left - OVER, 0.0) - maxf(right - OVER, 0.0)
+
+
+func _place(one: Portrait, side: float, x: float) -> void:
+	one.visible = side > 0.0 and one.who != ""
+	one.size = Vector2(side, side)
+	one.position = Vector2(x, position.y + size.y * scale.y - side)
 
 
 func open() -> bool:

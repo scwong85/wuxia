@@ -207,7 +207,7 @@
 	"master_qingyan": {
 		"name": "闻人先生",
 		"english": "Master Wenren",
-		"body": "Scholar",
+		"body": "Hero",
 		"style": "master_qingyan",
 		"rank": "boss",
 		"health": 2300,
@@ -252,12 +252,13 @@
 		"resist": 0.75,
 		"weight": 0.7,
 		"xp": 130,
-		"leaps": true
+		"leaps": true,
+		"person": "m_wenren"
 	},
 	"master_wudeng": {
 		"name": "九姨",
 		"english": "Aunt Jiu",
-		"body": "Assassin",
+		"body": "Hero",
 		"style": "master_wudeng",
 		"rank": "boss",
 		"health": 2300,
@@ -309,12 +310,13 @@
 		"resist": 0.75,
 		"weight": 0.7,
 		"xp": 130,
-		"leaps": true
+		"leaps": true,
+		"person": "m_jiu"
 	},
 	"master_beishuo": {
 		"name": "霍校尉",
 		"english": "Captain Huo",
-		"body": "Soldier",
+		"body": "Hero",
 		"style": "master_beishuo",
 		"rank": "boss",
 		"health": 2300,
@@ -359,7 +361,8 @@
 		"resist": 0.75,
 		"weight": 0.7,
 		"xp": 130,
-		"leaps": true
+		"leaps": true,
+		"person": "m_huo"
 	},
 	"master_hanting": {
 		"name": "沈宫主",

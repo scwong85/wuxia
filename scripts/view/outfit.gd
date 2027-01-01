@@ -55,7 +55,7 @@ static func paint(look: Dictionary, shown: Dictionary, sash: Color) -> Dictionar
 			if ROLES.has(role):
 				made[role] = Color(str(item[role]))
 		if slot == "robe":
-			made["trim"] = Color(str(all["grades"][shown[slot][1]]))
+			made["trim"] = Color(str(item.get("trim", all["grades"][shown[slot][1]])))
 	return made
 
 

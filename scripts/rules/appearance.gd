@@ -51,6 +51,37 @@ static func stranger(number: int) -> Dictionary:
 	return by_chance(rng)
 
 
+## Somebody of data/world.json: their number, and in "figure" what of it is meant to be otherwise.
+static func of_person(about: Dictionary) -> Dictionary:
+	var made: Dictionary = tidy(stranger(int(about.get("look", 0))).merged(about.get("figure", {}), true))
+	if about.has("dye"):  # the robe of a sect
+		made["outfit"] = 0
+		made["dye"] = int(about["dye"])
+	return made
+
+
+## Clothes that only this one has: "robe" names one in "worn" of data/looks.json.
+static func worn_by(about: Dictionary) -> Dictionary:
+	return {"robe": [about["robe"], 0]} if about.has("robe") else {}
+
+
+## The two that a player can be: the man and the woman of the portraits. Only the clothes can be chosen freely.
+static func hero(gender: int) -> Dictionary:
+	return tidy(lists()["heroes"][clampi(gender, 0, 1)])
+
+
+## Their face, with the clothes of this look.
+static func with_face_of(look: Dictionary, gender: int) -> Dictionary:
+	var made: Dictionary = hero(gender)
+	for what: String in ["outfit", "dye", "own"]:
+		made[what] = look[what]
+	return made
+
+
+static func is_hero(look: Dictionary, gender: int) -> bool:
+	return with_face_of(look, gender) == tidy(look)
+
+
 ## A new gender proposes a hair and clothes to begin with. Everything stays open to all.
 static func of_gender(look: Dictionary, gender: int) -> Dictionary:
 	var made: Dictionary = look.duplicate()

@@ -123,6 +123,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 			card = panel
 		elif panel is TalkPanel:
 			talk = panel
+			talk.hero = func() -> String: return Portrait.of_hero(record)
 		elif panel is ShopPanel:
 			shop = panel
 		elif panel is BoardPanel:
@@ -280,12 +281,8 @@ func _place_people() -> void:
 		var body: Person = Person.new(who["body"], who.get("weapon", ""))
 		scenery.add_child(body)
 		body.scale = Vector3.ONE * float(who.get("size", 1.0))
-		if who.has("look"):
-			var look: Dictionary = Appearance.stranger(int(who["look"]))
-			if who.has("dye"):  # the robe of a sect
-				look["outfit"] = 0
-				look["dye"] = int(who["dye"])
-			body.dress(look, {}, Color("#4f8a72" if who.has("dye") else "#8d8a80"))
+		if who.has("look") or who.has("figure"):
+			body.dress(Appearance.of_person(who), Appearance.worn_by(who), Color("#4f8a72" if who.has("dye") else "#8d8a80"))
 		var clip: String = there.get("clip", who.get("ease", who.get("clip", "idle")) if there.get("stays", false) else who.get("clip", "idle"))
 		body.position = Person.place_for(clip, Terrain.pair(there["at"]), there.get("high", false))
 		body.rotation.y = deg_to_rad(float(there.get("turn", 0.0)))
@@ -314,6 +311,8 @@ func _place_people() -> void:
 		var about: Dictionary = StyleData.enemies()["master_" + id]
 		var one: Person = Person.new(about["body"])
 		scenery.add_child(one)
+		if about.has("person"):
+			one.dress(Appearance.of_person(World.person(about["person"])), Appearance.worn_by(World.person(about["person"])), Color("#8d8a80"))
 		one.wield(StyleData.load_style(about["style"]).get("weapon", {}).get("model", ""))
 		one.position = Vector3(spots[id][0], 0, spots[id][1])
 		one.rotation.y = deg_to_rad(spots[id][2])

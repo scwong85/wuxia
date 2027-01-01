@@ -23,8 +23,15 @@
 				"assets/music/water.ogg",
 				"assets/music/wind.ogg",
 				"assets/icon/*",
-				"assets/film/*"
+				"assets/film/*",
+				"assets/portraits/*_shade.webp"
 			]
+		},
+		{
+			"what": "Portraits of the story's people",
+			"by": "made for this game with an image generator, from the prompts in docs/portraits-prompts.md; cut by tools/cut_portraits.gd",
+			"licence": "own work",
+			"files": ["assets/portraits/*"]
 		},
 		{
 			"what": "Music: placeholders until the final music is made",
