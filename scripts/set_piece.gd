@@ -3,8 +3,8 @@ extends RefCounted
 ## A fight with rules of its own at one spot of a zone, from "play" of a piece in data/zones.json. Roaming ticks it.
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
-const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets"]
+const MOST: int = 1 << 20  ## no tide is higher
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket", "ropes", "holdrope", "swing", "eagle", "race", "crack", "umbrella", "roofs", "ruler", "flood"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -79,6 +79,40 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return Kennel.new(game, index, about)
 		"nets":
 			return NetWives.new(game, index, about)
+		"keepstep":
+			return KeepStep.new(game, index, about)
+		"stroll":
+			return GrayStroll.new(game, index, about)
+		"vat":
+			return VatFight.new(game, index, about)
+		"drying":
+			return DryingYard.new(game, index, about)
+		"lime":
+			return LimePit.new(game, index, about)
+		"raft":
+			return BambooRaft.new(game, index, about)
+		"bucket":
+			return BucketDoor.new(game, index, about)
+		"ropes":
+			return RopeGuard.new(game, index, about)
+		"holdrope":
+			return HeldRope.new(game, index, about)
+		"swing":
+			return SwingBridge.new(game, index, about)
+		"eagle":
+			return EagleNest.new(game, index, about)
+		"race":
+			return CliffRace.new(game, index, about)
+		"crack":
+			return StoneCrack.new(game, index, about)
+		"umbrella":
+			return UmbrellaFlight.new(game, index, about)
+		"roofs":
+			return FourRoofs.new(game, index, about)
+		"flood":
+			return LowerStacks.new(game, index, about)
+		"ruler":
+			return RulerFight.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -142,6 +176,11 @@ func back() -> float:
 	return 2.5
 
 
+## It lies over the light of the place.
+func shade() -> Color:
+	return Color.WHITE
+
+
 ## The hero has done something, see Journey.did().
 func did(_what: String) -> void:
 	pass
@@ -195,7 +234,7 @@ func middle() -> Vector2:
 
 
 func place(at: Array) -> Vector3:
-	return Fighter.land.footing(middle() + Vector2(float(at[0]) * _side(), float(at[1])), 0.6)
+	return Fighter.land.footing(middle() + Vector2(float(at[0]) * _side(), float(at[1])), Fighter.land.low)
 
 
 func _side() -> float:
@@ -245,10 +284,15 @@ func companion(id: String) -> Follower:
 
 ## A blow that nobody strikes, on this game's own hero: `share` is how much of all their health it takes, whatever their level.
 func strike_hero(way: Vector3, share: float) -> void:
+	strike(_game.hero, way, share)
+
+
+## The same for what belongs to a whole land.
+static func strike(hero: Fighter, way: Vector3, share: float) -> void:
 	var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
-	move["damage"] = _game.hero.most_health * share / (Damage.BASE * _game.hero.vigour())
+	move["damage"] = hero.most_health * share / (Damage.BASE * hero.vigour())
 	move["unparryable"] = true
-	HitResolver.settle(_game.hero, _game.hero, move, way, true)
+	HitResolver.settle(hero, hero, move, way, true)
 
 
 ## Tells the others, and does it.

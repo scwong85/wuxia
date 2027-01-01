@@ -12,7 +12,7 @@ class_name Story
 ## there with them), "do:strong:2" (use what a button does, see Journey). A step may have effects of its own in "then", and lie in an "area" other than the one of its task. A task ends with the first of its "endings" whose conditions hold, or else with "gives".
 
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows", "guest"]
-const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat", "gift"]
+const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat", "gift", "named"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
 const LEANS: PackedStringArray = ["ask", "decide"]
 const GIFT: String = "gift/"  ## the flag that remembers one of the "gifts" of data/world.json
@@ -104,6 +104,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 						news.append(Words.say("真气 +%d, for good") % int(StyleData.world()["gifts"][what][key]))
 			"eat":
 				hero.meal = what
+				hero.meals_over = 0
 				news.append(Words.say("Eaten: %s") % Craft.about(what)["name"])
 			"lose":
 				_lose(what, _amount(effect))
@@ -146,6 +147,11 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 				hero.join(what)
 			"lean":
 				leans[what] = leans.get(what, 0) + 1
+			"named":  # one of a kind: whoever has it already gets nothing more
+				if not flags.has("named/" + what):
+					flags.append("named/" + what)
+					hero.take(Loot.named(what))
+					news.append(Words.say("Found: %s") % Loot.title(Loot.named(what)))
 			"gear":
 				var item: Dictionary = Loot.roll(_chance, 2, 0.35, what, hero.families(), Chapters.finest(hero))
 				hero.take(item)

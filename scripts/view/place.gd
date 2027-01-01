@@ -4,8 +4,8 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
@@ -115,7 +115,7 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 		"stele":
 			paint.stele(half, solid["top"])
 		"shelf":
-			paint.shelf(half, solid["top"])
+			paint.shelf(half, solid["top"], plain.get("drowned", false))
 		"table":
 			paint.table(half, solid["top"], str(plain.get("laid", "")))
 		"rack":
@@ -300,6 +300,30 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Lotus":
 		paint.lotus()
+		return paint.mesh()
+	if kind == "Window":
+		paint.window()
+		return paint.mesh()
+	if kind == "Niches":
+		paint.niches()
+		return paint.mesh()
+	if kind == "Kite":
+		paint.kite()
+		return paint.mesh()
+	if kind == "PaintedLotus":
+		paint.painted_lotus()
+		return paint.mesh()
+	if kind == "Cat":
+		paint.cat()
+		return paint.mesh()
+	if kind == "FiveCups":  # on a table; all of them are full
+		for i: int in 5:
+			var at: Vector3 = Vector3(-0.9 + 0.45 * i, 0.0, 0.1 if i % 2 == 0 else -0.06)
+			paint._cone(at, 0.06, at + Vector3(0, 0.1, 0), 0.085, Color("dfe3da"), 8)
+			paint._cone(at + Vector3(0, 0.085, 0), 0.07, at + Vector3(0, 0.105, 0), 0.07, Color("8a6a3a"), 8)
+		return paint.mesh()
+	if kind == "Ladder":
+		paint.ladder()
 		return paint.mesh()
 	if kind == "Driftwood":
 		paint.driftwood()

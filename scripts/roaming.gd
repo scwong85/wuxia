@@ -35,6 +35,8 @@ var ferry: FerryFight = null
 var reeds: Reeds = null
 var watch: Watch = null
 var tides: Tides = null
+var sluices: Sluices = null
+var winds: Winds = null
 var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
 var _drummed: Dictionary[Foe, bool] = {}
 var _marks: Dictionary[Band, LeadMark] = {}
@@ -71,6 +73,10 @@ func _init(game: Journey, id: String) -> void:
 		watch = Watch.new(game)
 	if about.has("tides"):
 		tides = Tides.new(game, about["tides"])
+	if about.has("sluices"):
+		sluices = Sluices.new(game, about["sluices"])
+	if about.has("winds"):
+		winds = Winds.new(game, about["winds"])
 	_open_ways(false)
 
 
@@ -103,7 +109,7 @@ func _place_of(i: int) -> Vector3:
 
 
 static func _spot(at: Array) -> Vector3:
-	return Fighter.land.footing(Terrain.pair(at), 0.6)
+	return Fighter.land.footing(Terrain.pair(at), Fighter.land.low)
 
 
 # --- Every frame
@@ -121,6 +127,10 @@ func tick(delta: float) -> void:
 		watch.tick(delta)
 	if tides != null:
 		tides.tick(delta)
+	if sluices != null:
+		sluices.tick(delta)
+	if winds != null:
+		winds.tick(delta)
 	_point_out()
 	_hear_the_drum()
 	_wake_and_rest()
@@ -153,6 +163,10 @@ func at_hand() -> Dictionary:
 	for one: SetPiece in plays:
 		if not one.at_hand().is_empty():
 			return one.at_hand()
+	if sluices != null:
+		return sluices.at_hand()
+	if winds != null:
+		return winds.at_hand()
 	return watch.at_hand() if watch != null else {}
 
 
@@ -220,6 +234,13 @@ func steps_back() -> float:
 	return 0.0
 
 
+func shade() -> Color:
+	for one: SetPiece in plays:
+		if one.shade() != Color.WHITE:
+			return one.shade()
+	return winds.shade() if winds != null else Color.WHITE
+
+
 ## The place is left behind.
 func leave() -> void:
 	Loot.region = []
@@ -233,6 +254,10 @@ func leave() -> void:
 		watch.leave()
 	if tides != null:
 		tides.leave()
+	if sluices != null:
+		sluices.leave()
+	if winds != null:
+		winds.leave()
 
 
 ## One enemy for each frame, so that nobody notices. The keeper makes them near everybody, the others near their own hero.
@@ -635,6 +660,10 @@ func signs() -> Array[Dictionary]:
 		made.append_array(one.signs())
 	if watch != null:
 		made.append_array(watch.signs())
+	if sluices != null:
+		made.append_array(sluices.signs())
+	if winds != null:
+		made.append_array(winds.signs())
 	return made
 
 
@@ -649,6 +678,10 @@ func map_points() -> Array[Dictionary]:
 			made.append({"at": _place_of(i), "kind": "find"})
 	for one: SetPiece in plays:
 		made.append_array(one.map_points())
+	if sluices != null:
+		made.append_array(sluices.map_points())
+	if winds != null:
+		made.append_array(winds.map_points())
 	for band: Band in _last_ones():
 		made.append({"at": band.foes[0].position if band.up() else band.spot, "kind": "last"})
 	return made

@@ -64,6 +64,11 @@ static func simple(family: String) -> Dictionary:
 	return {"base": "plain", "grade": 0, "tier": 1, "traits": [], "family": family}
 
 
+## A piece that there is only one of, see "named" in data/gear.json.
+static func named(id: String) -> Dictionary:
+	return {"base": id, "grade": 2, "tier": 2, "traits": [], "family": StyleData.gear()["items"][id].get("family", "sword")} if StyleData.gear()["items"][id]["slot"] == "weapon" else {"base": id, "grade": 2, "tier": 2, "traits": []}
+
+
 static func is_simple(item: Dictionary) -> bool:
 	return not item.is_empty() and about(item).get("given", false)
 
@@ -74,7 +79,7 @@ static func family_of(item: Dictionary) -> String:
 
 ## The name with the kind of weapon: 寒铁剑, Cold Iron Sword.
 static func name_of(item: Dictionary) -> String:
-	if slot_of(item) != "weapon":
+	if slot_of(item) != "weapon" or about(item).has("named"):
 		return about(item)["name"]
 	return ("%s%s" if Words.language == "zh" else "%s %s") % [about(item)["name"], kind_name(family_of(item))]
 
@@ -114,6 +119,9 @@ static func lines(item: Dictionary) -> PackedStringArray:
 	var made: PackedStringArray = []
 	var better: float = 1.0 + 0.35 * float(item["grade"]) + 0.15 * (float(item["tier"]) - 1.0)
 	for key: String in about(item)["stats"]:
+		if RULES.has(key):
+			made.append(Words.say(RULES[key]))
+			continue
 		var amount: float = float(about(item)["stats"][key]) * better
 		made.append("%s %s" % [word_for(key), amount_of(key, amount)])
 	for one: Array in item["traits"]:
@@ -123,6 +131,8 @@ static func lines(item: Dictionary) -> PackedStringArray:
 	return made
 
 
+const RULES: Dictionary[String, String] = {  ## what a named piece does, in a line of its own
+	"freeLeap": "The first leap of each fight is free", "hush": "Whoever is struck from behind can't call the others for 4 seconds"}
 const PARTS: Dictionary[String, String] = {"basic": "攻", "strong": "强", "ultimate": "绝"}
 const MORE_WORDS: Dictionary[String, String] = {"dodgeWindowMs": "Dodge window", "qiOnKill": "真气 for a kill", "swapLonger": "Bonus after a swap", "parryPosture": "Perfect dash posture"}
 const LESS_IS_BETTER: PackedStringArray = ["harm", "outer.harm", "inner.harm", "wait", "leapCost"]
@@ -152,6 +162,9 @@ static func compare(item: Dictionary, other: Dictionary) -> Array[Dictionary]:
 		theirs = extra(other)
 	var made: Array[Dictionary] = []
 	for key: String in mine.keys() + theirs.keys().filter(func(one: String) -> bool: return not mine.has(one)):
+		if RULES.has(key):
+			made.append({"word": Words.say(RULES[key]), "value": "" if mine.has(key) else "–", "by": "", "good": 1 if not theirs.has(key) else 0 if mine.has(key) else -1})
+			continue
 		var by: float = mine.get(key, 0.0) - theirs.get(key, 0.0)
 		var text: String = amount_of(key, by)
 		var none: bool = text.trim_prefix("+").trim_prefix("-").to_int() == 0

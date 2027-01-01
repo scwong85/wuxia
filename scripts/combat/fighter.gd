@@ -70,6 +70,9 @@ var passives: Passives  ## what lasts whichever 内功 is active
 var feat_art: FeatArt  ## and what the hero's attributes have brought
 var stone_art: StoneArt  ## and the stones in what the hero wears
 var since_leap: float = INF
+var light_feet: bool = false  ## leaps cost nothing here, see FourRoofs
+var cut: PackedStringArray = []  ## moves that somebody has cut out of this hero, see RulerFight
+var given_leap: bool = false  ## a fight has begun and nobody has leapt yet, see "freeLeap"
 var slowed: float = 0.0  ## seconds in which its own time runs slowly
 var endless_qi: bool = true  ## enemies never run out
 var chill: float = 0.0  ## layers of frost
@@ -270,6 +273,7 @@ func power() -> Power:
 	if _fresh > 0.0:
 		made.damage *= SWAP_BONUS
 		made.posture *= SWAP_BONUS
+	made.hush = 4.0 if build.extra.get("hush", 0.0) > 0.0 else 0.0
 	return made
 
 
@@ -309,6 +313,9 @@ func busy() -> bool:
 func press(action: String, now: float) -> void:
 	if mine and state == Kind.HELD and hold == Power.Hold.THREAD:
 		_hold_ms -= TEARS_MS
+	if cut.has(action):
+		Events.not_ready.emit(self)
+		return
 	buffer.press(action, now)
 	if signature() != null:
 		signature().pressed(action, true)
@@ -494,7 +501,9 @@ func _spring() -> void:
 		return
 	if land.swift(flat(position), position.y):
 		return
-	if not _pay((Leap.COST + Leap.MORE * _leaps) * build.factor("leapCost")):
+	var free: bool = given_leap and build.extra.get("freeLeap", 0.0) > 0.0
+	given_leap = given_leap and not free
+	if not free and not light_feet and not _pay((Leap.COST + Leap.MORE * _leaps) * build.factor("leapCost")):
 		return
 	_leaps += 1
 	_leave()

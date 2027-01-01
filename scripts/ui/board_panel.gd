@@ -36,6 +36,15 @@ func refresh() -> void:
 	var both: HBoxContainer = columns(18)
 	var left: VBoxContainer = column(both, 1.1, 8)
 	words(left, "New notices hang here after every journey, and after each one that is paid.", 17, 0.75)
+	for one: Dictionary in World.area(game.area()).get("board", {}).get("always", []):  # what this place always needs somebody for
+		if Story.all_hold(one.get("if", []), hero):
+			var slip_of: VBoxContainer = slip(left, 0.7)
+			var first: HBoxContainer = row(slip_of, 10)
+			words(first, one["name"], 23)
+			words(slip_of, one["about"], 17, 0.8)
+			var go: HBoxContainer = row(slip_of, 10)
+			space(go)
+			button(go, one["button"], _set_out.bind(one["then"]))
 	var all: Array[Dictionary] = Bounties.notices(hero)
 	for i: int in all.size():
 		var card: VBoxContainer = _card(left, hero, all[i])
@@ -72,6 +81,11 @@ func _card(list: Node, _hero: HeroRecord, one: Dictionary) -> VBoxContainer:
 	plain(line, Bounties.EASE[one["ease"]], 17, 1.0, [PaperTheme.GOOD, PaperTheme.INK, PaperTheme.SEAL][one["ease"]])
 	plain(line, Bounties.reward_text(one), 17, 0.85)
 	return card
+
+
+func _set_out(then: Array) -> void:
+	close()
+	game._after_talk(game.record.story.act(then, game.record))
 
 
 func _take(index: int) -> void:

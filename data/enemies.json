@@ -1979,5 +1979,122 @@
 		"looks": [43, 3],
 		"weight": 0.3,
 		"yields": true
+	},
+	"vatman": {
+		"name": "抄纸师傅",
+		"english": "The Vatman",
+		"body": "Giant",
+		"style": "foe_axe",
+		"rank": "boss",
+		"health": 1800,
+		"posture": 600,
+		"speed": 0.45,
+		"keep": [2.6, 4],
+		"attacks": [
+			{
+				"moves": ["foe_axe.chop", "foe_axe.side"],
+				"reach": [0, 3.8],
+				"weight": 3,
+				"rest": [1.4, 2]
+			},
+			{ "moves": ["foe_axe.split"], "reach": [3, 7], "weight": 2, "rest": [1.5, 2] },
+			{ "moves": ["foe_axe.whirl"], "reach": [0, 4], "weight": 2, "rest": [2, 2.6] }
+		],
+		"size": 1.3,
+		"gentle": 0.4,
+		"poise": "heavy",
+		"resist": 0.8,
+		"weight": 0.95,
+		"xp": 220,
+		"yields": true
+	},
+	"millhand": {
+		"name": "纸坊伙计",
+		"english": "Mill Hand",
+		"body": "Hero",
+		"style": "foe_staff",
+		"rank": "fodder",
+		"health": 90,
+		"posture": 90,
+		"speed": 0.62,
+		"keep": [1.9, 2.7],
+		"attacks": [
+			{ "moves": ["foe_staff.smash"], "reach": [0, 3.6], "weight": 2, "rest": [1, 1.2] },
+			{ "moves": ["foe_staff.swing"], "reach": [0, 3.4], "weight": 2, "rest": [1, 1.2] }
+		],
+		"xp": 0,
+		"looks": [6, 12, 18, 24, 30, 36, 42, 48, 57, 58],
+		"chorus": true,
+		"gentle": 0.4,
+		"yields": true,
+		"hard": 0.5,
+		"opens": { "seconds": 1.5, "more": 2.8 }
+	},
+	"umbrella": {
+		"name": "打伞的人",
+		"english": "Umbrella Man",
+		"body": "Assassin",
+		"style": "foe_night",
+		"rank": "fodder",
+		"health": 150,
+		"posture": 100,
+		"speed": 0.85,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_night.stab", "foe_night.slash", "foe_night.cross"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_night.shadow"], "reach": [2.6, 7], "weight": 3, "rest": [1.5, 2.2] },
+			{
+				"moves": ["foe_night.knives"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [1.4, 2],
+				"far": "also"
+			}
+		],
+		"poise": "light",
+		"resist": 0.45,
+		"weight": 0.35,
+		"xp": 14,
+		"leaps": true
+	},
+	"ruler": {
+		"name": "执尺人",
+		"english": "The Man with the Ruler",
+		"body": "Hero",
+		"style": "foe_night",
+		"rank": "boss",
+		"health": 2500,
+		"posture": 620,
+		"speed": 0.85,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_night.stab", "foe_night.slash", "foe_night.cross"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_night.shadow"], "reach": [2.6, 7], "weight": 3, "rest": [1.5, 2.2] },
+			{
+				"moves": ["foe_night.knives"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [1.4, 2],
+				"far": "also"
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.8,
+		"weight": 0.35,
+		"xp": 240,
+		"leaps": true,
+		"gentle": 0.5,
+		"yields": true,
+		"looks": [23]
 	}
 }

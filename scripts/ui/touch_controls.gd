@@ -179,6 +179,9 @@ func _draw() -> void:
 		var glyph: String = Words.say(Settings.TOUCH_LABELS[id].right(1))
 		if id == "swap" and hero.styles.size() < 2:
 			there = 0.28
+		if hero.cut.has(id):
+			SignGauge.blank(self, pads[id]["at"], pads[id]["r"])
+			continue
 		if id in ["strong", "ultimate"]:
 			_art(id, hero)
 			continue

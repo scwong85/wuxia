@@ -5,6 +5,14 @@ class_name SignGauge
 const GOLD: Color = Color(0.80, 0.56, 0.14)
 
 
+## A move that has been cut out: the button is a blank piece of paper.
+static func blank(on: CanvasItem, at: Vector2, r: float) -> void:
+	on.draw_set_transform(at, 0.12)
+	on.draw_rect(Rect2(Vector2(-r, -r) * 0.78, Vector2(r, r) * 1.56), PaperTheme.PAPER)
+	on.draw_rect(Rect2(Vector2(-r, -r) * 0.78, Vector2(r, r) * 1.56), Color(PaperTheme.SEAL, 0.75), false, 2.0)
+	on.draw_set_transform(Vector2.ZERO)
+
+
 static func draw(on: CanvasItem, at: Vector2, r: float, what: Signature) -> void:
 	if what == null:
 		return

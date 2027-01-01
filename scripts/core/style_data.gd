@@ -187,10 +187,13 @@ static func dungeons() -> Dictionary:
 	return _dungeons
 
 
-## data/zones.json: large stretches of land, see Zone.
+## data/zones.json: large stretches of land, see Zone. One that is "like" another has everything of it that it does not name itself.
 static func zones() -> Dictionary:
 	if _zones.is_empty():
 		_zones = read("res://data/zones.json")
+		for one: Dictionary in _zones["zones"].values():
+			if one.has("like"):
+				one.merge(_zones["zones"][one["like"]])
 		problems.append_array(DataCheck.zones("data/zones.json", _zones))
 		Words.teach(_zones)
 	return _zones

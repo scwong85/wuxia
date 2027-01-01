@@ -49,7 +49,7 @@ static func make(data: Dictionary, players: int, sleeps: bool = false, number: i
 	var made: Band = Band.new()
 	made.about = data
 	made.first = number
-	made.spot = Fighter.land.footing(Terrain.pair(data["at"]), 20.0 if data.get("high", false) else 0.6)
+	made.spot = Fighter.land.footing(Terrain.pair(data["at"]), 20.0 if data.get("high", false) else Fighter.land.low)
 	made.roam = float(data.get("roam", 3.0))
 	made.tier = clampi(int(data.get("tier", 1)), 1, 5)
 	made._players = players
@@ -241,6 +241,8 @@ func _notices(heroes: Array[Fighter]) -> bool:
 		return _near(heroes, spot, INF)
 	for foe: Foe in foes:
 		if not foe.alive():
+			continue
+		if foe.muted > 0.0:
 			continue
 		if foe.health < foe.most_health or foe.state in [Fighter.Kind.HURT, Fighter.Kind.BROKEN, Fighter.Kind.HELD]:
 			return true

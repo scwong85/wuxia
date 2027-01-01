@@ -856,6 +856,16 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Older saves: weapons without a kind get one the hero can use, and each style in a hand gets a weapon that suits it.
 - The kind stands in `kinds` of `data/gear.json` and as `family` on the item. The look in the hand still comes from the style, so 扶醉拳 and 问脉手 show nothing.
 
+**Chapter 3** (version 0.45.0, asked for by the user; all five steps of `docs/arc-1-chapter3-play.md`):
+
+- Four new lands: the library at night, Paper Creek (`Sluices`: the water goes where you send it), the Book-Airing Cliff (`Winds`, `Glide`) and the roofs in the rain. Under the book tower lie the lower stacks (`LowerStacks`).
+- **Four Roofs** (`FourRoofs`): who stands where comes from a fixed plan for each watch, so every game of a party sees the same. The tide only says which watch and who has been struck. The notice board offers the same piece again with `again`, in four different nights.
+- **The man with the ruler** (`RulerFight`): `Fighter.cut` holds the moves that are cut out. Their buttons are blank paper, on the phone and on the screen. Never the plain attack or the dash.
+- A place may say `aloft`: then whoever arrives is set down on the highest thing up to there, and not on the ground inside a house.
+- Two named pieces with a rule of their own: the aunt's shoes and **Hush**: who is struck from behind can't call the others for four seconds.
+- Meals may last longer than one journey (`lasts`).
+- Answers of a scene may have an `if`, as those of people do.
+
 **The herd, the kennel and the net wives** (version 0.44.0, asked for by the user; the last events of `docs/arc-1-chapter2-play.md`):
 
 - **New bodies:** Mastiff and Buffalo, built by `art/blender/build_beasts.py` like the other animals.
@@ -943,7 +953,8 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.
 - A chapter in `data/world.json` names the best grade that can be found in it (`finest`) and the highest difficulty that shops and smiths work for (`goods`), whatever the level of the hero. Chapter 1: 珍品 and 2. **Every new chapter needs both.**
 - What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). The same for chapter 2, with what to look at when testing: [chapter 2 guide](docs/arc-1-chapter2-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
-- Chapter 2, planned and not built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
+- Chapter 3, built, with what to look at when testing: [chapter 3 guide](docs/arc-1-chapter3-guide.md). The plan: [chapter 3 as a game](docs/arc-1-chapter3-play.md), with its script in Chinese and English. Two new lands (water that is steered, wind that carries), a night of rain on four roofs, and the answer to where the flood was.
+- Chapter 2, built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
 
 Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.
 

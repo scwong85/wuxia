@@ -25,6 +25,7 @@ var waters: Array[Dictionary] = []
 var levels: Array[Dictionary] = []  ## those solids that are the land itself
 var floors: Array[Dictionary] = []  ## with an abyss: the only places that have ground
 var abyss: bool = false
+var low: float = 0.6  ## where somebody is set down it is on the highest thing up to here; on the roofs in the rain that is a roof
 var half: Vector2 = Vector2(INF, INF)  ## nobody leaves this rectangle
 var picture: Image  ## the ground of a zone as its map shows it, see ZonePaint; a small place is drawn from its shapes
 var _cells: Dictionary[Vector2i, Array] = {}  ## which solids lie near each cell; only a place with many needs it
@@ -36,6 +37,7 @@ static func from_layout(layout: Dictionary) -> Terrain:
 	var made: Terrain = Terrain.new()
 	made.half = pair(layout["half"]) if layout.has("half") else Vector2(INF, INF)
 	made.abyss = layout.get("abyss", false)
+	made.low = float(layout.get("aloft", 0.6))
 	for one: Dictionary in layout.get("solids", []):
 		if one["kind"] == "level":
 			var level: Dictionary = _shape(one)

@@ -256,6 +256,7 @@ static func eat(id: String, hero: HeroRecord) -> bool:
 		return false
 	give(hero, id, -1)
 	hero.meal = id
+	hero.meals_over = 0
 	return true
 
 

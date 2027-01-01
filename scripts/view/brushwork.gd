@@ -213,7 +213,8 @@ func stele(half: Vector2, top: float) -> void:
 
 
 ## A bookcase, full on both sides. One can stand on it.
-func shelf(half: Vector2, top: float) -> void:
+## Drowned: what stood twenty years in the water is all one colour, and has run together.
+func shelf(half: Vector2, top: float, drowned: bool = false) -> void:
 	for x: float in [-half.x, half.x]:
 		box(Vector3(x - 0.06, 0, -half.y), Vector3(x + 0.06, top, half.y), WOOD, 1.0)
 	box(Vector3(-half.x, 0.02, -0.03), Vector3(half.x, top, 0.03), WOOD.darkened(0.3), 0.4)
@@ -227,8 +228,10 @@ func shelf(half: Vector2, top: float) -> void:
 			var x: float = -half.x + 0.1
 			while x < half.x - 0.2:
 				var wide: float = _rng.randf_range(0.14, 0.42)
-				var high: float = _rng.randf_range(0.2, 0.36)
-				if _rng.randf() > 0.12:
+				var high: float = _rng.randf_range(0.08, 0.27) if drowned else _rng.randf_range(0.2, 0.36)
+				if drowned:
+					box(Vector3(x, y, minf(side * 0.05, side * (half.y - 0.02))), Vector3(minf(x + wide + 0.1, half.x - 0.08), y + high, maxf(side * 0.05, side * (half.y - 0.02))), Color("3d3b36").lightened(_rng.randf() * 0.12), 0.9)
+				elif _rng.randf() > 0.12:
 					box(Vector3(x, y, minf(side * 0.05, side * (half.y - 0.06))), Vector3(minf(x + wide, half.x - 0.08), y + high, maxf(side * 0.05, side * (half.y - 0.06))), SPINES[_rng.randi() % SPINES.size()], 0.5)
 				x += wide + 0.03
 
@@ -329,6 +332,73 @@ func panel(half: Vector2, top: float, hull: bool = false, eaves: bool = false) -
 			box(Vector3(-half.x, y - 0.05, -half.y - 0.05), Vector3(half.x, y + 0.05, half.y + 0.05), WOOD.darkened(0.25) if hull else WOOD, 0.8)
 	if eaves:  # what is left of the roof of a room that one looks into
 		roof(Vector2(half.x + 0.5, 0.85), top - 0.05, top + 0.55, GREEN_TILE)
+
+
+## Three rows of empty shelves cut into the rock, for the foot of a wall ten metres high.
+func niches() -> void:
+	for row: int in 3:
+		for i: int in 3:
+			var x: float = -1.95 + i * 1.95 + _rng.randf_range(-0.08, 0.08)
+			var y: float = 1.3 + row * 2.9
+			box(Vector3(x - 0.82, y, -0.1), Vector3(x + 0.82, y + 1.9, 0.03), Color("4a4640").lightened(_rng.randf() * 0.08), 0.2)
+			box(Vector3(x - 0.92, y - 0.16, -0.1), Vector3(x + 0.92, y, 0.24), STONE_TOP.darkened(0.06), 0.6)
+			box(Vector3(x - 0.25, y + 1.98, -0.1), Vector3(x + 0.25, y + 2.2, 0.08), STONE_TOP, 0.3)
+
+
+## A kite that got stuck: paper on two sticks, and its tail.
+func kite(paint: Color = Color("c7523a")) -> void:
+	box(Vector3(-0.03, 0.0, -0.03), Vector3(0.03, 1.9, 0.03), WOOD, 0.3)
+	_face([Vector3(0, 1.95, 0.05), Vector3(0.72, 1.3, 0.05), Vector3(0, 0.35, 0.05), Vector3(-0.72, 1.3, 0.05)], paint, 0.5)
+	_face([Vector3(-0.72, 1.3, 0.04), Vector3(0, 0.35, 0.04), Vector3(0.72, 1.3, 0.04), Vector3(0, 1.95, 0.04)], paint.darkened(0.15), 0.5)
+	box(Vector3(-0.22, 0.95, 0.05), Vector3(0.22, 1.5, 0.07), Color("f7f1e0"), 0.2)
+	for i: int in 4:
+		box(Vector3(0.1 + i * 0.16, 0.34 - i * 0.07, 0.03), Vector3(0.22 + i * 0.16, 0.42 - i * 0.07, 0.06), paint if i % 2 == 0 else Color("f7f1e0"), 0.2)
+
+
+## Plaster, and on it somebody has painted a lotus. There is a door behind it, and it does not say so.
+func painted_lotus() -> void:
+	box(Vector3(-1.1, 0.0, -0.05), Vector3(1.1, 2.7, 0.02), Color("efe9da"), 0.2)
+	for side: float in [-1.0, 1.0]:
+		_face([Vector3(side * 0.1 - 0.45, 0.75, 0.05), Vector3(side * 0.75 - 0.1, 0.5, 0.05), Vector3(side * 0.9, 0.85, 0.05), Vector3(side * 0.5, 1.1, 0.05)], Color("5d8b72"), 0.4)
+	box(Vector3(-0.03, 0.4, 0.03), Vector3(0.03, 1.5, 0.05), Color("4f7a62"), 0.3)
+	for i: int in 7:
+		var way: Vector2 = Vector2.UP.rotated((i - 3) * 0.42)
+		var out: Vector2 = way.orthogonal() * 0.15
+		var from: Vector2 = Vector2(0, 1.42)
+		var tip: Vector2 = from + Vector2(way.x, -way.y) * (0.78 if i % 2 == 1 else 0.66)
+		var mid: Vector2 = from.lerp(tip, 0.5)
+		var z: float = 0.06 + 0.006 * (3 - absi(i - 3))
+		_face([Vector3(from.x, from.y, z), Vector3(mid.x + out.x, mid.y - out.y, z), Vector3(tip.x, tip.y, z), Vector3(mid.x - out.x, mid.y + out.y, z)], Color("d98b94") if i % 2 == 1 else Color("e8adb0"), 0.3)
+
+
+## A cat that sits and looks at whoever comes.
+func cat(fur: Color = Color("4a4640")) -> void:
+	_cone(Vector3(0, 0, -0.04), 0.15, Vector3(0, 0.3, 0.02), 0.085, fur, 8)
+	_cone(Vector3(0, 0.27, 0.05), 0.095, Vector3(0, 0.42, 0.06), 0.07, fur, 8)
+	_cone(Vector3(0, 0.02, 0.1), 0.05, Vector3(0, 0.26, 0.09), 0.04, Color("e9e4d6"), 5)
+	for side: float in [-1.0, 1.0]:
+		_cone(Vector3(side * 0.05, 0.4, 0.05), 0.032, Vector3(side * 0.06, 0.5, 0.05), 0.004, fur, 4)
+	_cone(Vector3(0.1, 0.03, -0.12), 0.03, Vector3(0.24, 0.05, 0.06), 0.022, fur, 5)
+
+
+## A window with both shutters open, to be set against a wall, and its sill.
+func window() -> void:
+	box(Vector3(-0.72, 0.95, -0.03), Vector3(0.72, 2.35, 0.05), Color("2f3a4d"), 0.9)
+	for side: float in [-1.0, 1.0]:
+		box(Vector3(side * 0.78 - 0.07, 0.9, -0.04), Vector3(side * 0.78 + 0.07, 2.45, 0.12), RED)
+		box(Vector3(side * 1.2 - 0.36, 1.0, 0.1), Vector3(side * 1.2 + 0.36, 2.35, 0.16), WOOD.lightened(0.15))
+		box(Vector3(side * 1.2 - 0.03, 1.0, 0.16), Vector3(side * 1.2 + 0.03, 2.35, 0.19), WOOD)
+	box(Vector3(-0.9, 2.35, -0.04), Vector3(0.9, 2.5, 0.14), RED)
+	box(Vector3(-0.95, 0.82, -0.04), Vector3(0.95, 0.95, 0.42), PLANK)
+
+
+## Leaning against a shelf. The third rung is a little lighter than the others.
+func ladder() -> void:
+	for side: float in [-0.3, 0.3]:
+		_cone(Vector3(side, 0.0, 0.7), 0.055, Vector3(side, 2.9, 0.0), 0.045, WOOD, 5)
+	for i: int in 8:
+		var share: float = (i + 1) / 9.0
+		box(Vector3(-0.3, 2.9 * share - 0.03, 0.7 * (1.0 - share) - 0.05), Vector3(0.3, 2.9 * share + 0.03, 0.7 * (1.0 - share) + 0.05), PLANK.lightened(0.35) if i == 2 else PLANK)
 
 
 ## A wall on which somebody has counted the days: 正, five strokes at a time.

@@ -259,7 +259,8 @@ func test_strokes_grow_with_mastery() -> void:
 
 
 func test_what_friends_send_is_kept_within_reason() -> void:
-	var power: Power = Power.unpack([1e9, -4, 1, 99, 99, 77, 1e9, 1e9, 7, 99, 1e9, 1e9, 1e9])
+	var power: Power = Power.unpack([1e9, -4, 1, 99, 99, 77, 1e9, 1e9, 7, 99, 1e9, 1e9, 1e9, 1e9])
+	assert_eq(power.hush, 4.0)
 	assert_eq([power.venom, power.venom_bite, power.venom_s], [5.0, 40.0, 20.0])
 	assert_lt(power.feeble, 0.07)
 	assert_eq(power.inner, 1.0)

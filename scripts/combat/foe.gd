@@ -39,6 +39,7 @@ var keeps: float = 0.0  ## the share of its health that nobody can take from it 
 var worn: bool = false  ## it has lost all the rest
 var spared: bool = false  ## a lesson is not over yet, so nothing brings it down
 var sung: bool = false  ## the voice goes on whoever falls, see JumpingLead
+var muted: float = 0.0  ## seconds in which it cannot call the others, see Power.hush
 var dull: float = 1.0  ## the share of a blow that it feels, because it is not the one who matters, see JumpingLead
 var hushed: bool = false  ## it looks on and strikes at nobody, so that a trick can be seen for the first time
 var unaware: bool = false  ## it has noticed nobody yet, and feels the first blow twice, see Watch
@@ -157,6 +158,7 @@ func alive() -> bool:
 func advance(delta: float, now: float, view: Vector3) -> void:
 	if waiting:
 		return
+	muted = maxf(muted - delta, 0.0)
 	_since_broken = 0.0 if state == Kind.BROKEN else _since_broken + delta
 	_wrong += delta
 	_lured = maxf(_lured - delta, 0.0)
@@ -300,6 +302,8 @@ func power() -> Power:
 ## A shield takes most of what comes from the front while its bearer is not striking. A heavy blow knocks it aside.
 func meets(attacker: Fighter, move: Dictionary, power_of_it: Power) -> void:
 	_covered = false
+	if power_of_it.hush > 0.0 and facing().dot(attacker.position - position) < 0.0:
+		muted = power_of_it.hush
 	if about.has("hard") and state != Kind.BROKEN:  # it takes more than that, unless a perfect dash has opened it
 		power_of_it.damage *= float(about["hard"])
 		scratches += 1

@@ -49,6 +49,8 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
 		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
+	if _about.has("aloft"):
+		_made["aloft"] = _about["aloft"]
 	if _about.get("abyss", false):
 		_made["abyss"] = true
 		_made["floors"] = _about["floors"]
@@ -111,6 +113,17 @@ func _room(at: Vector2) -> float:
 		if water.get("swift", false):
 			var off: Vector2 = (at - Terrain.pair(water["at"])).abs() - Terrain.pair(water["size"]) * 0.5
 			least = minf(least, off.max(Vector2.ZERO).length() - 1.5 if maxf(off.x, off.y) > 0.0 else -1.0)
+	for bed: Dictionary in _about.get("sluices", {}).get("channels", []):  # now dry and now not, so nothing stands there
+		for i: int in bed["points"].size() - 1:
+			var there: Vector2 = Geometry2D.get_closest_point_to_segment(at, Terrain.pair(bed["points"][i]), Terrain.pair(bed["points"][i + 1]))
+			least = minf(least, there.distance_to(at) - float(_about["sluices"]["wide"]) * 0.5 - 1.5)
+	if _about.has("winds"):  # not on the edge of a ledge, nor under the rock behind it
+		for one: Dictionary in _about["solids"]:
+			if one["kind"] == "level":
+				var out: Vector2 = (at - Terrain.pair(one["at"])).abs() - Terrain.pair(one["size"]) * 0.5
+				least = minf(least, maxf(out.x, out.y) - 1.6 if maxf(out.x, out.y) > 0.0 else -maxf(out.x, out.y) - 2.2)
+		for one: Dictionary in _about["winds"]:
+			least = minf(least, minf(Terrain.pair(one["at"]).distance_to(at), Terrain.pair(one["to"]).distance_to(at)) - 2.0)
 	return least
 
 
