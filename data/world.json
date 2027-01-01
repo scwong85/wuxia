@@ -1110,7 +1110,7 @@
 				},
 				{
 					"to": "night",
-					"at": [10, -10.8],
+					"at": [10, -13.6],
 					"needs": ["flag:nights_open"],
 					"closed": "Everybody's in bed at this hour. Or they say they are."
 				},
@@ -3446,7 +3446,7 @@
 			"exits": [
 				{
 					"to": "library",
-					"at": [10, -10.8],
+					"at": [10, -13.6],
 					"needs": ["!task:barefeet", "!task:suspects"],
 					"closed": "Not yet. Somebody's up."
 				}

@@ -151,6 +151,7 @@
 		"tiger": { "part": "Tooth", "thing": "#f0e8d4", "cord": "#96523c" },
 		"bead": { "part": "Beads", "thing": "#7a3b2a", "cord": "#7a3b2a" },
 		"plain": { "blade": "#d8d5cc" },
+		"hush": { "blade": "#8f979f" },
 		"cold_iron": { "blade": "#a5c8e4" },
 		"tassel": { "tassel": "#cf3022" },
 		"whetstone": { "blade": "#ffffff" },

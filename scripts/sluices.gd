@@ -262,10 +262,7 @@ func _come_down(one: Dictionary, far: float) -> void:
 			_game.camera.kick(Vector3.DOWN, 0.5)
 			_game.zone._remark("hammer", "", _about["hammer"])
 		elif who == _game.hero:
-			var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
-			move["damage"] = _game.hero.most_health * 0.1 / (Damage.BASE * _game.hero.vigour())
-			move["unparryable"] = true
-			HitResolver.settle(_game.hero, _game.hero, move, Vector3.BACK, true)
+			SetPiece.strike(_game.hero, Vector3.BACK, 0.1)
 
 
 # --- The gates

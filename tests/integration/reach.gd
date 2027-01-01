@@ -27,10 +27,10 @@ func _everybody_can_be_reached(first: int) -> void:
 				var at: Vector2 = World.arrival({"area": id, "from": other})
 				spots.append([at.x, at.y])
 		var start: Array = StyleData.place(World.area(id)["place"])["start"]
-		var reached: Array[Vector3] = [Vector3(start[0], 0, start[1])]
+		var reached: Array[Vector3] = [land.footing(Terrain.pair(start), land.low)]
 		var known: Dictionary[Vector2i, bool] = {}
 		var next: int = 0
-		var wanted: Array = spots.map(func(spot: Array) -> Vector3: return land.footing(Terrain.pair(spot), 0.6))
+		var wanted: Array = spots.map(func(spot: Array) -> Vector3: return land.footing(Terrain.pair(spot), land.low))
 		while next < reached.size() and not wanted.is_empty():
 			var from: Vector3 = reached[next]
 			next += 1
@@ -45,6 +45,6 @@ func _everybody_can_be_reached(first: int) -> void:
 						reached.append(there)
 						wanted = wanted.filter(func(one: Vector3) -> bool: return one.distance_to(there) >= 1.8)
 		for spot: Array in spots:
-			var stand: Vector3 = land.footing(Terrain.pair(spot), 0.6)
+			var stand: Vector3 = land.footing(Terrain.pair(spot), land.low)
 			assert_lt(Vector2(stand.x - spot[0], stand.z - spot[1]).length(), 0.8, "%s: nobody can stand at %s" % [id, spot])
 			assert_true(reached.any(func(one: Vector3) -> bool: return one.distance_to(stand) < 1.8), "%s: %s cannot be reached" % [id, spot])

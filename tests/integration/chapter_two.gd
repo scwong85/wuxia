@@ -56,9 +56,11 @@ func _stand(at: Vector3, seconds: float = 0.2) -> void:
 
 
 func _clear_the_land() -> void:
-	for band: Band in game.bands:
+	for i: int in game.bands.size():
+		var band: Band = game.bands[i]
 		if not band.about.has("wave"):
 			band.gone = true
+			World.beat(game.area(), i, game.record)  # or the next step of the story brings them back
 			game.take_away(band.scatter())
 
 

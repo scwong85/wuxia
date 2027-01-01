@@ -284,10 +284,15 @@ func companion(id: String) -> Follower:
 
 ## A blow that nobody strikes, on this game's own hero: `share` is how much of all their health it takes, whatever their level.
 func strike_hero(way: Vector3, share: float) -> void:
+	strike(_game.hero, way, share)
+
+
+## The same for what belongs to a whole land.
+static func strike(hero: Fighter, way: Vector3, share: float) -> void:
 	var move: Dictionary = StyleData.find_move("foe_axe.split").duplicate()
-	move["damage"] = _game.hero.most_health * share / (Damage.BASE * _game.hero.vigour())
+	move["damage"] = hero.most_health * share / (Damage.BASE * hero.vigour())
 	move["unparryable"] = true
-	HitResolver.settle(_game.hero, _game.hero, move, way, true)
+	HitResolver.settle(hero, hero, move, way, true)
 
 
 ## Tells the others, and does it.

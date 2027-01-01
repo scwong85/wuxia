@@ -169,7 +169,7 @@ func test_three_kites_go_home() -> void:
 				continue
 			_stand(game.zone._place_of(i), 0.2)
 			var can: Dictionary = game.nearby()
-			assert_true(can.has("call"), "%s at %s, hero %s" % [id, game.zone._place_of(i), game.hero.position])
+			assert_true(can.has("call"), "%s at %s, hero %s, fight %s, foes %s, used %s, talk %s" % [id, game.zone._place_of(i), game.hero.position, game.in_fight(), game.foes, game.zone.my["used"], game.talk.open()])
 			if can.has("call"):
 				(can["call"] as Callable).call()
 				_run(0.2)
