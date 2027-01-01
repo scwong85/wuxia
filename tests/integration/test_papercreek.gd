@@ -43,7 +43,7 @@ func test_the_water_takes_those_in_the_bed_and_puts_the_hero_out() -> void:
 	for band: Band in game.bands:
 		if Fighter.flat(band.spot).distance_to(Vector2(24, -50)) < 3.0:
 			camp = band
-	_stand(Vector3(24, 0, -44), 0.5)
+	_stand(Vector3(28, 0, -38), 0.5)  # out of their sight, or they climb out to fight
 	assert_true(camp.here)
 	game.zone.sluices._turn(0)
 	_run(8.0)
