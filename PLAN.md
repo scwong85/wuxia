@@ -943,7 +943,8 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.
 - A chapter in `data/world.json` names the best grade that can be found in it (`finest`) and the highest difficulty that shops and smiths work for (`goods`), whatever the level of the hero. Chapter 1: 珍品 and 2. **Every new chapter needs both.**
 - What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). The same for chapter 2, with what to look at when testing: [chapter 2 guide](docs/arc-1-chapter2-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
-- Chapter 2, planned and not built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
+- Chapter 3, planned and not built, waiting for the user's review: [chapter 3 as a game](docs/arc-1-chapter3-play.md), with its script in Chinese and English. Two new lands (water that is steered, wind that carries), a night of rain on four roofs, and the answer to where the flood was.
+- Chapter 2, built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
 
 Built: a piece can carry +2 to +5 of an attribute, up to 10 from everything worn, and these count for the milestones. 软甲 holds off 外功 and 道袍 内劲. The bag says when a change brings or costs a milestone.
 
