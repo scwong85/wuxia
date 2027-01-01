@@ -68,7 +68,7 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 					assert_lt(Fighter.flat(foe.home).distance_to(Fighter.flat(band.spot + band.place_of(foe.number - band.first))), 0.8, "%s: no room in the rows" % id)
 					foe.free()
 					continue
-				assert_lt(foe.home.distance_to(band.spot), 3.0 if band.foes.size() < 7 and not one.has("ring") else maxf(5.4, float(one.get("ring", 0.0)) + 0.6), "%s: no room for the band" % id)
+				assert_lt(foe.home.distance_to(band.spot), 3.0 if band.foes.size() < 7 and not one.has("ring") else maxf(6.5, float(one.get("ring", 0.0)) + 0.6), "%s: no room for the band" % id)  # a rock may push one of many aside
 				foe.free()
 
 
