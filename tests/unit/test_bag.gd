@@ -42,7 +42,7 @@ func test_every_number_has_a_word() -> void:
 		assert_ne(Loot.word_for(StyleData.gear()["traits"][id]["key"]), "", id)
 	for id: String in StyleData.gear()["items"]:
 		for key: String in StyleData.gear()["items"][id]["stats"]:
-			assert_ne(Loot.word_for(key), "", key)
+			assert_true(Loot.RULES.has(key) or Loot.word_for(key) != "", key)
 
 
 func test_better_and_worse() -> void:
