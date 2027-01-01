@@ -104,6 +104,7 @@ func _name_and_school(list: Node) -> void:
 	field.placeholder_text = "Name"
 	field.text = name
 	field.max_length = 14
+	WebApp.lets_type(field, "Name")
 	field.custom_minimum_size = Vector2(280, 48)
 	field.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	field.text_changed.connect(func(text: String) -> void: name = text)

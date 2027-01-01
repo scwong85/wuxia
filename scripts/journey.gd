@@ -53,6 +53,7 @@ var _people: Dictionary[String, Person] = {}  ## who stands in this area, see Wo
 var _finds: Dictionary[int, Node3D] = {}  ## what lies here to be picked up, see World
 var _standing: String = ""  ## who and what is here, to notice when the story changes it
 var _shelter: String = World.home()  ## the last peaceful area, where somebody brings a hero who was struck down
+var _joins_next: bool = false  ## the hero is being changed on the way to a room of friends
 var _may_leave: bool = false  ## everybody has stepped away from the exits since the party came here
 var _board: Node3D
 var _remedy_in: float = 0.0  ## until the next medicine
@@ -130,6 +131,13 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		else:
 			title = panel
 	title.chosen.connect(_on_chosen)
+	title.chosen.connect(func(_slot: int, _hero: HeroRecord) -> void:
+		hud.party.visible = hud.party.visible or _joins_next
+		_joins_next = false)
+	hud.party.hero_now = func() -> String: return Words.say("%s, level %d") % [record.name, record.level()] if record != null and slot > 0 and not in_run() else ""
+	hud.party.wants_hero.connect(func() -> void:
+		_joins_next = true
+		leave_hero())
 	title.chosen.connect(func(_slot: int, _hero: HeroRecord) -> void: _show_the_way())
 	_set_out = Button.new()
 	_set_out.theme = PaperTheme.make(24)

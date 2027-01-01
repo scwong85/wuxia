@@ -35,3 +35,18 @@ static func update() -> void:
 static func update_unasked() -> void:
 	if has_update() and _ask("!sessionStorage.getItem('wuxiaUpdated') && (sessionStorage.setItem('wuxiaUpdated', '1'), true)"):
 		update()
+
+
+## The keyboard of a phone does not come up reliably for a field inside the game, so there the browser asks for the text.
+static func lets_type(field: LineEdit, question: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	field.virtual_keyboard_enabled = false
+	field.gui_input.connect(func(event: InputEvent) -> void:
+		var press: InputEventMouseButton = event as InputEventMouseButton
+		if press == null or press.pressed or press.button_index != MOUSE_BUTTON_LEFT or not Settings.on_touch:
+			return
+		var answer: Variant = JavaScriptBridge.eval("window.prompt(%s, %s)" % [JSON.stringify(Words.say(question)), JSON.stringify(field.text)], true)
+		if answer is String:
+			field.text = (answer as String).left(field.max_length) if field.max_length > 0 else str(answer)
+			field.text_changed.emit(field.text))
