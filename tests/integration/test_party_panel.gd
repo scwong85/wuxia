@@ -79,3 +79,23 @@ func test_another_hero_can_be_chosen_first() -> void:
 	assert_false(game.hud.party.visible)
 	game.title.chosen.emit(0, HeroRecord.begin("Lan", 0, "qingyan"))
 	assert_true(game.hud.party.visible, "and on to the room")
+
+
+func test_a_guest_keeps_their_own_place() -> void:
+	_begin()
+	await wait_physics_frames(5)
+	var own: String = game.record.area
+	game.shared.keeper = 2  # somebody else leads
+	Party.me = 1
+	Party.state = Party.State.TOGETHER
+	Party.members = {1: Party.tidy({}), 2: Party.tidy({})}
+	assert_false(game.shared.keeps())
+	game.plan = World.plan_to("reeds", "", 2)
+	game._arrived()
+	assert_eq(game.record.area, own)
+	assert_true(game.record.story.seen.has("reeds"), "but the visit counts")
+	game._story_leads_to("library")
+	assert_eq(game.record.area, "library", "the own story goes on")
+	Party.leave()
+	await wait_until(func() -> bool: return game.area() == "library", 5.0)
+	assert_eq(game.area(), "library")
