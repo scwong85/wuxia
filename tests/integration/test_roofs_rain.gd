@@ -134,6 +134,19 @@ func test_he_cuts_moves_out_and_they_come_back() -> void:
 	assert_eq(fight.man().state, Fighter.Kind.BROKEN)
 
 
+func test_the_far_end_of_the_roof_belongs_to_the_fight() -> void:
+	var fight: RulerFight = _ruler()
+	var last: int = 0
+	var began_anew: int = 0
+	for i: int in 130:
+		game.hero.position = Vector3(fight.middle().x - 10.5, game.hero.position.y, fight.middle().y)
+		_run(0.1)
+		began_anew += int(fight.turn < last or not fight.fights())
+		last = fight.turn
+	assert_gt(last, 0)
+	assert_eq(began_anew, 0, "he neither gives up nor starts anew")
+
+
 func test_a_lost_move_comes_back_by_itself() -> void:
 	var fight: RulerFight = _ruler()
 	game.hero.cut.append("ultimate")

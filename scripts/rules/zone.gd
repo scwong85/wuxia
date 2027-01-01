@@ -12,6 +12,7 @@ const PREFIX: String = "zone/"
 const TRIES: int = 26
 
 var _about: Dictionary
+var _people: Array[Vector2] = []  ## where somebody stands or arrives: no group by chance comes near enough to notice them
 var _made: Dictionary
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _taken: Array[Vector3] = []  ## x, z and radius of what stands there
@@ -46,6 +47,7 @@ static func from_name(place: String) -> Dictionary:
 
 func make(id: String, zone_seed: int) -> Dictionary:
 	_about = about(id)
+	_find_people(id)
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
 		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
@@ -180,6 +182,9 @@ func _scatter() -> void:
 	for rule: Dictionary in _about.get("scatter", []):
 		var reach: float = float(piece(rule["piece"])["reach"])
 		var fights: bool = piece(rule["piece"]).has("bands")
+		var sees: float = 0.0
+		for one: Dictionary in piece(rule["piece"]).get("bands", []):
+			sees = maxf(sees, Terrain.pair(one["at"]).length() + _notices(one))
 		for i: int in int(rule["count"]):
 			var best: Vector2 = Vector2.INF
 			var far: float = 12.0
@@ -188,7 +193,7 @@ func _scatter() -> void:
 				var gap: float = INF
 				for other: Vector2 in spots:
 					gap = minf(gap, other.distance_to(at))
-				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0 and not (fights and _is_quiet(at)) and not _is_neat(at):
+				if gap > far and _room(at) > reach and _from_road(at) > float(rule["road"]) and at.distance_to(Terrain.pair(_about["start"])) > 22.0 and not (fights and (_is_quiet(at) or _disturbs(at, sees))) and not _is_neat(at):
 					best = at
 					far = gap
 			if best == Vector2.INF:
@@ -259,9 +264,34 @@ func _band(one: Dictionary) -> void:
 	_made["bands"].append(one)
 
 
+## How far from its place a group may notice somebody.
+func _notices(band: Dictionary) -> float:
+	return float(band.get("roam", 3.0)) + float(band.get("sight", Band.SIGHT)) + 0.5
+
+
+func _disturbs(at: Vector2, reach: float) -> bool:
+	return _people.any(func(who: Vector2) -> bool: return who.distance_to(at) < reach)
+
+
+func _find_people(id: String) -> void:
+	var world: Dictionary = StyleData.world()
+	for area: String in world["areas"]:
+		if world["areas"][area].get("zone", "") != id:
+			continue
+		for one: Dictionary in world["areas"][area]["exits"]:
+			var at: Vector2 = Terrain.pair(one["at"])
+			_people.append(at - at.normalized() * 3.2)  # see World.arrival
+		for who: String in world["people"]:
+			if world["people"][who]["area"] == area and not world["people"][who].has("here"):
+				_people.append(Terrain.pair(world["people"][who]["at"]))
+
+
 ## Groups spread themselves out: each goes to that one of several places by chance which is furthest from all others.
 func _groups() -> void:
 	var rule: Dictionary = _about["groups"]
+	var reach: float = 0.0
+	for one: Dictionary in rule["usual"] + rule["strong"]:
+		reach = maxf(reach, _notices(one))
 	var spots: PackedVector2Array = []
 	for one: Dictionary in _made["bands"]:
 		spots.append(Terrain.pair(one["at"]))
@@ -280,7 +310,7 @@ func _groups() -> void:
 			var gap: float = INF
 			for other: Vector2 in spots:
 				gap = minf(gap, other.distance_to(at))
-			if gap <= far or _room(at) < 3.2 or at.distance_to(Terrain.pair(_about["start"])) < float(rule["calm"]) * (2.4 if great else 1.0) or _is_quiet(at):
+			if gap <= far or _room(at) < 3.2 or at.distance_to(Terrain.pair(_about["start"])) < float(rule["calm"]) * (2.4 if great else 1.0) or _is_quiet(at) or _disturbs(at, reach):
 				continue
 			if _made["marks"].any(func(mark: Dictionary) -> bool: return Terrain.pair(mark["at"]).distance_to(at) < 17.0):
 				continue

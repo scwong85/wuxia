@@ -24,6 +24,7 @@ const DULL: float = 0.26
 const OPENED: float = 1.5
 const HURTS: float = 0.06
 const REACH: float = 3.6
+const STAYS: float = 24.0
 const MOVES: PackedStringArray = ["strong", "ultimate", "swap"]
 const RED: Color = Color(0.80, 0.12, 0.10)
 
@@ -109,6 +110,8 @@ func tick(delta: float) -> void:
 				band().alarm = 5.0
 				band().notice()
 		return
+	if _heroes().any(func(one: Fighter) -> bool: return one.alive() and one.position.distance_to(place([0, 0])) < STAYS):
+		band().alarm = 1.0  # the whole roof is his: whoever keeps off his lines at the far end is still in the fight
 	_since += delta
 	_give_back_in_time(delta)
 	if _game.tide != _tide and _game.tide >= FIRST and _game.tide < FIRST + 8 * TURNS * 5:

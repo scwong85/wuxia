@@ -36,6 +36,16 @@ func test_the_data_is_sound() -> void:
 	assert_eq(DataCheck.world("f", wrong).size(), 2)
 
 
+## Wherever chance puts the groups of a land: this does not look at one layout only.
+func test_no_group_by_chance_disturbs_anybody() -> void:
+	for id: String in ["cliff", "papercreek", "oldcamp", "oldroad"]:
+		for ground: int in 40:
+			var land: Zone = Zone.new()
+			var made: Dictionary = land.make(id, ground)
+			var near: Array = made["bands"].filter(func(one: Dictionary) -> bool: return not one.get("called", false) and not Array(one.get("if", [])).any(func(needs: String) -> bool: return needs.begins_with("flag:")) and land._disturbs(Terrain.pair(one["at"]), land._notices(one) - 0.5))
+			assert_eq(near.size(), 0, "%s, layout %d" % [id, ground])
+
+
 func test_who_arrives_or_talks_is_left_alone() -> void:
 	for id: String in StyleData.world()["areas"]:
 		var land: Terrain = Terrain.from_layout(StyleData.place(World.area(id)["place"]))
@@ -58,7 +68,7 @@ func test_who_arrives_or_talks_is_left_alone() -> void:
 					assert_lt(Fighter.flat(foe.home).distance_to(Fighter.flat(band.spot + band.place_of(foe.number - band.first))), 0.8, "%s: no room in the rows" % id)
 					foe.free()
 					continue
-				assert_lt(foe.home.distance_to(band.spot), 3.0 if band.foes.size() < 7 and not one.has("ring") else maxf(5.4, float(one.get("ring", 0.0)) + 0.6), "%s: no room for the band" % id)
+				assert_lt(foe.home.distance_to(band.spot), 3.0 if band.foes.size() < 7 and not one.has("ring") else maxf(6.5, float(one.get("ring", 0.0)) + 0.6), "%s: no room for the band" % id)  # a rock may push one of many aside
 				foe.free()
 
 

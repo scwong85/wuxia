@@ -1,6 +1,6 @@
 # Chapter 3 guide · what is in the game now
 
-**The whole of chapter 3, 缺页 The Missing Pages** (version 0.45.0): the main story, five side quests, and the watch on the roofs. Contains spoilers. The plan is [chapter 3 as a game](arc-1-chapter3-play.md).
+**The whole of chapter 3, 缺页 The Missing Pages** (version 0.45.1): the main story, five side quests, and the watch on the roofs. Contains spoilers. The plan is [chapter 3 as a game](arc-1-chapter3-play.md).
 
 **Where it ends:** at night on Yan's bookcase, with half a line of print. Chapter 4 is not built.
 
@@ -43,7 +43,7 @@ The most important first. The bots and tests can't judge these things.
 | **The vatman** | Turn the gates marked in gold, so that muddy water runs into his vat. It spoils his sheet, everybody wakes, and he stands open | Nearly three times as long, and more wounds |
 | **The nine chests** | When the streamer stands out straight and turns to gold, strike the umbrellas, and the wind takes them | Chests fall. You can't fail |
 | **Four Roofs** | An eave that stops dripping has somebody on it. Strike there | Books are lost. You can't fail, but all 74 caught is remembered |
-| **The man with the ruler** | Keep off the red line. After two misses there is gold in his sleeve: strike, and he stands open | He cuts your strong attack, your ultimate and your swap out of you, each for 25 seconds. About twice the wounds |
+| **The man with the ruler** | Keep off the red line. After two misses there is gold in his sleeve: strike, and he stands open | He cuts your strong attack, your ultimate and your swap out of you, each for 25 seconds. Two to three times as long, and about three times the wounds |
 
 **Who belongs on which roof:** Pebble on the copying hall, Mo on the book tower, Little Shuang on the north gate, Big Zhu on the long gallery. In the right place a pupil catches every second one who gets past you. The friendly bouts tell you why.
 
