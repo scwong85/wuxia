@@ -49,6 +49,8 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_rng.seed = hash([id, zone_seed])
 	_made = {"half": _about["half"], "start": _about["start"], "solids": _about.get("solids", []).duplicate(), "water": _about.get("water", []).duplicate(),
 		"props": _about.get("props", []).duplicate(), "plants": _about.get("plants", []).duplicate(), "paint": [], "bands": [], "spots": [], "marks": _about["marks"], "green": _about.get("green", false)}
+	if _about.has("aloft"):
+		_made["aloft"] = _about["aloft"]
 	if _about.get("abyss", false):
 		_made["abyss"] = true
 		_made["floors"] = _about["floors"]

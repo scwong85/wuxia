@@ -374,6 +374,9 @@ func _draw_arts(hero: Fighter) -> void:
 		for j: int in 2:
 			var button: String = ["strong", "ultimate"][j]
 			var at: Vector2 = middle + Vector2(-38 + j * 76, 0) if i == 0 else middle + Vector2(118 + j * 44, 8)
+			if hero.cut.has(button):
+				SignGauge.blank(_bars, at, r)
+				continue
 			var wait: float = hero.kit.wait(style, button)
 			var ink: Color = PaperTheme.INK if j == 0 else PaperTheme.SEAL
 			if i == 0 and j == 0 and hero.kit.opening > 0.0:

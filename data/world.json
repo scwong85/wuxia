@@ -1125,6 +1125,12 @@
 					"at": [-46, -68],
 					"needs": ["flag:mender_asked"],
 					"closed": "An old path goes up behind the bamboo. Nobody has walked on it for a long time."
+				},
+				{
+					"to": "rain",
+					"at": [-26, 26.6],
+					"needs": ["task:fourroofs", "!task:fourroofs=0", "!task:fourroofs=3"],
+					"closed": "The other ladder goes up to the great hall. There's nothing up there now but pigeons."
 				}
 			],
 			"music": "calm",
@@ -1544,6 +1550,20 @@
 					"if": ["task:accused=7"],
 					"near": [0, 8, 7],
 					"then": ["scene:one_foot"]
+				},
+				{
+					"id": "tonight",
+					"say": [],
+					"if": ["task:fourroofs=0"],
+					"near": [0, 8, 7],
+					"then": ["scene:tonight"]
+				},
+				{
+					"id": "dawn",
+					"say": [],
+					"if": ["task:fourroofs=3"],
+					"near": [0, 9, 8],
+					"then": ["scene:dujian"]
 				}
 			],
 			"back": 4.5,
@@ -4017,6 +4037,28 @@
 					"then": ["scene:windlass_told"]
 				}
 			]
+		},
+		"rain": {
+			"name": "四檐雨",
+			"english": "Four Roofs",
+			"zone": "fourroofs",
+			"inside": true,
+			"map": [0.47, 0.84],
+			"exits": [
+				{
+					"to": "library",
+					"at": [10.6, 4.6],
+					"needs": ["!task:fourroofs"],
+					"closed": "Not yet. It's still dark."
+				}
+			],
+			"music": "road",
+			"air": "water",
+			"light": "#a9b4cc",
+			"back": 3,
+			"company": [{ "who": "yan", "if": ["task:fourroofs"] }],
+			"crowd": [],
+			"beats": []
 		}
 	},
 	"people": {
@@ -4504,6 +4546,15 @@
 			"clip": "hold_tall",
 			"look": 21,
 			"moves": [
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "!task:fourroofs=0"],
+					"area": "rain",
+					"at": [-24.6, 4.6],
+					"turn": 10,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
 				{
 					"if": ["task:accused=7"],
 					"area": "library",
@@ -5203,6 +5254,22 @@
 			"carries": "book",
 			"moves": [
 				{
+					"if": ["task:fourroofs=3"],
+					"area": "library",
+					"at": [0, 2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:fourroofs"],
+					"area": "library",
+					"at": [0.44, 3.63],
+					"turn": 17,
+					"clip": "sit_floor",
+					"stays": true
+				},
+				{
 					"area": "library",
 					"at": [0, -0.52],
 					"turn": 0,
@@ -5506,6 +5573,22 @@
 			"weapon": "Dagger",
 			"clip": "hold_low",
 			"moves": [
+				{
+					"if": ["task:fourroofs=3"],
+					"area": "library",
+					"at": [-1.8, 1.6],
+					"turn": 20,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:fourroofs"],
+					"area": "library",
+					"at": [1.5, 2.22],
+					"turn": 89,
+					"clip": "sit_floor",
+					"stays": true
+				},
 				{
 					"area": "library",
 					"at": [-1.55, -0.52],
@@ -5836,6 +5919,22 @@
 			"weapon": "Spear",
 			"clip": "hold_tall",
 			"moves": [
+				{
+					"if": ["task:fourroofs=3"],
+					"area": "library",
+					"at": [1.9, 1.7],
+					"turn": -20,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:fourroofs"],
+					"area": "library",
+					"at": [0.48, 0.78],
+					"turn": 161,
+					"clip": "sit_floor",
+					"stays": true
+				},
 				{
 					"area": "library",
 					"at": [1.7, -1.1],
@@ -6196,6 +6295,22 @@
 			"clip": "hold_low",
 			"moves": [
 				{
+					"if": ["task:fourroofs=3"],
+					"area": "library",
+					"at": [3.2, 2.4],
+					"turn": -40,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:fourroofs"],
+					"area": "library",
+					"at": [-1.2, 1.3],
+					"turn": 233,
+					"clip": "sit_floor",
+					"stays": true
+				},
+				{
 					"area": "library",
 					"at": [2.95, 0.9],
 					"turn": -90,
@@ -6526,6 +6641,22 @@
 			"clip": "hand_on_hip",
 			"carries": "bowl",
 			"moves": [
+				{
+					"if": ["task:fourroofs=3"],
+					"area": "library",
+					"at": [-3.2, 2.4],
+					"turn": 40,
+					"clip": "idle",
+					"stays": true
+				},
+				{
+					"if": ["task:fourroofs"],
+					"area": "library",
+					"at": [-1.23, 3.06],
+					"turn": 305,
+					"clip": "sit_floor",
+					"stays": true
+				},
 				{
 					"area": "library",
 					"at": [-2.95, 0.9],
@@ -9112,6 +9243,42 @@
 			"here": ["done:suspects"],
 			"moves": [
 				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at3_mo"],
+					"area": "rain",
+					"at": [6, 14.4],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at2_mo"],
+					"area": "rain",
+					"at": [27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at1_mo"],
+					"area": "rain",
+					"at": [1.5, -17],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at0_mo"],
+					"area": "rain",
+					"at": [-27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
 					"if": ["flag:spar_mo", "!flag:bested_mo"],
 					"area": "library",
 					"at": [29, 25],
@@ -9146,6 +9313,42 @@
 			"here": ["done:suspects"],
 			"moves": [
 				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at3_zhu"],
+					"area": "rain",
+					"at": [6, 14.4],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at2_zhu"],
+					"area": "rain",
+					"at": [27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at1_zhu"],
+					"area": "rain",
+					"at": [1.5, -17],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at0_zhu"],
+					"area": "rain",
+					"at": [-27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
 					"if": ["flag:spar_zhu", "!flag:bested_zhu"],
 					"area": "library",
 					"at": [43.4, 27],
@@ -9179,6 +9382,42 @@
 			"clip": "arms_folded",
 			"here": ["done:suspects"],
 			"moves": [
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at3_shuang"],
+					"area": "rain",
+					"at": [6, 14.4],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at2_shuang"],
+					"area": "rain",
+					"at": [27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at1_shuang"],
+					"area": "rain",
+					"at": [1.5, -17],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at0_shuang"],
+					"area": "rain",
+					"at": [-27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
 				{
 					"if": ["flag:spar_shuang", "!flag:bested_shuang"],
 					"area": "library",
@@ -9215,6 +9454,42 @@
 			"clip": "arms_folded",
 			"here": ["done:suspects"],
 			"moves": [
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at3_pebble"],
+					"area": "rain",
+					"at": [6, 14.4],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at2_pebble"],
+					"area": "rain",
+					"at": [27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at1_pebble"],
+					"area": "rain",
+					"at": [1.5, -17],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
+				{
+					"if": ["task:fourroofs", "!task:fourroofs=3", "flag:at0_pebble"],
+					"area": "rain",
+					"at": [-27, 4.2],
+					"turn": 0,
+					"clip": "idle",
+					"stays": true,
+					"high": true
+				},
 				{
 					"if": ["flag:spar_pebble", "!flag:bested_pebble"],
 					"area": "library",
@@ -9482,6 +9757,50 @@
 				},
 				{
 					"text": "You hold the string, and it pulls a little. That's all I ever wanted from it."
+				}
+			]
+		},
+		"ruler": {
+			"name": "执尺人",
+			"english": "The Man with the Ruler",
+			"body": "Assassin",
+			"area": "rain",
+			"at": [0, 0],
+			"turn": 0,
+			"here": ["flag:never_there"],
+			"talk": [{ "text": "…" }]
+		},
+		"dujian": {
+			"name": "杜简",
+			"english": "Du Jian",
+			"body": "Hero",
+			"area": "library",
+			"at": [6.4, -14.4],
+			"turn": -30,
+			"here": ["flag:ruler_down"],
+			"look": 23,
+			"clip": "idle",
+			"talk": [
+				{
+					"if": ["!flag:dujian_met"],
+					"text": [
+						"~He had his sleeves rolled up, and he was putting books back. He didn't have to look at the labels. “Is it still raining?” he asked you. “I've put a bucket under the third beam. It always starts there.”",
+						"~There was no bucket. Somebody had mended that beam eighteen years ago. You went and got one, and you put it there."
+					],
+					"then": ["flag:dujian_met", "xp:20"]
+				},
+				{
+					"text": "I'm writing something, you know. About this year, every day of it. I haven't got far. It's only spring."
+				}
+			],
+			"moves": [
+				{
+					"if": ["task:fourroofs=3"],
+					"area": "library",
+					"at": [0.2, 6.2],
+					"turn": 180,
+					"clip": "idle",
+					"stays": true
 				}
 			]
 		}
@@ -10831,7 +11150,46 @@
 			"english": "Four Roofs",
 			"about": "They're coming tonight, in the rain, and nobody can see them.",
 			"area": "library",
-			"steps": [{ "text": "They're coming tonight", "goal": "flag:dogs_quiet", "at": [0, 8] }],
+			"steps": [
+				{
+					"text": "The books are home. Everybody is in the great hall",
+					"goal": "flag:tonight_told",
+					"at": [0, 8]
+				},
+				{
+					"text": "Up on the roofs. Hold them until morning",
+					"goal": "flag:roofs_held",
+					"at": [-2, 1.5],
+					"area": "rain"
+				},
+				{
+					"text": "Beat the man with the ruler",
+					"goal": "flag:ruler_down",
+					"at": [4, 0],
+					"area": "rain"
+				},
+				{
+					"text": "Take him down into the house",
+					"goal": "flag:dujian_home",
+					"at": [0, 8],
+					"area": "library"
+				}
+			],
+			"gives": ["xp:1000", "silver:160", "named:hush", "choose:gear", "start:theflood"],
+			"story": true
+		},
+		"theflood": {
+			"name": "大水",
+			"english": "The Flood",
+			"about": "There's black water under the house, and something lies at the bottom of it.",
+			"area": "library",
+			"steps": [
+				{
+					"text": "There's something under the house",
+					"goal": "flag:lotus_seen",
+					"at": [0, 8]
+				}
+			],
 			"gives": ["xp:10"],
 			"story": true
 		}
@@ -13659,6 +14017,208 @@
 				{ "who": "", "text": "The rain came down harder." }
 			],
 			"then": ["flag:foot_shown"]
+		},
+		"ruler_comes": {
+			"lines": [
+				{
+					"who": "",
+					"text": "It was still raining. You could see it. You just couldn't hear it land."
+				},
+				{
+					"who": "",
+					"text": "There was somebody on the ridge of the great hall. He hadn't brought an umbrella. The rain came down to him and then went to the left and the right, very tidily, as though somebody had trimmed it. You knew him. He'd had a book under his arm the first time, and he'd bowed to you like a man you'd be meeting again."
+				},
+				{ "who": "ruler", "text": "And here we are." },
+				{
+					"who": "",
+					"text": "He drew an iron ruler out of his sleeve, a foot long and worn as bright as a spoon. In his other hand he had a little knife, the kind you use for paper."
+				},
+				{
+					"who": "ruler",
+					"text": "You've done this very well. I used to guard these roofs. When I was a boy."
+				}
+			]
+		},
+		"ruler_talks": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The ruler dropped on the tiles. It slid all the way down the roof, ringing, and off the edge, and there was a small splash. He put out his hand after it. The rain fell on his hand. You saw him notice. He hadn't been wet all night."
+				},
+				{
+					"who": "",
+					"text": "“They were mine, those nine pages,” he said. He'd sat down on the ridge, and you couldn't have said whether he was talking to you or to the ruler. “I wrote them. It took me all one winter. I put down every day of it."
+				},
+				{
+					"who": "",
+					"text": "And I showed it to them, and this one said it was wrong, and that one said it was wrong, and down there in that hall, on account of my nine pages, somebody drew a sword.” He wiped his face with a dripping sleeve. “So you tell me,” he said. “What's more important? The book, or the people?”"
+				},
+				{
+					"who": "",
+					"text": "You didn't get to answer. His face had gone empty. You'd seen that happen before, to men in gray. Something got up and walked out of there, and it didn't even shut the door."
+				},
+				{
+					"who": "",
+					"text": "He looked around at the roofs, and the rain, and you. There was gray in his hair. But they were a young man's eyes, they were twenty-five if they were a day, and they were worried."
+				},
+				{
+					"who": "ruler",
+					"text": "The roof's leaking. Does the master know? Did they get the books downstairs?"
+				}
+			],
+			"then": ["go:library"]
+		},
+		"tonight": {
+			"lines": [
+				{
+					"who": "m_jiu",
+					"text": "Other times, they came to borrow. This isn't borrowing. There's sixty or seventy of them over there, with umbrellas."
+				},
+				{ "who": "", "text": "She shut her eyes and listened. “Seventy-four,” she said." },
+				{
+					"who": "",
+					"text": "The books were home, nine chests in a row down the middle of the hall. Everything those people wanted was in one place. You'd have come, too."
+				},
+				{
+					"who": "m_shen",
+					"text": "The five of us can't fight. They don't hit very hard. They talk. If one of us ever says it along with them, there's nobody in this house who could stop him."
+				},
+				{ "who": "m_huo", "text": "So what do we do? Sit here?" },
+				{
+					"who": "",
+					"text": "When you think back to that night, it's always the first thing you see. There were the five best fighters in the world, with wax in their ears and dishrags over their eyes, sitting in a ring on the floor, and all of them tied by the wrist to the same piece of rope."
+				},
+				{
+					"who": "",
+					"text": "If one got up, the two on either side would know it. Elder Shi had tied the knots. They were the kind you use on cabbages."
+				},
+				{
+					"who": "m_wenren",
+					"text": "The house is yours, then. Tell me something. How many of the eaves are dripping?"
+				},
+				{ "who": "", "text": "You listened. They were all dripping." },
+				{
+					"who": "m_wenren",
+					"text": "Don't listen to the ones that are. Listen for the one that isn't."
+				},
+				{
+					"who": "",
+					"text": "The copying hall is the lowest. They can step right over from the shore. You want somebody who stays where he's put. Who goes there?",
+					"answers": [
+						{ "text": "Pebble", "then": ["flag:at0_pebble"] },
+						{ "text": "Mo", "then": ["flag:at0_mo"] },
+						{ "text": "Little Shuang", "then": ["flag:at0_shuang"] },
+						{ "text": "Big Zhu", "then": ["flag:at0_zhu"] }
+					]
+				},
+				{
+					"who": "",
+					"text": "The book tower is the highest, and as black as a boot. You want somebody who doesn't mind not seeing. Who goes there?",
+					"answers": [
+						{
+							"text": "Pebble",
+							"then": ["flag:at1_pebble"],
+							"if": ["!flag:at0_pebble"]
+						},
+						{ "text": "Mo", "then": ["flag:at1_mo"], "if": ["!flag:at0_mo"] },
+						{
+							"text": "Little Shuang",
+							"then": ["flag:at1_shuang"],
+							"if": ["!flag:at0_shuang"]
+						},
+						{ "text": "Big Zhu", "then": ["flag:at1_zhu"], "if": ["!flag:at0_zhu"] }
+					]
+				},
+				{
+					"who": "",
+					"text": "The north gate has water on both sides. You want somebody who isn't scared of water. Who goes there?",
+					"answers": [
+						{
+							"text": "Pebble",
+							"then": ["flag:at2_pebble"],
+							"if": ["!flag:at0_pebble", "!flag:at1_pebble"]
+						},
+						{
+							"text": "Mo",
+							"then": ["flag:at2_mo"],
+							"if": ["!flag:at0_mo", "!flag:at1_mo"]
+						},
+						{
+							"text": "Little Shuang",
+							"then": ["flag:at2_shuang"],
+							"if": ["!flag:at0_shuang", "!flag:at1_shuang"]
+						},
+						{
+							"text": "Big Zhu",
+							"then": ["flag:at2_zhu"],
+							"if": ["!flag:at0_zhu", "!flag:at1_zhu"]
+						}
+					]
+				},
+				{
+					"who": "",
+					"text": "The long gallery is long and narrow, and they'll have to come in single file. You want somebody with a long reach. Who goes there?",
+					"answers": [
+						{
+							"text": "Pebble",
+							"then": ["flag:at3_pebble"],
+							"if": ["!flag:at0_pebble", "!flag:at1_pebble", "!flag:at2_pebble"]
+						},
+						{
+							"text": "Mo",
+							"then": ["flag:at3_mo"],
+							"if": ["!flag:at0_mo", "!flag:at1_mo", "!flag:at2_mo"]
+						},
+						{
+							"text": "Little Shuang",
+							"then": ["flag:at3_shuang"],
+							"if": ["!flag:at0_shuang", "!flag:at1_shuang", "!flag:at2_shuang"]
+						},
+						{
+							"text": "Big Zhu",
+							"then": ["flag:at3_zhu"],
+							"if": ["!flag:at0_zhu", "!flag:at1_zhu", "!flag:at2_zhu"]
+						}
+					]
+				},
+				{
+					"who": "",
+					"if": ["flag:luo_asked"],
+					"text": "There were eight old men standing on the bridge. They'd shaved for it. “Bridge is ours,” said Big Luo. “You go on up.”"
+				}
+			],
+			"then": ["flag:tonight_told", "go:rain"]
+		},
+		"dujian": {
+			"lines": [
+				{
+					"who": "",
+					"text": "It was getting light. The five of them had untied themselves, and they were rubbing their wrists. Master Wenren pulled the rag off his eyes. He looked up, and he saw who was standing in the door, making a puddle."
+				},
+				{
+					"who": "",
+					"text": "You'd never seen a look like that on anybody that old. He put out a hand, and found the table."
+				},
+				{ "who": "m_wenren", "text": "Du Jian." },
+				{ "who": "dujian", "text": "Master!" },
+				{
+					"who": "",
+					"text": "He came forward to bow, and then he got a good look, and stopped."
+				},
+				{ "who": "dujian", "text": "Master, what's happened to your hair?" },
+				{ "who": "m_wenren", "text": "I slept badly." },
+				{
+					"who": "",
+					"text": "He reached inside his robe and took out a notebook. It wasn't the one he always had with him. This one was so old that it was coming apart, and he'd been wearing it next to his skin."
+				},
+				{
+					"who": "",
+					"text": "There was one line on the first page. Yan was standing beside him, and she read it, because she couldn't help it, and you watched the blood go out of her face."
+				},
+				{ "who": "", "text": "Du Jian, it said. The best pupil I've got." },
+				{ "who": "", "text": "", "at": [17.4, -23], "back": -2 }
+			],
+			"then": ["flag:dujian_home"]
 		}
 	},
 	"chapters": [
@@ -13931,7 +14491,17 @@
 			"finest": 2,
 			"goods": 3,
 			"stones": 0,
-			"tasks": ["barefeet", "suspects", "friendly", "blank", "accused", "words", "kites", "fourroofs"],
+			"tasks": [
+				"barefeet",
+				"suspects",
+				"friendly",
+				"blank",
+				"accused",
+				"words",
+				"kites",
+				"fourroofs",
+				"theflood"
+			],
 			"things": [],
 			"forgets": [
 				"bare_",
@@ -13985,9 +14555,21 @@
 				"told/cliff/",
 				"told/library/rained",
 				"told/library/yell",
-				"told/library/foot"
+				"told/library/foot",
+				"tonight_told",
+				"at0_",
+				"at1_",
+				"at2_",
+				"at3_",
+				"rain_learned",
+				"roofs_",
+				"ruler_",
+				"dujian_",
+				"named/hush",
+				"told/library/tonight",
+				"told/library/dawn"
 			],
-			"places": ["night", "papercreek", "cliff"],
+			"places": ["night", "papercreek", "cliff", "rain"],
 			"motto": "The roofs drip all night. Listen for the one that has stopped.",
 			"painting": ["a_far", "a_near"],
 			"before": {
@@ -14600,6 +15182,14 @@
 			"head": "One foot",
 			"fact": "Shu's foot is twice as large as the one on the windowsill. The real one went under a bench.",
 			"doubt": "Master Wenren saw it. He drank from an empty cup."
+		},
+		{
+			"id": "ruler",
+			"chapter": "three",
+			"if": ["flag:dujian_home"],
+			"head": "The best pupil",
+			"fact": "The man with the ruler is Du Jian. He was Master Wenren's pupil, and he wrote the nine pages himself. Then he cut them out.",
+			"doubt": "He bowed to the book mender and didn't know why. Who has he been bowing to for twenty years?"
 		}
 	],
 	"gifts": { "thirty_one": { "mostQi": 10 }, "kites": { "mostQi": 8 } }

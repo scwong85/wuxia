@@ -2061,5 +2061,40 @@
 		"weight": 0.35,
 		"xp": 14,
 		"leaps": true
+	},
+	"ruler": {
+		"name": "执尺人",
+		"english": "The Man with the Ruler",
+		"body": "Hero",
+		"style": "foe_night",
+		"rank": "boss",
+		"health": 2500,
+		"posture": 620,
+		"speed": 0.85,
+		"keep": [3.6, 5.6],
+		"attacks": [
+			{
+				"moves": ["foe_night.stab", "foe_night.slash", "foe_night.cross"],
+				"reach": [0, 3.6],
+				"weight": 3,
+				"rest": [1.2, 1.9]
+			},
+			{ "moves": ["foe_night.shadow"], "reach": [2.6, 7], "weight": 3, "rest": [1.5, 2.2] },
+			{
+				"moves": ["foe_night.knives"],
+				"reach": [3, 9],
+				"weight": 2,
+				"rest": [1.4, 2],
+				"far": "also"
+			}
+		],
+		"poise": "heavy",
+		"resist": 0.8,
+		"weight": 0.35,
+		"xp": 240,
+		"leaps": true,
+		"gentle": 0.5,
+		"yields": true,
+		"looks": [23]
 	}
 }

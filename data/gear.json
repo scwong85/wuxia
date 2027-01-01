@@ -27,6 +27,15 @@
 		"plain": { "slot": "weapon", "name": "寻常", "english": "Simple", "given": true, "stats": {} },
 		"cold_iron": { "slot": "weapon", "name": "寒铁", "english": "Cold Iron", "stats": { "damage": 0.06 } },
 		"tassel": { "slot": "weapon", "name": "红缨", "english": "Red Tassel", "stats": { "posture": 0.07 } },
+		"hush": {
+			"slot": "weapon",
+			"family": "short",
+			"name": "封口",
+			"english": "Hush",
+			"named": true,
+			"local": true,
+			"stats": { "damage": 0.05, "hush": 4 }
+		},
 		"whetstone": { "slot": "weapon", "name": "百磨", "english": "Honed", "stats": { "reach": 0.05 } },
 		"hemp": { "slot": "robe", "name": "麻衣", "english": "Hemp Robe", "stats": { "life": 0.07 } },
 		"quilted": { "slot": "robe", "name": "夹棉袍", "english": "Quilted Robe", "stats": { "harm": -0.05 } },

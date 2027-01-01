@@ -109,7 +109,7 @@ func _place_of(i: int) -> Vector3:
 
 
 static func _spot(at: Array) -> Vector3:
-	return Fighter.land.footing(Terrain.pair(at), 0.6)
+	return Fighter.land.footing(Terrain.pair(at), Fighter.land.low)
 
 
 # --- Every frame

@@ -3,8 +3,8 @@ extends RefCounted
 ## A fight with rules of its own at one spot of a zone, from "play" of a piece in data/zones.json. Roaming ticks it.
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
-const MOST: int = 1 << 18  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket", "ropes", "holdrope", "swing", "eagle", "race", "crack", "umbrella"]
+const MOST: int = 1 << 20  ## no tide is higher
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket", "ropes", "holdrope", "swing", "eagle", "race", "crack", "umbrella", "roofs", "ruler"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -107,6 +107,10 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return StoneCrack.new(game, index, about)
 		"umbrella":
 			return UmbrellaFlight.new(game, index, about)
+		"roofs":
+			return FourRoofs.new(game, index, about)
+		"ruler":
+			return RulerFight.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -228,7 +232,7 @@ func middle() -> Vector2:
 
 
 func place(at: Array) -> Vector3:
-	return Fighter.land.footing(middle() + Vector2(float(at[0]) * _side(), float(at[1])), 0.6)
+	return Fighter.land.footing(middle() + Vector2(float(at[0]) * _side(), float(at[1])), Fighter.land.low)
 
 
 func _side() -> float:

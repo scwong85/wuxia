@@ -24,6 +24,21 @@ static func over(parent: Node, whom: Fighter) -> LeadMark:
 	return made
 
 
+## The same gold for a place where nobody is to be seen.
+static func spot(parent: Node, at: Vector3) -> Node3D:
+	var ring: MeshInstance3D = MeshInstance3D.new()
+	var flat: PlaneMesh = PlaneMesh.new()
+	flat.size = Vector2.ONE * WIDE * 1.5
+	ring.mesh = flat
+	ring.material_override = Ink.material("lead_ring")
+	parent.add_child(ring)
+	ring.position = at + Vector3(0, 0.35, 0)
+	ring.set_instance_shader_parameter("inner", 0.34)
+	ring.set_instance_shader_parameter("marks", 1.0)
+	ring.set_instance_shader_parameter("closing", 1.0)
+	return ring
+
+
 ## What stands on the screen over them, with an arrow at the edge when they are out of sight.
 static func sign_over(at: Vector3, seal: String = "领", text: String = "This one") -> Dictionary:
 	return {"at": at, "seal": seal, "ink": SignGauge.GOLD, "text": text, "always": true}

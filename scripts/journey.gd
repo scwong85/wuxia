@@ -299,7 +299,7 @@ func _place_people() -> void:
 		var about: Dictionary = World.area(area())["board"]
 		_board = Place.notices()
 		scenery.add_child(_board)
-		_board.position = Fighter.land.footing(Terrain.pair(about["at"]), 0.6)
+		_board.position = Fighter.land.footing(Terrain.pair(about["at"]), Fighter.land.low)
 		_board.rotation.y = deg_to_rad(float(about.get("turn", 0.0)))
 	var finds: Dictionary[int, Dictionary] = {}
 	if record != null and not in_run():
@@ -307,7 +307,7 @@ func _place_people() -> void:
 	for i: int in finds:
 		var lies: Node3D = Place.single(finds[i]["prop"])
 		scenery.add_child(lies)
-		lies.position = Fighter.land.footing(Terrain.pair(finds[i]["at"]), 0.6)
+		lies.position = Fighter.land.footing(Terrain.pair(finds[i]["at"]), Fighter.land.low)
 		_finds[i] = lies
 	var spots: Dictionary = StyleData.place(World.area(area())["place"]).get("teachers", {})
 	for id: String in spots:
@@ -487,7 +487,7 @@ func go(new_place: int, new_plan: Dictionary) -> void:
 		if plan.has("ground"):
 			World.grounds[area()] = plan["ground"]
 		set_place(StyleData.place(World.area(area())["place"]))
-		start_at = Fighter.land.footing(World.arrival(plan), 0.6)
+		start_at = Fighter.land.footing(World.arrival(plan), Fighter.land.low)
 		camera.jump_to(start_at)
 		_place_bands()
 		if record != null and hero.visible and not hero.alive():
@@ -972,7 +972,7 @@ func _next_line() -> void:
 		return
 	_glance_back = float(line.get("back", 0.0))
 	if line.has("at"):
-		_glance = Fighter.land.footing(Terrain.pair(line["at"]), 0.6)
+		_glance = Fighter.land.footing(Terrain.pair(line["at"]), Fighter.land.low)
 	elif _people.has(line["who"]):
 		_glance = _people[line["who"]].position
 	elif line["who"] == "":
@@ -983,6 +983,8 @@ func _next_line() -> void:
 	var who: String = World.person(line["who"])["name"] if line["who"] != "" else ""
 	var answers: Dictionary[String, Callable] = {}
 	for one: Dictionary in line.get("answers", []):
+		if not Story.all_hold(one.get("if", []), record):
+			continue
 		answers[one["text"]] = func() -> void:
 			_tell_news(record.story.act(one.get("then", []), record))
 			talk.hush()
@@ -1073,7 +1075,7 @@ func person_near() -> String:
 
 func gate_near() -> String:
 	for one: Dictionary in ([] if in_run() else World.area(area()).get("gates", [])):
-		if Fighter.land.footing(Terrain.pair(one["at"]), 0.6).distance_to(hero.position) < 2.4 and Story.all_hold(one.get("needs", []), record):
+		if Fighter.land.footing(Terrain.pair(one["at"]), Fighter.land.low).distance_to(hero.position) < 2.4 and Story.all_hold(one.get("needs", []), record):
 			return _dungeon_of(one)
 	return ""
 
@@ -1211,7 +1213,7 @@ func _watch_exits(delta: float) -> void:
 
 
 func exit_spot(one: Dictionary) -> Vector3:
-	return Fighter.land.footing(Terrain.pair(one["at"]), 0.6)
+	return Fighter.land.footing(Terrain.pair(one["at"]), Fighter.land.low)
 
 
 ## What the red button at home leads to.
@@ -2048,7 +2050,7 @@ func _signs_of_the_world() -> Array[Dictionary]:
 	for one: Dictionary in about.get("gates", []):
 		if not Story.all_hold(one.get("needs", []), record):
 			continue
-		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), 0.6) + Vector3(0, 3.6, 0), "seal": "战", "ink": PaperTheme.SEAL, "text": StyleData.dungeons()[_dungeon_of(one)]["name"]})
+		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), Fighter.land.low) + Vector3(0, 3.6, 0), "seal": "战", "ink": PaperTheme.SEAL, "text": StyleData.dungeons()[_dungeon_of(one)]["name"]})
 	return made
 
 
@@ -2097,7 +2099,7 @@ func quests() -> Array[Dictionary]:
 func quest_spot(id: String) -> Vector3:
 	var way: Array = record.story.way_to(id, area())
 	if not way.is_empty():
-		return Fighter.land.footing(Terrain.pair(way), 0.6)
+		return Fighter.land.footing(Terrain.pair(way), Fighter.land.low)
 	var goal_now: PackedStringArray = record.story.goal_of(id)
 	if goal_now[0] in ["talk", "bring", "lead"] and _people.has(goal_now[1]):
 		return _people[goal_now[1]].position
@@ -2162,13 +2164,13 @@ func map_points() -> Array[Dictionary]:
 	for id: String in (record.story.tasks if record != null else {}):
 		var way: Array = record.story.way_to(id, area())
 		if not way.is_empty():
-			made.append({"at": Fighter.land.footing(Terrain.pair(way), 0.6), "kind": "news"})
+			made.append({"at": Fighter.land.footing(Terrain.pair(way), Fighter.land.low), "kind": "news"})
 	for one: Dictionary in World.area(area())["exits"]:
 		made.append({"at": exit_spot(one), "kind": "exit"})
 	if zone != null:
 		made.append_array(zone.map_points())
 	for one: Dictionary in World.area(area()).get("gates", []):
-		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), 0.6), "kind": "gate"})
+		made.append({"at": Fighter.land.footing(Terrain.pair(one["at"]), Fighter.land.low), "kind": "gate"})
 	return made
 
 

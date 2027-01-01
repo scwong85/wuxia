@@ -6330,6 +6330,75 @@
 				{ "piece": "high", "count": 2, "road": 3 },
 				{ "piece": "stray", "count": 3, "road": 3 }
 			]
+		},
+		"fourroofs": {
+			"half": [44, 32],
+			"aloft": 14,
+			"start": [-2, 1.5],
+			"water": [{ "at": [0, 0], "size": [92, 68], "swift": true }],
+			"solids": [
+				{
+					"kind": "house",
+					"at": [-27, 5],
+					"size": [20, 11],
+					"top": 3.6,
+					"ridge": 5.2,
+					"storeys": 1,
+					"green": true
+				},
+				{
+					"kind": "house",
+					"at": [0, -17],
+					"size": [18, 10],
+					"top": 7.6,
+					"ridge": 9.6,
+					"storeys": 3,
+					"green": true
+				},
+				{
+					"kind": "house",
+					"at": [27, 5],
+					"size": [20, 11],
+					"top": 4.4,
+					"ridge": 6,
+					"storeys": 1,
+					"green": true
+				},
+				{
+					"kind": "house",
+					"at": [0, 14.5],
+					"size": [44, 7],
+					"top": 3.4,
+					"ridge": 4.4,
+					"storeys": 1,
+					"green": true
+				},
+				{
+					"kind": "house",
+					"at": [0, 0],
+					"size": [24, 12],
+					"top": 5.5,
+					"ridge": 7.4,
+					"storeys": 2,
+					"green": true
+				}
+			],
+			"paint": [],
+			"fixed": [{ "piece": "fourroofs", "at": [0, 0] }, { "piece": "ruler", "at": [0, 0] }],
+			"marks": [{ "name": "大堂屋顶", "english": "The Roof of the Great Hall", "at": [-2, 1.5] }],
+			"goal": 0,
+			"ridges": [],
+			"roads": [],
+			"plants": [],
+			"props": [],
+			"open": [],
+			"filled": 0,
+			"always": [],
+			"pool": [],
+			"quiet": [],
+			"scatter": [],
+			"groups": { "foes": 0, "great": 0, "apart": 10, "calm": 5, "usual": [], "strong": [] },
+			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] }
 		}
 	},
 	"traits": {
@@ -11111,6 +11180,128 @@
 					"blown": "It turned inside out, and away they went, man and umbrella, straight up, smaller and smaller. You could just hear him say “Excuse me.”"
 				},
 				"ends": ["flag:chests_down", "xp:260", "scene:chests_counted"]
+			}
+		},
+		"fourroofs": {
+			"name": "四檐雨",
+			"english": "Four Roofs",
+			"reach": 42,
+			"bands": [
+				{
+					"foes": { "umbrella": 2 },
+					"at": [0, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 2,
+					"wave": 1
+				},
+				{
+					"foes": { "cutter": 2 },
+					"at": [-2, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 2,
+					"wave": 2
+				},
+				{
+					"foes": { "roofwalker": 1, "umbrella": 1 },
+					"at": [2, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 2,
+					"wave": 3,
+					"if": ["!flag:luo_asked"]
+				},
+				{
+					"foes": { "umbrella": 1 },
+					"at": [2, 3],
+					"roam": 2,
+					"sight": 30,
+					"called": true,
+					"high": true,
+					"tier": 2,
+					"wave": 3,
+					"if": ["flag:luo_asked"]
+				}
+			],
+			"play": {
+				"kind": "roofs",
+				"if": ["task:fourroofs=1"],
+				"eaves": [
+					[-34, 9.6],
+					[-27, 9.6],
+					[-20, 9.6],
+					[-6.5, -12.9],
+					[0, -12.9],
+					[6.5, -12.9],
+					[20, 9.6],
+					[27, 9.6],
+					[34, 9.6],
+					[-16, 17.1],
+					[0, 17.1],
+					[16, 17.1]
+				],
+				"edge": 1.15,
+				"hen": 10,
+				"right": ["at0_pebble", "at1_mo", "at2_shuang", "at3_zhu"],
+				"learnt": "rain_learned",
+				"art": "tingyu",
+				"learns": ["learn:tingyu"],
+				"knows": ["page:tingyu:2"],
+				"say": {
+					"kept": [
+						"I'm holding it! It was me that held it! You've got to remember that for me!",
+						"Two on the tower! I didn't see them! I heard them!",
+						"He came up out of the pond. So I put him back in the pond.",
+						"They came in single file. I've always liked that in people."
+					],
+					"lost": "Somebody climbed out of the window with his arms full of books. He closed it behind him, so it wouldn't rain in.",
+					"hit": "There was a man on the end of it, all of a sudden. He looked amazed. He put his hands together, and bowed, and rolled off the roof.",
+					"hen": "Drip. Drop. Drip. Drop. Drip. … There was one missing. Elder Shi's hen was sitting on it.",
+					"gray": "The rain had made everything the same color. They were gray, and they were walking in gray, and you could look until your eyes fell out.",
+					"silence": "And then, all around you, on all the roofs at the same time, there wasn't one single drop."
+				},
+				"ends": ["flag:roofs_held", "xp:240"]
+			}
+		},
+		"ruler": {
+			"name": "执尺人",
+			"english": "The Man with the Ruler",
+			"reach": 12,
+			"bands": [
+				{
+					"foes": { "ruler": 1 },
+					"at": [4, 0],
+					"roam": 1,
+					"sight": 0.5,
+					"called": true,
+					"high": true,
+					"tier": 3
+				}
+			],
+			"play": {
+				"kind": "ruler",
+				"if": ["task:fourroofs=2"],
+				"roof": [11.2, 5.2],
+				"banner": [-8, 2.5],
+				"who": "yan",
+				"met": "ruler_comes",
+				"scenes": ["ruler_comes", "ruler_talks"],
+				"say": {
+					"line": "He measured first. He always measured first. You didn't want to be on that line.",
+					"cut": "You went to hit him with everything you had, and there wasn't anything there. It was as if somebody had cut that page out of you.",
+					"gold": "He hadn't thrown it away. It was sticking out of his cuff.",
+					"back": "It was yours again. He looked into his empty sleeve, and he seemed to think the better of you.",
+					"stage1": "When a thing's been written wrong, you take it out. Then somebody can write it right.",
+					"stage2": "Well, go ahead and write it! You've had twenty years! What have you written?"
+				},
+				"ends": ["flag:ruler_down", "scene:ruler_talks"]
 			}
 		}
 	},
