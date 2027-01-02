@@ -549,7 +549,8 @@
 			],
 			"battle_while": ["flag:chorus", "!flag:calm"],
 			"music": "calm",
-			"air": "wind"
+			"air": "wind",
+			"cloth": { "at": [15, -7], "if": ["flag:dusk", "!flag:calm"] }
 		},
 		"oldroad": {
 			"name": "古道",
@@ -5110,7 +5111,7 @@
 			"moves": [
 				{ "if": ["flag:calm"], "area": "dusk", "at": [15, -6], "turn": 0, "away": true },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [15, -6], "turn": 0, "away": true },
-				{ "if": ["flag:dusk"], "area": "dusk", "at": [15, -6], "turn": 0 }
+				{ "if": ["flag:dusk"], "area": "dusk", "at": [11.7, -5.2], "turn": 0 }
 			],
 			"talk": [
 				{
@@ -5632,11 +5633,22 @@
 			"area": "fair",
 			"at": [19.6, 8.6],
 			"turn": -120,
-			"here": ["task:spring", "!flag:dusk"],
+			"here": ["task:spring"],
 			"look": 13,
 			"talk": [
 				{
 					"text": "Fight first, then eat. I've seen it done the other way around. Guess who gets to mop."
+				}
+			],
+			"moves": [
+				{ "if": ["flag:calm"], "area": "dusk", "at": [12.8, 8.4], "turn": 150 },
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [12.9, 2.5], "away": true },
+				{
+					"if": ["flag:dusk"],
+					"area": "dusk",
+					"at": [12.9, 2.5],
+					"turn": 30,
+					"carries": "bowl"
 				}
 			]
 		},
@@ -12611,7 +12623,15 @@
 				{ "who": "me", "text": "Auntie, don't. Not you, too. Stop saying it!" },
 				{
 					"who": "",
-					"text": "Now it was all of them, the kids and the old men too, a hundred people with one voice, and you had never seen them so happy. You were the only one with your mouth shut, and they noticed. A hundred heads turned toward you, all at the same time. And then they breathed in. You knew that sound."
+					"text": "Now it was all of them, the kids and the old men too, a hundred people with one voice, and you had never seen them so happy. You were the only one with your mouth shut, and they noticed. A hundred heads turned toward you, all at the same time. And then they breathed in. You knew that sound.",
+					"acts": [
+						{ "who": "shu", "clip": "hands_back", "face": "me" },
+						{ "who": "aunt", "clip": "hands_back", "face": "me" },
+						{ "who": "headman", "clip": "hands_back", "face": "me" },
+						{ "who": "player", "clip": "hands_back", "face": "me" },
+						{ "who": "noodles", "clip": "hands_back", "face": "me" }
+					],
+					"back": 3
 				}
 			]
 		},

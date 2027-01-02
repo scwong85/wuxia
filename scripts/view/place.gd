@@ -429,6 +429,32 @@ static func notices() -> MeshInstance3D:
 	return made
 
 
+## The cloth of a shadow play between two poles, see shaders/shadow_cloth.gdshader.
+static func shadow_cloth() -> Node3D:
+	var made: Node3D = Node3D.new()
+	var paint: Brushwork = Brushwork.new()
+	for x: float in [-3.25, 3.15]:
+		paint.box(Vector3(x, 0, -0.05), Vector3(x + 0.1, 3.0, 0.05), Brushwork.WOOD)
+	paint.box(Vector3(-3.4, 2.9, -0.04), Vector3(3.4, 2.98, 0.04), Brushwork.WOOD)
+	var poles: MeshInstance3D = MeshInstance3D.new()
+	poles.mesh = paint.mesh()
+	poles.material_override = Ink.material("scenery")
+	made.add_child(poles)
+	var sheet: PlaneMesh = PlaneMesh.new()
+	sheet.orientation = PlaneMesh.FACE_Z
+	sheet.size = Vector2(6.2, 2.7)
+	sheet.center_offset = Vector3(0, 1.35, 0)
+	sheet.subdivide_width = 24
+	sheet.subdivide_depth = 10
+	var cloth: MeshInstance3D = MeshInstance3D.new()
+	cloth.name = "Cloth"
+	cloth.mesh = sheet
+	cloth.material_override = Ink.material("shadow_cloth")
+	cloth.position.y = 0.2
+	made.add_child(cloth)
+	return made
+
+
 static func single(kind: String) -> MeshInstance3D:
 	var source: Node = SCENERY.instantiate()
 	var made: MeshInstance3D = MeshInstance3D.new()

@@ -123,3 +123,16 @@ func test_people_who_are_gone_do_no_harm() -> void:
 	await _press()
 	_run(0.2)
 	assert_false(game.talk.open())
+
+
+func test_the_cloth_hangs_as_long_as_the_play_is_on() -> void:
+	game.walk_to("dusk")
+	_run(1.6)
+	assert_null(game._cloth)
+	game.record.story.flags.append("dusk")
+	game._place_people_anew()
+	assert_not_null(game._cloth)
+	assert_true(game._people.has("noodles"), "who speaks in the play is here")
+	game.record.story.flags.append("calm")
+	game._place_people_anew()
+	assert_null(game._cloth, "gone with the players")

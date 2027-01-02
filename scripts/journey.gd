@@ -79,6 +79,7 @@ var _playing: String = ""  ## the scene whose lines these are
 var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
 var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak; whoever is near it is seen, too
 var _opens: float = 1.0  ## how wide roofs and trees open for it
+var _cloth: Node3D  ## of a shadow play, see "cloth" of an area
 var _glance_on: String = ""  ## the person who speaks, as long as the camera goes with them
 const AFTER_A_MOVE: float = 0.5  ## seconds between the end of a move and the scene that it leads to
 const WAITS_FOR_MOVES: float = 6.0  ## whoever never stops striking gets the scene then
@@ -283,6 +284,11 @@ func _place_people() -> void:
 	if record != null and not in_run() and World.area(area()).has("crowd"):
 		crowd = Crowd.new(World.area(area())["crowd"], record)
 		scenery.add_child(crowd)
+	var hangs: Dictionary = World.area(area()).get("cloth", {}) if record != null and not in_run() else {}
+	_cloth = Place.shadow_cloth() if not hangs.is_empty() and Story.all_hold(hangs["if"], record) else null
+	if _cloth != null:
+		scenery.add_child(_cloth)
+		_cloth.position = Fighter.land.footing(Terrain.pair(hangs["at"]), Fighter.land.low)
 	_standing = _cast()
 	for id: String in (World.people_in(area(), record) if record != null else [] as Array[String]):
 		var who: Dictionary = World.person(id)
@@ -674,7 +680,7 @@ func _place_people_anew() -> void:
 	var before: Dictionary[String, Vector3] = {}
 	for id: String in _people:
 		before[id] = _people[id].position
-	for one: Node in _people.values() + _teachers.values() + _finds.values() + ([_board] if _board != null else []) + ([crowd] if crowd != null else []):
+	for one: Node in _people.values() + _teachers.values() + _finds.values() + ([_board] if _board != null else []) + ([crowd] if crowd != null else []) + ([_cloth] if _cloth != null else []):
 		one.queue_free()
 	_place_people()
 	_call_followers(before)
