@@ -2090,14 +2090,21 @@ func quests() -> Array[Dictionary]:
 		return made
 	for id: String in record.story.in_order():
 		if id != _lesson_now():
-			made.append({"id": id, "main": Story.is_main(id), "tag": "主" if Story.is_main(id) else "支", "name": World.task(id)["name"], "text": record.story.step_text(id), "at": quest_spot(id)})
+			made.append({"id": id, "main": Story.is_main(id), "tag": "主" if Story.is_main(id) else "支", "name": World.task(id)["name"], "text": _moved_step(id)[1] if not _moved_step(id).is_empty() else record.story.step_text(id), "at": quest_spot(id)})
 	for one: Dictionary in record.bounties:
 		made.append({"id": "", "main": false, "tag": "榜" if Words.language == "zh" else "Bounty", "name": Bounties.about(one["kind"])["name"], "text": Bounties.text(one, record), "at": Vector3.INF})
 	return made
 
 
+## A step that goes along the road, such as carts that stand where the hero left them.
+func _moved_step(id: String) -> Array:
+	return zone.quest_step(id) if zone != null and not in_run() else []
+
+
 ## Where the present step of a quest is, as far as it is in this area, or the way out that leads there. Vector3.INF when nobody can say.
 func quest_spot(id: String) -> Vector3:
+	if not _moved_step(id).is_empty():
+		return _moved_step(id)[0]
 	var way: Array = record.story.way_to(id, area())
 	if not way.is_empty():
 		return Fighter.land.footing(Terrain.pair(way), Fighter.land.low)
@@ -2164,7 +2171,7 @@ func map_points() -> Array[Dictionary]:
 		made.append({"at": bundle_spot(), "kind": "bundle"})
 	for id: String in (record.story.tasks if record != null else {}):
 		var way: Array = record.story.way_to(id, area())
-		if not way.is_empty():
+		if not way.is_empty() and _moved_step(id).is_empty():
 			made.append({"at": Fighter.land.footing(Terrain.pair(way), Fighter.land.low), "kind": "news"})
 	for one: Dictionary in World.area(area())["exits"]:
 		made.append({"at": exit_spot(one), "kind": "exit"})

@@ -201,6 +201,11 @@ func map_points() -> Array[Dictionary]:
 	return []
 
 
+## Where the present step of a quest really is, when this piece knows better than the quest: [place, line], or [].
+func quest_step(_id: String) -> Array:
+	return []
+
+
 ## What the camera looks at while this scene is told, unless a line says so itself, or INF.
 func looks_at(_scene: String) -> Vector3:
 	return Vector3.INF

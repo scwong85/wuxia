@@ -188,6 +188,7 @@ func tick(delta: float) -> void:
 			_clear()
 		if over and not _carts.is_empty() and not _near(front(), _far()):
 			_clear()
+		_lay_out_planks()
 		_stand_at_gates(delta)
 		return
 	if _carts.is_empty():
@@ -197,6 +198,7 @@ func tick(delta: float) -> void:
 			_follow(_game.tide)
 		_tide = _game.tide
 	held += delta
+	_lay_out_planks()
 	_hold_back()
 	_go(delta)
 	_show(delta)
@@ -367,9 +369,15 @@ func _arrive() -> void:
 # --- What the hero can do
 
 func at_hand() -> Dictionary:
-	if not on() or not _game.hero.alive() or _carts.is_empty():
+	if not on() or not _game.hero.alive() or _path.is_empty():
 		return {}
 	var hero: Vector3 = _game.hero.position
+	if started and not laid:
+		for i: int in planks_needed():
+			if planks & (1 << i) == 0 and _plank(i).distance_to(hero) < REACH:
+				return {"text": Words.say("Pick up the plank"), "call": _take_plank.bind(i)}
+	if _carts.is_empty():
+		return {}
 	if not started:
 		return {"text": Words.say("Set off with the carts"), "call": func() -> void: _go_to(_code({"started": true}))} if _nearest_cart(hero)[1] < 5.0 else {}
 	if with_men() and fights():
@@ -383,14 +391,34 @@ func at_hand() -> Dictionary:
 	if is_stuck() and spot_of(stuck_cart()).distance_to(hero) < REACH + 0.6:
 		return {"text": Words.say("Lift the wheel"), "call": _lift}
 	if at_gap():
-		for i: int in planks_needed():
-			if planks & (1 << i) == 0 and _plank(i).distance_to(hero) < REACH:
-				return {"text": Words.say("Pick up the plank"), "call": func() -> void:
-					_go_to(_code({"planks": planks | (1 << i)}))
-					_say("plank%d" % i, "", ["It was heavier than it looked. They always are.", "That made two. The muleteer looked at them, and at the hole, and he held up his thumb with one eye shut."][i])}
 		if planks == (1 << planks_needed()) - 1 and _on_land(Terrain.pair(_about["gap"]["edge"]) + middle()).distance_to(hero) < 5.0:
 			return {"text": Words.say("Lay the planks"), "call": func() -> void: _go_to(_code({"laid": true}))}
 	return {}
+
+
+func _take_plank(i: int) -> void:
+	var is_last: bool = planks != 0
+	_go_to(_code({"planks": planks | (1 << i)}))
+	_say("plank%d" % int(is_last), "", "That made two. The muleteer looked at them, and at the hole, and he held up his thumb with one eye shut." if is_last else "It was heavier than it looked. They always are.")
+	_game.hud.toast(Words.say("Planks: %d of %d") % [(planks & 1) + (planks >> 1 & 1), planks_needed()], SignGauge.GOLD, 4.0)
+
+
+## Once they have set off, the quest points to the carts, wherever they stand, or to what they need.
+func quest_step(id: String) -> Array:
+	if id != "carts" or not on() or not started or _path.is_empty():
+		return []
+	if at_gap():
+		var hero: Vector3 = _game.hero.position
+		var next: Vector3 = Vector3.INF
+		for i: int in planks_needed():
+			if planks & (1 << i) == 0 and (next == Vector3.INF or _plank(i).distance_to(hero) < next.distance_to(hero)):
+				next = _plank(i)
+		if next != Vector3.INF:
+			return [next, Words.say("The bridge is out. Planks found: %d of %d") % [(planks & 1) + (planks >> 1 & 1), planks_needed()]]
+		return [_on_land(Terrain.pair(_about["gap"]["edge"]) + middle()), Words.say("You have both planks. Lay them at the broken bridge")]
+	if _near(front(), BESIDE * 1.5):
+		return [front(), Words.say("Stay beside the carts to the end of the road")]
+	return [front(), Words.say("The carts are waiting where you left them. Go back to them")]
 
 
 func _lift() -> void:
@@ -589,7 +617,12 @@ func _line_up() -> void:
 		for i: int in 4:
 			var one: Person = _puppet(61 + i * 4, 0.95 + 0.03 * i)
 			_diggers.append(one)
-	if _about.has("gap") and not laid:
+	_place_all(0.0)
+
+
+## The planks lie there from the beginning, however far away the carts are. One that was picked up stays picked up.
+func _lay_out_planks() -> void:
+	if _boards.is_empty() and on() and _about.has("gap") and not laid:
 		for i: int in planks_needed():
 			var paint: Brushwork = Brushwork.new()
 			paint.box(Vector3(-0.28, 0.02, -2.6), Vector3(0.28, 0.16, 2.6), Brushwork.PLANK)
@@ -598,7 +631,8 @@ func _line_up() -> void:
 			board.position = _plank(i)
 			board.rotation.y = 0.7 + i
 			_boards.append(board)
-	_place_all(0.0)
+	for i: int in _boards.size():
+		_boards[i].visible = planks & (1 << i) == 0 and not laid
 
 
 func _puppet(look: int, size: float) -> Person:
@@ -642,8 +676,6 @@ func _show(delta: float) -> void:
 		var digging: bool = is_stuck()
 		var goal: Vector2 = Fighter.flat(spot_of(stuck_cart())) + Vector2.RIGHT.rotated(TAU * i / 4.0 + 0.6) * 1.5 if digging else at(head - APART * CARTS - 0.6 - (i / 2) * 1.3) + way.orthogonal() * (0.6 if i % 2 == 0 else -0.6)
 		_lead(_diggers[i], goal, delta, "run" if digging else "walk", "staff_smash" if digging else "idle", 4.6 if digging else PACE * 1.4, Fighter.flat(spot_of(stuck_cart())) - goal if digging else Vector2.ZERO)
-	for i: int in _boards.size():
-		_boards[i].visible = planks & (1 << i) == 0 and not laid
 
 
 ## Walks a puppet to where it belongs.

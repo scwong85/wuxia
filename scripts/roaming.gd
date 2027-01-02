@@ -667,6 +667,15 @@ func signs() -> Array[Dictionary]:
 	return made
 
 
+## What a piece of this land says about the present step of a quest, see SetPiece.quest_step().
+func quest_step(id: String) -> Array:
+	for one: SetPiece in plays:
+		var found: Array = one.quest_step(id)
+		if not found.is_empty():
+			return found
+	return []
+
+
 func map_points() -> Array[Dictionary]:
 	var made: Array[Dictionary] = []
 	for i: int in layout["marks"].size():
