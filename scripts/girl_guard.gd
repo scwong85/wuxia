@@ -182,7 +182,7 @@ func signs() -> Array[Dictionary]:
 func _come() -> void:
 	_girl = Person.new("Hero")
 	_game.scenery.add_child(_girl)
-	_girl.dress(Appearance.stranger(int(World.person("piergirl")["look"])), {}, Color("#8d8a80"))
+	_girl.dress(Appearance.of_person(World.person("piergirl")), {}, Color("#8d8a80"))
 	_girl.scale = Vector3.ONE * 0.7
 	_girl.position = her()
 	_girl.live("hold_low")

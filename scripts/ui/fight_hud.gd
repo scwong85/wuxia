@@ -16,6 +16,7 @@ static var _met: Dictionary[Damage.Ward, bool] = {}  ## the wards that have been
 
 var party: PartyPanel
 var small_map: MiniMap
+var _face: Portrait = Portrait.new()  ## whoever speaks while the game goes on
 var _arena: Stage
 var settings: SettingsPanel
 var _corner_rows: VBoxContainer
@@ -68,6 +69,8 @@ func _ready() -> void:
 	_bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bars.draw.connect(_draw_bars)
 	add_child(_bars)
+	_face.small = true
+	_bars.add_child(_face)
 
 	_side = _panel(Control.PRESET_BOTTOM_LEFT)
 	_forms = VBoxContainer.new()
@@ -231,7 +234,7 @@ func caption(who: String, text: String, now: bool = false) -> void:
 	var told: String = Words.say(text)
 	var chinese: bool = told.length() > 0 and told.unicode_at(mini(1, told.length() - 1)) > 0x2E00
 	var long: float = 1.8 + told.length() * (0.17 if chinese else 0.06)
-	var line: Dictionary = {"who": Words.say(who) if who != "" else "", "text": told, "left": long, "long": long, "age": 0.0, "now": now}
+	var line: Dictionary = {"who": Words.say(who) if who != "" else "", "text": told, "left": long, "long": long, "age": 0.0, "now": now, "face": Portrait.of(Words.say(who), text, _arena.get("record")) if who != "" else PackedStringArray()}
 	var place: int = _captions.size()
 	if now:
 		place = _captions.filter(func(one: Dictionary) -> bool: return one["now"]).size()
@@ -272,19 +275,34 @@ func _draw_gains(top: float) -> void:
 
 ## Low in the middle: between the thumbs on a phone, above the round signs elsewhere.
 func _draw_caption() -> void:
+	_face.visible = false
 	if _captions.is_empty() or covered:
 		return
 	var one: Dictionary = _captions[0]
+	var side: float = 0.0
+	if not one["face"].is_empty() and Settings.kept("caption_faces", true) and (not Settings.on_touch or _bars.size.x >= 900.0):
+		side = 56.0 if Settings.on_touch else 64.0
 	var there: float = minf(minf(one["age"] * 5.0, one["left"] * 3.0), 1.0)
 	var size: int = 22
-	var wide: float = clampf(_bars.size.x - 700.0, 340.0, 640.0) if Settings.on_touch else 700.0
+	var wide: float = clampf(_bars.size.x - 700.0 - side, 340.0, 640.0) if Settings.on_touch else 700.0
 	var text: String = ("%s  " % one["who"] if one["who"] != "" else "") + one["text"]
 	var need: Vector2 = PaperTheme.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, wide, size)
 	var foot: float = _bars.size.y - (14.0 if Settings.on_touch else 108.0)
-	var strip: Rect2 = Rect2((_bars.size.x - need.x) * 0.5 - 14.0, foot - need.y - 12.0, need.x + 28.0, need.y + 12.0)
+	var high: float = maxf(need.y + 12.0, side)
+	var strip: Rect2 = Rect2((_bars.size.x - need.x - side) * 0.5 - 14.0, foot - high, need.x + 28.0 + side, high)
+	var aside: float = 0.0
+	if _side.visible and not Settings.on_touch:  # beside the list of moves and not below it
+		aside = clampf(_side.get_rect().end.x + 10.0 - strip.position.x, 0.0, maxf(_bars.size.x - 16.0 - strip.end.x, 0.0))
+	strip.position.x += aside
 	_bars.draw_rect(strip, Color(PaperTheme.INK, 0.62 * there))
-	var at: Vector2 = Vector2((_bars.size.x - wide) * 0.5, strip.position.y + 6.0 + PaperTheme.font().get_ascent(size))
+	var at: Vector2 = Vector2((_bars.size.x - wide + side) * 0.5 + aside, strip.position.y + (high - need.y) * 0.5 + PaperTheme.font().get_ascent(size))
 	_bars.draw_multiline_string(PaperTheme.font(), at, text, HORIZONTAL_ALIGNMENT_CENTER, wide, size, -1, Color(PaperTheme.PAPER, there))
+	if side > 0.0:
+		_face.face(one["face"][0], one["face"][1])
+		_face.visible = true
+		_face.size = Vector2(side, side)
+		_face.position = strip.position + Vector2(0, (high - side) * 0.5)
+		_face.modulate.a = there
 
 
 ## Writes the name of a place or a fight across the screen for a moment.

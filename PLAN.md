@@ -866,6 +866,15 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - Meals may last longer than one journey (`lasts`).
 - Answers of a scene may have an `if`, as those of people do.
 
+**Portraits** (version 0.46.0, asked for by the user; `docs/portraits-plan.md`, prompts in `docs/portraits-prompts.md`):
+
+- [x] 11 portraits with 6 expressions: nine people of the story, the player as a man or a woman. Shown only while that person really speaks, never on told pages.
+- [x] A small face beside captions, with a switch in the settings. One Voice speaks with a face that has lost its colour.
+- [x] All eleven sheets are cut and in the game (66 pictures). Silhouettes stay as the stand-in for anybody new.
+- [x] Jiu's hood, the mender's cap and the aunt's kerchief also on their 3D figures.
+- [x] A new hero is the man or the woman of the portraits; clothes, colour and name are free. Old heroes keep their face until they choose.
+- [x] Five main people and 18 villagers look as the story describes them.
+
 **The herd, the kennel and the net wives** (version 0.44.0, asked for by the user; the last events of `docs/arc-1-chapter2-play.md`):
 
 - **New bodies:** Mastiff and Buffalo, built by `art/blender/build_beasts.py` like the other animals.

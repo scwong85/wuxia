@@ -49,7 +49,7 @@ let good = false;
 try {
 	await page.goto(`http://127.0.0.1:${server.address().port}/?tell=1`);
 	await press('New hero');
-	for (const step of ['body', 'face', 'clothes']) { await page.waitForTimeout(1200); await picture(step); await press('Next'); }
+	for (const step of ['body', 'clothes']) { await page.waitForTimeout(1200); await picture(step); await press('Next'); }
 	if (process.argv.includes('--film')) {  // the opening instead: pictures of it, then Skip
 		await press('Begin the story');
 		for (let i = 0; i < 2; i += 1) { await page.waitForTimeout(3000); await picture('film'); }

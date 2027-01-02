@@ -4239,7 +4239,7 @@
 		"innkeeper": {
 			"name": "茶娘",
 			"english": "Tea Keeper",
-			"body": "Lady",
+			"body": "Hero",
 			"area": "tea",
 			"at": [-5.2, 3.4],
 			"turn": 40,
@@ -4285,6 +4285,19 @@
 			"shop": {
 				"supplies": ["salve", "tea", "stew", "wine"],
 				"crafts": ["salve", "clear", "steady", "tea", "stew", "wine"]
+			},
+			"robe": "of_aunt",
+			"figure": {
+				"gender": 1,
+				"face": 3,
+				"eyes": 1,
+				"eye_colour": 0,
+				"skin": 2,
+				"hair": 1,
+				"hair_colour": 1,
+				"beard": 0,
+				"outfit": 0,
+				"dye": 4
 			}
 		},
 		"monk": {
@@ -4481,7 +4494,7 @@
 		"aunt": {
 			"name": "茶娘",
 			"english": "Tea Aunt",
-			"body": "Lady",
+			"body": "Hero",
 			"area": "yard",
 			"at": [1.6, 1.4],
 			"turn": -40,
@@ -4656,7 +4669,20 @@
 					]
 				},
 				{ "text": "By the well, on the post. And mind the splinters." }
-			]
+			],
+			"robe": "of_aunt",
+			"figure": {
+				"gender": 1,
+				"face": 3,
+				"eyes": 1,
+				"eye_colour": 0,
+				"skin": 2,
+				"hair": 1,
+				"hair_colour": 1,
+				"beard": 0,
+				"outfit": 0,
+				"dye": 4
+			}
 		},
 		"shu": {
 			"name": "阿树",
@@ -4964,12 +4990,13 @@
 				{
 					"text": "Mind the boards, they aren't nailed down yet. Come back tonight. You'll like it. Everybody does."
 				}
-			]
+			],
+			"figure": { "gender": 0 }
 		},
 		"mender": {
 			"name": "修书人",
 			"english": "Book Mender",
-			"body": "Healer",
+			"body": "Hero",
 			"area": "fair",
 			"at": [5.8, 4.2],
 			"turn": 70,
@@ -5284,7 +5311,20 @@
 					]
 				},
 				{ "text": "Paste, thread and patience. That's the whole trade." }
-			]
+			],
+			"robe": "of_mender",
+			"figure": {
+				"gender": 0,
+				"face": 0,
+				"eyes": 1,
+				"eye_colour": 1,
+				"skin": 2,
+				"hair": 2,
+				"hair_colour": 2,
+				"beard": 0,
+				"outfit": 0,
+				"dye": 2
+			}
 		},
 		"vagrant": {
 			"name": "北边来的人",
@@ -5410,7 +5450,8 @@
 				{
 					"text": "She'll be back. She always comes back. Every minute and a half, and never says sorry."
 				}
-			]
+			],
+			"figure": { "gender": 0, "hair": 0 }
 		},
 		"noodles": {
 			"name": "面摊老板",
@@ -5430,7 +5471,7 @@
 		"m_wenren": {
 			"name": "闻人先生",
 			"english": "Master Wenren",
-			"body": "Scholar",
+			"body": "Hero",
 			"area": "fair",
 			"at": [16.9, -1],
 			"turn": 0,
@@ -5759,12 +5800,25 @@
 			],
 			"fights": "tingyu",
 			"teaches": "qingyan",
-			"ease": "hands_back"
+			"ease": "hands_back",
+			"robe": "of_wenren",
+			"figure": {
+				"gender": 0,
+				"face": 2,
+				"eyes": 1,
+				"eye_colour": 0,
+				"skin": 1,
+				"hair": 0,
+				"hair_colour": 2,
+				"beard": 2,
+				"outfit": 0,
+				"dye": 0
+			}
 		},
 		"m_jiu": {
 			"name": "九姨",
 			"english": "Aunt Jiu",
-			"body": "Assassin",
+			"body": "Hero",
 			"area": "fair",
 			"at": [9.6, -3.1],
 			"turn": 10,
@@ -6110,12 +6164,25 @@
 			"size": 0.92,
 			"fights": "cangfeng",
 			"teaches": "wudeng",
-			"ease": "hand_on_hip"
+			"ease": "hand_on_hip",
+			"robe": "of_jiu",
+			"figure": {
+				"gender": 1,
+				"face": 1,
+				"eyes": 1,
+				"eye_colour": 0,
+				"skin": 1,
+				"hair": 0,
+				"hair_colour": 2,
+				"beard": 0,
+				"outfit": 0,
+				"dye": 6
+			}
 		},
 		"m_huo": {
 			"name": "霍校尉",
 			"english": "Captain Huo",
-			"body": "Soldier",
+			"body": "Hero",
 			"area": "fair",
 			"at": [19.4, -1.6],
 			"turn": -15,
@@ -6490,7 +6557,20 @@
 			"fights": "pozhen",
 			"gentle": 0.7,
 			"teaches": "beishuo",
-			"ease": "arms_folded"
+			"ease": "arms_folded",
+			"robe": "of_huo",
+			"figure": {
+				"gender": 0,
+				"face": 1,
+				"eyes": 5,
+				"eye_colour": 0,
+				"skin": 2,
+				"hair": 0,
+				"hair_colour": 0,
+				"beard": 1,
+				"outfit": 0,
+				"dye": 3
+			}
 		},
 		"m_shen": {
 			"name": "沈宫主",
@@ -7416,7 +7496,8 @@
 			"turn": 0,
 			"here": ["flag:never"],
 			"look": 21,
-			"talk": [{ "text": "“Just say it along with us.”" }]
+			"talk": [{ "text": "“Just say it along with us.”" }],
+			"taken": true
 		},
 		"potwoman": {
 			"name": "烧了锅的娘子",
@@ -7570,7 +7651,8 @@
 				},
 				{ "if": ["done:polite"], "text": "Did you find him? Did he like the soup?" },
 				{ "text": "Up there, where the big rocks are." }
-			]
+			],
+			"figure": { "gender": 0 }
 		},
 		"five": {
 			"name": "小五",
@@ -8218,7 +8300,8 @@
 			"shop": {
 				"supplies": ["salve", "clear", "steady", "leaf"],
 				"crafts": ["salve", "clear", "steady"]
-			}
+			},
+			"figure": { "gender": 1, "beard": 0, "hair": 1 }
 		},
 		"lib_copyist": {
 			"name": "抄书的小满",
@@ -8494,7 +8577,8 @@
 						"~You said his mates' names to him, the way they told you to. He held on to your sleeve. He was very strong. His mouth went on without him."
 					]
 				}
-			]
+			],
+			"figure": { "gender": 0 }
 		},
 		"feng": {
 			"name": "打井的老冯",
@@ -8560,7 +8644,8 @@
 				{
 					"text": "Two blisters and a hat. I've had worse days. I just can't remember any of them."
 				}
-			]
+			],
+			"figure": { "gender": 0, "hair": 0 }
 		},
 		"potter": {
 			"name": "做陶的老邱",
@@ -9098,7 +9183,8 @@
 					"text": "He's nice to me now. He asks me my name every day. I tell him."
 				},
 				{ "text": "If you spit when she's coming in, it comes back to you." }
-			]
+			],
+			"figure": { "gender": 1, "beard": 0, "hair": 2, "hair_colour": 0 }
 		},
 		"boatwife": {
 			"name": "船上的妇人",
@@ -9109,7 +9195,8 @@
 			"turn": 0,
 			"look": 44,
 			"away": true,
-			"talk": [{ "text": "Twenty years I've been married to this boat!" }]
+			"talk": [{ "text": "Twenty years I've been married to this boat!" }],
+			"figure": { "gender": 1, "beard": 0, "hair": 1 }
 		},
 		"pole": {
 			"name": "老篙",
@@ -9201,7 +9288,8 @@
 				{
 					"text": "~She was grinding something in a bowl. She looked at your hands, and then at your shoes. “Still not sick,” said Su He."
 				}
-			]
+			],
+			"figure": { "gender": 1, "beard": 0, "hair": 1 }
 		},
 		"rowlock": {
 			"name": "修船的老头",
@@ -9233,7 +9321,8 @@
 				{
 					"text": "Money? What would I do with money? The mud doesn't take it. You bring me a net that holds a fish, and we'll talk about that pot."
 				}
-			]
+			],
+			"figure": { "gender": 0, "hair_colour": 3, "beard": 1 }
 		},
 		"thirdaunt": {
 			"name": "三婶",
@@ -9290,7 +9379,8 @@
 					],
 					"then": ["item:swaplock", "flag:swap_begun"]
 				}
-			]
+			],
+			"figure": { "gender": 0, "hair_colour": 0 }
 		},
 		"keeper": {
 			"name": "守仓的老秦",
@@ -9382,7 +9472,8 @@
 				{
 					"text": "Hold still. I haven't started yet, I know. I'm only telling you for later."
 				}
-			]
+			],
+			"figure": { "gender": 0 }
 		},
 		"four_husbands": {
 			"name": "四个女婿里的老大",
@@ -9408,7 +9499,8 @@
 					"text": "There isn't a day that I don't fetch water. I fetch it even when we've got enough."
 				}
 			],
-			"carries": "bowl"
+			"carries": "bowl",
+			"figure": { "gender": 0, "hair_colour": 1 }
 		},
 		"postkeeper": {
 			"name": "看路的老白",
@@ -9431,7 +9523,8 @@
 					"then": ["flag:alive_reeds", "flag:remembers_bai", "xp:30"]
 				},
 				{ "text": "Straight, isn't it?" }
-			]
+			],
+			"figure": { "gender": 0, "hair_colour": 3, "beard": 2 }
 		},
 		"oldswimmer": {
 			"name": "学会凫水的人",
@@ -9656,7 +9749,8 @@
 					]
 				},
 				{ "text": ["~“Again?” yelled Big Zhu hopefully."] }
-			]
+			],
+			"figure": { "gender": 0 }
 		},
 		"shuang": {
 			"name": "小霜",
@@ -9728,7 +9822,8 @@
 				{
 					"text": ["~“You were patient,” said Little Shuang. “For about as long as I was.”"]
 				}
-			]
+			],
+			"figure": { "gender": 1, "beard": 0, "hair": 2, "hair_colour": 0 }
 		},
 		"pebble": {
 			"name": "圆石",
@@ -9963,7 +10058,8 @@
 				{
 					"text": "~“He started four minutes early,” said the farmer. But he said it almost fondly."
 				}
-			]
+			],
+			"figure": { "gender": 0, "hair_colour": 2 }
 		},
 		"farmer_b": {
 			"name": "下首的庄稼人",
@@ -10046,7 +10142,8 @@
 				{
 					"text": "You hold the string, and it pulls a little. That's all I ever wanted from it."
 				}
-			]
+			],
+			"figure": { "hair_colour": 3, "beard": 2, "hair": 0 }
 		},
 		"ruler": {
 			"name": "执尺人",

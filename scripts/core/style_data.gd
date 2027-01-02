@@ -17,6 +17,7 @@ static var _craft: Dictionary = {}
 static var _encounters: Dictionary = {}
 static var _gear: Dictionary = {}
 static var _looks: Dictionary = {}
+static var _portraits: Dictionary = {}
 static var _films: Dictionary = {}
 static var _schools: Dictionary = {}
 static var _dungeons: Dictionary = {}
@@ -101,6 +102,13 @@ static func films() -> Dictionary:
 		_films = told("res://data/films.json")
 		problems.append_array(DataCheck.films("data/films.json", _films))
 	return _films
+
+
+## Who has a portrait, and what face goes with which words, see Portrait.
+static func portraits() -> Dictionary:
+	if _portraits.is_empty():
+		_portraits = read("res://data/portraits.json")
+	return _portraits
 
 
 ## data/looks.json: what a hero can look like, and how equipment shows on them.

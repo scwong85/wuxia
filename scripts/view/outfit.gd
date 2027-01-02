@@ -28,10 +28,12 @@ static func names(look: Dictionary, shown: Dictionary) -> PackedStringArray:
 	var all: Dictionary = Appearance.lists()
 	var gender: String = "mw"[look["gender"]]
 	var clothes: String = all["outfits"][look["outfit"]]["part"]
+	var hat: String = ""  # somebody of the story: it goes with the clothes and brings the hair below it
 	if shown.has("robe") and not look["own"]:
 		clothes = all["worn"][shown["robe"][0]]["part"]
+		hat = all["worn"][shown["robe"][0]].get("hat", "")
 	var made: PackedStringArray = ["Body_" + gender, "Head_%s%d" % [gender, look["face"]], "Eyes_%s_%s%d" % [all["eyes"][look["eyes"]]["part"], gender, look["face"]], "Wear_%s_%s" % [clothes, gender]]
-	for one: Array in [["Hair_", all["hairs"][look["hair"]]["part"]], ["Beard_", all["beards"][look["beard"]]["part"]], ["Hang_", all["worn"][shown["jade"][0]]["part"] if shown.has("jade") else ""]]:
+	for one: Array in [["Hat_", hat], ["Hair_", all["hairs"][look["hair"]]["part"] if hat == "" else ""], ["Beard_", all["beards"][look["beard"]]["part"]], ["Hang_", all["worn"][shown["jade"][0]]["part"] if shown.has("jade") else ""]]:
 		if one[1] != "":
 			made.append(one[0] + one[1])
 	return made
@@ -55,7 +57,7 @@ static func paint(look: Dictionary, shown: Dictionary, sash: Color) -> Dictionar
 			if ROLES.has(role):
 				made[role] = Color(str(item[role]))
 		if slot == "robe":
-			made["trim"] = Color(str(all["grades"][shown[slot][1]]))
+			made["trim"] = Color(str(item.get("trim", all["grades"][shown[slot][1]])))
 	return made
 
 

@@ -46,8 +46,8 @@ func _init(person: String, life: float, better: float = 0.0) -> void:
 		var weaker: Build = Build.new()
 		weaker.extra["damage"] = -maxf(float(about.get("gentle", GENTLE)) - better, 0.0)
 		learn(weaker, life)
-		if about.has("look"):
-			dress_up(Appearance.stranger(int(about["look"])), {})
+		if about.has("look") or about.has("figure"):
+			dress_up(Appearance.of_person(about), Appearance.worn_by(about))
 	own_tint = Color(0.45, 0.45, 0.42)
 	tint = own_tint
 

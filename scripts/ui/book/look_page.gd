@@ -6,17 +6,19 @@ extends RefCounted
 signal wants_away
 signal is_done  ## the look is chosen; `school` is only set for a new hero who skips the prologue
 
-const STEPS: Dictionary[String, String] = {"body": "身 Body", "face": "容 Face", "clothes": "衣 Clothes", "name": "名 Name"}
+const STEPS: Dictionary[String, String] = {"body": "身 Body", "clothes": "衣 Clothes", "name": "名 Name"}
 const CHOICES: Dictionary[String, Array] = {"body": [["gender", "Gender"], ["skin", "Skin"]], "face": [["face", "Face"], ["eyes", "Eyes"], ["eye_colour", "Eye colour"], ["hair", "Hair"], ["hair_colour", "Hair colour"], ["beard", "Beard"]], "clothes": [["outfit", "Clothes"], ["dye", "Colour"]]}
+const PEOPLE: PackedStringArray = ["man", "woman"]  ## their portraits
 const INKS: Dictionary[String, String] = {"skin": "ink", "hair_colour": "ink", "eye_colour": "ink", "dye": "cloth"}
 
-var look: Dictionary = Appearance.usual(0)
+var look: Dictionary = Appearance.hero(0)
 var name: String = ""
 var school: String = ""
 var step: String = "body"
 var _skips: bool = false  ## chooses a school at once, without the prologue
 var fresh: bool = true  ## a new hero, who still needs a name
 var shown: Dictionary = {}  ## the equipment of a hero who has some
+var _before: Dictionary = {}  ## the look of a hero from before there were two to choose from
 var _screen: Screen
 var _stand: HeroStand
 
@@ -49,10 +51,10 @@ func open(which: String = step) -> void:
 	right.add_theme_constant_override("separation", 10)
 	both.add_child(right)
 	var list: VBoxContainer = Screen.column(right, 1.0, 12)
-	for one: Array in CHOICES.get(step, []):
+	for one: Array in CHOICES.get(step, []) if step != "body" else []:
 		_choice(list, one[0], one[1])
 	if step == "body":
-		Screen.words(list, "Gender proposes a face, hair and clothes. You can still pick anything.", 17, 0.75)
+		_man_or_woman(list)
 	elif step == "clothes" and not fresh:
 		_own_clothes(list)
 	elif step == "name":
@@ -87,6 +89,39 @@ func _choice(list: Node, what: String, title: String) -> void:
 			dot.position = Vector2(12, 14)
 			one.add_child(dot)
 			one.text = "      " + Words.say(text)
+
+
+## The two heroes, each with the portrait that the story shows. Whoever already has a face of their own may keep it.
+func _man_or_woman(list: Node) -> void:
+	if not fresh and _before.is_empty() and not Appearance.is_hero(look, int(look["gender"])):
+		_before = look.duplicate()
+	Screen.words(list, "Who are you?" if fresh else "Take the face of the portrait", 20)
+	var both: HBoxContainer = Screen.row(list, 12)
+	for i: int in PEOPLE.size():
+		var one: Button = Screen.option(both, "", func() -> void:
+			if fresh and not Appearance.is_hero(look, i):
+				look = Appearance.hero(i)
+			else:
+				look = Appearance.with_face_of(look, i)
+			open(), Appearance.is_hero(look, i))
+		one.name = PEOPLE[i]
+		one.custom_minimum_size = Vector2(196, 232)
+		var seen: Portrait = Portrait.new()
+		seen.position = Vector2(8, 6)
+		seen.size = Vector2(180, 180)
+		one.add_child(seen)
+		seen.face(PEOPLE[i])
+		var title: Label = Screen.words(one, str(Appearance.lists()["genders"][i].get("name", Appearance.lists()["genders"][i]["english"])), 21, 1.0, PaperTheme.PAPER if Appearance.is_hero(look, i) else PaperTheme.INK)
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		title.offset_top = -40
+	if _before.is_empty():
+		Screen.words(list, "This is the face that the story shows. Clothes and colour are up to you.", 17, 0.75)
+	else:
+		Screen.option(list, "Keep the face I have", func() -> void:
+			look = _before.merged({"outfit": look["outfit"], "dye": look["dye"], "own": look["own"]}, true)
+			open(), not Appearance.is_hero(look, int(look["gender"]))).custom_minimum_size.y = 52
+		Screen.words(list, "In the story you have the portrait of the man or the woman. Your own face can stay as it is.", 17, 0.75)
 
 
 func _own_clothes(list: Node) -> void:
@@ -148,7 +183,9 @@ func _foot(right: Node) -> void:
 			turn(-1))
 	Screen.button(foot, "Surprise me", func() -> void:
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.randomize()
 		look = Appearance.by_chance(rng).merged({"own": look["own"]}, true)
+		look = Appearance.with_face_of(look, int(look["gender"]))
 		open())
 	Screen.space(foot)
 	if step != steps().keys()[-1]:

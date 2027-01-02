@@ -134,6 +134,7 @@ func _view() -> void:
 	_choice("Music", "music", 0.7, {"Off": 0.0, "Quiet": 0.35, "Normal": 0.7, "Loud": 1.0})
 	_choice("Quests on the screen", "quest_list", true, {"On": true, "Off": false})
 	_choice("Small map", "small_map", true, {"On": true, "Off": false})
+	_choice("Faces beside captions", "caption_faces", true, {"On": true, "Off": false})
 	_choice("Pause when a blow lands", "hit_pause", 1.0, {"None": 0.0, "Soft": 1.0, "Strong": 1.8})
 
 
