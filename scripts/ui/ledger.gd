@@ -123,7 +123,7 @@ func refresh() -> void:
 	var hero: HeroRecord = game.record
 	var marks: Dictionary[String, int] = {}
 	if hero != null:
-		marks = {"self": hero.points_left(), "arts": hero.arts_calling()}
+		marks = {"self": hero.points_left(), "arts": hero.arts_calling() + hero.fresh.size()}
 	tab_bar(TABS, tab, open, close, marks)
 	if hero == null:
 		return

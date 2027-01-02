@@ -62,6 +62,8 @@ static func begin(id: String, hero: HeroRecord, sect: String = "") -> void:
 	for one: Dictionary in all().slice(from):
 		_undo(one, hero)
 	_look_back(about(id).get("before", {}), hero)
+	hero.untold.clear()  # what was learned on the way here is no news
+	hero.fresh.clear()
 	hero.area = about(id)["area"]
 	hero.story.ahead.append("card:" + id)
 	hero.xp = maxf(hero.xp, HeroRecord.xp_for(int(about(id).get("level", 1))))

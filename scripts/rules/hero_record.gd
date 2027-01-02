@@ -26,6 +26,8 @@ var inners: Dictionary[String, Dictionary] = {}  ## the same
 var hands: PackedStringArray = []  ## the styles of the first and second hand. The first is "" when nothing suits its weapon
 var lent: PackedStringArray = []  ## one or two styles whose weapons are only borrowed, the newest first, see "lend" in Story
 var inner: String = ""
+var fresh: PackedStringArray = []  ## arts that are new in the book
+var untold: PackedStringArray = []  ## arts that LearnedPanel still has to show; not saved
 var gear: Array[Dictionary] = []
 var worn: Dictionary[String, Dictionary] = {}  ## slot -> item
 var pages: Dictionary[String, int] = {}  ## style or 内功 -> 秘籍 pages
@@ -286,6 +288,20 @@ func calls(id: String) -> bool:
 
 func arts_calling() -> int:
 	return (styles.keys() + inners.keys()).filter(calls).size()
+
+
+## A new art that the player should hear about: `untold` until LearnedPanel has shown it, `fresh` until it was looked at or used.
+func mark_new(id: String) -> void:
+	if not untold.has(id):
+		untold.append(id)
+	if not in_use().has(id) and not fresh.has(id):
+		fresh.append(id)
+
+
+func look_at_art(id: String) -> void:
+	var at: int = fresh.find(id)
+	if at >= 0:
+		fresh.remove_at(at)
 
 
 ## `shown` is false for whoever has it only from pages.
@@ -559,6 +575,7 @@ func piece_together(id: String) -> bool:
 		return false
 	pages[id] -= PAGES_TO_LEARN
 	learn(id, false)
+	mark_new(id)
 	return true
 
 
@@ -633,6 +650,7 @@ func be_taught(id: String) -> bool:
 		return false
 	schools[school_of(id)]["standing"] -= STYLE_STANDING
 	learn(id)
+	mark_new(id)
 	return true
 
 
@@ -751,7 +769,7 @@ func _sort_weapons() -> void:
 
 func to_data() -> Dictionary:
 	return {"version": VERSION, "name": name, "look": look, "appearance": appearance.duplicate(), "xp": xp, "silver": silver, "styles": styles.duplicate(true), "inners": inners.duplicate(true),
-		"hands": Array(hands), "inner": inner, "lent": Array(lent), "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
+		"hands": Array(hands), "inner": inner, "fresh": Array(fresh), "lent": Array(lent), "gear": gear.duplicate(true), "worn": worn.duplicate(true), "pages": pages.duplicate(), "schools": schools.duplicate(true),
 		"runs": runs.duplicate(), "count": count, "points": points.duplicate(), "area": area, "story": story.to_data(), "bought": bought.duplicate(true),
 		"pouch": pouch.duplicate(), "remedy": remedy, "used": used, "meal": meal, "meals_over": meals_over, "bounties": bounties.duplicate(true), "paid": paid, "bundle": bundle.duplicate(true)}
 
@@ -787,6 +805,9 @@ static func from_data(raw: Dictionary) -> HeroRecord:
 	while not made.hands.is_empty() and made.hands[-1] == "":
 		made.hands.remove_at(made.hands.size() - 1)
 	made.inner = str(raw.get("inner", "")) if made.inners.has(str(raw.get("inner", ""))) else ""
+	for id: Variant in (raw["fresh"] if raw.get("fresh") is Array else []):
+		if id is String and not made.art(id).is_empty() and not made.fresh.has(id):
+			made.fresh.append(id)
 	for id: Variant in (raw["lent"] if raw.get("lent") is Array else []):
 		if id is String and StyleData.player_styles().has(id) and made.lent.size() < 2 and not made.lent.has(id):
 			made.lent.append(id)

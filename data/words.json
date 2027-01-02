@@ -1,5 +1,14 @@
 {
 	"zh": {
+		"You learned an 内功": "习得内功",
+		"You learned a style": "习得武学",
+		"Show it in the book": "翻开秘笈看看",
+		"You are using it already.": "此刻已在使用。",
+		"Use it now": "立即改用",
+		"New": "新",
+		"Only one 内功 is active at a time. Now it is %s. Change it in your book under 内功 and styles.": "内功一次只能运转一门，眼下运转的是%s。要换，到人物页的「武学」中去选。",
+		"It suits a weapon that you carry. Choose it in your book under 内功 and styles.": "与身上的兵器相合。到人物页的「武学」中去选。",
+		"It needs another kind of weapon: %s. Equip one, then choose it in your book under 内功 and styles.": "须配另一种兵器：%s。先装备兵器，再到人物页的「武学」中去选。",
 		"内功 and styles (G)": "内功与武学 (G)",
 		"Dummies attack": "木人还手",
 		"Colour": "颜色",
@@ -4563,6 +4572,10 @@
 		"You can't leave this place yet.": "此刻还走不开。"
 	},
 	"en": {
+		"You learned an 内功": "You learned an inner art",
+		"Only one 内功 is active at a time. Now it is %s. Change it in your book under 内功 and styles.": "Only one inner art is active at a time. Now it is %s. Change it in your book under Arts.",
+		"It suits a weapon that you carry. Choose it in your book under 内功 and styles.": "It suits a weapon that you carry. Choose it in your book under Arts.",
+		"It needs another kind of weapon: %s. Equip one, then choose it in your book under 内功 and styles.": "It needs another kind of weapon: %s. Equip one, then choose it in your book under Arts.",
 		"刀手": "Bladesman",
 		"长夜将至": "The long night is coming",
 		"且听松声": "Listen to the pines",

@@ -124,6 +124,7 @@ func act(effects: Array, hero: HeroRecord) -> PackedStringArray:
 					var hands: int = hero.in_hands().size()
 					var family: bool = hero.is_new_weapon(what)
 					hero.learn(what)
+					hero.mark_new(what)
 					news.append(Words.say("Learned: %s") % StyleData.told_name(what))
 					if hero.in_hands().size() > hands:
 						news.append(Words.say("A second weapon at your side. 换 changes to it, also in the middle of a chain."))

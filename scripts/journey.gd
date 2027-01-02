@@ -21,6 +21,7 @@ var fight: Encounter
 var ledger: Ledger
 var title: TitlePanel
 var choice: ChoicePanel
+var learned: LearnedPanel
 var talk: TalkPanel
 var film: FilmPanel
 var card: ChapterCard
@@ -111,12 +112,14 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 		for id: String in StyleData.world()["areas"]:
 			if World.is_zone(id):
 				World.grounds[id] = int(options["ground"])
-	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), TitlePanel.new(), FilmPanel.new(), ChapterCard.new()]:
+	for panel: Control in [BannerPanel.new(), ChoicePanel.new(), TalkPanel.new(), ShopPanel.new(self), BoardPanel.new(self), Ledger.new(self), LearnedPanel.new(self), TitlePanel.new(), FilmPanel.new(), ChapterCard.new()]:
 		hud.add_child(panel)
 		if panel is BannerPanel:
 			_banner = panel
 		elif panel is ChoicePanel:
 			choice = panel
+		elif panel is LearnedPanel:
+			learned = panel
 		elif panel is FilmPanel:
 			film = panel
 		elif panel is ChapterCard:
@@ -919,6 +922,21 @@ func _look_at_notes() -> void:
 			hud.toast(Words.say("Noted: %s") % note["head"], PaperTheme.INK, 5.0)
 	_noted = now_known
 	_noted_for = record
+
+
+## A new art gets a page of its own as soon as nothing else is open and no fight goes on. In the book it comes at once.
+func _tell_of_arts() -> void:
+	if record.untold.is_empty() or title == null:
+		return
+	if auto_play:
+		record.untold.clear()
+		return
+	if learned.visible or title.visible or talk.open() or choice.open() or film.visible or card.visible or hud.settings.visible or in_run() or in_fight() or not hero.alive():
+		return
+	var id: String = record.untold[0]
+	record.untold.remove_at(0)
+	if not record.art(id).is_empty():
+		learned.show_art(id)
 
 
 ## Behind the page of a new chapter the hero is brought to where it begins.
@@ -1847,7 +1865,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and ledger.shows_map() and Settings.action_of(event) == "map":  # the same key closes it again
 		ledger.close()
 		return
-	if ledger != null and (ledger.visible or shop.visible or board.visible or title.visible or choice.open() or talk.open()) and not hud.settings.visible and not _is_for_everywhere(key, pad):
+	if ledger != null and (ledger.visible or shop.visible or board.visible or title.visible or choice.open() or talk.open() or learned.visible) and not hud.settings.visible and not _is_for_everywhere(key, pad):
 		return
 	super(event)
 
@@ -1868,6 +1886,8 @@ func back() -> bool:
 		return true
 	if talk.open():
 		talk.cancel()
+	elif learned.visible:
+		learned.close()
 	elif shop.visible:
 		shop.close()
 	elif board.visible:
@@ -1907,7 +1927,7 @@ func nearby() -> Dictionary:
 
 ## Alone, the world waits while its hero reads or talks.
 func rests() -> bool:
-	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible or film.visible or card.visible)
+	return super() or Party.friends().is_empty() and record != null and not in_run() and (ledger.visible or talk.open() or shop.visible or board.visible or film.visible or card.visible or learned.visible)
 
 
 ## A phone may never come back to a game it has put aside.
@@ -1927,7 +1947,7 @@ func _process(delta: float) -> void:
 	if crowd != null and (not rests() or talk.open()):  # they eat on while somebody tells a story
 		crowd.tick(delta, _glance if _glance != Vector3.INF else hero.position)
 	if ready_to_play and title != null:
-		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open()
+		var busy: bool = ledger.visible or shop.visible or board.visible or title.visible or hud.settings.visible or talk.open() or learned.visible
 		hud.covered = busy
 		_quiet = 0.0 if busy or hud.busy() else _quiet + delta
 		_set_out.visible = record != null and not in_run() and (shared.keeps() and not World.in_opening(area()) and zone == null or not nearby().is_empty()) and (not in_fight() or zone != null and not zone.at_hand().is_empty()) and not hud.busy()
@@ -1943,6 +1963,7 @@ func _process(delta: float) -> void:
 		camera.follow(_glance, delta)
 	if ready_to_play and record != null:
 		_watch_the_level()
+		_tell_of_arts()
 	if ready_to_play and not rests():
 		_go_on_with_the_story(delta)
 		if record != null:
@@ -2229,7 +2250,7 @@ func fill_menu(to: FightHud, corner: Node) -> void:
 
 
 func waiting() -> int:
-	return record.points_left() + record.arts_calling() if record != null else 0
+	return record.points_left() + record.arts_calling() + record.fresh.size() if record != null else 0
 
 
 func fill_pause(column: Node) -> void:

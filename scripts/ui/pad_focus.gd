@@ -9,6 +9,7 @@ extends Label
 const HOLD: float = 0.42  ## seconds until a held direction goes on by itself
 const AGAIN: float = 0.11
 const SCROLL: float = 900.0
+const LEAP: float = 0.6  ## a button further out of sight than this part of a page is reached by reading on, not at once
 const WAYS: Dictionary[String, Side] = {"ui_up": SIDE_TOP, "ui_down": SIDE_BOTTOM, "ui_left": SIDE_LEFT, "ui_right": SIDE_RIGHT}
 
 var _hud: FightHud
@@ -69,6 +70,8 @@ func _process(delta: float) -> void:
 	_spot = focus.get_global_rect().get_center()
 	_texts = _names(all)
 	if get_viewport().get_embedded_subwindows().is_empty():  # a list that is open does this itself
+		if _reads_on(focus, delta):
+			return
 		_go_on(focus, delta)
 		_scroll(focus, delta)
 
@@ -76,6 +79,17 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if _panel == null or _hud.settings.waits():
 		return
+	for way: String in ["ui_up", "ui_down"]:  # the page moves instead of the focus, see _reads_on
+		if event.is_action(way) and not event is InputEventKey and _to_read(get_viewport().gui_get_focus_owner(), way) != null:
+			get_viewport().set_input_as_handled()
+			return
+	for way: String in ["ui_left", "ui_right"]:
+		if event.is_action_pressed(way) and not event is InputEventKey:
+			var side: ScrollContainer = _page_beside(get_viewport().gui_get_focus_owner(), way)
+			if side != null and (not event is InputEventJoypadMotion or Input.is_action_just_pressed(way)):
+				side.grab_focus()
+				get_viewport().set_input_as_handled()
+				return
 	var press: InputEventJoypadButton = event as InputEventJoypadButton
 	var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
 	if press != null:
@@ -124,6 +138,19 @@ func _open_up(panel: Control) -> Array[Control]:
 			it.set_meta("pad_only", true)
 		if not off and it.is_visible_in_tree():
 			found.append(it)
+	# A column of text without a button can be entered too, or nobody could read on in it.
+	for one: Node in panel.find_children("*", "ScrollContainer", true, false):
+		var page: ScrollContainer = one as ScrollContainer
+		var reads: bool = page.is_visible_in_tree() and _hidden(page) > 1.0 and not found.any(func(it: Control) -> bool: return page.is_ancestor_of(it))
+		if reads:
+			found.append(page)
+			if page.focus_mode == Control.FOCUS_NONE:
+				page.focus_mode = Control.FOCUS_ALL
+				page.draw_focus_border = true
+				page.set_meta("pad_only", true)
+		elif page.has_meta("pad_only"):
+			page.focus_mode = Control.FOCUS_NONE
+			page.remove_meta("pad_only")
 	return found
 
 
@@ -160,7 +187,7 @@ func _find_place(all: Array[Control]) -> void:
 			if one.has_meta("first"):
 				best = one
 				break
-			if best == null and not one.has_meta("tab") and not one is LineEdit:
+			if (best == null or best is ScrollContainer) and not one.has_meta("tab") and not one is LineEdit and not (best != null and one is ScrollContainer):
 				best = one
 		if best == null:
 			best = all[0]
@@ -181,6 +208,65 @@ static func _name_of(one: Control) -> String:
 
 # --- Sticks
 
+## Pixels of a page that do not fit.
+static func _hidden(page: ScrollContainer) -> float:
+	return page.get_v_scroll_bar().max_value - page.get_v_scroll_bar().page
+
+
+static func _can_go(page: ScrollContainer, down: bool) -> bool:
+	return page.scroll_vertical < _hidden(page) - 1.0 if down else page.scroll_vertical > 0
+
+
+## The page that should move when up or down is pressed, because no button near by is left in it in that direction. Or null.
+func _to_read(focus: Control, way: String) -> ScrollContainer:
+	if focus == null or not _panel.is_ancestor_of(focus) or not get_viewport().get_embedded_subwindows().is_empty() or focus is TextEdit:
+		return null
+	var page: Node = focus
+	while page != _panel and not page is ScrollContainer:
+		page = page.get_parent()
+	var down: bool = way == "ui_down"
+	if not page is ScrollContainer or not _can_go(page, down):
+		return null
+	var next: Control = focus.find_valid_focus_neighbor(WAYS[way])
+	if next == null or not page.is_ancestor_of(next):
+		return page
+	var seen: Rect2 = (page as Control).get_global_rect()
+	var there: Rect2 = next.get_global_rect()
+	var off: float = there.position.y - seen.end.y if down else seen.position.y - there.end.y
+	return page if off > seen.size.y * LEAP else null
+
+
+## A column of text without a button on that side, which the engine passes over. Null when a button in the same line comes first.
+func _page_beside(focus: Control, way: String) -> ScrollContainer:
+	if focus == null or not way in ["ui_left", "ui_right"] or focus is Slider or focus is LineEdit or not _panel.is_ancestor_of(focus):
+		return null
+	var mine: Rect2 = focus.get_global_rect()
+	var to: float = 1.0 if way == "ui_right" else -1.0
+	var next: Control = focus.find_valid_focus_neighbor(WAYS[way])
+	if next != null and next.get_global_rect().position.y < mine.end.y and next.get_global_rect().end.y > mine.position.y:
+		return null
+	var best: ScrollContainer
+	for one: Node in _panel.find_children("*", "ScrollContainer", true, false):
+		var page: ScrollContainer = one as ScrollContainer
+		if page == focus or page.focus_mode != Control.FOCUS_ALL or not page.is_visible_in_tree():
+			continue
+		var off: float = (page.get_global_rect().get_center().x - mine.get_center().x) * to
+		if off > 0.0 and (best == null or off < (best.get_global_rect().get_center().x - mine.get_center().x) * to):
+			best = page
+	return best
+
+
+func _reads_on(focus: Control, delta: float) -> bool:
+	for way: String in ["ui_up", "ui_down"]:
+		if Input.is_action_pressed(way) and not Input.is_key_pressed(KEY_UP) and not Input.is_key_pressed(KEY_DOWN):
+			var page: ScrollContainer = _to_read(focus, way)
+			if page != null:
+				page.scroll_vertical += roundi(delta * SCROLL * (1.0 if way == "ui_down" else -1.0))
+				_held = 0.0
+				return true
+	return false
+
+
 ## A direction that is held goes from button to button.
 func _go_on(focus: Control, delta: float) -> void:
 	for way: String in WAYS:
@@ -193,7 +279,9 @@ func _go_on(focus: Control, delta: float) -> void:
 			if slider != null and WAYS[way] in [SIDE_LEFT, SIDE_RIGHT]:
 				slider.value += slider.step * (1 if WAYS[way] == SIDE_RIGHT else -1)
 				return
-			var next: Control = focus.find_valid_focus_neighbor(WAYS[way])
+			var next: Control = _page_beside(focus, way)
+			if next == null:
+				next = focus.find_valid_focus_neighbor(WAYS[way])
 			if next != null and _panel.is_ancestor_of(next):
 				next.grab_focus()
 			return
@@ -209,7 +297,7 @@ func _scroll(focus: Control, delta: float) -> void:
 			if one is TextEdit:
 				(one as TextEdit).scroll_vertical += push * delta * SCROLL / 24.0
 				return
-			if one.is_ancestor_of(focus) or one.get_parent() == _panel:
+			if one == focus or one.is_ancestor_of(focus) or one.get_parent() == _panel:
 				(one as ScrollContainer).scroll_vertical += roundi(push * delta * SCROLL)
 				return
 

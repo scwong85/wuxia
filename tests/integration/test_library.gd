@@ -42,6 +42,9 @@ func _step(task: String = "fivedoors") -> int:
 func _listen(answer: int = 0) -> void:
 	_run(0.2 if game.talk.open() else 1.6)
 	for i: int in 60:
+		if game.learned.visible:
+			game.learned.close()
+			_run(0.4)
 		if game.choice.open():
 			game.choice.pick(0)
 			_run(0.4)

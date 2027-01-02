@@ -103,8 +103,10 @@ func _card(all: Node, hero: HeroRecord, place: int, id: String) -> void:
 		if not HeroRecord.ways_at(id, gate).is_empty():
 			_way_line(text, hero, id, gate)
 	var foot: HBoxContainer = Screen.row(box, 8)
-	var guide: Button = Screen.main_button(foot, "How to use", _open_guide.bind(id))
+	var guide: Button = Screen.main_button(foot, "How to use", open_guide.bind(id))
 	guide.name = "Guide%d" % place
+	if place == 0:  # new styles that no weapon in use suits can only be found there
+		Badge.pin(guide, Array(hero.fresh).filter(func(one: String) -> bool: return hero.styles.has(one) and not hero.fits(0, one) and not hero.fits(1, one)).size())
 	guide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var chart: Button = Screen.button(foot, "经脉图", _open_chart.bind(id))
 	chart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -141,8 +143,10 @@ func _change_button(foot: Node, hero: HeroRecord, place: int, others: Array, tex
 		_book.refresh(), not others.is_empty())
 	change.name = "%s%d" % [text, place]
 	change.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var calling: int = others.filter(func(id: String) -> bool: return hero.calls(id) and not hero.hands.has(id)).size()
+	var calling: int = others.filter(func(id: String) -> bool: return (hero.calls(id) or hero.fresh.has(id)) and not hero.hands.has(id)).size()
 	Badge.pin(change, calling if place != 1 else 0)
+	if others.any(func(id: String) -> bool: return hero.fresh.has(id)):
+		PaperTheme.stand_out(change)
 
 
 ## The small rule of a style, and the 内功 that it goes with best.
@@ -218,6 +222,8 @@ func _change_page(hero: HeroRecord) -> void:
 		var card: VBoxContainer = Screen.slip(_book.rows)
 		var line: HBoxContainer = Screen.row(card)
 		Screen.words(line, Screen.art_name(id), 23)
+		if hero.fresh.has(id):
+			Screen.plain(line, "New", 18, 1.0, PaperTheme.SEAL)
 		if hero.art(id).is_empty():
 			Screen.plain(line, Words.say("%d of %d pages") % [hero.pages[id], HeroRecord.PAGES_TO_LEARN], 18)
 			Screen.button(line, "Piece together", func() -> void:
@@ -226,7 +232,7 @@ func _change_page(hero: HeroRecord) -> void:
 			Screen.words(card, "With all pages you can piece it together. No sect teaches it, so it grows at full speed." if hero.wanders(id) else "With all pages you can piece it together (偷学). What belongs to another sect then grows at half speed.", 17, 0.8)
 			continue
 		Screen.plain(line, Mastery.name_of(hero.level_in(id)), 18, 0.8)
-		Screen.button(line, "How to use", _open_guide.bind(id))
+		Screen.button(line, "How to use", open_guide.bind(id))
 		var chart: Button = Screen.button(line, "经脉图", _open_chart.bind(id))
 		if hero.calls(id):
 			PaperTheme.stand_out(chart)
@@ -251,14 +257,16 @@ func _take(hero: HeroRecord, id: String) -> void:
 		hero.inner = id
 	else:
 		hero.hold(_place, id)
+	hero.look_at_art(id)
 	_place = -1
 	_book.changed()
 
 
 # --- How to use it
 
-func _open_guide(id: String) -> void:
+func open_guide(id: String) -> void:
 	_guide = id
+	_book.game.record.look_at_art(id)
 	_book.refresh()
 
 
@@ -270,9 +278,11 @@ func _guide_page(hero: HeroRecord) -> void:
 	for part: Array in [["Styles", hero.styles.keys()], ["内功", hero.inners.keys()]]:
 		Screen.words(list, part[0], 17, 0.7)
 		for id: String in part[1]:
-			var one: Button = Screen.option(list, Screen.art_name(id), _open_guide.bind(id), id == _guide)
+			var one: Button = Screen.option(list, Screen.art_name(id), open_guide.bind(id), id == _guide)
 			one.name = "Guide_" + id
 			one.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if hero.fresh.has(id):
+				Screen.words(list, "New", 14, 1.0, PaperTheme.SEAL)
 			if id in [hero.inner, hero.hand(0), hero.hand(1)]:
 				Screen.words(list, "in use", 14, 0.6)
 	var side: VBoxContainer = Screen.column(both, 1.0, 10)
