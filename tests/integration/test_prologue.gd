@@ -463,9 +463,9 @@ func test_the_masters_are_shown_as_they_are_told() -> void:
 	var names: Dictionary[String, String] = {"m_wenren": "闻人先生", "m_jiu": "无灯巷的九姨", "m_huo": "霍校尉", "m_shen": "沈宫主", "m_shi": "石长老"}
 	var seen: Dictionary[String, bool] = {}
 	for line: Dictionary in World.scene("fair")["lines"]:
-		if line["who"] != "":
-			continue
 		var told: String = Words.say(line["text"])
+		if line["who"] != "shu" or not line.has("at"):
+			continue
 		var here: Array = names.keys().filter(func(one: String) -> bool: return told.contains(names[one]))
 		assert_lt(here.size(), 2, told)
 		for one: String in here:

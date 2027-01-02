@@ -538,7 +538,11 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 		for line: Variant in one.get("lines", []):
 			_texts("scenes.%s.lines" % id, _object(line), ["text", "who"], say)
 			_story_words("scenes.%s.lines.if" % id, _object(line).get("if", []), Story.CONDITIONS, tasks, say, things)
-			if _object(line).get("who") != "" and not people.has(_object(line).get("who")):
+			for act: Variant in _object(line).get("acts", []):
+				var does: Dictionary = _object(act)
+				if not people.has(does.get("who")) and does.get("who") != Story.ME or does.has("clip") and not Person.clips().has(does["clip"]):
+					say.call("scenes.%s.acts" % id, "nobody can do %s" % does)
+			if not _object(line).get("who") in ["", Story.ME] and not people.has(_object(line).get("who")):
 				say.call("scenes.%s.lines" % id, "nobody is called %s" % _object(line).get("who"))
 			for answer: Variant in _object(line).get("answers", []):
 				_texts("scenes.%s.answers" % id, _object(answer), ["text"], say)

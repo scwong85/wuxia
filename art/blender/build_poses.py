@@ -86,6 +86,24 @@ def build(rig, idle):
     r.write_action(rig, "talk", [(0, tells(low, mirror(low)), "EASE"), (500, tells(open_, mirror(low), twist=-8, nod=-3), "EASE"), (1000, tells(open_, mirror(open_), nod=4), "EASE"),
                                  (1600, tells(raised, mirror(low), twist=6, nod=-2), "EASE"), (2100, tells(low, mirror(open_), twist=8), "EASE"), (2700, tells(low, mirror(low)), "EASE"), (3600, tells(low, mirror(low), nod=3), "EASE"), (4000, tells(low, mirror(low)), "EASE")])
 
+    # Gestures of scenes, made with the left hand, because the right one may hold a weapon: low beside the leg, or tall on the ground. See Acting.
+    grips = {"": dict(right=HANGS, blade=(0.22, 0.55, -0.80)), "_tall": dict(right=((0.35, 0.25, -0.9), (0.35, 0.85, 0.25)), blade=(0.03, 0.02, 1))}
+    rest = mirror(HANGS)
+    for tall, grip in grips.items():
+        def g(left=rest, **a):
+            return standing(**{**grip, "left": left, **a})
+        out = ((-0.22, 0.90, 0.02), (-0.05, 1.0, 0.08))
+        r.write_action(rig, "point" + tall, [(0, g(), "EASE"), (380, g(out, twist=10, nod=-3), "EASE"), (1500, g(out, twist=12, nod=-2), "EASE"), (2100, g(), "EASE")])
+        hold = ((-0.15, 0.45, -0.85), (0.05, 1.0, 0.10))
+        r.write_action(rig, "give" + tall, [(0, g(), "EASE"), (450, g(hold, lean=9, nod=8), "EASE"), (1500, g(hold, lean=9, nod=3), "EASE"), (2100, g(), "EASE")])
+        up, side = ((-0.75, 0.20, 0.45), (-0.45, 0.10, 1)), ((-0.75, 0.20, 0.45), (0.25, 0.10, 1))
+        r.write_action(rig, "wave" + tall, [(0, g(), "EASE"), (320, g(up, nod=-5), "EASE"), (560, g(side, nod=-5), "EASE"), (800, g(up, nod=-5), "EASE"), (1040, g(side, nod=-5), "EASE"),
+                                            (1280, g(up, nod=-5), "EASE"), (1750, g(), "EASE")])
+        r.write_action(rig, "nod" + tall, [(0, g(), "EASE"), (300, g(nod=16, lean=4), "EASE"), (600, g(nod=-2), "EASE"), (900, g(nod=14, lean=4), "EASE"), (1300, g(), "EASE")])
+        r.write_action(rig, "bow" + tall, [(0, g(), "EASE"), (550, g(lean=30, nod=16), "EASE"), (1250, g(lean=30, nod=16), "EASE"), (1900, g(), "EASE")])
+        half, wide = ((-0.25, 0.20, -0.95), (-0.05, 0.95, 0.15)), ((-0.40, 0.30, -0.85), (-0.60, 0.75, 0.35))
+        r.write_action(rig, "tell" + tall, [(0, g(), "EASE"), (500, g(half, twist=6, nod=-3), "EASE"), (1100, g(wide, nod=4), "EASE"), (1700, g(half, twist=-4, nod=-2), "EASE"), (2500, g(), "EASE"), (3400, g(nod=3), "EASE"), (4000, g(), "EASE")])
+
 
 class Now(r.Pose):
     """Goes on from the pose that the skeleton has."""

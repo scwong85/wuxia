@@ -8,6 +8,8 @@ extends Stage
 ## tell=1 prints where every button is, then BUTTONS, LESSON while one is under way, and FOES once there are some on a run; tools/first_steps.mjs plays by it.
 ## ground=7 lays out every zone from this seed. runs=4 goes on with the same hero, home=1 stays in the village, area=valley begins there and fights whoever roams it.
 
+const SCENE_OPENS: float = 2.6
+const ABOVE_THE_BOX: float = 1.5  ## metres that the camera looks below whoever speaks, so that the words do not cover them
 const AFTER_TALK: float = 0.3  ## seconds in which one more press of A does not begin the talk again
 const CLEARED: int = 90  ## the tide once a room is done
 const DOOR_REACH: float = 1.5
@@ -22,6 +24,7 @@ var ledger: Ledger
 var title: TitlePanel
 var choice: ChoicePanel
 var learned: LearnedPanel
+var acting: Acting = Acting.new(self)
 var talk: TalkPanel
 var film: FilmPanel
 var card: ChapterCard
@@ -75,6 +78,8 @@ var _waited: int = 0  ## frames, see _still_come()
 var _playing: String = ""  ## the scene whose lines these are
 var _glance_back: float = 0.0  ## metres that it goes back for that, see "back" of a line
 var _glance: Vector3 = Vector3.INF  ## what the camera looks at while they speak; whoever is near it is seen, too
+var _opens: float = 1.0  ## how wide roofs and trees open for it
+var _glance_on: String = ""  ## the person who speaks, as long as the camera goes with them
 const AFTER_A_MOVE: float = 0.5  ## seconds between the end of a move and the scene that it leads to
 const WAITS_FOR_MOVES: float = 6.0  ## whoever never stops striking gets the scene then
 var _in_moves: float = 0.0  ## for how long the hero has been in the middle of moves
@@ -992,16 +997,17 @@ func _next_line() -> void:
 		_next_line()
 		return
 	_glance_back = float(line.get("back", 0.0))
+	_glance_on = line["who"] if not line.has("at") and _people.has(line["who"]) else ""
 	if line.has("at"):
 		_glance = Fighter.land.footing(Terrain.pair(line["at"]), Fighter.land.low)
 	elif _people.has(line["who"]):
-		_glance = _people[line["who"]].position
-	elif line["who"] == "":
+		_glance = _between(_people[line["who"]])
+	elif line["who"] != Story.ME or Fighter.flat(_glance).distance_to(Fighter.flat(hero.position)) > Acting.HEARS:  # an answer of the hero does not turn the camera away
 		_glance = Vector3.INF
 		for one: SetPiece in (zone.plays if zone != null else [] as Array[SetPiece]):
 			if one.looks_at(_playing) != Vector3.INF:
 				_glance = one.looks_at(_playing)
-	var who: String = World.person(line["who"])["name"] if line["who"] != "" else ""
+	var who: String = line["who"] if line["who"] in ["", Story.ME] else World.person(line["who"])["name"]
 	var answers: Dictionary[String, Callable] = {}
 	for one: Dictionary in line.get("answers", []):
 		if not Story.all_hold(one.get("if", []), record):
@@ -1013,7 +1019,13 @@ func _next_line() -> void:
 				_say_all(who, _pages_of(one["reply"]), {}, _next_line)
 			else:
 				_next_line()
-	talk.say(who, line["text"], answers, _next_line)
+	_page(who, line["text"], answers, _next_line)
+	acting.line(line["who"], line.get("acts", []))
+
+
+## Both who speak, when they stand together; else whoever speaks.
+func _between(who: Person) -> Vector3:
+	return (who.position + hero.position) * 0.5 if who.position.distance_to(hero.position) < Acting.HEARS else who.position
 
 
 func _end_scene() -> void:
@@ -1021,6 +1033,7 @@ func _end_scene() -> void:
 	_playing = ""
 	_scene.clear()
 	_glance = Vector3.INF
+	acting.end()
 	var i: int = record.story.ahead.find("scene:" + ended)
 	if i >= 0:
 		record.story.ahead.remove_at(i)
@@ -1145,18 +1158,35 @@ func speak_to(id: String) -> void:
 			ledger.open("schools")
 		answers["That's all for now."] = talk.cancel
 	_people[id].look_at(Vector3(hero.position.x, _people[id].position.y, hero.position.z), Vector3.UP, true)
+	acting.line(id)
 	_say_all(World.person(id)["name"], _pages_of(part["text"]), answers, _heard_out.bind(id, part) if part.get("answers", []).is_empty() else Callable())
 
 
 ## A longer speech comes page by page, and the answers with its last one.
-## What begins with ~ is not said by them, but told.
+## See _page for what stands in front of a page.
 func _say_all(who: String, pages: Array, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable()) -> void:
 	var text: String = str(pages[0])
-	var from: String = "" if text.begins_with("~") else who
 	if pages.size() > 1:
-		talk.say(from, text.trim_prefix("~"), {}, _say_all.bind(who, pages.slice(1), answers, closing))
+		_page(who, text, {}, _say_all.bind(who, pages.slice(1), answers, closing))
 	else:
-		talk.say(from, text.trim_prefix("~"), answers, closing)
+		_page(who, text, answers, closing)
+
+
+## One page. What begins with ~ is not said by `who`, but told; with @ the hero says it, and with = it is something written that is read.
+func _page(who: String, text: String, answers: Dictionary[String, Callable], closing: Callable) -> void:
+	if text.begins_with("~"):
+		talk.say("", text.trim_prefix("~"), answers, closing)
+	elif text.begins_with("="):
+		talk.say("", text.trim_prefix("="), answers, closing, TalkPanel.Kind.PAPER)
+	elif text.begins_with("@") or who == Story.ME:
+		talk.say(record.name, text.trim_prefix("@"), answers, closing, TalkPanel.Kind.HERO)
+	else:
+		talk.say(who, text, answers, closing)
+
+
+## Who stands here, or null.
+func person_here(id: String) -> Person:
+	return _people.get(id)
 
 
 static func _pages_of(text: Variant) -> Array:
@@ -1946,6 +1976,9 @@ func _process(delta: float) -> void:
 		_people[id].visible = close
 		if close:
 			_people[id].tick(delta)
+	if talk != null and not talk.open() and _playing == "":
+		acting.end()
+	acting.tick(delta)
 	if crowd != null and (not rests() or talk.open()):  # they eat on while somebody tells a story
 		crowd.tick(delta, _glance if _glance != Vector3.INF else hero.position)
 	if ready_to_play and title != null:
@@ -1959,10 +1992,16 @@ func _process(delta: float) -> void:
 		hero.climbs = hero.climbs and not busy
 	super(delta)
 	_stand_easy(delta)
+	if _glance != Vector3.INF and _people.has(_glance_on):
+		_glance = _between(_people[_glance_on])
 	if _glance != Vector3.INF and rests():
 		camera.back = maxf(_glance_back, steps_back())
 	if ready_to_play and rests() and _glance != Vector3.INF:
-		camera.follow(_glance, delta)
+		camera.follow(_glance + Vector3.BACK * ABOVE_THE_BOX, delta)
+		_opens = move_toward(_opens, SCENE_OPENS, delta * 4.0)
+		Ink.look_at(_glance, _opens)
+	else:
+		_opens = 1.0
 	if ready_to_play and record != null:
 		_watch_the_level()
 		_tell_of_arts()

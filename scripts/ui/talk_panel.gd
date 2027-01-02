@@ -2,6 +2,8 @@ class_name TalkPanel
 extends Screen
 ## Somebody speaks to the hero: a name, what they say, and answers to choose from.
 
+enum Kind { PERSON, HERO, PAPER }  ## who speaks: somebody, the hero on the other side of the box, or nobody, because it is read from paper
+
 const LEAST: float = 130.0
 const EDGES: float = 56.0  ## room above and below the words, with the line for a controller
 
@@ -20,19 +22,24 @@ func _init() -> void:
 
 
 ## `answers`: text on the button -> what it does. Without any there is one to go on. `closing` is called once it is over.
-func say(who: String, text: String, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable()) -> void:
+func say(who: String, text: String, answers: Dictionary[String, Callable] = {}, closing: Callable = Callable(), kind: Kind = Kind.PERSON) -> void:
 	_closing = closing
 	clear()
 	_speaker = _portrait()
 	_listener = _portrait()
-	var seen: PackedStringArray = Portrait.of(who, text)
+	var seen: PackedStringArray = Portrait.of(who, text) if kind == Kind.PERSON else PackedStringArray()
+	if kind == Kind.HERO and hero.is_valid():
+		_listener.face(hero.call(), Portrait.mood_of(text))
 	if not seen.is_empty():
 		_speaker.face(seen[0], seen[1])
 		if not answers.is_empty() and hero.is_valid():
 			_listener.face(hero.call())
 	if who != "":
-		words(rows, who, 26, 1.0, PaperTheme.SEAL)
-	words(rows, text, 22)
+		words(rows, who, 26, 1.0, PaperTheme.SEAL).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if kind == Kind.HERO else HORIZONTAL_ALIGNMENT_LEFT
+	if kind == Kind.PAPER:
+		words(slip(rows, 1.0), text, 27).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	else:
+		words(rows, text, 22)
 	var list: VBoxContainer = VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	rows.add_child(list)
@@ -74,10 +81,16 @@ func _process(delta: float) -> void:
 				left = 150.0
 			if _room(view.x, left, right) < 400.0:
 				left = 0.0
+		elif _listener.who != "":  # the hero speaks
+			right = minf(230.0 if Settings.on_touch else 280.0, view.y * 0.42)
+			if _room(view.x, left, right) < 500.0:
+				right = 150.0
+			if _room(view.x, left, right) < 400.0:
+				right = 0.0
 		var margins: MarginContainer = _scroll.get_parent()
 		margins.add_theme_constant_override("margin_left", 14 + int(OVER if left > 0.0 else 0.0))
 		margins.add_theme_constant_override("margin_right", 14 + int(OVER if right > 0.0 else 0.0))
-		_scroll.custom_minimum_size.x = minf(WIDE, _room(view.x, left, right)) - 28.0 - (OVER if left > 0.0 else 0.0) - (OVER if right > 0.0 else 0.0) if left > 0.0 else WIDE - 28.0
+		_scroll.custom_minimum_size.x = minf(WIDE, _room(view.x, left, right)) - 28.0 - (OVER if left > 0.0 else 0.0) - (OVER if right > 0.0 else 0.0) if left + right > 0.0 else WIDE - 28.0
 		var room: float = get_viewport_rect().size.y / scale.y - 28.0 - EDGES
 		_scroll.custom_minimum_size.y = minf(maxf(rows.get_combined_minimum_size().y, LEAST), room)
 		reset_size()

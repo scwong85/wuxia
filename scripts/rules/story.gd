@@ -14,6 +14,7 @@ class_name Story
 const CONDITIONS: PackedStringArray = ["flag", "task", "done", "seen", "won", "member", "level", "has", "knows", "guest"]
 const EFFECTS: PackedStringArray = ["flag", "start", "silver", "xp", "page", "standing", "item", "lose", "step", "end", "stuff", "stone", "learn", "heard", "do", "film", "card", "scene", "go", "lend", "join", "lean", "gear", "choose", "eat", "gift", "named"]
 const GOALS: PackedStringArray = ["visit", "talk", "win", "fell", "broke", "flag", "flags", "have", "bring", "lead", "do"]
+const ME: String = "me"  ## the hero, where a scene names who speaks or acts
 const LEANS: PackedStringArray = ["ask", "decide"]
 const GIFT: String = "gift/"  ## the flag that remembers one of the "gifts" of data/world.json
 const MOST: int = 500  ## of each kind in a save

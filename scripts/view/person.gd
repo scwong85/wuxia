@@ -6,6 +6,7 @@ extends Node3D
 const MODEL: PackedScene = preload("res://assets/characters/people.glb")
 const POSES: PackedScene = preload("res://assets/characters/poses.glb")  ## what they do when nobody fights
 const EASY: PackedStringArray = ["sit", "eat", "drink", "write", "sit_floor", "hands_back", "hands_sleeves", "arms_folded", "hand_on_hip", "talk", "hold_low", "hold_tall"]
+const GESTURES: PackedStringArray = ["point", "give", "wave", "nod", "bow", "tell"]  ## each also with "_tall", for a long weapon in the right hand; see Acting
 const SEATED: PackedStringArray = ["sit", "eat", "drink", "write"]  ## on a stool
 const IN_HAND: Dictionary[String, String] = {"eat": "sticks", "drink": "cup", "write": "brush"}
 const SEAT: float = 0.44  ## height of a stool, as in art/blender/build_poses.py
@@ -81,11 +82,14 @@ static func _learn_poses(all: AnimationPlayer) -> void:
 	var model: Node = POSES.instantiate()
 	var bones: String = str(library.get_animation("idle").track_get_path(0)).get_slice(":", 0)
 	var from: AnimationPlayer = model.find_children("*", "AnimationPlayer")[0]
-	for clip: String in EASY + PackedStringArray(["walk"]):
+	var all_of_them: PackedStringArray = EASY + PackedStringArray(["walk"]) + GESTURES
+	for clip: String in GESTURES:
+		all_of_them.append(clip + "_tall")
+	for clip: String in all_of_them:
 		var pose: Animation = from.get_animation(clip).duplicate()
 		for i: int in pose.get_track_count():
 			pose.track_set_path(i, bones + ":" + str(pose.track_get_path(i)).get_slice(":", 1))
-		pose.loop_mode = Animation.LOOP_LINEAR
+		pose.loop_mode = Animation.LOOP_NONE if GESTURES.has(clip.trim_suffix("_tall")) else Animation.LOOP_LINEAR
 		library.add_animation(clip, pose)
 	model.free()
 

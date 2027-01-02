@@ -1,7 +1,10 @@
 # Less telling, more talking: what it would take
 
 Asked for after play: never mix narration and speech on one page, because then no portrait can be shown; and go through the whole script, so that
-people say and do things in place of being told about. This page is the check. Nothing of the script has been changed yet.
+people say and do things in place of being told about. This page is the check, and the order of the work.
+
+**Done:** the acting, Yan's map, and the prologue with the people in it: 115 pages in its scenes, 4 of them told (62 of 98 before). To be judged in play before the other chapters.
+The lines as they are played: `docs/script/prologue-played.zh.md` and `.en.md`, written by `python3 tools/script_pages.py`.
 
 ## What is there now
 
@@ -33,7 +36,14 @@ roughly 48,000 Chinese characters are read through, and most of them are rewritt
 7. What a clue of the mystery needs is never lost. Every note under 札记 must still have its line.
 8. As before: Chinese and English are each written for themselves, and tell the same events.
 
-## What the game needs first
+## How a page is written
+
+- `who` of a line in a scene is a person, `"me"` for the hero (portrait on the right), or `""` for what is told.
+- In the talk of people and in replies the first letter tells it: `~` told, `@` the hero says it, `=` it is read from paper.
+- `acts` of a line: `{"who", "clip", "to", "face"}`, see `scripts/view/acting.gd`. Gestures: tell, point, give, wave, nod, bow. Without `acts` whoever speaks turns to the hero and moves a hand. Afterwards everybody goes back.
+- `tests/integration/test_acting.gd` has the list of scenes that are done and holds them to the rules.
+
+## What the game needed first
 
 - A line of a scene can say what people do: a gesture, a turn towards somebody, a few steps. Gestures that exist: talk, wave, write, eat, sit, sweep, bow,
   arms folded. Missing ones that the script asks for often: point, give, kneel, look away.

@@ -37,7 +37,8 @@ static func _learn() -> void:
 	_names.clear()
 	for one: String in StyleData.portraits()["moods"]:
 		for text: String in StyleData.portraits()["moods"][one]:
-			_words[Words.say(text)] = one
+			for mark: String in ["", "@"]:
+				_words[Words.say(mark + text).trim_prefix(mark)] = one
 	for id: String in StyleData.portraits()["people"]:
 		_names[Words.say(str(World.person(id)["name"]))] = id
 
@@ -47,9 +48,14 @@ static func of(speaker: String, text: String, record: HeroRecord = null) -> Pack
 	_learn()
 	if record != null and speaker != "" and speaker == record.name:
 		return PackedStringArray([of_hero(record), "stern"])  # a hero is only heard when they shout
-	var made: String = _words.get(Words.say(text), "calm")
+	var made: String = mood_of(text)
 	var id: String = _names.get(Words.say(speaker), "") if speaker != "" else ""
 	return PackedStringArray() if id == "" or made == "told" else PackedStringArray([StyleData.portraits()["people"][id], "taken" if World.person(id).get("taken", false) else made])
+
+
+static func mood_of(text: String) -> String:
+	_learn()
+	return _words.get(Words.say(text), "calm")
 
 
 static func of_hero(record: HeroRecord) -> String:

@@ -34,10 +34,11 @@ static func lay_ground(laid: Texture2D, half: Vector2, green: bool = false) -> v
 	material("ground").set_shader_parameter("laid_half", half if laid != null else Vector2.ZERO)
 
 
-## Scenery in front of this spot opens up.
-static func look_at(hero: Vector3) -> void:
+## Scenery in front of this spot opens up, `opens` times as wide as around a hero who walks.
+static func look_at(hero: Vector3, opens: float = 1.0) -> void:
 	for kind: String in ["scenery", "outline_scenery", "reeds", "canes"]:
 		material(kind).set_shader_parameter("hero_at", hero + Vector3(0, 1, 0))
+		material(kind).set_shader_parameter("opens", opens)
 
 
 ## False paints everything in plain ink.

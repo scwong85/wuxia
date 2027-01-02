@@ -2,6 +2,8 @@
 
 *"▸" marks something you can choose to say. "◇" marks people you may talk to or walk past. Square brackets say what you are doing.*
 
+*In the game this is now told by talk: see `prologue-played.en.md`. This is the story as it was first written.*
+
 ---
 
 ## 1. The Mill

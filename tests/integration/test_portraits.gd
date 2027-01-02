@@ -11,7 +11,7 @@ func after_each() -> void:
 
 func _texts(from: Variant, all: Dictionary) -> void:
 	if from is String:
-		all[from.trim_prefix("~")] = true
+		all[from.lstrip("~@=")] = true
 	elif from is Array or from is Dictionary:
 		for one: Variant in from if from is Array else from.values():
 			_texts(one, all)
