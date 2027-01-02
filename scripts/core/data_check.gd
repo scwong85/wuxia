@@ -557,6 +557,8 @@ static func world(file: String, data: Dictionary) -> PackedStringArray:
 			say.call("areas.%s.place" % id, "names a place that does not exist")
 		if not _is_spot(one.get("map")):
 			say.call("areas.%s.map" % id, "must be two numbers")
+		if one.has("on_map") and not areas.has(one["on_map"]):
+			say.call("areas.%s.on_map" % id, "must be one of the areas")
 		_story_words("areas.%s.battle_while" % id, one.get("battle_while", []), Story.CONDITIONS, tasks, say)
 		for exit: Variant in one.get("exits", []):
 			var here: String = "areas.%s.exits.%s" % [id, _object(exit).get("to")]

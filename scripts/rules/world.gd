@@ -53,6 +53,23 @@ static func opening() -> Dictionary:
 	return StyleData.world()["opening"]
 
 
+## Where an area is found on the map of the world: the library by night is the library.
+static func on_map(id: String) -> String:
+	return area(id).get("on_map", id)
+
+
+## Every place on the map that roads join to this one, itself included.
+static func joined(id: String) -> PackedStringArray:
+	var all: PackedStringArray = [id]
+	var next: int = 0
+	while next < all.size():
+		for one: Dictionary in area(all[next])["exits"]:
+			if on_map(one["to"]) == one["to"] and not all.has(one["to"]):
+				all.append(one["to"])
+		next += 1
+	return all
+
+
 ## Whether an area belongs to the prologue. It is not on the map of the world.
 static func in_opening(id: String) -> bool:
 	return area(id).get("opening", false)

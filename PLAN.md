@@ -875,6 +875,12 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - [x] A new hero is the man or the woman of the portraits; clothes, colour and name are free. Old heroes keep their face until they choose.
 - [x] Five main people and 18 villagers look as the story describes them.
 
+**The map of the world** (on `test`, asked for by the user):
+
+- [x] It fills the page, and 17 places lie apart, each on the side to which its gate leads. River, hills and bamboo are drawn pale behind them.
+- [x] An area with `on_map` has no place of its own: the library at night, in the rain and under the floor is the library. Places that no road joins (the first villages, in old saves) are on "The other map".
+- [x] **Every new land needs a `map` spot of its own:** `tests/integration/test_world_map.gd` fails when two places touch, in either language.
+
 **The Bamboo Sea** (on `test`, step 1 of `docs/arc-1-chapter4-play.md`):
 
 - [x] **Thickets:** `Terrain.canes` is a grid with one stalk to a cell (about 8,000 in this land). A cell is a wall until its stalk is cut. `full` in the zone data makes a strip tight whatever the noise says.

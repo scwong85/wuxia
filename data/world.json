@@ -5,7 +5,7 @@
 			"name": "溪边村",
 			"english": "Creekside",
 			"place": "village",
-			"map": [0.12, 0.6],
+			"map": [0.13, 0.62],
 			"exits": [{ "to": "tea", "at": [25.6, 1.5] }],
 			"board": { "at": [-20.5, -0.6], "turn": 20 },
 			"music": "calm",
@@ -15,7 +15,7 @@
 			"name": "三岔茶亭",
 			"english": "Crossroads Teahouse",
 			"place": "bamboo_tea",
-			"map": [0.42, 0.45],
+			"map": [0.38, 0.5],
 			"exits": [
 				{ "to": "village", "at": [0, 9.8] },
 				{ "to": "valley", "at": [-5.5, -8.8] },
@@ -34,7 +34,7 @@
 			"name": "幽篁谷口",
 			"english": "Valley Mouth",
 			"place": "bamboo_road",
-			"map": [0.72, 0.2],
+			"map": [0.62, 0.26],
 			"exits": [{ "to": "tea", "at": [0, 10.8] }, { "to": "grove", "at": [5, -9.6] }],
 			"gates": [{ "dungeon": "bamboo", "at": [-5, -9.6] }],
 			"bands": [
@@ -66,7 +66,7 @@
 			"name": "云台山脚",
 			"english": "Mountain Foot",
 			"place": "cliff_stairs",
-			"map": [0.8, 0.75],
+			"map": [0.66, 0.78],
 			"exits": [{ "to": "tea", "at": [0, 11.2] }],
 			"gates": [{ "dungeon": "cliff", "at": [-5, -10] }],
 			"bands": [
@@ -97,7 +97,7 @@
 			"name": "竹海",
 			"english": "Bamboo Sea",
 			"place": "bamboo_grove",
-			"map": [0.93, 0.42],
+			"map": [0.88, 0.4],
 			"exits": [{ "to": "valley", "at": [0, 13.2] }],
 			"bands": [
 				{
@@ -158,7 +158,7 @@
 			"name": "旱滩",
 			"english": "Dry Shallows",
 			"zone": "shallows",
-			"map": [0.62, 0.68],
+			"map": [0.5, 0.1],
 			"exits": [{ "to": "library", "at": [-118, 40] }, { "to": "ship", "at": [-9.6, -4.6] }],
 			"music": "road",
 			"air": "wind",
@@ -555,7 +555,7 @@
 			"name": "古道",
 			"english": "Old Road",
 			"zone": "oldroad",
-			"map": [0.27, 0.82],
+			"map": [0.1, 0.33],
 			"exits": [{ "to": "library", "at": [157.5, -2] }],
 			"music": "road",
 			"air": "birds",
@@ -1069,7 +1069,7 @@
 			"name": "青檐书楼",
 			"english": "Library of Green Eaves",
 			"zone": "library",
-			"map": [0.47, 0.84],
+			"map": [0.44, 0.36],
 			"exits": [
 				{ "to": "oldroad", "at": [-74.5, 61.8] },
 				{
@@ -2140,7 +2140,7 @@
 			"english": "Stranded Riverboat",
 			"zone": "ship",
 			"inside": true,
-			"map": [0.76, 0.8],
+			"map": [0.7, 0.09],
 			"exits": [{ "to": "shallows", "at": [-22, 2.4] }],
 			"music": "road",
 			"air": "wind",
@@ -2189,7 +2189,7 @@
 			"name": "茶山",
 			"english": "Tea Terraces",
 			"zone": "terraces",
-			"map": [0.6, 0.9],
+			"map": [0.73, 0.36],
 			"exits": [
 				{ "to": "library", "at": [-127.4, 18] },
 				{
@@ -2499,7 +2499,7 @@
 			"name": "东村",
 			"english": "Eastern Hamlet",
 			"zone": "hamlet",
-			"map": [0.76, 0.9],
+			"map": [0.91, 0.45],
 			"exits": [{ "to": "terraces", "at": [-47.4, 1] }],
 			"music": "calm",
 			"air": "wind",
@@ -2681,7 +2681,7 @@
 			"name": "泥坑",
 			"english": "Clay Pits",
 			"zone": "claypits",
-			"map": [0.72, 0.93],
+			"map": [0.84, 0.25],
 			"exits": [{ "to": "terraces", "at": [-4, 77.4] }, { "to": "brickyard", "at": [8, -77.4] }],
 			"music": "road",
 			"air": "wind",
@@ -2756,7 +2756,7 @@
 			"english": "Brickyard",
 			"zone": "brickyard",
 			"inside": true,
-			"map": [0.8, 0.98],
+			"map": [0.92, 0.09],
 			"exits": [{ "to": "claypits", "at": [-60.6, 17] }],
 			"music": "road",
 			"air": "wind",
@@ -2916,7 +2916,7 @@
 			"english": "The Library at Night",
 			"zone": "roofs",
 			"inside": true,
-			"map": [0.47, 0.84],
+			"map": [0.44, 0.36],
 			"exits": [
 				{
 					"to": "library",
@@ -2929,13 +2929,14 @@
 			"air": "wind",
 			"light": "#93a3c4",
 			"back": 4.5,
-			"beats": [{ "id": "up", "if": ["task:watch=0"], "then": ["scene:gray_man"] }]
+			"beats": [{ "id": "up", "if": ["task:watch=0"], "then": ["scene:gray_man"] }],
+			"on_map": "library"
 		},
 		"reeds": {
 			"name": "白苇荡",
 			"english": "White Reeds",
 			"zone": "reeds",
-			"map": [0.36, 0.62],
+			"map": [0.49, 0.66],
 			"exits": [
 				{ "to": "library", "at": [-147.5, 4] },
 				{
@@ -3065,7 +3066,7 @@
 			"name": "老营谷",
 			"english": "Old Camp Valley",
 			"zone": "oldcamp",
-			"map": [0.56, 0.5],
+			"map": [0.5, 0.9],
 			"exits": [
 				{ "to": "reeds", "at": [-117.5, 60] },
 				{
@@ -3233,7 +3234,7 @@
 			"name": "山梁",
 			"english": "The Ridge Road",
 			"zone": "ridge",
-			"map": [0.5, 0.7],
+			"map": [0.27, 0.84],
 			"exits": [{ "to": "oldcamp", "at": [128.4, 8] }, { "to": "library", "at": [-128.4, 2] }],
 			"music": "road",
 			"air": "wind",
@@ -3275,7 +3276,7 @@
 			"name": "渡头",
 			"english": "The Landing",
 			"zone": "landing",
-			"map": [0.38, 0.78],
+			"map": [0.7, 0.62],
 			"exits": [
 				{ "to": "library", "at": [-103, -79.6] },
 				{
@@ -3331,7 +3332,7 @@
 			"english": "The Blue Door",
 			"zone": "bluedoor",
 			"inside": true,
-			"map": [0.4, 0.86],
+			"map": [0.9, 0.72],
 			"exits": [{ "to": "landing", "at": [10.2, 4.2] }],
 			"music": "calm",
 			"air": "water",
@@ -3385,7 +3386,7 @@
 			"name": "那年夏天",
 			"english": "That Summer",
 			"zone": "crossing",
-			"map": [0.42, 0.9],
+			"map": [0.7, 0.62],
 			"exits": [],
 			"music": "calm",
 			"air": "water",
@@ -3402,14 +3403,15 @@
 						]
 					]
 				}
-			]
+			],
+			"on_map": "landing"
 		},
 		"cellar": {
 			"name": "军粮洞",
 			"english": "The Army's Cellar",
 			"zone": "cellar",
 			"inside": true,
-			"map": [0.54, 0.54],
+			"map": [0.7, 0.9],
 			"exits": [{ "to": "oldcamp", "at": [-32, 1.6] }],
 			"music": "road",
 			"air": "wind",
@@ -3467,7 +3469,7 @@
 			"english": "The Library at Night",
 			"zone": "night",
 			"inside": true,
-			"map": [0.47, 0.84],
+			"map": [0.44, 0.36],
 			"exits": [
 				{
 					"to": "library",
@@ -3703,13 +3705,14 @@
 					"clip": "drink",
 					"turn": 0
 				}
-			]
+			],
+			"on_map": "library"
 		},
 		"papercreek": {
 			"name": "纸溪",
 			"english": "Paper Creek",
 			"zone": "papercreek",
-			"map": [0.3, 0.93],
+			"map": [0.25, 0.6],
 			"exits": [{ "to": "library", "at": [-126, 67] }],
 			"music": "road",
 			"air": "water",
@@ -4031,7 +4034,7 @@
 			"name": "晒书崖",
 			"english": "Book-Airing Cliff",
 			"zone": "cliff",
-			"map": [0.52, 0.05],
+			"map": [0.27, 0.1],
 			"exits": [{ "to": "library", "at": [-96, 95] }],
 			"music": "road",
 			"air": "wind",
@@ -4116,7 +4119,7 @@
 			"english": "Four Roofs",
 			"zone": "fourroofs",
 			"inside": true,
-			"map": [0.47, 0.84],
+			"map": [0.44, 0.36],
 			"exits": [
 				{
 					"to": "library",
@@ -4131,14 +4134,15 @@
 			"back": 3,
 			"company": [{ "who": "yan", "if": ["task:fourroofs"] }],
 			"crowd": [],
-			"beats": []
+			"beats": [],
+			"on_map": "library"
 		},
 		"flood": {
 			"name": "下层书库",
 			"english": "The Lower Stacks",
 			"zone": "lowerstacks",
 			"inside": true,
-			"map": [0.47, 0.84],
+			"map": [0.44, 0.36],
 			"exits": [
 				{
 					"to": "library",
@@ -4207,13 +4211,14 @@
 					"near": [-29, 0, 4.5],
 					"then": ["scene:one_question"]
 				}
-			]
+			],
+			"on_map": "library"
 		},
 		"bamboosea": {
 			"name": "竹海",
 			"english": "The Bamboo Sea",
 			"zone": "bamboosea",
-			"map": [0.9, 0.42],
+			"map": [0.09, 0.62],
 			"exits": [{ "to": "library", "at": [-136, 109] }],
 			"music": "road",
 			"air": "bamboo",
