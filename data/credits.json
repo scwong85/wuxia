@@ -29,7 +29,7 @@
 		},
 		{
 			"what": "Portraits of the story's people",
-			"by": "made for this game with an image generator, from the prompts in docs/portraits-prompts.md; cut by tools/cut_portraits.gd",
+			"by": "made for this game with Nano Banana 3, Google's image generator, from the prompts in docs/portraits-prompts.md; cut by tools/cut_portraits.gd",
 			"licence": "own work",
 			"files": ["assets/portraits/*"]
 		},

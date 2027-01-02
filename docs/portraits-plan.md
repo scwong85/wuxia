@@ -6,7 +6,7 @@
 - **The moods stand in one file of their own,** `data/portraits.json`: mood → the words it belongs to. What isn't listed is calm. Lines in the story data stay as they are. Words with a name that are really told ("…," said Mistress Shen) are listed there as `told`.
 - **The player's portrait** appears only beside people who have one themselves, and keeps one calm face.
 - **Somebody new:** put the sheet into `art/source/portraits/NAME.png`, run `godot --headless -s tools/cut_portraits.gd -- NAME`, then `godot --headless --import`, and set `compress/mode=1` and `mipmaps/generate=true` in the new `.import` files. Very broad people are made smaller, and somebody with loose hair goes into `LOOSE_HAIR` of the tool. The silhouettes, which stand in for a missing picture, come from `tools/make_shades.gd`.
-- **3D figures:** Wenren, Jiu, Huo, the mender and the aunt are now put together like heroes (`figure` and `robe` in `data/world.json`). 18 villagers got the body that the story says. The opening film still shows the five masters as they were.
+- **3D figures:** Wenren, Jiu, Huo, the mender and the aunt are now put together like heroes (`figure` and `robe` in `data/world.json`). Jiu's hood and scarf, the mender's cap and the aunt's kerchief are parts of their own (`hat` in `data/looks.json`, `HATS` in `art/blender/heroes.py`); such a part brings the hair below it. 18 villagers got the body that the story says. The opening film still shows the five masters as they were.
 - **Not done:** asking the phone for its notch. Faces keep 24 points from the edge.
 
 The plan as it was agreed:

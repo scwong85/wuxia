@@ -42,6 +42,16 @@ func test_everybody_important_has_at_least_a_silhouette() -> void:
 		assert_true(ResourceLoader.exists("%s%s_shade.webp" % [Portrait.FOLDER, who]), who)
 
 
+func test_figures_wear_what_their_portraits_wear() -> void:
+	for who: Array in [["m_jiu", "Hat_Hood"], ["mender", "Hat_Cap"], ["aunt", "Hat_Kerchief"]]:
+		var person: Dictionary = World.person(who[0])
+		var parts: PackedStringArray = Outfit.names(Appearance.of_person(person), Appearance.worn_by(person))
+		assert_has(parts, who[1])
+		for part: String in parts:
+			assert_false(part.begins_with("Hair_"), "%s brings the hair below it" % who[1])
+		assert_not_null(Outfit.mesh(Appearance.of_person(person), Appearance.worn_by(person), Color.GRAY))
+
+
 func test_everybody_has_all_six_faces() -> void:
 	for who: String in Array(StyleData.portraits()["people"].values()) + Array(LookPage.PEOPLE):
 		for mood: String in Portrait.MOODS:

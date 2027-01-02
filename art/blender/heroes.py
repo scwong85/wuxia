@@ -3,6 +3,8 @@ here every vertex only says what it is: one of the ROLES, written as a colour th
 
 All parts fit the same skeleton. What touches the body exists twice, for a man ("_m") and for a woman ("_w").
 """
+import math
+
 import costume as c
 import heads
 
@@ -126,6 +128,62 @@ def short(s):
     one.goatee(s, R.hair)
 
 
+# --- What people of the story wear on the head. It takes the place of the hair and brings the hair below it.
+
+def _cloth_cap(s, tone, rows, edge):
+    """A cloth that lies on the hair. rows: (share of the way to the crown, distance from the skull); edge: (turn, height)."""
+    one, count, rings = heads.Head({}), 32, []
+    for share, away in rows:
+        ring = []
+        for i in range(count):
+            turn = math.tau * i / count
+            turn = turn if turn <= math.pi else turn - math.tau
+            k = next(k for k in range(len(edge) - 1) if abs(turn) <= edge[k + 1][0])
+            low = edge[k][1] + (edge[k + 1][1] - edge[k][1]) * c.smooth(edge[k][0], edge[k + 1][0], abs(turn))
+            x, y, z = one.round(turn, low + (heads.TOP - low) * share, away)
+            ring.append(s.add((x, y, z + away * c.smooth(0.05, 0.45, share)), heads.HEAD, tone))
+        rings.append(ring)
+    s.loft(rings)
+
+
+def hooded(s):
+    """九姨: a hood of the cloth of her coat, open around the face, and a scarf wound twice around the neck."""
+    heads.Head({}).cap(s, R.hair)
+    hang = lambda z: {"DEF-head": c.smooth(1.50, 1.62, z), "DEF-spine.003": 1 - c.smooth(1.50, 1.62, z)}
+    rings = []
+    # From the lining around the brow edge to the back: how far back, half width, height, and how far down it closes.
+    for y, wide, top in ((0.030, 0.098, 1.858), (-0.040, 0.099, 1.852), (-0.066, 0.104, 1.856), (-0.062, 0.113, 1.868), (-0.020, 0.120, 1.884),
+                         (0.040, 0.122, 1.886), (0.090, 0.112, 1.862), (0.128, 0.088, 1.815), (0.146, 0.050, 1.755), (0.154, 0.0, 1.700)):
+        side = [(wide * k, 1.70 - d) for k, d in ((0.84, 0.17), (0.92, 0.11), (0.98, 0.05))]
+        arch = [(wide * math.cos(math.pi * i / 12), 1.70 + (top - 1.70) * math.sin(math.pi * i / 12)) for i in range(13)]
+        line = [*side, *arch, *((-x, z) for x, z in reversed(side))]
+        rings.append([s.add((x, y + 0.016 * c.smooth(1.70, 1.53, z) * (1 if y < 0 else -1), z), hang(z), R.cloth) for x, z in line])
+    s.loft(rings, closed=False, cap=False)
+    wound = lambda p: {"DEF-head": c.smooth(1.53, 1.62, p.z), "DEF-spine.003": 1 - c.smooth(1.53, 1.62, p.z)}
+    s.tube([((0, y, z), a, b) for y, z, a, b in ((0.020, 1.450, 0.095, 0.095), (0.016, 1.468, 0.136, 0.126), (0.014, 1.500, 0.140, 0.132), (0.012, 1.520, 0.122, 0.118),
+            (0.010, 1.530, 0.128, 0.126), (0.010, 1.556, 0.120, 0.122), (0.012, 1.576, 0.100, 0.106), (0.014, 1.566, 0.070, 0.074))], 16, wound, R.trim, cap=False)
+
+
+def kerchief(s):
+    """Your aunt: a cloth tied behind, which leaves the hair at the brow free, and a low knot of hair."""
+    heads.Head({}).cap(s, R.hair, 0.012)
+    _cloth_cap(s, R.trim, ((0.0, 0.010), (0.02, 0.019), (0.25, 0.022), (0.5, 0.023), (0.75, 0.024), (1.0, 0.026)),
+               ((0.0, 1.812), (0.7, 1.806), (1.4, 1.770), (2.1, 1.690), (2.7, 1.655), (3.2, 1.648)))
+    s.tube([((0, y, z), a, b) for y, z, a, b in ((0.110, 1.650, 0.018, 0.014), (0.128, 1.632, 0.036, 0.030), (0.132, 1.606, 0.040, 0.032), (0.122, 1.578, 0.022, 0.018), (0.116, 1.570, 0.004, 0.004))], 9, "DEF-head", R.hair)
+    s.tube([((0, 0.126 + d, 1.668), r, r) for d, r in ((-0.016, 0.014), (0.0, 0.019), (0.016, 0.012))], 7, "DEF-head", R.trim, axis="y")
+    for sign in (-1, 1):
+        s.tube([((sign * x, y, z), a, 0.007) for x, y, z, a in ((0.008, 0.136, 1.668, 0.010), (0.036, 0.150, 1.648, 0.022), (0.060, 0.156, 1.612, 0.020), (0.070, 0.158, 1.590, 0.003))], 6, "DEF-head", R.trim)
+
+
+def cloth_hat(s):
+    """The mender: a soft cap with a turned-up band, whose top falls to the back."""
+    heads.Head({}).cap(s, R.hair)
+    edge = ((0.0, 1.772), (0.9, 1.770), (1.6, 1.752), (2.4, 1.728), (3.2, 1.722))
+    _cloth_cap(s, R.trim, ((0.0, 0.010), (0.02, 0.019), (0.42, 0.025), (0.50, 0.018), (1.0, 0.014)), edge)
+    s.tube([((0, y, z), a, b) for y, z, a, b in ((0.004, 1.800, 0.090, 0.108), (0.008, 1.822, 0.103, 0.124), (0.014, 1.856, 0.100, 0.120), (0.022, 1.886, 0.080, 0.098), (0.030, 1.902, 0.046, 0.058), (0.034, 1.906, 0.004, 0.004))], 16, "DEF-head", R.trim)
+    s.tube([((0, y, z), a, b) for y, z, a, b in ((0.085, 1.892, 0.030, 0.020), (0.125, 1.872, 0.060, 0.034), (0.150, 1.832, 0.062, 0.032), (0.152, 1.796, 0.042, 0.024), (0.146, 1.780, 0.006, 0.006))], 10, "DEF-head", R.trim)
+
+
 # --- Clothes: what a hero chooses, and the three robes that are found on the road.
 
 def robe(s):
@@ -215,6 +273,7 @@ def tooth(s):
 HAIR = {"Topknot": topknot, "Pinned": pinned, "Ponytail": ponytail, "Loose": loose}
 BEARDS = {"Short": short, "Pointed": pointed}
 CLOTHES = {"Robe": robe, "Gown": gown, "Monk": monk, "Hemp": hemp, "Quilted": quilted, "Scholar": scholar}
+HATS = {"Hood": hooded, "Kerchief": kerchief, "Cap": cloth_hat}
 PENDANTS = {"Beads": beads, "Ring": ring, "Tooth": tooth}
 
 
@@ -234,7 +293,7 @@ def parts(source, part, together, build):
         together("Head_" + kind, [build(head(kind))])
         for name in heads.EYES:
             together(f"Eyes_{name}_{kind}", [build(eyes(kind, name))])
-    for prefix, group in (("Hair_", HAIR), ("Beard_", BEARDS), ("Hang_", PENDANTS)):
+    for prefix, group in (("Hair_", HAIR), ("Hat_", HATS), ("Beard_", BEARDS), ("Hang_", PENDANTS)):
         for name, make in group.items():
             together(prefix + name, [build(make)])
     c.INK = kept

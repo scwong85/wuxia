@@ -198,6 +198,7 @@
 		},
 		"of_jiu": {
 			"part": "Hemp",
+			"hat": "Hood",
 			"cloth": "#5f5b5c",
 			"second": "#45424a",
 			"legs": "#413f45",
@@ -212,6 +213,7 @@
 		},
 		"of_mender": {
 			"part": "Scholar",
+			"hat": "Cap",
 			"cloth": "#7f5b74",
 			"second": "#7d6550",
 			"legs": "#5a5266",
@@ -219,6 +221,7 @@
 		},
 		"of_aunt": {
 			"part": "Hemp",
+			"hat": "Kerchief",
 			"cloth": "#cdb283",
 			"second": "#3d4f66",
 			"legs": "#56505a",
