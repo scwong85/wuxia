@@ -47,13 +47,24 @@ func _everybody_can_be_reached(first: int) -> void:
 					if not known.has(cell):
 						known[cell] = true
 						reached.append(there)
-						for one: Vector3 in wanted:  # the steps are long, and may pass by on both sides: from near by straight to the spot
-							if one.distance_to(there) < 4.0:
-								var close: Vector3 = land.landing(there, one, true)
-								if close != Vector3.INF and not land.wet(Vector2(close.x, close.z), close.y) and close.distance_to(one) < 1.8:
-									reached.append(close)
-						wanted = wanted.filter(func(one: Vector3) -> bool: return not reached.any(func(close: Vector3) -> bool: return close.distance_to(one) < 1.8) if one.distance_to(there) < 4.0 else true)
+						for one: Vector3 in wanted:
+							if one.distance_to(there) < 4.0 and _walks(land, there, one):
+								reached.append(one)
+						wanted = wanted.filter(func(one: Vector3) -> bool: return one.distance_to(there) >= 1.8 and not reached.has(one))
 		for spot: Array in spots:
 			var stand: Vector3 = land.footing(Terrain.pair(spot), land.low)
 			assert_lt(Vector2(stand.x - spot[0], stand.z - spot[1]).length(), 0.8, "%s: nobody can stand at %s" % [id, spot])
-			assert_true(reached.any(func(one: Vector3) -> bool: return one.distance_to(stand) < 1.8), "%s: %s cannot be reached" % [id, spot])
+			assert_true(reached.any(func(one: Vector3) -> bool: return one.distance_to(stand) < 1.8), "%s: %s cannot be reached on ground %d, %.1f m away at best" % [id, spot, World.grounds.get(id, -1), reached.map(func(one: Vector3) -> float: return one.distance_to(stand)).min()])
+
+
+## On foot and straight ahead. The long steps above are leaps, and whoever leaps at somebody under a canopy comes down on top of it.
+func _walks(land: Terrain, from: Vector3, to: Vector3) -> bool:
+	var steps: int = ceili(from.distance_to(to) / 0.2)
+	var high: float = from.y
+	for i: int in range(1, steps + 1):
+		var p: Vector2 = Fighter.flat(from.lerp(to, float(i) / steps))
+		var ground: float = land.surface(p, high + Terrain.STEP)
+		if ground < high - Terrain.STEP or land.wet(p, ground) or land.push_out(p, ground, 0.35) != p:
+			return false
+		high = ground
+	return absf(high - to.y) < 0.1
