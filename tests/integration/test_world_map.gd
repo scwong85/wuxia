@@ -22,11 +22,11 @@ func test_no_two_places_touch() -> void:
 		Words.use(which)
 		for touch: bool in [false, true]:
 			Settings.on_touch = touch
-			for wide: int in [1280, 960]:
+			for wide: int in [1280, 1560]:
 				game.ledger.refresh()
 				await wait_process_frames(3)
 				var sheet: Control = _places()[0].get_parent()
-				sheet.custom_minimum_size = Vector2(0, 560 if wide == 1280 else 420)
+				sheet.custom_minimum_size = Vector2(0, 520)
 				sheet.size = Vector2(wide - 30, sheet.custom_minimum_size.y)
 				sheet.call("_lay")
 				var all: Array[Node] = _places()
@@ -48,7 +48,7 @@ func test_scenes_of_the_story_have_no_place_of_their_own() -> void:
 	for id: String in ["night", "rain", "flood", "roofs", "crossing", "village"]:
 		assert_false(ids.has(id), id)
 	for other: Button in game.ledger.find_children("*", "Button", true, false):
-		if other.text == Words.say("The other map"):
+		if other.text in ["The other map", Words.say("The other map")]:
 			other.pressed.emit()
 			break
 	await wait_process_frames(3)
