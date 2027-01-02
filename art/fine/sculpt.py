@@ -534,17 +534,20 @@ class Clothes:
             made.append(Grid(dark, "ink", "none", None, True, 0.0, "body", flip=True))
         return made
 
-    def skirt(self, low):
+    def skirt(self, low, to=None, role="cloth", wider=0.0):
+        """`to`: how far down it really goes; it keeps the fall of the one that ends at `low`. `wider`: an apron over that one."""
         made = []
+        k = 1.0 if to is None else (1.115 - to) / (1.115 - low)
         a = np.linspace(-np.pi, np.pi, 109)
         t = np.linspace(0, 1, 30)
         rng = np.random.default_rng(8)
         wander = sum(rng.uniform(0.2, 0.5) * np.sin(k * a + rng.uniform(0, 6)) for k in (1, 2, 3, 5))
         high = 1.115
         W0, D0 = (0.126, 0.106) if self.woman else (0.146, 0.118)
-        def shell(t, grow=0.0, role="cloth"):
+        def shell(t, grow=0.0):
+            t, grow = t * k, grow + wider
             z = high + (low - high) * t
-            f = 0.158 * t ** 1.08
+            f = 0.158 * min(t, 1.08) ** 1.08
             hips = 0.026 * bump(t, 0.26, 0.20) * (1.35 if self.woman else 1)
             r = 1 + (0.060 * smooth(0.04, 0.75, t)) * np.cos(13 * a + 1.6 * wander) + 0.025 * smooth(0.1, 1, t) * np.cos(5 * a + wander)
             x = np.sin(a) * (W0 + f + hips + grow) * r
@@ -553,7 +556,7 @@ class Clothes:
             return np.stack([x, y, z], -1)
         p = np.stack([shell(v) for v in t])
         uv = np.stack([(a / (2 * np.pi) + 0.5)[None, :] * np.ones((30, 1)), t[:, None] * np.ones((1, 109))], -1)
-        made.append(Grid(p, "cloth", "skirt", uv, True, 1.0, "skirt"))
+        made.append(Grid(p, role, "skirt", uv, True, 1.0, "skirt"))
         hem = np.stack([shell(0.925, 0.0), shell(0.925, 0.0035), shell(0.965, 0.0042), shell(1.004, 0.0040), shell(1.006, -0.002)])
         made.append(Grid(hem, "trim", "band", None, True, 1.0, "skirt"))
         # The flap that lies on top: its edge runs from the hip to the hem, with the same trim.
@@ -565,9 +568,22 @@ class Clothes:
             row = np.stack(cut, -1)
             row[0, 1] += 0.006; row[-1, 1] += 0.006
             rows.append(row)
-        made.append(Grid(np.stack(rows), "trim", "band", None, False, 0.8, "skirt", out=(0, -1, 0)))
+        if not wider:
+            made.append(Grid(np.stack(rows), "trim", "band", None, False, 0.8, "skirt", out=(0, -1, 0)))
         made.append(Grid(np.stack([shell(1.0, -0.004), shell(0.80, -0.045), shell(0.55, -0.07)]), "ink", "none", None, True, 0.0, "skirt", flip=True))
         return made
+
+    def shoulder_band(self):
+        """What a monk wears over the robe, from the left shoulder to the right hip."""
+        a = np.linspace(0, 2 * np.pi, 61)
+        along, front = unit(np.array([0.60, 0.0, 1.0])), np.array([0.0, -1.0, 0.0])
+        side = np.cross(along, front)
+        rows = []
+        for w, high in ((-0.040, -0.004), (-0.040, 0.0095), (-0.014, 0.0120), (0.014, 0.0120), (0.040, 0.0095), (0.040, -0.004)):
+            start = np.array([-0.018, 0.022, 1.315]) + side * w * np.ones((61, 1))
+            way = np.cos(a)[:, None] * front + np.sin(a)[:, None] * along
+            rows.append(cast(self.coat, start, way, 0.34) + way * high)
+        return [Grid(np.stack(rows), "second", "band", None, True, 0.9, "body", out=np.stack(rows) - np.array([-0.018, 0.022, 1.315]))]
 
     def sash(self):
         made = []
@@ -682,13 +698,47 @@ def whole(woman):
     return face, clothes, made
 
 
-def save(path, grids):
+# For the game: every how many rows and columns of a grid stay. What is thin keeps its columns.
+FEWER = {"face": (2, 2), "ear": (2, 2), "neck": (3, 2), "coat": (4, 2), "skirt": (4, 2)}
+
+
+def thin(g):
+    """The same piece with fewer points. The way it faces is kept from the fine one, so the light falls as before."""
+    n, m = g.p.shape[:2]
+    down, across = FEWER.get(g.place, (2 if n >= 16 else 1, 3 if m >= 60 and n < 12 else 2 if m >= 13 else 1))
+    if g.place == "skirt" or (g.bones == "skirt" and m == 109):
+        across = 3  # the folds of the cloth and of its hem stay together
+        down = 4 if n > 12 else 1
+    i, j = [np.unique(np.r_[np.arange(0, k, by), k - 1]) for k, by in ((n, down), (m, across))]
+    for what in ("p", "n", "uv", "line"):
+        setattr(g, what, getattr(g, what)[np.ix_(i, j)])
+    return g
+
+
+def for_the_game(folder, name, grids, more):
+    """Three pieces with two pictures: the head, what is tied into the hair, the clothes. The left half of the atlas belongs to the head, the right half to the rest."""
+    parts = {"Head": [], "Ties": [], "Wear": [], "Mid": [], "Long": [], "Short": [], "Apron": [], "Band": []}
+    skirts = [(g, "Mid") for g in grids if g.bones == "skirt" and g.role != "sash"]
+    known = {id(g) for g, _ in skirts}
+    for g, own in [(g, "") for g in grids if id(g) not in known] + skirts + [(g, part) for part, made in more.items() for g in made]:
+        thin(g)
+        right = g.uv[..., 0].min() >= 2048
+        head = g.bones in ("head", "neck", "fall", "ribbon")
+        g.uv = g.uv - (2048 * right, 0)
+        if not head and not right:
+            g.uv = np.ones_like(g.uv)  # the corner, where nothing is painted
+        parts[own if own else "Wear" if not head else "Ties" if right else "Head"].append(g)
+    for part, made in parts.items():
+        save(f"{folder}/game_{name}_{part}.npz", made, (2048, 2048))
+
+
+def save(path, grids, atlas=ATLAS):
     """One file that Blender reads: see art/blender/build_fine.py."""
     base, out = 0, {k: [] for k in ("p", "n", "uv", "role", "line", "soft", "bones", "faces")}
     names = ["head", "neck", "body", "waist", "skirt", "fall", "ribbon"]
     for g in grids:
         count = g.p.shape[0] * g.p.shape[1]
-        out["p"].append(g.p.reshape(-1, 3)); out["n"].append(g.n.reshape(-1, 3)); out["uv"].append((g.uv / ATLAS).reshape(-1, 2))
+        out["p"].append(g.p.reshape(-1, 3)); out["n"].append(g.n.reshape(-1, 3)); out["uv"].append((g.uv / atlas).reshape(-1, 2))
         out["role"].append(np.full(count, ROLES.index(g.role))); out["line"].append(g.line.reshape(-1)); out["bones"].append(np.full(count, names.index(g.bones)))
         out["soft"].append(np.full(count, float(g.place in ("face", "ear", "neck"))))  # skin: softer shade, brown lines
         out["faces"].append(g.faces() + base)
@@ -700,5 +750,7 @@ def save(path, grids):
 if __name__ == "__main__":
     import sys
     for name in ("man", "woman"):
-        _, _, made = whole(name == "woman")
+        _, clothes, made = whole(name == "woman")
         print(name, save(f"{sys.argv[1]}/{name}.npz", made))
+        low = 0.29 if name == "woman" else 0.31
+        for_the_game(sys.argv[1], name, made, {"Long": clothes.skirt(low, 0.15), "Short": clothes.skirt(low, 0.56), "Apron": clothes.skirt(low, 0.66, "second", 0.005)[:2], "Band": clothes.shoulder_band()})

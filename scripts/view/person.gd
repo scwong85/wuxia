@@ -263,11 +263,11 @@ func _strap_on(on: bool) -> void:
 		iron.skin = _guards_skin
 	if iron != null:
 		iron.visible = on
-	body.mesh = _tie(_loose) if on else _loose
+	body.mesh = tie(_loose) if on else _loose
 
 
 ## The same body with narrow sleeves from the elbows on.
-static func _tie(loose: Mesh) -> Mesh:
+static func tie(loose: Mesh) -> Mesh:
 	if _tied.has(loose):
 		return _tied[loose]
 	if _tied.size() >= KEPT:

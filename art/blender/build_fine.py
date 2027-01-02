@@ -1,6 +1,7 @@
 """Puts the finely modelled heroes of art/fine/sculpt.py on the shared skeleton.
 
-Usage: python art/blender/build_fine.py <folder with man.npz and woman.npz>   writes fine_man.glb and fine_woman.glb there.
+Usage: python art/blender/build_fine.py <folder with man.npz and woman.npz>   writes fine_man.glb and fine_woman.glb there,
+and with "game" behind it the lighter pieces for the game: assets/characters/fine_heroes.glb.
 Two sets of texture places: "Marks" as for everybody (accent, outline), and "Paint", the place in the painted atlas.
 """
 import sys
@@ -65,7 +66,7 @@ def weights(kind, points, body, groups):
     return made
 
 
-def person(name, rig, body, groups, ink, woman):
+def person(name, rig, body, groups, ink, woman, limbs_too=True):
     data = np.load(OUT / f"{name}.npz")
     p, n, uv, role, line, soft, bones, faces = (data[k] for k in ("p", "n", "uv", "role", "line", "soft", "bones", "faces"))
     kinds = [str(k) for k in data["names"]]
@@ -82,6 +83,7 @@ def person(name, rig, body, groups, ink, woman):
             made[at] = w
 
     # Hands, legs and shoes come from the mannequin.
+    light = name.startswith("game")
     source = bpy.data.objects["Mannequin"]
     rest = source.copy()
     rest.data = source.data.copy()
@@ -127,7 +129,7 @@ def person(name, rig, body, groups, ink, woman):
     layer = limbs.color_attributes.new("Ink", "FLOAT_COLOR", "POINT")
     for i, v in enumerate(limbs.vertices):
         layer.data[i].color = (*tone(v.co), 1.0)
-    empty = (1520 / 4096, 1 - 520 / 2048)  # a place of the atlas where nothing is painted
+    empty = (0.0005, 0.9995) if light else (1520 / 4096, 1 - 520 / 2048)  # a place of the atlas where nothing is painted
     for label, at in (("Marks", (0.0, 0.1)), ("Paint", empty)):
         lay = limbs.uv_layers.new(name=label)
         for loop in limbs.loops:
@@ -135,17 +137,20 @@ def person(name, rig, body, groups, ink, woman):
     limbs.shade_smooth()
     rest.modifiers.clear()
     bpy.ops.object.select_all(action="DESELECT")
-    for one in (rest, obj):
+    if not limbs_too:
+        bpy.data.objects.remove(rest)
+    for one in (rest, obj) if limbs_too else (obj,):
         one.data.materials.clear()
         one.data.materials.append(ink)
         one.select_set(True)
     bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.join()
+    if limbs_too:
+        bpy.ops.object.join()
     obj.parent = rig
     obj.modifiers.new("Rig", "ARMATURE").object = rig
     bpy.ops.object.vertex_group_limit_total(limit=4)
     bpy.ops.object.vertex_group_normalize_all(lock_active=False)
-    obj.name = obj.data.name = "Fine_" + name[0]
+    obj.name = obj.data.name = "Fine_" + (name[0] if not light else name.split("_")[1][0] + "_" + name.split("_")[2])
     obj.data.calc_loop_triangles()
     print(name, len(obj.data.vertices), "points", len(obj.data.loop_triangles), "triangles")
     return obj
@@ -162,6 +167,17 @@ def main():
     names = {g.index: g.name for g in body.vertex_groups}
     groups = [[(names[g.group], g.weight) for g in v.groups if g.weight > 0] for v in body.data.vertices]
     ink = bpy.data.materials.new("Ink")
+    if sys.argv[2:] == ["game"]:
+        r.keep_actions({"idle"})
+        for name in ("man", "woman"):
+            points = [heroes.woman(v.co) if name == "woman" else tuple(v.co) for v in body.data.vertices]
+            for part in ("Head", "Ties", "Wear", "Mid", "Long", "Short", "Apron", "Band"):
+                person(f"game_{name}_{part}", rig, points, groups, ink, name == "woman", part == "Wear")
+        bpy.data.objects.remove(body)
+        bpy.ops.object.select_all(action="SELECT")
+        bpy.ops.export_scene.gltf(filepath=str(HERE.parent.parent / "assets/characters/fine_heroes.glb"), export_format="GLB", use_selection=True, export_animations=False, export_yup=True, export_def_bones=False,
+                                  export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_active_vertex_color_when_no_material=True, export_texcoords=True, export_materials="EXPORT")
+        return
     for name in ("man", "woman"):
         points = [heroes.woman(v.co) if name == "woman" else tuple(v.co) for v in body.data.vertices]
         made = person(name, rig, points, groups, ink, name == "woman")

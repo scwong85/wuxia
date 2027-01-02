@@ -29,7 +29,7 @@ const $=i=>document.getElementById(i),canvas=$('view'),note=$('note');
 const bar=document.querySelector('nav');
 const gl=new THREE.WebGLRenderer({canvas,antialias:true});gl.setClearColor('#f4ecdb');
 const scene=new THREE.Scene(),eye=new THREE.PerspectiveCamera(14,1,.1,40);
-// The same two washes, painted layer and brush outline as art/fine/fine.gdshader and line.gdshader.
+// The same two washes, painted layer and brush outline as shaders/fine.gdshader and fine_line.gdshader.
 const body=`attribute vec2 place;attribute vec3 ink;attribute float soft;varying float skin;varying vec2 at;varying vec3 tone,way,here;
 void main(){skin=soft;at=place;tone=pow(ink,vec3(2.2));way=normalize(mat3(modelMatrix)*normal);here=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const wash=`uniform sampler2D painted,grain;varying float skin;varying vec2 at;varying vec3 tone,way,here;

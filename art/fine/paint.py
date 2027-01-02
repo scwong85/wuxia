@@ -479,4 +479,8 @@ def paint(woman):
 
 if __name__ == "__main__":
     for name in sys.argv[2:] or ["man", "woman"]:
-        paint(name == "woman").save(f"{sys.argv[1]}/paint_{name}.png", compress_level=3)
+        whole = paint(name == "woman")
+        whole.save(f"{sys.argv[1]}/paint_{name}.png", compress_level=3)
+        # For the game: the head in full size, the clothes in half.
+        whole.crop((0, 0, 2048, 2048)).save(f"assets/characters/fine_{name}_head.webp", quality=92, method=5)
+        whole.crop((2048, 0, 4096, 2048)).resize((1024, 1024), Image.LANCZOS).save(f"assets/characters/fine_{name}_wear.webp", quality=90, method=5)

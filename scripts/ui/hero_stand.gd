@@ -1,16 +1,19 @@
 class_name HeroStand
 extends Control
-## A hero at full size on a page, alive and in what they wear. Drag to turn them. It has a small world of its own.
+## A hero at full size on a page, alive and in what they wear. Drag to turn them, tap to look at the face. It has a small world of its own.
+## The man and the woman of the portraits are shown in their finely drawn figure, everybody else as in the game.
 
 const HIGH: float = 2.12  ## metres from the lower to the upper edge
 
 var person: Person
 var near: bool = false  ## looks at the face
+var _fine: FineHero
 var _view: SubViewport
 var _eye: Camera3D
 var _picture: TextureRect
 var _turn: float = 0.25
 var _close: float = 0.0
+var _moved: float = 0.0  ## how far the finger has gone since it came down
 
 
 func _init() -> void:
@@ -35,6 +38,7 @@ func _init() -> void:
 	person = Person.new("Hero")
 	_view.add_child(person)
 	person.play("idle", 0.0)
+	_fine = FineHero.new(person)
 
 
 static func of(record: HeroRecord) -> HeroStand:
@@ -48,10 +52,14 @@ func dress(look: Dictionary, shown: Dictionary, sash: Color, style_id: String = 
 	var weapon: Dictionary = StyleData.load_style(style_id).get("weapon", {}) if style_id != "" else {}
 	var model: String = weapon.get("model", "")
 	person.wield(model, 0.98, bool(weapon.get("left", false)))
-	# Upright and at rest; a long weapon points up, or it would stand in the ground.
-	var clip: String = "bow_idle" if model == "Bow" else "idle" if model in ["", Person.GUARDS] else "lamp_idle" if float(weapon.get("tip", 1.0)) < 1.15 else "fan_idle"
+	# At rest; a long weapon stands on the ground beside them.
+	var clip: String = "idle" if model in ["", Person.GUARDS] else "hold_low" if float(weapon.get("tip", 1.0)) < 1.15 else "hold_tall"
+	var box: AABB = person.held.mesh.get_aabb() if person.held.visible else AABB()
+	person.held.position.y = -box.position.y - 1.30 if clip == "hold_tall" else 0.0  # its foot comes down to the ground
+	person.held.rotation.x = PI * 0.5 if model == "Bow" else 0.0  # hangs at the side
 	if person.player.current_animation != clip:
 		person.play(clip, 0.0)
+	_fine.dress(look, shown, sash, model == Person.GUARDS)
 
 
 func _process(delta: float) -> void:
@@ -63,10 +71,12 @@ func _process(delta: float) -> void:
 	_close = move_toward(_close, 1.0 if near else 0.0, delta * 4.0)
 	var step: float = smoothstep(0.0, 1.0, _close)
 	var whole: float = maxf(HIGH, 1.25 * size.y / maxf(size.x, 1.0))  # in a narrow place the arms must fit as well
-	_eye.size = lerpf(whole, 0.52, step)
-	_eye.position.y = lerpf(0.98 + (whole - HIGH) * 0.42, 1.715, step)
+	var bust: float = maxf(0.60, 0.50 * size.y / maxf(size.x, 1.0)) if _fine.seen else 0.52
+	_eye.size = lerpf(whole, bust, step)
+	_eye.position.y = lerpf(0.98 + (whole - HIGH) * 0.42, 1.70 if _fine.seen else 1.715, step)
 	person.rotation.y = _turn
 	person.tick(delta)
+	_fine.tick(delta)
 	queue_redraw()
 
 
@@ -81,4 +91,12 @@ func _gui_input(event: InputEvent) -> void:
 	var drag: InputEventMouseMotion = event as InputEventMouseMotion
 	if drag != null and drag.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		_turn += drag.relative.x * 0.012
+		_moved += drag.relative.length()
+		accept_event()
+	var press: InputEventMouseButton = event as InputEventMouseButton
+	if press != null and press.button_index == MOUSE_BUTTON_LEFT:
+		if press.pressed:
+			_moved = 0.0
+		elif _moved < 12.0:
+			near = not near
 		accept_event()

@@ -3,6 +3,7 @@
 shader_type spatial;
 render_mode unshaded, cull_back;
 uniform sampler2D painted : filter_linear_mipmap_anisotropic, source_color;
+uniform float painted_on = 0.0;  // how bright the cloth was that the picture was painted for; 0 keeps its colours
 uniform sampler2D ink_noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 light_from = vec3(-0.45, 0.62, 0.65);
 varying vec3 place;
@@ -19,6 +20,8 @@ void fragment() {
 	vec3 colour = mix(tone, wash, first * mix(0.62, 0.36, UV.x));
 	colour = mix(colour, wash * 0.62, second * 0.60);
 	vec4 brush = texture(painted, UV2);
+	// Cloth of another dye: the brush only deepens or lightens it, so no blue stays on yellow.
+	if (painted_on > 0.0) brush.rgb = tone * min(dot(brush.rgb, vec3(0.3, 0.59, 0.11)) / painted_on, 1.15);
 	colour = mix(colour, brush.rgb * mix(1.0, 0.86, first), brush.a);
 	float fibre = texture(ink_noise, FRAGCOORD.xy / 640.0).r - 0.5;
 	ALBEDO = colour * (1.0 + fibre * 0.04);

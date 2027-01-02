@@ -32,9 +32,9 @@ func _initialize() -> void:
 					ink[k] = Color(tones[who[i][3]].get(roles[role], "#2b2729"))
 				arrays[Mesh.ARRAY_COLOR] = ink
 				var made: ArrayMesh = ArrayMesh.new(); made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays); piece.mesh = made
-				var body: ShaderMaterial = ShaderMaterial.new(); body.shader = Shader.new(); body.shader.code = FileAccess.get_file_as_string("res://art/fine/fine.gdshader")
+				var body: ShaderMaterial = ShaderMaterial.new(); body.shader = Shader.new(); body.shader.code = FileAccess.get_file_as_string("res://shaders/fine.gdshader")
 				body.set_shader_parameter("painted", who[i][2]); body.set_shader_parameter("ink_noise", noise)
-				var line: ShaderMaterial = ShaderMaterial.new(); line.shader = Shader.new(); line.shader.code = FileAccess.get_file_as_string("res://art/fine/line.gdshader"); line.set_shader_parameter("ink_noise", noise)
+				var line: ShaderMaterial = ShaderMaterial.new(); line.shader = Shader.new(); line.shader.code = FileAccess.get_file_as_string("res://shaders/fine_line.gdshader"); line.set_shader_parameter("ink_noise", noise)
 				body.next_pass = line; piece.material_override = body
 			var player: AnimationPlayer = model.find_children("*", "AnimationPlayer", true, false)[0]
 			player.play("idle"); player.advance(0.1)
