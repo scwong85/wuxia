@@ -19,6 +19,10 @@ const RUSH: Color = Color("e6d9b8")
 const RUSH_FOOT: Color = Color("a8916a")
 const RUSH_TIP: Color = Color("fbf7ec")
 const RUSH_PLUME: Color = Color("e9dec6")
+const CANE: Color = Color("8a9c62")
+const CANE_TOP: Color = Color("a3b06a")
+const CANE_LEAF: Color = Color("7f9a58")
+const CANE_OLD: Color = Color("b3a45c")
 const DRY_GRASS: Color = Color("e6dcc0")
 const DRIFT: Color = Color("a8967c")
 const MOSS: Color = Color("8d9871")
@@ -674,6 +678,127 @@ func rushes() -> void:
 		_blade([middle - side * 0.9, middle + side * 0.9, tip + side * 0.35, tip - side * 0.35], RUSH.darkened(pale), RUSH_TIP)
 		if i % 3 != 2:  # the plume
 			_blade([tip - side * 1.6, tip + side * 1.6, tip + side * 0.4 + Vector3(lean.x * 0.7, 0.42, lean.y * 0.7), tip - side * 0.4 + Vector3(lean.x * 0.7, 0.42, lean.y * 0.7)], RUSH_PLUME, RUSH_TIP)
+
+
+## One stalk of a thicket, half again as high as a house: few faces, since thousands of them stand there.
+func cane() -> void:
+	var tall: float = 7.6
+	var lean: Vector3 = Vector3(0.16, 0, 0.05)
+	var last: Vector3 = Vector3(0, -0.1, 0)
+	for i: int in 3:
+		var next: Vector3 = Vector3(0, tall * (i + 1) / 3.0, 0) + lean * pow((i + 1) / 3.0, 2.0) * 3.0
+		_reed_piece(last, 0.085 - 0.018 * i, next, 0.067 - 0.018 * i, CANE.lerp(CANE_TOP, i / 2.0), 4)
+		last = next
+	for i: int in 7:
+		var up: float = lerpf(0.42, 1.0, i / 6.0)
+		_spray(Vector3(0, tall * up, 0) + lean * up * up * 3.0, i * 2.4, lerpf(1.25, 0.8, up), CANE_LEAF.darkened(0.09 * (i % 3)))
+
+
+## Three long leaves that hang from one knot.
+func _spray(from: Vector3, turn: float, far: float, paint: Color) -> void:
+	for k: int in 3:
+		var out: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, turn + (k - 1) * 0.62)
+		var side: Vector3 = out.cross(Vector3.UP) * far * 0.10
+		var middle: Vector3 = from + out * far * 0.45 + Vector3(0, 0.10 - 0.05 * k, 0)
+		_blade([from, middle + side, from + out * far + Vector3(0, -0.42 * far, 0), middle - side], paint, paint.lightened(0.16))
+
+
+## Three old stalks from one root, side by side along x, so that they make a footbridge where they fall.
+func old_cane() -> void:
+	for k: int in 3:
+		var x: float = (k - 1) * 0.42
+		var tall: float = [15.6, 16.6, 15.9][k]
+		for i: int in 5:
+			var a: float = -0.1 if i == 0 else tall * i / 5.0
+			var b: float = tall * (i + 1) / 5.0
+			_cone(Vector3(x, a, 0), 0.21 - 0.022 * i, Vector3(x, b, 0), 0.188 - 0.022 * i, CANE_OLD.lerp(CANE_TOP, i * 0.12).darkened(0.07 * (k % 2)), 6)
+			_cone(Vector3(x, b - 0.05, 0), 0.225 - 0.022 * i, Vector3(x, b + 0.04, 0), 0.225 - 0.022 * i, CANE_OLD.darkened(0.3), 6)
+		for i: int in 8:
+			var up: float = lerpf(0.5, 1.0, i / 7.0)
+			_spray(Vector3(x, tall * up, 0), i * 2.4 + k, 1.7, CANE_LEAF.lerp(CANE_OLD, 0.3).darkened(0.08 * (i % 3)))
+
+
+## The same three stalks where they have come to lie, along z.
+func cane_bridge(half: Vector2, top: float) -> void:
+	for k: int in 3:
+		var x: float = (k - 1) * 0.42
+		for i: int in 5:
+			var a: float = lerpf(-half.y, half.y, i / 5.0)
+			var b: float = lerpf(-half.y, half.y, (i + 1) / 5.0)
+			_cone(Vector3(x, top - 0.2, a), 0.21 - 0.016 * i, Vector3(x, top - 0.2, b), 0.194 - 0.016 * i, CANE_OLD.lerp(CANE_TOP, i * 0.12).darkened(0.07 * (k % 2)), 6)
+			_cone(Vector3(x, top - 0.2, b - 0.05), 0.225 - 0.016 * i, Vector3(x, top - 0.2, b + 0.04), 0.225 - 0.016 * i, CANE_OLD.darkened(0.3), 6)
+	for i: int in 8:  # its crown, on the far side
+		_spray(Vector3((i % 3 - 1) * 0.4, top - 0.05, half.y - 0.22 * i), -PI * 0.5 + (i % 5 - 2) * 0.5, 1.5, CANE_LEAF.lerp(CANE_OLD, 0.3).darkened(0.08 * (i % 3)))
+
+
+## Like _cone, but open at both ends.
+func _reed_piece(from: Vector3, wide: float, to: Vector3, thin: float, paint: Color, sides: int) -> void:
+	for i: int in sides:
+		var a: Vector3 = Vector3(cos(TAU * i / sides), 0, sin(TAU * i / sides))
+		var b: Vector3 = Vector3(cos(TAU * (i + 1) / sides), 0, sin(TAU * (i + 1) / sides))
+		_face([from + a * wide, from + b * wide, to + b * thin, to + a * thin], paint.darkened(0.06 * (i % 2)), 0.4)
+
+
+## One arch of gray stone over a gorge, along z. The lions on its posts have lost their faces.
+func stone_bridge(half: Vector2, top: float) -> void:
+	var rows: int = maxi(roundi(half.y * 2.0 / 1.3), 2)
+	for i: int in rows:
+		for k: int in 3:
+			var z0: float = lerpf(-half.y, half.y, float(i) / rows)
+			var z1: float = lerpf(-half.y, half.y, float(i + 1) / rows) - 0.03
+			box(Vector3(lerpf(-half.x, half.x, k / 3.0), top - 0.5, z0), Vector3(lerpf(-half.x, half.x, (k + 1) / 3.0) - 0.03, top, z1), STONE.darkened(_rng.randf() * 0.14), 0.5, STONE_TOP.darkened(_rng.randf() * 0.12))
+	var parts: int = 14
+	for side: float in [-1.0, 1.0]:  # the face of the arch
+		for i: int in parts:
+			var a: float = lerpf(-1.0, 1.0, float(i) / parts)
+			var b: float = lerpf(-1.0, 1.0, float(i + 1) / parts)
+			var wide: float = half.y - 1.6
+			var x: float = side * (half.x - 0.06)
+			var low_a: float = top - 1.1 - 8.5 * (1.0 - sqrt(maxf(1.0 - a * a, 0.0)))
+			var low_b: float = top - 1.1 - 8.5 * (1.0 - sqrt(maxf(1.0 - b * b, 0.0)))
+			var points: PackedVector3Array = [Vector3(x, low_a, a * wide), Vector3(x, low_b, b * wide), Vector3(x, top - 0.4, b * wide), Vector3(x, top - 0.4, a * wide)]
+			if side < 0.0:
+				points.reverse()
+			_face(points, STONE.darkened(0.10 + 0.08 * (i % 2)), 0.7)
+			_face([Vector3(-half.x, low_a, a * wide), Vector3(half.x, low_a, a * wide), Vector3(half.x, low_b, b * wide), Vector3(-half.x, low_b, b * wide)], STONE.darkened(0.3), 0.3)
+		var posts: int = maxi(roundi(half.y * 2.0 / 2.4), 1)
+		for i: int in posts + 1:
+			var z: float = lerpf(-half.y + 0.15, half.y - 0.15, float(i) / posts)
+			var x: float = side * (half.x - 0.16)
+			box(Vector3(x - 0.14, top, z - 0.14), Vector3(x + 0.14, top + 0.86, z + 0.14), STONE, 0.9)
+			_cone(Vector3(x, top + 0.84, z), 0.15, Vector3(x, top + 1.08, z), 0.13, STONE.darkened(0.08), 6)
+			_cone(Vector3(x, top + 1.04, z + 0.03), 0.11, Vector3(x, top + 1.24, z + 0.05), 0.08, MOSS, 6)
+			if i < posts:
+				var next: float = lerpf(-half.y + 0.15, half.y - 0.15, float(i + 1) / posts)
+				box(Vector3(x - 0.07, top + 0.1, z + 0.14), Vector3(x + 0.07, top + 0.62, next - 0.14), STONE_TOP.darkened(0.06 * (i % 3)), 0.7)
+
+
+## The rock below the edge of a rift; `land` is the ground it belongs to.
+func rift_wall(from: Vector2, to: Vector2, land: PackedVector2Array) -> void:
+	frame(Vector2.ZERO, 0.0)
+	var out: Vector2 = (to - from).orthogonal().normalized()
+	if Geometry2D.is_point_in_polygon((from + to) * 0.5 + out * 0.2, land):
+		out = -out
+	var parts: int = maxi(roundi(from.distance_to(to) / 2.4), 1)
+	for i: int in parts:
+		var a: Vector2 = from.lerp(to, float(i) / parts)
+		var b: Vector2 = from.lerp(to, float(i + 1) / parts)
+		var above: Array[Vector3] = [Vector3(a.x, 0.01, a.y), Vector3(b.x, 0.01, b.y)]
+		for row: int in 4:
+			var down: float = [-0.5, -3.2, -7.0, -12.0][row]
+			var in_a: float = (0.12 + 0.28 * row) * _rough(a, row)
+			var in_b: float = (0.12 + 0.28 * row) * _rough(b, row)
+			var below: Array[Vector3] = [Vector3(a.x + out.x * in_a, down, a.y + out.y * in_a), Vector3(b.x + out.x * in_b, down, b.y + out.y * in_b)]
+			var points: PackedVector3Array = [above[0], above[1], below[1], below[0]]
+			if (points[2] - points[0]).cross(points[1] - points[0]).dot(Vector3(out.x, 0, out.y)) < 0.0:
+				points.reverse()
+			_face(points, (MOSS if row == 0 else STONE.darkened(0.10 + 0.15 * row)).darkened(0.12 * _rough(b, row + 7)), 0.6)
+			above = below
+
+
+## The same for both neighbours of a corner, 0 to 1.
+static func _rough(p: Vector2, row: int) -> float:
+	return fposmod(sin(snappedf(p.x, 0.01) * 12.99 + snappedf(p.y, 0.01) * 78.2 + row * 3.7) * 437.5, 1.0)
 
 
 ## A flat piece whose colour changes from its foot to its top.

@@ -18,8 +18,10 @@ class Piece:
 	var life: float = 8.0  ## seconds, the last of them spent shrinking
 	var moving: bool = true
 	var long: float = 0.0  ## a pole of this length topples about its lower end
+	var quick: float = 1.0  ## how much faster than it would it falls: nobody waits for a tall one
 	var lean: float = 0.0  ## of a pole, from upright
 	var drifts: bool = false  ## a leaf
+	var sinks: bool = false  ## over a gorge, where there is no ground
 	var turn_at_first: Basis = Basis.IDENTITY  ## of a pole
 
 
@@ -29,7 +31,7 @@ class Pool:
 	var most: int
 	var pieces: Array[Piece] = []
 
-	func _init(owner: Node3D, mesh: Mesh, limit: int) -> void:
+	func _init(owner: Node3D, mesh: Mesh, limit: int, paint: String) -> void:
 		most = limit
 		many.transform_format = MultiMesh.TRANSFORM_3D
 		many.mesh = mesh
@@ -38,7 +40,7 @@ class Pool:
 		many.custom_aabb = FAR
 		var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
 		node.multimesh = many
-		node.material_override = Ink.material("scenery")
+		node.material_override = Ink.material(paint)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		owner.add_child(node)
 
@@ -71,8 +73,8 @@ func _init(terrain: Terrain) -> void:
 	land = terrain
 
 
-func pool(mesh: Mesh, limit: int) -> Pool:
-	var made: Pool = Pool.new(self, mesh, limit)
+func pool(mesh: Mesh, limit: int, paint: String = "scenery") -> Pool:
+	var made: Pool = Pool.new(self, mesh, limit, paint)
 	pools.append(made)
 	return made
 
@@ -124,7 +126,7 @@ func _fly(piece: Piece, delta: float) -> void:
 	piece.speed.y -= FALL * delta
 	piece.at += piece.speed * delta
 	piece.turn = Basis(piece.axis, piece.spin * delta) * piece.turn
-	if piece.speed.y >= 0.0:
+	if piece.speed.y >= 0.0 or piece.sinks:
 		return
 	var floor_at: float = land.surface(Vector2(piece.at.x, piece.at.z), piece.at.y)
 	if floor_at < -100.0:
@@ -157,7 +159,7 @@ func _drift(piece: Piece, delta: float) -> void:
 ## A pole falls over like one: slowly at first, then its lower end slips off the stump, and the tip bounces.
 func _topple(piece: Piece, delta: float) -> void:
 	var way: Vector3 = piece.axis.cross(Vector3.UP)  # towards which it falls
-	piece.spin += 1.5 * FALL / piece.long * sin(maxf(piece.lean, 0.06)) * delta
+	piece.spin += piece.quick * 1.5 * FALL / piece.long * sin(maxf(piece.lean, 0.06)) * delta
 	piece.lean += piece.spin * delta
 	if piece.lean > 0.35:
 		piece.speed.y -= FALL * delta

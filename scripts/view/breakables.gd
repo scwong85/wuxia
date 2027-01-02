@@ -10,14 +10,18 @@ const CUT: Color = Color("e9dfb4")
 const TOPS: int = 40  ## poles that lie about at once, of each kind
 const AT_ONCE: int = 4  ## things that break in one frame; the others follow in the next ones, like a wave
 const HIDES: int = 2  ## things in one cell from which on they hide a person
+const LANDED: float = 1.22  ## radians from upright at which a falling pole strikes whoever is under it
 const SETS: int = 12  ## broken things of each kind whose pieces are there at once
 
 static var _shapes: Dictionary[String, Array] = {}  ## kind -> what it breaks into, cut once
 
 var debris: Debris
 var broken: int = 0
+var guide: Callable  ## (thing, way, from) -> {"way", "life"}: whoever knows better where a pole falls and how long it lies, see Stalks
+var landed: Callable  ## (thing, way, piece, from) is called when a pole comes down
 var cost: int = 0  ## microseconds of work, for scripts/breaking.gd
 var _falling: Array[Array] = []  ## [thing, way, heavy, from] that are struck through and wait for their frame
+var _tops: Array[Dictionary] = []  ## {piece, thing, way, from} of poles that have not come down yet
 var _things: Array[Dictionary] = []  ## {kind, at, reach, left, batch, place in it, form}
 var _cells: Dictionary[Vector2i, PackedInt32Array] = {}
 var _cover: Dictionary[Vector2i, int] = {}  ## how much stands in each cell that hides a person ("hides"), see cover()
@@ -66,9 +70,9 @@ func _prepare(kind: String, data: Dictionary, most: int) -> void:
 	_pools[kind] = []
 	if data["how"] == "cut":
 		_stumps[kind] = _stand(pieces[0], mini(most, int(data.get("stumps", most))))
-		_pools[kind].append(debris.pool(pieces[1], TOPS / 2 if few else TOPS))
+		_pools[kind].append(debris.pool(pieces[1], TOPS / 2 if few else TOPS, "canes" if data.get("straight", false) else "scenery"))
 		if float(data.get("leaves", 0)) > 0.0:
-			_leaves[kind] = debris.pool(_leaf(Color(str(data["leaf"]))), 60 if few else 140)
+			_leaves[kind] = debris.pool(_leaf(Color(str(data["leaf"]))), 60 if few else 140, "canes")
 	else:
 		for one: Array in pieces:
 			_pools[kind].append(debris.pool(one[0], SETS / 2 if few else SETS))
@@ -135,7 +139,7 @@ func _sweep(from: Fighter, window: Dictionary) -> void:
 					continue
 				if HitShapes.touches(shape, Fighter.flat(from.position), Fighter.flat(facing), Fighter.flat(one["at"]), one["reach"]):
 					struck[i] = true
-					strike(i, from, _away(from.position, one["at"], facing), bool(move.get("heavy", false)))
+					strike(i, from, _away(from.position, one["at"], facing, 0.12 if about(one["kind"]).get("straight", false) else 0.6), bool(move.get("heavy", false)))
 
 
 ## A missile passes. It does not stop for these.
@@ -159,17 +163,50 @@ func tick(delta: float, people: Array[Fighter]) -> void:
 	var began: int = Time.get_ticks_usec()
 	for i: int in mini(_falling.size(), AT_ONCE):
 		var next: Array = _falling.pop_front()
-		_break(next[0], next[1], next[2])
+		_break(next[0], next[1], next[2], next[3])
 		if is_instance_valid(next[3]):
 			Events.thing_struck.emit(next[0]["kind"], next[0]["at"], next[1], next[3], true)
 	debris.tick(delta)
+	_come_down()
 	for who: Fighter in people:
 		if who.heading().length() > 0.3 and who.state in [Fighter.Kind.FREE, Fighter.Kind.DODGE]:
 			debris.kick(who.position, 0.45, who.heading() * 2.0)
 	cost += Time.get_ticks_usec() - began
 
 
-func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
+func _come_down() -> void:
+	for i: int in range(_tops.size() - 1, -1, -1):
+		var top: Dictionary = _tops[i]
+		var piece: Debris.Piece = top["piece"]
+		if piece.lean > LANDED or not piece.moving or piece.life <= 0.0:
+			_tops.remove_at(i)
+			if landed.is_valid():
+				landed.call(top["thing"], top["way"], piece, top["from"] if is_instance_valid(top["from"]) else null)
+
+
+## Stands again as it stood.
+func grow(index: int) -> void:
+	var one: Dictionary = _things[index]
+	if int(one["left"]) <= 0:
+		broken -= 1
+		(one["batch"] as MultiMesh).set_instance_transform(one["place"], one["form"])
+	one["left"] = int(about(one["kind"]).get("hits", 1))
+
+
+## Gone without a sound, because something else has taken its place.
+func clear_away(index: int) -> void:
+	var one: Dictionary = _things[index]
+	if int(one["left"]) > 0:
+		broken += 1
+		one["left"] = 0
+		(one["batch"] as MultiMesh).set_instance_transform(one["place"], Transform3D(Basis.from_scale(Vector3.ZERO), one["form"].origin))
+
+
+func stands(index: int) -> bool:
+	return int(_things[index]["left"]) > 0
+
+
+func _break(one: Dictionary, way: Vector3, heavy: bool, from: Variant = null) -> void:
 	broken += 1
 	var kind: String = one["kind"]
 	var data: Dictionary = about(kind)
@@ -183,7 +220,11 @@ func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
 		stumps.set_instance_transform(_cut.get(kind, 0) % stumps.instance_count, form)  # where there are very many, the oldest go
 		_cut[kind] = _cut.get(kind, 0) + 1
 		stumps.visible_instance_count = mini(_cut[kind], stumps.instance_count)
-		way = way.rotated(Vector3.UP, _rng.randf_range(-0.5, 0.5))
+		way = way.rotated(Vector3.UP, _rng.randf_range(-0.1, 0.1) if data.get("straight", false) else _rng.randf_range(-0.5, 0.5))
+		if data.has("cell"):
+			debris.land.canes.erase(Terrain.cane_cell(Vector2(form.origin.x, form.origin.z)))
+		var told: Dictionary = guide.call(one, way, from) if guide.is_valid() else {}
+		way = told.get("way", way)
 		var top: Debris.Piece = Debris.Piece.new()
 		top.at = form.origin + Vector3(0, float(data["at"]) * size, 0)
 		top.turn_at_first = form.basis.orthonormalized()
@@ -192,10 +233,16 @@ func _break(one: Dictionary, way: Vector3, heavy: bool) -> void:
 		top.long = (_meshes[kind].get_aabb().size.y - float(data["at"])) * size
 		top.axis = Vector3.UP.cross(way).normalized()
 		top.spin = 0.5 if heavy else 0.25
+		if data.get("straight", false):
+			top.spin += 0.6
+			top.quick = float(data.get("quick", 1.0))
 		top.speed = way * (1.6 if heavy else 0.8)
 		top.low = 0.06
 		top.life = LIE + _rng.randf() * 2.0
+		top.life = float(told.get("life", top.life))
 		_pools[kind][0].add(top)
+		if landed.is_valid() and data.get("straight", false):
+			_tops.append({"piece": top, "thing": one, "way": way, "from": from})
 		for i: int in (int(data.get("leaves", 0)) if _leaves.has(kind) else 0):
 			var leaf: Debris.Piece = Debris.Piece.new()
 			leaf.drifts = true
@@ -264,10 +311,10 @@ static func _leaf(paint: Color) -> Mesh:
 	return tool.commit()
 
 
-static func _away(from: Vector3, to: Vector3, facing: Vector3) -> Vector3:
+static func _away(from: Vector3, to: Vector3, facing: Vector3, share: float = 0.6) -> Vector3:
 	var way: Vector3 = to - from
 	way.y = 0.0
-	way = way.normalized() * 0.6 + facing
+	way = way.normalized() * share + facing
 	return way.normalized() if way.length() > 0.05 else facing
 
 

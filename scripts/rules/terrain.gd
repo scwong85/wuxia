@@ -16,6 +16,8 @@ const MANY: int = 40  ## solids from which on it pays to look only at those near
 const NONE: Array[Dictionary] = []
 const CELL: float = 5.0
 const MARGIN: float = 1.7  ## no question here reaches further beyond a spot than this
+const CANE: float = 1.25  ## metres of a cell of a thicket, see `canes`
+const CANE_HIGH: float = 3.4  ## whoever stands this high walks over it
 const ALONG: PackedFloat32Array = [0.35, 0.7, 1.05, 1.4]  ## radians by which a step turns aside at the edge of water
 
 ## Each: at (Vector2), half (Vector2), turn (radians), round, base, top, and ridge for a roof whose top is at the middle. A "level" is
@@ -28,6 +30,7 @@ var abyss: bool = false
 var low: float = 0.6  ## where somebody is set down it is on the highest thing up to here; on the roofs in the rain that is a roof
 var half: Vector2 = Vector2(INF, INF)  ## nobody leaves this rectangle
 var picture: Image  ## the ground of a zone as its map shows it, see ZonePaint; a small place is drawn from its shapes
+var canes: Dictionary[Vector2i, bool] = {}  ## where bamboo stands so close that nobody gets through before it is cut, see Stalks
 var _cells: Dictionary[Vector2i, Array] = {}  ## which solids lie near each cell; only a place with many needs it
 var _wet_cells: Dictionary[Vector2i, Array] = {}
 var _sorted: int = -1  ## how many solids were there when the cells were made
@@ -48,6 +51,11 @@ static func from_layout(layout: Dictionary) -> Terrain:
 	for one: Dictionary in layout.get("water", []):
 		made.waters.append(_shape(one))
 		made.waters[-1]["swift"] = one.get("swift", false)
+		made.waters[-1]["gorge"] = one.get("gorge", false)
+	for one: Dictionary in layout.get("plants", []):
+		if one["kind"] == "Cane" and one.has("spots"):
+			for at: Vector2 in one["spots"]:
+				made.canes[cane_cell(at)] = true
 	for one: Dictionary in layout.get("floors", []):
 		made.floors.append(_shape(one))
 	return made
@@ -238,11 +246,45 @@ func push_out(p: Vector2, y: float, radius: float, dry: bool = true) -> Vector2:
 		for solid: Dictionary in near(p):
 			if y + STEP < top_of(solid, p) and y + TALL > float(solid["base"]) and covers(solid, p, radius):
 				p = _out_of(solid, p, radius)
+	if y < CANE_HIGH and not canes.is_empty():
+		p = _out_of_canes(p, radius)
 	if dry and y < 0.4:
 		for water: Dictionary in _waters_near(p):
 			if covers(water, p, 0.1) and surface(p, y) <= 0.01:
 				p = _out_of(water, p, 0.12)
 	return p.clamp(-half, half)
+
+
+static func cane_cell(p: Vector2) -> Vector2i:
+	return Vector2i((p / CANE).floor())
+
+
+## Whoever is between the stalks, or too near to them, is put beside them.
+func _out_of_canes(p: Vector2, radius: float) -> Vector2:
+	var here: Vector2i = cane_cell(p)
+	if canes.has(here):
+		var best: Vector2 = p
+		var least: float = INF
+		for ring: int in range(1, 9):
+			for x: int in range(-ring, ring + 1):
+				for y: int in range(-ring, ring + 1):
+					if maxi(absi(x), absi(y)) != ring or canes.has(here + Vector2i(x, y)):
+						continue
+					var from: Vector2 = Vector2(here + Vector2i(x, y)) * CANE
+					var there: Vector2 = p.clamp(from + Vector2(radius, radius), from + Vector2(CANE - radius, CANE - radius))
+					if there.distance_to(p) < least:
+						least = there.distance_to(p)
+						best = there
+			if least < INF:
+				return best
+		return p
+	for side: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+		if canes.has(here + side):
+			var from: Vector2 = Vector2(here + side) * CANE
+			var off: Vector2 = p - p.clamp(from, from + Vector2(CANE, CANE))
+			if off.length() < radius and off.length() > 0.0001:
+				p += off.normalized() * (radius - off.length())
+	return p
 
 
 static func _out_of(shape: Dictionary, p: Vector2, radius: float) -> Vector2:
@@ -458,6 +500,8 @@ func clear(from: Vector2, to: Vector2, y: float) -> bool:
 		var p: Vector2 = from + way * i / steps
 		var next: float = surface(p, level)
 		if absf(next - level) > STEP or wet(p, level):
+			return false
+		if level < CANE_HIGH and canes.has(cane_cell(p)):
 			return false
 		for solid: Dictionary in near(p):
 			if covers(solid, p, 0.3) and top_of(solid, p) > level + STEP and float(solid["base"]) < level + TALL:

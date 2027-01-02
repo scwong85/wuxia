@@ -25,6 +25,16 @@ void vertex() {
 	VERTEX.xz += lean;
 	VERTEX.y -= dot(lean, lean) * 0.30;
 }
+#elif defined(CANES)
+instance uniform float wind = 0.0;  // 1 for what stands rooted
+
+void vertex() {
+	place = VERTEX;
+	vec3 foot = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float up = max(VERTEX.y - foot.y, 0.0) * 0.14;
+	vec2 lean = vec2(0.30, 0.10) * (sin(TIME * 0.9 - foot.x * 0.11 - foot.z * 0.05) + 0.25 * sin(TIME * 2.3 + foot.x * 1.3 + foot.z * 2.1));
+	VERTEX.xz += lean * up * up * wind;
+}
 #else
 void vertex() {
 	place = VERTEX;
@@ -34,6 +44,9 @@ void vertex() {
 void fragment() {
 #ifdef SEE_THROUGH
 	if (hides_the_hero(VERTEX, FRAGCOORD.xy, (VIEW_MATRIX * vec4(hero_at, 1.0)).xyz)) discard;
+#endif
+#ifdef CANES  // nothing hangs before the eye of whoever looks down between the tops
+	if (texture(ink_noise, FRAGCOORD.xy * vec2(0.0011, 0.011)).b > smoothstep(4.0, 9.5, -VERTEX.z) * 1.02) discard;
 #endif
 	vec3 light = normalize((VIEW_MATRIX * vec4(light_from, 0.0)).xyz);
 	float lit = dot(normalize(NORMAL), light) * 0.5 + 0.5;

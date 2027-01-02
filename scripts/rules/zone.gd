@@ -3,6 +3,7 @@ class_name Zone
 ## by hand and never change; everything else is filled in by rule from a seed: rocks, wrecks, groups of enemies, and at some
 ## of the open spots one of the "pieces" (a robbers' camp, a shrine, somebody in need). Every game of a party makes the same from the
 ## same seed. What comes out is a layout like those in data/places, with these besides:
+##   "gorges": rifts in the land, which are also swift "water"     "crossings": where old stalks can be laid across, see Stalks
 ##   "paint": what the ground is, for ZonePaint          "bands": the enemies, as in an area of data/world.json
 ##   "spots": [{piece, at, act: {kind, at, ...}, bands: [index]}]     "marks": places to wake up at and to travel between
 ## A spot with "opens" has something that is only there once its bands are beaten, such as a bridge.
@@ -10,6 +11,7 @@ class_name Zone
 
 const PREFIX: String = "zone/"
 const TRIES: int = 26
+const OLD_FROM_RIM: float = 1.4  ## metres of the old stalks from the edge of a gorge
 
 var _about: Dictionary
 var _people: Array[Vector2] = []  ## where somebody stands or arrives: no group by chance comes near enough to notice them
@@ -58,6 +60,8 @@ func make(id: String, zone_seed: int) -> Dictionary:
 		_made["floors"] = _about["floors"]
 		for one: Dictionary in _made["floors"]:
 			_ground.append(Terrain._shape(one))
+	if _about.has("gorges"):
+		_open_gorges()
 	for one: Dictionary in _made["solids"]:
 		if not one["kind"] in ["level", "stakes"]:  # the land itself, and what runs all around a part of it
 			_take(one["at"], maxf(one["size"][0], one["size"][1]) * 0.5)
@@ -85,6 +89,8 @@ func make(id: String, zone_seed: int) -> Dictionary:
 	_fill()
 	if _about.has("reeds"):
 		_grow_reeds(_about["reeds"])
+	if _about.has("canes"):
+		_grow_reeds(_about["canes"].merged({"apart": Terrain.CANE}), "Cane")
 	return _made
 
 
@@ -119,6 +125,8 @@ func _room(at: Vector2) -> float:
 		for i: int in bed["points"].size() - 1:
 			var there: Vector2 = Geometry2D.get_closest_point_to_segment(at, Terrain.pair(bed["points"][i]), Terrain.pair(bed["points"][i + 1]))
 			least = minf(least, there.distance_to(at) - float(_about["sluices"]["wide"]) * 0.5 - 1.5)
+	for one: Dictionary in _about.get("gorges", []):
+		least = minf(least, _from_line(at, one["points"]) - float(one["wide"]) * 0.5 - 2.5)
 	if _about.has("winds"):  # not on the edge of a ledge, nor under the rock behind it
 		for one: Dictionary in _about["solids"]:
 			if one["kind"] == "level":
@@ -132,10 +140,51 @@ func _room(at: Vector2) -> float:
 func _from_road(at: Vector2) -> float:
 	var least: float = INF
 	for road: Dictionary in _about["roads"]:
-		for i: int in road["points"].size() - 1:
-			var there: Vector2 = Geometry2D.get_closest_point_to_segment(at, Terrain.pair(road["points"][i]), Terrain.pair(road["points"][i + 1]))
-			least = minf(least, there.distance_to(at) - float(road["wide"]) * 0.5)
+		least = minf(least, _from_line(at, road["points"]) - float(road["wide"]) * 0.5)
 	return least
+
+
+static func _from_line(at: Vector2, points: Array) -> float:
+	var least: float = INF
+	for i: int in points.size() - 1:
+		least = minf(least, Geometry2D.get_closest_point_to_segment(at, Terrain.pair(points[i]), Terrain.pair(points[i + 1])).distance_to(at))
+	return least
+
+
+## {points, wide}: a rift that no leap crosses. At each of the "crossings" [{gorge, at}] three old stalks stand on either side, long enough to reach over.
+func _open_gorges() -> void:
+	_made["gorges"] = _about["gorges"]
+	for one: Dictionary in _about["gorges"]:
+		var points: Array = one["points"]
+		for i: int in points.size() - 1:
+			var from: Vector2 = Terrain.pair(points[i])
+			var to: Vector2 = Terrain.pair(points[i + 1])
+			var at: Vector2 = (from + to) * 0.5
+			_made["water"].append({"at": [at.x, at.y], "size": [from.distance_to(to), one["wide"]], "turn": -rad_to_deg((to - from).angle()), "swift": true, "gorge": true})
+			if i > 0:
+				_made["water"].append({"at": points[i], "size": [one["wide"], one["wide"]], "round": true, "swift": true, "gorge": true})
+	_made["crossings"] = []
+	for one: Dictionary in _about.get("crossings", []):
+		var gorge: Dictionary = _about["gorges"][int(one["gorge"])]
+		var near: Vector2 = Vector2.INF
+		var along: Vector2 = Vector2.RIGHT
+		for i: int in gorge["points"].size() - 1:
+			var from: Vector2 = Terrain.pair(gorge["points"][i])
+			var to: Vector2 = Terrain.pair(gorge["points"][i + 1])
+			var there: Vector2 = Geometry2D.get_closest_point_to_segment(Terrain.pair(one["at"]), from, to)
+			if there.distance_to(Terrain.pair(one["at"])) < near.distance_to(Terrain.pair(one["at"])):
+				near = there
+				along = (to - from).normalized()
+		var made: Dictionary = {"at": near, "along": along, "wide": float(gorge["wide"]), "stalks": []}
+		for side: float in [-1.0, 1.0]:
+			var out: Vector2 = along.orthogonal() * side
+			for i: int in 3:
+				var foot: Vector2 = near + out * (float(gorge["wide"]) * 0.5 + OLD_FROM_RIM) + along * (i - 1) * 3.2
+				made["stalks"].append({"at": foot, "over": -out})
+				_made["props"].append({"kind": "OldCane", "at": [foot.x, foot.y], "turn": rad_to_deg(atan2(-out.x, -out.y))})
+			var clear: Vector2 = near + out * (float(gorge["wide"]) * 0.5 + 3.5)
+			_take([clear.x, clear.y], 6.0)
+		_made["crossings"].append(made)
 
 
 func _anywhere(edge: float) -> Vector2:
@@ -397,7 +446,8 @@ func _fill() -> void:
 
 ## {apart, share, wide}: reeds all over the land, `apart` metres from each other, thick in some parts and open in others. `share` is how
 ## much of it they cover, and `wide` how large those parts are. Nothing grows on a road ("trails" are narrow ones that no map shows) or where something stands.
-func _grow_reeds(rule: Dictionary) -> void:
+## Bamboo ("canes") stands one stalk to a cell of Terrain.canes, and leaves more room around the enemies and along the rifts.
+func _grow_reeds(rule: Dictionary, kind: String = "Rushes") -> void:
 	var apart: float = rule["apart"]
 	var half: Vector2 = Terrain.pair(_about["half"])
 	var size: Vector2i = Vector2i((half * 2.0 / apart).floor())
@@ -409,6 +459,14 @@ func _grow_reeds(rule: Dictionary) -> void:
 	for road: Dictionary in _about["roads"] + rule.get("trails", []):
 		for i: int in road["points"].size() - 1:
 			_mow(free, size, Terrain.pair(road["points"][i]), Terrain.pair(road["points"][i + 1]), float(road["wide"]) * 0.5 + 0.5, apart)
+	if kind == "Cane":
+		for one: Dictionary in _made["bands"]:
+			_mow(free, size, Terrain.pair(one["at"]), Terrain.pair(one["at"]), float(rule["bands"]), apart)
+		for one: Dictionary in _about.get("gorges", []):
+			for i: int in one["points"].size() - 1:
+				_mow(free, size, Terrain.pair(one["points"][i]), Terrain.pair(one["points"][i + 1]), float(one["wide"]) * 0.5 + 1.6, apart)
+		for one: Array in rule.get("bare", []):
+			_mow(free, size, Vector2(one[0], one[1]), Vector2(one[0], one[1]), one[2], apart)
 	var noise: FastNoiseLite = FastNoiseLite.new()
 	noise.seed = _rng.randi() % 100000
 	noise.frequency = 1.0 / float(rule["wide"])
@@ -423,7 +481,7 @@ func _grow_reeds(rule: Dictionary) -> void:
 	for i: int in free.size():
 		if free[i] == 1 and levels[i] >= least:
 			spots.append(Vector2((i % size.x + 0.5) * apart, (i / size.x + 0.5) * apart) - half + Vector2(_rng.randf_range(-0.3, 0.3), _rng.randf_range(-0.3, 0.3)) * apart)
-	_made["plants"].append({"kind": "Rushes", "spots": spots})
+	_made["plants"].append({"kind": kind, "spots": spots})
 
 
 ## Nothing grows this near to a line.

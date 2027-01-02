@@ -11,6 +11,8 @@ const MUD: Color = Color(0.72, 0.68, 0.61)
 const SAND: Color = Color(0.93, 0.87, 0.70)
 const FIELD: Color = Color(0.78, 0.70, 0.55)
 const MEADOW: Color = Color(0.80, 0.85, 0.66)
+const CANES: Color = Color(0.55, 0.64, 0.45)
+const GORGE: Color = Color(0.36, 0.40, 0.42)
 const WATER: Color = Color(0.50, 0.65, 0.70)
 const ROCK: Color = Color(0.42, 0.42, 0.40)
 const EDGE: Color = Color(0.60, 0.55, 0.46)
@@ -79,8 +81,10 @@ func _map(terrain: Terrain) -> Image:
 		made[i * 3 + 2] = ink.b8
 	var map: Image = Image.create_from_data(_size.x, _size.y, false, Image.FORMAT_RGB8, made)
 	map.resize(_size.x * MAP, _size.y * MAP, Image.INTERPOLATE_BILINEAR)
+	for cell: Vector2i in terrain.canes:
+		cane(map, cell, _half, CANES.darkened(0.06 * ((cell.x * 7 + cell.y * 3) % 3)))
 	for one: Dictionary in terrain.waters:
-		stamp(map, one, _half, WATER)
+		stamp(map, one, _half, GORGE if one.get("gorge", false) else WATER)
 	for one: Dictionary in terrain.levels:
 		_edge(map, one)
 	for one: Dictionary in terrain.solids:
@@ -100,6 +104,13 @@ func _edge(map: Image, one: Dictionary) -> void:
 	var from: Vector2 = (one["at"] as Vector2) - half
 	for side: Rect2 in [Rect2(from, Vector2(half.x * 2.0, 1)), Rect2(from + Vector2(0, half.y * 2.0 - 1.0), Vector2(half.x * 2.0, 1)), Rect2(from, Vector2(1, half.y * 2.0)), Rect2(from + Vector2(half.x * 2.0 - 1.0, 0), Vector2(1, half.y * 2.0))]:
 		map.fill_rect(Rect2i(Vector2i((side.position + _half) * MAP), Vector2i(side.size * MAP)), EDGE)
+
+
+## One cell of a thicket, see Terrain.canes.
+static func cane(map: Image, cell: Vector2i, half_land: Vector2, ink: Color) -> void:
+	var from: Vector2i = Vector2i((Vector2(cell) * Terrain.CANE + half_land) * MAP)
+	var to: Vector2i = Vector2i((Vector2(cell + Vector2i.ONE) * Terrain.CANE + half_land) * MAP)
+	map.fill_rect(Rect2i(from, to - from), ink)
 
 
 static func stamp(map: Image, one: Dictionary, half_land: Vector2, ink: Color) -> void:

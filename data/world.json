@@ -1137,6 +1137,12 @@
 					"at": [9.4, -28.3],
 					"needs": ["flag:lotus_seen"],
 					"closed": "A wall, and a lotus painted on it. It's a very good one."
+				},
+				{
+					"to": "bamboosea",
+					"at": [-64, 69.4],
+					"needs": ["flag:four_begun"],
+					"closed": "That's the long way round, by the hills. There's nothing out there but bamboo."
 				}
 			],
 			"music": "calm",
@@ -4183,6 +4189,19 @@
 					"then": ["scene:one_question"]
 				}
 			]
+		},
+		"bamboosea": {
+			"name": "竹海",
+			"english": "The Bamboo Sea",
+			"zone": "bamboosea",
+			"map": [0.9, 0.42],
+			"exits": [{ "to": "library", "at": [-136, 109] }],
+			"music": "road",
+			"air": "bamboo",
+			"light": "#eef4de",
+			"company": [],
+			"known": ["bamboo", "raincoat"],
+			"beats": []
 		}
 	},
 	"people": {

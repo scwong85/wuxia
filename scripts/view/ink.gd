@@ -36,11 +36,11 @@ static func lay_ground(laid: Texture2D, half: Vector2, green: bool = false) -> v
 
 ## Scenery in front of this spot opens up.
 static func look_at(hero: Vector3) -> void:
-	for kind: String in ["scenery", "outline_scenery", "reeds"]:
+	for kind: String in ["scenery", "outline_scenery", "reeds", "canes"]:
 		material(kind).set_shader_parameter("hero_at", hero + Vector3(0, 1, 0))
 
 
 ## False paints everything in plain ink.
 static func show_pigment(on: bool) -> void:
-	for kind: String in ["ink", "ground", "scenery", "reeds", "water"]:
+	for kind: String in ["ink", "ground", "scenery", "reeds", "canes", "water"]:
 		material(kind).set_shader_parameter("pigment", 1.0 if on else 0.0)

@@ -8,6 +8,31 @@
 		"sound": "contact_pole",
 		"yields": { "bamboo": 0.22 }
 	},
+	"Cane": {
+		"how": "cut",
+		"at": 0.55,
+		"reach": 0.55,
+		"leaves": 2,
+		"leaf": "#7d9457",
+		"sound": "contact_pole",
+		"straight": true,
+		"quick": 3,
+		"cell": true,
+		"stumps": 900,
+		"yields": { "bamboo": 0.05 }
+	},
+	"OldCane": {
+		"how": "cut",
+		"at": 0.8,
+		"reach": 0.45,
+		"hits": 3,
+		"leaves": 10,
+		"leaf": "#8d9a4e",
+		"sound": "contact_pole",
+		"straight": true,
+		"quick": 5,
+		"yields": { "bamboo": 1 }
+	},
 	"Banner": {
 		"how": "cut",
 		"at": 1,

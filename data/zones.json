@@ -6579,6 +6579,119 @@
 			"scatter": [],
 			"groups": { "foes": 0, "great": 0, "apart": 10, "calm": 5, "usual": [], "strong": [] },
 			"fill": { "rocks": [], "wrecks": 0, "heaps": 0, "ground": [], "plants": [] }
+		},
+		"bamboosea": {
+			"half": [140, 120],
+			"start": [-126, 104],
+			"harder": -10,
+			"green": true,
+			"tier": 3,
+			"sterner": 5,
+			"gorges": [
+				{
+					"points": [[-76, -170], [-73, -124], [-62, -62], [-67, 0], [-46, 62], [-54, 124], [-58, 170]],
+					"wide": 16
+				},
+				{ "points": [[-190, 50], [-140, 52], [-96, 48], [-49, 58]], "wide": 12.5 },
+				{ "points": [[-190, -50], [-140, -52], [-100, -47], [-63, -56]], "wide": 12.5 },
+				{ "points": [[-62, -34], [-30, -27], [0, -20], [48, 14], [57, 18]], "wide": 12.5 },
+				{
+					"points": [[190, -6], [140, 0], [92, 2], [60, 14], [40, 50], [34, 84], [30, 124], [28, 170]],
+					"wide": 13
+				}
+			],
+			"crossings": [
+				{ "gorge": 1, "at": [-118, 50] },
+				{ "gorge": 1, "at": [-76, 52] },
+				{ "gorge": 2, "at": [-112, -48] },
+				{ "gorge": 2, "at": [-82, -51] },
+				{ "gorge": 3, "at": [-24, -26] },
+				{ "gorge": 3, "at": [26, -2] }
+			],
+			"canes": {
+				"share": 0.5,
+				"wide": 13,
+				"bands": 5.5,
+				"bare": [[-67, -2, 15], [5, -40, 8]],
+				"trails": [
+					{ "points": [[-118, 62], [-100, 80], [-64, 96]], "wide": 2 },
+					{ "points": [[-104, 34], [-120, 10], [-119, -34]], "wide": 1.8 },
+					{ "points": [[-112, -58], [-120, -84], [-108, -106]], "wide": 1.8 },
+					{ "points": [[-40, 22], [-20, 40], [10, 46], [18, 90]], "wide": 1.8 },
+					{ "points": [[30, -12], [52, -24], [92, -40], [112, -92]], "wide": 2 },
+					{ "points": [[-24, -36], [-40, -64], [-30, -92], [6, -104]], "wide": 1.8 },
+					{ "points": [[52, -24], [40, -62], [-30, -92]], "wide": 1.6 }
+				]
+			},
+			"solids": [{ "kind": "stonebridge", "at": [-67.4, -3], "size": [4.4, 21], "top": 0.42, "base": -0.2, "turn": 90 }],
+			"props": [],
+			"plants": [{ "kind": "Grass", "at": [0, 0], "size": [270, 230], "count": 500, "clump": true }],
+			"ridges": [],
+			"roads": [
+				{ "points": [[-140, 110], [-126, 104], [-120, 84], [-118, 62]], "wide": 3.2 },
+				{ "points": [[-118, 38], [-112, 24], [-94, 10], [-78, -3]], "wide": 3 },
+				{ "points": [[-57, -3], [-44, 4], [-34, -4], [-26, -16]], "wide": 2.8 },
+				{ "points": [[-22, -36], [4, -40], [24, -26], [28, -14]], "wide": 2.4 }
+			],
+			"paint": [
+				{ "what": "path", "at": [-82, -3], "size": [16, 14] },
+				{ "what": "path", "at": [-54, -3], "size": [14, 12] },
+				{ "what": "path", "at": [5, -40], "size": [16, 16] },
+				{ "what": "path", "at": [92, 66], "size": [90, 104] }
+			],
+			"fixed": [],
+			"marks": [
+				{ "name": "林口", "english": "Edge of the Bamboo", "at": [-124, 100] },
+				{ "name": "桥西", "english": "West of the Bridge", "at": [-88, 2] },
+				{ "name": "桥东", "english": "East of the Bridge", "at": [-46, 2] },
+				{ "name": "雾洼", "english": "The Foggy Hollow", "at": [100, -84] }
+			],
+			"goal": 3,
+			"open": [[-88, 24], [-128, -20], [-88, -88], [-4, -72], [88, -60], [60, -96], [12, 60], [-22, 64], [74, -30]],
+			"filled": 5,
+			"always": ["merchant", "snakes"],
+			"pool": ["thief", "shrine", "boars", "perch", "wounded"],
+			"quiet": [
+				{ "at": [-126, 104], "size": [30, 30] },
+				{ "at": [-67, -3], "size": [62, 34] },
+				{ "at": [92, 66], "size": [96, 108] },
+				{ "at": [100, -88], "size": [56, 46] },
+				{ "at": [5, -40], "size": [22, 22] }
+			],
+			"neat": [{ "at": [-67, -3], "size": [50, 30] }],
+			"groups": {
+				"foes": 130,
+				"great": 5,
+				"apart": 14,
+				"calm": 20,
+				"usual": [
+					{ "weight": 5, "foes": { "cutter": 4, "raider": 2 }, "roam": 3, "sight": 10 },
+					{ "weight": 3, "foes": { "raider": 4, "archer": 2 }, "roam": 3, "sight": 10 },
+					{ "weight": 2, "foes": { "snake": 3 }, "roam": 3, "sight": 8, "gives": ["stuff:leaf:2"] },
+					{ "weight": 2, "foes": { "boar": 4 }, "roam": 4, "sight": 9, "gives": ["stuff:hide:2"] }
+				],
+				"strong": [
+					{ "foes": { "brute": 1, "cutter": 4 }, "roam": 3, "sight": 10 },
+					{ "foes": { "hammerer": 1, "raider": 4 }, "roam": 3, "sight": 10 },
+					{ "foes": { "nightwalker": 1, "cutter": 4 }, "roam": 3, "sight": 10 }
+				]
+			},
+			"fill": {
+				"rocks": [{ "count": 34, "size": [1.2, 2.6], "top": [0.6, 1.5] }],
+				"wrecks": 0,
+				"heaps": 5,
+				"ground": [{ "what": "meadow", "count": 40, "size": [12, 28] }],
+				"plants": [
+					{ "kind": "Grass", "patches": 160, "size": [7, 5], "count": 6, "clump": true },
+					{ "kind": "Rock", "patches": 50, "size": [7, 6], "count": 2 }
+				]
+			},
+			"scatter": [
+				{ "piece": "high", "count": 3, "road": 4 },
+				{ "piece": "trap", "count": 1, "road": 5 },
+				{ "piece": "stray", "count": 5, "road": 5 },
+				{ "piece": "stele", "count": 2, "road": 2 }
+			]
 		}
 	},
 	"traits": {

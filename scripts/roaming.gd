@@ -37,6 +37,7 @@ var watch: Watch = null
 var tides: Tides = null
 var sluices: Sluices = null
 var winds: Winds = null
+var stalks: Stalks = null
 var plays: Array[SetPiece] = []  ## the fights here that have rules of their own
 var _drummed: Dictionary[Foe, bool] = {}
 var _marks: Dictionary[Band, LeadMark] = {}
@@ -77,6 +78,8 @@ func _init(game: Journey, id: String) -> void:
 		sluices = Sluices.new(game, about["sluices"])
 	if about.has("winds"):
 		winds = Winds.new(game, about["winds"])
+	if about.has("canes"):
+		stalks = Stalks.new(game, layout.get("crossings", []), my)
 	_open_ways(false)
 
 
@@ -131,6 +134,8 @@ func tick(delta: float) -> void:
 		sluices.tick(delta)
 	if winds != null:
 		winds.tick(delta)
+	if stalks != null:
+		stalks.tick(delta)
 	_point_out()
 	_hear_the_drum()
 	_wake_and_rest()
@@ -258,6 +263,8 @@ func leave() -> void:
 		sluices.leave()
 	if winds != null:
 		winds.leave()
+	if stalks != null:
+		stalks.leave()
 
 
 ## One enemy for each frame, so that nobody notices. The keeper makes them near everybody, the others near their own hero.
@@ -664,6 +671,8 @@ func signs() -> Array[Dictionary]:
 		made.append_array(sluices.signs())
 	if winds != null:
 		made.append_array(winds.signs())
+	if stalks != null:
+		made.append_array(stalks.signs())
 	return made
 
 
@@ -691,6 +700,8 @@ func map_points() -> Array[Dictionary]:
 		made.append_array(sluices.map_points())
 	if winds != null:
 		made.append_array(winds.map_points())
+	if stalks != null:
+		made.append_array(stalks.map_points())
 	for band: Band in _last_ones():
 		made.append({"at": band.foes[0].position if band.up() else band.spot, "kind": "last"})
 	return made

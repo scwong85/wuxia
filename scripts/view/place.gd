@@ -4,8 +4,8 @@ extends Node3D
 ## can walk come from the same numbers. A zone (see Zone) is built in tiles, of which only those in sight are drawn.
 
 const SCENERY: PackedScene = preload("res://assets/scenery/scenery.glb")
-const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus"]
-const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus"]  ## with the brush, and not in scenery.glb
+const PROPS: PackedStringArray = ["Pine", "Lantern", "Banner", "Jar", "Boat", "StoneLamp", "Chest", "Bell", "Bamboo", "Rock", "Grass", "Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus", "Cane", "OldCane"]
+const MADE: PackedStringArray = ["Crate", "Post", "Reed", "Rushes", "Scarecrow", "BlueHat", "Mule", "Driftwood", "Willow", "Lotus", "Window", "Ladder", "FiveCups", "Cat", "Niches", "Kite", "PaintedLotus", "Cane", "OldCane"]  ## with the brush, and not in scenery.glb
 
 const SAND: Color = Color("b3a484")
 const SAND_TOP: Color = Color("cfc3a3")
@@ -13,6 +13,7 @@ const BANK: Color = Color("8c9474")
 const BANK_TOP: Color = Color("aeb588")
 const LARGE: float = 60.0  ## half the length of a place that is built in tiles
 const TILE: float = 20.0
+const RIFT_FADES: Vector2 = Vector2(24.0, 52.0)
 const PLAIN: Vector2i = Vector2i.ZERO
 
 var terrain: Terrain
@@ -38,9 +39,13 @@ func _init(layout: Dictionary) -> void:
 			paint.frame(one["at"], one["turn"])
 			paint.crag(one["half"], -0.02, 9.5, one["round"], Color("8f938d"), Color.TRANSPARENT)
 			_plane(one["at"], (one["half"] as Vector2) * 2.0, one["turn"], "ground", 0.0, one["round"])
+	elif layout.has("gorges"):
+		_rifts(layout["gorges"], terrain.half + Vector2(40, 40))
 	else:
 		_plane(Vector2.ZERO, (terrain.half * 2.0 + Vector2(80, 80)).max(Vector2(200, 200)) if _in_tiles else Vector2(200, 200), 0.0, "ground")
 	for one: Dictionary in terrain.waters:
+		if one.get("gorge", false):
+			continue
 		_plane(one["at"], (one["half"] as Vector2) * 2.0, one["turn"], "water", 0.012)
 	var plain: Array = layout.get("solids", [])
 	for i: int in plain.size():
@@ -75,7 +80,7 @@ func lay(plain: Dictionary) -> Dictionary:
 	_solid(paint, str(plain["kind"]), plain, solid)
 	var built: MeshInstance3D = MeshInstance3D.new()
 	built.mesh = paint.mesh()
-	built.material_override = Ink.material("scenery")
+	built.material_override = Ink.material("canes" if plain["kind"] == "canebridge" else "scenery")
 	add_child(built)
 	return {"solid": solid, "built": built}
 
@@ -152,6 +157,10 @@ func _solid(paint: Brushwork, kind: String, plain: Dictionary, solid: Dictionary
 			paint.deck(half, solid["top"], solid["base"])
 		"bridge":
 			paint.bridge(half, solid["top"])
+		"stonebridge":
+			paint.stone_bridge(half, solid["top"])
+		"canebridge":
+			paint.cane_bridge(half, solid["top"])
 		"tower":
 			paint.tower(half, solid["top"])
 		"rock":
@@ -189,6 +198,65 @@ static func _on_the_ground(solid: Dictionary, plain: Dictionary) -> Dictionary:
 	if plain.has("ridge"):
 		made["ridge"] = float(plain["ridge"])
 	return made
+
+
+## The ground with the gorges cut out of it, their walls, and mist at the bottom.
+func _rifts(gorges: Array, half: Vector2) -> void:
+	var holes: Array[PackedVector2Array] = []
+	for one: Dictionary in gorges:
+		var line: PackedVector2Array = []
+		for p: Array in one["points"]:
+			line.append(Terrain.pair(p))
+		for made: PackedVector2Array in Geometry2D.offset_polyline(line, float(one["wide"]) * 0.5, Geometry2D.JOIN_ROUND, Geometry2D.END_BUTT):
+			for i: int in range(holes.size() - 1, -1, -1):
+				var both: Array[PackedVector2Array] = Geometry2D.merge_polygons(holes[i], made)
+				if both.size() == 1:
+					made = both[0]
+					holes.remove_at(i)
+			holes.append(made)
+	var land: Array[PackedVector2Array] = [PackedVector2Array([Vector2(-half.x, -half.y), Vector2(half.x, -half.y), Vector2(half.x, half.y), Vector2(-half.x, half.y)])]
+	for hole: PackedVector2Array in holes:
+		var left: Array[PackedVector2Array] = []
+		for part: PackedVector2Array in land:
+			left.append_array(Geometry2D.clip_polygons(part, hole))
+		land = left
+	var walls: Brushwork = Brushwork.new()
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for part: PackedVector2Array in land:
+		var order: PackedInt32Array = Geometry2D.triangulate_polygon(part)
+		for i: int in range(0, order.size(), 3):
+			var a: Vector2 = part[order[i]]
+			var b: Vector2 = part[order[i + 1]]
+			var c: Vector2 = part[order[i + 2]]
+			for p: Vector2 in ([a, b, c] if (b - a).cross(c - a) > 0.0 else [a, c, b]):
+				tool.set_normal(Vector3.UP)
+				tool.add_vertex(Vector3(p.x, 0, p.y))
+		for i: int in part.size():  # a wall wherever the edge is not that of the land
+			var from: Vector2 = part[i]
+			var to: Vector2 = part[(i + 1) % part.size()]
+			if _is_rim(from, half) and _is_rim(to, half):
+				continue
+			var pieces: int = maxi(ceili(from.distance_to(to) / 10.0), 1)
+			for j: int in pieces:
+				var a: Vector2 = from.lerp(to, float(j) / pieces)
+				var b: Vector2 = from.lerp(to, float(j + 1) / pieces)
+				walls.rift_wall(a, b, part)
+	var ground: MeshInstance3D = MeshInstance3D.new()
+	ground.mesh = tool.commit()
+	ground.material_override = Ink.material("ground")
+	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ground)
+	var rock: MeshInstance3D = MeshInstance3D.new()
+	rock.mesh = walls.mesh()
+	rock.material_override = Ink.material("rift_wall")
+	add_child(rock)
+	Ink.material("rift_wall").set_shader_parameter("fade_distance", RIFT_FADES)
+	_plane(Vector2.ZERO, half * 2.0, 0.0, "rift", -10.5)
+
+
+static func _is_rim(p: Vector2, half: Vector2) -> bool:
+	return absf(p.x) > half.x - 0.1 or absf(p.y) > half.y - 0.1
 
 
 func _plane(at: Vector2, size: Vector2, turn: float, kind: String, height: float = 0.0, round_one: bool = false) -> void:
@@ -265,7 +333,9 @@ func _plant() -> void:
 				many.set_instance_transform(i, tiles[tile][i])
 			var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
 			node.multimesh = many
-			node.material_override = Ink.material("reeds" if kind == "Rushes" else "scenery")
+			node.material_override = Ink.material("reeds" if kind == "Rushes" else "canes" if kind in ["Cane", "OldCane"] else "scenery")
+			if kind == "Cane":
+				node.set_instance_shader_parameter("wind", 1.0)
 			add_child(node)
 			if StyleData.breakables().has(kind):
 				# Or it would be measured again after every cut.
@@ -300,6 +370,12 @@ static func _built(kind: String) -> Mesh:
 		return paint.mesh()
 	if kind == "Lotus":
 		paint.lotus()
+		return paint.mesh()
+	if kind == "Cane":
+		paint.cane()
+		return paint.mesh()
+	if kind == "OldCane":
+		paint.old_cane()
 		return paint.mesh()
 	if kind == "Window":
 		paint.window()
