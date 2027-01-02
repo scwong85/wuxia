@@ -15790,7 +15790,9 @@
 					"supper_two",
 					"gray_seen",
 					"gray_gone",
-					"roof_heard"
+					"roof_heard",
+					"shi_joined",
+					"huo_joined"
 				]
 			}
 		},
@@ -15979,7 +15981,9 @@
 					"column_done",
 					"crossed",
 					"stacks_heard",
-					"three_begun"
+					"three_begun",
+					"shi_joined",
+					"huo_joined"
 				]
 			}
 		},
@@ -16100,7 +16104,11 @@
 					"question_asked",
 					"block_found",
 					"half_line",
-					"yan_named"
+					"yan_named",
+					"shi_joined",
+					"huo_joined",
+					"mill_told",
+					"mender_asked"
 				]
 			}
 		}

@@ -105,3 +105,14 @@ func test_no_way_out_of_a_quest_or_past_a_closed_road() -> void:
 	game.ledger.refresh()
 	await wait_process_frames(2)
 	assert_true(_can("library"))
+
+
+func test_lands_of_earlier_chapters_are_open_to_whoever_begins_later() -> void:
+	var hero: HeroRecord = HeroRecord.begin("Reed", 0, "qingyan")
+	Chapters.begin("four", hero)
+	hero.story.flags.append("four_begun")
+	var open: PackedStringArray = World.open_from("library", hero)
+	for id: String in ["oldroad", "shallows", "terraces", "hamlet", "claypits", "reeds", "oldcamp", "landing", "papercreek", "cliff", "bamboosea"]:
+		assert_true(open.has(id), id)
+	for id: String in ["night", "rain", "flood"]:
+		assert_false(open.has(id), id)
