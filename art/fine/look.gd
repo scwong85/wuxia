@@ -16,8 +16,8 @@ func _initialize() -> void:
 		var paint: Image = Image.load_from_file(a[0] + "/paint_%s.png" % name) if FileAccess.file_exists(a[0] + "/paint_%s.png" % name) else Image.create(8, 8, false, Image.FORMAT_RGBA8)
 		paint.generate_mipmaps()
 		who.append([doc, state, ImageTexture.create_from_image(paint), name])
-	var tones: Dictionary = {"man": {"skin": "#f0cda6", "hair": "#34302f", "cloth": "#dcddd3", "second": "#f2efe6", "trim": "#5f7b9a", "sash": "#4a5f78", "legs": "#8b979b", "boot": "#45414a", "white": "#f4f1ea", "cord": "#8f6b4a"},
-		"woman": {"skin": "#eec19a", "hair": "#322e2e", "cloth": "#6384a6", "second": "#f2efe6", "trim": "#e3e5dd", "sash": "#e0ddd0", "legs": "#4d5a6a", "boot": "#45414a", "white": "#f4f1ea", "cord": "#9a7550"}}
+	var tones: Dictionary = {"man": {"skin": "#edcca8", "hair": "#34302f", "cloth": "#dcddd3", "second": "#f2efe6", "trim": "#5f7b9a", "sash": "#4a5f78", "legs": "#8b979b", "boot": "#45414a", "white": "#f4f1ea", "cord": "#8f6b4a"},
+		"woman": {"skin": "#e3b48a", "hair": "#322e2e", "cloth": "#6384a6", "second": "#f2efe6", "trim": "#e3e5dd", "sash": "#e0ddd0", "legs": "#4d5a6a", "boot": "#45414a", "white": "#f4f1ea", "cord": "#9a7550"}}
 	var roles: PackedStringArray = ["skin", "hair", "cloth", "second", "trim", "sash", "legs", "boot", "sole", "lip", "white", "iris", "ink", "brow", "gold", "thing", "cord"]
 	var spots: Array = {"bust": [0.0, 0.0], "face": [0.0, 0.0], "body": [0.0], "bake": [0.0], "turn": [0.0, 90.0, 180.0, 270.0]}[a[2]]
 	var count: int = 0
@@ -44,7 +44,7 @@ func _initialize() -> void:
 				for frame: int in 3: await process_frame
 				bake(model, "%s_%s.bin" % [a[1], who[i][3]]); continue
 			if a[2] in ["bust", "face"]:
-				model.position.x = (i - 0.5) * (0.56 if a[2] == "bust" else 0.34); model.rotation.y = deg_to_rad(-turn)
+				model.position.x = (i - 0.5) * (0.56 if a[2] == "bust" else 0.34); model.rotation.y = deg_to_rad(-turn) - atan(model.position.x / (2.45 if a[2] == "bust" else 1.45))  # both seen alike
 			elif a[2] == "body":
 				model.position.x = (i - 0.5) * 1.2; model.rotation.y = deg_to_rad(-turn)
 			else:
@@ -87,7 +87,7 @@ func upright(model: Node3D) -> void:
 
 
 ## The figure as it stands, without bones. Counts, then for each point: place (3 x 16 bit, tenths of a millimetre),
-## two places in the atlas (16 bit), the way it faces (3 x 8 bit), line, pigment (3 x 8 bit), 0; then the triangles (32 bit).
+## two places in the atlas (16 bit), the way it faces (3 x 8 bit), line, pigment (3 x 8 bit), skin; then the triangles (32 bit).
 func bake(model: Node3D, path: String) -> void:
 	var out: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	for piece: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
@@ -106,5 +106,5 @@ func bake(model: Node3D, path: String) -> void:
 			for v: float in [way[i].x, way[i].y, way[i].z]:
 				out.store_8(roundi(v * 127.0) & 0xff)
 			out.store_8(roundi(clampf(marks[i].y, 0, 1) * 255.0))
-			out.store_8(ink[i].r8); out.store_8(ink[i].g8); out.store_8(ink[i].b8); out.store_8(0); out.store_16(0)
+			out.store_8(ink[i].r8); out.store_8(ink[i].g8); out.store_8(ink[i].b8); out.store_8(roundi(clampf(marks[i].x, 0, 1) * 255.0)); out.store_16(0)
 		out.store_buffer(order.to_byte_array())

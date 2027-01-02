@@ -149,20 +149,20 @@ class Painter:
 def paint_face(c, face, woman, grids):
     p, a = Painter(c, face, woman), face.a
     ex, ez, nz, mz, bz = a["eye_x"], a["eye_z"], a["nose_z"], a["mouth_z"], a["brow_z"]
-    deep, rose, pale = ("#c98a62", "#dd8a6c", "#fde6c8") if woman else ("#cf9366", "#dc9673", "#fbe3c0")
+    deep, rose, pale = ("#bd7f55", "#d3805c", "#f7dcbb") if woman else ("#cf9366", "#dc9673", "#fbe3c0")
     # Washes: cheeks, temples, below the brow, beside the nose, below lip and chin.
     for m in p.both([(0.030, 1.676), (0.050, 1.686), (0.068, 1.676), (0.066, 1.655), (0.046, 1.645), (0.030, 1.656)]):
         p.wash(m, rose, 0.24 if woman else 0.14, 8.0)
     for m in p.both([(0.058, 1.740), (0.074, 1.750), (0.090, 1.70), (0.080, 1.640), (0.060, 1.604), (0.046, 1.592), (0.058, 1.630), (0.066, 1.680)]):
-        p.wash(m, deep, 0.26, 5.0)
+        p.wash(m, deep, 0.16, 6.0)
     for m in p.both([(0.012, ez + 0.012), (0.024, ez + 0.015), (0.050, ez + 0.013), (0.052, ez + 0.008), (0.034, ez + 0.0095), (0.016, ez + 0.003), (0.010, ez - 0.004)]):
-        p.wash(m, deep, 0.50, 1.7)
+        p.wash(m, deep, 0.34, 2.2)
     for m in p.both([(0.0080, ez + 0.010), (0.0115, ez - 0.004), (0.0115, nz + 0.016), (0.0145, nz + 0.006), (0.0100, nz + 0.012), (0.0070, ez - 0.006)]):
-        p.wash(m, deep, 0.42, 1.5)
+        p.wash(m, deep, 0.20, 2.2)
     p.wash([(-0.016, nz + 0.001), (0, nz + 0.0005), (0.016, nz + 0.001), (0.009, nz - 0.0065), (0, nz - 0.0085), (-0.009, nz - 0.0065)], deep, 0.55, 1.1)
-    p.wash([(-0.006, nz + 0.006), (0, nz + 0.0035), (0.006, nz + 0.006), (0.008, nz + 0.0105), (0, nz + 0.0150), (-0.008, nz + 0.0105)], rose, 0.42, 1.6)
-    p.wash([(-0.0035, nz + 0.0105), (0, nz + 0.0095), (0.0035, nz + 0.0105), (0.0028, nz + 0.014), (0, nz + 0.0155), (-0.0028, nz + 0.014)], pale, 0.75, 0.8)
-    p.wash([(-0.0026, nz + 0.022), (0.0026, nz + 0.022), (0.0030, ez + 0.006), (-0.0030, ez + 0.006)], pale, 0.45, 1.2)
+    p.wash([(-0.012, nz + 0.006), (0, nz + 0.0030), (0.012, nz + 0.006), (0.013, nz + 0.0115), (0, nz + 0.0190), (-0.013, nz + 0.0115)], rose, 0.30, 3.4)
+    p.wash([(-0.0035, nz + 0.0105), (0, nz + 0.0095), (0.0035, nz + 0.0105), (0.0028, nz + 0.014), (0, nz + 0.0155), (-0.0028, nz + 0.014)], pale, 0.60, 0.9)
+    p.wash([(-0.0026, nz + 0.022), (0.0026, nz + 0.022), (0.0030, ez + 0.006), (-0.0030, ez + 0.006)], pale, 0.18, 1.8)
     p.wash([(-0.017, mz - 0.0125), (0, mz - 0.0140), (0.017, mz - 0.0125), (0.011, mz - 0.0185), (0, mz - 0.0200), (-0.011, mz - 0.0185)], deep, 0.55, 1.5)
     p.wash([(-0.035, 1.583), (0, 1.5745), (0.035, 1.583), (0.050, 1.590), (0.040, 1.570), (0, 1.560), (-0.040, 1.570), (-0.050, 1.590)], deep, 0.55, 2.4)
     p.wash([(-0.030, 1.772), (0, 1.778), (0.030, 1.772), (0.030, 1.748), (0, 1.742), (-0.030, 1.748)], pale, 0.34, 7.0)
@@ -172,58 +172,58 @@ def paint_face(c, face, woman, grids):
 
     eyes(p, ex, ez, woman)
 
-    # Brows: a broad soft stroke, then single hairs.
-    thick, rise = (7.0, 0.0034) if woman else (11.0, 0.0026)
-    x0, x1 = (0.0150, 0.0580) if woman else (0.0145, 0.0600)
-    at = lambda t: (x0 + (x1 - x0) * t, bz + rise * np.sin(np.pi * min(t * 0.86 + 0.02, 1)) + 0.0026 * t - 0.0006)
-    shape = lambda t: thick * np.interp(t, [0, 0.10, 0.35, 0.65, 0.85, 1], [0.56, 0.84, 1.0, 0.90, 0.58, 0.08])
+    # Brows: they swell towards the outer third, bend there and run out in a point. Soft where they begin.
+    thick, rise, end = (9.0, 0.0050, 0.0016) if woman else (14.5, 0.0052, -0.0004)
+    x0, x1 = (0.0150, 0.0560) if woman else (0.0125, 0.0585)
+    at = lambda t: (x0 + (x1 - x0) * t, bz - 0.0016 + np.interp(t, [0, 0.30, 0.62, 0.82, 1], [0, 0.0030, rise, 0.68 * rise + 0.32 * end, end]))
+    shape = lambda t: thick * np.interp(t, [0, 0.10, 0.30, 0.60, 0.80, 1], [0.34, 0.58, 0.86, 1.0, 0.66, 0.05])
     for sign in (-1, 1):
-        line = [(sign * at(t)[0], at(t)[1]) for t in np.linspace(0, 1, 9)]
-        p.line(line, [shape(t) * 1.10 for t in np.linspace(0, 1, 9)], "#4a3c34", 0.55, 0.7)
-        p.line(line, [shape(t) * 0.78 for t in np.linspace(0, 1, 9)], "#2a2321", 0.92, 0.22, 0.18)
-        for i in range(74):
-            t = c.rng.beta(1.1, 1.0)
+        line = s.curve([(sign * at(t)[0], at(t)[1]) for t in np.linspace(0, 1, 7)], 30)
+        wide = [shape(t) for t in np.linspace(0, 1, 15)]
+        p.line(line, [w * 0.95 for w in wide], "#5a473b", 0.40, 0.9)
+        p.line(line[3:], [w * 0.80 for w in wide[1:]], "#2e2522", 0.90, 0.45, 0.20)
+        for i in range(120):
+            t = c.rng.beta(1.0, 1.0)
             x, z = at(t)
             half = shape(t) * 0.0005
-            z += c.rng.uniform(-0.9, 0.7) * half
-            lean = np.interp(t, [0, 0.25, 1], [1.25, 0.62, 0.03]) + c.rng.uniform(-0.15, 0.15)
-            if z > at(t)[1] + 0.3 * half and t > 0.4:
-                lean -= 0.22
-            long = c.rng.uniform(0.0045, 0.0075) * (1 - 0.35 * t)
-            p.line([(sign * x, z), (sign * (x + long * 0.5 * np.cos(lean)), z + long * 0.5 * np.sin(lean)), (sign * (x + long * np.cos(lean * 0.8)), z + long * 0.92 * np.sin(lean * 0.8))], [0.42, 0.34, 0.06], "#1f1a19", 0.80, n=14)
+            off = c.rng.uniform(-0.85, 0.75)
+            z += off * half
+            lean = np.interp(t, [0, 0.25, 0.62, 1], [1.15, 0.55, 0.05, -0.55]) - 0.30 * off * (t > 0.3)
+            long = c.rng.uniform(0.0035, 0.0060) * (1 - 0.3 * t)
+            p.line([(sign * x, z), (sign * (x + long * 0.5 * np.cos(lean)), z + long * 0.5 * np.sin(lean)), (sign * (x + long * np.cos(lean * 0.8)), z + long * 0.92 * np.sin(lean * 0.8))], [0.30, 0.42, 0.04], "#1f1a19", 0.75, n=12)
 
-    # Nose: the two wings, the nostrils, and the line below the tip.
+    # Nose: one warm brown line with pressure in it round each wing, dark nostrils, the base between them.
     w = a["wing"]
-    for m in p.both([(0.0150 * w, nz + 0.0138), (0.0187 * w, nz + 0.0098), (0.0190 * w, nz + 0.0045), (0.0158 * w, nz + 0.0012), (0.0120 * w, nz + 0.0022)]):
-        p.line(m, [0.15, 0.55, 0.95, 0.85, 0.2], "#5a3526", 0.92, 0.06)
-    for m in p.both([(0.0118 * w, nz + 0.0026), (0.0088 * w, nz + 0.0036), (0.0055 * w, nz + 0.0018), (0.0040, nz + 0.0004)]):
-        p.line(m, [0.3, 1.55, 1.1, 0.25], "#3a211a", 0.92, 0.12)
-    p.line([(-0.0046, nz + 0.0002), (0, nz - 0.0014), (0.0046, nz + 0.0002)], [0.15, 0.62, 0.15], "#6b402e", 0.85, 0.08)
-    for m in p.both([(0.0098, ez + 0.0100), (0.0082, ez + 0.0030), (0.0088, ez - 0.0060)]):  # root of the nose, on the side towards the eye
-        p.line(m, [0.1, 0.55, 0.08], "#9a6244", 0.55, 0.25)
-    for m in p.both([(0.0030, nz - 0.0060), (0.0036, mz + 0.0115), (0.0046, mz + 0.0088)]):
-        p.line(m, [0.2, 0.9, 0.2], deep, 0.50, 0.5)
+    brown = "#4e2a1e"
+    for m in p.both([(0.0150 * w, nz + 0.0185), (0.0186 * w, nz + 0.0140), (0.0202 * w, nz + 0.0080), (0.0186 * w, nz + 0.0022), (0.0150 * w, nz + 0.0004)]):
+        p.line(m, [0.10, 1.0, 1.8, 2.1, 0.5], brown, 0.95, 0.10)
+    for m in p.both([(0.0120 * w, nz + 0.0026), (0.0094 * w, nz + 0.0034), (0.0060 * w, nz + 0.0016), (0.0036, nz - 0.0006)]):
+        p.line(m, [0.5, 2.1, 1.5, 0.4], "#35180f", 0.95, 0.15)
+    p.line([(-0.0050, nz - 0.0004), (0, nz - 0.0020), (0.0050, nz - 0.0004)], [0.3, 1.1, 0.3], brown, 0.90, 0.10)
+    for m in p.both([(0.0130, bz - 0.0060), (0.0096, ez + 0.0060), (0.0092, ez - 0.0040), (0.0110, ez - 0.0130)]):  # from the brow to the root of the nose
+        p.line(m, [0.1, 1.0, 0.9, 0.05], deep, 0.60, 0.5)
+    p.wash([(-0.0022, nz - 0.0070), (0.0022, nz - 0.0070), (0.0030, mz + 0.0100), (-0.0030, mz + 0.0100)], deep, 0.24, 1.0)
 
     lips(p, mz, a["lips"], woman)
 
-    # Hair at the edge of the brow: short strokes that make the hairline soft.
-    roots = np.concatenate([g.p[2].reshape(-1, 3) for g in grids if g.place == "hair" and g.p.shape[1] > 60 and g.bones == "head"])
-    roots = roots[(roots[:, 1] < -0.02) & (np.abs(roots[:, 0]) < 0.085)]
-
-    def edge(x):
-        near_ = np.abs(roots[:, 0] - x) < 0.006
-        return roots[near_, 2].min() if near_.any() else 1.76
-    for i in range(260 if not woman else 60):
-        x = c.rng.uniform(-0.066, 0.066) * (0.3 if woman else 1)
-        top = edge(x)
-        long = c.rng.uniform(0.004, 0.0125)
-        out = np.sign(x) * (0.25 if not woman else 0.75) * long
-        p.line([(x, top - long * 0.60), (x + out * 0.5, top + long * 0.10), (x + out, top + long)], [0.05, 0.55, 1.0], "#241f1e", c.rng.uniform(0.45, 0.9), 0.05, n=16)
+    # Hair at the edge of the face: short strokes that follow the way it is combed.
+    for g in [g for g in grids if g.place == "hair" and g.p.shape[1] > 60 and g.bones == "head"]:
+        v = g.p.copy()
+        v[..., 0] /= 1 + s.WIDER * s.smooth(1.555, 1.60, v[..., 2])
+        front = np.nonzero((v[2, :, 1] < 0.0) & (v[2, :, 2] > 1.69) & (np.abs(v[2, :, 0]) > (0.016 if woman else 0)))[0]
+        for i in c.rng.choice(front, 210 if not woman else 130) if len(front) else []:
+            flow = s.unit(v[7, i] - v[1, i])
+            long = c.rng.uniform(0.003, 0.0095)
+            root = v[2, i] + c.rng.uniform(-0.001, 0.001, 3)
+            path = np.stack([root - flow * long, root - flow * long * 0.3, root + flow * 0.006])
+            u = face.uv(path)
+            x, y, bw, bh = s.BOX["face"]
+            c.stroke(u * (bw, bh) + (x, y), [0.1 * p.mm, 0.55 * p.mm, 1.2 * p.mm], "face", "#241f1e", c.rng.uniform(0.5, 0.95), 0.05 * p.mm, n=14)
 
 
 def eyes(p, ex, ez, woman):
-    half, high = (0.0187, 0.0156) if woman else (0.0188, 0.0137)
-    r = 0.0091 if woman else 0.0088
+    half, high = (0.0168, 0.0158) if woman else (0.0163, 0.0130)
+    r = 0.0080 if woman else 0.0071
     nod = 0.0004  # the head leans forward a little; level in the picture means this much here
     mid = lambda t: ez - (t * 2 - 1) * nod
     # t runs from the inner to the outer corner; the highest point lies a little inside the middle, and no corner is drawn up.
@@ -244,21 +244,21 @@ def eyes(p, ex, ez, woman):
             px_, pz_ = cx + dx + np.cos(a) * radius, cz + dz + np.sin(a) * radius * flat
             t = np.clip(((px_ * sign) - ex) / half / 2 + 0.5, 0, 1)
             return list(zip(px_, np.clip(pz_, low(t), up(t))))
-        p.c.area(p.px(disc(r)), "face", "#3a2620", 1.0, 0.10 * p.mm)
-        p.c.area(p.px(disc(r * 0.84, 0, -0.0004)), "face", "#4a3026" if woman else "#402b23", 0.95, 0.45 * p.mm)
-        p.c.area(p.px(disc(r * 0.60, 0, -0.0030, 0.55)), "face", "#7a5138", 0.55, 0.7 * p.mm)
+        p.c.area(p.px(disc(r)), "face", "#1d1413", 1.0, 0.10 * p.mm)
+        p.c.area(p.px(disc(r * 0.84, 0, -0.0004)), "face", "#3d2922" if woman else "#35261f", 0.95, 0.45 * p.mm)
+        p.c.area(p.px(disc(r * 0.60, 0, -0.0030, 0.55)), "face", "#6b4934", 0.50, 0.7 * p.mm)
         for i in range(22):  # rays
             a = i / 22 * 2 * np.pi
             p.line([(cx + np.cos(a) * r * 0.45, cz + np.sin(a) * r * 0.45), (cx + np.cos(a) * r * 0.86, cz + np.sin(a) * r * 0.86)], [0.10, 0.22], "#33211b", 0.35, n=6) if low(0.5) < cz + np.sin(a) * r * 0.86 < up(0.5) - 0.002 else None
         p.c.area(p.px(disc(r * 0.50)), "face", "#120d0d", 1.0, 0.15 * p.mm)
         # The shade of the lid on the eye.
         p.c.area(p.px([(sign * x(t), up(t)) for t in ts] + [(sign * x(t), up(t) - 0.0042 * arch(t)) for t in ts[::-1]]), "face", "#4a3a38", 0.58, 0.5 * p.mm)
-        p.c.area(p.px([(cx - 0.0026 + np.cos(a) * 0.00175, cz + 0.0026 + np.sin(a) * 0.00190) for a in np.linspace(0, 2 * np.pi, 24)]), "face", "#fffaf0", 1.0, 0.10 * p.mm)
-        p.c.area(p.px([(cx + 0.0028 + np.cos(a) * 0.0008, cz - 0.0030 + np.sin(a) * 0.0008) for a in np.linspace(0, 2 * np.pi, 16)]), "face", "#f3dcc0", 0.75, 0.12 * p.mm)
+        p.c.area(p.px([(cx - 0.0016 + np.cos(a) * 0.00120, cz + 0.0020 + np.sin(a) * 0.00130) for a in np.linspace(0, 2 * np.pi, 24)]), "face", "#fffaf0", 1.0, 0.10 * p.mm)
+        p.c.area(p.px([(cx + 0.0028 + np.cos(a) * 0.0008, cz - 0.0030 + np.sin(a) * 0.0008) for a in np.linspace(0, 2 * np.pi, 16)]), "face", "#f3dcc0", 0.30, 0.12 * p.mm)
         p.line([(sign * x(0.0), mid(0) - 0.0006), (sign * x(0.05), mid(0.05) - 0.0008)], [1.3, 0.5], "#d58f78", 0.9, 0.15)  # the inner corner
         # Upper lid: thin at the nose, full over the iris, and out a little beyond the corner, level.
         lid = [(sign * x(t), up(t) + 0.0003) for t in np.linspace(0.0, 1.0, 11)] + [(sign * x(1.075), up(1.0) - 0.0006)]
-        p.line(lid, [0.5, 1.0, 1.5, 1.85, 2.0, 2.1, 2.15, 2.15, 2.05, 1.85, 1.4, 0.15] if woman else [0.5, 0.95, 1.35, 1.6, 1.75, 1.8, 1.85, 1.85, 1.75, 1.55, 1.15, 0.12], "#1c1514", 1.0, 0.07)
+        p.line(lid, [0.9, 1.5, 1.9, 2.2, 2.4, 2.5, 2.6, 2.7, 2.7, 2.5, 1.9, 0.2] if woman else [0.9, 1.4, 1.7, 1.9, 2.1, 2.2, 2.3, 2.4, 2.4, 2.2, 1.7, 0.2], "#1c1514", 1.0, 0.07)
         for t, long, lean in ((0.72, 0.0026, 0.75), (0.80, 0.0030, 0.62), (0.88, 0.0033, 0.48), (0.95, 0.0034, 0.34)) if woman else ((0.86, 0.0022, 0.55), (0.94, 0.0026, 0.38)):
             p.line([(sign * x(t), up(t)), (sign * (x(t) + long * 0.6 * np.cos(lean)), up(t) + long * 0.4 * np.sin(lean)), (sign * (x(t) + long * np.cos(lean)), up(t) + long * np.sin(lean))], [0.75, 0.5, 0.05], "#1c1514", 0.95, n=10)
         # The fold over it, and the soft line of the lower lid.
@@ -270,19 +270,19 @@ def eyes(p, ex, ez, woman):
 
 def lips(p, mz, full, woman):
     w = 0.0242 if woman else 0.0250
-    bow = lambda k: np.interp(abs(k), [0, 0.20, 0.55, 1], [0.0040, 0.0054, 0.0034, 0.0]) * (1.12 if woman else 0.98)
-    under = lambda k: (1 - abs(k) ** 2.1) * (0.0090 if woman else 0.0080)
+    bow = lambda k: np.interp(abs(k), [0, 0.20, 0.55, 1], [0.0040, 0.0054, 0.0034, 0.0]) * (1.36 if woman else 1.10)
+    under = lambda k: (1 - abs(k) ** 2.1) * (0.0106 if woman else 0.0090)
     dip = lambda k: 0.0007 * np.cos(k * 4.2) - 0.0002
     ks = np.linspace(-1, 1, 21)
-    upper, lower = ("#c0705a", "#d3836b") if woman else ("#bd8064", "#cf9376")
+    upper, lower = ("#b36a50", "#c47a5f") if woman else ("#bb8163", "#d09877")
     p.c.area(p.px([(k * w, mz + bow(k)) for k in ks] + [(k * w, mz + dip(k)) for k in ks[::-1]]), "face", upper, 0.90, 0.35 * p.mm, 0.06)
     p.c.area(p.px([(k * w * 0.93, mz + dip(k)) for k in ks] + [(k * w * 0.93, mz - under(k)) for k in ks[::-1]]), "face", lower, 0.82, 0.45 * p.mm, 0.06)
-    p.wash([(-0.008, mz - 0.0032), (0, mz - 0.0026), (0.008, mz - 0.0032), (0.006, mz - 0.0056), (0, mz - 0.0062), (-0.006, mz - 0.0056)], "#f0b79c", 0.60, 0.7)
-    p.line([(k * w * 1.04, mz + dip(k)) for k in np.linspace(-1, 1, 13)], [0.55, 0.85, 0.6, 0.7, 0.85, 1.05, 1.1, 1.05, 0.85, 0.7, 0.6, 0.85, 0.55], "#4a241d", 0.95, 0.08)
+    p.wash([(-0.008, mz - 0.0032), (0, mz - 0.0026), (0.008, mz - 0.0032), (0.006, mz - 0.0056), (0, mz - 0.0062), (-0.006, mz - 0.0056)], "#e6ab8c", 0.45, 0.7)
+    p.line([(k * w * 1.04, mz + dip(k)) for k in np.linspace(-1, 1, 13)], [1.5, 1.7, 1.3, 1.1, 1.2, 1.5, 1.6, 1.5, 1.2, 1.1, 1.3, 1.7, 1.5], "#3b1a12", 0.95, 0.08)
     for sign in (-1, 1):  # corners, and the edge of the upper lip
         p.line([(sign * w * 1.02, mz + 0.0004), (sign * w * 1.09, mz - 0.0006)], [0.9, 0.15], "#4a241d", 0.75, 0.12, n=8)
         p.line([(sign * k * w, mz + bow(k) + 0.0003) for k in (0.03, 0.2, 0.5, 0.9)], [0.3, 0.45, 0.35, 0.05], "#8a4b3a", 0.55, 0.12)
-    p.line([(-0.0105, mz - under(0.44) - 0.0016), (0, mz - under(0) - 0.0022), (0.0105, mz - under(0.44) - 0.0016)], [0.1, 1.15, 0.1], "#8f5840", 0.72, 0.25)
+    p.line([(-0.0105, mz - under(0.44) - 0.0016), (0, mz - under(0) - 0.0022), (0.0105, mz - under(0.44) - 0.0016)], [0.1, 2.4, 0.1], "#7a4630", 0.80, 0.35)
 
 
 # --- Ear, neck
@@ -294,8 +294,8 @@ def paint_ear(c):
     k = w / 48  # pixels for a millimetre
     c.area(at(s.curve([(-0.006, -0.010), (0.004, -0.012), (0.008, 0.002), (0.006, 0.014), (-0.002, 0.018), (-0.008, 0.008), (-0.006, -0.010)], 40)), "ear", "#c98a62", 0.75, 2.2 * k)
     c.area(at(s.curve([(-0.009, -0.004), (-0.002, -0.008), (0.001, 0.002), (-0.004, 0.008), (-0.009, -0.004)], 30)), "ear", "#8a5238", 0.60, 1.4 * k)
-    c.stroke(at([(-0.0090, 0.0060), (-0.0060, 0.0190), (0.0030, 0.0225), (0.0110, 0.0150), (0.0120, 0.0010), (0.0080, -0.0120)]), [0.2 * k, 0.9 * k, 1.1 * k, 1.0 * k, 0.9 * k, 0.2 * k], "ear", "#6b402c", 0.9, 0.1 * k)
-    c.stroke(at([(0.0010, 0.0150), (0.0060, 0.0070), (0.0050, -0.0040), (-0.0010, -0.0110), (-0.0060, -0.0090)]), [0.2 * k, 0.8 * k, 1.0 * k, 0.8 * k, 0.2 * k], "ear", "#6b402c", 0.85, 0.1 * k)
+    c.stroke(at([(-0.0090, 0.0060), (-0.0060, 0.0190), (0.0030, 0.0225), (0.0110, 0.0150), (0.0120, 0.0010), (0.0080, -0.0120)]), [0.3 * k, 1.5 * k, 1.8 * k, 1.5 * k, 1.3 * k, 0.2 * k], "ear", "#5a3020", 0.9, 0.1 * k)
+    c.stroke(at([(0.0010, 0.0150), (0.0060, 0.0070), (0.0050, -0.0040), (-0.0010, -0.0110), (-0.0060, -0.0090)]), [0.3 * k, 1.5 * k, 1.9 * k, 1.5 * k, 0.3 * k], "ear", "#5a3020", 0.9, 0.1 * k)
     c.stroke(at([(-0.0100, 0.0020), (-0.0060, -0.0020), (-0.0080, -0.0080)]), [0.3 * k, 1.2 * k, 0.3 * k], "ear", "#5a3322", 0.8, 0.2 * k)
 
 
@@ -321,9 +321,9 @@ def paint_neck(c, grid, woman):
     deep = "#c2835b" if woman else "#c98d62"
     x0, y0, w, h = s.BOX["neck"]
     # The shade of the chin lies across the throat.
-    c.area(at(s.curve([(-0.048, 1.600), (-0.030, 1.560), (0.004, 1.545), (0.034, 1.556), (0.050, 1.600), (0, 1.625), (-0.048, 1.600)], 50)), "neck", deep, 0.62, 6, 0.1)
+    c.area(at(s.curve([(-0.048, 1.600), (-0.030, 1.560), (0.004, 1.545), (0.034, 1.556), (0.050, 1.600), (0, 1.625), (-0.048, 1.600)], 50)), "neck", deep, 0.55, 11, 0.05)
     for sign in (-1, 1):
-        c.stroke(at([(sign * 0.036, 1.560), (sign * 0.026, 1.536), (sign * 0.014, 1.512)]), [1, 5, 2], "neck", "#9a6244", 0.55, 1.2)
+        c.stroke(at([(sign * 0.036, 1.560), (sign * 0.026, 1.536), (sign * 0.014, 1.512)]), [1, 5, 2], "neck", "#9a6244", 0.38, 1.6)
         c.stroke(at([(sign * 0.007, 1.499), (sign * 0.018, 1.505), (sign * 0.032, 1.509)]), [2, 7, 2], "neck", "#9a6244", 0.55, 1.4)
 
 
@@ -343,12 +343,12 @@ def paint_hair(c, woman):
     rng = c.rng
     # The hair goes back in loose locks that bend a little and lie over each other.
     turns = rng.uniform(0, 2 * np.pi, 3)
-    bend = lambda u, v: (0.011 * np.sin(2.6 * v + 2 * np.pi * 5 * u + turns[0]) + 0.006 * np.sin(5.0 * v + 2 * np.pi * 11 * u + turns[1])) * min(v * 4, 1)
+    bend = lambda u, v: (0.013 * np.sin(2.6 * v + 2 * np.pi * 5 * u + turns[0]) + 0.006 * np.sin(5.0 * v + 2 * np.pi * 11 * u + turns[1])) * min(v * 4, 1)
     way = lambda u, a, b, n=5: [at(u + bend(u, v), v) for v in np.linspace(a, b, n)]
     for i in range(34):  # where the light falls: patches of dry gray brush, in two rows as on the portraits
         u = (i + rng.uniform(0.1, 0.9)) / 34
         m = 0.33 + 0.07 * np.sin(u * 2 * np.pi * 5 + 1) + rng.normal(0, 0.03)
-        long, wide = rng.uniform(0.07, 0.19), rng.uniform(12, 30)
+        long, wide = rng.uniform(0.07, 0.19), rng.uniform(18, 42)
         c.stroke(way(u, m - long * 0.6, m + long * 0.7), [0.5, wide, wide * 0.8, 0.5], "hair", "#8f8883", rng.uniform(0.50, 0.82), 1.0, 0.30, n=30)
         if i % 2:
             c.stroke(way(u, 0.66, 0.66 + long), [0.5, wide * 0.7, 0.5], "hair", "#76706c", rng.uniform(0.3, 0.6), 1.2, 0.35, n=24)

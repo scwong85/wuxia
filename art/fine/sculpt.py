@@ -7,6 +7,7 @@ import numpy as np
 
 ROLES = ["skin", "hair", "cloth", "second", "trim", "sash", "legs", "boot", "sole", "lip", "white", "iris", "ink", "brow", "gold", "thing", "cord"]
 ATLAS = (4096, 2048)
+WIDER = 0.07  # the heads, against the measured ones
 # Where each piece lies in the atlas, in pixels: left, top, width, height.
 BOX = {"face": (0, 0, 1400, 1400), "ear": (1400, 0, 300, 400), "neck": (0, 1400, 700, 640), "hair": (710, 1410, 980, 630), "coat": (2060, 10, 2020, 1180), "skirt": (2060, 1200, 2020, 640), "band": (2060, 1850, 2020, 90), "sash": (2060, 1950, 2020, 90), "none": (1420, 420, 200, 200)}
 
@@ -140,9 +141,9 @@ class Face:
     def plain(self, p):
         """The oval without features."""
         a, x = self.a, np.stack([np.abs(p[..., 0]), p[..., 1], p[..., 2]], -1)
-        d = soft_min(self.skull(x), ball(x, (0, -0.024, 1.668), (0.0690 * a["wide"], 0.0735, 0.0935)), 0.030)
+        d = soft_min(self.skull(x), ball(x, (0, -0.024, 1.668), (0.0690 * a["wide"], 0.0735, 0.0910)), 0.030)
         d = soft_min(d, ball(x, (0.0285, -0.013, 1.650), (0.022 * (0.55 + 0.45 * a["jaw"]), 0.046, 0.030)), 0.032)  # jaw
-        d = soft_min(d, ball(x, (0.0, -0.072, 1.5915), (0.022 * (0.5 + 0.5 * a["chin"]), 0.020, 0.0205)), 0.036)  # chin
+        d = soft_min(d, ball(x, (0.0, -0.072, 1.5945), (0.022 * (0.5 + 0.5 * a["chin"]), 0.020, 0.0205)), 0.036)  # chin
         d = soft_min(d, ball(x, (0.0235, -0.046, 1.634), (0.023, 0.033, 0.036)), 0.030)  # full below the cheek bone
         return d
 
@@ -151,7 +152,7 @@ class Face:
         x = np.stack([np.abs(p[..., 0]), p[..., 1], p[..., 2]], -1)
         ez, nz, mz = a["eye_z"], a["nose_z"], a["mouth_z"]
         d = self.plain(p)
-        d = soft_min(d, ball(x, (0.044, -0.054, 1.676), (0.023, 0.022 + 0.002 * a["cheek"], 0.022)), 0.030)  # cheek bone
+        d = soft_min(d, ball(x, (0.0405, -0.054, 1.674), (0.0225, 0.022 + 0.002 * a["cheek"], 0.022)), 0.030)  # cheek bone
         d = soft_min(d, ball(x, (0.020, -0.0745, ez + 0.024), (0.030, 0.0160, 0.011)), 0.026)  # brow
         d = -soft_min(-d, ball(x, (a["eye_x"] - 0.007, -0.1200, ez + 0.001), (0.017, 0.0165, 0.0125)), 0.018)  # socket
         d = soft_min(d, ball(x, (a["eye_x"] - 0.001, -0.0715, ez - 0.001), (0.0205, 0.0195, 0.0155)), 0.008)  # eyeball and lids
@@ -202,7 +203,7 @@ class Face:
         # The shade of a painted face is broad: the light mostly sees the oval and only a little of the features.
         normals = unit(plain(self.plain, p, 0.006) * 0.80 + plain(self.full, p, 0.0030) * 0.20)
         nose = bump(p[..., 0], 0, 0.022) * bump(p[..., 2], self.a["nose_z"] + 0.015, 0.045) * (p[..., 1] < -0.06)
-        return Grid(p, "skin", "face", self.uv(p), True, 1.0 - 0.93 * nose, "head", normals)
+        return Grid(p, "skin", "face", self.uv(p), True, 1.0, "head", normals)
 
     def ears(self):
         made = []
@@ -277,7 +278,7 @@ def lock(points, radii, seed=0, flat=0.45, bones="fall", sides=10, up=(0, 1, 0),
     return tube(path, r, "hair", sides, "hair", flat, line, bones, up, uv=np.stack([u, v], -1), ridges=(3, 0.10, 0.8))
 
 
-def wisp(points, thick=0.0011, bones="head"):
+def wisp(points, thick=0.0015, bones="head"):
     path = curve(points, 18)
     t = np.linspace(0, 1, 18)
     return tube(path, thick * np.sin(np.pi * (0.12 + 0.88 * t)) ** 0.7 + 0.00012, "hair", 4, "none", 0.8, 0.0, bones, (0.2, 1, 0.1))
@@ -288,7 +289,7 @@ def hair_of_man(face):
     made = []
     tie = (180, 58)
     turns = [-180, -160, -140, -118, -98, -84, -70, -56, -42, -26, -10, 0, 10, 26, 42, 56, 70, 84, 98, 118, 140, 160, 180]
-    low = np.interp(np.abs(turns), [0, 10, 26, 42, 56, 70, 84, 98, 118, 140, 160, 180], [46.5, 48.0, 50.5, 50.0, 46.5, 36, 15, 16, -8, -30, -37, -38])
+    low = np.interp(np.abs(turns), [0, 10, 26, 42, 56, 70, 84, 98, 118, 140, 160, 180], [50.5, 52.5, 56.0, 57.0, 53.5, 40, 16, 16, -8, -30, -37, -38])
     lines = []
     knot = np.array([0, 0.046, 1.828]) - face.MIDDLE
     knot = knot / np.linalg.norm(knot)
@@ -320,10 +321,10 @@ def hair_of_man(face):
         made.append(lock([c + (sign * 0.006, 0.024, -0.020), c + (sign * 0.034, 0.020, -0.004), c + (sign * 0.040, 0.000, 0.016), c + (sign * 0.022, -0.016, 0.024), c + (sign * -0.004, -0.018, 0.014)], [0.007, 0.0135, 0.0165, 0.0150, 0.006], 2, 0.85, "head", 14, lean, 1.0, place=(0.2 + 0.3 * (sign > 0), 0.5 + 0.3 * (sign > 0))))
     made += band_and_tails(c - lean * 0.030, lean, 0.0335)
     for sign in (-1, 1):  # before the ears
-        made.append(lock([(sign * 0.0735, -0.022, 1.722), (sign * 0.0765, -0.018, 1.698), (sign * 0.0755, -0.014, 1.676), (sign * 0.0735, -0.014, 1.655)], [0.0075, 0.0085, 0.0050, 0.0003], 3, 0.30, "head", 10, (sign, 0, 0), 0.25))
+        made.append(lock([(sign * 0.0705, -0.014, 1.742), (sign * 0.0755, -0.013, 1.705), (sign * 0.0755, -0.014, 1.676), (sign * 0.0735, -0.014, 1.655)], [0.0010, 0.0072, 0.0058, 0.0003], 3, 0.25, "head", 10, (sign, 0, 0), 0.25))
     made += [wisp(w) for w in (
-        [(-0.030, -0.088, 1.784), (-0.040, -0.103, 1.772), (-0.046, -0.104, 1.755), (-0.0455, -0.099, 1.737)],
-        [(0.026, -0.092, 1.785), (0.033, -0.106, 1.772), (0.036, -0.106, 1.752), (0.0345, -0.103, 1.733)],
+        [(-0.024, -0.084, 1.797), (-0.036, -0.103, 1.784), (-0.0445, -0.106, 1.764), (-0.0460, -0.101, 1.741)],
+        [(0.022, -0.086, 1.797), (0.033, -0.104, 1.784), (0.0415, -0.106, 1.764), (0.0425, -0.103, 1.739)],
         [(-0.058, -0.068, 1.776), (-0.074, -0.082, 1.765), (-0.083, -0.078, 1.742), (-0.082, -0.070, 1.716)],
         [(-0.055, -0.070, 1.778), (-0.077, -0.078, 1.770), (-0.089, -0.070, 1.748), (-0.090, -0.062, 1.728)],
         [(0.030, 0.088, 1.612), (0.036, 0.096, 1.598), (0.044, 0.094, 1.585), (0.052, 0.092, 1.580)],
@@ -392,7 +393,7 @@ def hair_of_woman(face):
         s = sign
         # From the parting, line by line from the brow to the crown: down the side, over the ear, to the back.
         lines = [
-            [(s * 0, 55, 0.1), (s * 15, 52.5, 0.8), (s * 37, 45, 1.1), (s * 58, 31, 1.1), (s * 78, 15, 1.1), (s * 102, 9, 1.25), (s * 132, 15, 1.15), (s * 164, 26, 1.0)],
+            [(s * 0, 58, 0.1), (s * 15, 55, 0.8), (s * 37, 47, 1.1), (s * 58, 31, 1.1), (s * 78, 15, 1.1), (s * 102, 9, 1.25), (s * 132, 15, 1.15), (s * 164, 26, 1.0)],
             [(s * 0, 60, 0.5), (s * 21, 57.5, 1.2), (s * 42, 48, 1.35), (s * 63, 37, 1.35), (s * 84, 24, 1.35), (s * 108, 18, 1.35), (s * 136, 22, 1.2), (s * 166, 31, 1.0)],
             [(s * 0, 67, 0.7), (s * 32, 63, 1.35), (s * 52, 54, 1.45), (s * 74, 45, 1.45), (s * 95, 36, 1.4), (s * 117, 31, 1.3), (s * 142, 32, 1.2), (s * 168, 38, 1.0)],
             [(s * 0, 76, 0.85), (s * 52, 71, 1.35), (s * 70, 63, 1.45), (s * 92, 56, 1.4), (s * 111, 50, 1.35), (s * 131, 45, 1.3), (s * 150, 44, 1.2), (s * 170, 46, 1.0)],
@@ -431,8 +432,8 @@ def hair_of_woman(face):
     for sign in (-1, 1):  # strands beside the face
         made.append(lock([(sign * 0.070, -0.050, 1.758), (sign * 0.0775, -0.052, 1.725), (sign * 0.0800, -0.044, 1.690), (sign * 0.0790, -0.040, 1.655), (sign * 0.0770, -0.044, 1.618)], [0.0025, 0.0052, 0.0046, 0.0028, 0.0003], 1, 0.5, "head", 8, (sign, 0, 0), 0.5))
     made += [wisp(w) for w in (
-        [(0.018, -0.096, 1.790), (0.040, -0.102, 1.776), (0.053, -0.092, 1.757), (0.060, -0.084, 1.735)],
-        [(-0.016, -0.097, 1.790), (-0.040, -0.102, 1.778), (-0.056, -0.092, 1.757), (-0.063, -0.082, 1.733)],
+        [(0.016, -0.092, 1.797), (0.036, -0.103, 1.782), (0.050, -0.099, 1.757), (0.0575, -0.092, 1.726)],
+        [(-0.016, -0.092, 1.797), (-0.036, -0.103, 1.782), (-0.051, -0.099, 1.759), (-0.0590, -0.091, 1.732)],
         [(-0.074, -0.045, 1.745), (-0.090, -0.046, 1.722), (-0.094, -0.040, 1.690), (-0.086, -0.036, 1.662)],
         [(0.076, -0.040, 1.700), (0.088, -0.038, 1.672), (0.086, -0.036, 1.640), (0.078, -0.040, 1.604)],
         [(-0.076, -0.042, 1.700), (-0.090, -0.040, 1.665), (-0.087, -0.038, 1.630), (-0.076, -0.044, 1.596)],
@@ -605,7 +606,7 @@ class Clothes:
                     (0.0040 + off * 0.86, -0.1, 1.470 - off * 0.50), (-0.044 + off * 0.86, -0.1, 1.384 - off * 0.50), (-0.084 + off * 0.9, -0.1, 1.262 - off * 0.40), (-0.110 + off * 0.95, -0.1, 1.090 - off * 0.2)])
                 n = 64
                 strips = []
-                for share, high in ((0.0, -0.006), (0.0, 1.0), (0.12, 1.25), (0.5, 1.15), (0.88, 1.0), (1.0, 0.75), (1.0, -0.006)):
+                for share, high in ((0.0, -0.006 if role == "second" else -0.001), (0.0, 1.0), (0.12, 1.25), (0.5, 1.15), (0.88, 1.0), (1.0, 0.75), (1.0, -0.006)):
                     off = inner + (outer - inner) * share
                     line = curve(edge(off) * (wide, 1, 1), n)
                     t = np.linspace(0, 1, n)
@@ -675,18 +676,21 @@ def whole(woman):
     made = [face.grid(), *face.ears(), *(hair_of_woman if woman else hair_of_man)(face), clothes.neck(face), *clothes.upper(), *clothes.collars(), *clothes.sash(), *clothes.skirt(0.31 if not woman else 0.29), *boots(woman)]
     for g in made:  # the portraits are broader in the face than a measured head; the atlas stays as it is
         if g.bones == "head":
-            g.p[..., 0] *= 1 + 0.07 * smooth(1.555, 1.60, g.p[..., 2])
+            if g.place == "face":  # and finer towards the chin
+                g.p[..., 0] *= 1 - (0.05 if woman else 0.10) * smooth(1.668, 1.605, g.p[..., 2])
+            g.p[..., 0] *= 1 + WIDER * smooth(1.555, 1.60, g.p[..., 2])
     return face, clothes, made
 
 
 def save(path, grids):
     """One file that Blender reads: see art/blender/build_fine.py."""
-    base, out = 0, {k: [] for k in ("p", "n", "uv", "role", "line", "bones", "faces")}
+    base, out = 0, {k: [] for k in ("p", "n", "uv", "role", "line", "soft", "bones", "faces")}
     names = ["head", "neck", "body", "waist", "skirt", "fall", "ribbon"]
     for g in grids:
         count = g.p.shape[0] * g.p.shape[1]
         out["p"].append(g.p.reshape(-1, 3)); out["n"].append(g.n.reshape(-1, 3)); out["uv"].append((g.uv / ATLAS).reshape(-1, 2))
         out["role"].append(np.full(count, ROLES.index(g.role))); out["line"].append(g.line.reshape(-1)); out["bones"].append(np.full(count, names.index(g.bones)))
+        out["soft"].append(np.full(count, float(g.place in ("face", "ear", "neck"))))  # skin: softer shade, brown lines
         out["faces"].append(g.faces() + base)
         base += count
     np.savez(path, **{k: np.concatenate(v) for k, v in out.items()}, names=names)

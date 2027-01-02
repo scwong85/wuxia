@@ -13,13 +13,13 @@ void fragment() {
 	lit += (texture(ink_noise, place.xy * 0.9 + place.z * 0.6).g - 0.5) * 0.10;
 	vec3 tone = COLOR.rgb;
 	// Two washes, each with a soft wet edge. A wash deepens the pigment instead of only blackening it.
-	float first = 1.0 - smoothstep(0.40, 0.50, lit);
+	float first = 1.0 - smoothstep(mix(0.40, 0.30, UV.x), 0.50, lit);
 	float second = 1.0 - smoothstep(0.19, 0.27, lit);
 	vec3 wash = tone * mix(vec3(0.80, 0.76, 0.78), tone / max(max(tone.r, max(tone.g, tone.b)), 0.02), 0.45);
-	vec3 colour = mix(tone, wash, first * 0.62);
+	vec3 colour = mix(tone, wash, first * mix(0.62, 0.36, UV.x));
 	colour = mix(colour, wash * 0.62, second * 0.60);
 	vec4 brush = texture(painted, UV2);
 	colour = mix(colour, brush.rgb * mix(1.0, 0.86, first), brush.a);
 	float fibre = texture(ink_noise, FRAGCOORD.xy / 640.0).r - 0.5;
-	ALBEDO = colour * (1.0 + fibre * 0.07);
+	ALBEDO = colour * (1.0 + fibre * 0.04);
 }

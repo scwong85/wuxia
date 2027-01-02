@@ -67,7 +67,7 @@ def weights(kind, points, body, groups):
 
 def person(name, rig, body, groups, ink, woman):
     data = np.load(OUT / f"{name}.npz")
-    p, n, uv, role, line, bones, faces = (data[k] for k in ("p", "n", "uv", "role", "line", "bones", "faces"))
+    p, n, uv, role, line, soft, bones, faces = (data[k] for k in ("p", "n", "uv", "role", "line", "soft", "bones", "faces"))
     kinds = [str(k) for k in data["names"]]
     faces = [tuple(int(i) for i in dict.fromkeys(f)) for f in faces]
     mesh = bpy.data.meshes.new(name)
@@ -111,7 +111,7 @@ def person(name, rig, body, groups, ink, woman):
             return heroes.R.skin
         return heroes.R.sole if q.z < 0.022 else heroes.R.boot if q.z < 0.24 else heroes.R.legs
 
-    for name_of, points, colour, marks, places, target in (("m", p, tones, np.stack([np.zeros(len(p)), 1 - line], -1), uv, mesh),):
+    for name_of, points, colour, marks, places, target in (("m", p, tones, np.stack([soft, 1 - line], -1), uv, mesh),):
         layer = target.color_attributes.new("Ink", "FLOAT_COLOR", "POINT")
         layer.data.foreach_set("color", np.c_[colour, np.ones(len(colour))].astype(np.float32).ravel())
         loops = np.zeros(len(target.loops), np.int32)
