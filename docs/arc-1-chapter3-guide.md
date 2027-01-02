@@ -2,7 +2,7 @@
 
 **The whole of chapter 3, 缺页 The Missing Pages** (version 0.45.1): the main story, five side quests, and the watch on the roofs. Contains spoilers. The plan is [chapter 3 as a game](arc-1-chapter3-play.md).
 
-**Where it ends:** at night on Yan's bookcase, with half a line of print. Chapter 4 is not built.
+**Where it ends:** at night on Yan's bookcase, with half a line of print. Then [chapter 4](arc-1-chapter4-guide.md) begins.
 
 **How to start:** finish chapter 2, or choose chapter 3 in the chapter selection. A hero below level 9 begins it at level 9.
 

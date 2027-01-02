@@ -1,6 +1,6 @@
 # Chapter 4 as a game · 来者一人 One of Them Came
 
-**First version, for review. Nothing of it is built.** The script to it: [Chinese](script/arc1-chapter4.zh.md) and [English](script/arc1-chapter4.en.md). It follows [chapter 3 as a game](arc-1-chapter3-play.md). **It contains the whole story of the chapter.**
+**Step 1 of 5 is built:** see the [chapter 4 guide](arc-1-chapter4-guide.md). The script to it: [Chinese](script/arc1-chapter4.zh.md) and [English](script/arc1-chapter4.en.md). It follows [chapter 3 as a game](arc-1-chapter3-play.md). **It contains the whole story of the chapter.**
 
 ## 1. The chapter in short
 

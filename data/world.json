@@ -1186,7 +1186,10 @@
 					"lines": {
 						"qingyan": [
 							["m_wenren", "Well. That's home. Yours, too, as of now."],
-							["m_wenren", "The third board of the bridge is loose. Don't tell the guests."]
+							[
+								"m_wenren",
+								"The third board of the bridge is loose. Don't tell the guests."
+							]
 						],
 						"wudeng": [
 							[
@@ -1210,7 +1213,12 @@
 						]
 					}
 				},
-				{ "id": "doors", "if": ["task:fivedoors=0"], "near": [0, 53.4, 4.5], "then": ["scene:doors"] },
+				{
+					"id": "doors",
+					"if": ["task:fivedoors=0"],
+					"near": [0, 53.4, 4.5],
+					"then": ["scene:doors"]
+				},
 				{
 					"id": "court",
 					"if": ["flag:in_house", "!task:fivedoors=0"],
@@ -1300,7 +1308,12 @@
 						]
 					]
 				},
-				{ "id": "hall", "if": ["task:fivedoors=3"], "near": [0, 8, 5.5], "then": ["scene:who_goes"] },
+				{
+					"id": "hall",
+					"if": ["task:fivedoors=3"],
+					"near": [0, 8, 5.5],
+					"then": ["scene:who_goes"]
+				},
 				{
 					"id": "huo",
 					"if": ["task:ferry=5"],
@@ -1352,13 +1365,33 @@
 					"id": "bout_say_zhenyue",
 					"if": ["task:bout=0", "member:zhenyue"],
 					"near": [0, 21.5, 6],
-					"say": [["", "Whichever of us wins, somebody will write down that it was the other one."]]
+					"say": [
+						[
+							"",
+							"Whichever of us wins, somebody will write down that it was the other one."
+						]
+					]
 				},
-				{ "id": "roads", "if": ["task:bout=1"], "near": [0, 8, 6], "then": ["scene:two_roads"] },
-				{ "id": "huo_back", "if": ["task:brickyard=6"], "near": [68, 61, 7], "then": ["scene:no_more"] },
+				{
+					"id": "roads",
+					"if": ["task:bout=1"],
+					"near": [0, 8, 6],
+					"then": ["scene:two_roads"]
+				},
+				{
+					"id": "huo_back",
+					"if": ["task:brickyard=6"],
+					"near": [68, 61, 7],
+					"then": ["scene:no_more"]
+				},
 				{ "id": "full", "if": ["done:one_table", "done:kitchen"], "then": ["eat:feast"] },
 				{ "id": "thin", "if": ["done:one_table", "!done:kitchen"], "then": ["eat:supper"] },
-				{ "id": "eat", "if": ["task:one_table"], "near": [0, 8, 6], "then": ["scene:one_table"] },
+				{
+					"id": "eat",
+					"if": ["task:one_table"],
+					"near": [0, 8, 6],
+					"then": ["scene:one_table"]
+				},
 				{
 					"id": "ladder",
 					"if": ["task:watch=0"],
@@ -1370,8 +1403,17 @@
 						]
 					]
 				},
-				{ "id": "rice", "if": ["flag:roof_heard", "!task:rice", "!done:rice"], "then": ["start:rice"] },
-				{ "id": "rice_hall", "if": ["task:rice=0"], "near": [0, 8, 7], "then": ["scene:rice_start"] },
+				{
+					"id": "rice",
+					"if": ["flag:roof_heard", "!task:rice", "!done:rice"],
+					"then": ["start:rice"]
+				},
+				{
+					"id": "rice_hall",
+					"if": ["task:rice=0"],
+					"near": [0, 8, 7],
+					"then": ["scene:rice_start"]
+				},
 				{
 					"id": "carts",
 					"say": [],
@@ -1451,7 +1493,13 @@
 					],
 					"if": ["flag:trace_sill", "flag:trace_cut"]
 				},
-				{ "id": "sheet", "say": [], "if": ["task:suspects=5"], "near": [0, 8, 9], "then": ["scene:mill"] },
+				{
+					"id": "sheet",
+					"say": [],
+					"if": ["task:suspects=5"],
+					"near": [0, 8, 9],
+					"then": ["scene:mill"]
+				},
 				{
 					"id": "won_mo",
 					"say": [
@@ -1479,7 +1527,12 @@
 				},
 				{
 					"id": "won_pebble",
-					"say": [["", "You hit him seven times. He hadn't moved. “Is that all of it?” he said."]],
+					"say": [
+						[
+							"",
+							"You hit him seven times. He hadn't moved. “Is that all of it?” he said."
+						]
+					],
 					"if": ["flag:bested_pebble"]
 				},
 				{
@@ -1487,9 +1540,27 @@
 					"say": [["", "“Could you hear me draw?” she asked you. “Then I need to practice.”"]],
 					"if": ["flag:bested_lu"]
 				},
-				{ "id": "wax", "say": [], "if": ["task:blank=0"], "near": [18, 66, 9], "then": ["scene:wax"] },
-				{ "id": "paper", "say": [], "if": ["task:blank=7"], "near": [0, 8, 7], "then": ["scene:no_paper"] },
-				{ "id": "rained", "say": [], "if": ["task:accused=0"], "near": [0, 8, 40], "then": ["scene:rained"] },
+				{
+					"id": "wax",
+					"say": [],
+					"if": ["task:blank=0"],
+					"near": [18, 66, 9],
+					"then": ["scene:wax"]
+				},
+				{
+					"id": "paper",
+					"say": [],
+					"if": ["task:blank=7"],
+					"near": [0, 8, 7],
+					"then": ["scene:no_paper"]
+				},
+				{
+					"id": "rained",
+					"say": [],
+					"if": ["task:accused=0"],
+					"near": [0, 8, 40],
+					"then": ["scene:rained"]
+				},
 				{
 					"id": "yell",
 					"say": [],
@@ -1497,7 +1568,13 @@
 					"near": [0, -14, 8],
 					"then": ["scene:shu_book"]
 				},
-				{ "id": "foot", "say": [], "if": ["task:accused=7"], "near": [0, 8, 7], "then": ["scene:one_foot"] },
+				{
+					"id": "foot",
+					"say": [],
+					"if": ["task:accused=7"],
+					"near": [0, 8, 7],
+					"then": ["scene:one_foot"]
+				},
 				{
 					"id": "tonight",
 					"say": [],
@@ -1505,7 +1582,13 @@
 					"near": [0, 8, 7],
 					"then": ["scene:tonight"]
 				},
-				{ "id": "dawn", "say": [], "if": ["task:fourroofs=3"], "near": [0, 9, 8], "then": ["scene:dujian"] },
+				{
+					"id": "dawn",
+					"say": [],
+					"if": ["task:fourroofs=3"],
+					"near": [0, 9, 8],
+					"then": ["scene:dujian"]
+				},
 				{
 					"id": "fever",
 					"say": [],
@@ -4151,8 +4234,14 @@
 				{
 					"id": "crooked",
 					"say": [
-						["shu", "This way! I remember this way! There's this one that's kind of crooked!"],
-						["", "There was one that was kind of crooked. There were about four thousand of them."]
+						[
+							"shu",
+							"This way! I remember this way! There's this one that's kind of crooked!"
+						],
+						[
+							"",
+							"There was one that was kind of crooked. There were about four thousand of them."
+						]
 					],
 					"near": [-112, 24, 16]
 				},
@@ -4163,7 +4252,11 @@
 					"near": [-79, -3, 6.5],
 					"then": ["scene:bridge"]
 				},
-				{ "id": "mat", "say": [["shu", "I think he wants you to sit."]], "if": ["task:bridgeman=4"] },
+				{
+					"id": "mat",
+					"say": [["shu", "I think he wants you to sit."]],
+					"if": ["task:bridgeman=4"]
+				},
 				{
 					"id": "looked_back",
 					"say": [
@@ -4529,7 +4622,13 @@
 					"high": 1
 				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [10.2, 5.6], "turn": 150 },
-				{ "if": ["flag:chorus"], "area": "dusk", "at": [5.6, 11.6], "turn": 0, "away": true },
+				{
+					"if": ["flag:chorus"],
+					"area": "dusk",
+					"at": [5.6, 11.6],
+					"turn": 0,
+					"away": true
+				},
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [10.4, 2.2], "turn": 170 },
 				{ "if": ["flag:trial"], "area": "fair", "at": [6.4, 8.6], "turn": 60 }
 			],
@@ -4631,7 +4730,10 @@
 								"~She put the pot down. “Recipes, I guess it must have been.”"
 							]
 						},
-						{ "text": "Just the noodles, thanks.", "reply": "Then sit down and eat them slowly." }
+						{
+							"text": "Just the noodles, thanks.",
+							"reply": "Then sit down and eat them slowly."
+						}
 					]
 				},
 				{
@@ -4642,7 +4744,10 @@
 					"if": ["flag:calm"],
 					"text": "I heard what they said. I don't want you to go, honey, but I want you to get hurt even less. You go and ask all five. And don't pick the one that sounds the grandest. Pick the one where you'd feel at home."
 				},
-				{ "if": ["flag:dusk"], "text": "Sit down, sit down. They always start when the light goes." },
+				{
+					"if": ["flag:dusk"],
+					"text": "Sit down, sit down. They always start when the light goes."
+				},
 				{
 					"if": ["flag:home"],
 					"text": "I saw all of it! I had to hold on to the washerwoman! Where did you ever learn that? Not from my broom, that's for sure."
@@ -4767,7 +4872,13 @@
 					"stays": true,
 					"away": true
 				},
-				{ "if": ["flag:in_house"], "area": "library", "at": [-26.6, -1.6], "turn": -80, "stays": true },
+				{
+					"if": ["flag:in_house"],
+					"area": "library",
+					"at": [-26.6, -1.6],
+					"turn": -80,
+					"stays": true
+				},
 				{
 					"if": ["member:beishuo", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
 					"area": "oldroad",
@@ -4777,7 +4888,13 @@
 					"clip": "sit_floor",
 					"mute": true
 				},
-				{ "if": ["flag:spar", "!flag:won_shu"], "area": "ring", "at": [0, -0.5], "turn": 0, "away": true },
+				{
+					"if": ["flag:spar", "!flag:won_shu"],
+					"area": "ring",
+					"at": [0, -0.5],
+					"turn": 0,
+					"away": true
+				},
 				{
 					"if": ["flag:last_bout", "!flag:won_last"],
 					"area": "ring",
@@ -4785,7 +4902,13 @@
 					"turn": 0,
 					"away": true
 				},
-				{ "if": ["flag:calm"], "area": "dusk", "at": [14, -4.6], "turn": 0, "clip": "sit_floor" },
+				{
+					"if": ["flag:calm"],
+					"area": "dusk",
+					"at": [14, -4.6],
+					"turn": 0,
+					"clip": "sit_floor"
+				},
 				{ "if": ["flag:third"], "area": "dusk", "at": [15, -5.2], "turn": 0, "away": true },
 				{
 					"if": ["flag:held"],
@@ -4849,7 +4972,10 @@
 						"~Shu thought that was pretty funny. You didn't much feel like laughing. The whole town was jammed in behind that empty row, knees to backs."
 					]
 				},
-				{ "if": ["flag:home"], "text": "Loser hauls the benches. I know, I know. Go on, I've got it." },
+				{
+					"if": ["flag:home"],
+					"text": "Loser hauls the benches. I know, I know. Go on, I've got it."
+				},
 				{
 					"if": ["flag:won_last"],
 					"text": [
@@ -4866,7 +4992,10 @@
 						{ "text": "Let me get my breath." }
 					]
 				},
-				{ "if": ["flag:warm"], "text": "I'm watching! Everybody's watching! Your aunt's hiding her eyes!" },
+				{
+					"if": ["flag:warm"],
+					"text": "I'm watching! Everybody's watching! Your aunt's hiding her eyes!"
+				},
 				{
 					"if": ["flag:won_shu"],
 					"text": [
@@ -4890,7 +5019,10 @@
 				{
 					"if": ["task:spring=8"],
 					"text": "Three years! Every morning, before the rooster! You've been holding that thing about as long as it takes to boil an egg. So I'll go easy on you, okay?",
-					"answers": [{ "text": "Come on, then.", "then": ["flag:spar"] }, { "text": "In a moment." }]
+					"answers": [
+						{ "text": "Come on, then.", "then": ["flag:spar"] },
+						{ "text": "In a moment." }
+					]
 				},
 				{
 					"if": ["flag:trial"],
@@ -5020,7 +5152,13 @@
 					"clip": "idle",
 					"stays": true
 				},
-				{ "if": ["flag:in_house"], "area": "library", "at": [18.4, -27.6], "turn": 0, "stays": true },
+				{
+					"if": ["flag:in_house"],
+					"area": "library",
+					"at": [18.4, -27.6],
+					"turn": 0,
+					"stays": true
+				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [6.6, 3.4], "turn": 100 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [5, 6], "turn": 0, "away": true },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [7, 1], "turn": 160 }
@@ -5052,7 +5190,9 @@
 				},
 				{
 					"if": ["task:paste=2", "done:fourroofs"],
-					"text": ["~he didn't show you anything. He put down the brush. “Did your mother sing to you?” he asked."],
+					"text": [
+						"~he didn't show you anything. He put down the brush. “Did your mother sing to you?” he asked."
+					],
 					"answers": [
 						{
 							"text": "Yes. I only remember some of the tune.",
@@ -5064,7 +5204,9 @@
 						{
 							"text": "I don't remember.",
 							"then": ["flag:paste_three"],
-							"reply": ["~“That's all right,” he said. “If you've forgotten it, you can't get it wrong.”"]
+							"reply": [
+								"~“That's all right,” he said. “If you've forgotten it, you can't get it wrong.”"
+							]
 						}
 					]
 				},
@@ -6368,7 +6510,13 @@
 					"turn": 180,
 					"stays": true
 				},
-				{ "if": ["flag:in_house"], "area": "library", "at": [16.8, 20.4], "turn": -30, "stays": true },
+				{
+					"if": ["flag:in_house"],
+					"area": "library",
+					"at": [16.8, 20.4],
+					"turn": -30,
+					"stays": true
+				},
 				{
 					"if": ["member:beishuo", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
 					"area": "oldroad",
@@ -6435,9 +6583,18 @@
 					"text": "~“All right,” said your master. “Let me see it.”",
 					"then": ["scene:second_after"]
 				},
-				{ "if": ["member:beishuo", "task:second_lesson=1"], "text": "Keep it up! Shu, get off the ground!" },
-				{ "if": ["member:beishuo", "task:second_lesson=2"], "text": "Keep it up! Shu, get off the ground!" },
-				{ "if": ["member:beishuo", "task:second_lesson=3"], "text": "Keep it up! Shu, get off the ground!" },
+				{
+					"if": ["member:beishuo", "task:second_lesson=1"],
+					"text": "Keep it up! Shu, get off the ground!"
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=2"],
+					"text": "Keep it up! Shu, get off the ground!"
+				},
+				{
+					"if": ["member:beishuo", "task:second_lesson=3"],
+					"text": "Keep it up! Shu, get off the ground!"
+				},
 				{
 					"if": ["member:beishuo", "task:second_lesson=0"],
 					"text": "Two days off, and what do you do with it? You walk around! Fetch your spear!",
@@ -6513,13 +6670,19 @@
 				{
 					"if": ["flag:bouts", "flag:won_beishuo"],
 					"text": "I said nobody dies. I should have said nobody does that to my recruits before lunch, either!",
-					"answers": [{ "text": "Lend it to me once more.", "then": ["lend:pozhen"] }, { "text": "Thank you." }]
+					"answers": [
+						{ "text": "Lend it to me once more.", "then": ["lend:pozhen"] },
+						{ "text": "Thank you." }
+					]
 				},
 				{
 					"if": ["flag:bouts", "flag:held_beishuo"],
 					"text": "My recruit's been up since four, and he's mad about it! Go on, wake him up properly!",
 					"answers": [
-						{ "text": "Call your pupil.", "then": ["lend:", "lend:pozhen", "flag:bout_beishuo"] },
+						{
+							"text": "Call your pupil.",
+							"then": ["lend:", "lend:pozhen", "flag:bout_beishuo"]
+						},
 						{ "text": "Later." }
 					]
 				},
@@ -6529,12 +6692,21 @@
 					"answers": [
 						{
 							"text": "Lend it to me, and call your pupil.",
-							"then": ["lend:", "lend:pozhen", "flag:held_beishuo", "scene:hold_pozhen", "flag:bout_beishuo"]
+							"then": [
+								"lend:",
+								"lend:pozhen",
+								"flag:held_beishuo",
+								"scene:hold_pozhen",
+								"flag:bout_beishuo"
+							]
 						},
 						{ "text": "Later." }
 					]
 				},
-				{ "if": ["flag:trial", "flag:held_beishuo"], "text": "Straight in! You're not stirring soup!" },
+				{
+					"if": ["flag:trial", "flag:held_beishuo"],
+					"text": "Straight in! You're not stirring soup!"
+				},
 				{
 					"if": ["flag:armed", "!flag:warm"],
 					"text": "One thing at a time. First get to know the weapon you've got."
@@ -10232,7 +10404,13 @@
 				"dye": 0
 			},
 			"moves": [
-				{ "if": ["task:bridgeman=5"], "area": "bamboosea", "at": [-67.4, -3], "turn": -90, "away": true },
+				{
+					"if": ["task:bridgeman=5"],
+					"area": "bamboosea",
+					"at": [-67.4, -3],
+					"turn": -90,
+					"away": true
+				},
 				{
 					"if": ["task:bridgeman=4"],
 					"area": "bamboosea",
@@ -10249,7 +10427,11 @@
 					"if": ["flag:bridge_seen", "!flag:mat_seen"],
 					"text": "~He had his legs crossed and a sword across his knees. His clothes had been washed until there wasn't any color left, and they were clean. His hair was gray. There were leaves in it, and on his shoulders, and he'd let them stay. Three steps in front of him was a straw mat for somebody else to sit on. It was rotten. You got the feeling that it wasn't the first one, and that he'd been meaning to get around to the next.",
 					"answers": [
-						{ "text": "Who are you waiting for?", "back": true, "reply": ["~He didn't say."] },
+						{
+							"text": "Who are you waiting for?",
+							"back": true,
+							"reply": ["~He didn't say."]
+						},
 						{
 							"text": "How long have you been here?",
 							"back": true,
@@ -10258,11 +10440,15 @@
 						{
 							"text": "There was supposed to be a fight on this bridge. Twenty years ago.",
 							"then": ["flag:mat_seen"],
-							"reply": ["~One of his fingers moved on the scabbard. That was all. Then he looked at the mat."]
+							"reply": [
+								"~One of his fingers moved on the scabbard. That was all. Then he looked at the mat."
+							]
 						}
 					]
 				},
-				{ "text": "I can't leave, you see. But if you hear anything, you'll come and tell me. Won't you?" }
+				{
+					"text": "I can't leave, you see. But if you hear anything, you'll come and tell me. Won't you?"
+				}
 			]
 		},
 		"ricecook": {
@@ -11800,7 +11986,11 @@
 					"goal": "flag:gudeng_learned",
 					"at": [-67.4, -3]
 				},
-				{ "text": "Ask him who else was there that morning", "goal": "flag:bridge_done", "at": [-67.4, -3] }
+				{
+					"text": "Ask him who else was there that morning",
+					"goal": "flag:bridge_done",
+					"at": [-67.4, -3]
+				}
 			],
 			"gives": ["xp:1100", "silver:160", "page:gudeng:3", "choose:gear"],
 			"story": true
@@ -15048,7 +15238,10 @@
 		},
 		"yan_map": {
 			"lines": [
-				{ "who": "", "text": "Yan had the map down on the floor with a book on every corner." },
+				{
+					"who": "",
+					"text": "Yan had the map down on the floor with a book on every corner."
+				},
 				{
 					"who": "",
 					"text": "“There are thirty-seven bridges within a day's walk that somebody bothered to give a name to,” she said. She went from one to the next with the end of her brush."
@@ -15057,7 +15250,10 @@
 					"who": "",
 					"text": "“Forget the wooden ones. Forget the ones on boats. Forget the ones that got washed out in the—” She stopped, and you watched her swallow the word like a fish bone."
 				},
-				{ "who": "", "text": "“Seven stone ones. People use six of them. And then there's this.”" },
+				{
+					"who": "",
+					"text": "“Seven stone ones. People use six of them. And then there's this.”"
+				},
 				{
 					"who": "",
 					"text": "The brush came down in the middle of a lot of dark green. It said BAMBOO SEA on it, and nothing else, the way old maps will when the man who drew them never went in."
@@ -15088,7 +15284,10 @@
 					"who": "",
 					"text": "So you sat. Under the straw it was stone, and there were two shallow places worn into the stone, right where your knees went. He had two of them on his side, as well."
 				},
-				{ "who": "", "text": "“There's only the one rule,” said the man. “Whoever moves first, loses.”" },
+				{
+					"who": "",
+					"text": "“There's only the one rule,” said the man. “Whoever moves first, loses.”"
+				},
 				{ "who": "", "text": "And after that he didn't talk." }
 			]
 		},
@@ -15119,8 +15318,14 @@
 		},
 		"war": {
 			"lines": [
-				{ "who": "", "text": "“That was the year,” said Gu Chi, “when they were going to have the war.”" },
-				{ "who": "", "text": "Shu had found the other half of the rice cake. He stopped chewing." },
+				{
+					"who": "",
+					"text": "“That was the year,” said Gu Chi, “when they were going to have the war.”"
+				},
+				{
+					"who": "",
+					"text": "Shu had found the other half of the rice cake. He stopped chewing."
+				},
 				{
 					"who": "",
 					"text": "So did you, or you would have. You'd seen that word scratched on a roof tile. You'd seen it low down on a wall, behind a bed. You'd gotten it from nine different people who'd all stopped talking just before they got there, and Yan had written it once in the dust with her toe and rubbed it out."
@@ -15200,12 +15405,18 @@
 					"who": "",
 					"text": "Shu had put down the rice cake. He was looking at the far side of the bridge. There wasn't anything over there. It was just bamboo."
 				},
-				{ "who": "", "text": "“Forty thousand people,” he said. “How do you forget a thing like that?”" },
+				{
+					"who": "",
+					"text": "“Forty thousand people,” he said. “How do you forget a thing like that?”"
+				},
 				{
 					"who": "",
 					"text": "Nobody answered him. You knew what he was thinking about. He was thinking about his dog."
 				},
-				{ "who": "", "text": "“You can sit,” said Gu Chi. “If you can sit, I can teach you the rest.”" },
+				{
+					"who": "",
+					"text": "“You can sit,” said Gu Chi. “If you can sit, I can teach you the rest.”"
+				},
 				{
 					"who": "",
 					"text": "His knees cracked like kindling when he stood up, and he had to hang on to the railing for a while."
@@ -15223,7 +15434,10 @@
 					"who": "",
 					"text": "“It hasn't got a name,” said Gu Chi. “I've only ever had my own shadow to try it on. You could call it that.”"
 				},
-				{ "who": "", "text": "You asked him if there'd been anybody else around, that morning." },
+				{
+					"who": "",
+					"text": "You asked him if there'd been anybody else around, that morning."
+				},
 				{
 					"who": "",
 					"text": "“Three that I know of,” he said. “There's a man who shoots geese, and there's a man who cuts bamboo, and they were both here then. And there's a little one, she came along later. She's in and out of the stalks all day long like a squirrel. She brings me the cakes. I've never asked any of them.”"
@@ -15256,7 +15470,9 @@
 						{
 							"text": "There's your road. Safe journey.",
 							"then": ["flag:bride_sent", "lean:decide"],
-							"reply": ["~They thanked you about a dozen times. There wasn't a sound from behind the curtain."]
+							"reply": [
+								"~They thanked you about a dozen times. There wasn't a sound from behind the curtain."
+							]
 						}
 					]
 				}

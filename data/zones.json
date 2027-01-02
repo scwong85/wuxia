@@ -6589,14 +6589,31 @@
 			"sterner": 5,
 			"gorges": [
 				{
-					"points": [[-76, -170], [-73, -124], [-62, -62], [-67, 0], [-46, 62], [-54, 124], [-58, 170]],
+					"points": [
+						[-76, -170],
+						[-73, -124],
+						[-62, -62],
+						[-67, 0],
+						[-46, 62],
+						[-54, 124],
+						[-58, 170]
+					],
 					"wide": 16
 				},
 				{ "points": [[-190, 50], [-140, 52], [-96, 48], [-49, 58]], "wide": 12.5 },
 				{ "points": [[-190, -50], [-140, -52], [-100, -47], [-63, -56]], "wide": 12.5 },
 				{ "points": [[-62, -34], [-30, -27], [0, -20], [48, 14], [57, 18]], "wide": 12.5 },
 				{
-					"points": [[190, -6], [140, 0], [92, 2], [60, 14], [40, 50], [34, 84], [30, 124], [28, 170]],
+					"points": [
+						[190, -6],
+						[140, 0],
+						[92, 2],
+						[60, 14],
+						[40, 50],
+						[34, 84],
+						[30, 124],
+						[28, 170]
+					],
 					"wide": 13
 				}
 			],
@@ -6624,7 +6641,16 @@
 					{ "points": [[52, -24], [40, -62], [-30, -92]], "wide": 1.6 }
 				]
 			},
-			"solids": [{ "kind": "stonebridge", "at": [-67.4, -3], "size": [4.4, 21], "top": 0.42, "base": -0.2, "turn": 90 }],
+			"solids": [
+				{
+					"kind": "stonebridge",
+					"at": [-67.4, -3],
+					"size": [4.4, 21],
+					"top": 0.42,
+					"base": -0.2,
+					"turn": 90
+				}
+			],
 			"props": [],
 			"plants": [{ "kind": "Grass", "at": [0, 0], "size": [270, 230], "count": 500, "clump": true }],
 			"ridges": [],
@@ -6658,7 +6684,17 @@
 				{ "name": "雾洼", "english": "The Foggy Hollow", "at": [100, -84] }
 			],
 			"goal": 3,
-			"open": [[-88, 24], [-128, -20], [-88, -88], [-4, -72], [88, -60], [60, -96], [12, 60], [-22, 64], [74, -30]],
+			"open": [
+				[-88, 24],
+				[-128, -20],
+				[-88, -88],
+				[-4, -72],
+				[88, -60],
+				[60, -96],
+				[12, 60],
+				[-22, 64],
+				[74, -30]
+			],
 			"filled": 5,
 			"always": ["merchant", "snakes"],
 			"pool": ["thief", "shrine", "boars", "perch", "wounded"],
@@ -6679,8 +6715,20 @@
 				"usual": [
 					{ "weight": 5, "foes": { "cutter": 4, "raider": 2 }, "roam": 3, "sight": 10 },
 					{ "weight": 3, "foes": { "raider": 4, "archer": 2 }, "roam": 3, "sight": 10 },
-					{ "weight": 2, "foes": { "snake": 3 }, "roam": 3, "sight": 8, "gives": ["stuff:leaf:2"] },
-					{ "weight": 2, "foes": { "boar": 4 }, "roam": 4, "sight": 9, "gives": ["stuff:hide:2"] }
+					{
+						"weight": 2,
+						"foes": { "snake": 3 },
+						"roam": 3,
+						"sight": 8,
+						"gives": ["stuff:leaf:2"]
+					},
+					{
+						"weight": 2,
+						"foes": { "boar": 4 },
+						"roam": 4,
+						"sight": 9,
+						"gives": ["stuff:hide:2"]
+					}
 				],
 				"strong": [
 					{ "foes": { "brute": 1, "cutter": 4 }, "roam": 3, "sight": 10 },
@@ -11732,7 +11780,12 @@
 						"",
 						"The shadow of the railing had been on your left. Now it was on your right. You happened to be looking at your own shadow when its hand moved, and yours hadn't yet."
 					],
-					[44, "feet", "", "You heard feet. Three of them. The one on the right was dragging his sword."],
+					[
+						44,
+						"feet",
+						"",
+						"You heard feet. Three of them. The one on the right was dragging his sword."
+					],
 					[49, "shouts", "shu", "Behind you! They're behind you! Would you move?"],
 					[53, "still", "", "You didn't move."],
 					[
@@ -11809,7 +11862,13 @@
 				"gives": ["silver:120", "xp:70", "stuff:jade:2"],
 				"gear": 1
 			},
-			"play": { "kind": "bentone", "root": [7.6, 0.4], "tip": [0, 0], "goal": [0.9, -14.2], "high": 8.4 },
+			"play": {
+				"kind": "bentone",
+				"root": [7.6, 0.4],
+				"tip": [0, 0],
+				"goal": [0.9, -14.2],
+				"high": 8.4
+			},
 			"lines": [
 				{
 					"when": "near",
@@ -11826,7 +11885,16 @@
 			"bands": [{ "foes": { "raider": 5, "archer": 1 }, "at": [0, 0], "roam": 3, "sight": 9 }],
 			"play": {
 				"kind": "shoots",
-				"bumps": [[-3.4, -1.6], [0.2, -3.4], [3.6, -1.2], [-1.6, 1.4], [1.9, 1.9], [-4.4, 3.2], [4.6, 4], [0, 5]],
+				"bumps": [
+					[-3.4, -1.6],
+					[0.2, -3.4],
+					[3.6, -1.2],
+					[-1.6, 1.4],
+					[1.9, 1.9],
+					[-4.4, 3.2],
+					[4.6, 4],
+					[0, 5]
+				],
 				"gives": ["eat:stew", "xp:70", "stuff:bamboo:3"],
 				"gear": 1
 			},
@@ -11844,10 +11912,26 @@
 			"english": "Hornets",
 			"reach": 8,
 			"solids": [{ "kind": "tent", "at": [-5, -3.6], "size": [4, 3.4], "top": 2.3 }],
-			"props": [{ "kind": "Jar", "at": [3.6, -2.8] }, { "kind": "Crate", "at": [-2, -4.4], "turn": 12 }],
-			"bands": [{ "foes": { "raider": 4, "cutter": 2, "hammerer": 1 }, "at": [0, 1], "roam": 2.2, "sight": 7 }],
+			"props": [
+				{ "kind": "Jar", "at": [3.6, -2.8] },
+				{ "kind": "Crate", "at": [-2, -4.4], "turn": 12 }
+			],
+			"bands": [
+				{
+					"foes": { "raider": 4, "cutter": 2, "hammerer": 1 },
+					"at": [0, 1],
+					"roam": 2.2,
+					"sight": 7
+				}
+			],
 			"play": { "kind": "hornets", "nest": [0, 4.1, 0], "gives": ["silver:60", "xp:80"], "gear": 1 },
-			"lines": [{ "when": "sprung", "who": "", "text": "They hadn't had anything against anybody, up to then." }]
+			"lines": [
+				{
+					"when": "sprung",
+					"who": "",
+					"text": "They hadn't had anything against anybody, up to then."
+				}
+			]
 		},
 		"hollowone": {
 			"name": "空心的那一竿",
