@@ -80,7 +80,7 @@ func test_no_page_mixes_the_languages() -> void:
 		game.record.learn("huijing")
 		game.record.learn("beishuo")
 		for id: String in game.record.styles.keys() + game.record.inners.keys():
-			game.ledger.arts._open_guide(id)
+			game.ledger.arts.open_guide(id)
 			_look_at(game.ledger, "guide, " + id)
 		game.ledger.arts.leave()
 		var flags: PackedStringArray = game.record.story.flags.duplicate()

@@ -193,6 +193,7 @@ func _begin_play(options: Dictionary[String, String]) -> void:
 
 
 func _on_chosen(place_of_save: int, chosen: HeroRecord) -> void:
+	learned.close()
 	slot = place_of_save
 	record = chosen
 	_level = record.level()
@@ -359,6 +360,7 @@ func leave_hero() -> void:
 	_playing = ""
 	_scene.clear()
 	talk.hush()
+	learned.close()
 	_awake = 0.0
 	_send_followers_away()
 	record = null

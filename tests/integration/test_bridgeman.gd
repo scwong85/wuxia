@@ -5,6 +5,7 @@ extends "res://tests/integration/chapter_four.gd"
 ## Reads everything that the story shows now, and takes the first answer.
 func _read_all() -> void:
 	for i: int in 120:
+		game.learned.close()
 		if game.talk.open():
 			if game._playing != "":
 				var line: Array = game._scene

@@ -32,6 +32,7 @@ func _until(so: Callable, seconds: float, steady: bool = true) -> bool:
 			return true
 		if steady:
 			game.hero.health = game.hero.most_health
+		game.learned.close()
 		_run(0.1)
 	return so.call()
 

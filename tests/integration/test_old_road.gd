@@ -44,6 +44,9 @@ func _step(task: String = "roadhome") -> int:
 func _listen(answer: int = 0) -> void:
 	_run(0.2 if game.talk.open() else 1.6)
 	for i: int in 60:
+		if game.learned.visible:
+			game.learned.close()
+			_run(0.4)
 		if game.choice.open():
 			game.choice.pick(0)
 			_run(0.4)
@@ -265,6 +268,9 @@ func test_the_first_lesson() -> void:
 		assert_eq(hero.inner, StyleData.schools()[school]["inner"])
 		assert_eq(game.hero.build.inner, hero.inner, "and it works at once")
 		assert_true(hero.story.done.has("first_lesson"))
+		_run(0.1)
+		assert_true(game.learned.visible, "the new art has a page")
+		game.learned.close()
 		_run(0.5)
 		assert_eq(_step(), 0, "the road goes on")
 		assert_false(game._in_lesson())

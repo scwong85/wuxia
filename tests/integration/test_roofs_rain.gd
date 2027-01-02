@@ -16,6 +16,7 @@ func _until(so: Callable, seconds: float) -> bool:
 		if so.call():
 			return true
 		game.hero.health = game.hero.most_health
+		game.learned.close()
 		_run(0.1)
 	return so.call()
 
