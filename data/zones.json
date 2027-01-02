@@ -6613,6 +6613,7 @@
 				"wide": 13,
 				"bands": 5.5,
 				"bare": [[-67, -2, 15], [5, -40, 8]],
+				"full": [[-117, -30, -108.5, -29.6, 3.4]],
 				"trails": [
 					{ "points": [[-118, 62], [-100, 80], [-64, 96]], "wide": 2 },
 					{ "points": [[-104, 34], [-120, 10], [-119, -34]], "wide": 1.8 },
@@ -6639,7 +6640,17 @@
 				{ "what": "path", "at": [5, -40], "size": [16, 16] },
 				{ "what": "path", "at": [92, 66], "size": [90, 104] }
 			],
-			"fixed": [],
+			"fixed": [
+				{ "piece": "bridge_sit", "at": [-67.4, -3] },
+				{ "piece": "bridge_answer", "at": [-67.4, -3.01] },
+				{ "piece": "monkeys", "at": [-108, -76] },
+				{ "piece": "bentone", "at": [-32, -92] },
+				{ "piece": "shoots", "at": [-27, 20] },
+				{ "piece": "hornets", "at": [54, -22] },
+				{ "piece": "hollowone", "at": [-112, 80] },
+				{ "piece": "ricetube", "at": [-20, 92] },
+				{ "piece": "redsedan", "at": [-104, -30] }
+			],
 			"marks": [
 				{ "name": "林口", "english": "Edge of the Bamboo", "at": [-124, 100] },
 				{ "name": "桥西", "english": "West of the Bridge", "at": [-88, 2] },
@@ -6656,7 +6667,8 @@
 				{ "at": [-67, -3], "size": [62, 34] },
 				{ "at": [92, 66], "size": [96, 108] },
 				{ "at": [100, -88], "size": [56, 46] },
-				{ "at": [5, -40], "size": [22, 22] }
+				{ "at": [5, -40], "size": [22, 22] },
+				{ "at": [-112, -30], "size": [22, 14] }
 			],
 			"neat": [{ "at": [-67, -3], "size": [50, 30] }],
 			"groups": {
@@ -11692,6 +11704,223 @@
 				"ends": ["xp:90"],
 				"again": true
 			}
+		},
+		"bridge_sit": {
+			"name": "桥上",
+			"english": "On the Bridge",
+			"reach": 10,
+			"play": {
+				"kind": "sitduel",
+				"if": ["task:bridgeman=4", "flag:mat_seen"],
+				"seat": [-3.1, 0],
+				"him": [0, 0],
+				"wasp": 18,
+				"raiders": 42,
+				"falls": 57,
+				"until": 84,
+				"times": [
+					[
+						3,
+						"leaf",
+						"",
+						"The wind came up out of the gorge. A leaf came down on the back of your hand, and stayed there."
+					],
+					[18, "wasp", "", "A wasp lit on the end of your nose."],
+					[
+						30,
+						"shadow",
+						"",
+						"The shadow of the railing had been on your left. Now it was on your right. You happened to be looking at your own shadow when its hand moved, and yours hadn't yet."
+					],
+					[44, "feet", "", "You heard feet. Three of them. The one on the right was dragging his sword."],
+					[49, "shouts", "shu", "Behind you! They're behind you! Would you move?"],
+					[53, "still", "", "You didn't move."],
+					[
+						56,
+						"tick",
+						"",
+						"He didn't look at them. He kept on looking at you, and he let the end of his scabbard down on the stones, not hard, tick. Three pebbles hopped up off the bridge and went by your ears like bees. And behind you, there was a thump, and a thump, and a thump, and after quite a long time, from quite a long way down, there were three splashes."
+					],
+					[69, "sweeps", "guchi", "That doesn't count. That's sweeping."]
+				],
+				"looks": [
+					[
+						"Look at his hands",
+						"The calluses had gone soft. He hadn't used that sword on anybody in years. But his hand was three inches from it, and it was three inches every time you looked."
+					],
+					[
+						"Look at his shoes",
+						"New straw sandals. Next to them was half a rice cake, wrapped in a leaf, and it was still warm. So somebody was feeding him."
+					],
+					[
+						"Look at his sword",
+						"There was dust on everything in that place, and there wasn't any on the scabbard."
+					],
+					[
+						"Look at the railing",
+						"It was all over scratches. They went in bunches of five. They went down that post, and the next one, and they went all the way along the bridge to the far side. You counted one post. You didn't count another."
+					]
+				],
+				"taps": "You'd barely gotten it off your knees, and there was the tip of his scabbard on your wrist. “That's one,” he said. He wasn't laughing at you. “I lost twenty or thirty times a day, the first year. You can lose against yourself. You'd be surprised.” He put the sword back down. “Again.”",
+				"ends": ["flag:sat_dusk", "scene:sundown", "scene:war"]
+			}
+		},
+		"bridge_answer": {
+			"name": "桥上",
+			"english": "On the Bridge",
+			"reach": 1,
+			"play": {
+				"kind": "answer",
+				"if": ["task:bridgeman=5"],
+				"lines": {
+					"rule": "I didn't say don't move. I said move second.",
+					"hurry": "He took half a step sideways and touched you on the shoulder. “Hurry, hurry,” he said.",
+					"sees": "His shadow went, and then his hand did. This time you saw it.",
+					"good": "There you go!"
+				},
+				"ends": ["learn:gudeng", "flag:gudeng_learned", "scene:closing"]
+			}
+		},
+		"monkeys": {
+			"name": "猴子",
+			"english": "Monkeys",
+			"reach": 7,
+			"solids": [{ "kind": "rock", "at": [0, -2.4], "size": [5, 3.6], "top": 1.7 }],
+			"play": {
+				"kind": "monkeys",
+				"rock": [[0.2, 1.7, -1.7], [-1.2, 1.7, -2.3], [1.3, 1.7, -2.5]],
+				"put": [0, 2.2],
+				"price": 12,
+				"took": "You were missing a bottle of medicine. There was a little face up there, and it was frowning exactly the way you were.",
+				"gives": ["xp:80", "stuff:jade:3", "stuff:salve:1"],
+				"gear": 0
+			}
+		},
+		"bentone": {
+			"name": "弯竹",
+			"english": "The Bent One",
+			"reach": 11,
+			"solids": [{ "kind": "rock", "at": [0, -15], "size": [7, 6], "top": 8.4 }],
+			"bands": [{ "foes": { "raider": 3, "cutter": 2 }, "at": [0.5, 0.5], "roam": 1.6, "sight": 8 }],
+			"act": {
+				"kind": "chest",
+				"at": [0, -15],
+				"high": true,
+				"gives": ["silver:120", "xp:70", "stuff:jade:2"],
+				"gear": 1
+			},
+			"play": { "kind": "bentone", "root": [7.6, 0.4], "tip": [0, 0], "goal": [0.9, -14.2], "high": 8.4 },
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 13,
+					"text": "Somebody had pulled a big stalk all the way over, and tied the top of it down. It was a pretty thin rope. It was a pretty tall sky."
+				}
+			]
+		},
+		"shoots": {
+			"name": "竹笋",
+			"english": "Shoots",
+			"reach": 8,
+			"bands": [{ "foes": { "raider": 5, "archer": 1 }, "at": [0, 0], "roam": 3, "sight": 9 }],
+			"play": {
+				"kind": "shoots",
+				"bumps": [[-3.4, -1.6], [0.2, -3.4], [3.6, -1.2], [-1.6, 1.4], [1.9, 1.9], [-4.4, 3.2], [4.6, 4], [0, 5]],
+				"gives": ["eat:stew", "xp:70", "stuff:bamboo:3"],
+				"gear": 1
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 13,
+					"text": "It'll grow three feet in a night, after the rain. There was a raider asleep on top of one."
+				}
+			]
+		},
+		"hornets": {
+			"name": "马蜂",
+			"english": "Hornets",
+			"reach": 8,
+			"solids": [{ "kind": "tent", "at": [-5, -3.6], "size": [4, 3.4], "top": 2.3 }],
+			"props": [{ "kind": "Jar", "at": [3.6, -2.8] }, { "kind": "Crate", "at": [-2, -4.4], "turn": 12 }],
+			"bands": [{ "foes": { "raider": 4, "cutter": 2, "hammerer": 1 }, "at": [0, 1], "roam": 2.2, "sight": 7 }],
+			"play": { "kind": "hornets", "nest": [0, 4.1, 0], "gives": ["silver:60", "xp:80"], "gear": 1 },
+			"lines": [{ "when": "sprung", "who": "", "text": "They hadn't had anything against anybody, up to then." }]
+		},
+		"hollowone": {
+			"name": "空心的那一竿",
+			"english": "The Hollow One",
+			"reach": 7,
+			"play": {
+				"kind": "hollow",
+				"stalks": [
+					[4.2, 0],
+					[3.4, 2.5],
+					[1.3, 4],
+					[-1.3, 4],
+					[-3.4, 2.5],
+					[-4.2, 0],
+					[-3.4, -2.5],
+					[-1.3, -4],
+					[1.3, -4],
+					[3.4, -2.5]
+				],
+				"gives": ["silver:90", "xp:60", "stuff:jade:4"],
+				"gear": 1
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "",
+					"reach": 9,
+					"text": "Tock, tock, tock, tuck. There was something in there."
+				}
+			]
+		},
+		"ricetube": {
+			"name": "竹筒饭",
+			"english": "Rice in Bamboo",
+			"reach": 5,
+			"props": [{ "kind": "Jar", "at": [-2.4, -1.4] }],
+			"paint": [{ "what": "path", "at": [0, 0], "size": [8, 7] }],
+			"play": {
+				"kind": "ricetube",
+				"who": "ricecook",
+				"man": [-1.5, -0.9, 77],
+				"fire": [0, 0],
+				"gives": ["eat:bamboorice", "xp:50"],
+				"lines": {
+					"on": "Hush up and listen. It'll tell you. It goes pop, and that's supper.",
+					"raw": "You could load a sling with that. Put another one on. And wait for the pop.",
+					"burnt": "Well, now you can write with it. Put another one on. When it goes pop, it means now."
+				}
+			}
+		},
+		"redsedan": {
+			"name": "红轿子",
+			"english": "The Red Sedan",
+			"reach": 4.2,
+			"play": {
+				"kind": "sedan",
+				"path": [[0, 0], [-7, 0.6], [-14, 0.2]],
+				"goes": [[-16, 8], [-13, 19], [-11, 26]],
+				"scene": "sedan",
+				"asked": "bride_asked",
+				"pays": 110,
+				"less": 25,
+				"gives": ["xp:90"],
+				"hit": "“A little more to the left,” said somebody inside, in a gloomy voice, “and I wouldn't have to go.”"
+			},
+			"lines": [
+				{
+					"when": "near",
+					"who": "轿夫",
+					"reach": 15,
+					"text": "Hey! Cut us a road, would you? And don't drop one on the bride!"
+				}
+			]
 		}
 	},
 	"blessings": {

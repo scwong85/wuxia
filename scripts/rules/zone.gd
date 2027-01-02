@@ -446,6 +446,7 @@ func _fill() -> void:
 
 ## {apart, share, wide}: reeds all over the land, `apart` metres from each other, thick in some parts and open in others. `share` is how
 ## much of it they cover, and `wide` how large those parts are. Nothing grows on a road ("trails" are narrow ones that no map shows) or where something stands.
+## It stands tight along the lines of "full".
 ## Bamboo ("canes") stands one stalk to a cell of Terrain.canes, and leaves more room around the enemies and along the rifts.
 func _grow_reeds(rule: Dictionary, kind: String = "Rushes") -> void:
 	var apart: float = rule["apart"]
@@ -474,12 +475,17 @@ func _grow_reeds(rule: Dictionary, kind: String = "Rushes") -> void:
 	levels.resize(free.size())
 	for i: int in free.size():
 		levels[i] = noise.get_noise_2d(i % size.x, i / size.x)
+	var full: PackedByteArray = []  # where it stands tight whatever the noise says
+	full.resize(free.size())
+	full.fill(1)
+	for one: Array in rule.get("full", []):
+		_mow(full, size, Vector2(one[0], one[1]), Vector2(one[2], one[3]), one[4], apart)
 	var sorted: PackedFloat32Array = levels.duplicate()
 	sorted.sort()
 	var least: float = sorted[int((1.0 - float(rule["share"])) * (sorted.size() - 1))]
 	var spots: PackedVector2Array = []
 	for i: int in free.size():
-		if free[i] == 1 and levels[i] >= least:
+		if free[i] == 1 and (levels[i] >= least or full[i] == 0):
 			spots.append(Vector2((i % size.x + 0.5) * apart, (i / size.x + 0.5) * apart) - half + Vector2(_rng.randf_range(-0.3, 0.3), _rng.randf_range(-0.3, 0.3)) * apart)
 	_made["plants"].append({"kind": kind, "spots": spots})
 

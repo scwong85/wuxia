@@ -536,7 +536,7 @@ func act(action: String) -> void:
 		if ready_to_play and shows_map():
 			open_map()
 	elif keeps_still():
-		return
+		resists(action)
 	elif ready_to_play and not auto_play and action == "remedy":
 		use_remedy()
 	elif ready_to_play and not auto_play:
@@ -553,6 +553,11 @@ func _notification(what: int) -> void:
 ## Whether the hero does nothing now but watch or breathe, whatever is pressed.
 func keeps_still() -> bool:
 	return false
+
+
+## And this was pressed all the same.
+func resists(_action: String) -> void:
+	pass
 
 
 ## Alone, the fight waits while the settings are open. With friends in the room it cannot.

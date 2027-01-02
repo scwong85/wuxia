@@ -2132,6 +2132,11 @@ func keeps_still() -> bool:
 	return zone != null and zone.keeps_still()
 
 
+func resists(action: String) -> void:
+	for one: SetPiece in zone.plays:
+		one.resisted(action)
+
+
 func shows_map() -> bool:
 	return record != null
 

@@ -4,7 +4,7 @@ extends RefCounted
 ## The keeper of a party decides what comes next and says so with the tide of the place; everybody works out the rest from it.
 
 const MOST: int = 1 << 20  ## no tide is higher
-const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket", "ropes", "holdrope", "swing", "eagle", "race", "crack", "umbrella", "roofs", "ruler", "flood"]
+const KINDS: PackedStringArray = ["leads", "watch", "kiln", "chase", "march", "scarecrows", "seek", "mats", "fire", "luo", "overheard", "logs", "bouts", "paces", "captives", "carts", "stuckboat", "swimchest", "mudbell", "echoes", "breath", "crossing", "points", "visitors", "girlguard", "rations", "heaps", "mill", "chutes", "grave", "herd", "kennel", "nets", "keepstep", "stroll", "vat", "drying", "lime", "raft", "bucket", "ropes", "holdrope", "swing", "eagle", "race", "crack", "umbrella", "roofs", "ruler", "flood", "sitduel", "answer", "monkeys", "bentone", "shoots", "hornets", "hollow", "ricetube", "sedan"]
 
 var _game: Journey
 var _index: int  ## the spot
@@ -113,6 +113,24 @@ static func make(game: Journey, index: int, about: Dictionary) -> SetPiece:
 			return LowerStacks.new(game, index, about)
 		"ruler":
 			return RulerFight.new(game, index, about)
+		"sitduel":
+			return SitDuel.new(game, index, about)
+		"answer":
+			return AnswerDuel.new(game, index, about)
+		"monkeys":
+			return Monkeys.new(game, index, about)
+		"bentone":
+			return BentOne.new(game, index, about)
+		"shoots":
+			return Shoots.new(game, index, about)
+		"hornets":
+			return Hornets.new(game, index, about)
+		"hollow":
+			return HollowOne.new(game, index, about)
+		"ricetube":
+			return RiceTube.new(game, index, about)
+		"sedan":
+			return RedSedan.new(game, index, about)
 		"logs":
 			return LogRoll.new(game, index, about)
 	return RoofChase.new(game, index, about)
@@ -186,6 +204,16 @@ func did(_what: String) -> void:
 	pass
 
 
+## The hero has pressed this, although it keeps them still.
+func resisted(_action: String) -> void:
+	pass
+
+
+## A stalk of the Bamboo Sea has come down here, see Stalks.
+func stalk_fell(_at: Vector3, _way: Vector3, _long: float) -> void:
+	pass
+
+
 ## What the hero can do with their hands here, also in the middle of a fight: {text, call}, or {}.
 func at_hand() -> Dictionary:
 	return {}
@@ -240,6 +268,11 @@ func middle() -> Vector2:
 
 func place(at: Array) -> Vector3:
 	return Fighter.land.footing(middle() + Vector2(float(at[0]) * _side(), float(at[1])), Fighter.land.low)
+
+
+## Exactly there, at this height, whatever stands around it.
+func high_place(x: float, y: float, z: float) -> Vector3:
+	return Vector3(middle().x + x * _side(), y, middle().y + z)
 
 
 func _side() -> float:

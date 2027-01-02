@@ -1186,10 +1186,7 @@
 					"lines": {
 						"qingyan": [
 							["m_wenren", "Well. That's home. Yours, too, as of now."],
-							[
-								"m_wenren",
-								"The third board of the bridge is loose. Don't tell the guests."
-							]
+							["m_wenren", "The third board of the bridge is loose. Don't tell the guests."]
 						],
 						"wudeng": [
 							[
@@ -1213,12 +1210,7 @@
 						]
 					}
 				},
-				{
-					"id": "doors",
-					"if": ["task:fivedoors=0"],
-					"near": [0, 53.4, 4.5],
-					"then": ["scene:doors"]
-				},
+				{ "id": "doors", "if": ["task:fivedoors=0"], "near": [0, 53.4, 4.5], "then": ["scene:doors"] },
 				{
 					"id": "court",
 					"if": ["flag:in_house", "!task:fivedoors=0"],
@@ -1308,12 +1300,7 @@
 						]
 					]
 				},
-				{
-					"id": "hall",
-					"if": ["task:fivedoors=3"],
-					"near": [0, 8, 5.5],
-					"then": ["scene:who_goes"]
-				},
+				{ "id": "hall", "if": ["task:fivedoors=3"], "near": [0, 8, 5.5], "then": ["scene:who_goes"] },
 				{
 					"id": "huo",
 					"if": ["task:ferry=5"],
@@ -1365,33 +1352,13 @@
 					"id": "bout_say_zhenyue",
 					"if": ["task:bout=0", "member:zhenyue"],
 					"near": [0, 21.5, 6],
-					"say": [
-						[
-							"",
-							"Whichever of us wins, somebody will write down that it was the other one."
-						]
-					]
+					"say": [["", "Whichever of us wins, somebody will write down that it was the other one."]]
 				},
-				{
-					"id": "roads",
-					"if": ["task:bout=1"],
-					"near": [0, 8, 6],
-					"then": ["scene:two_roads"]
-				},
-				{
-					"id": "huo_back",
-					"if": ["task:brickyard=6"],
-					"near": [68, 61, 7],
-					"then": ["scene:no_more"]
-				},
+				{ "id": "roads", "if": ["task:bout=1"], "near": [0, 8, 6], "then": ["scene:two_roads"] },
+				{ "id": "huo_back", "if": ["task:brickyard=6"], "near": [68, 61, 7], "then": ["scene:no_more"] },
 				{ "id": "full", "if": ["done:one_table", "done:kitchen"], "then": ["eat:feast"] },
 				{ "id": "thin", "if": ["done:one_table", "!done:kitchen"], "then": ["eat:supper"] },
-				{
-					"id": "eat",
-					"if": ["task:one_table"],
-					"near": [0, 8, 6],
-					"then": ["scene:one_table"]
-				},
+				{ "id": "eat", "if": ["task:one_table"], "near": [0, 8, 6], "then": ["scene:one_table"] },
 				{
 					"id": "ladder",
 					"if": ["task:watch=0"],
@@ -1403,17 +1370,8 @@
 						]
 					]
 				},
-				{
-					"id": "rice",
-					"if": ["flag:roof_heard", "!task:rice", "!done:rice"],
-					"then": ["start:rice"]
-				},
-				{
-					"id": "rice_hall",
-					"if": ["task:rice=0"],
-					"near": [0, 8, 7],
-					"then": ["scene:rice_start"]
-				},
+				{ "id": "rice", "if": ["flag:roof_heard", "!task:rice", "!done:rice"], "then": ["start:rice"] },
+				{ "id": "rice_hall", "if": ["task:rice=0"], "near": [0, 8, 7], "then": ["scene:rice_start"] },
 				{
 					"id": "carts",
 					"say": [],
@@ -1493,13 +1451,7 @@
 					],
 					"if": ["flag:trace_sill", "flag:trace_cut"]
 				},
-				{
-					"id": "sheet",
-					"say": [],
-					"if": ["task:suspects=5"],
-					"near": [0, 8, 9],
-					"then": ["scene:mill"]
-				},
+				{ "id": "sheet", "say": [], "if": ["task:suspects=5"], "near": [0, 8, 9], "then": ["scene:mill"] },
 				{
 					"id": "won_mo",
 					"say": [
@@ -1527,12 +1479,7 @@
 				},
 				{
 					"id": "won_pebble",
-					"say": [
-						[
-							"",
-							"You hit him seven times. He hadn't moved. “Is that all of it?” he said."
-						]
-					],
+					"say": [["", "You hit him seven times. He hadn't moved. “Is that all of it?” he said."]],
 					"if": ["flag:bested_pebble"]
 				},
 				{
@@ -1540,27 +1487,9 @@
 					"say": [["", "“Could you hear me draw?” she asked you. “Then I need to practice.”"]],
 					"if": ["flag:bested_lu"]
 				},
-				{
-					"id": "wax",
-					"say": [],
-					"if": ["task:blank=0"],
-					"near": [18, 66, 9],
-					"then": ["scene:wax"]
-				},
-				{
-					"id": "paper",
-					"say": [],
-					"if": ["task:blank=7"],
-					"near": [0, 8, 7],
-					"then": ["scene:no_paper"]
-				},
-				{
-					"id": "rained",
-					"say": [],
-					"if": ["task:accused=0"],
-					"near": [0, 8, 40],
-					"then": ["scene:rained"]
-				},
+				{ "id": "wax", "say": [], "if": ["task:blank=0"], "near": [18, 66, 9], "then": ["scene:wax"] },
+				{ "id": "paper", "say": [], "if": ["task:blank=7"], "near": [0, 8, 7], "then": ["scene:no_paper"] },
+				{ "id": "rained", "say": [], "if": ["task:accused=0"], "near": [0, 8, 40], "then": ["scene:rained"] },
 				{
 					"id": "yell",
 					"say": [],
@@ -1568,13 +1497,7 @@
 					"near": [0, -14, 8],
 					"then": ["scene:shu_book"]
 				},
-				{
-					"id": "foot",
-					"say": [],
-					"if": ["task:accused=7"],
-					"near": [0, 8, 7],
-					"then": ["scene:one_foot"]
-				},
+				{ "id": "foot", "say": [], "if": ["task:accused=7"], "near": [0, 8, 7], "then": ["scene:one_foot"] },
 				{
 					"id": "tonight",
 					"say": [],
@@ -1582,13 +1505,7 @@
 					"near": [0, 8, 7],
 					"then": ["scene:tonight"]
 				},
-				{
-					"id": "dawn",
-					"say": [],
-					"if": ["task:fourroofs=3"],
-					"near": [0, 9, 8],
-					"then": ["scene:dujian"]
-				},
+				{ "id": "dawn", "say": [], "if": ["task:fourroofs=3"], "near": [0, 9, 8], "then": ["scene:dujian"] },
 				{
 					"id": "fever",
 					"say": [],
@@ -1602,6 +1519,25 @@
 					"if": ["task:theflood=1"],
 					"near": [9.4, -28.2, 3.4],
 					"then": ["scene:lotus"]
+				},
+				{
+					"id": "four_card",
+					"say": [],
+					"if": ["done:theflood", "!flag:four_begun"],
+					"then": ["flag:four_begun", "card:four"]
+				},
+				{
+					"id": "four",
+					"say": [],
+					"if": ["flag:four_begun", "!task:bridgeman", "!done:bridgeman"],
+					"then": ["start:bridgeman"]
+				},
+				{
+					"id": "four_map",
+					"say": [],
+					"if": ["task:bridgeman=0"],
+					"near": [-7.3, -12, 5],
+					"then": ["scene:yan_map"]
 				}
 			],
 			"back": 4.5,
@@ -4199,9 +4135,58 @@
 			"music": "road",
 			"air": "bamboo",
 			"light": "#eef4de",
-			"company": [],
+			"company": [{ "who": "shu", "if": ["flag:four_begun"] }],
 			"known": ["bamboo", "raincoat"],
-			"beats": []
+			"beats": [
+				{
+					"id": "green",
+					"say": [
+						[
+							"",
+							"The bamboo grew so tight you couldn't have gotten a hand in. The sun came down through the top of it, and by the time it reached the ground it was in pieces the size of pennies."
+						],
+						["shu", "There's no path! So let's make one!"]
+					]
+				},
+				{
+					"id": "crooked",
+					"say": [
+						["shu", "This way! I remember this way! There's this one that's kind of crooked!"],
+						["", "There was one that was kind of crooked. There were about four thousand of them."]
+					],
+					"near": [-112, 24, 16]
+				},
+				{
+					"id": "bridge",
+					"say": [],
+					"if": ["task:bridgeman=2"],
+					"near": [-79, -3, 6.5],
+					"then": ["scene:bridge"]
+				},
+				{ "id": "mat", "say": [["shu", "I think he wants you to sit."]], "if": ["task:bridgeman=4"] },
+				{
+					"id": "looked_back",
+					"say": [
+						[
+							"",
+							"You looked back from a good way off. There was a man sitting on a bridge, and across from him there was nobody."
+						]
+					],
+					"if": ["flag:bridge_done"],
+					"near": [-96, 10, 9]
+				},
+				{
+					"id": "looked_back2",
+					"say": [
+						[
+							"",
+							"You looked back from a good way off. There was a man sitting on a bridge, and across from him there was nobody."
+						]
+					],
+					"if": ["flag:bridge_done", "!flag:told/bamboosea/looked_back"],
+					"near": [-34, -4, 9]
+				}
+			]
 		}
 	},
 	"people": {
@@ -4520,6 +4505,14 @@
 			"here": ["task:spring"],
 			"moves": [
 				{
+					"if": ["flag:four_begun"],
+					"area": "bamboosea",
+					"at": [-121.4, 97.6],
+					"turn": -60,
+					"clip": "idle",
+					"stays": true
+				},
+				{
 					"if": ["task:accused=2"],
 					"area": "library",
 					"at": [4.6, 12.4],
@@ -4536,17 +4529,19 @@
 					"high": 1
 				},
 				{ "if": ["flag:calm"], "area": "dusk", "at": [10.2, 5.6], "turn": 150 },
-				{
-					"if": ["flag:chorus"],
-					"area": "dusk",
-					"at": [5.6, 11.6],
-					"turn": 0,
-					"away": true
-				},
+				{ "if": ["flag:chorus"], "area": "dusk", "at": [5.6, 11.6], "turn": 0, "away": true },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [10.4, 2.2], "turn": 170 },
 				{ "if": ["flag:trial"], "area": "fair", "at": [6.4, 8.6], "turn": 60 }
 			],
 			"talk": [
+				{
+					"if": ["flag:four_begun"],
+					"text": [
+						"~“Seven-leaf orchid. There's nothing like it for tea,” she told you. “You go in until you see three rocks, one on top of the other. It grows on the side that doesn't get the sun.”",
+						"~You asked her when she'd ever been in there. She had a rag in her hand, and she was wiping a table, and it was a table she'd just wiped. “I haven't,” said your aunt. “I've never been.”"
+					],
+					"then": ["flag:orchid_heard"]
+				},
 				{
 					"if": ["task:accused=2"],
 					"text": [
@@ -4636,10 +4631,7 @@
 								"~She put the pot down. “Recipes, I guess it must have been.”"
 							]
 						},
-						{
-							"text": "Just the noodles, thanks.",
-							"reply": "Then sit down and eat them slowly."
-						}
+						{ "text": "Just the noodles, thanks.", "reply": "Then sit down and eat them slowly." }
 					]
 				},
 				{
@@ -4650,10 +4642,7 @@
 					"if": ["flag:calm"],
 					"text": "I heard what they said. I don't want you to go, honey, but I want you to get hurt even less. You go and ask all five. And don't pick the one that sounds the grandest. Pick the one where you'd feel at home."
 				},
-				{
-					"if": ["flag:dusk"],
-					"text": "Sit down, sit down. They always start when the light goes."
-				},
+				{ "if": ["flag:dusk"], "text": "Sit down, sit down. They always start when the light goes." },
 				{
 					"if": ["flag:home"],
 					"text": "I saw all of it! I had to hold on to the washerwoman! Where did you ever learn that? Not from my broom, that's for sure."
@@ -4716,6 +4705,14 @@
 			"look": 21,
 			"moves": [
 				{
+					"if": ["task:bridgeman=1"],
+					"area": "library",
+					"at": [-61.4, 64.4],
+					"turn": 20,
+					"clip": "talk",
+					"stays": true
+				},
+				{
 					"if": ["task:fourroofs", "!task:fourroofs=3", "!task:fourroofs=0"],
 					"area": "rain",
 					"at": [-24.6, 4.6],
@@ -4770,13 +4767,7 @@
 					"stays": true,
 					"away": true
 				},
-				{
-					"if": ["flag:in_house"],
-					"area": "library",
-					"at": [-26.6, -1.6],
-					"turn": -80,
-					"stays": true
-				},
+				{ "if": ["flag:in_house"], "area": "library", "at": [-26.6, -1.6], "turn": -80, "stays": true },
 				{
 					"if": ["member:beishuo", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
 					"area": "oldroad",
@@ -4786,13 +4777,7 @@
 					"clip": "sit_floor",
 					"mute": true
 				},
-				{
-					"if": ["flag:spar", "!flag:won_shu"],
-					"area": "ring",
-					"at": [0, -0.5],
-					"turn": 0,
-					"away": true
-				},
+				{ "if": ["flag:spar", "!flag:won_shu"], "area": "ring", "at": [0, -0.5], "turn": 0, "away": true },
 				{
 					"if": ["flag:last_bout", "!flag:won_last"],
 					"area": "ring",
@@ -4800,13 +4785,7 @@
 					"turn": 0,
 					"away": true
 				},
-				{
-					"if": ["flag:calm"],
-					"area": "dusk",
-					"at": [14, -4.6],
-					"turn": 0,
-					"clip": "sit_floor"
-				},
+				{ "if": ["flag:calm"], "area": "dusk", "at": [14, -4.6], "turn": 0, "clip": "sit_floor" },
 				{ "if": ["flag:third"], "area": "dusk", "at": [15, -5.2], "turn": 0, "away": true },
 				{
 					"if": ["flag:held"],
@@ -4822,6 +4801,11 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [-8.6, 4.6], "turn": 130 }
 			],
 			"talk": [
+				{
+					"if": ["task:bridgeman=1"],
+					"text": "~He had his staff, and a bundle, and a grin. “The Bamboo Sea? I could walk through there with my eyes shut!” He went out the door. A second later he came back in. “It's left, right?” he asked you, quietly. “You go out and you turn left?”",
+					"then": ["xp:10"]
+				},
 				{
 					"if": ["flag:in_house", "has:shoes"],
 					"text": [
@@ -4865,10 +4849,7 @@
 						"~Shu thought that was pretty funny. You didn't much feel like laughing. The whole town was jammed in behind that empty row, knees to backs."
 					]
 				},
-				{
-					"if": ["flag:home"],
-					"text": "Loser hauls the benches. I know, I know. Go on, I've got it."
-				},
+				{ "if": ["flag:home"], "text": "Loser hauls the benches. I know, I know. Go on, I've got it." },
 				{
 					"if": ["flag:won_last"],
 					"text": [
@@ -4885,10 +4866,7 @@
 						{ "text": "Let me get my breath." }
 					]
 				},
-				{
-					"if": ["flag:warm"],
-					"text": "I'm watching! Everybody's watching! Your aunt's hiding her eyes!"
-				},
+				{ "if": ["flag:warm"], "text": "I'm watching! Everybody's watching! Your aunt's hiding her eyes!" },
 				{
 					"if": ["flag:won_shu"],
 					"text": [
@@ -4912,10 +4890,7 @@
 				{
 					"if": ["task:spring=8"],
 					"text": "Three years! Every morning, before the rooster! You've been holding that thing about as long as it takes to boil an egg. So I'll go easy on you, okay?",
-					"answers": [
-						{ "text": "Come on, then.", "then": ["flag:spar"] },
-						{ "text": "In a moment." }
-					]
+					"answers": [{ "text": "Come on, then.", "then": ["flag:spar"] }, { "text": "In a moment." }]
 				},
 				{
 					"if": ["flag:trial"],
@@ -5022,6 +4997,14 @@
 			"here": ["task:spring"],
 			"moves": [
 				{
+					"if": ["task:bridgeman=1", "!task:paste"],
+					"area": "library",
+					"at": [-12, 10.6],
+					"turn": 20,
+					"clip": "sit",
+					"stays": true
+				},
+				{
 					"if": ["task:accused=3"],
 					"area": "library",
 					"at": [-12, 9.6],
@@ -5037,23 +5020,39 @@
 					"clip": "idle",
 					"stays": true
 				},
-				{
-					"if": ["flag:in_house"],
-					"area": "library",
-					"at": [18.4, -27.6],
-					"turn": 0,
-					"stays": true
-				},
+				{ "if": ["flag:in_house"], "area": "library", "at": [18.4, -27.6], "turn": 0, "stays": true },
 				{ "if": ["flag:calm"], "area": "dusk", "at": [6.6, 3.4], "turn": 100 },
 				{ "if": ["flag:chorus"], "area": "dusk", "at": [5, 6], "turn": 0, "away": true },
 				{ "if": ["flag:dusk"], "area": "dusk", "at": [7, 1], "turn": 160 }
 			],
 			"talk": [
 				{
-					"if": ["task:paste=2", "done:fourroofs"],
+					"if": ["task:bridgeman=1", "!flag:bridge_asked"],
 					"text": [
-						"~he didn't show you anything. He put down the brush. “Did your mother sing to you?” he asked."
+						"~He was out in the yard with a page he'd just mended, drying it in the sun with a pebble on each corner. He saw the pack on your back, and he moved over, so that there was room on the bench.",
+						"~“Up into the hills,” said the mender. “Good. It's the right time of year for it. You know you can hear a bamboo leaf twice? Once when it lets go, and once when it lands.”",
+						"~He didn't ask you what you were going for. It made you feel bad, somehow, that he didn't."
 					],
+					"answers": [
+						{
+							"text": "I'm looking for a stone bridge.",
+							"then": ["flag:bridge_asked", "flag:four_told", "xp:15"],
+							"reply": [
+								"~“A stone bridge,” he said. He picked up one of the pebbles and put it down again, a little straighter than before. “If there's somebody sitting on it, say hello to him from me.” You asked him what made him think there'd be somebody on it. “Nobody builds a bridge,” said the mender, “unless there's someone they're hoping to see.”"
+							]
+						},
+						{
+							"text": "I'm getting orchids for my aunt.",
+							"then": ["flag:bridge_asked", "xp:15"],
+							"reply": [
+								"~“Well, that's important,” said the mender, and you couldn't tell if he believed it. “You're a lot more careful than you were in the spring.” He sounded glad for you. He sounded as if he was going to miss something, too. “It's a good thing to be. I used to be very careful myself.”"
+							]
+						}
+					]
+				},
+				{
+					"if": ["task:paste=2", "done:fourroofs"],
+					"text": ["~he didn't show you anything. He put down the brush. “Did your mother sing to you?” he asked."],
 					"answers": [
 						{
 							"text": "Yes. I only remember some of the tune.",
@@ -5065,9 +5064,7 @@
 						{
 							"text": "I don't remember.",
 							"then": ["flag:paste_three"],
-							"reply": [
-								"~“That's all right,” he said. “If you've forgotten it, you can't get it wrong.”"
-							]
+							"reply": ["~“That's all right,” he said. “If you've forgotten it, you can't get it wrong.”"]
 						}
 					]
 				},
@@ -6210,6 +6207,14 @@
 			"clip": "hold_tall",
 			"moves": [
 				{
+					"if": ["task:bridgeman=1"],
+					"area": "library",
+					"at": [-58.4, 62.6],
+					"turn": 40,
+					"clip": "arms_folded",
+					"stays": true
+				},
+				{
 					"if": ["task:fourroofs=3"],
 					"area": "library",
 					"at": [1.9, 1.7],
@@ -6363,13 +6368,7 @@
 					"turn": 180,
 					"stays": true
 				},
-				{
-					"if": ["flag:in_house"],
-					"area": "library",
-					"at": [16.8, 20.4],
-					"turn": -30,
-					"stays": true
-				},
+				{ "if": ["flag:in_house"], "area": "library", "at": [16.8, 20.4], "turn": -30, "stays": true },
 				{
 					"if": ["member:beishuo", "task:roadhome", "flag:willow_quiet", "!flag:morning"],
 					"area": "oldroad",
@@ -6384,6 +6383,11 @@
 				{ "if": ["flag:trial"], "area": "ring", "at": [7.6, 4.6], "turn": -140 }
 			],
 			"talk": [
+				{
+					"if": ["task:bridgeman=1"],
+					"text": "~“Take Shu along!” he said, and then he got you behind a pillar and whispered. When the captain whispered, it was about like other people talking. “Kid walked back to the wrong barracks three times yesterday. Get him out of here. Show him some trees. He grew up in those hills, maybe he'll…” He didn't say what maybe he'd do. He hit you on the shoulder a couple of times, and went to yell at somebody.",
+					"then": ["xp:10"]
+				},
 				{
 					"if": ["task:bowls=0", "!flag:taste_huo"],
 					"text": "~“Sugar!” said the Captain. “Sugar's for horses.” He thought it over. “There was one time,” he said, and then he didn't go on.",
@@ -6431,18 +6435,9 @@
 					"text": "~“All right,” said your master. “Let me see it.”",
 					"then": ["scene:second_after"]
 				},
-				{
-					"if": ["member:beishuo", "task:second_lesson=1"],
-					"text": "Keep it up! Shu, get off the ground!"
-				},
-				{
-					"if": ["member:beishuo", "task:second_lesson=2"],
-					"text": "Keep it up! Shu, get off the ground!"
-				},
-				{
-					"if": ["member:beishuo", "task:second_lesson=3"],
-					"text": "Keep it up! Shu, get off the ground!"
-				},
+				{ "if": ["member:beishuo", "task:second_lesson=1"], "text": "Keep it up! Shu, get off the ground!" },
+				{ "if": ["member:beishuo", "task:second_lesson=2"], "text": "Keep it up! Shu, get off the ground!" },
+				{ "if": ["member:beishuo", "task:second_lesson=3"], "text": "Keep it up! Shu, get off the ground!" },
 				{
 					"if": ["member:beishuo", "task:second_lesson=0"],
 					"text": "Two days off, and what do you do with it? You walk around! Fetch your spear!",
@@ -6518,19 +6513,13 @@
 				{
 					"if": ["flag:bouts", "flag:won_beishuo"],
 					"text": "I said nobody dies. I should have said nobody does that to my recruits before lunch, either!",
-					"answers": [
-						{ "text": "Lend it to me once more.", "then": ["lend:pozhen"] },
-						{ "text": "Thank you." }
-					]
+					"answers": [{ "text": "Lend it to me once more.", "then": ["lend:pozhen"] }, { "text": "Thank you." }]
 				},
 				{
 					"if": ["flag:bouts", "flag:held_beishuo"],
 					"text": "My recruit's been up since four, and he's mad about it! Go on, wake him up properly!",
 					"answers": [
-						{
-							"text": "Call your pupil.",
-							"then": ["lend:", "lend:pozhen", "flag:bout_beishuo"]
-						},
+						{ "text": "Call your pupil.", "then": ["lend:", "lend:pozhen", "flag:bout_beishuo"] },
 						{ "text": "Later." }
 					]
 				},
@@ -6540,21 +6529,12 @@
 					"answers": [
 						{
 							"text": "Lend it to me, and call your pupil.",
-							"then": [
-								"lend:",
-								"lend:pozhen",
-								"flag:held_beishuo",
-								"scene:hold_pozhen",
-								"flag:bout_beishuo"
-							]
+							"then": ["lend:", "lend:pozhen", "flag:held_beishuo", "scene:hold_pozhen", "flag:bout_beishuo"]
 						},
 						{ "text": "Later." }
 					]
 				},
-				{
-					"if": ["flag:trial", "flag:held_beishuo"],
-					"text": "Straight in! You're not stirring soup!"
-				},
+				{ "if": ["flag:trial", "flag:held_beishuo"], "text": "Straight in! You're not stirring soup!" },
 				{
 					"if": ["flag:armed", "!flag:warm"],
 					"text": "One thing at a time. First get to know the weapon you've got."
@@ -7853,6 +7833,10 @@
 			"size": 0.93,
 			"talk": [
 				{
+					"if": ["task:bridgeman=1"],
+					"text": "You have a look at that bridge for me, okay? There might be something left."
+				},
+				{
 					"if": ["task:suspects=1", "!flag:trace_yan"],
 					"text": [
 						"~“Go ahead and look,” she said. She was up on her bookcase, and she didn't raise her head. “If you find the one with the knife, tell me. I've got something to say to him.” And the one who's taking them?",
@@ -8013,6 +7997,14 @@
 				}
 			],
 			"moves": [
+				{
+					"if": ["task:bridgeman=0"],
+					"area": "library",
+					"at": [-7.3, -12.4],
+					"turn": 10,
+					"clip": "sit_floor",
+					"stays": true
+				},
 				{
 					"if": ["task:theflood=5"],
 					"area": "night",
@@ -10215,6 +10207,72 @@
 					"stays": true
 				}
 			]
+		},
+		"guchi": {
+			"name": "顾迟",
+			"english": "Gu Chi",
+			"body": "Hero",
+			"area": "bamboosea",
+			"at": [-67.4, -3],
+			"turn": -90,
+			"high": 1,
+			"clip": "sit_floor",
+			"weapon": "Sword",
+			"here": ["flag:four_begun"],
+			"figure": {
+				"gender": 0,
+				"face": 2,
+				"eyes": 3,
+				"eye_colour": 1,
+				"skin": 1,
+				"hair": 1,
+				"hair_colour": 2,
+				"beard": 1,
+				"outfit": 0,
+				"dye": 0
+			},
+			"moves": [
+				{ "if": ["task:bridgeman=5"], "area": "bamboosea", "at": [-67.4, -3], "turn": -90, "away": true },
+				{
+					"if": ["task:bridgeman=4"],
+					"area": "bamboosea",
+					"at": [-67.4, -3],
+					"turn": -90,
+					"high": 1,
+					"clip": "sit_floor",
+					"stays": true,
+					"mute": true
+				}
+			],
+			"talk": [
+				{
+					"if": ["flag:bridge_seen", "!flag:mat_seen"],
+					"text": "~He had his legs crossed and a sword across his knees. His clothes had been washed until there wasn't any color left, and they were clean. His hair was gray. There were leaves in it, and on his shoulders, and he'd let them stay. Three steps in front of him was a straw mat for somebody else to sit on. It was rotten. You got the feeling that it wasn't the first one, and that he'd been meaning to get around to the next.",
+					"answers": [
+						{ "text": "Who are you waiting for?", "back": true, "reply": ["~He didn't say."] },
+						{
+							"text": "How long have you been here?",
+							"back": true,
+							"reply": ["~He didn't say that, either."]
+						},
+						{
+							"text": "There was supposed to be a fight on this bridge. Twenty years ago.",
+							"then": ["flag:mat_seen"],
+							"reply": ["~One of his fingers moved on the scabbard. That was all. Then he looked at the mat."]
+						}
+					]
+				},
+				{ "text": "I can't leave, you see. But if you hear anything, you'll come and tell me. Won't you?" }
+			]
+		},
+		"ricecook": {
+			"name": "烧火的",
+			"english": "The Man at the Fire",
+			"body": "Hero",
+			"area": "bamboosea",
+			"at": [0, 0],
+			"here": ["flag:nowhere"],
+			"talk": [{ "text": "…" }]
 		}
 	},
 	"tasks": {
@@ -11702,6 +11760,50 @@
 				}
 			],
 			"gives": ["xp:360", "stuff:echo:1", "silver:40"]
+		},
+		"bridgeman": {
+			"name": "桥头人",
+			"english": "The Man at the Bridge",
+			"about": "There are seven stone bridges on Yan's map, and one of them has no road to it.",
+			"area": "bamboosea",
+			"steps": [
+				{
+					"text": "Yan has the map open. She's in the stacks",
+					"goal": "flag:map_seen",
+					"at": [-7.3, -12],
+					"area": "library"
+				},
+				{
+					"text": "Pack your things. Talk to whoever you like, and then go to the Bamboo Sea",
+					"goal": "visit:bamboosea",
+					"at": [-64, 69.4],
+					"area": "library"
+				},
+				{
+					"text": "Cut your way to the stone bridge. The old stalks at a gully fall all the way across",
+					"goal": "flag:bridge_seen",
+					"at": [-78, -3]
+				},
+				{
+					"text": "There's somebody sitting on it. Talk to him",
+					"goal": "flag:mat_seen",
+					"who": "guchi",
+					"at": [-67.4, -3]
+				},
+				{
+					"text": "Sit down on the straw mat, and do nothing at all",
+					"goal": "flag:war_told",
+					"at": [-70.5, -3]
+				},
+				{
+					"text": "Stand still. Let him come. Step aside, and answer",
+					"goal": "flag:gudeng_learned",
+					"at": [-67.4, -3]
+				},
+				{ "text": "Ask him who else was there that morning", "goal": "flag:bridge_done", "at": [-67.4, -3] }
+			],
+			"gives": ["xp:1100", "silver:160", "page:gudeng:3", "choose:gear"],
+			"story": true
 		}
 	},
 	"things": {
@@ -12381,48 +12483,19 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "The road ran down to a river, and the river was wide and quick, and there wasn't any bridge. There had been one. The posts were still standing in the water. But somebody had pulled up every last plank, and stacked them on the bank, and stacked them neatly.",
-					"at": [-46, 4]
+					"text": "It was past noon when it thinned out, and you could hear water, a long way down. There was a gorge, and a bridge over it, one arch, gray stone. It used to have lions on the railings, but the rain had taken their faces off. And there was somebody sitting in the middle of it."
 				},
 				{
 					"who": "",
-					"text": "A dozen men were standing around the stack with axes and spears. They had a couple of ragged red flags, so that you'd know what they were. The funny thing was that none of them was looking at you. They were all looking at the other side.",
-					"at": [-56, 4]
+					"text": "He had his legs crossed and a sword across his knees. His clothes had been washed until there wasn't any color left, and they were clean. His hair was gray. There were leaves in it, and on his shoulders, and he'd let them stay. Three steps in front of him was a straw mat for somebody else to sit on. It was rotten. You got the feeling that it wasn't the first one, and that he'd been meaning to get around to the next."
 				},
 				{
 					"who": "",
-					"text": "“Bridge is out!” yelled the biggest one. His name was Pang. “Go home!”",
-					"at": [-56, 4],
-					"answers": [
-						{
-							"text": "Did you do that? How much do you want?",
-							"reply": "“Want?” said Pang. He looked up at his own flags as if he'd forgotten what they were for. “Day before yesterday I'd have told you. You couldn't pay me now.”"
-						},
-						{
-							"text": "What's over there that you're scared of?",
-							"then": ["lean:ask"],
-							"reply": "It got very quiet around the stack of planks. “Who's scared?” said Pang, but he'd stopped yelling."
-						}
-					]
+					"text": "You walked out onto the bridge, and he looked up. There was something in that look, just for a second. Then it went out again."
 				},
-				{
-					"who": "",
-					"text": "“Three of my boys went over to Willow Bend, night before last, to see if they could get some soup. They got it. They sat down to it. They're still sitting.”",
-					"at": [-56, 4]
-				},
-				{
-					"who": "",
-					"text": "“I went and called them,” he said. “Through the door. They smiled at me. All three of them opened their mouths, and it was one voice that came out. I crawled back here on my hands and knees, and I don't care who knows it. I pulled up those planks myself. Nothing's going to walk over here from there.”",
-					"at": [-56, 4]
-				},
-				{ "who": "", "text": "“We have to get across,” said your master." },
-				{
-					"who": "",
-					"text": "“And then you'll sit down too! And then some night you'll all get up again, and you'll come this way!” He'd got his axe up in front of him, and his eyes were wet. “I'm sorry. I am. But I'll kill anybody who touches a plank.”",
-					"at": [-56, 4]
-				}
+				{ "who": "", "text": "“No,” the man said. “He's taller.”" }
 			],
-			"then": ["flag:pang_spoke"]
+			"then": ["flag:bridge_seen"]
 		},
 		"bridge_after": {
 			"lines": [
@@ -14972,6 +15045,222 @@
 					"text": "Nobody asked who. You bent down over your own bowl. It was how you'd always had them. Your aunt used to say that there wasn't another soul in the world who'd eat such a thing."
 				}
 			]
+		},
+		"yan_map": {
+			"lines": [
+				{ "who": "", "text": "Yan had the map down on the floor with a book on every corner." },
+				{
+					"who": "",
+					"text": "“There are thirty-seven bridges within a day's walk that somebody bothered to give a name to,” she said. She went from one to the next with the end of her brush."
+				},
+				{
+					"who": "",
+					"text": "“Forget the wooden ones. Forget the ones on boats. Forget the ones that got washed out in the—” She stopped, and you watched her swallow the word like a fish bone."
+				},
+				{ "who": "", "text": "“Seven stone ones. People use six of them. And then there's this.”" },
+				{
+					"who": "",
+					"text": "The brush came down in the middle of a lot of dark green. It said BAMBOO SEA on it, and nothing else, the way old maps will when the man who drew them never went in."
+				},
+				{ "who": "", "text": "“There's no road to it,” you said." },
+				{
+					"who": "",
+					"text": "“There isn't now.” “So what's it doing there?” “That's what I'd like to know,” said Yan."
+				},
+				{
+					"who": "",
+					"text": "She sat back on her heels. She had that piece of paper out again, the one with a line and a half on it. She'd carried it around for days, and it was going soft along the folds."
+				},
+				{
+					"who": "",
+					"text": "“I can't come. There's twenty thousand books turning to soup under this house, and somebody's got to go through them. You have a look at that bridge for me, okay? There might be something left. A stone with writing on it. Anything.”"
+				},
+				{
+					"who": "",
+					"text": "She read the line over once more, as though it might have grown. “He wouldn't still be there,” said Yan."
+				}
+			],
+			"then": ["flag:map_seen"]
+		},
+		"mat_sit": {
+			"lines": [
+				{
+					"who": "",
+					"text": "So you sat. Under the straw it was stone, and there were two shallow places worn into the stone, right where your knees went. He had two of them on his side, as well."
+				},
+				{ "who": "", "text": "“There's only the one rule,” said the man. “Whoever moves first, loses.”" },
+				{ "who": "", "text": "And after that he didn't talk." }
+			]
+		},
+		"sundown": {
+			"lines": [
+				{
+					"who": "",
+					"text": "The sun went down behind the tops. One more leaf let go. It took its time about it. It came around and around, and it landed exactly halfway between the two of you."
+				},
+				{
+					"who": "",
+					"text": "He looked at it. You looked at it, too. Then he reached over and picked it up."
+				},
+				{
+					"who": "",
+					"text": "You didn't say a word. It must have been half a minute before he noticed. He looked at the leaf in his hand, and then he looked at you, and his mouth came open."
+				},
+				{ "who": "", "text": "“I moved,” he said." },
+				{
+					"who": "",
+					"text": "And he started to laugh. It sounded like a door nobody had opened in years. It creaked, and it stuck, and then all of a sudden it swung."
+				},
+				{
+					"who": "",
+					"text": "“Twenty years!” he said. “Nobody's ever stayed till dark! What's your name? No, never mind, never mind that. I'm Gu Chi.”"
+				}
+			]
+		},
+		"war": {
+			"lines": [
+				{ "who": "", "text": "“That was the year,” said Gu Chi, “when they were going to have the war.”" },
+				{ "who": "", "text": "Shu had found the other half of the rice cake. He stopped chewing." },
+				{
+					"who": "",
+					"text": "So did you, or you would have. You'd seen that word scratched on a roof tile. You'd seen it low down on a wall, behind a bed. You'd gotten it from nine different people who'd all stopped talking just before they got there, and Yan had written it once in the dust with her toe and rubbed it out."
+				},
+				{
+					"who": "",
+					"text": "But nobody had ever sat across from you and simply said it, like a man telling you about the weather."
+				},
+				{ "who": "", "text": "“What war?” said Shu. “You mean the flood.”" },
+				{ "who": "", "text": "“What flood?” said Gu Chi." },
+				{
+					"who": "",
+					"text": "The three of you looked at each other. Down below, you could hear the water. It was a creek, was all it was. On the worst day of its life it couldn't have drowned a sheep."
+				},
+				{
+					"who": "",
+					"text": "“Twenty thousand on that side,” said Gu Chi, “and twenty thousand on this one. They'd camped along the gorge. Everybody was in the right, you know how that is."
+				},
+				{
+					"who": "",
+					"text": "And then somebody had an idea. Each side picks one. The two of them meet on this bridge, and they fight, and whoever wins, that's who was right. And everybody else goes home. They'd have been back for the harvest.”"
+				},
+				{ "who": "", "text": "“You were one of them,” you said." },
+				{
+					"who": "",
+					"text": "“I was ours. I came before it was light, and I sat down here.” He laid his hand flat on the stone, the way you'd do with a horse."
+				},
+				{
+					"who": "",
+					"text": "“I knew who they were sending. Fang Wei, his name was. We'd met once. It was in some little place where there was only one free table, and we had a fight about it, and after a while it seemed simpler to sit down. So I knew what he was like. If he said he'd come, he'd come.”"
+				},
+				{ "who": "", "text": "“But he didn't.”" },
+				{
+					"who": "",
+					"text": "“No,” said Gu Chi. “The sun came up, and he didn't come. The sun got up to here, and he didn't come."
+				},
+				{
+					"who": "",
+					"text": "They were all out there watching, both sides of them. There was a man on the bridge, and across from him there was nobody. They'd talked, at first. Forty thousand people make a noise, even when they're keeping it down. And then, along about noon, they weren't talking any more.”"
+				},
+				{
+					"who": "",
+					"text": "He quit. You thought that might be all of it. “So they fought it themselves,” said Gu Chi."
+				},
+				{
+					"who": "",
+					"text": "The wind came over the hill. All that bamboo put its head down at the same time, and then it all came up again."
+				},
+				{
+					"who": "",
+					"text": "“It took them nineteen days,” he said.",
+					"answers": [
+						{
+							"text": "Why are you still here?",
+							"then": ["lean:ask", "xp:25"],
+							"reply": [
+								"~“I haven't had the fight yet,” said Gu Chi. He seemed to think it was obvious. “If I get up and go, then he didn't come. As long as I'm sitting here, he's just late.”"
+							]
+						},
+						{
+							"text": "Do you hate him?",
+							"then": ["lean:ask", "xp:25"],
+							"reply": [
+								"~“The first three years,” he said, after he'd given it some honest thought. “Then it came to me that, being who he was, if he didn't come, then something must have happened on the way that mattered more.” He shook his head. “I've been at that for seventeen years. I can't think of anything that mattered more.”"
+							]
+						},
+						{
+							"text": "Forty thousand people. How come nobody remembers it?",
+							"then": ["lean:ask", "xp:25"],
+							"reply": [
+								"~“Don't they?” said Gu Chi. He really hadn't known. You could see him take it in, and you were sorry you'd told him. “Oh,” he said. “I thought it was just that nobody wanted to talk to me about it.”"
+							]
+						}
+					]
+				},
+				{
+					"who": "",
+					"text": "Shu had put down the rice cake. He was looking at the far side of the bridge. There wasn't anything over there. It was just bamboo."
+				},
+				{ "who": "", "text": "“Forty thousand people,” he said. “How do you forget a thing like that?”" },
+				{
+					"who": "",
+					"text": "Nobody answered him. You knew what he was thinking about. He was thinking about his dog."
+				},
+				{ "who": "", "text": "“You can sit,” said Gu Chi. “If you can sit, I can teach you the rest.”" },
+				{
+					"who": "",
+					"text": "His knees cracked like kindling when he stood up, and he had to hang on to the railing for a while."
+				},
+				{
+					"who": "",
+					"text": "“Most everybody's sword is in a hurry. Mine isn't. You wait for the other one. He'll come. And when he's coming at you, he isn't minding the store.”"
+				}
+			],
+			"then": ["flag:war_told"]
+		},
+		"closing": {
+			"lines": [
+				{
+					"who": "",
+					"text": "“It hasn't got a name,” said Gu Chi. “I've only ever had my own shadow to try it on. You could call it that.”"
+				},
+				{ "who": "", "text": "You asked him if there'd been anybody else around, that morning." },
+				{
+					"who": "",
+					"text": "“Three that I know of,” he said. “There's a man who shoots geese, and there's a man who cuts bamboo, and they were both here then. And there's a little one, she came along later. She's in and out of the stalks all day long like a squirrel. She brings me the cakes. I've never asked any of them.”"
+				},
+				{
+					"who": "",
+					"text": "He was getting himself back down onto the stones, one knee at a time, and he laid the sword across his lap. He still had that leaf. He was holding it between two fingers."
+				},
+				{
+					"who": "",
+					"text": "“I can't leave, you see,” said Gu Chi. “But if you hear anything, you'll come and tell me. Won't you?”"
+				}
+			],
+			"then": ["flag:bridge_done"]
+		},
+		"sedan": {
+			"lines": [
+				{
+					"who": "",
+					"text": "There was the road. The four of them put the chair down and got their breath back. The curtain hung there, and it didn't move.",
+					"answers": [
+						{
+							"text": "Miss? Do you want to go?",
+							"then": ["flag:bride_asked", "lean:ask"],
+							"reply": [
+								"~The curtain opened an inch. “You're the first one who's asked,” said the bride. She thought it over. “He's a nice enough fellow,” she said. “It's just that nobody asked.”",
+								"~And she climbed out, and she took off her red veil, and folded it up and put it in her pocket. “I'll walk,” she told them. The four men went along behind her with the empty chair. They couldn't keep up."
+							]
+						},
+						{
+							"text": "There's your road. Safe journey.",
+							"then": ["flag:bride_sent", "lean:decide"],
+							"reply": ["~They thanked you about a dozen times. There wasn't a sound from behind the curtain."]
+						}
+					]
+				}
+			]
 		}
 	},
 	"chapters": [
@@ -15419,6 +15708,125 @@
 					"crossed",
 					"stacks_heard",
 					"three_begun"
+				]
+			}
+		},
+		{
+			"id": "four",
+			"seal": "Chapter 4",
+			"name": "来者一人",
+			"english": "One of Them Came",
+			"about": "A line and a half on a piece of paper, a bridge that no road goes to, and a man who is still waiting.",
+			"area": "library",
+			"level": 10,
+			"finest": 2,
+			"goods": 3,
+			"stones": 1,
+			"tasks": ["bridgeman"],
+			"things": [],
+			"forgets": [
+				"four_",
+				"map_seen",
+				"bridge_",
+				"mat_seen",
+				"sat_dusk",
+				"war_told",
+				"gudeng_learned",
+				"orchid_",
+				"bride_",
+				"told/library/four",
+				"told/bamboosea/",
+				"found/bamboosea/"
+			],
+			"places": ["bamboosea"],
+			"motto": "He has sat on that bridge for twenty years. At night there are drums in the bamboo.",
+			"painting": ["a_far", "a_mid", "a_near"],
+			"before": {
+				"done": [
+					"bout",
+					"brickyard",
+					"carts",
+					"ferry",
+					"first_lesson",
+					"fivedoors",
+					"hamlet",
+					"inn",
+					"lowwater",
+					"nexttown",
+					"one_table",
+					"rice",
+					"roadhome",
+					"second_lesson",
+					"taken",
+					"tell",
+					"unpaid",
+					"visit",
+					"watch",
+					"barefeet",
+					"suspects",
+					"blank",
+					"accused",
+					"fourroofs",
+					"theflood"
+				],
+				"flags": [
+					"ready",
+					"in_house",
+					"own_breath",
+					"doors",
+					"who_goes",
+					"masters_in",
+					"two_roads",
+					"roads_mended",
+					"open_tollbridge",
+					"bridge_paved",
+					"met_m_wenren",
+					"met_m_jiu",
+					"met_m_huo",
+					"met_m_shen",
+					"met_m_shi",
+					"met_shu",
+					"yan_asked",
+					"yan_dots",
+					"ferry_quiet",
+					"ferry_home",
+					"shen_spoke",
+					"second_done",
+					"inn_seen",
+					"inn_quiet",
+					"jiu_spoke",
+					"hamlet_seen",
+					"hamlet_safe",
+					"girl_woke",
+					"shi_spoke",
+					"yard_seen",
+					"kiln_seen",
+					"kiln_quiet",
+					"huo_home",
+					"huo_cold",
+					"supper_two",
+					"gray_seen",
+					"gray_gone",
+					"roof_heard",
+					"rice_signed",
+					"carts_home",
+					"valley_open",
+					"luo_down",
+					"luo_heard",
+					"column_done",
+					"crossed",
+					"stacks_heard",
+					"three_begun",
+					"cave_seen",
+					"shu_taken",
+					"chests_down",
+					"foot_shown",
+					"ruler_down",
+					"dujian_met",
+					"question_asked",
+					"block_found",
+					"half_line",
+					"yan_named"
 				]
 			}
 		}
@@ -15983,6 +16391,22 @@
 			"head": "Half a line",
 			"fact": "A printing block was left. “…on the first of the nineteen days they were to fight, at the stone bridge. One of them came…”",
 			"doubt": "Who came, and who didn't? And what did he do, when he was standing there by himself?"
+		},
+		{
+			"id": "bridge",
+			"chapter": "four",
+			"if": ["flag:mat_seen"],
+			"head": "The man on the bridge",
+			"fact": "A stone bridge that no road goes to, and somebody sitting in the middle of it. Across from him lies a straw mat. “No,” he said when he saw me. “He's taller.”",
+			"doubt": "Who's he waiting for?"
+		},
+		{
+			"id": "war",
+			"chapter": "four",
+			"if": ["flag:war_told"],
+			"head": "A war, and no flood",
+			"fact": "Gu Chi said the word out loud. Twenty thousand on either side of a creek, and two people who were to fight it out for everybody. He came. Fang Wei didn't. Then they all fought, for nineteen days. He's never heard of a flood.",
+			"doubt": "He's been by himself for twenty years, and he's the only one who remembers. Is that why he does?"
 		}
 	],
 	"gifts": { "thirty_one": { "mostQi": 10 }, "kites": { "mostQi": 8 } }

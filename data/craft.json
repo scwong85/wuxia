@@ -251,6 +251,14 @@
 			"about": "More health and more damage until your next journey ends.",
 			"price": 60,
 			"extra": { "life": 0.25, "damage": 0.08 }
+		},
+		"bamboorice": {
+			"kind": "meal",
+			"name": "竹筒饭",
+			"english": "Rice in Bamboo",
+			"about": "More health, and 真气 returns faster, until your next journey ends.",
+			"price": 24,
+			"extra": { "life": 0.12, "qiGain": 0.12 }
 		}
 	},
 	"recipes": {

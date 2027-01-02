@@ -116,6 +116,8 @@ func _come_down(thing: Dictionary, way: Vector3, piece: Debris.Piece, from: Vari
 		if far < 14.0:
 			_game.camera.kick(Vector3.DOWN, 0.55 if old else 0.16)
 	_strike(at, way, piece.long, old)
+	for one: SetPiece in _game.zone.plays:
+		one.stalk_fell(at, way, piece.long)
 	if from == _game.hero:
 		_game.zone._remark("cut", "", "It went over the way you'd hit it. There was a long tearing whoosh, and all at once you had some sky.")
 	var number: int = _falls.get(_key(at), -1)
