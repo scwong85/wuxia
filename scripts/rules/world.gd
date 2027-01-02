@@ -58,6 +58,18 @@ static func on_map(id: String) -> String:
 	return area(id).get("on_map", id)
 
 
+## The places that can be walked to from here now, over roads that are open to this hero.
+static func open_from(id: String, hero: HeroRecord) -> PackedStringArray:
+	var all: PackedStringArray = [id]
+	var next: int = 0
+	while next < all.size():
+		for one: Dictionary in area(all[next]).get("exits", []):
+			if not all.has(one["to"]) and Story.all_hold(one.get("needs", []), hero):
+				all.append(one["to"])
+		next += 1
+	return all
+
+
 ## Every place on the map that roads join to this one, itself included.
 static func joined(id: String) -> PackedStringArray:
 	var all: PackedStringArray = [id]

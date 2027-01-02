@@ -314,15 +314,6 @@ func _way(hero: HeroRecord) -> void:
 		return
 	if hero.count == 0:
 		words(rows, "The village is peaceful. Your enemies wait on the road: press the dark 1 to set out.", 21, 1.0, PaperTheme.SEAL)
-	var there: VBoxContainer = slip(rows, 0.7)
-	words(there, "Open land with many enemies and no story yet. Every new start of the game lays it out differently.", 18)
-	var lands: HBoxContainer = HBoxContainer.new()
-	there.add_child(lands)
-	for id: String in StyleData.world()["areas"]:
-		if World.is_zone(id) and game.area() != id and not World.area(id).get("inside", false):
-			button(lands, World.area(id)["name"], func() -> void:
-				close()
-				game.walk_to(id), not game.in_fight())
 	for id: String in StyleData.dungeons():
 		var about: Dictionary = StyleData.dungeons()[id]
 		if about.has("school"):

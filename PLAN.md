@@ -877,8 +877,8 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 
 **The map of the world** (on `test`, asked for by the user):
 
-- [x] It fills the page, and 17 places lie apart, each on the side to which its gate leads. River, hills and bamboo are drawn pale behind them.
-- [x] An area with `on_map` has no place of its own: the library at night, in the rain and under the floor is the library. Places that no road joins (the first villages, in old saves) are on "The other map".
+- [x] It fills the page, and 13 places lie apart, each on the side to which its gate leads. River, hills and bamboo are drawn pale behind them.
+- [x] An area with `on_map` has no place of its own (the library at night, the riverboat, the brickyard, the blue door, the cellar): one walks in by its door. Only places behind roads that are open now can be chosen, and nobody leaves a quest by the map (`World.open_from`). Places that no road joins (the first villages, in old saves) are on "The other map".
 - [x] **Every new land needs a `map` spot of its own:** `tests/integration/test_world_map.gd` fails when two places touch, in either language.
 
 **The Bamboo Sea** (on `test`, step 1 of `docs/arc-1-chapter4-play.md`):

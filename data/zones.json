@@ -5571,7 +5571,8 @@
 				{ "piece": "night_stable", "at": [50.4, 19.4] },
 				{ "piece": "five_cups", "at": [18.4, -25.95] }
 			],
-			"marks": [{ "name": "书库门口", "english": "Door of the Stacks", "at": [10, -11.6] }]
+			"marks": [{ "name": "书库门口", "english": "Door of the Stacks", "at": [10, -11.6] }],
+			"goal": 0
 		},
 		"papercreek": {
 			"half": [130, 90],

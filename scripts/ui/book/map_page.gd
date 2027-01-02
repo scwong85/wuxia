@@ -29,7 +29,10 @@ func show_in(hero: HeroRecord) -> void:
 		Screen.button(top, "The other map", func() -> void:
 			_book.elsewhere = not _book.elsewhere
 			_book.refresh())
-	Screen.words(top, "A place that you have seen can be reached at once. You are at the dark one.", 18, 0.8)
+	var open: PackedStringArray = World.open_from(_book.game.area(), hero)
+	if _book.elsewhere:  # left over from the first worlds, and no story holds anybody there
+		open = near
+	Screen.words(top, "A place that you have seen can be reached at once. You are at the dark one." if open.size() > 1 else "You can't leave this place yet.", 18, 0.8)
 	if not hero.story.items.is_empty():
 		Screen.words(_book.rows, Words.say("You carry: %s") % Words.say(", ").join(hero.story.items.keys().map(func(id: String) -> String: return "%s ×%d" % [World.thing(id)["name"], hero.story.items[id]])), 17)
 	var sheet: Sheet = Sheet.new()
@@ -51,7 +54,7 @@ func show_in(hero: HeroRecord) -> void:
 		var at: Button = Screen.button(sheet, areas[id]["name"] if known else "?", func() -> void:
 			_book.close()
 			if id != _book.game.area():
-				_book.game.walk_to(id), known and not hero.opening() and not _book.game.in_run() and not _book.game.in_fight() and (id == here or _book.game.shared.keeps()))
+				_book.game.walk_to(id), known and not hero.opening() and not _book.game.in_run() and not _book.game.in_fight() and (id == here and here == _book.game.area() or open.has(id) and _book.game.shared.keeps()))
 		at.name = "place_" + id
 		at.custom_minimum_size = Vector2(56, 48)
 		if id == here and not _book.game.in_run():
