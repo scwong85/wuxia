@@ -141,6 +141,8 @@ Six chapters. **M** is a main quest. The words in brackets are the goals the gam
 
 ### Chapter 4 · 竹海 The Bamboo Sea · level 10 – 13
 
+**Written out, for review:** [chapter 4 as a game](arc-1-chapter4-play.md), now called 来者一人 One of Them Came. He Jiu is called Old Goose there, and Xiaoman is called Cricket.
+
 **In short:** four people in the bamboo saw how it began. Together they know where the stage is.
 
 | Beat | What happens |

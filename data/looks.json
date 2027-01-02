@@ -151,7 +151,8 @@
 			"outfit": 0,
 			"dye": 0,
 			"eyes": 1,
-			"eye_colour": 0
+			"eye_colour": 0,
+			"fine": { "skin": "#edcca8", "hair": "#34302f", "cord": "#8f6b4a" }
 		},
 		{
 			"gender": 1,
@@ -163,7 +164,8 @@
 			"outfit": 0,
 			"dye": 1,
 			"eyes": 2,
-			"eye_colour": 1
+			"eye_colour": 1,
+			"fine": { "skin": "#e3b48a", "hair": "#322e2e", "cord": "#9a7550" }
 		}
 	],
 	"worn": {

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hero model review</title>
+<meta name="claude:search" content="A 3D viewer of the two hero figures of an ink-wash wuxia game, a man in a pale robe and a woman in an indigo robe. Drag to turn the figure, pinch or scroll to come closer, and compare it with the painted portrait it was modelled on. Also called a model turntable or character viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#f4ecdb;color:#241f1d;font:16px/1.4 "LXGW WenKai","Noto Serif SC",Georgia,serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;touch-action:none}
+main{position:relative}
+canvas{display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+figure{position:absolute;left:12px;top:12px;margin:0;width:clamp(120px,26vw,330px)}
+figure img{display:block;width:100%;border:1px solid #bfb299}
+figcaption{font-size:14px;padding-top:4px}
+#note{flex:1 0 100%;text-align:center;font-size:15px;color:#f4ecdb}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px 14px;background:#46607c}
+button{font:inherit;min-height:44px;padding:0 16px;border:0;background:#f4ecdb;color:#241f1d;cursor:pointer}
+button[aria-pressed=true]{background:#241f1d;color:#f4ecdb}
+button:focus-visible,canvas:focus-visible{outline:3px solid #b8452f}
+</style></head><body>
+<main><canvas id="view" tabindex="0" aria-label="The figure. Drag, or use the arrow keys, to turn it."></canvas>
+<figure id="paper"><img id="portrait" alt="The painted portrait the figure was modelled on" src="man.jpg"><figcaption>The portrait</figcaption></figure>
+</main>
+<nav><div id="note" role="status">Loading the figure</div><button id="man" aria-pressed="true">Man</button><button id="woman" aria-pressed="false">Woman</button><button id="near" aria-pressed="true">Portrait</button><button id="whole" aria-pressed="false">Whole figure</button><button id="spin" aria-pressed="false">Turn slowly</button><button id="show" aria-pressed="true">Show painting</button></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),canvas=$('view'),note=$('note');
+const bar=document.querySelector('nav');
+const gl=new THREE.WebGLRenderer({canvas,antialias:true});gl.setClearColor('#f4ecdb');
+const scene=new THREE.Scene(),eye=new THREE.PerspectiveCamera(14,1,.1,40);
+// The same two washes, painted layer and brush outline as shaders/fine.gdshader and fine_line.gdshader.
+const body=`attribute vec2 place;attribute vec3 ink;attribute float soft;varying float skin;varying vec2 at;varying vec3 tone,way,here;
+void main(){skin=soft;at=place;tone=pow(ink,vec3(2.2));way=normalize(mat3(modelMatrix)*normal);here=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const wash=`uniform sampler2D painted,grain;varying float skin;varying vec2 at;varying vec3 tone,way,here;
+void main(){float lit=dot(normalize(way),normalize(vec3(-.45,.62,.65)))*.5+.5;lit+=(texture2D(grain,here.xy*.9+here.z*.6).g-.5)*.10;
+float first=1.-smoothstep(mix(.40,.30,skin),.50,lit),second=1.-smoothstep(.19,.27,lit);
+vec3 w=tone*mix(vec3(.80,.76,.78),tone/max(max(tone.r,max(tone.g,tone.b)),.02),.45);
+vec3 c=mix(tone,w,first*mix(.62,.36,skin));c=mix(c,w*.62,second*.60);vec4 b=texture2D(painted,at);
+c=mix(c,pow(b.rgb,vec3(2.2))*mix(1.,.86,first),b.a);c*=1.+(texture2D(grain,gl_FragCoord.xy/640.).r-.5)*.04;gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}`;
+const edge=`uniform sampler2D grain;uniform float shape;attribute float line,soft;varying float skin;
+void main(){float p=.5+texture2D(grain,position.xy*1.3+position.z*.9).g;vec4 q=modelViewMatrix*vec4(position,1.);q.xyz+=normalize(q.xyz)*.020*soft;skin=soft;vec4 c=projectionMatrix*q;
+vec2 o=(projectionMatrix*vec4(normalMatrix*normal,0.)).xy;o=normalize(o+1e-5)*vec2(shape,1.);
+c.xy+=o*min(.0036,.0042/c.w*projectionMatrix[1][1])*2.*p*line*c.w;gl_Position=c;}`;
+const pic=new THREE.TextureLoader(),load=u=>new Promise((ok,no)=>pic.load(u,ok,undefined,no));
+let grain,who='man',turn=-.27,lift=0,near=true,zoom=1,spin=false,dirty=true;const made={},shape={value:1};
+async function bytes(url,name){const r=await fetch(url);if(!r.ok)throw Error(r.status);if(!r.body)return r.arrayBuffer();
+ const read=r.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await read.read();if(done)break;parts.push(value);n+=value.length;note.textContent=`Loading the ${name}: ${(n/1048576).toFixed(1)} MB`}
+ const all=new Uint8Array(n);n=0;for(const p of parts){all.set(p,n);n+=p.length}return all.buffer}
+async function figure(name){if(made[name])return made[name];
+ grain=grain||await load('grain.png');grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
+ const text=new TextDecoder().decode(await bytes(name+'.txt',name)),bin=atob(text),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+ const d=new DataView(buf.buffer),n=d.getUint32(0,true),m=d.getUint32(4,true);
+ const P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),L=new Float32Array(n),C=new Float32Array(n*3),K=new Float32Array(n);
+ for(let i=0,o=8;i<n;i++,o+=20){for(let k=0;k<3;k++){P[i*3+k]=d.getInt16(o+k*2,true)/1e4;N[i*3+k]=d.getInt8(o+10+k)/127;C[i*3+k]=d.getUint8(o+14+k)/255}
+  U[i*2]=d.getUint16(o+6,true)/65535;U[i*2+1]=d.getUint16(o+8,true)/65535;L[i]=d.getUint8(o+13)/255;K[i]=d.getUint8(o+17)/255}
+ const g=new THREE.BufferGeometry(),set=(a,b,c)=>g.setAttribute(a,new THREE.BufferAttribute(b,c));set('position',P,3);set('normal',N,3);set('place',U,2);set('line',L,1);set('ink',C,3);set('soft',K,1);
+ g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf.buffer.slice(8+n*20,8+n*20+m*4)),1));
+ const painted=await load(name+'.webp');painted.flipY=false;painted.premultiplyAlpha=false;painted.anisotropy=gl.capabilities.getMaxAnisotropy();
+ const both=new THREE.Group();
+ both.add(new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:body,fragmentShader:wash,uniforms:{painted:{value:painted},grain:{value:grain}},side:THREE.BackSide})));
+ both.add(new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:edge,fragmentShader:'varying float skin;void main(){gl_FragColor=vec4(mix(vec3(.16,.14,.15),vec3(.25,.16,.13),skin),1.);}',uniforms:{grain:{value:grain},shape},side:THREE.FrontSide})));
+ return made[name]=both}
+async function show(name){who=name;for(const b of['man','woman'])$(b).setAttribute('aria-pressed',b===name);$('portrait').src=name+'.jpg';
+ try{const f=await figure(name);if(who!==name)return;for(const k in made)scene.remove(made[k]);scene.add(f);note.textContent='Drag to turn, pinch or scroll to come closer';dirty=true}catch(e){note.textContent='The figure did not load. Reload the page to try again.';console.error(e)}}
+function frame(){requestAnimationFrame(frame);if(spin){turn+=.006;dirty=true}
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio,2);if(canvas.width!==Math.floor(w*r)||canvas.height!==Math.floor(h*r)){gl.setPixelRatio(r);gl.setSize(w,h,false);dirty=true}
+ if(!dirty||!h)return;dirty=false;const a=w/h;eye.aspect=a;shape.value=h/w;
+ const tall=(near?.62:2.06)/zoom,wide=(near?.62:1.0)/zoom,far=Math.max(tall,wide/a)/2/Math.tan(7*Math.PI/180),mid=near?1.66:.97;
+ eye.position.set(0,mid+Math.sin(lift)*far,Math.cos(lift)*far);eye.lookAt(0,mid,0);eye.updateProjectionMatrix();for(const k in made)made[k].rotation.y=turn;gl.render(scene,eye)}
+const held=new Map();let gap=0;
+canvas.addEventListener('pointerdown',e=>{held.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);gap=0});
+canvas.addEventListener('pointermove',e=>{const p=held.get(e.pointerId);if(!p)return;if(held.size===1){turn+=(e.clientX-p[0])*.009;lift=Math.max(-.5,Math.min(.9,lift+(e.clientY-p[1])*.005))}
+ held.set(e.pointerId,[e.clientX,e.clientY]);if(held.size===2){const[a,b]=[...held.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)nearer(g/gap);gap=g}dirty=true});
+for(const t of['pointerup','pointercancel'])canvas.addEventListener(t,e=>{held.delete(e.pointerId);gap=0});
+const nearer=k=>{zoom=Math.max(.6,Math.min(5,zoom*k));dirty=true};
+canvas.addEventListener('wheel',e=>{e.preventDefault();nearer(Math.exp(-e.deltaY*.0012))},{passive:false});
+canvas.addEventListener('keydown',e=>{const k={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(k){turn+=k;dirty=true}else if(e.key==='+'||e.key==='=')nearer(1.15);else if(e.key==='-')nearer(.87)});
+$('man').onclick=()=>show('man');$('woman').onclick=()=>show('woman');
+const view=n=>{near=n;zoom=1;lift=0;$('near').setAttribute('aria-pressed',n);$('whole').setAttribute('aria-pressed',!n);dirty=true};$('near').onclick=()=>view(true);$('whole').onclick=()=>view(false);
+$('spin').onclick=()=>{spin=!spin;$('spin').setAttribute('aria-pressed',spin)};
+$('show').onclick=()=>{const p=$('paper');p.hidden=!p.hidden;$('show').setAttribute('aria-pressed',!p.hidden)};
+show('man');frame();
+}</script></body></html>

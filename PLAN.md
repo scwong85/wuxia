@@ -875,6 +875,12 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - [x] A new hero is the man or the woman of the portraits; clothes, colour and name are free. Old heroes keep their face until they choose.
 - [x] Five main people and 18 villagers look as the story describes them.
 
+**Fine figures** (version 0.47.0, asked for by the user):
+
+- [x] The man and the woman of the portraits as finely modelled figures on the hero page, the bag and the first page of the book (`FineHero`); in the world everybody keeps the light body. A tap comes close to the face.
+- [x] All six cuts of clothes, all dyes and everything worn can be seen on them; weapons are held at rest. Heroes with a face of their own look as before.
+- [x] To make them again: `python3 art/fine/sculpt.py <folder>`, `python art/blender/build_fine.py <folder> game`, `python3 art/fine/paint.py <folder>`. About 35,000 triangles, one of the two loaded at a time.
+
 **The herd, the kennel and the net wives** (version 0.44.0, asked for by the user; the last events of `docs/arc-1-chapter2-play.md`):
 
 - **New bodies:** Mastiff and Buffalo, built by `art/blender/build_beasts.py` like the other animals.
@@ -962,6 +968,7 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 - `chances` in `data/gear.json` holds the chance of 良品, 珍品 and 绝品 for each difficulty. Luck, as for a chest, makes the better grades likelier but opens none: 绝品 begins at difficulty 3.
 - A chapter in `data/world.json` names the best grade that can be found in it (`finest`) and the highest difficulty that shops and smiths work for (`goods`), whatever the level of the hero. Chapter 1: 珍品 and 2. **Every new chapter needs both.**
 - What chapter 1 holds, and its levels: [chapter 1 guide](docs/arc-1-chapter1-guide.md). The same for chapter 2, with what to look at when testing: [chapter 2 guide](docs/arc-1-chapter2-guide.md). More items, stones and named pieces for all arcs: [item plan](docs/items-plan.md), approved; steps 1 (levels) and 2 (stones) are built.
+- Chapter 4, **waiting for review, nothing built:** [chapter 4 as a game](docs/arc-1-chapter4-play.md), with its script in [Chinese](docs/script/arc1-chapter4.zh.md) and [English](docs/script/arc1-chapter4.en.md). A duel in which whoever moves first loses, a forest that is cut down at a penny a stalk, and Shu, who leads you through it when it starts to move.
 - Chapter 3, built, with what to look at when testing: [chapter 3 guide](docs/arc-1-chapter3-guide.md). The plan: [chapter 3 as a game](docs/arc-1-chapter3-play.md), with its script in Chinese and English. Two new lands (water that is steered, wind that carries), a night of rain on four roofs, and the answer to where the flood was.
 - Chapter 2, built: [chapter 2 as a game](docs/arc-1-chapter2-play.md). Three lands with a rule and events of their own, five rules for fights with a trick, and the repairs to Aunt Jiu's mark and the Kiln Master in chapter 1.
 

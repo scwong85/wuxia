@@ -61,6 +61,21 @@ static func paint(look: Dictionary, shown: Dictionary, sash: Color) -> Dictionar
 	return made
 
 
+## Only what hangs at the belt, for the finely drawn hero, see FineHero. Null when there is nothing.
+static func hanging(look: Dictionary, shown: Dictionary, sash: Color) -> Mesh:
+	var wanted: PackedStringArray = Array(names(look, shown)).filter(func(part: String) -> bool: return part.begins_with("Hang_"))
+	return null if wanted.is_empty() else _join(wanted, paint(look, shown, sash))
+
+
+## Each point of a model from art/blender has the colour of its role: the number of the role for each.
+static func roles_of(colours: PackedColorArray) -> PackedByteArray:
+	var roles: PackedByteArray = []
+	roles.resize(colours.size())
+	for i: int in colours.size():
+		roles[i] = roundi(colours[i].r * 2.0) + 3 * roundi(colours[i].g * 2.0) + 9 * roundi(colours[i].b * 2.0)
+	return roles
+
+
 static func _load() -> void:
 	var model: Node = Person.MODEL.instantiate()
 	for one: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
@@ -68,12 +83,7 @@ static func _load() -> void:
 			continue
 		skin = one.skin
 		var arrays: Array = one.mesh.surface_get_arrays(0)
-		var roles: PackedByteArray = []
-		var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-		roles.resize(colours.size())
-		for i: int in colours.size():
-			roles[i] = roundi(colours[i].r * 2.0) + 3 * roundi(colours[i].g * 2.0) + 9 * roundi(colours[i].b * 2.0)
-		arrays.append(roles)
+		arrays.append(roles_of(arrays[Mesh.ARRAY_COLOR]))
 		_parts[one.name] = arrays
 	model.free()
 

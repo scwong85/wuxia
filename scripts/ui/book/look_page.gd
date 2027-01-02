@@ -43,8 +43,10 @@ func open(which: String = step) -> void:
 	_stand = HeroStand.new()
 	_stand.size_flags_stretch_ratio = 0.8
 	both.add_child(_stand)
-	_stand.near = step == "face"
+	_stand.near = step == "body"  # the face first, then the clothes
 	_stand._close = 1.0 if _stand.near else 0.0
+	if _stand.near:
+		_stand._turn = -0.28  # as on the portrait beside it
 	_dress()
 	var right: VBoxContainer = VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL

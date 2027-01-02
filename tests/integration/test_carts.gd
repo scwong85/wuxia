@@ -148,3 +148,34 @@ func test_nobody_gets_through_the_wall_and_a_cart_can_be_lost() -> void:
 	it = _play(Carts) as Carts
 	assert_eq(it.left(), 1, "that is remembered")
 	assert_true(it.started)
+
+
+func test_after_a_fall_the_quest_shows_where_the_carts_stand() -> void:
+	var it: Carts = _on_the_road(false, ["luo_sent", "column_all"])
+	_stand(it.front() + Vector3(0, 0, 2))
+	it.at_hand()["call"].call()
+	_skip_to(it, 97.5)
+	_stand(it.front() + Vector3(0, 0, 2))
+	assert_true(it.at_gap())
+	game.hero.position = it._plank(0)
+	_run(0.2)
+	it.at_hand()["call"].call()
+	assert_eq(it.planks, 1)
+	assert_eq(game.quest_spot("carts"), it._plank(1), "the other plank is next")
+	game.zone.wake_up()
+	_run(0.5)
+	assert_eq(it.planks, 1, "what was found stays found")
+	assert_eq(it._boards.map(func(one: Node3D) -> bool: return one.visible), [false, true])
+	assert_eq(game.quest_spot("carts"), it._plank(1))
+	game.hero.position = it._plank(1)
+	_run(0.2)
+	it.at_hand()["call"].call()
+	assert_eq(it.planks, 3)
+	assert_lt(game.quest_spot("carts").distance_to(Vector3(10.5, 0, -10)), 1.5)
+	it.laid = true
+	it.head = 120.0
+	game.zone.wake_up()
+	_run(0.5)
+	assert_gt(game.hero.position.distance_to(it.front()), Carts.SEEN, "they are out of sight")
+	assert_eq(game.quest_spot("carts"), it.front())
+	assert_eq(game.quests().filter(func(one: Dictionary) -> bool: return one["id"] == "carts")[0]["text"], Words.say("The carts are waiting where you left them. Go back to them"))
