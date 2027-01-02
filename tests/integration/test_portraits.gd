@@ -42,6 +42,12 @@ func test_everybody_important_has_at_least_a_silhouette() -> void:
 		assert_true(ResourceLoader.exists("%s%s_shade.webp" % [Portrait.FOLDER, who]), who)
 
 
+func test_everybody_has_all_six_faces() -> void:
+	for who: String in Array(StyleData.portraits()["people"].values()) + Array(LookPage.PEOPLE):
+		for mood: String in Portrait.MOODS:
+			assert_true(ResourceLoader.exists("%s%s_%s.webp" % [Portrait.FOLDER, who, mood]), "%s, %s" % [who, mood])
+
+
 func test_only_what_is_said_has_a_face() -> void:
 	for which: String in Words.LANGUAGES:
 		Words.use(which)

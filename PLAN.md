@@ -870,10 +870,9 @@ As with 内功, growth should be seen and not only counted. The third milestone 
 
 - [x] 11 portraits with 6 expressions: nine people of the story, the player as a man or a woman. Shown only while that person really speaks, never on told pages.
 - [x] A small face beside captions, with a switch in the settings. One Voice speaks with a face that has lost its colour.
-- [x] Silhouettes until the sheets are there; Master Wenren is finished.
+- [x] All eleven sheets are cut and in the game (66 pictures). Silhouettes stay as the stand-in for anybody new.
 - [x] A new hero is the man or the woman of the portraits; clothes, colour and name are free. Old heroes keep their face until they choose.
 - [x] Five main people and 18 villagers look as the story describes them.
-- [ ] Sheets of the other ten.
 
 **The herd, the kennel and the net wives** (version 0.44.0, asked for by the user; the last events of `docs/arc-1-chapter2-play.md`):
 

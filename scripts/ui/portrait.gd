@@ -7,6 +7,7 @@ const MOODS: PackedStringArray = ["calm", "warm", "stern", "worried", "sad", "st
 const FOLDER: String = "res://assets/portraits/"
 const KEPT: int = 12  ## pictures that are remembered: about 12 MB
 const HEAD: Rect2 = Rect2(106, 4, 300, 300)  ## the part of a picture that is shown beside a caption
+const LOWER: Dictionary[String, Rect2] = {"shi": Rect2(106, 104, 300, 300), "huo": Rect2(106, 112, 300, 300)}  ## broad people are smaller, and their heads are lower
 ## How a silhouette holds itself: {turn in degrees, sideways, up}, in shares of its size.
 const BEARING: Dictionary[String, Vector3] = {"calm": Vector3.ZERO, "warm": Vector3(3, 0.01, 0.0), "stern": Vector3(-1, 0.02, 0.0), "worried": Vector3(-4, -0.02, -0.01), "sad": Vector3(4, 0.0, -0.035), "startled": Vector3(-3, -0.02, 0.0)}
 
@@ -97,7 +98,7 @@ func _draw() -> void:
 		return
 	if small:
 		draw_rect(Rect2(Vector2.ZERO, size), PaperTheme.PAPER)
-		draw_texture_rect_region(_picture, Rect2(Vector2.ZERO, size), HEAD)
+		draw_texture_rect_region(_picture, Rect2(Vector2.ZERO, size), LOWER.get(who, HEAD) if _real else HEAD)
 		draw_rect(Rect2(Vector2.ZERO, size), PaperTheme.INK, false, 2.0)
 		if not _real:
 			_mark(Vector2(size.x * 0.82, size.y * 0.2), size.x * 0.2)
