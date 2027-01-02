@@ -98,8 +98,12 @@ func test_mud_spoils_his_paper() -> void:
 		_until(func() -> bool: return fight._clean(), 12.0)
 		for gate: int in fight._way().size():
 			_stand(fight._gate(gate), 0.05)
-			assert_false(fight.at_hand().is_empty())
-			(fight.at_hand()["call"] as Callable).call()
+			var turn: Dictionary = fight.at_hand()
+			# Failed once on GitHub and never here (2027-01-02): this tells what it was.
+			assert_false(turn.is_empty(), "round %d, stage %d, gate %d, turned %d, held %d, amazed %s, fights %s, hero %s at %.1f m" % [i, fight.stage, gate, fight.mask, fight.held_by, fight.amazed, fight.fights(), game.hero.health, fight._gate(gate).distance_to(game.hero.position)])
+			if turn.is_empty():
+				return
+			(turn["call"] as Callable).call()
 		_until(func() -> bool: return fight.amazed, 4.0)
 		assert_true(fight.amazed, "the sheet is brown")
 		assert_eq(fight.held_by, 0, "everybody wakes")
