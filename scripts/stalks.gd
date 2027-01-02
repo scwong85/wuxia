@@ -183,10 +183,7 @@ func _lay(number: int) -> void:
 		_kept.append(number)
 	var crossing: Dictionary = _crossings[number / 6]
 	var stalk: Dictionary = crossing["stalks"][number % 6]
-	var over: Vector2 = stalk["over"]
-	var long: float = float(crossing["wide"]) + Zone.OLD_FROM_RIM + BEYOND
-	var at: Vector2 = (stalk["at"] as Vector2) + over * long * 0.5
-	(_game.scenery as Place).add_solid({"kind": "canebridge", "at": [at.x, at.y], "size": [WIDE, long], "turn": rad_to_deg(atan2(over.x, over.y)), "top": DECK, "base": 0.0})
+	(_game.scenery as Place).add_solid(floor_of(crossing, stalk))
 	Fighter.land.sort_again()
 	var thing: int = _thing(stalk)
 	if thing >= 0 and _things.stands(thing):
@@ -218,3 +215,11 @@ func leave() -> void:
 		_things.guide = Callable()
 		_things.landed = Callable()
 	_struck.clear()
+
+
+## What one walks on where this old stalk lies across.
+static func floor_of(crossing: Dictionary, stalk: Dictionary) -> Dictionary:
+	var over: Vector2 = stalk["over"]
+	var long: float = float(crossing["wide"]) + Zone.OLD_FROM_RIM + BEYOND
+	var at: Vector2 = (stalk["at"] as Vector2) + over * long * 0.5
+	return {"kind": "canebridge", "at": [at.x, at.y], "size": [WIDE, long], "turn": rad_to_deg(atan2(over.x, over.y)), "top": DECK, "base": 0.0}

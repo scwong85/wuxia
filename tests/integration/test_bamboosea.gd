@@ -88,3 +88,25 @@ func test_the_aunt_has_her_stand_and_the_way_home_is_open() -> void:
 	assert_true(game._people.has("aunt"))
 	assert_true(game._people.has("guchi"))
 	assert_true(game.followers.any(func(one: Follower) -> bool: return one.id == "shu"))
+
+
+func test_no_leap_leads_to_the_bridge_before_a_stalk_has_fallen() -> void:
+	_sea()
+	var land: Terrain = Fighter.land
+	land.canes.clear()  # as if everything else was cut
+	var ways: Array[Vector3] = [land.footing(Vector2(-126, 104), 0.0)]
+	var known: Dictionary[Vector2i, bool] = {}
+	var next: int = 0
+	while next < ways.size():
+		var from: Vector3 = ways[next]
+		next += 1
+		for i: int in 8:
+			for far: float in [2.0, 5.5]:
+				var there: Vector3 = land.landing(from, from + Vector3(far, 0, 0).rotated(Vector3.UP, TAU * i / 8.0), true)
+				var cell: Vector2i = Vector2i(roundi(there.x / 1.5), roundi(there.z / 1.5)) if there != Vector3.INF else Vector2i.ZERO
+				if there != Vector3.INF and not known.has(cell) and not land.wet(Vector2(there.x, there.z), there.y):
+					known[cell] = true
+					ways.append(there)
+	assert_gt(ways.size(), 1000)
+	var bridge: Vector2 = Vector2(-67.4, -3)
+	assert_true(ways.all(func(one: Vector3) -> bool: return Vector2(one.x, one.z).distance_to(bridge) > 12.0))

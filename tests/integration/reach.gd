@@ -17,6 +17,10 @@ func _everybody_can_be_reached(first: int) -> void:
 				var bridge: Dictionary = play["gap"]["solid"].duplicate()
 				bridge["at"] = [bridge["at"][0] + one["at"][0], bridge["at"][1] + one["at"][1]]
 				land.add(bridge)
+		for one: Dictionary in StyleData.place(World.area(id)["place"]).get("crossings", []):  # as if an old stalk had fallen over every gully
+			land.add(Stalks.floor_of(one, one["stalks"][1]))
+			land.sort_again()
+		land.canes.clear()  # and everybody cut their way
 		var spots: Array = World.area(id)["exits"].map(func(one: Dictionary) -> Array: return one["at"])
 		spots.append_array(World.area(id).get("gates", []).map(func(one: Dictionary) -> Array: return one["at"]))
 		for who: String in StyleData.world()["people"]:

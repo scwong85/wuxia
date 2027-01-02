@@ -12,7 +12,7 @@ const AHEAD: float = 0.2  ## and as much again in front of their feet
 const THIN: float = 0.6  ## a trunk or a post up to this half width is in nobody's way
 const HIGH: float = 1.1  ## what is this much above the feet hides whoever stands behind it
 const HIGHEST_ARC: float = 4.5
-const MANY: int = 40  ## solids from which on it pays to look only at those nearby
+const MANY: int = 40  ## solids and waters from which on it pays to look only at those nearby
 const NONE: Array[Dictionary] = []
 const CELL: float = 5.0
 const MARGIN: float = 1.7  ## no question here reaches further beyond a spot than this
@@ -107,23 +107,23 @@ func remove(solid: Dictionary) -> void:
 
 ## The solids that matter at a spot, in their order.
 func near(p: Vector2) -> Array[Dictionary]:
-	if solids.size() < MANY:
+	if solids.size() + waters.size() < MANY:
 		return solids
 	_sort()
 	return _cells.get(_cell(p), NONE)
 
 
 func _waters_near(p: Vector2) -> Array[Dictionary]:
-	if solids.size() < MANY:
+	if solids.size() + waters.size() < MANY:
 		return waters
 	_sort()
 	return _wet_cells.get(_cell(p), NONE)
 
 
 func _sort() -> void:
-	if _sorted == solids.size():
+	if _sorted == solids.size() + waters.size():
 		return
-	_sorted = solids.size()
+	_sorted = solids.size() + waters.size()
 	_put_in_cells(solids, _cells)
 	_put_in_cells(waters, _wet_cells)
 

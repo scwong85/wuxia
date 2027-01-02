@@ -44,7 +44,7 @@ func test_whoever_sits_until_dusk_has_won() -> void:
 	_sea(2)
 	_clear_the_land()
 	_stand(Fighter.land.footing(Vector2(-79, -3), 0.6), 0.4)
-	_until(func() -> bool: return game._playing == "bridge" or _flag("bridge_seen"), 2.0)
+	_until(func() -> bool: return game._playing == "bridge_him" or _flag("bridge_seen"), 2.0)
 	_read_all()
 	assert_true(_flag("bridge_seen"))
 	_answer_with("mat_seen")

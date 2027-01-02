@@ -280,7 +280,7 @@ func _put(paint: Brushwork, at: Vector3) -> Node3D:
 
 
 func looks_at(scene: String) -> Vector3:
-	return place([0, 0]) if scene in ["bridge", "mat_sit", "sundown", "war", "lone", "closing"] else Vector3.INF
+	return place([0, 0]) if scene in ["bridge_him", "mat_sit", "sundown", "war", "lone", "closing"] else Vector3.INF
 
 
 func leave() -> void:

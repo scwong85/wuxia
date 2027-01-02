@@ -4250,7 +4250,7 @@
 					"say": [],
 					"if": ["task:bridgeman=2"],
 					"near": [-79, -3, 6.5],
-					"then": ["scene:bridge"]
+					"then": ["scene:bridge_him"]
 				},
 				{
 					"id": "mat",
@@ -10456,7 +10456,7 @@
 			"english": "The Man at the Fire",
 			"body": "Hero",
 			"area": "bamboosea",
-			"at": [0, 0],
+			"at": [-20, 94],
 			"here": ["flag:nowhere"],
 			"talk": [{ "text": "…" }]
 		}
@@ -12673,19 +12673,48 @@
 			"lines": [
 				{
 					"who": "",
-					"text": "It was past noon when it thinned out, and you could hear water, a long way down. There was a gorge, and a bridge over it, one arch, gray stone. It used to have lions on the railings, but the rain had taken their faces off. And there was somebody sitting in the middle of it."
+					"text": "The road ran down to a river, and the river was wide and quick, and there wasn't any bridge. There had been one. The posts were still standing in the water. But somebody had pulled up every last plank, and stacked them on the bank, and stacked them neatly.",
+					"at": [-46, 4]
 				},
 				{
 					"who": "",
-					"text": "He had his legs crossed and a sword across his knees. His clothes had been washed until there wasn't any color left, and they were clean. His hair was gray. There were leaves in it, and on his shoulders, and he'd let them stay. Three steps in front of him was a straw mat for somebody else to sit on. It was rotten. You got the feeling that it wasn't the first one, and that he'd been meaning to get around to the next."
+					"text": "A dozen men were standing around the stack with axes and spears. They had a couple of ragged red flags, so that you'd know what they were. The funny thing was that none of them was looking at you. They were all looking at the other side.",
+					"at": [-56, 4]
 				},
 				{
 					"who": "",
-					"text": "You walked out onto the bridge, and he looked up. There was something in that look, just for a second. Then it went out again."
+					"text": "“Bridge is out!” yelled the biggest one. His name was Pang. “Go home!”",
+					"at": [-56, 4],
+					"answers": [
+						{
+							"text": "Did you do that? How much do you want?",
+							"reply": "“Want?” said Pang. He looked up at his own flags as if he'd forgotten what they were for. “Day before yesterday I'd have told you. You couldn't pay me now.”"
+						},
+						{
+							"text": "What's over there that you're scared of?",
+							"then": ["lean:ask"],
+							"reply": "It got very quiet around the stack of planks. “Who's scared?” said Pang, but he'd stopped yelling."
+						}
+					]
 				},
-				{ "who": "", "text": "“No,” the man said. “He's taller.”" }
+				{
+					"who": "",
+					"text": "“Three of my boys went over to Willow Bend, night before last, to see if they could get some soup. They got it. They sat down to it. They're still sitting.”",
+					"at": [-56, 4]
+				},
+				{
+					"who": "",
+					"text": "“I went and called them,” he said. “Through the door. They smiled at me. All three of them opened their mouths, and it was one voice that came out. I crawled back here on my hands and knees, and I don't care who knows it. I pulled up those planks myself. Nothing's going to walk over here from there.”",
+					"at": [-56, 4]
+				},
+				{ "who": "", "text": "“We have to get across,” said your master." },
+				{
+					"who": "",
+					"text": "“And then you'll sit down too! And then some night you'll all get up again, and you'll come this way!” He'd got his axe up in front of him, and his eyes were wet. “I'm sorry. I am. But I'll kill anybody who touches a plank.”",
+					"at": [-56, 4]
+				}
 			],
-			"then": ["flag:bridge_seen"]
+			"then": ["flag:pang_spoke"]
 		},
 		"bridge_after": {
 			"lines": [
@@ -15477,6 +15506,24 @@
 					]
 				}
 			]
+		},
+		"bridge_him": {
+			"lines": [
+				{
+					"who": "",
+					"text": "It was past noon when it thinned out, and you could hear water, a long way down. There was a gorge, and a bridge over it, one arch, gray stone. It used to have lions on the railings, but the rain had taken their faces off. And there was somebody sitting in the middle of it."
+				},
+				{
+					"who": "",
+					"text": "He had his legs crossed and a sword across his knees. His clothes had been washed until there wasn't any color left, and they were clean. His hair was gray. There were leaves in it, and on his shoulders, and he'd let them stay. Three steps in front of him was a straw mat for somebody else to sit on. It was rotten. You got the feeling that it wasn't the first one, and that he'd been meaning to get around to the next."
+				},
+				{
+					"who": "",
+					"text": "You walked out onto the bridge, and he looked up. There was something in that look, just for a second. Then it went out again."
+				},
+				{ "who": "", "text": "“No,” the man said. “He's taller.”" }
+			],
+			"then": ["flag:bridge_seen"]
 		}
 	},
 	"chapters": [
@@ -15943,7 +15990,6 @@
 			"forgets": [
 				"four_",
 				"map_seen",
-				"bridge_",
 				"mat_seen",
 				"sat_dusk",
 				"war_told",
@@ -15952,7 +15998,10 @@
 				"bride_",
 				"told/library/four",
 				"told/bamboosea/",
-				"found/bamboosea/"
+				"found/bamboosea/",
+				"bridge_seen",
+				"bridge_asked",
+				"bridge_done"
 			],
 			"places": ["bamboosea"],
 			"motto": "He has sat on that bridge for twenty years. At night there are drums in the bamboo.",
